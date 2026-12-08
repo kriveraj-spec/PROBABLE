@@ -130,6 +130,8 @@ def simular(barras, activo, inicio=DESDE, fin=HASTA, omitir_incompletas=False):
                     "vol_rel": volumen,
                     "operar": activa,
                     "referencia": neto,
+                    "neto_todos_los_dias": neto,
+                    "bruto_todos_los_dias": bruto,
                     "r": neto.where(activa, 0.0),
                     "r_doble": ((1 + bruto) * (1 - 2 * costo) / (1 + 2 * costo) - 1).where(
                         activa, 0.0
