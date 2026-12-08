@@ -38,6 +38,8 @@ class Evidencia:
     potencia: float = 0.5  # probabilidad declarada de detectar el efecto si existiera
     nota: str = ""
     umbral: float = ALFA  # lo fija el registro; en la prueba final depende del orden
+    t: list[float] = field(default_factory=list)  # t de cada variante evaluada en la fase
+    ncp: float = 0.0  # t esperado si el efecto previsto fuera real: efecto / (σ/√n)
 
     def supera(self) -> bool:
         return self.p < self.umbral and self.exceso > 0
@@ -74,6 +76,12 @@ class Hipotesis:
 def factor_bayes(e: Evidencia, fase: str) -> float:
     if e.supera() and fase == "diseno":
         return 1.0
+    if fase != "diseno" and e.t and e.ncp > 0:
+        # Fuera de muestra con t conocidos: razón de verosimilitud normal entre "efecto previsto"
+        # y "sin efecto", promediada entre las variantes evaluadas (cada una igual de probable a
+        # priori). Usa toda la información del t, no solo si cruzó el umbral, y no premia elegir
+        # la mejor variante después de mirar.
+        return sum(math.exp(t * e.ncp - e.ncp ** 2 / 2) for t in e.t) / len(e.t)
     if e.supera():
         p = min(max(e.p, 1e-12), 1 / math.e)
         return 1 / (-math.e * p * math.log(p))
