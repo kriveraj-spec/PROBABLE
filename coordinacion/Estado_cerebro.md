@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 8 hipótesis (79 variantes en diseño) y 8 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 9 hipótesis (79 variantes en diseño) y 8 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
 
 Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -59,3 +59,9 @@ Usa calendario: ventana ancha internacional y en ETF, con frecuencia mensual.
 En diseño la superó: p = 0.046 (umbral 0.05), exceso medio +0.370 %, 1 variante(s). La validación de LAB-5 hace de diseño: la ventana se eligió después de verla.
 En validación (fuera de muestra) no la superó: p = 0.059 (umbral 0.05), exceso medio +0.350 %, 1 variante(s). Internacional pasa (p 0,029); ETF de acciones queda en p 0,059 y no cumple el segundo criterio; placebo TLT+GLD nulo.
 Probabilidad prudente de ventaja real: 20.5 %. Decisión: **descartar**. Detalle en `investigacion/LAB6.md`.
+
+### LAB-7: Predicción mensual del mercado con VIX, prima de varianza, tasas y crédito
+
+Usa volatilidad implicita y tasas de interes, con frecuencia mensual.
+Todavía no tiene resultados.
+Probabilidad prudente de ventaja real: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB7.md`.
