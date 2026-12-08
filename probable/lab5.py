@@ -48,10 +48,11 @@ def periodo(fecha: pd.Timestamp) -> str:
     raise ValueError(f"fecha fuera de los periodos de LAB-5: {fecha:%Y-%m-%d}")
 
 
-def tom(v: Variante, r: pd.Series) -> pd.DataFrame:
+def tom(v: Variante, r: pd.Series, periodizar=None, costo: float = COSTO_MERCADO) -> pd.DataFrame:
     """Una fila por cambio de mes. x = rendimiento compuesto de la ventana, neto de un costo de
     ida y vuelta, menos el rendimiento medio compuesto de una ventana de la misma longitud en
     el mismo periodo (todas las posiciones posibles)."""
+    periodo_de = periodizar or periodo
     r = r.sort_index()
     mes = r.index.to_period("M")
     ultimo = np.flatnonzero(mes[:-1] != mes[1:])  # última sesión de cada mes
@@ -64,12 +65,12 @@ def tom(v: Variante, r: pd.Series) -> pd.DataFrame:
         if i < 0 or j > len(r):
             continue
         bruto = np.expm1(acum[j] - acum[i])
-        a, b = periodo(r.index[i]), periodo(r.index[j - 1])
+        a, b = periodo_de(r.index[i]), periodo_de(r.index[j - 1])
         filas.append({"fecha": r.index[j - 1], "periodo": a if a == b else "cruce", "bruto": bruto,
-                      "neto": (1 + bruto) * (1 - COSTO_MERCADO) / (1 + COSTO_MERCADO) - 1})
+                      "neto": (1 + bruto) * (1 - costo) / (1 + costo) - 1})
     op = pd.DataFrame(filas)
     ventanas = pd.Series(np.expm1(acum[largo:] - acum[:-largo]), index=r.index[largo - 1:])
-    ref = ventanas.groupby(ventanas.index.map(periodo)).mean()
+    ref = ventanas.groupby(ventanas.index.map(periodo_de)).mean()
     op["x"] = op["neto"] - op["periodo"].map(ref)
     op.insert(0, "estrategia", v.nombre)
     return op

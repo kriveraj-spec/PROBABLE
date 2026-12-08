@@ -186,5 +186,28 @@
         "ncp": 1.5512092057488571
       }
     }
+  },
+  {
+    "id": "LAB-6-TOM",
+    "descripcion": "Ventana ancha −4/+3 del cambio de mes (elegida tras LAB-5)",
+    "familia": "calendario",
+    "informacion": "calendario: ventana ancha internacional y en ETF",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-6",
+    "documento": "investigacion/LAB6.md",
+    "fases": {
+      "diseno": {
+        "p": 0.046,
+        "exceso": 0.0037,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "la validación de LAB-5 hace de diseño: la ventana se eligió después de verla",
+        "umbral": 0.05,
+        "t": [
+          1.73
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

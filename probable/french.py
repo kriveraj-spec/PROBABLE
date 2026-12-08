@@ -42,5 +42,12 @@ def mercado(directorio: Path = DIR) -> pd.Series:
     return (f["Mkt-RF"] + f["RF"]).rename("mercado")
 
 
+def mercado_region(region: str, directorio: Path = DIR) -> pd.Series:
+    """Rendimiento diario total en USD (Mkt-RF + RF) de una región: Developed_ex_US, Europe,
+    Japan o Asia_Pacific_ex_Japan. Datos de Bloomberg desde 1990."""
+    f = leer(f"{region}_3_Factors_Daily_CSV.zip", None, directorio)
+    return (f["Mkt-RF"] + f["RF"]).rename(region)
+
+
 def industrias(n: int = 10, directorio: Path = DIR) -> pd.DataFrame:
     return leer(f"{n}_Industry_Portfolios_Daily_CSV.zip", "Average Value Weighted Returns -- Daily", directorio)
