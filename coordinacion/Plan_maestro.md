@@ -19,7 +19,7 @@ El dinero real queda fuera del plan. Si alguna vez se plantea, será una decisi�
 |---|---|---|---|---|
 | F0 Base | Entorno, motor con bitácora, datos SIP 2016–2024 auditados | Pruebas en CI, auditoría de datos | — | ✓ |
 | F1 Laboratorio | Pre-registro, simulador con costos, Reality Check, comparador | G01, LAB-1…4 ejecutados y documentados | F0 | ✓ (ninguna ventaja) |
-| F2 Cerebro | Componentes C1–C6 (abajo) | Cada componente con pruebas, integrado en `python -m probable.cerebro` | F1 | ▶ C1–C4 hechos |
+| F2 Cerebro | Componentes C1–C6 (abajo) | Cada componente con pruebas, integrado en `python -m probable.cerebro` | F1 | ▶ C1–C4 y C6 hechos |
 | F3 Más datos | Diarios de largo plazo (≈ 1993–2024) y macro gratuitos | Auditoría como la de F0; sin tocar 2025+ | F0 | ○ |
 | F4 Investigación guiada | Tandas LAB-5+ elegidas por el cerebro | Cada tanda pre-registrada y registrada en C1 | F2 (C1–C3), F3 | ○ |
 | F5 Vigilancia simulada | Señales validadas corriendo en vivo con IEX sin órdenes | 3 meses sin incidentes; desempeño dentro del intervalo esperado | Una señal que pase la prueba final | ○ |
@@ -36,7 +36,7 @@ Se construye uno a uno. Cada componente funciona aunque los siguientes no exista
 | C3 | Presupuesto de hipótesis | Cuenta todas las variantes probadas en la historia del proyecto y exige umbrales más estrictos a medida que crecen. | `umbral_final` en `cerebro.py`: α_k = α·6/(π²k²) en la prueba final | ✓ |
 | C4 | Agente de riesgo con veto | Revisa cualquier recomendación: tamaño ≤ 10 % del capital ficticio, una posición, datos frescos (≤ 2 s), sesión abierta, degradación. Puede vetar; nadie puede saltárselo. | `probable/riesgo.py` reutilizando `config.py` | ✓ |
 | C5 | Monitoreo y alertas | Compara el desempeño simulado en vivo con lo esperado y devuelve la señal al laboratorio si se degrada. | `probable/monitor.py` | ○ (necesita F5) |
-| C6 | Explicador | Redacta en español qué se probó, qué se cree y por qué, a partir de C1–C5. | Informe en Markdown | ○ |
+| C6 | Explicador | Redacta en español qué se probó, qué se cree y por qué, a partir de C1–C5. | `probable/explicador.py` → `Estado_cerebro.md` | ✓ |
 | C7 | Generador de hipótesis | Propone tandas nuevas a partir de la literatura y de los huecos del registro (con Claude o Codex). Nunca predice precios. | Plantilla de propuesta + revisión cruzada | ○ |
 
 ## Próximos pasos concretos (en orden)
@@ -46,7 +46,7 @@ Se construye uno a uno. Cada componente funciona aunque los siguientes no exista
 3. ✓ C3: umbral acumulado en la prueba final.
 4. F3: auditar una fuente gratuita de datos diarios largos (sin claves nuevas ni gastos). Si exige registro o pago, se pregunta a Rivera.
 5. LAB-5: cambio de mes con datos diarios largos (el candidato menos malo de LAB-4), pre-registrado y pasado por C1–C3.
-6. C6: informe automático del estado del cerebro.
+6. ✓ C6: informe automático del estado del cerebro ([Estado_cerebro.md](Estado_cerebro.md)).
 
 ## Reglas que no cambian
 
