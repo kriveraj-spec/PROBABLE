@@ -632,7 +632,20 @@
     "informacion": "mercado de EE. UU. más tendencia lenta de 65 mercados",
     "frecuencia": "diaria con rebalanceo mensual",
     "etiqueta": "LAB-14",
-    "documento": "investigacion/LAB14.md",
-    "fases": {}
+    "documento": "investigacion/LAB14_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.056,
+        "exceso": 0.00012,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "1995-2009: Sharpe 0,70 frente a 0,32 del mercado, p 0,056; validación no abierta",
+        "umbral": 0.05,
+        "t": [
+          1.553
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
