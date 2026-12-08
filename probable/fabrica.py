@@ -1,0 +1,82 @@
+"""Fábrica de hipótesis por lotes (LAB-13 en adelante).
+
+Genera una rejilla grande de reglas, calcula sus carteras diarias netas de costos sobre el panel de
+65 mercados de LAB-11 y deja que el contraste conjunto (Reality Check max-t y SPA) controle los
+falsos positivos de **todas** las reglas a la vez. Así, "entrenar muchísimas veces" no fabrica
+ganadores por azar: cada regla nueva sube la vara de todas.
+
+Primer catálogo: seguimiento de tendencias (Moskowitz, Ooi y Pedersen 2012; Hurst, Ooi y Pedersen
+2017). Tres familias de reglas, con varias ventanas, frecuencias de rebalanceo, ponderaciones y
+universos."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import product
+
+import numpy as np
+import pandas as pd
+
+from probable import lab11
+
+VOL_VENTANA = 60
+UNIVERSOS = {"todos": None, "acciones": ("industria", "mercado"), "macro": ("divisa", "materia", "bono")}
+
+
+@dataclass(frozen=True)
+class Regla:
+    familia: str  # "mom" (signo del rendimiento pasado), "cruce" (media rápida/lenta), "ruptura" (canal)
+    parametros: tuple[int, ...]
+    rebalanceo: int  # días hábiles entre decisiones
+    ponderacion: str  # "vol" (inverso a la volatilidad) o "igual"
+    universo: str
+
+    @property
+    def nombre(self) -> str:
+        p = "-".join(map(str, self.parametros))
+        return f"{self.familia}{p}_r{self.rebalanceo}_{self.ponderacion}_{self.universo}"
+
+
+def catalogo_tendencia() -> list[Regla]:
+    familias = [("mom", (L,)) for L in (10, 20, 60, 120, 250)]
+    familias += [("cruce", fl) for fl in ((10, 50), (20, 100), (50, 200))]
+    familias += [("ruptura", (n,)) for n in (20, 55, 250)]
+    return [Regla(f, p, r, w, u) for (f, p), r, w, u in
+            product(familias, (1, 5, 20), ("vol", "igual"), UNIVERSOS)]
+
+
+def precios(r: pd.DataFrame) -> pd.DataFrame:
+    """Índice de precio en el calendario unido: un día sin dato del activo no mueve su precio.
+    Antes del primer dato del activo queda NaN."""
+    p = np.exp(np.log1p(r.fillna(0.0)).cumsum())
+    return p.where(r.notna().cummax())
+
+
+def senal(p: pd.DataFrame, regla: Regla) -> pd.DataFrame:
+    """−1, 0 o +1 por activo al cierre de cada día, usando solo precios ≤ t."""
+    if regla.familia == "mom":
+        (L,) = regla.parametros
+        return np.sign(p / p.shift(L) - 1)
+    if regla.familia == "cruce":
+        f, lento = regla.parametros
+        return np.sign(p.rolling(f).mean() - p.rolling(lento).mean())
+    if regla.familia == "ruptura":
+        (n,) = regla.parametros
+        medio = (p.rolling(n).max() + p.rolling(n).min()) / 2
+        return np.sign(p - medio)  # por encima del centro del canal: tendencia alcista
+    raise ValueError(regla.familia)
+
+
+def pesos(r: pd.DataFrame, p: pd.DataFrame, clase: dict[str, str], regla: Regla) -> pd.DataFrame:
+    cols = [a for a in r.columns if UNIVERSOS[regla.universo] is None or clase[a] in UNIVERSOS[regla.universo]]
+    s = senal(p[cols], regla)
+    vol = r[cols].rolling(VOL_VENTANA, min_periods=VOL_VENTANA // 2).std()
+    base = 1 / vol if regla.ponderacion == "vol" else vol.notna().astype(float)
+    w = (s * base).replace([np.inf, -np.inf], np.nan)
+    w = w.div(w.abs().sum(axis=1), axis=0)
+    return w.iloc[::regla.rebalanceo].dropna(how="all").fillna(0.0)
+
+
+def cartera(r: pd.DataFrame, p: pd.DataFrame, clase: dict[str, str], costo: dict[str, float],
+            regla: Regla, rf: pd.Series | None = None) -> pd.DataFrame:
+    return lab11.rendimiento(pesos(r, p, clase, regla), r, costo, regla.rebalanceo, rf)

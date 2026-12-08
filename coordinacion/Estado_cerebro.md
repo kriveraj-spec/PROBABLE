@@ -98,3 +98,9 @@ Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `inv
 Usa secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting), con frecuencia diaria.
 En diseño no la superó: p = 0.993 (umbral 0.05), exceso medio -0.050 %, 1 variante(s). Réplica 2010-2024 de GBM_h5 (registrada como única fase): 1,5 % anual frente a 13,4 % del mercado; t -2,4.
 Estimación interna de ventaja: 2.4 %. Decisión: **descartar**. Detalle en `investigacion/LAB12_resultados.md`.
+
+### LAB-13: Fábrica de tendencias: 198 reglas (momentum, cruces, rupturas) en 65 mercados diarios contra el mercado
+
+Usa tendencia diaria de 65 mercados (rejilla de 198 reglas), con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB13.md`.
