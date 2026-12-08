@@ -2,7 +2,7 @@
 
 Autonomous Financial Intelligence and Quantitative Research System
 
-[Tablero](coordinacion/Tablero.md) · [Experimento G01](investigacion/G01.md) · [Diario de observaciones](investigacion/Diario.csv) · [Revisión para Claude](coordinacion/Claude.md) · [Informe inicial](archivo/PROBABLE.pdf)
+[Tablero](coordinacion/Tablero.md) · [Experimento G01](investigacion/G01.md) · [Diario de observaciones](investigacion/Diario.csv) · [Guía de Claude Code](CLAUDE.md) · [Informe inicial](archivo/PROBABLE.pdf)
 
 Versión 0.1 · Diciembre de 2026 · Diseño y simulación · Responsable de decisiones del proyecto, Rivera
 
@@ -56,7 +56,7 @@ Separar la documentación del proyecto, los datos de mercado y el diario de deci
 
 Cada predicción conserva su primera versión. Una corrección genera una entrada vinculada. Al vencer el horizonte se adjunta el resultado. Cada modelo candidato se compara con el vigente en fechas posteriores. Rivera decide si se adopta el cambio.
 
-Una sola laptop Windows con i5-13420H, 16 GB de RAM y RTX 4050 de 6 GB. Almacenamiento libre pendiente. Usar CPU para el piloto y evaluar la GPU cuando exista una necesidad medida. Mientras la laptop esté suspendida, apagada o desconectada habrá interrupciones. Al volver, primero reconciliar posiciones y huecos. Una alerta vencida se archiva sin presentarla como actual.
+Una sola laptop Windows con i5-13420H, 16 GB de RAM y RTX 4050 de 6 GB. 98 GB libres en SSD NVMe, según el [diagnóstico del entorno](coordinacion/Diagnostico_Entorno.md). Usar CPU para el piloto y evaluar la GPU cuando exista una necesidad medida. Mientras la laptop esté suspendida, apagada o desconectada habrá interrupciones. Al volver, primero reconciliar posiciones y huecos. Una alerta vencida se archiva sin presentarla como actual.
 
 ## 6. Prioridades y costos
 
@@ -66,6 +66,6 @@ El piloto parte de S/0 adicionales en servicios contratados. Electricidad y cone
 
 ## 7. Cómo empezar
 
-Consultar [el tablero de trabajo](coordinacion/Tablero.md). Para la siguiente revisión basta con compartir [el encargo breve](coordinacion/Claude.md) y [G01](investigacion/G01.md). Los documentos de [archivo](archivo/) conservan las rondas anteriores. La referencia a un segundo equipo quedó descartada y el alcance actual es multimercado.
+Empieza por la [guía de Claude Code](CLAUDE.md), el [tablero vigente](coordinacion/Tablero.md) y el [entorno local](coordinacion/Entorno_Local.md). Los documentos de [archivo](archivo/) son antecedentes.
 
 **Estado.** No hay programa, conexión de mercado, monitoreo activo, interfaz, órdenes ni rentabilidad comprobada. Cualquier operación real o servicio comercial quedaría sujeto a una decisión posterior y a revisar costos, permisos y licencias.
