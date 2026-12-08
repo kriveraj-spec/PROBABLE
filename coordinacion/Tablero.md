@@ -17,11 +17,12 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 
 ## Estado vigente (8 dic 2026, Lima)
 
-- **Paso 0 cumplido.** En Windows, rama `codex/relevo-claude`, Python 3.12.16: 31 pruebas y 12 subpruebas superadas, Ruff sin observaciones. Igual que la referencia de Codex.
-- **Paso 1 entregado para revisión.** `demos/paso1_futuro_oculto.py` con datos ficticios y sin red. Distingue rechazo por mecha, espera de cotización posterior, bloqueo por cotización atrasada y vencimiento de la señal. Nunca abre posiciones porque los límites ficticios no están aprobados. Siete pruebas nuevas en `tests/test_paso1_futuro_oculto.py`, incluida la de futuro oculto. Total: 38 pruebas y 12 subpruebas.
-- **Siguiente:** paso 2, decisión de Rivera. Parámetros provisionales que debe fijar: caducidad de la señal (5 min en la demo), tolerancia de atraso de cotización (2 s), límites de la cartera ficticia y conducta al terminar la sesión.
-
-Ejecutar la demostración: `uv run python -m demos.paso1_futuro_oculto`.
+- **Paso 0 cumplido.** Windows, Python 3.12.16: 31 pruebas y 12 subpruebas de la base, Ruff limpio.
+- **Paso 1 entregado** en `claude/paso1-futuro-oculto`: `uv run python -m demos.paso1_futuro_oculto`.
+- **Paso 2 decidido por Rivera (8 dic 2026).** Prototipo local sin red, solo con datos ficticios o grabados. Señal caduca a los 5 min. Entrada bloqueada si la cotización llega con más de 2 s de atraso. Cartera ficticia de US$1.000, una posición a la vez, máximo 10 % del capital (cifra de simulación, no dinero autorizado). Al terminar la sesión no se abren posiciones nuevas y las abiertas quedan pendientes de conciliar. Valores en `probable/config.py`.
+- **Paso 3 entregado para revisión** en `claude/paso3-reproduccion`: `uv run python -m probable`. Motor en `probable/motor.py` con bitácora JSONL de solo adiciones. Cumple: reinicio sin avisos ni posiciones duplicadas, futuro alterado sin cambiar decisiones previas, desconexión que conserva la posición y avisa, conciliación obligatoria tras reconectar o reiniciar, incidente si no coincide, salida tardía marcada como evaluación incompleta y precio de salida tomado de una cotización recibida. 14 pruebas nuevas; total 52 pruebas y 12 subpruebas, Ruff limpio.
+- **Pendiente del paso 3:** medir latencias (proveedor, cálculo y aviso) y probar noticias repetidas. Pasan al paso 6, cuando haya datos grabados.
+- **Siguiente:** paso 4, auditar datos y costos (fuente, cobertura IEX/SIP, comisiones, tamaño muestral). Requiere decidir si se crea una cuenta gratuita de datos de Alpaca; no se ha creado ninguna.
 
 ## Trabajo por etapas
 
@@ -52,3 +53,4 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 |---|---|---|---|
 | 7 dic 2026, Lima | Codex | Entorno y pruebas de bitácora combinados en copia aislada. Se pausó la revisión diaria de Codex. | Claude verifica la base conjunta en Windows. |
 | 8 dic 2026, Lima | Claude | Paso 0 reproducido en Windows (31 + 12). Paso 1 en rama `claude/paso1-futuro-oculto`: demo ficticia y 7 pruebas, 38 + 12 superadas, Ruff limpio. Sin red ni cuentas. | Rivera revisa la demo y decide el paso 2. |
+| 8 dic 2026, Lima | Claude | Paso 2 aprobado por Rivera. Paso 3 en `claude/paso3-reproduccion`: motor de reproducción sin red, 52 + 12 pruebas, Ruff limpio. | Rivera revisa; decidir cuenta gratuita de datos para el paso 4. |
