@@ -32,6 +32,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-12 | Réplica fuera de muestra (2010–2024) de la mejor variante de LAB-11, GBM a 5 días, sin cambios | Falla: 1,5 % anual con Sharpe 0,21, frente a 13,4 % y 0,76 del mercado (t −2,4). Acierta el 54 % (el 58 % a 20 días) pero no le gana al mercado. Se cierra la familia de lectura de gráficos | [resultados](../investigacion/LAB12_resultados.md) |
 | LAB-13 | Fábrica de tendencias: 198 reglas (momentum, cruces, rupturas; rebalanceo de 1, 5 y 20 días; 3 universos) en 65 mercados diarios | Diseño 1995–2009: ninguna supera al mercado (mejor t 0,96; p ajustado 0,56). La tendencia tiene correlación −0,3 con el mercado: candidata como complemento, no como reemplazo | [resultados](../investigacion/LAB13_resultados.md) |
 | LAB-14 | Mercado de EE. UU. + tendencia lenta de 65 mercados a igual riesgo (complemento, no reemplazo) | Diseño 1995–2009: Sharpe 0,70 frente a 0,32, pero p = 0,056 (no pasa por poco); la validación no se abre. Propuesto: vigilancia en vivo y consulta a Codex sobre una réplica | [resultados](../investigacion/LAB14_resultados.md) |
+| LAB-15 | Reversión de corto plazo: 108 reglas en 65 mercados (primer lote automático, `herramientas/lote.py`) | Diseño 1995–2009: ninguna pasa (mejor t 0,30). La reversión diaria pierde tras costos; cierra la familia | [resultados](../investigacion/LAB15_resultados.md) |
 
 ## Lecciones acumuladas
 

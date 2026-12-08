@@ -40,6 +40,9 @@ datos locales (Alpaca, French, FRED, Stooq; ignorados por Git)
 | `motor.py` | eventos de mercado, registro | bitácora `.jsonl` | `vigilar_tom`, escenarios ficticios |
 | `monitor.py` (C5) | resultados en vivo | alertas de degradación | `vigilar_tom` |
 | `panel.py` | registro, decisiones, vigilancia | `salidas/panel.html` | rutina, `python -m probable.panel` |
+| `herramientas/lote.py` | catálogo de la fábrica pre-registrado | registro del cerebro, `investigacion/LABnn_resultados.md`, decisiones | Claude, tras `etiquetar` |
+| `herramientas/vigilar_lab14.py` | barras de ETF desde 2026-12-09 (Alpaca) | `coordinacion/Vigilancia_LAB14.md` | rutina con `--tom` |
+| `herramientas/revision_mensual.py` | registro, decisiones, vigilancias | `coordinacion/Revision_mensual.md` | rutina |
 | `herramientas/rutina.py` | todo lo anterior | auditoría, decisiones, panel | tarea diaria (`rutina_diaria.cmd`) |
 | `herramientas/auditar_registro.py` | registro e historial git | errores | CI y rutina |
 

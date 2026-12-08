@@ -70,7 +70,7 @@ def correr(id_: str, catalogo: str, potencia: float = 0.2) -> str:
         texto += [f"## Validación ({VALIDACION[0].year}–{VALIDACION[1].year}), umbral p < {0.05 / k:.4f}", "", md(v), ""]
     else:
         texto += ["La validación no se abre: ninguna regla pasó el diseño.", ""]
-    h.documento = f"investigacion/{id_}_resultados.md"
+    h.documento = f"investigacion/{id_.replace('-', '')}_resultados.md"
     registro.guardar()
     (RAIZ / h.documento).write_text("\n".join(texto), encoding="utf-8")
     explicador.SALIDA.write_text(explicador.explicar(registro), encoding="utf-8")
