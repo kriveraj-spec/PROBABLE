@@ -81,3 +81,26 @@ def test_control_igual_frecuencia_respeta_cuota_por_franja():
     medias = g01.control_igual_frecuencia(op, r, n_rep=200)
     assert np.allclose(medias, 2 / 3)  # siempre 2 de la franja 09:30 y 1 de la 10:00
     assert g01.placebo_rango(op, r) == 2 / 3
+
+
+def test_v2_excluye_la_apertura_como_ruptura_pero_no_del_nivel():
+    # ruptura en la primera barra del segundo día (índice 26 = 9:30 ET)
+    b = g01.sesion_regular(barras(alto={26: 101.0}))
+    assert len(g01.oportunidades(b)) == 1
+    assert g01.oportunidades(b, ("09:30",)).empty
+    # la barra de apertura sí sube el nivel: una barra posterior a 100.8 no rompe
+    b2 = g01.sesion_regular(barras(alto={26: 101.0, 27: 100.9}))
+    assert g01.oportunidades(b2, ("09:30",)).empty
+
+
+def test_efecto_b_agrupado_detecta_diferencia_y_respeta_estratos():
+    rng = np.random.default_rng(1)
+    n = 400
+    op = pd.DataFrame({"estrato": rng.choice(["QQQ 09:45", "IWM 10:00"], n),
+                       "sesion": rng.integers(0, 100, n), "regla_b": rng.random(n) < 0.3})
+    ruido = rng.normal(0, 0.001, n)
+    r = pd.Series(ruido + 0.002 * op["regla_b"] + 0.01 * (op["estrato"] == "QQQ 09:45"))
+    coef, p = g01.efecto_b_agrupado(op, r)
+    assert abs(coef - 0.002) < 0.0005 and p < 0.001
+    coef0, p0 = g01.efecto_b_agrupado(op, pd.Series(ruido))
+    assert abs(coef0) < 0.0005 and p0 > 0.01

@@ -1,6 +1,7 @@
-"""G01: ¿el volumen ayuda a distinguir una ruptura que se sostiene? (protocolo v1)
+"""G01: ¿el volumen ayuda a distinguir una ruptura que se sostiene? (protocolos v1 y v2)
 
-Funciones puras sobre barras de 15 minutos de SPY. Reglas en investigacion/G01_v1.md.
+Funciones puras sobre barras de 15 minutos de un activo. Reglas en investigacion/G01_v1.md y
+investigacion/G01_v2.md (v2 excluye la vela de apertura como ruptura: excluir_franjas=("09:30",)).
 No lee la red ni el periodo de prueba final: recibe DataFrames ya filtrados.
 """
 
@@ -45,8 +46,10 @@ def volumen_relativo(b: pd.DataFrame) -> pd.Series:
     return pd.Series((m["volume"] / m["base"]).to_numpy(), index=b.index)
 
 
-def oportunidades(b: pd.DataFrame) -> pd.DataFrame:
-    """Calendario de oportunidades de la regla A con reserva de 4 h desde cada decisión."""
+def oportunidades(b: pd.DataFrame, excluir_franjas: tuple[str, ...] = ()) -> pd.DataFrame:
+    """Calendario de oportunidades de la regla A con reserva de 4 h desde cada decisión.
+
+    Las franjas excluidas no generan rupturas, pero sí cuentan para el nivel y el volumen."""
     b = b.copy()
     b["nivel"] = b["high"].shift(1).rolling(VENTANA_NIVEL, min_periods=VENTANA_NIVEL).max()
     b["ruptura"] = b["close"] > b["nivel"]
@@ -56,7 +59,7 @@ def oportunidades(b: pd.DataFrame) -> pd.DataFrame:
     b["vol_rel"] = volumen_relativo(b)
     b["rango"] = (b["high"] - b["low"]) / b["close"]
 
-    cand = b[b["ruptura"] & b["ventana_completa"]]
+    cand = b[b["ruptura"] & b["ventana_completa"] & ~b["franja"].isin(excluir_franjas)]
     elegidas, libre_desde = [], pd.Timestamp.min.tz_localize("UTC")
     for i, fila in cand.iterrows():
         if fila["decision"] >= libre_desde:
@@ -70,11 +73,11 @@ def oportunidades(b: pd.DataFrame) -> pd.DataFrame:
 
 
 def control_igual_frecuencia(op: pd.DataFrame, r: pd.Series, n_rep: int = 1000,
-                             semilla: int = 20261208) -> np.ndarray:
-    """Media de r en subconjuntos aleatorios de A con tantas operaciones como B por franja."""
+                             semilla: int = 20261208, por: str = "franja") -> np.ndarray:
+    """Media de r en subconjuntos aleatorios de A con tantas operaciones como B por estrato."""
     rng = np.random.default_rng(semilla)
-    grupos = {f: np.flatnonzero(op["franja"].to_numpy() == f) for f in op["franja"].unique()}
-    cuota = op[op["regla_b"]].groupby("franja").size()
+    grupos = {f: np.flatnonzero(op[por].to_numpy() == f) for f in op[por].unique()}
+    cuota = op[op["regla_b"]].groupby(por).size()
     rv = r.to_numpy()
     medias = np.empty(n_rep)
     for k in range(n_rep):
@@ -84,9 +87,26 @@ def control_igual_frecuencia(op: pd.DataFrame, r: pd.Series, n_rep: int = 1000,
     return medias
 
 
-def placebo_rango(op: pd.DataFrame, r: pd.Series) -> float:
-    """Media de r al elegir, por franja, las rupturas de mayor rango con la frecuencia de B."""
+def placebo_rango(op: pd.DataFrame, r: pd.Series, por: str = "franja") -> float:
+    """Media de r al elegir, por estrato, las rupturas de mayor rango con la frecuencia de B."""
     elegidos = []
-    for f, n in op[op["regla_b"]].groupby("franja").size().items():
-        elegidos.extend(op[op["franja"] == f].nlargest(n, "rango").index)
+    for f, n in op[op["regla_b"]].groupby(por).size().items():
+        elegidos.extend(op[op[por] == f].nlargest(n, "rango").index)
     return float(r.loc[elegidos].mean())
+
+
+def efecto_b_agrupado(op: pd.DataFrame, r: pd.Series) -> tuple[float, float]:
+    """Contraste principal de v2: r ~ B + efectos fijos de estrato, errores agrupados por sesión.
+
+    Devuelve (coeficiente de B, p-valor de una cola para coeficiente > 0). El agrupamiento por
+    sesión corrige que varios activos rompan el mismo día por el mismo movimiento de mercado."""
+    import statsmodels.api as sm
+    from scipy.stats import norm
+
+    fijos = pd.get_dummies(op["estrato"], drop_first=True, dtype=float)
+    x = sm.add_constant(pd.concat([op["regla_b"].astype(float).rename("b"), fijos], axis=1))
+    grupos = pd.factorize(op["sesion"])[0]
+    ajuste = sm.OLS(r.to_numpy(dtype=float), x.to_numpy()).fit(
+        cov_type="cluster", cov_kwds={"groups": grupos})
+    coef, ee = float(ajuste.params[1]), float(ajuste.bse[1])
+    return coef, float(norm.sf(coef / ee))
