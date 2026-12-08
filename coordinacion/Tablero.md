@@ -26,7 +26,8 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 - **Paso 4 cerrado** salvo detalles menores (ver auditoría §8). Tasas SEC (US$20,60 por millón en ventas) y FINRA son despreciables para G01.
 - **Paso 5:** [protocolo G01 v1](../investigacion/G01_v1.md) fijado con la etiqueta `G01-v1` antes de calcular rendimientos. Código en `probable/g01.py` y `herramientas/estudio_g01.py`.
 - **Resultado G01 v1:** [no cumple](../investigacion/G01_v1_resultados.md). Desarrollo prometía (p = 0,001), pero validación SIP dio p = 0,20 e IEX cambió de signo. El volumen no aporta información confirmada. Pista para v2: excluir la barra de 9:30 ET y ampliar a unos 10 ETF líquidos. 2025–2026 sigue intacto.
-- **Siguiente:** diseñar G01 v2 multi-ETF y el laboratorio de simulaciones paralelas.
+- **Resultado G01 v2:** [no cumple](../investigacion/G01_v2_resultados.md). Protocolo [G01 v2](../investigacion/G01_v2.md) con la etiqueta `G01-v2`: sin la vela de 9:30 ET, 10 ETF, contraste agrupado por sesión. En 9 ETF no vistos, coeficiente de B −0,009 % (p = 0,65); IEX también negativo. La familia G01 queda cerrada. **2025–2026 sigue intacto.**
+- **Siguiente:** laboratorio de simulaciones paralelas y una hipótesis de otra familia (reversión o filtros de régimen).
 
 ## Trabajo por etapas
 
@@ -80,3 +81,4 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 8 dic 2026, Lima | Claude | Paso 4 iniciado en `claude/paso4-datos`: cobertura IEX/SIP medida con la cuenta gratuita, sin guardar precios. | Completar costos, cotizaciones y BTC; protocolo G01. |
 | 8 dic 2026, Lima | Rivera | Aprueba los periodos de G01 y la idea del laboratorio de simulaciones. | Claude completa el paso 4. |
 | 8 dic 2026, Lima | Claude | Paso 5 en `claude/paso5-g01`: G01 v1 pre-registrado (etiqueta `G01-v1`) y evaluado; no cumple en validación. 60 + 12 pruebas. | Diseñar G01 v2 multi-ETF y el laboratorio. |
+| 8 dic 2026, Lima | Claude | G01 v2 en `claude/g01-v2` (etiqueta `G01-v2`): 10 ETF sin apertura; no pasa la etapa 1. Prueba final sin usar. 62 + 12 pruebas. | Laboratorio de simulaciones paralelas. |

@@ -37,3 +37,5 @@ Observaciones descriptivas, que no son confirmatorias:
 - En la apertura, el volumen alto no ayuda e incluso perjudica con IEX.
 
 **Siguiente propuesta (G01 v2):** excluir la barra de apertura y ampliar el universo a unos 10 ETF líquidos (SPY, QQQ, IWM, DIA y sectoriales) para tener muestra suficiente. Diseñar con 2016–2024 y probar una sola vez en 2025–2026, que sigue intacto. La prueba final de v1 no se usa, porque v1 ya falló en validación.
+
+**Actualización:** la propuesta se probó en [G01 v2](G01_v2.md) y [no se confirmó](G01_v2_resultados.md).
