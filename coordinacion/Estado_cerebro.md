@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 9 hipótesis (85 variantes en diseño) y 9 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 10 hipótesis (85 variantes en diseño) y 9 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
 
 Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -65,3 +65,9 @@ Probabilidad prudente de ventaja real: 20.5 %. Decisión: **descartar**. Detalle
 Usa volatilidad implicita y tasas de interes, con frecuencia mensual.
 En diseño no la superó: p = 0.206 (umbral 0.05), exceso medio +5.220 %, 6 variante(s). Mejor: VRP, R² OOS 5,2 % y t de Clark y West 1,74; la mitad de la ganancia viene de 2008-09 y 2011.
 Probabilidad prudente de ventaja real: 3.0 %. Decisión: **descartar**. Detalle en `investigacion/LAB7_resultados.md`.
+
+### LAB-8: Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos)
+
+Usa tendencia propia de 16 mercados de varias clases de activo, con frecuencia mensual.
+Todavía no tiene resultados.
+Probabilidad prudente de ventaja real: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB8.md`.
