@@ -69,8 +69,8 @@ def main() -> None:
     res_d = lab.bootstrap_max_t(dis[["estrategia", "sesion", "x"]])
     vivas = res_d[(res_d["media"] > 0) & (res_d["p_ajustado"] < 0.10)]["estrategia"].tolist()
     lineas = ["# Laboratorio · tanda 1", "",
-              "Exceso = rendimiento neto − deriva del ETF en una ventana igual. Costos "
-              "conservadores. Protocolo: investigacion/Laboratorio.md.", "",
+              ("Exceso = rendimiento neto − deriva del ETF en una ventana igual. Costos "
+              "conservadores. Protocolo: investigacion/Laboratorio.md."), "",
               f"## Diseño 2016–2021 (24 estrategias, {len(dis)} operaciones)", "",
               *tabla(res_d, dis), "",
               f"**Pasan a validación ({len(vivas)}):** {', '.join(vivas) or 'ninguna'}", ""]
