@@ -46,6 +46,16 @@ Rivera quiere que el agente corra muchas simulaciones a la vez para aprender. Pr
 3. **Cuentas demo o paper solo para medir la ejecución.** Alpaca Paper ya existe. Capital.com demo queda como opción para comparar costos de CFD, tras confirmar que acepta clientes de Perú. No se usan como fuente de datos.
 4. **Sin dinero real** hasta que una variante muestre ventaja fuera de muestra con costos incluidos y Rivera lo decida.
 
+## Periodos de G01 aprobados por Rivera (8 dic 2026)
+
+Fijados antes de mirar rendimientos. Cualquier cambio posterior crea una versión nueva de G01 y exige una prueba final nueva.
+
+| Uso | Periodo | Fuente |
+|---|---|---|
+| Diseño y potencia | 4 ene 2016 a 24 jul 2020 | SIP |
+| Desarrollo y validación | 27 jul 2020 a 31 dic 2024 | IEX y SIP por separado. Propuesta: desarrollo hasta 30 dic 2022, validación 2023–2024 |
+| Prueba final intacta | 2 ene 2025 en adelante | IEX y SIP. No se calculan rendimientos de G01 en este periodo hasta cerrar el protocolo |
+
 ## Decisiones sobre G01 todavía pendientes
 
 Leer [G01](../investigacion/G01.md) y [la revisión de Claude](Respuesta_Claude_03.md) al llegar a este estudio. El borrador original no recoge todavía todas las correcciones. El experimento es independiente del desarrollo del observatorio.
@@ -65,3 +75,4 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 8 dic 2026, Lima | Claude | Paso 0 reproducido en Windows (31 + 12). Paso 1 en rama `claude/paso1-futuro-oculto`: demo ficticia y 7 pruebas, 38 + 12 superadas, Ruff limpio. Sin red ni cuentas. | Rivera revisa la demo y decide el paso 2. |
 | 8 dic 2026, Lima | Claude | Paso 2 aprobado por Rivera. Paso 3 en `claude/paso3-reproduccion`: motor de reproducción sin red, 52 + 12 pruebas, Ruff limpio. | Rivera revisa; decidir cuenta gratuita de datos para el paso 4. |
 | 8 dic 2026, Lima | Claude | Paso 4 iniciado en `claude/paso4-datos`: cobertura IEX/SIP medida con la cuenta gratuita, sin guardar precios. | Completar costos, cotizaciones y BTC; protocolo G01. |
+| 8 dic 2026, Lima | Rivera | Aprueba los periodos de G01 y la idea del laboratorio de simulaciones. | Claude completa el paso 4. |
