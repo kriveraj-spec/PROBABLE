@@ -66,6 +66,6 @@ El piloto parte de S/0 adicionales en servicios contratados. Electricidad y cone
 
 ## 7. Cómo empezar
 
-Consultar [el tablero de trabajo](coordinacion/Tablero.md). Para la siguiente revisión basta con compartir [el encargo breve](coordinacion/Claude.md) y [G01](investigacion/G01.md). Los documentos de [archivo](archivo/) conservan las rondas anteriores. La referencia a un segundo equipo quedó descartada y el alcance actual es multimercado.
+Consultar [el tablero de trabajo](coordinacion/Tablero.md). El entorno de desarrollo está descrito en [Entorno local](coordinacion/Entorno_Local.md): `uv sync` y `uv run pytest`. Para la siguiente revisión basta con compartir [el encargo breve](coordinacion/Claude.md) y [G01](investigacion/G01.md). Los documentos de [archivo](archivo/) conservan las rondas anteriores. La referencia a un segundo equipo quedó descartada y el alcance actual es multimercado.
 
 **Estado.** No hay programa, conexión de mercado, monitoreo activo, interfaz, órdenes ni rentabilidad comprobada. Cualquier operación real o servicio comercial quedaría sujeto a una decisión posterior y a revisar costos, permisos y licencias.

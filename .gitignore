@@ -1,0 +1,60 @@
+# --- Credenciales y secretos (nunca al repositorio) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credenciales/
+**/*secret*
+**/*token*
+!**/*token*.md
+
+# --- Entornos y cachés de Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# --- Datos de mercado locales (pueden estar sujetos a licencia) ---
+datos/
+data/
+*.parquet
+*.feather
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.db
+*.h5
+*.hdf5
+# Excepción: el diario de investigación sí se versiona
+!investigacion/*.csv
+
+# --- Registros, modelos y salidas locales ---
+logs/
+*.log
+modelos/
+models/
+*.pkl
+*.joblib
+*.pt
+*.onnx
+*.gguf
+salidas/
+
+# --- Sistema y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
