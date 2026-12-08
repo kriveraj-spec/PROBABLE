@@ -15,6 +15,7 @@ import pandas as pd
 
 from probable import cerebro, contexto, escenarios
 
+VERSION = "decisor-1"
 DECISIONES = Path(__file__).resolve().parents[1] / "coordinacion" / "contexto" / "decisiones.jsonl"
 
 
@@ -29,6 +30,16 @@ class Decision:
     incertidumbre: dict
     razones: list[str] = field(default_factory=list)
     que_la_cambiaria: list[str] = field(default_factory=list)
+    # Separación pedida por Codex (Guia_cerebro_LAB12.md): qué se predice, qué se decide en la
+    # simulación y qué resultado económico respalda o no la decisión. Nunca se mezclan.
+    prediccion: str = ""
+    decision_simulada: str = ""
+    resultado_economico: str = ""
+    horizonte: str = ""
+    version: str = VERSION
+    cobertura: str = ""
+    motivo_abstencion: str = ""
+    proxima_revision: str = ""
 
 
 def _contexto(ind: pd.DataFrame, reg: pd.DataFrame, t: pd.Period) -> dict:
@@ -98,13 +109,43 @@ def operar(registro: cerebro.Registro, t: pd.Period) -> Decision:
         que_la_cambiaria=["Una hipótesis que pase validación y prueba final pre-registradas"])
 
 
+def _separar(d: Decision, h: cerebro.Hipotesis | None = None) -> Decision:
+    """Rellena predicción, decisión simulada y resultado económico sin mezclarlos."""
+    siguiente = pd.Period(d.datos_hasta, "M") + 1
+    d.proxima_revision = (f"al cierre de {siguiente} o cuando cambie el registro" if siguiente < pd.Period("2025-01", "M")
+                          else "con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), "
+                               "o cuando cambie el registro")
+    if h is None and d.asunto.startswith("Riesgo"):
+        d.prediccion = (f"Distribución del exceso del próximo mes: intervalo 5–95 % de {d.incertidumbre['p5 %']} % "
+                        f"a {d.incertidumbre['p95 %']} %; P(caída > 5 %) {d.incertidumbre['P(caída) %']} %. "
+                        "No predice dirección.")
+        d.decision_simulada = d.decision
+        d.resultado_economico = "No aplica: es una medida de riesgo, no una estrategia con P&L."
+        d.horizonte, d.cobertura = "1 mes", "mercado de EE. UU. (French), 1927–2024; intervalo validado al 91 % en 1970–2024"
+    elif h is None:
+        d.prediccion = "Ninguna señal propia tiene predicción validada."
+        d.decision_simulada = d.decision
+        d.resultado_economico = "Sin P&L: no hay posiciones simuladas abiertas."
+        d.horizonte, d.cobertura = "todas las hipótesis", f"{d.contexto['hipótesis registradas']} hipótesis registradas"
+        d.motivo_abstencion = "sin ventaja demostrada" if d.decision == "no operar" else ""
+    else:
+        ult = list(h.fases.values())[-1] if h.fases else None
+        d.prediccion = f"t de la última fase {ult.t[0]:.2f}" if ult and ult.t else "sin evaluación"
+        d.decision_simulada = "ninguna posición: el agente de riesgo la veta" if d.decision != "vigilar en simulación"             else "posiciones solo en simulación, vigiladas"
+        d.resultado_economico = (f"exceso medio a igual riesgo frente al mercado: {ult.exceso:.5f} por periodo "
+                                 f"(p = {ult.p:.3g})") if ult else "sin resultado"
+        d.horizonte, d.cobertura = h.frecuencia, h.informacion
+        d.motivo_abstencion = "" if d.decision == "vigilar en simulación" else f"estado {h.estado}"
+    return d
+
+
 def decidir(registro: cerebro.Registro | None = None, ind: pd.DataFrame | None = None) -> list[Decision]:
     registro = registro or cerebro.Registro.cargar()
     ind = contexto.indicadores() if ind is None else ind
     reg = contexto.regimenes(ind)
     t = reg["regimen"].dropna().index[-1]
-    return [operar(registro, t), riesgo_de_mercado(ind, reg, t),
-            *[hipotesis(h, t) for h in registro.hipotesis.values()]]
+    return [_separar(operar(registro, t)), _separar(riesgo_de_mercado(ind, reg, t)),
+            *[_separar(hipotesis(h, t), h) for h in registro.hipotesis.values()]]
 
 
 def guardar(decisiones: list[Decision], ruta: Path = DECISIONES) -> int:
@@ -129,7 +170,12 @@ def explicar(decisiones: list[Decision]) -> str:
               ("Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, con qué contexto y evidencia, "
               "con qué probabilidad e incertidumbre, por qué, y qué la cambiaría. Historial completo en `decisiones.jsonl`."), ""]
     for d in decisiones:
-        lineas += [f"## {d.asunto}", "", f"**Decisión: {d.decision}.**", ""]
+        lineas += [f"## {d.asunto}", "", f"**Decisión: {d.decision}.**", "",
+                   f"- Predicción: {d.prediccion}", f"- Decisión simulada: {d.decision_simulada}",
+                   f"- Resultado económico: {d.resultado_economico}",
+                   f"- Horizonte: {d.horizonte}. Cobertura: {d.cobertura}. Versión: {d.version}."
+                   + (f" Motivo de abstención: {d.motivo_abstencion}." if d.motivo_abstencion else "")
+                   + f" Próxima revisión: {d.proxima_revision}.", ""]
         lineas += [f"- {r}" for r in d.razones]
         if d.incertidumbre:
             lineas.append("- Incertidumbre: " + "; ".join(f"{k} {v}" for k, v in d.incertidumbre.items()) + ".")
