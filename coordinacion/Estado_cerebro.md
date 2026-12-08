@@ -104,3 +104,9 @@ Estimación interna de ventaja: 2.4 %. Decisión: **descartar**. Detalle en `inv
 Usa tendencia diaria de 65 mercados (rejilla de 198 reglas), con frecuencia diaria.
 En diseño no la superó: p = 0.563 (umbral 0.05), exceso medio +0.010 %, 198 variante(s). 1995-2009: ninguna de 198 reglas supera al mercado (mejor t 0,96); la tendencia tiene correlación -0,3 con el mercado.
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB13_resultados.md`.
+
+### LAB-14: Tendencia lenta de 65 mercados como complemento del mercado de EE. UU.
+
+Usa mercado de EE. UU. más tendencia lenta de 65 mercados, con frecuencia diaria con rebalanceo mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB14.md`.
