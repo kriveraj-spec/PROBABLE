@@ -92,3 +92,9 @@ Estimación interna de ventaja: 0.2 %. Decisión: **descartar**. Detalle en `inv
 Usa secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting), con frecuencia diaria.
 En diseño no la superó: p = 0.11 (umbral 0.05), exceso medio +0.030 %, 8 variante(s). 1995-2009: ninguna supera al mercado; mejor GBM a 5 días (t 2,0; p ajustado 0,11); acierto 51-54 %.
 Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB11_resultados.md`.
+
+### LAB-12: Réplica fuera de muestra (2010-2024) del mejor lector de LAB-11: GBM a 5 días, sin cambios
+
+Usa secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting), con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB12.md`.
