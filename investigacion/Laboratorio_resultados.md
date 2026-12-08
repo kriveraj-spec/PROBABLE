@@ -1,6 +1,6 @@
 # Laboratorio · tanda 1 · resultados y dictamen
 
-Protocolo: [Laboratorio](Laboratorio.md), congelado con la etiqueta `LAB-1` antes de simular. 28.729 operaciones en diseño (2016–2021) y 15.426 en validación (2022–2024), en 10 ETF, con costos conservadores. Reproducir con `uv run python -m herramientas.laboratorio` (unos 2,5 minutos, un proceso por ETF).
+Protocolo: [Laboratorio](Laboratorio.md), congelado con la etiqueta `LAB-1` antes de simular. 28.729 operaciones en diseño (2016–2021) y 15.096 en validación (2022–2024), en 10 ETF, con costos conservadores. Reproducir con `uv run python -m herramientas.laboratorio` (unos 2,5 minutos, un proceso por ETF).
 
 ## Dictamen (Claude, 8 dic 2026)
 
