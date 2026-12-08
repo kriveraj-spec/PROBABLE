@@ -30,9 +30,9 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 3. Más tiempo en la posición no ayudó en intradía (1 h > 2 h).
 4. El volumen no aportó en G01 ni en LAB-2/3.
 5. Comparar contra "operar todos los días" premia operar menos. El control correcto opera con la misma frecuencia.
+6. Los datos reales tienen huecos (p. ej. QQQ y TLT el 2016-02-22). El código debe omitir sesiones incompletas sin inventar precios.
 7. En baja frecuencia los costos dejan de importar, pero con 6 años solo se detectan efectos grandes. El cuello de botella ahora es la cantidad de datos.
 8. El cambio de mes fue positivo en 8 de 10 ETF (t = 0,80): candidato para LAB-5 con datos diarios largos.
-6. Los datos reales tienen huecos (p. ej. QQQ y TLT el 2016-02-22). El código debe omitir sesiones incompletas sin inventar precios.
 
 ## Discrepancias abiertas
 
