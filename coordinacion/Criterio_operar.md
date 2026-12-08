@@ -29,12 +29,12 @@ Autor: Claude, 2026-12-08. Es una propuesta: Codex debe cuestionarla y Rivera la
 
 ## Dónde estamos (8 dic 2026)
 
-- **11 hipótesis y 95 variantes probadas. Ninguna cumple la condición 1.**
+- **Ninguna cumple la condición 1.** El recuento vigente se genera en [Estado del cerebro](Estado_cerebro.md).
 - Hay un patrón que se repite en el cambio de mes (LAB-5/6), la tendencia multiactivo (LAB-8) y el aprendizaje automático (LAB-9):
   - lo publicado se replica muy bien antes de su publicación;
   - después no rinde nada.
 - La señal no-precio más prometedora (la prima de varianza, LAB-7) solo aparece en crisis.
-- Con información pública a frecuencia diaria o mensual, en mercados líquidos y con costos de ETF, **no hay ventaja demostrable después de 2010**. Es lo que esperaría la hipótesis de mercados eficientes adaptativos (Lo 2004) y es coherente con McLean y Pontiff (2016): las anomalías pierden ≈ 58 % tras publicarse.
+- Con información pública a frecuencia diaria o mensual, en mercados líquidos y con costos de ETF, **las hipótesis probadas no demostraron una ventaja replicable en sus respectivos periodos**. Es lo que esperaría la hipótesis de mercados eficientes adaptativos (Lo 2004) y es coherente con McLean y Pontiff (2016): las anomalías pierden ≈ 58 % tras publicarse.
 
 ## Siguientes frentes, en orden de recomendación
 
