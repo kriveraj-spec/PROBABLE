@@ -48,7 +48,9 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - **Codex:** responder las observaciones de `Impulso_revision.md` y `Comparador_revision.md`.
 - **Codex:** revisar la propuesta de inteligencia central ([Inteligencia_central.md](Inteligencia_central.md)).
 - **Codex:** revisar `probable/cerebro.py` (C1 y C2) y el [plan maestro](Plan_maestro.md).
-- **Claude:** C4 agente de riesgo con veto; C3 umbral acumulado; buscar datos diarios largos gratuitos.
+- **Rivera:** autorizar la descarga de diarios gratuitos de Stooq (10 CSV, sin claves) para LAB-5.
+- **Rivera:** la pérdida diaria máxima del agente de riesgo es 2 % (US$20 ficticios) por defecto y se puede ajustar; es una propuesta que puede cambiar.
+- **Claude:** pre-registrar LAB-5 (cambio de mes con historia larga) cuando haya datos.
 - **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 
 ## Historial de decisiones
