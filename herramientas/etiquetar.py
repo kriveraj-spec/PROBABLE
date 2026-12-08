@@ -8,6 +8,7 @@ propuesta y apunta al commit actual; el protocolo debe estar ya confirmado."""
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import subprocess
@@ -38,6 +39,11 @@ def objeciones_sin_responder(texto: str, objeciones: list[str]) -> list[str]:
 def comprobar(texto: str, registro: Registro) -> tuple[Propuesta, list[str], list[str]]:
     """Devuelve la propuesta, todas las objeciones de C7 y las que impiden etiquetar."""
     p = leer_propuesta(texto)
+    h = registro.hipotesis.get(p.id)
+    if h is not None and not h.fases and h.etiqueta == p.id:
+        # Recién dada de alta en el cerebro para este mismo pre-registro: se revisa como propuesta.
+        registro = copy.deepcopy(registro)
+        del registro.hipotesis[p.id]
     obj = revisar(p, registro)
     # Un id repetido nunca se acepta con adenda: una variación necesita un id nuevo.
     duras = [o for o in obj if o.startswith("el id ya existe")]

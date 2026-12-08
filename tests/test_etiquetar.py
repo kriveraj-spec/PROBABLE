@@ -36,3 +36,10 @@ def test_id_repetido_nunca_pasa():
     r.agregar(Hipotesis("X-1", "t", "f", "otra", "diaria", "", ""))
     _, _obj, pend = comprobar(protocolo(BASE, "\n## Adenda C7\n\nel id ya existe: una variación necesita un id nuevo"), r)
     assert any(o.startswith("el id ya existe") for o in pend)
+
+
+def test_alta_propia_sin_resultados_no_cuenta_como_repetida():
+    r = Registro()
+    r.agregar(Hipotesis("X-1", "t", "f", "info nueva", "diaria", "X-1", "doc"))
+    _, obj, pend = comprobar(protocolo(BASE), r)
+    assert obj == [] and pend == []
