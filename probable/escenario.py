@@ -43,3 +43,18 @@ def eventos() -> list[dict]:
     ev.append(_cot("q4", _h(20, 41, 2), _h(20, 41, 2), "101.05", "101.09"))  # salida tardía
     ev.append(_evento("f1", "fin_sesion", _h(21, 0)))  # 16:00 Lima
     return ev
+
+
+def registro_demo():
+    """Registro del cerebro SOLO para el escenario ficticio: una hipótesis 'G01-demo' con evidencia
+    inventada que pasa las tres fases, para poder mostrar y probar el flujo de entrada del motor.
+    No sale de las pruebas ni de la demostración; el motor real carga el registro del repositorio,
+    donde G01 está descartada y toda entrada queda vetada."""
+    from probable.cerebro import Evidencia, Hipotesis, Registro
+
+    r = Registro([Hipotesis("G01-demo", "Escenario ficticio de demostración", "demo", "ficticia",
+                            "intradía", "demo", "")])
+    e = Evidencia(p=1e-6, exceso=0.001, t=[6.0], ncp=3.0, nota="evidencia inventada (demostración)")
+    for fase in ("diseno", "validacion", "prueba_final"):
+        r.registrar("G01-demo", fase, e)
+    return r
