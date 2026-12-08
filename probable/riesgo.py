@@ -57,12 +57,17 @@ def revisar(p: Propuesta, c: Contexto, registro: Registro,
         m.append(f"hipótesis {p.hipotesis} no registrada en el cerebro")
     elif decision(h) != "vigilar en simulación":
         m.append(f"hipótesis {p.hipotesis} sin ventaja demostrada (decisión: {decision(h)})")
-    if c.ahora - p.hora_senal > par.caducidad_senal:
-        m.append("señal caducada")
-    if p.hora_senal > c.ahora or p.hora_cotizacion > c.ahora:
-        m.append("marca de tiempo en el futuro")
-    if c.ahora - p.hora_cotizacion > par.tolerancia_cotizacion:
-        m.append("cotización atrasada")
+    if any(t.utcoffset() is None for t in (p.hora_senal, p.hora_cotizacion, c.ahora)):
+        m.append("hora sin zona horaria")
+    else:
+        if c.ahora - p.hora_senal >= par.caducidad_senal:
+            m.append("señal caducada")
+        if p.hora_senal > c.ahora or p.hora_cotizacion > c.ahora:
+            m.append("marca de tiempo en el futuro")
+        if p.hora_cotizacion <= p.hora_senal:
+            m.append("la cotización debe ser posterior a la señal")
+        if c.ahora - p.hora_cotizacion > par.tolerancia_cotizacion:
+            m.append("cotización atrasada")
     if not c.sesion_abierta:
         m.append("sesión cerrada")
     if c.desconectado:
@@ -71,10 +76,20 @@ def revisar(p: Propuesta, c: Contexto, registro: Registro,
         m.append("conciliación pendiente")
     if c.posiciones_abiertas >= par.max_posiciones:
         m.append("límite de posiciones abiertas alcanzado")
+    if not all(isinstance(x, Decimal) and x.is_finite() for x in
+               (p.precio, p.cantidad, c.capital, c.perdida_del_dia, perdida_diaria_max,
+                par.fraccion_max_posicion, par.comision_por_operacion)):
+        return Dictamen(False, [*m, "importes o límites no válidos"])
+    if (c.capital <= 0 or c.perdida_del_dia < 0 or c.posiciones_abiertas < 0
+            or not 0 < perdida_diaria_max <= 1 or not 0 < par.fraccion_max_posicion <= 1
+            or par.comision_por_operacion < 0):
+        m.append("contexto o límites no válidos")
     if p.precio <= 0 or p.cantidad <= 0:
         m.append("precio o cantidad no válidos")
     elif p.precio * p.cantidad > par.fraccion_max_posicion * c.capital:
         m.append("tamaño mayor que el máximo por posición")
+    elif p.precio * p.cantidad + par.comision_por_operacion > c.capital:
+        m.append("efectivo insuficiente para cubrir la comisión")
     if c.perdida_del_dia >= perdida_diaria_max * c.capital:
         m.append("pérdida diaria máxima alcanzada")
     return Dictamen(not m, m)

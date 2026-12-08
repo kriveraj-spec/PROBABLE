@@ -4,7 +4,7 @@
 Requiere haber corrido antes `herramientas.impulso --datos datos --activo X` para los 10 ETF.
 Añade lo que Codex dejó pendiente: contraste conjunto de las 36 variantes con el Reality Check
 de LAB-1 (bootstrap por sesiones), análisis de costos y paso por el comparador de carteras.
-Solo diseño 2016–2021. Escribe salidas/impulso_revision.md.
+Solo diseño 2016–2021. Escribe salidas/impulso_contraste.md.
 """
 
 import sys
@@ -17,6 +17,7 @@ import pandas as pd
 from probable import adaptador_comparador as ad
 from probable import laboratorio as lab
 from probable.comparador import comparar
+from probable.control_mensual import control_mensual
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 SIMBOLOS = ["SPY", "QQQ", "IWM", "DIA", "XLF", "XLK", "XLE", "XLV", "TLT", "GLD"]
@@ -27,9 +28,10 @@ FIN_DISENO = date(2021, 12, 31)
 def cargar() -> pd.DataFrame:
     s = pd.concat([pd.read_parquet(f"salidas/impulso/diseno/{a}/sesiones.parquet")
                    for a in SIMBOLOS], ignore_index=True)
-    assert s["sesion"].max() <= FIN_DISENO, "LAB-2/3 solo en diseño"
+    if not s["sesion"].between(date(2016, 1, 4), FIN_DISENO).all():
+        raise ValueError("LAB-2/3 solo en diseño")
     deriva = s.groupby(["activo", "estrategia"])["referencia"].transform("mean")
-    s["x"] = s["r"] - deriva  # mismo exceso que LAB-1: neto menos deriva de la ventana
+    s["x"] = s["r"] - deriva  # diferencia frente a la ventana neta
     return s
 
 
@@ -52,6 +54,7 @@ def precios_ejecucion(ops: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     s = cargar()
+    mensual = control_mensual(s, capital=float(CAPITAL))
     ops = s[s["operar"]].copy()
     rc = lab.bootstrap_max_t(ops[["estrategia", "sesion", "x"]]).set_index("estrategia")
 
@@ -113,7 +116,11 @@ def main() -> None:
     for est, n, na, nb, dif, sin, dia, cai in sorted(comp, key=lambda x: x[4], reverse=True):
         lineas.append(f"| {est} | {n} | {na:,.0f} | {nb:,.0f} | {dif:,.0f} | {sin:,.0f} | "
                       f"{dia} | {cai:,.0f} |")
-    with open("salidas/impulso_revision.md", "w", encoding="utf-8") as f:
+    lineas += ["", "## Control de frecuencia mensual en dólares simulados", "",
+               ("Mil permutaciones conjuntas por mes y cobertura con semilla 20261208. "
+               "P05 y P95 son percentiles del control. El contraste oficial se conserva arriba."),
+               "", "```", mensual.round(2).to_string(index=False), "```"]
+    with open("salidas/impulso_contraste.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lineas) + "\n")
     print("\n".join(lineas))
 

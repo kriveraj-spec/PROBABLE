@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import tempfile
 from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
@@ -38,8 +40,10 @@ class Vigilancia:
     beta: float = 0.20
 
     def __post_init__(self) -> None:
-        if self.delta <= 0 or self.sigma <= 0:
-            raise ValueError("delta y sigma deben ser positivos")
+        if not all(math.isfinite(x) and x > 0 for x in (self.delta, self.sigma, self.alfa, self.beta)):
+            raise ValueError("parámetros no positivos o no finitos")
+        if self.alfa + self.beta >= 1:
+            raise ValueError("alfa y beta deben sumar menos que uno")
         self.observaciones: list[Observacion] = []
 
     @property
@@ -53,6 +57,9 @@ class Vigilancia:
     def agregar(self, o: Observacion) -> list[str]:
         """Registra una observación y devuelve las alertas que genera."""
         alertas = []
+        if (o.fecha_fin < o.fecha_inicio or not math.isfinite(o.x)
+                or not 0 <= o.completos <= o.esperados or o.esperados <= 0):
+            raise ValueError("observación con fechas, cobertura o rendimiento inválidos")
         if o.fecha_inicio < INICIO_VIGILANCIA:
             raise ValueError("observación dentro del bloque sellado o del pasado: no cuenta")
         if any(p.fecha_inicio == o.fecha_inicio for p in self.observaciones):
@@ -92,8 +99,19 @@ class Vigilancia:
 
     def guardar(self, ruta: Path) -> None:
         ruta.parent.mkdir(parents=True, exist_ok=True)
-        ruta.write_text("".join(json.dumps(asdict(o), default=str) + "\n" for o in self.observaciones),
-                        encoding="utf-8")
+        temporal = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=ruta.parent,
+                                             delete=False) as f:
+                temporal = Path(f.name)
+                for o in self.observaciones:
+                    f.write(json.dumps(asdict(o), default=str, allow_nan=False) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            temporal.replace(ruta)
+        finally:
+            if temporal is not None:
+                temporal.unlink(missing_ok=True)
 
     def cargar(self, ruta: Path) -> None:
         if not ruta.exists():
@@ -102,6 +120,8 @@ class Vigilancia:
             d = json.loads(linea)
             d["fecha_inicio"] = date.fromisoformat(d["fecha_inicio"])
             d["fecha_fin"] = date.fromisoformat(d["fecha_fin"])
+            if d["completos"] != d["esperados"]:
+                raise ValueError("observación incompleta en la bitácora")
             self.agregar(Observacion(**d))
 
 

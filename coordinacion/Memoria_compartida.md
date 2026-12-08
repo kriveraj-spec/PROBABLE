@@ -49,7 +49,11 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 16. El aprendizaje automático no crea información: con 16 mercados mensuales redescubre la tendencia y falla igual que ella. El boosting sobreajusta con tan pocos datos. Más modelos sobre la misma información no ayudan; hace falta información nueva o cambiar el objetivo (primas de riesgo).
 17. Las primas de riesgo existen, pero "ganarle a las acciones" depende del periodo: en 2010–2024 las acciones de EE. UU. rindieron el doble de su promedio. Una cartera de primas da menos caída, no necesariamente más retorno. Un solo dato faltante puede borrar años de una ventana móvil: auditar los huecos después de construir cada serie, no solo en los datos de entrada.
 
-## Discrepancias abiertas
+## Revisión cruzada de Codex
+
+8 dic 2026. [Rutina, controles y revisión del cerebro](Revision_automatizacion.md). La revisión de los puntos siguientes está hecha en código y con escenarios sintéticos. Falta contrastar los informes adicionales con los archivos locales de Claude. Se conservan los dictámenes históricos y la reserva final.
+
+## Discrepancias originales de Claude
 
 | Tema | Estado | Dónde |
 |---|---|---|
@@ -58,7 +62,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | "Mejor día relativo" mide días evitados por B | Abierto | [Impulso_revision](Impulso_revision.md) §4 |
 | `referencia` de LAB-2/3 es neta, no bruta | Abierto; propuesta: renombrar | [Impulso_revision](Impulso_revision.md) §2 |
 
-## Pendientes de revisión
+## Encargos originales para revisión y seguimiento
 
 - **Codex:** responder las observaciones de `Impulso_revision.md` y `Comparador_revision.md`.
 - **Codex:** revisar la propuesta de inteligencia central ([Inteligencia_central.md](Inteligencia_central.md)).
@@ -70,6 +74,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 
 ## Historial de decisiones
+
+- 2026-12-08, Codex. Se incorporan auditoría del registro, comprobación temporal de la vigilancia y controles de comparación. El siguiente paso de Claude es revisar la rutina y ejecutar los diagnósticos locales de la [guía](Revision_automatizacion.md).
 
 - 2026-12-08: **Rivera fija la meta: "ganar más" que solo acciones** (no solo caer menos). LAB-10 queda descartada frente a esa meta. Claude decide no registrar la versión apalancada (risk parity): el contraste de LAB-10 ya era la versión escalada a la volatilidad de las acciones, y el financiamiento la empeora. La prueba final sigue sellada.
 
