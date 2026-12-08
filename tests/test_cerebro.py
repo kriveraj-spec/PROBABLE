@@ -79,3 +79,23 @@ def test_registro_del_repositorio_es_coherente():
     r = Registro.cargar()
     assert r.veredicto() == "sin ventaja demostrada"
     assert all(decision(h) == "descartar" for h in r.hipotesis.values())
+
+
+def test_umbral_de_prueba_final_se_endurece_y_suma_alfa():
+    import math
+
+    from probable.cerebro import ALFA, umbral_final
+    assert umbral_final(1) > umbral_final(2) > umbral_final(3)
+    assert sum(umbral_final(k) for k in range(1, 200000)) < ALFA
+    assert math.isclose(umbral_final(1), ALFA * 6 / math.pi ** 2)
+
+
+def test_segunda_hipotesis_en_prueba_final_necesita_p_menor():
+    r = Registro([_h("A", "A"), _h("B", "B")])
+    for i in ("A", "B"):
+        r.registrar(i, "diseno", BIEN)
+        r.registrar(i, "validacion", BIEN)
+    r.registrar("A", "prueba_final", Evidencia(p=0.02, exceso=0.001))
+    r.registrar("B", "prueba_final", Evidencia(p=0.02, exceso=0.001))
+    assert r.hipotesis["A"].estado == "validada"
+    assert r.hipotesis["B"].estado == "descartada_prueba_final"

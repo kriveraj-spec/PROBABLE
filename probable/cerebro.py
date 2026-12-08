@@ -10,13 +10,18 @@ Bayarri y Berger (2001), 1 / (−e·p·ln p), que sobreestima la evidencia y por
 Superar el diseño no suma nada: es la muestra con la que se eligió la hipótesis y está
 contaminada por la búsqueda. Una fase fallida, en cualquier periodo, aporta
 (1 − potencia) / (1 − α). El veredicto global es "sin ventaja demostrada" mientras
-ninguna hipótesis haya superado la prueba final."""
+ninguna hipótesis haya superado la prueba final.
+
+C3, presupuesto de hipótesis: la prueba final (desde 2025) es un único conjunto de datos que
+comparten todas las hipótesis que lleguen a ella. La k-ésima que la abra debe superar
+α_k = α·6/(π²·k²), una secuencia de gasto de α cuya suma total es α. Así el riesgo de
+declarar por azar alguna ventaja en toda la historia del proyecto queda acotado en el 5 %."""
 
 from __future__ import annotations
 
 import json
 import math
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 FASES = ("diseno", "validacion", "prueba_final")
@@ -32,9 +37,15 @@ class Evidencia:
     variantes: int = 1
     potencia: float = 0.5  # probabilidad declarada de detectar el efecto si existiera
     nota: str = ""
+    umbral: float = ALFA  # lo fija el registro; en la prueba final depende del orden
 
     def supera(self) -> bool:
-        return self.p < ALFA and self.exceso > 0
+        return self.p < self.umbral and self.exceso > 0
+
+
+def umbral_final(k: int) -> float:
+    """Umbral de la k-ésima hipótesis (k ≥ 1) que abre la prueba final."""
+    return ALFA * 6 / (math.pi ** 2 * k ** 2)
 
 
 @dataclass
@@ -111,7 +122,14 @@ class Registro:
         previas = FASES[: FASES.index(fase)]
         if any(f not in h.fases or not h.fases[f].supera() for f in previas):
             raise ValueError(f"{id_}: no se puede abrir {fase} sin superar {', '.join(previas)}")
-        h.fases[fase] = e
+        umbral = umbral_final(self.abiertas_en_final() + 1) if fase == "prueba_final" else ALFA
+        h.fases[fase] = replace(e, umbral=umbral)
+
+    def abiertas_en_final(self) -> int:
+        return sum("prueba_final" in h.fases for h in self.hipotesis.values())
+
+    def umbral_siguiente_final(self) -> float:
+        return umbral_final(self.abiertas_en_final() + 1)
 
     def variantes_totales(self) -> int:
         return sum(e.variantes for h in self.hipotesis.values() for f, e in h.fases.items() if f == "diseno")
