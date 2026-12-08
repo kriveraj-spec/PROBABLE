@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 14 hipótesis (107 variantes en diseño) y 14 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 15 hipótesis (305 variantes en diseño) y 15 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -102,5 +102,5 @@ Estimación interna de ventaja: 2.4 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-13: Fábrica de tendencias: 198 reglas (momentum, cruces, rupturas) en 65 mercados diarios contra el mercado
 
 Usa tendencia diaria de 65 mercados (rejilla de 198 reglas), con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB13.md`.
+En diseño no la superó: p = 0.563 (umbral 0.05), exceso medio +0.010 %, 198 variante(s). 1995-2009: ninguna de 198 reglas supera al mercado (mejor t 0,96); la tendencia tiene correlación -0,3 con el mercado.
+Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB13_resultados.md`.
