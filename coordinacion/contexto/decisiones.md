@@ -9,7 +9,7 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 15; variantes probadas 305.
+- Contexto: hipótesis registradas 16; variantes probadas 306.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
@@ -186,4 +186,15 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Probabilidad prudente de ventaja real tras costos: 4.2 % (previa escéptica 5 %).
 - Incertidumbre: fases completadas 1.
 - Contexto: familia tendencia; información tendencia diaria de 65 mercados (rejilla de 198 reglas); frecuencia diaria.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-14: Tendencia lenta de 65 mercados como complemento del mercado de EE. UU.
+
+**Decisión: descartar.**
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.056 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.7 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia tendencia; información mercado de EE. UU. más tendencia lenta de 65 mercados; frecuencia diaria con rebalanceo mensual.
 - Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.

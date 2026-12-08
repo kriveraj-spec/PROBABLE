@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 15 hipótesis (305 variantes en diseño) y 15 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 16 hipótesis (306 variantes en diseño) y 16 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -104,3 +104,9 @@ Estimación interna de ventaja: 2.4 %. Decisión: **descartar**. Detalle en `inv
 Usa tendencia diaria de 65 mercados (rejilla de 198 reglas), con frecuencia diaria.
 En diseño no la superó: p = 0.563 (umbral 0.05), exceso medio +0.010 %, 198 variante(s). 1995-2009: ninguna de 198 reglas supera al mercado (mejor t 0,96); la tendencia tiene correlación -0,3 con el mercado.
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB13_resultados.md`.
+
+### LAB-14: Tendencia lenta de 65 mercados como complemento del mercado de EE. UU.
+
+Usa mercado de EE. UU. más tendencia lenta de 65 mercados, con frecuencia diaria con rebalanceo mensual.
+En diseño no la superó: p = 0.056 (umbral 0.05), exceso medio +0.012 %, 1 variante(s). 1995-2009: Sharpe 0,70 frente a 0,32 del mercado, p 0,056; validación no abierta.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB14_resultados.md`.
