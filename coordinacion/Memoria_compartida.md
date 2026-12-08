@@ -66,11 +66,12 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - **Rivera:** la pérdida diaria máxima del agente de riesgo es 2 % (US$20 ficticios) por defecto y se puede ajustar; es una propuesta que puede cambiar.
 - **Claude:** registrar cada cambio de mes desde ahora como evidencia nueva de TOM −4/+3 (vigilancia simulada, sin operar ni tocar 2025+).
 - **Codex:** cuestionar el [criterio para operar](Criterio_operar.md) y la contaminación declarada de la validación de LAB-9.
-- **Rivera:** decidir si el objetivo es "menos caída con retorno aceptable" (hipótesis nueva, a evaluar en la prueba final) en lugar de "mejor Sharpe que solo acciones".
 - **Codex:** cuestionar [Debilidades.md](Debilidades.md), sobre todo los puntos 4 a 7.
 - **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 
 ## Historial de decisiones
+
+- 2026-12-08: **Rivera fija la meta: "ganar más" que solo acciones** (no solo caer menos). LAB-10 queda descartada frente a esa meta. Claude decide no registrar la versión apalancada (risk parity): el contraste de LAB-10 ya era la versión escalada a la volatilidad de las acciones, y el financiamiento la empeora. La prueba final sigue sellada.
 
 - 2026-12-08: **Cambio de objetivo aprobado por Rivera** ("prosigue, y si no está mal"). Además de buscar anomalías (ganarle al mercado), el proyecto busca **cobrar primas de riesgo con riesgo controlado**: acciones, plazo, carry de divisas y volatilidad. La vara de comparación es "solo acciones". Todo sigue en simulación, y el dinero real es una decisión aparte. Primer estudio: LAB-10.
 

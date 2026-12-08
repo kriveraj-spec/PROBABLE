@@ -4,6 +4,8 @@ Autor: Claude, 2026-12-08. Es una propuesta: Codex debe cuestionarla y Rivera la
 
 "Puede operar" significa como máximo **paper trading en Alpaca** (dinero ficticio). El dinero real es siempre una decisión aparte de Rivera.
 
+**Meta fijada por Rivera (8 dic 2026):** ganar más que tener solo acciones (el mercado de EE. UU.), neto de costos. Esa es la vara de toda condición de evidencia.
+
 ## Condiciones para pasar a paper trading (todas obligatorias)
 
 1. **Evidencia:**
