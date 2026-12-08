@@ -85,12 +85,13 @@ NOMBRES_RASGOS = ["mom_1", "mom_5", "mom_20", "mom_60", "log_vol", "vol_20_60", 
                   *[f"es_{c}" for c in CLASES]]
 
 
-def muestras(r: pd.DataFrame, clase: dict[str, str], ventana: int = VENTANA) -> Muestras:
+def muestras(r: pd.DataFrame, clase: dict[str, str], ventana: int = VENTANA,
+             horizontes: tuple[int, ...] = HORIZONTES) -> Muestras:
     """Una muestra por activo y día con ventana completa. Todo lo de entrada usa días ≤ t."""
     sec, ras, fechas, activos, sig = [], [], [], [], []
-    et = {h: [] for h in HORIZONTES}
-    fu = {h: [] for h in HORIZONTES}
-    fin = {h: [] for h in HORIZONTES}
+    et = {h: [] for h in horizontes}
+    fu = {h: [] for h in horizontes}
+    fin = {h: [] for h in horizontes}
     for a in r.columns:
         # Cada activo en su propio calendario: en el panel unido, un feriado de otro mercado
         # aparece como hueco y anulaba todas las ventanas de 60 días que lo contenían.
@@ -98,7 +99,7 @@ def muestras(r: pd.DataFrame, clase: dict[str, str], ventana: int = VENTANA) -> 
         x = serie.to_numpy(dtype=float)
         dias = serie.index.to_numpy()
         n = len(x)
-        if n <= ventana + max(HORIZONTES):
+        if n <= ventana + max(horizontes):
             continue
         idx = np.arange(ventana - 1, n)  # día de decisión t: la ventana termina en t
         w = np.lib.stride_tricks.sliding_window_view(x, ventana)
@@ -117,7 +118,7 @@ def muestras(r: pd.DataFrame, clase: dict[str, str], ventana: int = VENTANA) -> 
         filas = np.column_stack([mom[1] / s, mom[5] / (s * np.sqrt(5)), mom[20] / (s * np.sqrt(20)),
                                  mom[60] / (s * np.sqrt(60)), np.log(s * np.sqrt(252)), s20 / s, rango,
                                  *[np.full(len(s), float(clase[a] == c)) for c in CLASES]])
-        for h in HORIZONTES:
+        for h in horizontes:
             futuro = np.full(len(idx), np.nan)
             final = np.full(len(idx), np.datetime64("NaT", "ns"))
             valido = idx + h < n
