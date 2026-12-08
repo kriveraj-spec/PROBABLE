@@ -37,6 +37,15 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 | 5 | Cerrar G01 antes de mirar rendimientos | Protocolo fechado, mercados separados, corte cronológico, controles, costos y criterio de incertidumbre. Luego evaluar fuera de muestra. |
 | 6 | Evaluar vigilancia en tiempo real y memoria | Solo tras validar las fases previas. Medir latencia, falsas alarmas, incidentes, recuperación y degradación con IA desconectada. |
 
+## Varias simulaciones para entrenar (idea de Rivera, 8 dic 2026)
+
+Rivera quiere que el agente corra muchas simulaciones a la vez para aprender. Propuesta de Claude, para después del paso 5:
+
+1. **Laboratorio local de estrategias.** El mismo motor del paso 3 corre en paralelo varias variantes (umbrales, plazos, activos), cada una con su propia bitácora y cartera ficticia. Funciona con históricos grabados y en vivo con IEX, siempre con las mismas reglas contra el uso del futuro. No necesita otro bróker.
+2. **Registro de cada variante probada**, también las que fracasan. Con muchas variantes alguna gana por azar, así que se corrige por comparaciones múltiples (por ejemplo, Deflated Sharpe o White Reality Check) y se evalúa con fechas posteriores intactas. Ninguna variante se promueve sin revisión de Rivera.
+3. **Cuentas demo o paper solo para medir la ejecución.** Alpaca Paper ya existe. Capital.com demo queda como opción para comparar costos de CFD, tras confirmar que acepta clientes de Perú. No se usan como fuente de datos.
+4. **Sin dinero real** hasta que una variante muestre ventaja fuera de muestra con costos incluidos y Rivera lo decida.
+
 ## Decisiones sobre G01 todavía pendientes
 
 Leer [G01](../investigacion/G01.md) y [la revisión de Claude](Respuesta_Claude_03.md) al llegar a este estudio. El borrador original no recoge todavía todas las correcciones. El experimento es independiente del desarrollo del observatorio.
