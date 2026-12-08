@@ -18,11 +18,18 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - name: Instalar Python y dependencias exactas
         run: uv sync --locked
+      - name: Proteger los resultados de fases anteriores
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: uv run --locked python -m herramientas.auditar_registro --base "$BASE_SHA"
       - name: Estilo (Ruff)
         run: uv run --locked ruff check .
       - name: Pruebas
