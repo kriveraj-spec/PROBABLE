@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 12 hipótesis (98 variantes en diseño) y 12 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 13 hipótesis (98 variantes en diseño) y 12 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
 
 Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -86,3 +86,9 @@ Usa primas de riesgo de cuatro clases (acciones, plazo, carry y volatilidad), co
 En diseño la superó: p = 0.013 (umbral 0.05), exceso medio +0.400 %, 3 variante(s). 1994-2009: Sharpe 0,86-1,09 frente a 0,33 de solo acciones; las 3 pasan.
 En validación (fuera de muestra) no la superó: p = 0.886 (umbral 0.05), exceso medio -0.300 %, 3 variante(s). 2010-2024: acciones excepcionales (Sharpe 0,86); la cartera rinde 3,5 % con caída de -10 % pero no supera el Sharpe.
 Probabilidad prudente de ventaja real: 0.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB10_resultados.md`.
+
+### LAB-11: Lector de mercado propio: CNN, LSTM y boosting leen el gráfico de 60 días y deciden sube o baja en 65 mercados
+
+Usa secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting), con frecuencia diaria.
+Todavía no tiene resultados.
+Probabilidad prudente de ventaja real: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB11.md`.
