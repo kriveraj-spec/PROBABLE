@@ -168,7 +168,10 @@ def bloque_decisiones(ds: list[dict]) -> str:
     for d in ds:
         if d["asunto"][:3] in ("G01", "LAB") and d["decision"] == "descartar":
             continue  # las hipótesis descartadas ya están en la tabla de abajo
-        razones = "".join(f"<li>{html.escape(r)}</li>" for r in d["razones"])
+        partes = [("Predicción", d.get("prediccion")), ("Decisión simulada", d.get("decision_simulada")),
+                  ("Resultado económico", d.get("resultado_economico"))]
+        razones = "".join(f"<li><b>{k}:</b> {html.escape(v)}</li>" for k, v in partes if v)
+        razones += "".join(f"<li>{html.escape(r)}</li>" for r in d["razones"])
         cambia = html.escape("; ".join(d["que_la_cambiaria"]))
         filas.append(f"<div class='caja'><b>{html.escape(d['asunto'])}</b><p><b>Decisión: {html.escape(d['decision'])}</b> "
                      f"<span class='tenue'>(datos hasta {html.escape(d['datos_hasta'])})</span></p>"

@@ -6,6 +6,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: no operar.**
 
+- Predicción: Ninguna señal propia tiene predicción validada.
+- Decisión simulada: no operar
+- Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
+- Horizonte: todas las hipótesis. Cobertura: 16 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
@@ -15,6 +20,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## Riesgo del mercado de EE. UU. el próximo mes
 
 **Decisión: riesgo normal o bajo: tamaño habitual.**
+
+- Predicción: Distribución del exceso del próximo mes: intervalo 5–95 % de -6.86 % a 6.75 %; P(caída > 5 %) 9.95 %. No predice dirección.
+- Decisión simulada: riesgo normal o bajo: tamaño habitual
+- Resultado económico: No aplica: es una medida de riesgo, no una estrategia con P&L.
+- Horizonte: 1 mes. Cobertura: mercado de EE. UU. (French), 1927–2024; intervalo validado al 91 % en 1970–2024. Versión: decisor-1. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Con la volatilidad de este mes (15.1 % anual), 10,000 escenarios dan un intervalo 5–95 % de -6.9 % a 6.8 % para el exceso del próximo mes.
 - Probabilidad de caer más de 5 %: 10.0 % (en un mes típico: 9.8 %).
@@ -27,6 +37,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00010 por periodo (p = 0.2)
+- Horizonte: intradía. Cobertura: precio propio. Versión: decisor-1. Motivo de abstención: estado descartada_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_validacion.
 - No superó la fase de validacion (p = 0.2 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 2.7 % (previa escéptica 5 %).
@@ -37,6 +52,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## G01-v2: G01 sin la vela de 9:30, 10 ETF
 
 **Decisión: descartar.**
+
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: -0.00009 por periodo (p = 0.65)
+- Horizonte: intradía. Cobertura: precio propio. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.65 frente al umbral 0.05).
@@ -49,6 +69,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00000 por periodo (p = 0.99)
+- Horizonte: diaria. Cobertura: precio propio. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.99 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 2.7 % (previa escéptica 5 %).
@@ -59,6 +84,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## LAB-2/3: 36 variantes intradía de momentum y rupturas (Codex)
 
 **Decisión: descartar.**
+
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00012 por periodo (p = 0.86)
+- Horizonte: intradía. Cobertura: precio y volumen propios. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.86 frente al umbral 0.05).
@@ -71,6 +101,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00420 por periodo (p = 0.67)
+- Horizonte: mensual. Cobertura: fuerza relativa y calendario. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.67 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 3.7 % (previa escéptica 5 %).
@@ -81,6 +116,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## LAB-5-TOM: Cambio de mes del mercado de EE. UU. con historia larga
 
 **Decisión: descartar.**
+
+- Predicción: t de la última fase -0.22
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00370 por periodo (p = 0.138)
+- Horizonte: mensual. Cobertura: calendario con historia larga (1926-2024). Versión: decisor-1. Motivo de abstención: estado descartada_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_validacion.
 - No superó la fase de validacion (p = 0.138 frente al umbral 0.05).
@@ -93,6 +133,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: t de la última fase 0.96
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00153 por periodo (p = 0.5)
+- Horizonte: mensual. Cobertura: fuerza relativa de industrias con historia larga. Versión: decisor-1. Motivo de abstención: estado descartada_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_validacion.
 - No superó la fase de validacion (p = 0.5 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 6.6 % (previa escéptica 5 %).
@@ -103,6 +148,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## LAB-6-TOM: Ventana ancha −4/+3 del cambio de mes (elegida tras LAB-5)
 
 **Decisión: descartar.**
+
+- Predicción: t de la última fase 1.96
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00350 por periodo (p = 0.059)
+- Horizonte: mensual. Cobertura: calendario: ventana ancha internacional y en ETF. Versión: decisor-1. Motivo de abstención: estado descartada_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_validacion.
 - No superó la fase de validacion (p = 0.059 frente al umbral 0.05).
@@ -115,6 +165,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.05220 por periodo (p = 0.206)
+- Horizonte: mensual. Cobertura: volatilidad implicita y tasas de interes. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.206 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 3.0 % (previa escéptica 5 %).
@@ -125,6 +180,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## LAB-8: Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos)
 
 **Decisión: descartar.**
+
+- Predicción: t de la última fase -1.67
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00000 por periodo (p = 0.487)
+- Horizonte: mensual. Cobertura: tendencia propia de 16 mercados de varias clases de activo. Versión: decisor-1. Motivo de abstención: estado descartada_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_validacion.
 - No superó la fase de validacion (p = 0.487 frente al umbral 0.05).
@@ -137,6 +197,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: t de la última fase -1.40
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: -0.00030 por periodo (p = 0.589)
+- Horizonte: mensual. Cobertura: aprendizaje automático sobre 16 mercados multiactivo. Versión: decisor-1. Motivo de abstención: estado descartada_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_validacion.
 - No superó la fase de validacion (p = 0.589 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 1.2 % (previa escéptica 5 %).
@@ -147,6 +212,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## LAB-10: Cartera de primas de riesgo (acciones, plazo, carry, volatilidad) contra solo acciones
 
 **Decisión: descartar.**
+
+- Predicción: t de la última fase -1.20
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: -0.00300 por periodo (p = 0.886)
+- Horizonte: mensual. Cobertura: primas de riesgo de cuatro clases (acciones, plazo, carry y volatilidad). Versión: decisor-1. Motivo de abstención: estado descartada_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_validacion.
 - No superó la fase de validacion (p = 0.886 frente al umbral 0.05).
@@ -159,6 +229,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: t de la última fase 0.58
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00030 por periodo (p = 0.11)
+- Horizonte: diaria. Cobertura: secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting). Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.11 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 3.2 % (previa escéptica 5 %).
@@ -169,6 +244,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## LAB-12: Réplica fuera de muestra (2010-2024) del mejor lector de LAB-11: GBM a 5 días, sin cambios
 
 **Decisión: descartar.**
+
+- Predicción: t de la última fase -2.41
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: -0.00050 por periodo (p = 0.993)
+- Horizonte: diaria. Cobertura: secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting). Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.993 frente al umbral 0.05).
@@ -181,6 +261,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 
 **Decisión: descartar.**
 
+- Predicción: t de la última fase 0.96
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00010 por periodo (p = 0.563)
+- Horizonte: diaria. Cobertura: tendencia diaria de 65 mercados (rejilla de 198 reglas). Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.563 frente al umbral 0.05).
 - Probabilidad prudente de ventaja real tras costos: 4.2 % (previa escéptica 5 %).
@@ -191,6 +276,11 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 ## LAB-14: Tendencia lenta de 65 mercados como complemento del mercado de EE. UU.
 
 **Decisión: descartar.**
+
+- Predicción: t de la última fase 1.55
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00012 por periodo (p = 0.056)
+- Horizonte: diaria con rebalanceo mensual. Cobertura: mercado de EE. UU. más tendencia lenta de 65 mercados. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Estado: descartada_diseno.
 - No superó la fase de diseno (p = 0.056 frente al umbral 0.05).

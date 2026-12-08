@@ -17,6 +17,10 @@ def test_sin_validadas_no_opera_y_explica(tmp_path):
     assert ds[0].decision == "no operar"
     assert ds[2].decision == "descartar" and ds[2].que_la_cambiaria
     assert all(x.razones for x in ds)
+    # Guía de Codex: predicción, decisión simulada y resultado económico siempre separados.
+    assert all(x.prediccion and x.decision_simulada and x.resultado_economico and x.proxima_revision for x in ds)
+    assert ds[0].motivo_abstencion == "sin ventaja demostrada"
+    assert "No predice dirección" in ds[1].prediccion
     texto = decisor.explicar(ds)
     assert "Qué la cambiaría" in texto
     ruta = tmp_path / "d.jsonl"
