@@ -1,0 +1,15 @@
+# Lecciones del cerebro (reglas que aplica al decidir)
+
+Versión estructurada de las lecciones de la [memoria compartida](../Memoria_compartida.md). Cada regla dice de dónde sale.
+
+| # | Regla | Evidencia |
+|---|---|---|
+| L1 | Un efecto solo cuenta después de costos, a igual riesgo que el mercado y con corrección por todas las variantes probadas | LAB-1 a LAB-13 |
+| L2 | Un porcentaje de acierto sin los controles "siempre sube" y frecuencia histórica no significa nada | Diagnóstico de decisiones (PR #41) |
+| L3 | Leer el gráfico (CNN, LSTM, GBM con 60 días de precio) no anticipa la dirección más allá de la deriva alcista | LAB-11, LAB-12, diagnóstico |
+| L4 | La tendencia simple no le gana al mercado, aunque se mueve al revés que él (correlación −0,3) | LAB-8, LAB-13 |
+| L5 | Operar a diario se come la ventaja en costos; el horizonte mínimo útil es semanal | LAB-11, LAB-13 |
+| L6 | El régimen anticipa el **riesgo** del mes siguiente, no su **dirección** | [regimenes.md](regimenes.md) |
+| L7 | 2010–2024 fue un mercado excepcional; un resultado de ese periodo no se generaliza sin otro periodo | LAB-10, LAB-12 |
+| L8 | Un diseño que pasa y una validación que falla es lo normal: la previa escéptica (≈ 5–10 %) está justificada | LAB-10 |
+| L9 | Sin hipótesis validada, la única decisión permitida es "no operar"; el agente de riesgo la impone | C4 (`riesgo.py`) |
