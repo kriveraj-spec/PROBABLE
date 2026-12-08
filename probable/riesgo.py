@@ -14,7 +14,7 @@ from decimal import Decimal
 from probable.cerebro import Registro, decision
 from probable.config import Parametros
 
-PERDIDA_DIARIA_MAX = Decimal("0.02")  # propuesta de Claude, pendiente de confirmar por Rivera
+PERDIDA_DIARIA_MAX = Decimal("0.02")  # valor por defecto ajustable; propuesta que Rivera puede cambiar
 
 
 @dataclass(frozen=True)
@@ -46,7 +46,8 @@ class Dictamen:
 
 
 def revisar(p: Propuesta, c: Contexto, registro: Registro,
-            parametros: Parametros | None = None) -> Dictamen:
+            parametros: Parametros | None = None,
+            perdida_diaria_max: Decimal = PERDIDA_DIARIA_MAX) -> Dictamen:
     par = parametros or Parametros()
     m: list[str] = []
     if p.modo != "simulacion":
@@ -74,6 +75,6 @@ def revisar(p: Propuesta, c: Contexto, registro: Registro,
         m.append("precio o cantidad no válidos")
     elif p.precio * p.cantidad > par.fraccion_max_posicion * c.capital:
         m.append("tamaño mayor que el máximo por posición")
-    if c.perdida_del_dia >= PERDIDA_DIARIA_MAX * c.capital:
+    if c.perdida_del_dia >= perdida_diaria_max * c.capital:
         m.append("pérdida diaria máxima alcanzada")
     return Dictamen(not m, m)
