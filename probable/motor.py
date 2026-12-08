@@ -113,7 +113,10 @@ class Motor:
                 n += 1
                 self._ids.add(registro["evento"]["id"])
                 self._evento_actual = registro["evento"]["id"]
-                self._aplicar(registro["evento"])
+                try:
+                    self._aplicar(registro["evento"])
+                except (ValueError, KeyError, ArithmeticError) as exc:
+                    raise ValueError(f"evento {self._evento_actual} inválido al reconstruir: {exc}") from exc
             elif registro["registro"] == "aviso":
                 aviso = Aviso(**registro["aviso"])
                 self._claves.add(aviso.clave)

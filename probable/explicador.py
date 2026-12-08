@@ -26,7 +26,7 @@ def explicar_hipotesis(h) -> str:
                       + (f" {e.nota[0].upper()}{e.nota[1:]}." if e.nota else ""))
     if not h.fases:
         partes.append("Todavía no tiene resultados.")
-    partes.append(f"Probabilidad prudente de ventaja real: {100 * probabilidad(h):.1f} %. "
+    partes.append(f"Estimación interna de ventaja: {100 * probabilidad(h):.1f} %. "
                   f"Decisión: **{decision(h)}**."
                   + (f" Detalle en `{h.documento}`." if h.documento else ""))
     return "\n".join(partes)
@@ -34,14 +34,15 @@ def explicar_hipotesis(h) -> str:
 
 def explicar(r: Registro) -> str:
     descartadas = sum(decision(h) == "descartar" for h in r.hipotesis.values())
+    probadas = sum("diseno" in h.fases for h in r.hipotesis.values())
     return "\n\n".join([
         "# Estado del cerebro de PROBABLE",
         ("Generado automáticamente por `probable/explicador.py` a partir de "
         "`coordinacion/registro_hipotesis.json`. No editar a mano."),
-        (f"**Conclusión: {r.veredicto()}.** Se han probado {len(r.hipotesis)} hipótesis "
+        (f"**Conclusión: {r.veredicto()}.** Se han probado {probadas} hipótesis "
         f"({r.variantes_totales()} variantes en diseño) y {descartadas} quedaron descartadas. "
-        "Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia."),
-        ("Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. "
+        "El informe es descriptivo. La vigilancia simulada requiere una decisión independiente."),
+        ("El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. "
         "Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no "
         f"se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final "
         f"necesitará p < {r.umbral_siguiente_final():.4f}."),

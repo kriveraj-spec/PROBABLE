@@ -150,20 +150,23 @@ def generar(r: Registro | None = None, vigilancia: bool = True) -> str:
     hs = list(r.hipotesis.values())
     descartadas = sum(decision(h) == "descartar" for h in hs)
     mejor = max(hs, key=probabilidad) if hs else None
+    finales = r.abiertas_en_final()
+    reserva = (f"Pruebas finales registradas: {finales}." if finales else
+               "El registro no contiene resultados de la prueba final.")
     cuerpo = [
         "<h1>PROBABLE · panel del cerebro</h1>",
         (f"<p class='tenue'>Generado el {datetime.now():%d/%m/%Y %H:%M}. Solo simulación: no hay dinero real "
-        "ni órdenes. El bloque de prueba final (desde 2025) sigue sellado.</p>"),
+        f"ni órdenes. {reserva}</p>"),
         "<div class='tarjetas'>",
         f"<div class='tarjeta'><b>{html.escape(r.veredicto().capitalize())}</b><span>veredicto global</span></div>",
         (f"<div class='tarjeta'><b>{len(hs)}</b><span>hipótesis registradas · "
         f"{r.variantes_totales()} variantes probadas</span></div>"),
         f"<div class='tarjeta'><b>{descartadas}</b><span>descartadas por el protocolo</span></div>",
         (f"<div class='tarjeta'><b>{html.escape(mejor.id)} · {_pct(probabilidad(mejor))}</b>"
-         "<span>la más cercana a tener ventaja</span></div>" if mejor else ""),
+         "<span>mayor estimación interna, incluso si se descartó</span></div>" if mejor else ""),
         "</div>",
-        "<h2>Probabilidad prudente de ventaja real</h2>",
-        ("<p class='tenue'>Parte de una previa escéptica (5 %) y se actualiza con cada fase. Para vigilar "
+        "<h2>Estimación interna de ventaja</h2>",
+        ("<p class='tenue'>No es una tasa de acierto calibrada. Parte de una previa del 5 % y se actualiza con cada fase. Para vigilar "
         "una idea en simulación hace falta ≥ 50 % y pasar la prueba final.</p>"),
         f"<div class='caja'>{grafico_probabilidad(r)}</div>",
         "<h2>Qué se probó y por qué falló</h2>",

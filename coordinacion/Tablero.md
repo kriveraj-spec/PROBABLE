@@ -1,5 +1,9 @@
 # PROBABLE · Estado y siguiente paso
 
+## Relevo del 8 de diciembre
+
+Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
+
 ## Punto de partida
 
 La rama de relevo reúne el trabajo de los PR [1](https://github.com/kriveraj-spec/PROBABLE/pull/1) (revisión G01), [2](https://github.com/kriveraj-spec/PROBABLE/pull/2) (diagnóstico), [3](https://github.com/kriveraj-spec/PROBABLE/pull/3) (arquitectura y bitácora) y [4](https://github.com/kriveraj-spec/PROBABLE/pull/4) (entorno local). En la preparación del relevo seguían abiertos. No volver a aplicar sus cambios sobre esta rama. Revisar el estado actual antes de integrar y elegir una sola vía de integración.
