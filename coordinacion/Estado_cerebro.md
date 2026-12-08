@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 12 hipótesis (98 variantes en diseño) y 12 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 13 hipótesis (106 variantes en diseño) y 13 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -90,5 +90,5 @@ Estimación interna de ventaja: 0.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-11: Lector de mercado propio: CNN, LSTM y boosting leen el gráfico de 60 días y deciden sube o baja en 65 mercados
 
 Usa secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting), con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB11.md`.
+En diseño no la superó: p = 0.11 (umbral 0.05), exceso medio +0.030 %, 8 variante(s). 1995-2009: ninguna supera al mercado; mejor GBM a 5 días (t 2,0; p ajustado 0,11); acierto 51-54 %.
+Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB11_resultados.md`.

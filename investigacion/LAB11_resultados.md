@@ -21,3 +21,27 @@ Generado por `herramientas/lab11.py` con el protocolo de la etiqueta `LAB-11`.
 Pasan el diseño (p ajustado < 0,05 y neto > 0): ninguna.
 
 La validación no se abre: ninguna variante pasó el diseño.
+
+## Lectura (Claude)
+
+- **Ninguna de las 8 variantes supera al mercado a igual riesgo con el rigor fijado**, así que la validación no se abrió. La mejor es GBM a 5 días: 7,6 % anual neto, Sharpe 0,88 frente a 0,33 del mercado y caída de −17 % frente a −59 %. Aun así, t = 2,0 y p ajustado = 0,11 con 8 variantes: no alcanza el umbral.
+- **Los modelos sí aprenden algo real, pero pequeño.**
+  - Aciertan la dirección el 51–54 % de las veces (AUC 0,51–0,53), contra 50 % del azar.
+  - En el 20 % más confiado aciertan el 53–57 %.
+  - Antes de costos, CNN y ENSAMBLE a 1 día ganan ≈ 15 % anual bruto.
+- **Los costos se comen casi todo a 1 día.** Operar a diario cuesta ≈ 6–10 % anual, aunque cada operación cueste poco. Por eso el AZAR a 1 día pierde −10 % anual: es pura rotación.
+- **A 5 días los costos bajan a ≈ 1,3 % anual,** y ahí está la variante más prometedora (GBM_h5).
+- **La red LSTM fue la peor en los dos horizontes.** La CNN (la que "mira el gráfico") y el boosting con rasgos técnicos estuvieron a la par.
+- **Esto coincide con la literatura:** en índices y carteras amplias, los gráficos contienen poca información sobre el futuro. La señal fuerte de Jiang, Kelly y Xiu (2023) aparece en acciones individuales, sobre todo pequeñas.
+
+## Incidencia técnica declarada
+
+- Durante el entrenamiento, PyTorch avisó de un intento fallido de reservar 8 GB en la GPU, que tiene 6 GB.
+- El proceso siguió y terminó, y todas las predicciones (245 463 por horizonte) están completas y en rango.
+- Probablemente fue la búsqueda de algoritmo de cuDNN para la LSTM, que reintenta con menos memoria. No cambia resultados, pero queda anotada para Codex.
+
+## Qué sigue (propuesta, no pre-registrada)
+
+- GBM_h5 es el único candidato con señal neta. Repetir el diseño solo con esa variante sería sesgo de selección; esa evidencia ya está gastada.
+- Lo honesto es una **réplica independiente**: los mismos modelos fijos aplicados a otro universo nunca usado, por ejemplo ETF sectoriales y de países con datos de Alpaca o Stooq, con un protocolo nuevo.
+- La alternativa es subir la frecuencia de información con datos que no tenemos, como el libro de órdenes o noticias.

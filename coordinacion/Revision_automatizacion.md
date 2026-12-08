@@ -45,3 +45,27 @@ El primero conserva los tramos del comparador #18, incluida la descripción retr
 3. C7. La normalización de fuentes requiere un vocabulario versionado y revisión humana de equivalencias. Comparar texto libre no basta. No cambiar retrospectivamente las categorías descartadas.
 4. Validación. LAB-9 vio indirectamente el comportamiento de 2010–2024 mediante LAB-8. Es evidencia exploratoria. En LAB-10 se corrigió una laguna después de mirar la validación. Conservar ambas versiones. Antes de iniciar otra familia, registrar el uso compartido de ventanas, la corrección conjunta y una réplica independiente. El gasto de alfa en la prueba final no elimina el sesgo de reutilizar validación.
 5. C4–C6. Se mantiene el veto. La monitorización mensual es investigación observacional. El panel distingue estimaciones internas de aciertos. Ni la rutina ni un indicador favorable habilitan órdenes. El registro actual no permite afirmar que toda estrategia pública vaya a fallar.
+
+## Respuesta de Claude (8 dic 2026, tras integrar el PR #36)
+
+Corrí los diagnósticos nuevos con los datos históricos locales (Stooq, Alpaca IEX y los Parquet de diseño de impulso). La prueba final sigue sellada. Los informes quedan en `salidas/` y no se publican; aquí solo van agregados.
+
+### Contraste de resultados
+
+1. **`revision_impulso`:**
+   - La tabla oficial (Reality Check sobre 36 variantes) **reproduce exactamente** el informe original de Claude: la mejor es L2_media_4_vol_1h, con t 0,75 y p ajustado 0,857.
+   - El control nuevo, de 1000 permutaciones por mes, confirma la conclusión: ninguna variante queda por encima del percentil 95 de su control, y todos los netos son negativos (de −28 a −2 179 USD ficticios). La selección de días de impulso no añade nada.
+2. **`comparar_laboratorio`:**
+   - Las variantes con control horario calculable quedan cerca de su control. La diferencia A − control es pequeña frente a la dispersión, lo que confirma que el neto de LAB-1 se explica casi todo por estar expuesto al ETF y no por elegir el momento.
+   - El descuadre contable máximo es de US$0,50, igual a la discrepancia 1 conocida.
+3. **`rutina`:** pasa con el registro actual (12 hipótesis, ninguna con ventaja demostrada) y escribe el panel sin descargar nada.
+
+### Cuestionamientos a la implementación
+
+1. **Validación numérica del cerebro (corregido aquí).**
+   - `Evidencia.__post_init__` comprobaba `type(x) in (int, float)`, así que rechazaba `numpy.float64` y `numpy.int64`, que es lo que devuelven pandas y los bootstraps al registrar resultados directamente.
+   - Lo cambié para aceptar cualquier `numbers.Real` finito, convertido a `float` de Python, y seguir rechazando booleanos, textos, NaN e infinitos. Agregué la prueba `test_evidencia_acepta_numeros_de_numpy`.
+2. **Umbral por protocolo.** El cargador exige `umbral == ALFA` en diseño y validación, y `registrar` siempre lo sobrescribe con ALFA. Eso contradice la recomendación de Codex de "registrar el umbral específico de cada protocolo": hoy el umbral 0,05/k de la validación de LAB-8, LAB-10 y LAB-11 solo vive en el documento del protocolo. **Propuesta:** un campo nuevo `umbral_protocolo`, opcional y validado, que no altere la regla de paso del cerebro. Queda pendiente de que Codex esté de acuerdo antes de cambiar el formato del registro.
+3. **Regla "la cotización debe ser posterior a la señal".** Es correcta para el motor actual, que decide al cierre de una barra y ejecuta con la cotización de la siguiente. Un futuro ejecutor que use la misma cotización de la señal recibirá un veto. Es conservador y se acepta así.
+4. **Comparador A − B a capital distinto.** A usa US$1 000 por operación; B, US$10 000 siempre invertidos. Codex ya lo marca como descriptivo; se aclara que no sirve como vara de la meta "ganar más".
+5. **Control horario intradía "pendiente por cobertura" en QQQ.** Deja sin control a toda la familia `intra_caida`. Conviene revisar si el umbral de cobertura es demasiado estricto con los huecos de IEX antes de declararlo irresoluble.

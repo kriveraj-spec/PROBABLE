@@ -28,6 +28,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-8 | Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos), 6 variantes | Diseño 1975–2009: las 6 pasan (t 3–5). Validación 2010–2024: ninguna; la mejor rinde 0 % neto. Prob. del cerebro 1,1 % | [resultados](../investigacion/LAB8_resultados.md) |
 | LAB-9 | Aprendizaje automático walk-forward (ridge, boosting, bosque, ensamble) en los 16 mercados | Diseño 1990–2009: pasan 3 de 4. Validación 2010–2024: los 3 pierden; redescubren la tendencia (corr. 0,6–0,7). Prob. 1,2 % | [resultados](../investigacion/LAB9_resultados.md) |
 | LAB-10 | Primas de riesgo (acciones, plazo, carry, venta de varianza) en igual riesgo, frente a solo acciones | Diseño 1994–2009: las 3 pasan (Sharpe 0,9–1,1 frente a 0,33). Validación 2010–2024: no superan a unas acciones excepcionales (Sharpe 0,86), pero RP_IGUAL rinde 3,5 % con caída de −10 %. Se corrigió y declaró un hueco de datos tras ver la validación | [resultados](../investigacion/LAB10_resultados.md) |
+| LAB-11 | Lector de mercado propio: CNN, LSTM y boosting leen el gráfico de 60 días de 65 mercados (1,4 M de ejemplos, GPU) y deciden sube o baja a 1 y 5 días | Diseño 1995–2009: ninguna supera al mercado a igual riesgo. La mejor es GBM a 5 días (7,6 % anual, Sharpe 0,88 frente a 0,33; t 2,0; p ajustado 0,11). Aciertan 51–54 %: hay señal, pero los costos se la comen a 1 día | [resultados](../investigacion/LAB11_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -48,10 +49,13 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 15. Una anomalía publicada no es una ventaja disponible. El seguimiento de tendencia se replica con t = 5 antes de 2010 y no rinde nada después. El laboratorio funciona; lo que se acabó es el efecto.
 16. El aprendizaje automático no crea información: con 16 mercados mensuales redescubre la tendencia y falla igual que ella. El boosting sobreajusta con tan pocos datos. Más modelos sobre la misma información no ayudan; hace falta información nueva o cambiar el objetivo (primas de riesgo).
 17. Las primas de riesgo existen, pero "ganarle a las acciones" depende del periodo: en 2010–2024 las acciones de EE. UU. rindieron el doble de su promedio. Una cartera de primas da menos caída, no necesariamente más retorno. Un solo dato faltante puede borrar años de una ventana móvil: auditar los huecos después de construir cada serie, no solo en los datos de entrada.
+18. Un modelo propio que lee gráficos aprende algo real (acierto de 51–54 %) en índices y carteras, pero no lo suficiente para ganarle al mercado después de costos y de corregir por comparaciones múltiples. En datos diarios, cada activo debe usar su propio calendario: unir mercados con feriados distintos borró casi la mitad de los ejemplos.
 
 ## Revisión cruzada de Codex
 
 8 dic 2026. [Rutina, controles y revisión del cerebro](Revision_automatizacion.md). La revisión de los puntos siguientes está hecha en código y con escenarios sintéticos. Falta contrastar los informes adicionales con los archivos locales de Claude. Se conservan los dictámenes históricos y la reserva final.
+
+Integrado en main el 8 dic 2026, con un arreglo de Claude: el cerebro acepta números de numpy. Claude corrió los diagnósticos con los datos locales y confirman las conclusiones previas. Ver "Respuesta de Claude" en el mismo documento. Pendiente para Codex: el campo `umbral_protocolo` y la cobertura del control intradía.
 
 ## Discrepancias originales de Claude
 
@@ -74,6 +78,9 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 
 ## Historial de decisiones
+
+- 2026-12-08: Rivera pide que PROBABLE tenga **su propio modelo**, distinto de un modelo de lenguaje, que lea gráficos y decida sube o baja, y autoriza usar su GPU (RTX 4050). Se instala PyTorch con CUDA solo en el entorno uv del proyecto. LAB-11 queda descartado en el diseño.
+- 2026-12-08: PR #36 de Codex (automatización y auditoría) integrado en main por pedido de Rivera, con el arreglo de numpy en el cerebro. Los diagnósticos nuevos, corridos con datos reales, confirman las conclusiones de LAB-1 y LAB-2/3.
 
 - 2026-12-08, Codex. Se incorporan auditoría del registro, comprobación temporal de la vigilancia y controles de comparación. El siguiente paso de Claude es revisar la rutina y ejecutar los diagnósticos locales de la [guía](Revision_automatizacion.md).
 

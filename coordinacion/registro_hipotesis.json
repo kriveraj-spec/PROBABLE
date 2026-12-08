@@ -359,7 +359,27 @@
     "informacion": "secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting)",
     "frecuencia": "diaria",
     "etiqueta": "LAB-11",
-    "documento": "investigacion/LAB11.md",
-    "fases": {}
+    "documento": "investigacion/LAB11_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.11,
+        "exceso": 0.0003,
+        "variantes": 8,
+        "potencia": 0.4,
+        "nota": "1995-2009: ninguna supera al mercado; mejor GBM a 5 días (t 2,0; p ajustado 0,11); acierto 51-54 %",
+        "umbral": 0.05,
+        "t": [
+          0.578,
+          1.038,
+          -0.354,
+          1.284,
+          2.002,
+          0.306,
+          -1.702,
+          -0.018
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

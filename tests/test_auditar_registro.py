@@ -1,4 +1,5 @@
 import json
+from dataclasses import asdict
 
 import pytest
 
@@ -94,3 +95,16 @@ def test_rutina_por_defecto_sin_descargas(tmp_path, monkeypatch):
     monkeypatch.setattr(panel, "SALIDA", tmp_path / "panel.html")
     rutina.ejecutar()
     assert "PROBABLE" in panel.SALIDA.read_text(encoding="utf-8")
+
+
+def test_evidencia_acepta_numeros_de_numpy():
+    import numpy as np
+
+    e = Evidencia(np.float64(0.02), np.float32(0.5), variantes=np.int64(3), potencia=np.float64(0.4),
+                  t=[np.float64(2.1)])
+    assert type(e.p) is float and type(e.variantes) is int and type(e.t[0]) is float
+    json.dumps(asdict(e))
+    with pytest.raises(ValueError):
+        Evidencia(np.float64("nan"), 0.1)
+    with pytest.raises(ValueError):
+        Evidencia("0.01", 0.1)
