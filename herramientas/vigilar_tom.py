@@ -6,11 +6,14 @@ Descarga solo barras diarias desde el 2026-12-09 (nunca el bloque sellado 2025-0
 Stooq ≤ 2024 y actualiza la prueba secuencial (probable/monitor.py). No opera.
 Registro local: datos/vigilancia/tom.jsonl. Resumen versionable: coordinacion/Vigilancia_TOM.md."""
 
+import math
 import os
 import sys
 from datetime import UTC, datetime, timedelta
 
+import numpy as np
 import pandas as pd
+import pandas_market_calendars as mcal
 
 from herramientas.lab4 import RAIZ
 from probable import lab5, monitor, stooq
@@ -41,30 +44,69 @@ def referencias() -> tuple[pd.Series, float]:
     return pd.Series(ref), sigma
 
 
-def _vigilancia(fecha: pd.Timestamp) -> str:
-    return "vigilancia" if fecha.date() >= monitor.INICIO_VIGILANCIA else "sellado"
-
-
 def observaciones(cierres: pd.DataFrame, ref: pd.Series) -> list[monitor.Observacion]:
-    """cierres: sesiones × ETF desde el 2026-12-09. Devuelve las ventanas completas."""
-    filas = {}
-    for s in ACCIONES:
-        if s not in cierres:
+    """Siete rendimientos requieren ocho cierres NYSE, incluidos los días sin datos."""
+    if cierres.empty:
+        return []
+    if cierres.index.has_duplicates or cierres.columns.has_duplicates:
+        raise ValueError("sesiones o símbolos duplicados")
+    if cierres.index.min().date() < monitor.INICIO_VIGILANCIA:
+        raise ValueError("cierre en el periodo sellado")
+    cal = mcal.get_calendar("NYSE").schedule(monitor.INICIO_VIGILANCIA, cierres.index.max().date())
+    dias = pd.DatetimeIndex(cal.index).tz_localize(None)
+    precios = cierres.reindex(index=dias, columns=ACCIONES).astype(float)
+    meses = dias.to_period("M")
+    resultado = []
+    for cambio in np.flatnonzero(meses[1:] != meses[:-1]) + 1:
+        inicio, fin = cambio - V.antes, cambio + V.despues - 1
+        if inicio < 1 or fin >= len(dias):
             continue
-        r = cierres[s].pct_change().dropna()
-        if len(r) < 8:
-            continue
-        op = lab5.tom(V, r, _vigilancia, costo=lab.costo_lado(s))
-        op = op[op["periodo"] == "vigilancia"]
-        for _, f in op.iterrows():
-            filas.setdefault(f["fecha"], {})[s] = f["neto"] - ref[s]
-    obs = []
-    for fin, por_etf in sorted(filas.items()):
-        k = cierres.index.get_loc(fin)
-        inicio = cierres.index[k - 6]
-        obs.append(monitor.Observacion(inicio.date(), fin.date(), float(pd.Series(por_etf).mean()),
-                                       len(por_etf), len(ACCIONES)))
-    return obs
+        ventana = precios.iloc[inicio - 1:fin + 1]
+        excesos = []
+        for simbolo in ACCIONES:
+            serie = ventana[simbolo]
+            if not np.isfinite(serie).all() or (serie <= 0).any():
+                continue
+            costo = lab.costo_lado(simbolo)
+            neto = (serie.iloc[-1] / serie.iloc[0]) * (1 - costo) / (1 + costo) - 1
+            excesos.append(neto - ref[simbolo])
+        if not excesos:
+            raise ValueError(f"ventana sin datos completos hasta {dias[fin].date()}")
+        resultado.append(monitor.Observacion(dias[inicio].date(), dias[fin].date(),
+                         float(np.mean(excesos)), len(excesos), len(ACCIONES)))
+    return resultado
+
+
+def actualizar(v, nuevas, ruta):
+    """Conserva el prefijo existente y avisa únicamente de novedades confirmadas."""
+    v.cargar(ruta)
+    previas = list(v.observaciones)
+    if len(nuevas) < len(previas):
+        raise ValueError("descarga truncada, se conserva la bitácora anterior")
+    for vieja, nueva in zip(previas, nuevas[:len(previas)], strict=True):
+        if (vieja.fecha_inicio != nueva.fecha_inicio or vieja.fecha_fin != nueva.fecha_fin
+                or vieja.completos != nueva.completos or vieja.esperados != nueva.esperados
+                or not math.isclose(vieja.x, nueva.x, rel_tol=0, abs_tol=1e-10)):
+            raise ValueError(f"revisión histórica en {vieja.fecha_fin}, se requiere conciliación")
+    alertas = []
+    for o in nuevas[len(previas):]:
+        if o.completos != o.esperados:
+            raise ValueError(f"ventana incompleta hasta {o.fecha_fin}, se conserva la bitácora")
+        if not v.estado().startswith("sin decisión"):
+            break
+        alertas.extend(v.agregar(o))
+    if len(v.observaciones) > len(previas):
+        v.guardar(ruta)
+    return alertas
+
+
+def cerradas(cierres, corte):
+    """El corte ya descuenta el retraso del proveedor. Incluye cierres anticipados."""
+    if cierres.empty:
+        return cierres
+    cal = mcal.get_calendar("NYSE").schedule(monitor.INICIO_VIGILANCIA, corte.date())
+    dias = cal.index[cal.market_close <= corte]
+    return cierres.reindex(index=dias, columns=ACCIONES)
 
 
 def descargar() -> pd.DataFrame:
@@ -83,12 +125,12 @@ def descargar() -> pd.DataFrame:
                                                  start=inicio, end=fin, feed=DataFeed.SIP,
                                                  adjustment=Adjustment.ALL)).df.reset_index()
     if df.empty:
-        return df
+        raise ValueError("descarga vacía, se conserva la bitácora")
     df["sesion"] = pd.to_datetime(df["timestamp"].dt.tz_convert("America/New_York").dt.date)
     cierres = df.pivot(index="sesion", columns="symbol", values="close").sort_index()
     if cierres.index.min().date() < monitor.INICIO_VIGILANCIA:
         raise ValueError("se recibieron datos del bloque sellado")
-    return cierres
+    return cerradas(cierres, fin)
 
 
 def main() -> None:
@@ -97,10 +139,8 @@ def main() -> None:
     v = monitor.Vigilancia("LAB-6-TOM", DELTA, sigma)
     cierres = descargar()
     nuevas = observaciones(cierres, ref) if not cierres.empty else []
-    for o in nuevas:
-        for a in v.agregar(o):
-            print("ALERTA:", a)
-    v.guardar(LEDGER)
+    for a in actualizar(v, nuevas, LEDGER):
+        print("ALERTA:", a)
     res = v.resumen()
     texto = ["# Vigilancia en vivo (simulada) del cambio de mes", "",
              ("Generado por `herramientas/vigilar_tom.py`. Solo cambios de mes que empiezan el 2026-12-09 "

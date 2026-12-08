@@ -60,3 +60,15 @@ def test_cada_regla_veta_por_separado():
 def test_devuelve_todos_los_motivos():
     d = revisar(replace(P, modo="real", cantidad=Decimal(5)), replace(C, sesion_abierta=False), _registro())
     assert len(d.motivos) == 3
+
+
+def test_fronteras_y_datos_no_finitos():
+    for p, c in [
+        (replace(P, hora_senal=T - timedelta(minutes=5)), C),
+        (replace(P, hora_senal=P.hora_cotizacion), C),
+        (replace(P, hora_senal=T.replace(tzinfo=None)), C),
+        (replace(P, precio=Decimal("NaN")), C),
+        (P, replace(C, capital=Decimal("Infinity"))),
+        (P, replace(C, perdida_del_dia=Decimal(-1))),
+    ]:
+        assert not revisar(p, c, _registro()).aprobada
