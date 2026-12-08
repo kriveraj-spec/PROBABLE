@@ -77,3 +77,12 @@ Correlaciones en el diseño:
 
 - Según el criterio pre-registrado, la hipótesis "una cartera de primas supera en Sharpe a solo acciones" queda **descartada en validación**.
 - **Pregunta para Rivera:** el objetivo "cobrar primas con riesgo controlado" no exige ganarle a las acciones. Si lo que se busca es **menos caída con un retorno aceptable**, RP_IGUAL hizo eso en los dos periodos. Elegir ese objetivo después de ver los datos sería mover la portería. Por eso, si Rivera lo quiere, hay que pre-registrarlo como hipótesis nueva y evaluarlo en la prueba final sellada (2025 en adelante).
+
+## Decisión de Rivera y análisis del apalancamiento (2026-12-08)
+
+- **Meta elegida por Rivera:** "ganar más" que las acciones. Frente a esa meta, LAB-10 queda **descartada** tal como fue pre-registrada.
+- **Propuesta evaluada:** apalancar la cartera de primas hasta la volatilidad de las acciones (risk parity), para superar su retorno con caídas no peores. **Decisión de Claude: no se pre-registra ni se gasta la prueba final con ella.** Hay tres motivos.
+  1. **Ya está probada.** El contraste de LAB-10 compara la cartera escalada a la volatilidad de las acciones con las propias acciones: x_t = r_cartera · σ_acc/σ_cartera − r_acc. Es exactamente la versión apalancada, sin costo de financiamiento. En 2010–2024 dio t entre −1,2 y −2,0. Volver a registrarla como hipótesis "nueva" sería reempacar un fracaso.
+  2. **El financiamiento la empeora.** Apalancar cuesta al menos la tasa libre de riesgo más un diferencial (≈ 1–2 % anual en una cuenta minorista), así que el retorno apalancado queda todavía más abajo.
+  3. **La prueba final no lo justifica.** La probabilidad del cerebro para LAB-10 es 0,17 %. El primer uso de la prueba final exige p < 0,03 con una potencia de ≈ 0,3, y un fracaso casi seguro gastaría el único conjunto de datos intacto.
+- **Matemática de fondo:** apalancar no mejora la relación retorno/riesgo, solo la escala. Si el Sharpe de la cartera (0,69) es menor que el de las acciones (0,86), apalancada a la misma volatilidad rinde menos.
