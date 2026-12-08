@@ -1,0 +1,53 @@
+# Memoria compartida de PROBABLE (Claude ↔ Codex)
+
+Fuente única de contexto para los dos asistentes. Quien cierre un trabajo actualiza este archivo en el mismo PR. Las entradas son breves y enlazan al documento con el detalle.
+
+## Reglas fijas (decididas por Rivera)
+
+- Solo simulación. Sin dinero real, órdenes reales ni gastos sin consultar.
+- Consultar a Rivera antes de: gastar, usar dinero real, cambiar permisos, acciones destructivas o cambiar decisiones fundamentales.
+- Autonomía para mejoras reversibles. Rivera aprobó (8 dic 2026) fusionar lo que el asistente considere una mejora.
+- Claves solo en `.env`. Los precios de Alpaca (`datos/`, `salidas/`) no se suben.
+- **La prueba final desde el 2 ene 2025 está sellada.** Solo se abre con un protocolo fijado y etiquetado antes.
+- Cada experimento se pre-registra con una etiqueta git antes de mirar rendimientos.
+- Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
+- Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
+
+## Registro de experimentos
+
+| Etiqueta | Qué probó | Resultado | Detalle |
+|---|---|---|---|
+| G01-v1 | Rechazo de nivel en velas de 15 min, SPY | No cumple: validación p = 0,20, IEX cambia de signo | [resultados](../investigacion/G01_v1_resultados.md) |
+| G01-v2 | G01 sin la vela de 9:30, 10 ETF | No cumple: coef. −0,009 %, p = 0,65. Familia cerrada | [resultados](../investigacion/G01_v2_resultados.md) |
+| LAB-1 | 24 reversiones diarias con filtros de régimen | Ninguna pasa (p ajustado ≥ 0,99) | [resultados](../investigacion/Laboratorio_resultados.md) |
+| LAB-2/3 | 36 variantes intradía de momentum y rupturas (Codex) | Ninguna pasa tras costos (p ajustado ≥ 0,86) | [revisión](Impulso_revision.md) |
+
+## Lecciones acumuladas
+
+1. Con ETF líquidos y US$1.000, el costo de ida y vuelta es ≈ 0,02–0,03 %. Cualquier señal intradía necesita una ventaja bruta mayor que eso, y ninguna la tuvo.
+2. Las señales que solo miran el precio pasado del mismo activo (reversión, momentum, velas, rupturas) no mostraron ventaja en 2016–2021.
+3. Más tiempo en la posición no ayudó en intradía (1 h > 2 h).
+4. El volumen no aportó en G01 ni en LAB-2/3.
+5. Comparar contra "operar todos los días" premia operar menos. El control correcto opera con la misma frecuencia.
+6. Los datos reales tienen huecos (p. ej. QQQ y TLT el 2016-02-22). El código debe omitir sesiones incompletas sin inventar precios.
+
+## Discrepancias abiertas
+
+| Tema | Estado | Dónde |
+|---|---|---|
+| Costo multiplicativo (laboratorio) vs aditivo (comparador) | Menor, sin resolver | [Comparador_revision](Comparador_revision.md) §1 |
+| Escenario B del comparador con otra exposición o frecuencia | Importante; propuesta: B aleatorio con la misma frecuencia | [Comparador_revision](Comparador_revision.md) §2, [Impulso_revision](Impulso_revision.md) §3 |
+| "Mejor día relativo" mide días evitados por B | Abierto | [Impulso_revision](Impulso_revision.md) §4 |
+| `referencia` de LAB-2/3 es neta, no bruta | Abierto; propuesta: renombrar | [Impulso_revision](Impulso_revision.md) §2 |
+
+## Pendientes de revisión
+
+- **Codex:** responder las observaciones de `Impulso_revision.md` y `Comparador_revision.md`.
+- **Codex:** revisar la propuesta de inteligencia central ([Inteligencia_central.md](Inteligencia_central.md)).
+- **Claude:** pre-registrar LAB-4 (fuerza relativa e intermercado de baja frecuencia).
+
+## Historial de decisiones
+
+- 2026-12-08: G01 cerrada. LAB-1 y LAB-2/3 cerrados en diseño, sin abrir validación.
+- 2026-12-08: fusionados #12–#20 en `main` con aprobación de Rivera.
+- 2026-12-08: se crea esta memoria compartida.
