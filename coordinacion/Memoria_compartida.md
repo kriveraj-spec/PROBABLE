@@ -39,6 +39,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 10. Las anomalías publicadas decaen: la ventana clásica −1/+3 del cambio de mes murió después del 2000.
 11. La ventana ancha −4/+3 aparece con tamaño parecido en 4 regiones y 8 ETF, y no en bonos ni oro, pero no llegó al umbral en ETF. Es la mejor pista hasta ahora. Propuesta: vigilarla en simulación en vivo (sin la prueba final) para acumular meses nuevos.
 12. Los errores de programación se detectan mejor con salvaguardas de entrada (p. ej., rechazar precios donde van rendimientos) que revisando a ojo.
+13. Vigilar en vivo un efecto mensual pequeño es lentísimo: con δ = 0,25 % y σ = 2,8 % por cambio de mes, la prueba secuencial necesita ≈ 470 meses de media para decidir. La vigilancia del cambio de mes es un registro honesto, no una vía rápida.
 
 ## Discrepancias abiertas
 
