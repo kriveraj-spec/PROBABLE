@@ -1,0 +1,31 @@
+# Revisión mensual del cerebro (2026-12)
+
+Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba final sigue sellada.
+
+- Veredicto: **sin ventaja demostrada**. Hipótesis: 17 (10 descartada_diseno, 7 descartada_validacion). Variantes probadas: 414.
+
+## Decisiones vigentes
+
+- **¿Operar alguna señal propia (en simulación)?:** no operar.
+- **Riesgo del mercado de EE. UU. el próximo mes:** riesgo normal o bajo: tamaño habitual.
+
+## Vigilancias en vivo
+
+### Cambio de mes (LAB-6-TOM)
+
+- Hipótesis: LAB-6-TOM (ventana −4/+3, promedio de 8 ETF de acciones).
+- Efecto previsto δ = 0.25 %; σ histórica = 2.78 %.
+- Observaciones: 0; exceso medio: —
+- log LR = 0.00 (a favor ≥ 2.77; en contra ≤ -1.56).
+- Meses esperados para decidir si el efecto es real: ≈ 471.
+- **Estado: sin decisión: seguir acumulando.**
+
+### Tendencia como complemento (LAB-14)
+
+- Estado: **calentando** (0 sesiones nuevas).
+- Faltan ≈ 332 sesiones para la primera evaluación (las reglas usan 250 días).
+
+## Avisos de salud
+
+- La vigilancia del cambio de mes necesita ≈ 471 meses para decidir: con este efecto (0,25 %) y este ruido no es informativa. Se mantiene solo como registro; no se toma ninguna decisión con ella.
+- LAB-14 sigue calentando: aún no hay evaluación en vivo.

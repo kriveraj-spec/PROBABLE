@@ -45,6 +45,17 @@ def catalogo_tendencia() -> list[Regla]:
             product(familias, (1, 5, 20), ("vol", "igual"), UNIVERSOS)]
 
 
+def catalogo_reversion() -> list[Regla]:
+    """LAB-15: reversión de corto plazo. "rev" apuesta contra el signo del rendimiento de L días
+    de cada activo; "revx" contra su rendimiento relativo a la mediana del día (transversal)."""
+    familias = [(f, (L,)) for f in ("rev", "revx") for L in (1, 5, 20)]
+    return [Regla(f, p, r, w, u) for (f, p), r, w, u in
+            product(familias, (1, 5, 20), ("vol", "igual"), UNIVERSOS)]
+
+
+CATALOGOS = {"tendencia": catalogo_tendencia, "reversion": catalogo_reversion}
+
+
 def precios(r: pd.DataFrame) -> pd.DataFrame:
     """Índice de precio en el calendario unido: un día sin dato del activo no mueve su precio.
     Antes del primer dato del activo queda NaN."""
@@ -64,6 +75,13 @@ def senal(p: pd.DataFrame, regla: Regla) -> pd.DataFrame:
         (n,) = regla.parametros
         medio = (p.rolling(n).max() + p.rolling(n).min()) / 2
         return np.sign(p - medio)  # por encima del centro del canal: tendencia alcista
+    if regla.familia == "rev":
+        (L,) = regla.parametros
+        return -np.sign(p / p.shift(L) - 1)
+    if regla.familia == "revx":
+        (L,) = regla.parametros
+        ret = p / p.shift(L) - 1
+        return -np.sign(ret.sub(ret.median(axis=1), axis=0))
     raise ValueError(regla.familia)
 
 

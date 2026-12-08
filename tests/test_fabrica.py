@@ -35,3 +35,20 @@ def test_tendencia_persistente_gana():
     c = fabrica.cartera(r, fabrica.precios(r), clase, {"A": 0.0001, "B": 0.0001},
                         fabrica.Regla("mom", (60,), 5, "vol", "todos"))
     assert c["neto"].iloc[100:].mean() > 0.001
+
+
+def test_reversion_va_contra_el_movimiento_y_no_mira_el_futuro():
+    import numpy as np
+    import pandas as pd
+
+    from probable import fabrica
+    assert len(fabrica.catalogo_reversion()) == 108
+    p = pd.DataFrame({"A": [1.0, 1.1, 1.2, 1.3], "B": [1.0, 0.9, 0.8, 0.7]})
+    s = fabrica.senal(p, fabrica.Regla("rev", (1,), 1, "igual", "todos"))
+    assert s.iloc[-1].tolist() == [-1.0, 1.0]
+    sx = fabrica.senal(p, fabrica.Regla("revx", (1,), 1, "igual", "todos"))
+    assert sx.iloc[-1].tolist() == [-1.0, 1.0]
+    p2 = p.copy()
+    p2.iloc[-1] = [5.0, 0.1]
+    pd.testing.assert_frame_equal(s.iloc[:-1], fabrica.senal(p2, fabrica.Regla("rev", (1,), 1, "igual", "todos")).iloc[:-1])
+    assert np.isnan(s.iloc[0]).all()

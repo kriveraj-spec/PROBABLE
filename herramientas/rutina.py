@@ -14,12 +14,18 @@ def ejecutar(base=None, tom=False):
         from herramientas import vigilar_tom
 
         vigilar_tom.main()
+        from herramientas import vigilar_lab14
+
+        vigilar_lab14.main()
     try:
         from herramientas import decidir
 
         decidir.main()
     except FileNotFoundError as exc:  # sin datos locales (p. ej. en CI) el panel sale sin decisiones nuevas
         print(f"Decisor omitido: falta {exc.filename}")
+    from herramientas import revision_mensual
+
+    revision_mensual.main()
     html = panel.generar(registro)
     panel.SALIDA.parent.mkdir(parents=True, exist_ok=True)
     panel.SALIDA.write_text(html, encoding="utf-8")
