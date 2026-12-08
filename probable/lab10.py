@@ -38,6 +38,9 @@ def tasas_mensuales() -> pd.DataFrame:
     t = {k: lab7.fred(s) for k, s in TASAS.items()}
     t["USD"] = lab7.fred(TASA_EEUU)
     df = pd.DataFrame({k: v.groupby(v.index.to_period("M")).last() for k, v in t.items()}) / 100
+    # Un mes sin dato de la OCDE (p. ej., USD en 2020-04) se cubre con el mes anterior: una tasa
+    # corta conocida no cambia de golpe, y un solo hueco anulaba 36 meses de volatilidades.
+    df = df.ffill(limit=1)
     return df.loc[df.index <= lab8.CORTE]
 
 

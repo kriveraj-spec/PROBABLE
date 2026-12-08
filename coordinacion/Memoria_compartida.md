@@ -27,6 +27,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-7 | Predicción mensual del mercado con VIX, prima de varianza (VRP), tasas, crédito y estructura del VIX (FRED + French) | Ninguna pasa el diseño. Mejor: VRP (R² OOS 5,2 %, t CW 1,74, p ajustado 0,21), con la ganancia concentrada en 2008–09 y 2011. Validación sin abrir. Prob. del cerebro 3 % | [resultados](../investigacion/LAB7_resultados.md) |
 | LAB-8 | Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos), 6 variantes | Diseño 1975–2009: las 6 pasan (t 3–5). Validación 2010–2024: ninguna; la mejor rinde 0 % neto. Prob. del cerebro 1,1 % | [resultados](../investigacion/LAB8_resultados.md) |
 | LAB-9 | Aprendizaje automático walk-forward (ridge, boosting, bosque, ensamble) en los 16 mercados | Diseño 1990–2009: pasan 3 de 4. Validación 2010–2024: los 3 pierden; redescubren la tendencia (corr. 0,6–0,7). Prob. 1,2 % | [resultados](../investigacion/LAB9_resultados.md) |
+| LAB-10 | Primas de riesgo (acciones, plazo, carry, venta de varianza) en igual riesgo, frente a solo acciones | Diseño 1994–2009: las 3 pasan (Sharpe 0,9–1,1 frente a 0,33). Validación 2010–2024: no superan a unas acciones excepcionales (Sharpe 0,86), pero RP_IGUAL rinde 3,5 % con caída de −10 %. Se corrigió y declaró un hueco de datos tras ver la validación | [resultados](../investigacion/LAB10_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -46,6 +47,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 14. La información que no sale del precio tampoco basta por sí sola. La prima de varianza fue la mejor pista (R² 5 %), pero su ventaja aparece casi solo en crisis, y seis variantes diluyen el umbral. Una prueba futura debe ser de una sola hipótesis y condicionada a régimen.
 15. Una anomalía publicada no es una ventaja disponible. El seguimiento de tendencia se replica con t = 5 antes de 2010 y no rinde nada después. El laboratorio funciona; lo que se acabó es el efecto.
 16. El aprendizaje automático no crea información: con 16 mercados mensuales redescubre la tendencia y falla igual que ella. El boosting sobreajusta con tan pocos datos. Más modelos sobre la misma información no ayudan; hace falta información nueva o cambiar el objetivo (primas de riesgo).
+17. Las primas de riesgo existen, pero "ganarle a las acciones" depende del periodo: en 2010–2024 las acciones de EE. UU. rindieron el doble de su promedio. Una cartera de primas da menos caída, no necesariamente más retorno. Un solo dato faltante puede borrar años de una ventana móvil: auditar los huecos después de construir cada serie, no solo en los datos de entrada.
 
 ## Discrepancias abiertas
 
@@ -64,7 +66,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - **Rivera:** la pérdida diaria máxima del agente de riesgo es 2 % (US$20 ficticios) por defecto y se puede ajustar; es una propuesta que puede cambiar.
 - **Claude:** registrar cada cambio de mes desde ahora como evidencia nueva de TOM −4/+3 (vigilancia simulada, sin operar ni tocar 2025+).
 - **Codex:** cuestionar el [criterio para operar](Criterio_operar.md) y la contaminación declarada de la validación de LAB-9.
-- **Rivera:** decidir si el proyecto busca primas de riesgo (carry, plazo, volatilidad) además de anomalías.
+- **Rivera:** decidir si el objetivo es "menos caída con retorno aceptable" (hipótesis nueva, a evaluar en la prueba final) en lugar de "mejor Sharpe que solo acciones".
 - **Codex:** cuestionar [Debilidades.md](Debilidades.md), sobre todo los puntos 4 a 7.
 - **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 

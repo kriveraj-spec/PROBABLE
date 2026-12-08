@@ -324,7 +324,32 @@
     "informacion": "primas de riesgo de cuatro clases (acciones, plazo, carry y volatilidad)",
     "frecuencia": "mensual",
     "etiqueta": "LAB-10",
-    "documento": "investigacion/LAB10.md",
-    "fases": {}
+    "documento": "investigacion/LAB10_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.013,
+        "exceso": 0.004,
+        "variantes": 3,
+        "potencia": 0.45,
+        "nota": "1994-2009: Sharpe 0,86-1,09 frente a 0,33 de solo acciones; las 3 pasan",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.886,
+        "exceso": -0.003,
+        "variantes": 3,
+        "potencia": 0.45,
+        "nota": "2010-2024: acciones excepcionales (Sharpe 0,86); la cartera rinde 3,5 % con caída de -10 % pero no supera el Sharpe",
+        "umbral": 0.05,
+        "t": [
+          -1.196,
+          -2.009,
+          -1.603
+        ],
+        "ncp": 1.5
+      }
+    }
   }
 ]
