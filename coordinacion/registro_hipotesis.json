@@ -1,0 +1,99 @@
+[
+  {
+    "id": "G01-v1",
+    "descripcion": "Rechazo de nivel en velas de 15 min (SPY)",
+    "familia": "velas",
+    "informacion": "precio propio",
+    "frecuencia": "intradía",
+    "etiqueta": "G01-v1",
+    "documento": "investigacion/G01_v1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.001,
+        "exceso": 0.0002,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "diseño prometedor"
+      },
+      "validacion": {
+        "p": 0.2,
+        "exceso": 0.0001,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "validación SIP no confirma; IEX cambia de signo"
+      }
+    }
+  },
+  {
+    "id": "G01-v2",
+    "descripcion": "G01 sin la vela de 9:30, 10 ETF",
+    "familia": "velas",
+    "informacion": "precio propio",
+    "frecuencia": "intradía",
+    "etiqueta": "G01-v2",
+    "documento": "investigacion/G01_v2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.65,
+        "exceso": -9e-05,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": ""
+      }
+    }
+  },
+  {
+    "id": "LAB-1",
+    "descripcion": "24 reversiones diarias con filtros de régimen",
+    "familia": "reversión",
+    "informacion": "precio propio",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-1",
+    "documento": "investigacion/Laboratorio_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.99,
+        "exceso": 0.0,
+        "variantes": 24,
+        "potencia": 0.5,
+        "nota": ""
+      }
+    }
+  },
+  {
+    "id": "LAB-2/3",
+    "descripcion": "36 variantes intradía de momentum y rupturas (Codex)",
+    "familia": "momentum intradía",
+    "informacion": "precio y volumen propios",
+    "frecuencia": "intradía",
+    "etiqueta": "PR-19",
+    "documento": "coordinacion/Impulso_revision.md",
+    "fases": {
+      "diseno": {
+        "p": 0.86,
+        "exceso": 0.00012,
+        "variantes": 36,
+        "potencia": 0.5,
+        "nota": ""
+      }
+    }
+  },
+  {
+    "id": "LAB-4",
+    "descripcion": "Rotación, tendencia y calendario",
+    "familia": "baja frecuencia",
+    "informacion": "fuerza relativa y calendario",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-4",
+    "documento": "investigacion/LAB4_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.67,
+        "exceso": 0.0042,
+        "variantes": 12,
+        "potencia": 0.3,
+        "nota": "potencia baja: 58 meses"
+      }
+    }
+  }
+]

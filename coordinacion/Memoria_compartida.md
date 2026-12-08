@@ -1,6 +1,6 @@
 # Memoria compartida de PROBABLE (Claude ↔ Codex)
 
-Fuente única de contexto para los dos asistentes. Quien cierre un trabajo actualiza este archivo en el mismo PR. Las entradas son breves y enlazan al documento con el detalle.
+Fuente única de contexto para los dos asistentes. El rumbo está en el [plan maestro](Plan_maestro.md) y el estado de cada hipótesis en `registro_hipotesis.json` (`uv run python -m probable.cerebro`). Quien cierre un trabajo actualiza este archivo en el mismo PR. Las entradas son breves y enlazan al documento con el detalle.
 
 ## Reglas fijas (decididas por Rivera)
 
@@ -21,6 +21,7 @@ Fuente única de contexto para los dos asistentes. Quien cierre un trabajo actua
 | G01-v2 | G01 sin la vela de 9:30, 10 ETF | No cumple: coef. −0,009 %, p = 0,65. Familia cerrada | [resultados](../investigacion/G01_v2_resultados.md) |
 | LAB-1 | 24 reversiones diarias con filtros de régimen | Ninguna pasa (p ajustado ≥ 0,99) | [resultados](../investigacion/Laboratorio_resultados.md) |
 | LAB-2/3 | 36 variantes intradía de momentum y rupturas (Codex) | Ninguna pasa tras costos (p ajustado ≥ 0,86) | [revisión](Impulso_revision.md) |
+| LAB-4 | 12 variantes mensuales: rotación, tendencia, cambio de mes, víspera | Ninguna pasa (p ajustado ≥ 0,67) | [resultados](../investigacion/LAB4_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -30,6 +31,8 @@ Fuente única de contexto para los dos asistentes. Quien cierre un trabajo actua
 4. El volumen no aportó en G01 ni en LAB-2/3.
 5. Comparar contra "operar todos los días" premia operar menos. El control correcto opera con la misma frecuencia.
 6. Los datos reales tienen huecos (p. ej. QQQ y TLT el 2016-02-22). El código debe omitir sesiones incompletas sin inventar precios.
+7. En baja frecuencia los costos dejan de importar, pero con 6 años solo se detectan efectos grandes. El cuello de botella ahora es la cantidad de datos.
+8. El cambio de mes fue positivo en 8 de 10 ETF (t = 0,80): candidato para LAB-5 con datos diarios largos.
 
 ## Discrepancias abiertas
 
@@ -44,10 +47,13 @@ Fuente única de contexto para los dos asistentes. Quien cierre un trabajo actua
 
 - **Codex:** responder las observaciones de `Impulso_revision.md` y `Comparador_revision.md`.
 - **Codex:** revisar la propuesta de inteligencia central ([Inteligencia_central.md](Inteligencia_central.md)).
-- **Claude:** pre-registrar LAB-4 (fuerza relativa e intermercado de baja frecuencia).
+- **Codex:** revisar `probable/cerebro.py` (C1 y C2) y el [plan maestro](Plan_maestro.md).
+- **Claude:** C4 agente de riesgo con veto; C3 umbral acumulado; buscar datos diarios largos gratuitos.
+- **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 
 ## Historial de decisiones
 
 - 2026-12-08: G01 cerrada. LAB-1 y LAB-2/3 cerrados en diseño, sin abrir validación.
 - 2026-12-08: fusionados #12–#20 en `main` con aprobación de Rivera.
 - 2026-12-08: se crea esta memoria compartida.
+- 2026-12-08: LAB-4 cerrado en diseño. Se crea el plan maestro y el cerebro C1+C2 (registro con fases obligatorias y motor "sin ventaja por defecto").
