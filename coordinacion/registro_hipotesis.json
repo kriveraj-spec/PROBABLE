@@ -14,7 +14,9 @@
         "variantes": 1,
         "potencia": 0.5,
         "nota": "diseño prometedor",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       },
       "validacion": {
         "p": 0.2,
@@ -22,7 +24,9 @@
         "variantes": 1,
         "potencia": 0.5,
         "nota": "validación SIP no confirma; IEX cambia de signo",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -41,7 +45,9 @@
         "variantes": 1,
         "potencia": 0.5,
         "nota": "",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -60,7 +66,9 @@
         "variantes": 24,
         "potencia": 0.5,
         "nota": "",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -79,7 +87,9 @@
         "variantes": 36,
         "potencia": 0.5,
         "nota": "",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -98,7 +108,82 @@
         "variantes": 12,
         "potencia": 0.3,
         "nota": "potencia baja: 58 meses",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-5-TOM",
+    "descripcion": "Cambio de mes del mercado de EE. UU. con historia larga",
+    "familia": "calendario",
+    "informacion": "calendario con historia larga (1926-2024)",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-5",
+    "documento": "investigacion/LAB5.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0005,
+        "exceso": 0.00485,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "réplica 1926–1987, p ajustado < 0,001 en ambas ventanas",
+        "umbral": 0.05,
+        "t": [
+          6.85,
+          4.57
+        ],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.138,
+        "exceso": 0.0037,
+        "variantes": 2,
+        "potencia": 0.47,
+        "nota": "la ventana −1/+3 desaparece (−0,03 %); la −4/+3 sigue (+0,37 %, p 0,046, no supera 0,0167)",
+        "umbral": 0.05,
+        "t": [
+          -0.224,
+          1.726
+        ],
+        "ncp": 1.5512092057488571
+      }
+    }
+  },
+  {
+    "id": "LAB-5-IND",
+    "descripcion": "Momentum de 10 industrias con historia larga",
+    "familia": "momentum transversal",
+    "informacion": "fuerza relativa de industrias con historia larga",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-5",
+    "documento": "investigacion/LAB5.md",
+    "fases": {
+      "diseno": {
+        "p": 0.005,
+        "exceso": 0.00224,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "IND_6_0 pasa; IND_12_1 no (p 0,056)",
+        "umbral": 0.05,
+        "t": [
+          2.9,
+          2.02
+        ],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.5,
+        "exceso": 0.00153,
+        "variantes": 1,
+        "potencia": 0.47,
+        "nota": "exceso +0,15 %, t 0,96",
+        "umbral": 0.05,
+        "t": [
+          0.962
+        ],
+        "ncp": 1.5512092057488571
       }
     }
   }

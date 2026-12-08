@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 5 hipótesis (74 variantes en diseño) y 5 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 7 hipótesis (78 variantes en diseño) y 7 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
 
 Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -38,3 +38,17 @@ Probabilidad prudente de ventaja real: 2.7 %. Decisión: **descartar**. Detalle 
 Usa fuerza relativa y calendario, con frecuencia mensual.
 En diseño no la superó: p = 0.67 (umbral 0.05), exceso medio +0.420 %, 12 variante(s). Potencia baja: 58 meses.
 Probabilidad prudente de ventaja real: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB4_resultados.md`.
+
+### LAB-5-TOM: Cambio de mes del mercado de EE. UU. con historia larga
+
+Usa calendario con historia larga (1926-2024), con frecuencia mensual.
+En diseño la superó: p = 0.0005 (umbral 0.05), exceso medio +0.485 %, 2 variante(s). Réplica 1926–1987, p ajustado < 0,001 en ambas ventanas.
+En validación (fuera de muestra) no la superó: p = 0.138 (umbral 0.05), exceso medio +0.370 %, 2 variante(s). La ventana −1/+3 desaparece (−0,03 %); la −4/+3 sigue (+0,37 %, p 0,046, no supera 0,0167).
+Probabilidad prudente de ventaja real: 10.8 %. Decisión: **descartar**. Detalle en `investigacion/LAB5.md`.
+
+### LAB-5-IND: Momentum de 10 industrias con historia larga
+
+Usa fuerza relativa de industrias con historia larga, con frecuencia mensual.
+En diseño la superó: p = 0.005 (umbral 0.05), exceso medio +0.224 %, 2 variante(s). IND_6_0 pasa; IND_12_1 no (p 0,056).
+En validación (fuera de muestra) no la superó: p = 0.5 (umbral 0.05), exceso medio +0.153 %, 1 variante(s). Exceso +0,15 %, t 0,96.
+Probabilidad prudente de ventaja real: 6.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB5.md`.

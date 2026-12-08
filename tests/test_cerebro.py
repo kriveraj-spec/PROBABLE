@@ -99,3 +99,17 @@ def test_segunda_hipotesis_en_prueba_final_necesita_p_menor():
     r.registrar("B", "prueba_final", Evidencia(p=0.02, exceso=0.001))
     assert r.hipotesis["A"].estado == "validada"
     assert r.hipotesis["B"].estado == "descartada_prueba_final"
+
+
+def test_razon_de_verosimilitud_fuera_de_muestra_usa_el_t_completo():
+    import math
+
+    from probable.cerebro import factor_bayes
+    e_bueno = Evidencia(p=0.2, exceso=0.001, t=[2.0], ncp=2.0)
+    e_malo = Evidencia(p=0.6, exceso=-0.001, t=[-0.5], ncp=2.0)
+    assert factor_bayes(e_bueno, "validacion") == pytest.approx(math.exp(2.0 * 2.0 - 2.0))
+    assert factor_bayes(e_bueno, "validacion") > 1 > factor_bayes(e_malo, "validacion")
+    promedio = factor_bayes(Evidencia(p=0.2, exceso=0.0, t=[2.0, -0.5], ncp=2.0), "validacion")
+    assert promedio == pytest.approx((math.exp(2.0) + math.exp(-3.0)) / 2)
+    # en diseño los t no suman: esa muestra se usó para elegir
+    assert factor_bayes(Evidencia(p=0.001, exceso=0.01, t=[5.0], ncp=2.0), "diseno") == 1.0
