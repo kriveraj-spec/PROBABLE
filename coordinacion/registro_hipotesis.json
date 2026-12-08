@@ -389,7 +389,20 @@
     "informacion": "secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting)",
     "frecuencia": "diaria",
     "etiqueta": "LAB-12",
-    "documento": "investigacion/LAB12.md",
-    "fases": {}
+    "documento": "investigacion/LAB12_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.993,
+        "exceso": -0.0005,
+        "variantes": 1,
+        "potencia": 0.55,
+        "nota": "Réplica 2010-2024 de GBM_h5 (registrada como única fase): 1,5 % anual frente a 13,4 % del mercado; t -2,4",
+        "umbral": 0.05,
+        "t": [
+          -2.407
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

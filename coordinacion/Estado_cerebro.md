@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 13 hipótesis (106 variantes en diseño) y 13 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 14 hipótesis (107 variantes en diseño) y 14 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -96,5 +96,5 @@ Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-12: Réplica fuera de muestra (2010-2024) del mejor lector de LAB-11: GBM a 5 días, sin cambios
 
 Usa secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting), con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB12.md`.
+En diseño no la superó: p = 0.993 (umbral 0.05), exceso medio -0.050 %, 1 variante(s). Réplica 2010-2024 de GBM_h5 (registrada como única fase): 1,5 % anual frente a 13,4 % del mercado; t -2,4.
+Estimación interna de ventaja: 2.4 %. Decisión: **descartar**. Detalle en `investigacion/LAB12_resultados.md`.
