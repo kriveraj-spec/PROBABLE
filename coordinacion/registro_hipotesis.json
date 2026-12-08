@@ -289,7 +289,32 @@
     "informacion": "aprendizaje automático sobre 16 mercados multiactivo",
     "frecuencia": "mensual",
     "etiqueta": "LAB-9",
-    "documento": "investigacion/LAB9.md",
-    "fases": {}
+    "documento": "investigacion/LAB9_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.001,
+        "exceso": 0.0029,
+        "variantes": 4,
+        "potencia": 0.7,
+        "nota": "1990-2009 fuera de muestra: pasan ridge, bosque y ensamble; el boosting no",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.589,
+        "exceso": -0.0003,
+        "variantes": 3,
+        "potencia": 0.3,
+        "nota": "2010-2024: los tres pierden; correlación 0,6-0,7 con la regla de tendencia",
+        "umbral": 0.05,
+        "t": [
+          -1.4,
+          -0.538,
+          -0.282
+        ],
+        "ncp": 1.2
+      }
+    }
   }
 ]
