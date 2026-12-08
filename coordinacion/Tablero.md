@@ -28,7 +28,9 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 - **Resultado G01 v1:** [no cumple](../investigacion/G01_v1_resultados.md). Desarrollo prometía (p = 0,001), pero validación SIP dio p = 0,20 e IEX cambió de signo. El volumen no aporta información confirmada. Pista para v2: excluir la barra de 9:30 ET y ampliar a unos 10 ETF líquidos. 2025–2026 sigue intacto.
 - **Resultado G01 v2:** [no cumple](../investigacion/G01_v2_resultados.md). Protocolo [G01 v2](../investigacion/G01_v2.md) con la etiqueta `G01-v2`: sin la vela de 9:30 ET, 10 ETF, contraste agrupado por sesión. En 9 ETF no vistos, coeficiente de B −0,009 % (p = 0,65); IEX también negativo. La familia G01 queda cerrada. **2025–2026 sigue intacto.**
 - **Laboratorio, tanda 1** ([protocolo](../investigacion/Laboratorio.md), etiqueta `LAB-1`): 24 estrategias de reversión con filtros de régimen en 10 ETF, simuladas en paralelo. [Ninguna supera el diseño](../investigacion/Laboratorio_resultados.md) tras corregir por comparaciones múltiples. 2025–2026 sigue intacto.
-- **Siguiente:** adaptar el laboratorio al comparador de Codex (PR #12 y #13) y preparar la tanda 2 con otro tipo de información (fuerza relativa, varios activos, calendario).
+- **Laboratorio, tandas 2 y 3** (Codex, PR #19): 36 variantes intradía de momentum y rupturas. [Ninguna pasa tras costos](Impulso_revision.md) (p ajustado ≥ 0,86). Comparador de Codex integrado (PR #18).
+- **Memoria compartida** en [Memoria_compartida.md](Memoria_compartida.md) y propuesta de [inteligencia central](Inteligencia_central.md).
+- **Siguiente:** LAB-4 de baja frecuencia con información nueva (fuerza relativa entre ETF, intermercado, calendario).
 
 ## Trabajo por etapas
 
