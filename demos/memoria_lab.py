@@ -8,6 +8,8 @@ import pandas as pd
 import pandas_market_calendars as mcal
 
 from probable import laboratorio as lab
+from probable.evaluador import evaluar
+from probable.evaluador import informe as informe_predictivo
 from probable.memoria_lab import registrar, resumen
 
 
@@ -56,6 +58,19 @@ def main():
         print(primera)
         print(f"Registros nuevos al repetir la carga: {segunda['nuevas']}")
         print(informe.groupby(["direccion", "volatilidad"]).operaciones.sum().to_string())
+        detalle = evaluar(ruta, "demo-42", "2022-01-01T05:00Z")
+        tabla = informe_predictivo(detalle)
+        print("Evaluación retrospectiva ficticia. Menor Brier indica menor error.")
+        print(tabla.to_string(index=False))
+        print(f"Contexto usado en {tabla.con_contexto.sum()} de {len(detalle)} operaciones.")
+        for campo in ("p_base", "p_modelo"):
+            error = ((detalle[campo] - detalle.positivo) ** 2).mean()
+            print(f"Brier por operación de {campo} = {error:.6f}")
+        print(
+            f"Menor error en {(tabla.mejora > 0).sum()} estrategias, "
+            f"mayor en {(tabla.mejora < 0).sum()} y sin contexto suficiente en "
+            f"{(tabla.con_contexto == 0).sum()}."
+        )
 
 
 if __name__ == "__main__":
