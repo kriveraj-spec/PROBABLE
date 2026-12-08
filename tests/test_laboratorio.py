@@ -93,3 +93,26 @@ def test_bootstrap_max_t_separa_senal_de_ruido():
     assert res.loc["e0", "p_ajustado"] < 0.01
     assert (res.drop("e0")["p_ajustado"] > 0.05).all()
     assert (res["p_ajustado"] >= res["p_bruto"] - 1e-12).all()
+
+
+def _excesos_sinteticos(medias, n=400, semilla=0):
+    rng = np.random.default_rng(semilla)
+    filas = [pd.DataFrame({"estrategia": f"e{k:02d}", "sesion": np.arange(n),
+                           "x": rng.normal(m, 1.0, n)}) for k, m in enumerate(medias)]
+    return pd.concat(filas, ignore_index=True)
+
+
+def test_spa_no_es_mas_conservador_que_reality_check_con_variantes_pesimas():
+    ex = _excesos_sinteticos([0.15] + [-1.0] * 40)
+    r = lab.bootstrap_max_t(ex, n_rep=500, bloque=1.0).set_index("estrategia")
+    assert r.loc["e00", "p_spa"] <= r.loc["e00", "p_ajustado"]
+    assert r.loc["e00", "p_spa"] < 0.05
+    assert (r.drop("e00")["p_spa"] == 1).all()
+
+
+def test_spa_controla_el_error_global_bajo_la_nula():
+    rechazos = 0
+    for s in range(40):
+        r = lab.bootstrap_max_t(_excesos_sinteticos([0.0] * 8, n=200, semilla=s), n_rep=300, bloque=1.0)
+        rechazos += r["p_spa"].min() < 0.05
+    assert rechazos <= 5  # 5 % esperado; holgura por 40 simulaciones

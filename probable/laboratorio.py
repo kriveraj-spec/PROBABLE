@@ -135,7 +135,8 @@ def bootstrap_max_t(excesos: pd.DataFrame, n_rep: int = 2000, bloque: float = 5.
 
     excesos: columnas estrategia, sesion, x (exceso por operación). Remuestrea sesiones con
     bootstrap estacionario (bloques de media `bloque` sesiones), centra cada estrategia y
-    compara su t con la distribución del t máximo de todas. Devuelve t, p bruto y p ajustado."""
+    compara su t con la distribución del t máximo de todas. Devuelve t, p bruto, p ajustado
+    (Reality Check) y p_spa (SPA consistente de Hansen, 2005)."""
     sesiones = np.sort(excesos["sesion"].unique())
     nombres = sorted(excesos["estrategia"].unique())
     idx = {s: k for k, s in enumerate(sesiones)}
@@ -164,5 +165,12 @@ def bootstrap_max_t(excesos: pd.DataFrame, n_rep: int = 2000, bloque: float = 5.
     max_b = np.nanmax(t_b, axis=1)
     p_aj = np.array([(max_b >= tj).mean() for tj in t])
     p_bruto = np.array([(t_b[:, j] >= t[j]).mean() for j in range(len(nombres))])
+    # SPA consistente de Hansen (2005): las estrategias claramente malas (t < −√(2·ln ln n)) no
+    # se recentran, así que no inflan el máximo. Es menos conservador que el Reality Check
+    # cuando el catálogo incluye muchas variantes pésimas, y sigue controlando el error global.
+    umbral = -np.sqrt(2 * np.log(np.log(max(n, 16))))
+    centro = np.where(t >= umbral, media, 0.0)
+    max_spa = np.nanmax((medias_b - centro) / ee, axis=1)
+    p_spa = np.array([(np.maximum(max_spa, 0) >= max(tj, 0)).mean() for tj in t])
     return pd.DataFrame({"estrategia": nombres, "media": media, "t": t, "p_bruto": p_bruto,
-                         "p_ajustado": p_aj, "operaciones": cuenta.sum(0).astype(int)})
+                         "p_ajustado": p_aj, "p_spa": p_spa, "operaciones": cuenta.sum(0).astype(int)})
