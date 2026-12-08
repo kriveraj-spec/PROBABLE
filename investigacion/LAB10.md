@@ -69,3 +69,12 @@ El periodo de validación ya se usó en LAB-8 y LAB-9 para otras estrategias en 
 
 - La venta de volatilidad y el carry pierden mucho y de golpe en las crisis: carry en 2008, volatilidad en 2008 y en febrero de 2018.
 - Si una variante pasa, el agente de riesgo (C4) y la vigilancia (C5) tendrían que controlarla en paper trading, con un límite de caída antes de operar.
+
+## Adenda previa a los resultados: aviso de potencia del cerebro (C7)
+
+- El revisor de propuestas (`propuestas.revisar`) marcó la propuesta como **"potencia insuficiente"**: con σ ≈ 3 % mensual, 192 meses y un efecto esperado de 0,6 % mensual en el contraste de Sharpe, el efecto no se detectaría de forma fiable.
+- Por error, la cadena de comandos siguió y etiquetó igual. Se corrige **antes de mirar ningún resultado** moviendo la etiqueta a este commit.
+- **Decisión:** el estudio sigue como **exploratorio de baja potencia**.
+  - Un fracaso **no refuta** las primas de riesgo y se registrará como "no concluyente por potencia".
+  - Un éxito sería evidencia fuerte, justamente porque la potencia es baja.
+- En la próxima versión, el revisor C7 debe detener la etiqueta automáticamente (Debilidades n.º 15).
