@@ -56,7 +56,7 @@ Separar la documentación del proyecto, los datos de mercado y el diario de deci
 
 Cada predicción conserva su primera versión. Una corrección genera una entrada vinculada. Al vencer el horizonte se adjunta el resultado. Cada modelo candidato se compara con el vigente en fechas posteriores. Rivera decide si se adopta el cambio.
 
-Una sola laptop Windows con i5-13420H, 16 GB de RAM y RTX 4050 de 6 GB. Almacenamiento libre pendiente. Usar CPU para el piloto y evaluar la GPU cuando exista una necesidad medida. Mientras la laptop esté suspendida, apagada o desconectada habrá interrupciones. Al volver, primero reconciliar posiciones y huecos. Una alerta vencida se archiva sin presentarla como actual.
+Una sola laptop Windows con i5-13420H, 16 GB de RAM y RTX 4050 de 6 GB. 98 GB libres en SSD NVMe, según el [diagnóstico del entorno](coordinacion/Diagnostico_Entorno.md). Usar CPU para el piloto y evaluar la GPU cuando exista una necesidad medida. Mientras la laptop esté suspendida, apagada o desconectada habrá interrupciones. Al volver, primero reconciliar posiciones y huecos. Una alerta vencida se archiva sin presentarla como actual.
 
 ## 6. Prioridades y costos
 
