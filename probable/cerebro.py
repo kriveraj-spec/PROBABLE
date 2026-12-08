@@ -41,6 +41,17 @@ class Evidencia:
     t: list[float] = field(default_factory=list)  # t de cada variante evaluada en la fase
     ncp: float = 0.0  # t esperado si el efecto previsto fuera real: efecto / (σ/√n)
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.t, list):
+            raise TypeError("se espera una lista de estadísticos")
+        for x in (self.p, self.exceso, self.potencia, self.umbral, self.ncp, *self.t):
+            if type(x) not in (int, float) or not math.isfinite(x):
+                raise ValueError("evidencia numérica no válida")
+        if not 0 <= self.p <= 1 or not 0 <= self.potencia <= 1 or not 0 < self.umbral < 1:
+            raise ValueError("p, potencia o umbral fuera de rango")
+        if type(self.variantes) is not int or self.variantes < 1 or self.ncp < 0:
+            raise ValueError("variantes o ncp fuera de rango")
+
     def supera(self) -> bool:
         return self.p < self.umbral and self.exceso > 0
 
@@ -162,14 +173,46 @@ class Registro:
 
     @classmethod
     def cargar(cls, ruta: Path = REGISTRO) -> Registro:
+        return cls.desde_json(ruta.read_text(encoding="utf-8"))
+
+    @classmethod
+    def desde_json(cls, texto: str) -> Registro:
+        def unico(pares):
+            objeto = {}
+            for k, v in pares:
+                if k in objeto:
+                    raise ValueError(f"clave JSON duplicada: {k}")
+                objeto[k] = v
+            return objeto
+
+        datos = json.loads(texto, object_pairs_hook=unico)
+        if not isinstance(datos, list):
+            raise TypeError("el registro debe ser una lista")
         r = cls()
-        for d in json.loads(ruta.read_text(encoding="utf-8")):
-            fases = {f: Evidencia(**e) for f, e in d.pop("fases").items()}
+        finales = []
+        for d in datos:
+            fases = d.pop("fases")
             h = Hipotesis(**d)
+            if not h.id.strip() or (fases and not h.etiqueta.strip()):
+                raise ValueError("identificador o etiqueta vacíos")
+            if not isinstance(fases, dict) or set(fases).difference(FASES):
+                raise ValueError(f"{h.id}: fase desconocida")
             r.agregar(h)
             for f in FASES:
-                if f in fases:
-                    r.registrar(h.id, f, fases[f])
+                if f not in fases:
+                    continue
+                e = Evidencia(**fases[f])
+                if f == "prueba_final":
+                    finales.append((h.id, e))
+                else:
+                    if e.umbral != ALFA:
+                        raise ValueError(f"{h.id}: umbral alterado en {f}")
+                    r.registrar(h.id, f, e)
+        # El orden de apertura de la prueba final puede diferir del de las propuestas.
+        for clave, e in sorted(finales, key=lambda par: -par[1].umbral):
+            if e.umbral != r.umbral_siguiente_final():
+                raise ValueError(f"{clave}: umbral final incoherente")
+            r.registrar(clave, "prueba_final", e)
         return r
 
 

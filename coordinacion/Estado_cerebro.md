@@ -2,9 +2,9 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 12 hipótesis (98 variantes en diseño) y 12 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 12 hipótesis (98 variantes en diseño) y 12 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
-Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
+El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
 ## Hipótesis
 
@@ -13,76 +13,76 @@ Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ve
 Usa precio propio, con frecuencia intradía.
 En diseño la superó: p = 0.001 (umbral 0.05), exceso medio +0.020 %, 1 variante(s). Diseño prometedor.
 En validación (fuera de muestra) no la superó: p = 0.2 (umbral 0.05), exceso medio +0.010 %, 1 variante(s). Validación SIP no confirma; IEX cambia de signo.
-Probabilidad prudente de ventaja real: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/G01_v1_resultados.md`.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/G01_v1_resultados.md`.
 
 ### G01-v2: G01 sin la vela de 9:30, 10 ETF
 
 Usa precio propio, con frecuencia intradía.
 En diseño no la superó: p = 0.65 (umbral 0.05), exceso medio -0.009 %, 1 variante(s).
-Probabilidad prudente de ventaja real: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/G01_v2_resultados.md`.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/G01_v2_resultados.md`.
 
 ### LAB-1: 24 reversiones diarias con filtros de régimen
 
 Usa precio propio, con frecuencia diaria.
 En diseño no la superó: p = 0.99 (umbral 0.05), exceso medio +0.000 %, 24 variante(s).
-Probabilidad prudente de ventaja real: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/Laboratorio_resultados.md`.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/Laboratorio_resultados.md`.
 
 ### LAB-2/3: 36 variantes intradía de momentum y rupturas (Codex)
 
 Usa precio y volumen propios, con frecuencia intradía.
 En diseño no la superó: p = 0.86 (umbral 0.05), exceso medio +0.012 %, 36 variante(s).
-Probabilidad prudente de ventaja real: 2.7 %. Decisión: **descartar**. Detalle en `coordinacion/Impulso_revision.md`.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `coordinacion/Impulso_revision.md`.
 
 ### LAB-4: Rotación, tendencia y calendario
 
 Usa fuerza relativa y calendario, con frecuencia mensual.
 En diseño no la superó: p = 0.67 (umbral 0.05), exceso medio +0.420 %, 12 variante(s). Potencia baja: 58 meses.
-Probabilidad prudente de ventaja real: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB4_resultados.md`.
+Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB4_resultados.md`.
 
 ### LAB-5-TOM: Cambio de mes del mercado de EE. UU. con historia larga
 
 Usa calendario con historia larga (1926-2024), con frecuencia mensual.
 En diseño la superó: p = 0.0005 (umbral 0.05), exceso medio +0.485 %, 2 variante(s). Réplica 1926–1987, p ajustado < 0,001 en ambas ventanas.
 En validación (fuera de muestra) no la superó: p = 0.138 (umbral 0.05), exceso medio +0.370 %, 2 variante(s). La ventana −1/+3 desaparece (−0,03 %); la −4/+3 sigue (+0,37 %, p 0,046, no supera 0,0167).
-Probabilidad prudente de ventaja real: 10.8 %. Decisión: **descartar**. Detalle en `investigacion/LAB5.md`.
+Estimación interna de ventaja: 10.8 %. Decisión: **descartar**. Detalle en `investigacion/LAB5.md`.
 
 ### LAB-5-IND: Momentum de 10 industrias con historia larga
 
 Usa fuerza relativa de industrias con historia larga, con frecuencia mensual.
 En diseño la superó: p = 0.005 (umbral 0.05), exceso medio +0.224 %, 2 variante(s). IND_6_0 pasa; IND_12_1 no (p 0,056).
 En validación (fuera de muestra) no la superó: p = 0.5 (umbral 0.05), exceso medio +0.153 %, 1 variante(s). Exceso +0,15 %, t 0,96.
-Probabilidad prudente de ventaja real: 6.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB5.md`.
+Estimación interna de ventaja: 6.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB5.md`.
 
 ### LAB-6-TOM: Ventana ancha −4/+3 del cambio de mes (elegida tras LAB-5)
 
 Usa calendario: ventana ancha internacional y en ETF, con frecuencia mensual.
 En diseño la superó: p = 0.046 (umbral 0.05), exceso medio +0.370 %, 1 variante(s). La validación de LAB-5 hace de diseño: la ventana se eligió después de verla.
 En validación (fuera de muestra) no la superó: p = 0.059 (umbral 0.05), exceso medio +0.350 %, 1 variante(s). Internacional pasa (p 0,029); ETF de acciones queda en p 0,059 y no cumple el segundo criterio; placebo TLT+GLD nulo.
-Probabilidad prudente de ventaja real: 20.5 %. Decisión: **descartar**. Detalle en `investigacion/LAB6.md`.
+Estimación interna de ventaja: 20.5 %. Decisión: **descartar**. Detalle en `investigacion/LAB6.md`.
 
 ### LAB-7: Predicción mensual del mercado con VIX, prima de varianza, tasas y crédito
 
 Usa volatilidad implicita y tasas de interes, con frecuencia mensual.
 En diseño no la superó: p = 0.206 (umbral 0.05), exceso medio +5.220 %, 6 variante(s). Mejor: VRP, R² OOS 5,2 % y t de Clark y West 1,74; la mitad de la ganancia viene de 2008-09 y 2011.
-Probabilidad prudente de ventaja real: 3.0 %. Decisión: **descartar**. Detalle en `investigacion/LAB7_resultados.md`.
+Estimación interna de ventaja: 3.0 %. Decisión: **descartar**. Detalle en `investigacion/LAB7_resultados.md`.
 
 ### LAB-8: Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos)
 
 Usa tendencia propia de 16 mercados de varias clases de activo, con frecuencia mensual.
 En diseño la superó: p = 0.0005 (umbral 0.05), exceso medio +0.320 %, 6 variante(s). Réplica 1975-2009: las 6 pasan, t de 3,0 a 5,0.
 En validación (fuera de muestra) no la superó: p = 0.487 (umbral 0.05), exceso medio +0.000 %, 6 variante(s). 2010-2024: ninguna pasa; la mejor (TSMOM_6) rinde 0,0 % anual neto y las demás pierden.
-Probabilidad prudente de ventaja real: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB8_resultados.md`.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB8_resultados.md`.
 
 ### LAB-9: Aprendizaje automático (ridge, boosting, bosque, ensamble) en 16 mercados
 
 Usa aprendizaje automático sobre 16 mercados multiactivo, con frecuencia mensual.
 En diseño la superó: p = 0.001 (umbral 0.05), exceso medio +0.290 %, 4 variante(s). 1990-2009 fuera de muestra: pasan ridge, bosque y ensamble; el boosting no.
 En validación (fuera de muestra) no la superó: p = 0.589 (umbral 0.05), exceso medio -0.030 %, 3 variante(s). 2010-2024: los tres pierden; correlación 0,6-0,7 con la regla de tendencia.
-Probabilidad prudente de ventaja real: 1.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB9_resultados.md`.
+Estimación interna de ventaja: 1.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB9_resultados.md`.
 
 ### LAB-10: Cartera de primas de riesgo (acciones, plazo, carry, volatilidad) contra solo acciones
 
 Usa primas de riesgo de cuatro clases (acciones, plazo, carry y volatilidad), con frecuencia mensual.
 En diseño la superó: p = 0.013 (umbral 0.05), exceso medio +0.400 %, 3 variante(s). 1994-2009: Sharpe 0,86-1,09 frente a 0,33 de solo acciones; las 3 pasan.
 En validación (fuera de muestra) no la superó: p = 0.886 (umbral 0.05), exceso medio -0.300 %, 3 variante(s). 2010-2024: acciones excepcionales (Sharpe 0,86); la cartera rinde 3,5 % con caída de -10 % pero no supera el Sharpe.
-Probabilidad prudente de ventaja real: 0.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB10_resultados.md`.
+Estimación interna de ventaja: 0.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB10_resultados.md`.

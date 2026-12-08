@@ -1,0 +1,30 @@
+"""Audita el registro y actualiza el panel sin abrir el navegador. La red requiere --tom."""
+
+import argparse
+import sys
+
+from herramientas.auditar_registro import auditar
+from probable import panel
+
+
+def ejecutar(base=None, tom=False):
+    registro = auditar(base)
+    if tom:
+        from herramientas import vigilar_tom
+
+        vigilar_tom.main()
+    html = panel.generar(registro)
+    panel.SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    panel.SALIDA.write_text(html, encoding="utf-8")
+    print(f"Panel actualizado en {panel.SALIDA}")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", help="SHA de Git para verificar el historial")
+    parser.add_argument(
+        "--tom", action="store_true", help="Consultar barras nuevas de Alpaca en simulación"
+    )
+    args = parser.parse_args()
+    ejecutar(args.base, args.tom)
