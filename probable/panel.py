@@ -5,6 +5,7 @@ del cambio de mes. Un único HTML sin dependencias ni red. Uso:
 from __future__ import annotations
 
 import html
+import json
 import webbrowser
 from datetime import datetime
 from pathlib import Path
@@ -145,7 +146,37 @@ def bloque_vigilancia() -> str:
             f"<p><b>Estado:</b> {html.escape(res['estado'])}.</p>")
 
 
-def generar(r: Registro | None = None, vigilancia: bool = True) -> str:
+DECISIONES = RAIZ / "coordinacion" / "contexto" / "decisiones.jsonl"
+
+
+def ultimas_decisiones(ruta: Path = DECISIONES) -> list[dict]:
+    """La última decisión de cada asunto del historial del decisor (B3), en orden de aparición."""
+    if not ruta.exists():
+        return []
+    ultimas: dict[str, dict] = {}
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        if linea.strip():
+            d = json.loads(linea)
+            ultimas[d["asunto"]] = d
+    return list(ultimas.values())
+
+
+def bloque_decisiones(ds: list[dict]) -> str:
+    if not ds:
+        return "<p class='tenue'>Aún no hay decisiones: corre <code>uv run python -m herramientas.decidir</code>.</p>"
+    filas = []
+    for d in ds:
+        if d["asunto"][:3] in ("G01", "LAB") and d["decision"] == "descartar":
+            continue  # las hipótesis descartadas ya están en la tabla de abajo
+        razones = "".join(f"<li>{html.escape(r)}</li>" for r in d["razones"])
+        cambia = html.escape("; ".join(d["que_la_cambiaria"]))
+        filas.append(f"<div class='caja'><b>{html.escape(d['asunto'])}</b><p><b>Decisión: {html.escape(d['decision'])}</b> "
+                     f"<span class='tenue'>(datos hasta {html.escape(d['datos_hasta'])})</span></p>"
+                     f"<ul>{razones}</ul><p class='tenue'>Qué la cambiaría: {cambia}.</p></div>")
+    return "".join(filas)
+
+
+def generar(r: Registro | None = None, vigilancia: bool = True, decisiones: list[dict] | None = None) -> str:
     r = r or Registro.cargar()
     hs = list(r.hipotesis.values())
     descartadas = sum(decision(h) == "descartar" for h in hs)
@@ -165,6 +196,8 @@ def generar(r: Registro | None = None, vigilancia: bool = True) -> str:
         (f"<div class='tarjeta'><b>{html.escape(mejor.id)} · {_pct(probabilidad(mejor))}</b>"
          "<span>mayor estimación interna, incluso si se descartó</span></div>" if mejor else ""),
         "</div>",
+        "<h2>Decisiones del cerebro y su porqué</h2>",
+        bloque_decisiones(ultimas_decisiones() if decisiones is None else decisiones),
         "<h2>Estimación interna de ventaja</h2>",
         ("<p class='tenue'>No es una tasa de acierto calibrada. Parte de una previa del 5 % y se actualiza con cada fase. Para vigilar "
         "una idea en simulación hace falta ≥ 50 % y pasar la prueba final.</p>"),

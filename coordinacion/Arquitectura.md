@@ -1,0 +1,51 @@
+# Arquitectura de PROBABLE: qué hace cada pieza y cómo se conectan
+
+Mapa vivo, actualizado en cada PR que agrega un módulo. La prueba `tests/test_integracion.py` recorre la cadena principal de punta a punta con datos sintéticos.
+
+## La cadena principal
+
+```
+datos locales (Alpaca, French, FRED, Stooq; ignorados por Git)
+   │
+   ├─► laboratorio: lab4…lab13, fabrica ──► resultados agregados (investigacion/*_resultados.md)
+   │                                          │
+   │                         etiquetar (C7) ──┤ pre-registro antes de mirar
+   │                                          ▼
+   │                         cerebro (C1/C2): registro_hipotesis.json ──► explicador (C6) ──► Estado_cerebro.md
+   │                                          │
+   ├─► contexto (B1): regímenes ──► escenarios (B2) ──► decisor (B3) ──► contexto/decisiones.{md,jsonl}
+   │                                          │                    │
+   │                                          ▼                    ▼
+   │                                 riesgo (C4): veto ──► motor (simulación) ──► bitácora
+   │                                          │
+   └─► vigilar_tom / monitor (C5) ────────────┴──► panel ◄── rutina (diaria)
+```
+
+## Módulos
+
+| Módulo | Lee | Escribe | Lo llaman |
+|---|---|---|---|
+| `french.py`, `stooq.py`, `lab7.fred` | `datos/french`, `datos/stooq`, `datos/fred` | — | laboratorio, contexto |
+| `lab11.panel_diario` | French, FRED | panel diario de 65 mercados (en memoria) | lab11, lab12, lab13, fábrica, diagnóstico |
+| `laboratorio.py` | excesos por estrategia | Reality Check y SPA (`bootstrap_max_t`) | todos los LAB |
+| `fabrica.py` | panel diario | carteras de cientos de reglas | `herramientas/lab13.py`, investigador (futuro) |
+| `diagnostico.py` | predicciones y pesos | acierto de posiciones tomadas con controles | `herramientas/diagnostico_decisiones.py` |
+| `propuestas.py` (C7) + `herramientas/etiquetar.py` | protocolo `investigacion/LABn.md` | etiqueta git del pre-registro | Claude y Codex antes de cada estudio |
+| `cerebro.py` (C1/C2) | `coordinacion/registro_hipotesis.json` | el mismo registro | herramientas de cada LAB, decisor, riesgo, panel |
+| `explicador.py` (C6) | registro | `coordinacion/Estado_cerebro.md` | tras cada cambio del registro |
+| `contexto.py` (B1) | French diario, FRED mensual | indicadores y regímenes por mes | escenarios, decisor, `herramientas/contexto.py` |
+| `escenarios.py` (B2) | historia del contexto | 10.000 escenarios del próximo mes | decisor, `herramientas/escenarios.py` |
+| `decisor.py` (B3) | registro, contexto, escenarios | `coordinacion/contexto/decisiones.{md,jsonl}` | `herramientas/decidir.py`, rutina, panel |
+| `riesgo.py` (C4) | registro, propuesta, estado | dictamen con veto | motor |
+| `motor.py` | eventos de mercado, registro | bitácora `.jsonl` | `vigilar_tom`, escenarios ficticios |
+| `monitor.py` (C5) | resultados en vivo | alertas de degradación | `vigilar_tom` |
+| `panel.py` | registro, decisiones, vigilancia | `salidas/panel.html` | rutina, `python -m probable.panel` |
+| `herramientas/rutina.py` | todo lo anterior | auditoría, decisiones, panel | tarea diaria (`rutina_diaria.cmd`) |
+| `herramientas/auditar_registro.py` | registro e historial git | errores | CI y rutina |
+
+## Reglas de integridad que cruzan módulos
+
+1. Nada abre datos posteriores a 2024-12-31, salvo la vigilancia en vivo desde el 2026-12-09. La prueba final sigue sellada.
+2. Todo estudio pasa por `etiquetar` antes de calcularse y queda en el registro, aunque falle.
+3. El decisor nunca produce órdenes. El agente de riesgo veta todo lo que el cerebro no haya validado, y el motor solo actúa con un dictamen aprobado.
+4. A GitHub solo suben agregados: ni precios, ni pesos individuales, ni claves.
