@@ -222,5 +222,26 @@
         "ncp": 1.5188335358444716
       }
     }
+  },
+  {
+    "id": "LAB-7",
+    "descripcion": "Predicción mensual del mercado con VIX, prima de varianza, tasas y crédito",
+    "familia": "predicción del mercado",
+    "informacion": "volatilidad implicita y tasas de interes",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-7",
+    "documento": "investigacion/LAB7_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.206,
+        "exceso": 0.0522,
+        "variantes": 6,
+        "potencia": 0.45,
+        "nota": "mejor: VRP, R² OOS 5,2 % y t de Clark y West 1,74; la mitad de la ganancia viene de 2008-09 y 2011",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
   }
 ]

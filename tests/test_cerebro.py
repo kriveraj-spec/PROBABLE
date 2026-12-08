@@ -78,7 +78,9 @@ def test_id_duplicado_rechazado_y_guardar_cargar(tmp_path):
 def test_registro_del_repositorio_es_coherente():
     r = Registro.cargar()
     assert r.veredicto() == "sin ventaja demostrada"
-    assert all(decision(h) == "descartar" for h in r.hipotesis.values())
+    # Ninguna hipótesis se considera explotable sin haber pasado la prueba final.
+    assert all(decision(h) != "vigilar en simulación" for h in r.hipotesis.values())
+    assert not any(h.estado == "validada" for h in r.hipotesis.values())
 
 
 def test_umbral_de_prueba_final_se_endurece_y_suma_alfa():

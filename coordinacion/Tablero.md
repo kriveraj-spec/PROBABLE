@@ -30,7 +30,9 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 - **Laboratorio, tanda 1** ([protocolo](../investigacion/Laboratorio.md), etiqueta `LAB-1`): 24 estrategias de reversión con filtros de régimen en 10 ETF, simuladas en paralelo. [Ninguna supera el diseño](../investigacion/Laboratorio_resultados.md) tras corregir por comparaciones múltiples. 2025–2026 sigue intacto.
 - **Laboratorio, tandas 2 y 3** (Codex, PR #19): 36 variantes intradía de momentum y rupturas. [Ninguna pasa tras costos](Impulso_revision.md) (p ajustado ≥ 0,86). Comparador de Codex integrado (PR #18).
 - **Memoria compartida** en [Memoria_compartida.md](Memoria_compartida.md) y propuesta de [inteligencia central](Inteligencia_central.md).
-- **Siguiente:** LAB-4 de baja frecuencia con información nueva (fuerza relativa entre ETF, intermercado, calendario).
+- **LAB-4 a LAB-7** cerrados sin ventaja demostrada (ver [memoria compartida](Memoria_compartida.md)). LAB-7 usó información que no sale del precio (VIX, prima de varianza, tasas): la mejor pista fue la prima de varianza, pero no superó el umbral.
+- **Cerebro C1–C7 completo**, con vigilancia secuencial del cambio de mes desde el 9 dic 2026 ([estado](Estado_cerebro.md)).
+- **Antes:** LAB-4 de baja frecuencia con información nueva (fuerza relativa entre ETF, intermercado, calendario).
 
 ## Trabajo por etapas
 
