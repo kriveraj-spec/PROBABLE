@@ -15,6 +15,14 @@ uv run --locked ruff check tests
 
 La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas superadas, Ruff sin observaciones. En Windows Claude había validado 24 pruebas de entorno antes de incorporar las siete de bitácora. Si aparecen solo 24, comprueba que tests/test_bitacora.py esté presente. Si falla la instalación, conserva uv.lock y diagnostica el primer error. No regeneres dependencias a ciegas.
 
+## Estado vigente (8 dic 2026, Lima)
+
+- **Paso 0 cumplido.** En Windows, rama `codex/relevo-claude`, Python 3.12.16: 31 pruebas y 12 subpruebas superadas, Ruff sin observaciones. Igual que la referencia de Codex.
+- **Paso 1 entregado para revisión.** `demos/paso1_futuro_oculto.py` con datos ficticios y sin red. Distingue rechazo por mecha, espera de cotización posterior, bloqueo por cotización atrasada y vencimiento de la señal. Nunca abre posiciones porque los límites ficticios no están aprobados. Siete pruebas nuevas en `tests/test_paso1_futuro_oculto.py`, incluida la de futuro oculto. Total: 38 pruebas y 12 subpruebas.
+- **Siguiente:** paso 2, decisión de Rivera. Parámetros provisionales que debe fijar: caducidad de la señal (5 min en la demo), tolerancia de atraso de cotización (2 s), límites de la cartera ficticia y conducta al terminar la sesión.
+
+Ejecutar la demostración: `uv run python -m demos.paso1_futuro_oculto`.
+
 ## Trabajo por etapas
 
 | Paso | Tarea | Evidencia para avanzar |
@@ -43,3 +51,4 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | Fecha | Responsable | Resultado | Siguiente acción |
 |---|---|---|---|
 | 7 dic 2026, Lima | Codex | Entorno y pruebas de bitácora combinados en copia aislada. Se pausó la revisión diaria de Codex. | Claude verifica la base conjunta en Windows. |
+| 8 dic 2026, Lima | Claude | Paso 0 reproducido en Windows (31 + 12). Paso 1 en rama `claude/paso1-futuro-oculto`: demo ficticia y 7 pruebas, 38 + 12 superadas, Ruff limpio. Sin red ni cuentas. | Rivera revisa la demo y decide el paso 2. |
