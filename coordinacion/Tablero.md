@@ -22,7 +22,8 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 - **Paso 2 decidido por Rivera (8 dic 2026).** Prototipo local sin red, solo con datos ficticios o grabados. Señal caduca a los 5 min. Entrada bloqueada si la cotización llega con más de 2 s de atraso. Cartera ficticia de US$1.000, una posición a la vez, máximo 10 % del capital (cifra de simulación, no dinero autorizado). Al terminar la sesión no se abren posiciones nuevas y las abiertas quedan pendientes de conciliar. Valores en `probable/config.py`.
 - **Paso 3 entregado para revisión** en `claude/paso3-reproduccion`: `uv run python -m probable`. Motor en `probable/motor.py` con bitácora JSONL de solo adiciones. Cumple: reinicio sin avisos ni posiciones duplicadas, futuro alterado sin cambiar decisiones previas, desconexión que conserva la posición y avisa, conciliación obligatoria tras reconectar o reiniciar, incidente si no coincide, salida tardía marcada como evaluación incompleta y precio de salida tomado de una cotización recibida. 14 pruebas nuevas; total 52 pruebas y 12 subpruebas, Ruff limpio.
 - **Pendiente del paso 3:** medir latencias (proveedor, cálculo y aviso) y probar noticias repetidas. Pasan al paso 6, cuando haya datos grabados.
-- **Siguiente:** paso 4, auditar datos y costos (fuente, cobertura IEX/SIP, comisiones, tamaño muestral). Requiere decidir si se crea una cuenta gratuita de datos de Alpaca; no se ha creado ninguna.
+- **Paso 4 en curso** en `claude/paso4-datos`, ver [auditoría de datos](Auditoria_Datos.md). Cuenta gratuita de Paper Trading creada por Rivera; claves solo en `.env`. IEX continuo desde el 27 jul 2020 (unas 1.600 sesiones de SPY), SIP desde el 4 ene 2016. Volumen IEX/SIP: mediana 1,63 % (p10 1,10 %, p90 2,58 %). Barras marcadas al inicio e incluyen horario extendido. G01 en SPY con IEX queda como exploratorio salvo que se use SIP 2016–2020 para el diseño.
+- **Siguiente:** completar el paso 4 (cotizaciones, BTC/USD, costos y tamaño muestral) y preparar el protocolo de G01 para el paso 5.
 
 ## Trabajo por etapas
 
@@ -35,6 +36,25 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 | 4 | Auditar datos y costos antes del estudio | Fuente, plaza, derechos, sesiones, huecos, cotización ejecutable, demoras, comisiones y tamaño muestral por mercado. Verificar horas de barras de 15 minutos. |
 | 5 | Cerrar G01 antes de mirar rendimientos | Protocolo fechado, mercados separados, corte cronológico, controles, costos y criterio de incertidumbre. Luego evaluar fuera de muestra. |
 | 6 | Evaluar vigilancia en tiempo real y memoria | Solo tras validar las fases previas. Medir latencia, falsas alarmas, incidentes, recuperación y degradación con IA desconectada. |
+
+## Varias simulaciones para entrenar (idea de Rivera, 8 dic 2026)
+
+Rivera quiere que el agente corra muchas simulaciones a la vez para aprender. Propuesta de Claude, para después del paso 5:
+
+1. **Laboratorio local de estrategias.** El mismo motor del paso 3 corre en paralelo varias variantes (umbrales, plazos, activos), cada una con su propia bitácora y cartera ficticia. Funciona con históricos grabados y en vivo con IEX, siempre con las mismas reglas contra el uso del futuro. No necesita otro bróker.
+2. **Registro de cada variante probada**, también las que fracasan. Con muchas variantes alguna gana por azar, así que se corrige por comparaciones múltiples (por ejemplo, Deflated Sharpe o White Reality Check) y se evalúa con fechas posteriores intactas. Ninguna variante se promueve sin revisión de Rivera.
+3. **Cuentas demo o paper solo para medir la ejecución.** Alpaca Paper ya existe. Capital.com demo queda como opción para comparar costos de CFD, tras confirmar que acepta clientes de Perú. No se usan como fuente de datos.
+4. **Sin dinero real** hasta que una variante muestre ventaja fuera de muestra con costos incluidos y Rivera lo decida.
+
+## Periodos de G01 aprobados por Rivera (8 dic 2026)
+
+Fijados antes de mirar rendimientos. Cualquier cambio posterior crea una versión nueva de G01 y exige una prueba final nueva.
+
+| Uso | Periodo | Fuente |
+|---|---|---|
+| Diseño y potencia | 4 ene 2016 a 24 jul 2020 | SIP |
+| Desarrollo y validación | 27 jul 2020 a 31 dic 2024 | IEX y SIP por separado. Propuesta: desarrollo hasta 30 dic 2022, validación 2023–2024 |
+| Prueba final intacta | 2 ene 2025 en adelante | IEX y SIP. No se calculan rendimientos de G01 en este periodo hasta cerrar el protocolo |
 
 ## Decisiones sobre G01 todavía pendientes
 
@@ -54,3 +74,5 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 7 dic 2026, Lima | Codex | Entorno y pruebas de bitácora combinados en copia aislada. Se pausó la revisión diaria de Codex. | Claude verifica la base conjunta en Windows. |
 | 8 dic 2026, Lima | Claude | Paso 0 reproducido en Windows (31 + 12). Paso 1 en rama `claude/paso1-futuro-oculto`: demo ficticia y 7 pruebas, 38 + 12 superadas, Ruff limpio. Sin red ni cuentas. | Rivera revisa la demo y decide el paso 2. |
 | 8 dic 2026, Lima | Claude | Paso 2 aprobado por Rivera. Paso 3 en `claude/paso3-reproduccion`: motor de reproducción sin red, 52 + 12 pruebas, Ruff limpio. | Rivera revisa; decidir cuenta gratuita de datos para el paso 4. |
+| 8 dic 2026, Lima | Claude | Paso 4 iniciado en `claude/paso4-datos`: cobertura IEX/SIP medida con la cuenta gratuita, sin guardar precios. | Completar costos, cotizaciones y BTC; protocolo G01. |
+| 8 dic 2026, Lima | Rivera | Aprueba los periodos de G01 y la idea del laboratorio de simulaciones. | Claude completa el paso 4. |
