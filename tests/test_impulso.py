@@ -179,3 +179,20 @@ def test_escenarios_opuestos_y_recuperacion(base):
     b.loc[b.index % 26 == 14, "open"] = 99.0
     comun = ejecutar(b)
     assert informe(comun[comun.estrategia == regla]).iloc[0].exceso == pytest.approx(0)
+
+
+def test_revision_claude_sesion_incompleta_se_omite_sin_inventar_precios():
+    from probable import impulso
+
+    dias = impulso.calendario(impulso.DESDE, date(2016, 3, 31))
+    tiempos = pd.DatetimeIndex([d + i * impulso.PASO for d in dias for i in range(26)])
+    barras = pd.DataFrame({"timestamp": tiempos, "open": 100.0, "high": 100.2, "low": 99.8,
+                           "close": 100.1, "volume": 1000})
+    hueco = dias[30] + 4 * impulso.PASO
+    barras = barras[barras.timestamp != hueco]
+    with pytest.raises(ValueError, match="falta barra"):
+        impulso.simular(barras, "SPY", impulso.DESDE, date(2016, 3, 31))
+    detalle = impulso.simular(barras, "SPY", impulso.DESDE, date(2016, 3, 31),
+                              omitir_incompletas=True)
+    assert impulso.preparar.omitidas == [dias[30].tz_convert("America/New_York").date()]
+    assert dias[30].tz_convert("America/New_York").date() not in set(detalle["sesion"])

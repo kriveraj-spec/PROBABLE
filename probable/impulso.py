@@ -23,8 +23,11 @@ def calendario(inicio: date, fin: date) -> pd.DatetimeIndex:
     return pd.DatetimeIndex(cal.loc[completas, "market_open"])
 
 
-def preparar(barras, activo, inicio, fin):
-    """Exige las 9 velas de formación y los tres precios de ejecución por sesión."""
+def preparar(barras, activo, inicio, fin, omitir_incompletas=False):
+    """Exige las 9 velas de formación y los tres precios de ejecución por sesión.
+
+    Con omitir_incompletas, una sesión a la que le falta alguna de esas barras se excluye
+    entera (no se inventan precios) y queda anotada en preparar.omitidas."""
     aperturas = calendario(inicio, fin)
     if len(aperturas) <= CALENTAMIENTO:
         raise ValueError("faltan sesiones para el calentamiento")
@@ -38,9 +41,16 @@ def preparar(barras, activo, inicio, fin):
     if ts.duplicated().any():
         raise ValueError("timestamp duplicado")
     b = barras.set_index(ts)
+    requeridas = [*range(9), 10, 14, 18]
+    incompletas = pd.DatetimeIndex([])
+    for i in requeridas:
+        incompletas = incompletas.union((aperturas + i * PASO).difference(b.index) - i * PASO)
+    preparar.omitidas = list(incompletas.tz_convert(ET).date)
+    if omitir_incompletas and len(incompletas):
+        aperturas = aperturas.difference(incompletas)
     sesiones = pd.Index(aperturas.tz_convert(ET).date, name="sesion")
     bloques = []
-    for i in [*range(9), 10, 14, 18]:
+    for i in requeridas:
         marcas = aperturas + i * PASO
         faltan = marcas.difference(b.index)
         if len(faltan):
@@ -100,9 +110,9 @@ def senales(formacion):
     return pd.DataFrame(salida), volumen
 
 
-def simular(barras, activo, inicio=DESDE, fin=HASTA):
+def simular(barras, activo, inicio=DESDE, fin=HASTA, omitir_incompletas=False):
     costo = costo_lado(activo)
-    aperturas, bloques = preparar(barras, activo, inicio, fin)
+    aperturas, bloques = preparar(barras, activo, inicio, fin, omitir_incompletas)
     reglas, volumen = senales(bloques[:9])
     entrada = bloques[9].open
     tablas = []

@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from probable.g01 import ET
-from probable.impulso import DESDE, HASTA, PASO, calendario, informe, simular
+from probable.impulso import DESDE, HASTA, PASO, calendario, informe, preparar, simular
 from probable.laboratorio import DIFERENCIAL_P90_PB
 
 FIN_DEMO = date(2016, 12, 30)
@@ -53,13 +53,16 @@ def main():
         datos, fin, modo = ficticias(), FIN_DEMO, "ficticio"
     else:
         datos, fin, modo = leer(args.datos, args.activo), HASTA, "diseno"
-    detalle = simular(datos, args.activo, DESDE, fin)
+    # Con datos reales, una sesión con una barra faltante se omite entera y se informa.
+    detalle = simular(datos, args.activo, DESDE, fin, omitir_incompletas=not args.demo)
     resumen = informe(detalle)
     carpeta = Path("salidas") / "impulso" / modo / args.activo
     carpeta.mkdir(parents=True, exist_ok=True)
     detalle.to_parquet(carpeta / "sesiones.parquet", index=False)
     resumen.to_csv(carpeta / "resumen.csv", index=False)
-    print(f"Modo {modo} | {args.activo} | {len(resumen)} variantes | {carpeta}")
+    omitidas = getattr(preparar, "omitidas", [])
+    print(f"Modo {modo} | {args.activo} | {len(resumen)} variantes | {carpeta} | "
+          f"sesiones omitidas por barras faltantes: {len(omitidas)} {omitidas[:5]}")
     print("Retornos diarios en fracción. El control opera con igual frecuencia esperada.")
     print(resumen.to_string(index=False))
 
