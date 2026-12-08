@@ -6,14 +6,16 @@ from decimal import Decimal
 import pytest
 
 from probable.config import Parametros
-from probable.escenario import eventos
+from probable.escenario import eventos, registro_demo
 from probable.motor import Motor, instante
+
+DEMO = registro_demo()  # evidencia inventada solo para el escenario ficticio
 
 ACTIVO = "ACTIVO-FICTICIO"
 
 
 def correr(ruta, evs):
-    m = Motor(ruta, ACTIVO)
+    m = Motor(ruta, ACTIVO, registro=DEMO)
     for e in evs:
         m.procesar(e)
     return m
@@ -68,7 +70,7 @@ def test_reinicio_reconstruye_el_mismo_estado(tmp_path):
     corte = indice(evs, "q2") + 1
     ruta = tmp_path / "b.jsonl"
     antes = correr(ruta, evs[:corte])
-    despues = Motor(ruta, ACTIVO)
+    despues = Motor(ruta, ACTIVO, registro=DEMO)
     assert despues.posicion == antes.posicion
     assert despues.efectivo == antes.efectivo
     assert despues.avisos[: len(antes.avisos)] == antes.avisos
@@ -147,7 +149,7 @@ def test_vela_abierta_se_rechaza(tmp_path):
     e = dict(eventos()[0])
     e["recepcion"] = e["inicio"]  # llega antes de cerrar
     with pytest.raises(ValueError, match="vela abierta"):
-        Motor(tmp_path / "b.jsonl", ACTIVO).procesar(e)
+        Motor(tmp_path / "b.jsonl", ACTIVO, registro=DEMO).procesar(e)
 
 
 def test_orden_temporal(tmp_path):

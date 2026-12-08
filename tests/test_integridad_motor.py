@@ -6,13 +6,15 @@ from decimal import Decimal
 import pytest
 
 from probable.config import Parametros
-from probable.escenario import eventos
+from probable.escenario import eventos, registro_demo
 from probable.motor import Motor
+
+DEMO = registro_demo()  # evidencia inventada solo para el escenario ficticio
 
 
 def preparar(tmp_path, comision="0"):
     p = Parametros(comision_por_operacion=Decimal(comision))
-    motor = Motor(tmp_path / "registro.jsonl", "DEMO", p)
+    motor = Motor(tmp_path / "registro.jsonl", "DEMO", p, registro=DEMO)
     for e in eventos():
         if e["id"] == "q2":
             return motor, e
@@ -73,7 +75,7 @@ def test_resultado_neto_con_ambas_comisiones(tmp_path, reiniciar):
     m.procesar(q)
     salida = m.posicion["salida_programada"]
     if reiniciar:
-        m = Motor(m.ruta, m.activo, m.p)
+        m = Motor(m.ruta, m.activo, m.p, registro=DEMO)
         m.procesar(
             {
                 "id": "conc",
@@ -106,3 +108,45 @@ def test_dato_futuro_no_adelanta_salida(tmp_path):
             }
         )
     assert m.posicion and len(m.operaciones) == 1
+
+
+def test_registro_real_veta_toda_entrada(tmp_path):
+    """Con el registro real del cerebro (G01 descartada) el motor no abre ninguna posición."""
+    m = Motor(tmp_path / "real.jsonl", "DEMO")
+    for e in eventos():
+        m.procesar(e)
+    assert not m.operaciones
+    vetos = [a for a in m.avisos if "Veto del agente de riesgo" in a.motivo]
+    assert vetos
+    assert "no registrada" in vetos[0].motivo or "sin ventaja demostrada" in vetos[0].motivo
+
+
+def test_dictamen_se_reproduce_al_reiniciar_aunque_cambie_el_registro(tmp_path):
+    from probable.cerebro import Registro
+
+    ruta = tmp_path / "r.jsonl"
+    m = Motor(ruta, "DEMO", registro=DEMO)
+    for e in eventos():
+        m.procesar(e)
+    antes = (m.efectivo, len(m.operaciones))
+    assert antes[1] > 0
+    otra = Motor(ruta, "DEMO", registro=Registro())  # registro vacío: hoy vetaría todo
+    assert (otra.efectivo, len(otra.operaciones)) == antes
+
+
+def test_perdida_del_dia_se_cuenta_por_fecha_de_lima(tmp_path):
+    from probable.motor import instante
+
+    m = Motor(tmp_path / "x.jsonl", "DEMO", registro=DEMO)
+    m.operaciones.append({"tipo": "venta", "hora": "2026-01-05T15:00:00+00:00", "resultado": "-25"})
+    m.operaciones.append({"tipo": "venta", "hora": "2026-01-05T16:00:00+00:00", "resultado": "5"})
+    assert m._perdida_del_dia(instante("2026-01-05T17:00:00+00:00")) == Decimal(20)
+    assert m._perdida_del_dia(instante("2026-01-06T17:00:00+00:00")) == Decimal(0)
+
+
+def test_veto_por_perdida_diaria_descarta_la_senal(tmp_path):
+    motor, entrada = preparar(tmp_path)
+    motor.operaciones.append({"tipo": "venta", "hora": entrada["recepcion"], "resultado": "-30"})
+    motor.procesar(entrada)
+    assert motor.posicion is None
+    assert any("pérdida diaria máxima" in a.motivo for a in motor.avisos)

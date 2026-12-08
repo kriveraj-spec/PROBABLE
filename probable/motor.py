@@ -4,6 +4,11 @@ Procesa eventos ficticios o grabados en orden de llegada y guarda una bitácora 
 adiciones (JSONL). Al reiniciar, reconstruye el estado desde la bitácora, ignora eventos ya
 procesados, no repite avisos y exige conciliar antes de volver a operar.
 
+Toda entrada pasa antes por el agente de riesgo (cerebro C4, `probable.riesgo`): si la hipótesis
+no está validada por el cerebro, o se rompe cualquier límite, la señal se descarta con los
+motivos del veto. El dictamen se guarda en la bitácora para que un reinicio reproduzca la misma
+decisión aunque el registro del cerebro haya cambiado después.
+
 Solo simulación: no hay red, cuentas, órdenes reales ni modelos de lenguaje.
 """
 
@@ -17,6 +22,8 @@ from decimal import ROUND_DOWN, Decimal, InvalidOperation
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from probable import riesgo
+from probable.cerebro import Registro
 from probable.config import Parametros
 
 LIMA = ZoneInfo("America/Lima")
@@ -65,7 +72,8 @@ def _precio(valor: object) -> Decimal:
 class Motor:
     """Una estrategia, un activo, una posición ficticia como máximo."""
 
-    def __init__(self, bitacora: Path, activo: str, parametros: Parametros | None = None):
+    def __init__(self, bitacora: Path, activo: str, parametros: Parametros | None = None,
+                 registro: Registro | None = None, hipotesis: str | None = None):
         self.ruta = Path(bitacora)
         self.activo = activo
         self.p = parametros or Parametros()
@@ -83,6 +91,12 @@ class Motor:
         self.posicion: dict | None = None
         self.efectivo = self.p.capital_ficticio
         self.ultima: datetime | None = None
+        # Por defecto, el registro real del cerebro: sin hipótesis validada no hay entradas.
+        self.registro = registro if registro is not None else Registro.cargar()
+        self.hipotesis = hipotesis or self.p.estrategia
+        self._dictamenes: dict[str, dict] = {}  # dictámenes ya registrados, por evento
+        self._evento_actual: str | None = None
+        self._dictamen_nuevo: dict | None = None
 
         if self.ruta.exists():
             self._reconstruir()
@@ -91,15 +105,16 @@ class Motor:
     def _reconstruir(self) -> None:
         self._reproduciendo = True
         n = 0
-        for linea in self.ruta.read_text(encoding="utf-8").splitlines():
-            if not linea.strip():
-                continue
-            registro = json.loads(linea)
+        registros = [json.loads(linea) for linea in self.ruta.read_text(encoding="utf-8").splitlines()
+                     if linea.strip()]
+        self._dictamenes = {r["evento_id"]: r for r in registros if r["registro"] == "dictamen"}
+        for registro in registros:
             if registro["registro"] == "evento":
                 n += 1
                 self._ids.add(registro["evento"]["id"])
+                self._evento_actual = registro["evento"]["id"]
                 self._aplicar(registro["evento"])
-            else:
+            elif registro["registro"] == "aviso":
                 aviso = Aviso(**registro["aviso"])
                 self._claves.add(aviso.clave)
                 self.avisos.append(aviso)
@@ -116,9 +131,12 @@ class Motor:
         if self.ultima is not None and ahora < self.ultima:
             raise ValueError("orden temporal: evento anterior al último procesado")
         self._nuevos = []
+        self._evento_actual, self._dictamen_nuevo = evento["id"], None
         self._aplicar(evento)
         self._ids.add(evento["id"])
         lineas = [json.dumps({"registro": "evento", "evento": evento}, ensure_ascii=False)]
+        if self._dictamen_nuevo:
+            lineas.append(json.dumps(self._dictamen_nuevo, ensure_ascii=False))
         lineas += [json.dumps({"registro": "aviso", "aviso": asdict(a)}, ensure_ascii=False)
                    for a in self._nuevos]
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -232,8 +250,12 @@ class Motor:
         if venta <= self.pendiente["nivel"]:
             self._descartar_pendiente(ahora, f"El precio vendedor {venta} volvió bajo el nivel.")
             return
-        monto = self.p.capital_ficticio * self.p.fraccion_max_posicion
+        monto = self.efectivo * self.p.fraccion_max_posicion
         cantidad = (monto / venta).quantize(Decimal("0.0001"), rounding=ROUND_DOWN)
+        dictamen = self._revisar_riesgo(ahora, origen, venta, cantidad)
+        if not dictamen["aprobada"]:
+            self._descartar_pendiente(ahora, "Veto del agente de riesgo: " + "; ".join(dictamen["motivos"]) + ".")
+            return
         costo = cantidad * venta + self.p.comision_por_operacion
         self.efectivo -= costo
         salida = ahora + self.p.horizonte
@@ -248,6 +270,29 @@ class Motor:
                      f"Salida fija; nivel de referencia {self.pendiente['nivel']}.",
                      f"Salida programada a las {_lima(salida)}.")
         self.pendiente = None
+
+    def _perdida_del_dia(self, ahora: datetime) -> Decimal:
+        hoy = ahora.astimezone(LIMA).date()
+        neto = sum((Decimal(o["resultado"]) for o in self.operaciones
+                    if o["tipo"] == "venta" and instante(o["hora"]).astimezone(LIMA).date() == hoy),
+                   Decimal(0))
+        return max(Decimal(0), -neto)
+
+    def _revisar_riesgo(self, ahora: datetime, origen: datetime, precio: Decimal,
+                        cantidad: Decimal) -> dict:
+        """Dictamen del agente de riesgo. Al reconstruir se reutiliza el de la bitácora."""
+        if self._reproduciendo and self._evento_actual in self._dictamenes:
+            return self._dictamenes[self._evento_actual]
+        propuesta = riesgo.Propuesta(self.hipotesis, self.activo, self.pendiente["decidida"], origen,
+                                     precio, cantidad)
+        contexto = riesgo.Contexto(ahora, self.sesion_abierta, 1 if self.posicion else 0, self.efectivo,
+                                   self._perdida_del_dia(ahora), self.conciliacion_pendiente,
+                                   not self.conectado)
+        d = riesgo.revisar(propuesta, contexto, self.registro, self.p)
+        registro = {"registro": "dictamen", "evento_id": self._evento_actual,
+                    "aprobada": d.aprobada, "motivos": d.motivos}
+        self._dictamen_nuevo = registro
+        return registro
 
     def _cerrar(self, ahora: datetime, origen: datetime, compra: Decimal) -> None:
         pos = self.posicion
