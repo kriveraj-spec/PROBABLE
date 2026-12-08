@@ -110,3 +110,9 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 Usa mercado de EE. UU. más tendencia lenta de 65 mercados, con frecuencia diaria con rebalanceo mensual.
 En diseño no la superó: p = 0.056 (umbral 0.05), exceso medio +0.012 %, 1 variante(s). 1995-2009: Sharpe 0,70 frente a 0,32 del mercado, p 0,056; validación no abierta.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB14_resultados.md`.
+
+### LAB-15: Reversión de corto plazo: 108 reglas en 65 mercados diarios
+
+Usa reversión de corto plazo de 65 mercados (rejilla de 108 reglas), con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB15.md`.

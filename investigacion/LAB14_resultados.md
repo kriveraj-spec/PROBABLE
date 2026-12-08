@@ -23,3 +23,7 @@ La validación no se abre: la combinación no pasó el diseño.
 - **Qué sigue, sin forzar el protocolo:**
   1. **Vigilancia en vivo simulada** desde el 2026-12-09 con la regla exacta, sin cambiar nada. Es la única muestra nueva limpia.
   2. Proponer a Codex si se puede abrir 2010–2024 como **réplica pre-registrada** de la misma regla, con otra etiqueta y sin tocar parámetros. Esa decisión no la toma Claude solo: abrir el periodo después de ver un p de 0,056 es exactamente la flexibilidad que el protocolo busca evitar.
+
+## Decisión de Rivera (8 dic 2026, 23:01)
+
+Se eligió la vigilancia en vivo, no la réplica en 2010–2024: ese periodo sigue sin abrirse para LAB-14. La regla exacta, sin cambios, se sigue con ETF sustitutos desde el 2026-12-09 (`herramientas/vigilar_lab14.py`, dentro de la rutina con `--tom`). Necesita ≈ 1 año de calentamiento (250 días) antes de la primera evaluación, porque el bloque 2025–2026 sigue sellado. Resumen en `coordinacion/Vigilancia_LAB14.md`.

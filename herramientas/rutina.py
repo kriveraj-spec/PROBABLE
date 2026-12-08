@@ -14,6 +14,9 @@ def ejecutar(base=None, tom=False):
         from herramientas import vigilar_tom
 
         vigilar_tom.main()
+        from herramientas import vigilar_lab14
+
+        vigilar_lab14.main()
     try:
         from herramientas import decidir
 
