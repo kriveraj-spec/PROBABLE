@@ -25,6 +25,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-5 | Cambio de mes y momentum de industrias, French 1926–2024 | Pasan el diseño; ninguna supera la validación. TOM −4/+3 sigue vivo (+0,37 %, p 0,046 frente al umbral 0,0167) | [resultados](../investigacion/LAB5_resultados.md) |
 | LAB-6 | Solo TOM −4/+3: internacional (French) y 8 ETF reales (Stooq) | Internacional pasa (p 0,029); ETF queda en p 0,059. No supera; familia TOM cerrada. Prob. del cerebro 20,5 % | [resultados](../investigacion/LAB6_resultados.md) |
 | LAB-7 | Predicción mensual del mercado con VIX, prima de varianza (VRP), tasas, crédito y estructura del VIX (FRED + French) | Ninguna pasa el diseño. Mejor: VRP (R² OOS 5,2 %, t CW 1,74, p ajustado 0,21), con la ganancia concentrada en 2008–09 y 2011. Validación sin abrir. Prob. del cerebro 3 % | [resultados](../investigacion/LAB7_resultados.md) |
+| LAB-8 | Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos), 6 variantes | Diseño 1975–2009: las 6 pasan (t 3–5). Validación 2010–2024: ninguna; la mejor rinde 0 % neto. Prob. del cerebro 1,1 % | [resultados](../investigacion/LAB8_resultados.md) |
+| LAB-9 | Aprendizaje automático walk-forward (ridge, boosting, bosque, ensamble) en los 16 mercados | Diseño 1990–2009: pasan 3 de 4. Validación 2010–2024: los 3 pierden; redescubren la tendencia (corr. 0,6–0,7). Prob. 1,2 % | [resultados](../investigacion/LAB9_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -42,6 +44,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 12. Los errores de programación se detectan mejor con salvaguardas de entrada (p. ej., rechazar precios donde van rendimientos) que revisando a ojo.
 13. Vigilar en vivo un efecto mensual pequeño es lentísimo: con δ = 0,25 % y σ = 2,8 % por cambio de mes, la prueba secuencial necesita ≈ 470 meses de media para decidir. La vigilancia del cambio de mes es un registro honesto, no una vía rápida.
 14. La información que no sale del precio tampoco basta por sí sola. La prima de varianza fue la mejor pista (R² 5 %), pero su ventaja aparece casi solo en crisis, y seis variantes diluyen el umbral. Una prueba futura debe ser de una sola hipótesis y condicionada a régimen.
+15. Una anomalía publicada no es una ventaja disponible. El seguimiento de tendencia se replica con t = 5 antes de 2010 y no rinde nada después. El laboratorio funciona; lo que se acabó es el efecto.
+16. El aprendizaje automático no crea información: con 16 mercados mensuales redescubre la tendencia y falla igual que ella. El boosting sobreajusta con tan pocos datos. Más modelos sobre la misma información no ayudan; hace falta información nueva o cambiar el objetivo (primas de riesgo).
 
 ## Discrepancias abiertas
 
@@ -59,10 +63,16 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - **Codex:** revisar `probable/cerebro.py` (C1 y C2) y el [plan maestro](Plan_maestro.md).
 - **Rivera:** la pérdida diaria máxima del agente de riesgo es 2 % (US$20 ficticios) por defecto y se puede ajustar; es una propuesta que puede cambiar.
 - **Claude:** registrar cada cambio de mes desde ahora como evidencia nueva de TOM −4/+3 (vigilancia simulada, sin operar ni tocar 2025+).
+- **Codex:** cuestionar el [criterio para operar](Criterio_operar.md) y la contaminación declarada de la validación de LAB-9.
+- **Rivera:** decidir si el proyecto busca primas de riesgo (carry, plazo, volatilidad) además de anomalías.
 - **Codex:** cuestionar [Debilidades.md](Debilidades.md), sobre todo los puntos 4 a 7.
 - **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 
 ## Historial de decisiones
+
+- 2026-12-08: LAB-9 (aprendizaje automático) pasa el diseño y falla la validación. Se escribe el criterio para operar en [Criterio_operar.md](Criterio_operar.md).
+
+- 2026-12-08: Rivera pide generalizar (sin nicho fijo de mineras). LAB-8 de tendencia multiactivo: pasa el diseño y falla la validación; familia cerrada. Se agrega un panel visual local (`uv run python -m probable.panel`).
 
 - 2026-12-08: LAB-7 (VIX, VRP, tasas y crédito) cerrado en diseño, sin abrir validación. COT excluido: la CFTC bloquea las descargas automáticas con una verificación anti-robots, que no se salta.
 

@@ -243,5 +243,78 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-8",
+    "descripcion": "Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos)",
+    "familia": "tendencia multiactivo",
+    "informacion": "tendencia propia de 16 mercados de varias clases de activo",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-8",
+    "documento": "investigacion/LAB8_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0005,
+        "exceso": 0.0032,
+        "variantes": 6,
+        "potencia": 0.9,
+        "nota": "réplica 1975-2009: las 6 pasan, t de 3,0 a 5,0",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.487,
+        "exceso": 0.0,
+        "variantes": 6,
+        "potencia": 0.3,
+        "nota": "2010-2024: ninguna pasa; la mejor (TSMOM_6) rinde 0,0 % anual neto y las demás pierden",
+        "umbral": 0.05,
+        "t": [
+          -1.669,
+          -0.972,
+          0.013,
+          -0.73,
+          -1.038,
+          -0.81
+        ],
+        "ncp": 1.2
+      }
+    }
+  },
+  {
+    "id": "LAB-9",
+    "descripcion": "Aprendizaje automático (ridge, boosting, bosque, ensamble) en 16 mercados",
+    "familia": "aprendizaje automático",
+    "informacion": "aprendizaje automático sobre 16 mercados multiactivo",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-9",
+    "documento": "investigacion/LAB9_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.001,
+        "exceso": 0.0029,
+        "variantes": 4,
+        "potencia": 0.7,
+        "nota": "1990-2009 fuera de muestra: pasan ridge, bosque y ensamble; el boosting no",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.589,
+        "exceso": -0.0003,
+        "variantes": 3,
+        "potencia": 0.3,
+        "nota": "2010-2024: los tres pierden; correlación 0,6-0,7 con la regla de tendencia",
+        "umbral": 0.05,
+        "t": [
+          -1.4,
+          -0.538,
+          -0.282
+        ],
+        "ncp": 1.2
+      }
+    }
   }
 ]
