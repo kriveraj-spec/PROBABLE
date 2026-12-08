@@ -1,4 +1,5 @@
-"""Audita el registro y actualiza el panel sin abrir el navegador. La red requiere --tom."""
+"""Audita el registro, actualiza las decisiones del cerebro y el panel sin abrir el navegador.
+La red solo se usa con --tom."""
 
 import argparse
 import sys
@@ -13,6 +14,12 @@ def ejecutar(base=None, tom=False):
         from herramientas import vigilar_tom
 
         vigilar_tom.main()
+    try:
+        from herramientas import decidir
+
+        decidir.main()
+    except FileNotFoundError as exc:  # sin datos locales (p. ej. en CI) el panel sale sin decisiones nuevas
+        print(f"Decisor omitido: falta {exc.filename}")
     html = panel.generar(registro)
     panel.SALIDA.parent.mkdir(parents=True, exist_ok=True)
     panel.SALIDA.write_text(html, encoding="utf-8")
