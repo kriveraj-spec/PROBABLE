@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 11 hipótesis (95 variantes en diseño) y 11 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 12 hipótesis (95 variantes en diseño) y 11 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
 
 Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -79,3 +79,9 @@ Usa aprendizaje automático sobre 16 mercados multiactivo, con frecuencia mensua
 En diseño la superó: p = 0.001 (umbral 0.05), exceso medio +0.290 %, 4 variante(s). 1990-2009 fuera de muestra: pasan ridge, bosque y ensamble; el boosting no.
 En validación (fuera de muestra) no la superó: p = 0.589 (umbral 0.05), exceso medio -0.030 %, 3 variante(s). 2010-2024: los tres pierden; correlación 0,6-0,7 con la regla de tendencia.
 Probabilidad prudente de ventaja real: 1.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB9_resultados.md`.
+
+### LAB-10: Cartera de primas de riesgo (acciones, plazo, carry, volatilidad) contra solo acciones
+
+Usa primas de riesgo de cuatro clases (acciones, plazo, carry y volatilidad), con frecuencia mensual.
+Todavía no tiene resultados.
+Probabilidad prudente de ventaja real: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB10.md`.

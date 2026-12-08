@@ -70,6 +70,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 
 ## Historial de decisiones
 
+- 2026-12-08: **Cambio de objetivo aprobado por Rivera** ("prosigue, y si no está mal"). Además de buscar anomalías (ganarle al mercado), el proyecto busca **cobrar primas de riesgo con riesgo controlado**: acciones, plazo, carry de divisas y volatilidad. La vara de comparación es "solo acciones". Todo sigue en simulación, y el dinero real es una decisión aparte. Primer estudio: LAB-10.
+
 - 2026-12-08: LAB-9 (aprendizaje automático) pasa el diseño y falla la validación. Se escribe el criterio para operar en [Criterio_operar.md](Criterio_operar.md).
 
 - 2026-12-08: Rivera pide generalizar (sin nicho fijo de mineras). LAB-8 de tendencia multiactivo: pasa el diseño y falla la validación; familia cerrada. Se agrega un panel visual local (`uv run python -m probable.panel`).
