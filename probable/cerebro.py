@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import math
+import numbers
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
@@ -44,9 +45,19 @@ class Evidencia:
     def __post_init__(self) -> None:
         if not isinstance(self.t, list):
             raise TypeError("se espera una lista de estadísticos")
-        for x in (self.p, self.exceso, self.potencia, self.umbral, self.ncp, *self.t):
-            if type(x) not in (int, float) or not math.isfinite(x):
+
+        def real(x):
+            # Acepta números de numpy (lo que entregan pandas y los bootstraps) y los guarda como
+            # float de Python; rechaza booleanos, textos, NaN e infinitos.
+            if isinstance(x, bool) or not isinstance(x, numbers.Real) or not math.isfinite(x):
                 raise ValueError("evidencia numérica no válida")
+            return float(x)
+
+        for campo in ("p", "exceso", "potencia", "umbral", "ncp"):
+            setattr(self, campo, real(getattr(self, campo)))
+        self.t = [real(x) for x in self.t]
+        if isinstance(self.variantes, numbers.Integral) and not isinstance(self.variantes, bool):
+            self.variantes = int(self.variantes)
         if not 0 <= self.p <= 1 or not 0 <= self.potencia <= 1 or not 0 < self.umbral < 1:
             raise ValueError("p, potencia o umbral fuera de rango")
         if type(self.variantes) is not int or self.variantes < 1 or self.ncp < 0:

@@ -15,7 +15,7 @@ DIR = Path(__file__).resolve().parents[1] / "datos" / "french"
 CORTE = pd.Timestamp("2024-12-31")
 
 
-def _seccion(texto: str, titulo: str | None) -> pd.DataFrame:
+def _seccion(texto: str, titulo: str | None, faltantes: str = "error") -> pd.DataFrame:
     lineas = texto.splitlines()
     if titulo is None:
         ini = next(i for i, l in enumerate(lineas) if l.startswith(","))
@@ -26,14 +26,17 @@ def _seccion(texto: str, titulo: str | None) -> pd.DataFrame:
     df.index = pd.to_datetime(df.index.astype(str).str.strip(), format="%Y%m%d")
     df.columns = df.columns.str.strip()
     if (df <= -99.99).any().any():
-        raise ValueError("faltan datos (-99.99): revisar antes de usar")
+        if faltantes != "nan":
+            raise ValueError("faltan datos (-99.99): revisar antes de usar")
+        df = df.mask(df <= -99.99)  # carteras que aún no existían: sin dato, no pérdida total
     return df.loc[df.index <= CORTE] / 100
 
 
-def leer(nombre: str, titulo: str | None = None, directorio: Path = DIR) -> pd.DataFrame:
+def leer(nombre: str, titulo: str | None = None, directorio: Path = DIR,
+         faltantes: str = "error") -> pd.DataFrame:
     with zipfile.ZipFile(directorio / nombre) as z:
         texto = z.read(z.namelist()[0]).decode("latin-1")
-    return _seccion(texto, titulo)
+    return _seccion(texto, titulo, faltantes)
 
 
 def mercado(directorio: Path = DIR) -> pd.Series:
@@ -49,5 +52,6 @@ def mercado_region(region: str, directorio: Path = DIR) -> pd.Series:
     return (f["Mkt-RF"] + f["RF"]).rename(region)
 
 
-def industrias(n: int = 10, directorio: Path = DIR) -> pd.DataFrame:
-    return leer(f"{n}_Industry_Portfolios_Daily_CSV.zip", "Average Value Weighted Returns -- Daily", directorio)
+def industrias(n: int = 10, directorio: Path = DIR, faltantes: str = "error") -> pd.DataFrame:
+    return leer(f"{n}_Industry_Portfolios_Daily_CSV.zip", "Average Value Weighted Returns -- Daily",
+                directorio, faltantes)
