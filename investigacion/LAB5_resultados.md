@@ -17,7 +17,7 @@ SPA de Hansen da los mismos p que el Reality Check aquí, porque ninguna variant
 
 ## Qué se aprende
 
-1. **La réplica funciona.** El cambio de mes era enorme antes de publicarse: 4 sesiones de cada mes sumaban +0,49 % por encima de lo normal, positivo en 9 de 10 décadas. Esto valida que el laboratorio detecta efectos reales cuando existen; no es un sistema que lo rechaza todo.
+1. **La réplica funciona.** El cambio de mes era enorme antes de publicarse: 4 sesiones de cada mes sumaban +0,49 % por encima de lo normal, positivo en cada década de 1920 a 1980. Esto valida que el laboratorio detecta efectos reales cuando existen; no es un sistema que lo rechaza todo.
 2. **La ventana clásica (−1 a +3) murió después de publicarse.** Por década: +0,54 % en los 80, +0,38 % en los 90, +0,02 % en los 2000, +0,06 % en los 2010 y +0,10 % en los 2020. Es el patrón de decaimiento que describen McLean y Pontiff (2016).
 3. **La ventana ancha (−4 a +3) no murió**: +0,31 % en los 2000, +0,33 % en los 2010 y +0,32 % en los 2020. Una explicación posible es que el efecto se adelantó: los inversores que lo conocen compran antes del cambio de mes. **Esta lectura es posterior a ver los datos**, así que no cuenta como evidencia y tiene que probarse con datos nuevos.
 4. **El momentum de industrias se debilitó**: +0,22 % en diseño y +0,15 % en validación, sin significancia. Concuerda con los reportes de que el efecto se apagó hacia el año 2000.
