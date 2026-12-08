@@ -38,3 +38,7 @@ GBM_h5 NO pasa (p bruto unilateral < 0,05 y neto > 0).
 - **Ningún bloque de 3 años le gana al mercado,** ni siquiera 2022–24, que fue malo para las acciones.
 - **Conclusión:** la familia "leer gráficos de índices y carteras con modelos" queda cerrada para PROBABLE con datos públicos diarios. El modelo propio sirve como filtro de dirección (más o menos 54–58 % de acierto), pero no como fuente de ganancias por sí solo.
 - **Purga y embargo:** se aplicaron igual que en LAB-11, con 10 días hábiles entre la última etiqueta usada y el inicio de cada bloque (`lab11.indices_entrenamiento`, con prueba en `tests/test_lab11.py::test_embargo`).
+
+## Corrección posterior (8 dic 2026)
+
+Según el [diagnóstico de decisiones](Diagnostico_decisiones.md), el acierto del 54 % a 5 días es igual al del control "siempre sube" en las mismas posiciones (53–56 % por bloque). No hay señal de dirección más allá de la deriva.

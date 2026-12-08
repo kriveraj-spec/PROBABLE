@@ -45,3 +45,7 @@ La validación no se abre: ninguna variante pasó el diseño.
 - GBM_h5 es el único candidato con señal neta. Repetir el diseño solo con esa variante sería sesgo de selección; esa evidencia ya está gastada.
 - Lo honesto es una **réplica independiente**: los mismos modelos fijos aplicados a otro universo nunca usado, por ejemplo ETF sectoriales y de países con datos de Alpaca o Stooq, con un protocolo nuevo.
 - La alternativa es subir la frecuencia de información con datos que no tenemos, como el libro de órdenes o noticias.
+
+## Corrección posterior (8 dic 2026)
+
+El [diagnóstico de decisiones](Diagnostico_decisiones.md) muestra que el acierto del 51–54 % de esta tabla no supera al control "siempre sube" en las posiciones tomadas. La frase "los modelos sí aprenden algo real" de la lectura queda corregida: aprendieron sobre todo la deriva alcista. Se conserva el texto original.

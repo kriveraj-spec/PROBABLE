@@ -53,6 +53,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 17. Las primas de riesgo existen, pero "ganarle a las acciones" depende del periodo: en 2010–2024 las acciones de EE. UU. rindieron el doble de su promedio. Una cartera de primas da menos caída, no necesariamente más retorno. Un solo dato faltante puede borrar años de una ventana móvil: auditar los huecos después de construir cada serie, no solo en los datos de entrada.
 18. Un modelo propio que lee gráficos aprende algo real (acierto de 51–54 %) en índices y carteras, pero no lo suficiente para ganarle al mercado después de costos y de corregir por comparaciones múltiples. En datos diarios, cada activo debe usar su propio calendario: unir mercados con feriados distintos borró casi la mitad de los ejemplos.
 19. La mejor variante de un diseño casi siempre rinde menos fuera de muestra: GBM_h5 bajó de 7,6 % a 1,5 % anual. Desde LAB-12, todo pre-registro se hace con `herramientas/etiquetar.py`, que bloquea la etiqueta si C7 objeta y la adenda no responde.
+20. Un porcentaje de acierto no significa nada sin controles. En las posiciones que tomaron LAB-11 y LAB-12, el modelo acertó lo mismo que "siempre sube", y sus probabilidades no fueron mejores que la frecuencia histórica de cada activo ([diagnóstico](../investigacion/Diagnostico_decisiones.md), guía de Codex del PR #39). El "aprendió algo real" que se le dijo a Rivera queda corregido: lo que aprendió fue la deriva alcista.
 
 ## Revisión cruzada de Codex
 
