@@ -13,7 +13,7 @@ import json
 import os
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
-from decimal import ROUND_DOWN, Decimal
+from decimal import ROUND_DOWN, Decimal, InvalidOperation
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -50,6 +50,16 @@ class Aviso:
 
 def _lima(t: datetime) -> str:
     return t.astimezone(LIMA).strftime("%H:%M:%S")
+
+
+def _precio(valor: object) -> Decimal:
+    try:
+        precio = Decimal(str(valor))
+    except InvalidOperation as exc:
+        raise ValueError("precio inválido") from exc
+    if not precio.is_finite() or precio <= 0:
+        raise ValueError("precio no positivo o no finito")
+    return precio
 
 
 class Motor:
@@ -150,19 +160,28 @@ class Motor:
 
     def _aplicar(self, e: dict) -> None:
         ahora = instante(e["recepcion"])
+        # Validar antes de mover el reloj o descartar una señal. También al reconstruir.
+        aplicar = getattr(self, f"_e_{e['tipo']}")
+        if e["tipo"] == "barra":
+            if ahora < instante(e["inicio"]) + self.p.duracion_barra:
+                raise ValueError("vela abierta: no puede usarse antes de su cierre")
+            if _precio(e["cierre"]) > _precio(e["maximo"]):
+                raise ValueError("cierre superior al máximo de la vela")
+        elif e["tipo"] == "cotizacion":
+            if instante(e["origen"]) > ahora:
+                raise ValueError("cotización futura respecto de la recepción")
+            if _precio(e["compra"]) > _precio(e["venta"]):
+                raise ValueError("cotización cruzada")
         self.ultima = ahora
-        if self.pendiente and ahora > self.pendiente["vence"]:
+        if self.pendiente and ahora >= self.pendiente["vence"]:
             self._avisar(self.pendiente["vence"], "DESCARTAR",
                          "La señal venció sin cotización ejecutable válida.",
                          proxima="Siguiente vela cerrada.")
             self.pendiente = None
-        getattr(self, f"_e_{e['tipo']}")(e, ahora)
+        aplicar(e, ahora)
 
     def _e_barra(self, e: dict, ahora: datetime) -> None:
-        inicio = instante(e["inicio"])
-        if ahora < inicio + self.p.duracion_barra:
-            raise ValueError("vela abierta: no puede usarse antes de su cierre")
-        maximo, cierre = Decimal(e["maximo"]), Decimal(e["cierre"])
+        maximo, cierre = Decimal(str(e["maximo"])), Decimal(str(e["cierre"]))
         previas = self.maximos[-self.p.ventana_nivel:]
         self.maximos.append(maximo)
         if len(previas) < self.p.ventana_nivel:
@@ -189,7 +208,7 @@ class Motor:
 
     def _e_cotizacion(self, e: dict, ahora: datetime) -> None:
         origen = instante(e["origen"])
-        compra, venta = Decimal(e["compra"]), Decimal(e["venta"])
+        compra, venta = Decimal(str(e["compra"])), Decimal(str(e["venta"]))
         atraso = ahora - origen
         if atraso > self.p.tolerancia_cotizacion:
             if self.pendiente or self.posicion:
@@ -219,6 +238,7 @@ class Motor:
         self.efectivo -= costo
         salida = ahora + self.p.horizonte
         self.posicion = {"cantidad": cantidad, "precio_entrada": venta, "entrada": ahora,
+                         "costo_entrada": costo,
                          "salida_programada": salida, "nivel": self.pendiente["nivel"]}
         self.operaciones.append({"tipo": "compra", "hora": ahora.isoformat(),
                                  "cantidad": str(cantidad), "precio": str(venta)})
@@ -232,7 +252,8 @@ class Motor:
     def _cerrar(self, ahora: datetime, origen: datetime, compra: Decimal) -> None:
         pos = self.posicion
         ingreso = pos["cantidad"] * compra - self.p.comision_por_operacion
-        resultado = ingreso - pos["cantidad"] * pos["precio_entrada"]
+        # El ingreso ya descuenta la salida. La compra también tuvo comisión.
+        resultado = ingreso - pos["costo_entrada"]
         self.efectivo += ingreso
         tardia = origen - pos["salida_programada"] > self.p.tolerancia_salida
         self.operaciones.append({"tipo": "venta", "hora": ahora.isoformat(),
