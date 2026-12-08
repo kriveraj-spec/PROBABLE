@@ -65,3 +65,9 @@ def test_french_lee_secciones_y_corta_en_2024(tmp_path):
         z.writestr("x.csv", texto)
     df = french.industrias(10, tmp_path)
     assert list(df.columns) == ["A", "B"] and len(df) == 1 and df.iloc[0, 0] == pytest.approx(0.01)
+
+
+def test_tom_rechaza_precios_en_lugar_de_rendimientos():
+    precios = 100 * (1 + _serie()).cumprod()
+    with pytest.raises(ValueError):
+        lab5.tom(lab5.Variante("T", "TOM", 4, 3), precios)

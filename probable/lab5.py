@@ -53,6 +53,8 @@ def tom(v: Variante, r: pd.Series, periodizar=None, costo: float = COSTO_MERCADO
     ida y vuelta, menos el rendimiento medio compuesto de una ventana de la misma longitud en
     el mismo periodo (todas las posiciones posibles)."""
     periodo_de = periodizar or periodo
+    if (r.abs() > 0.5).mean() > 0.01:
+        raise ValueError("la serie parece de precios, no de rendimientos diarios")
     r = r.sort_index()
     mes = r.index.to_period("M")
     ultimo = np.flatnonzero(mes[:-1] != mes[1:])  # última sesión de cada mes

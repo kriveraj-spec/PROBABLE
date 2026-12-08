@@ -5,7 +5,7 @@ import warnings
 
 import pandas as pd
 
-from herramientas.lab4 import SIMBOLOS, RAIZ
+from herramientas.lab4 import RAIZ, SIMBOLOS
 from probable import g01, stooq
 from probable import laboratorio as lab
 

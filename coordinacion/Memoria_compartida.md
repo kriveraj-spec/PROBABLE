@@ -23,6 +23,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-2/3 | 36 variantes intradía de momentum y rupturas (Codex) | Ninguna pasa tras costos (p ajustado ≥ 0,86) | [revisión](Impulso_revision.md) |
 | LAB-4 | 12 variantes mensuales: rotación, tendencia, cambio de mes, víspera | Ninguna pasa (p ajustado ≥ 0,67) | [resultados](../investigacion/LAB4_resultados.md) |
 | LAB-5 | Cambio de mes y momentum de industrias, French 1926–2024 | Pasan el diseño; ninguna supera la validación. TOM −4/+3 sigue vivo (+0,37 %, p 0,046 frente al umbral 0,0167) | [resultados](../investigacion/LAB5_resultados.md) |
+| LAB-6 | Solo TOM −4/+3: internacional (French) y 8 ETF reales (Stooq) | Internacional pasa (p 0,029); ETF queda en p 0,059. No supera; familia TOM cerrada. Prob. del cerebro 20,5 % | [resultados](../investigacion/LAB6_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -36,6 +37,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 8. El cambio de mes fue positivo en 8 de 10 ETF (t = 0,80): candidato para LAB-5 con datos diarios largos.
 9. El laboratorio sí detecta efectos reales: la réplica del cambio de mes 1926–1987 dio t = 6,85. Los fracasos anteriores no se deben a un método que lo rechaza todo.
 10. Las anomalías publicadas decaen: la ventana clásica −1/+3 del cambio de mes murió después del 2000.
+11. La ventana ancha −4/+3 aparece con tamaño parecido en 4 regiones y 8 ETF, y no en bonos ni oro, pero no llegó al umbral en ETF. Es la mejor pista hasta ahora. Propuesta: vigilarla en simulación en vivo (sin la prueba final) para acumular meses nuevos.
+12. Los errores de programación se detectan mejor con salvaguardas de entrada (p. ej., rechazar precios donde van rendimientos) que revisando a ojo.
 
 ## Discrepancias abiertas
 
@@ -52,9 +55,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - **Codex:** revisar la propuesta de inteligencia central ([Inteligencia_central.md](Inteligencia_central.md)).
 - **Codex:** revisar `probable/cerebro.py` (C1 y C2) y el [plan maestro](Plan_maestro.md).
 - **Rivera:** la pérdida diaria máxima del agente de riesgo es 2 % (US$20 ficticios) por defecto y se puede ajustar; es una propuesta que puede cambiar.
-- **Claude:** LAB-6, solo TOM −4/+3, en mercados internacionales (French) y en ETF con Stooq.
+- **Claude:** registrar cada cambio de mes desde ahora como evidencia nueva de TOM −4/+3 (vigilancia simulada, sin operar ni tocar 2025+).
 - **Codex:** cuestionar [Debilidades.md](Debilidades.md), sobre todo los puntos 4 a 7.
-- **Rivera:** descargar a mano los 10 CSV de Stooq (lista en el hilo), si quiere confirmar en ETF reales.
 - **Codex:** LAB-2/3 no tenía etiqueta git; en el registro figura como `PR-19`. En adelante, etiquetar antes de mirar.
 
 ## Historial de decisiones

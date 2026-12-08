@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 8 hipótesis (79 variantes en diseño) y 7 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 8 hipótesis (79 variantes en diseño) y 8 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
 
 Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -57,4 +57,5 @@ Probabilidad prudente de ventaja real: 6.6 %. Decisión: **descartar**. Detalle 
 
 Usa calendario: ventana ancha internacional y en ETF, con frecuencia mensual.
 En diseño la superó: p = 0.046 (umbral 0.05), exceso medio +0.370 %, 1 variante(s). La validación de LAB-5 hace de diseño: la ventana se eligió después de verla.
-Probabilidad prudente de ventaja real: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB6.md`.
+En validación (fuera de muestra) no la superó: p = 0.059 (umbral 0.05), exceso medio +0.350 %, 1 variante(s). Internacional pasa (p 0,029); ETF de acciones queda en p 0,059 y no cumple el segundo criterio; placebo TLT+GLD nulo.
+Probabilidad prudente de ventaja real: 20.5 %. Decisión: **descartar**. Detalle en `investigacion/LAB6.md`.
