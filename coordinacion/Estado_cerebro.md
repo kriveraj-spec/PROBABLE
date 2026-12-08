@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 10 hipótesis (91 variantes en diseño) y 10 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
+**Conclusión: sin ventaja demostrada.** Se han probado 11 hipótesis (91 variantes en diseño) y 10 quedaron descartadas. Por eso PROBABLE no recomienda ninguna operación, ni siquiera ficticia.
 
 Cómo se decide: una hipótesis empieza con una probabilidad del 5 % de tener ventaja real. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -72,3 +72,9 @@ Usa tendencia propia de 16 mercados de varias clases de activo, con frecuencia m
 En diseño la superó: p = 0.0005 (umbral 0.05), exceso medio +0.320 %, 6 variante(s). Réplica 1975-2009: las 6 pasan, t de 3,0 a 5,0.
 En validación (fuera de muestra) no la superó: p = 0.487 (umbral 0.05), exceso medio +0.000 %, 6 variante(s). 2010-2024: ninguna pasa; la mejor (TSMOM_6) rinde 0,0 % anual neto y las demás pierden.
 Probabilidad prudente de ventaja real: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB8_resultados.md`.
+
+### LAB-9: Aprendizaje automático (ridge, boosting, bosque, ensamble) en 16 mercados
+
+Usa aprendizaje automático sobre 16 mercados multiactivo, con frecuencia mensual.
+Todavía no tiene resultados.
+Probabilidad prudente de ventaja real: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB9.md`.
