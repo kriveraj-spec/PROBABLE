@@ -251,7 +251,35 @@
     "informacion": "tendencia propia de 16 mercados de varias clases de activo",
     "frecuencia": "mensual",
     "etiqueta": "LAB-8",
-    "documento": "investigacion/LAB8.md",
-    "fases": {}
+    "documento": "investigacion/LAB8_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0005,
+        "exceso": 0.0032,
+        "variantes": 6,
+        "potencia": 0.9,
+        "nota": "réplica 1975-2009: las 6 pasan, t de 3,0 a 5,0",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.487,
+        "exceso": 0.0,
+        "variantes": 6,
+        "potencia": 0.3,
+        "nota": "2010-2024: ninguna pasa; la mejor (TSMOM_6) rinde 0,0 % anual neto y las demás pierden",
+        "umbral": 0.05,
+        "t": [
+          -1.669,
+          -0.972,
+          0.013,
+          -0.73,
+          -1.038,
+          -0.81
+        ],
+        "ncp": 1.2
+      }
+    }
   }
 ]
