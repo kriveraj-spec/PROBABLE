@@ -28,10 +28,22 @@ def periodo(s: date) -> str:
     return "diseno" if s < INICIO_VALIDACION else "validacion"
 
 
+def clasificar(op: pd.DataFrame) -> pd.Series:
+    """Separa las operaciones cuya señal y salida pertenecen a periodos distintos."""
+    senal = op["sesion"].map(periodo)
+    entrada = op["entrada_t"].dt.tz_convert(g01.ET).dt.date
+    salida = op["salida_t"].dt.tz_convert(g01.ET).dt.date
+    if (op["sesion"].isna().any() or entrada.isna().any() or salida.isna().any()
+            or (entrada < op["sesion"]).any() or (op["salida_t"] <= op["entrada_t"]).any()):
+        raise ValueError("cronología inválida en el laboratorio")
+    return senal.where(senal == salida.map(periodo), "cruce")
+
+
 def simular_activo(simbolo: str) -> pd.DataFrame:
     warnings.filterwarnings("ignore", category=FutureWarning)
     b = g01.sesion_regular(pd.read_parquet(DATOS / f"{simbolo.lower()}_15m_sip_20160101_20250101.parquet"))
-    assert b["sesion"].max() < INICIO_PRUEBA
+    if b["sesion"].max() >= INICIO_PRUEBA:
+        raise ValueError("prueba final: fuera del laboratorio")
     d = lab.diario(b)
     per = pd.Series([periodo(s) for s in d.index], index=d.index)
     salida = []
@@ -39,7 +51,7 @@ def simular_activo(simbolo: str) -> pd.DataFrame:
         op = lab.operaciones(est, b, d, simbolo)
         if op.empty:
             continue
-        op["periodo"] = op["sesion"].map(per)
+        op["periodo"] = clasificar(op)
         refs = {p: lab.referencia(est, d[per == p]) for p in ("diseno", "validacion")}
         op["x"] = op["r"] - op["periodo"].map(refs)
         salida.append(op)
@@ -66,11 +78,13 @@ def main() -> None:
         ops = pd.concat(pool.map(simular_activo, SIMBOLOS), ignore_index=True)
     dis, val = ops[ops["periodo"] == "diseno"], ops[ops["periodo"] == "validacion"]
 
+    cruces = int((ops["periodo"] == "cruce").sum())
     res_d = lab.bootstrap_max_t(dis[["estrategia", "sesion", "x"]])
     vivas = res_d[(res_d["media"] > 0) & (res_d["p_ajustado"] < 0.10)]["estrategia"].tolist()
     lineas = ["# Laboratorio · tanda 1", "",
               ("Exceso = rendimiento neto − deriva del ETF en una ventana igual. Costos "
               "conservadores. Protocolo: investigacion/Laboratorio.md."), "",
+              f"Operaciones excluidas por cruzar de diseño a validación: {cruces}.", "",
               f"## Diseño 2016–2021 (24 estrategias, {len(dis)} operaciones)", "",
               *tabla(res_d, dis), "",
               f"**Pasan a validación ({len(vivas)}):** {', '.join(vivas) or 'ninguna'}", ""]
