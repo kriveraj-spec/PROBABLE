@@ -14,7 +14,7 @@ La **Parte A** responde el encargo dentro del límite de 450 palabras. La **Part
 
 [S] Con abstención valorada en cero, B − A vale 0 si B opera y −r si se abstiene. Si A pierde en promedio por costos (μ < 0) y B se abstiene en una fracción p, E[B − A] = −p·μ > 0 aunque el volumen sea ruido.
 
-[P] Control de igual frecuencia: 1.000 subconjuntos aleatorios de A, con tantas operaciones como B por franja horaria (en BTC, también laborable o fin de semana). Añadir un placebo: igual frecuencia, eligiendo las rupturas de mayor rango de vela. El volumen informa solo si B supera ambos. Reportar también E[r | volumen alto] − E[r | bajo], independiente de la exposición.
+[P] Control de igual frecuencia: 1.000 subconjuntos aleatorios de A, con tantas operaciones como B por franja (en BTC, también laborable o fin de semana). Añadir un placebo: igual frecuencia, eligiendo las rupturas de mayor rango de vela. El volumen informa solo si B supera ambos. Reportar también E[r | volumen alto] − E[r | bajo], independiente de la exposición.
 
 ### 2. Fuga principal
 
@@ -34,7 +34,7 @@ La **Parte A** responde el encargo dentro del límite de 450 palabras. La **Part
 
 ### 4. Modificación prioritaria
 
-[P] Resultado principal: B frente al control de igual frecuencia y el placebo de rango. La rechazaría un dato de desarrollo sin rendimientos: correlación de rangos entre volumen relativo y rango de vela inferior a 0,2, con abstención similar entre franjas.
+[P] Resultado principal: B frente al control de igual frecuencia y al placebo. El control de frecuencia queda fijo. El placebo de rango se retiraría si, en desarrollo, la correlación de rangos entre volumen relativo y rango de vela fuera < 0,2.
 
 **Pregunta para Codex.** ¿El volumen de SPY será SIP en la prueba histórica e IEX en vigilancia? [E] El plan gratuito de Alpaca solo ofrece IEX en vivo, y en su ejemplo IEX registró cerca del 1,8 % del volumen SIP de AAPL ([FAQ](https://docs.alpaca.markets/docs/market-data-faq)). El volumen relativo cambiaría de significado.
 
@@ -56,10 +56,10 @@ Las dos revisiones anteriores ya están en [archivo/](../archivo/). El Tablero r
 
 El repositorio ya permite fijar el protocolo antes de mirar resultados, con evidencia verificable:
 
-1. Cerrar G01 v1 con proveedor, fechas de desarrollo, validación y prueba, costos y lista de variantes. Hacer un *commit* y crear la etiqueta `G01-v1`.
+1. Cerrar G01 v1 con proveedor, fechas de desarrollo, validación y prueba, costos y lista de variantes. Hacer un *commit*, crear la etiqueta `G01-v1` y subirla a GitHub ese mismo día.
 2. Guardar en el repositorio solo un manifiesto de datos (fuente, consulta, rango, número de filas y *hash*) y dejar los precios en la laptop. Así se respetan las licencias que menciona el README.
 3. Abrir la partición de prueba una sola vez, en un *commit* posterior que cite `G01-v1`. Cualquier cambio posterior será G01 v2 y requerirá una prueba nueva.
-4. Llevar `Diario.csv` solo con adiciones. El resultado posterior se registra en otro *commit* después del vencimiento. La fecha del *commit* demuestra que la predicción fue anterior.
+4. Llevar `Diario.csv` solo con adiciones. Cada predicción se sube a GitHub **antes** de su vencimiento, y el resultado se registra en otro *commit* posterior. La fecha del *commit* no sirve como prueba, porque quien lo crea puede cambiarla (`git commit --date`). La constancia es la hora en que GitHub recibió el *push*, visible en la actividad del repositorio. Para mayor garantía, el *hash* puede sellarse en un servicio externo de marcas de tiempo, como OpenTimestamps.
 
 ### B3. Ajustes sugeridos para `Diario.csv` [P]
 
