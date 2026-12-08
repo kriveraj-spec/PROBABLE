@@ -23,7 +23,10 @@ La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas su
 - **Paso 3 entregado para revisión** en `claude/paso3-reproduccion`: `uv run python -m probable`. Motor en `probable/motor.py` con bitácora JSONL de solo adiciones. Cumple: reinicio sin avisos ni posiciones duplicadas, futuro alterado sin cambiar decisiones previas, desconexión que conserva la posición y avisa, conciliación obligatoria tras reconectar o reiniciar, incidente si no coincide, salida tardía marcada como evaluación incompleta y precio de salida tomado de una cotización recibida. 14 pruebas nuevas; total 52 pruebas y 12 subpruebas, Ruff limpio.
 - **Pendiente del paso 3:** medir latencias (proveedor, cálculo y aviso) y probar noticias repetidas. Pasan al paso 6, cuando haya datos grabados.
 - **Paso 4 en curso** en `claude/paso4-datos`, ver [auditoría de datos](Auditoria_Datos.md). Cuenta gratuita de Paper Trading creada por Rivera; claves solo en `.env`. IEX continuo desde el 27 jul 2020 (unas 1.600 sesiones de SPY), SIP desde el 4 ene 2016. Volumen IEX/SIP: mediana 1,63 % (p10 1,10 %, p90 2,58 %). Barras marcadas al inicio e incluyen horario extendido. G01 en SPY con IEX queda como exploratorio salvo que se use SIP 2016–2020 para el diseño.
-- **Siguiente:** completar el paso 4 (cotizaciones, BTC/USD, costos y tamaño muestral) y preparar el protocolo de G01 para el paso 5.
+- **Paso 4 cerrado** salvo detalles menores (ver auditoría §8). Tasas SEC (US$20,60 por millón en ventas) y FINRA son despreciables para G01.
+- **Paso 5:** [protocolo G01 v1](../investigacion/G01_v1.md) fijado con la etiqueta `G01-v1` antes de calcular rendimientos. Código en `probable/g01.py` y `herramientas/estudio_g01.py`.
+- **Resultado G01 v1:** [no cumple](../investigacion/G01_v1_resultados.md). Desarrollo prometía (p = 0,001), pero validación SIP dio p = 0,20 e IEX cambió de signo. El volumen no aporta información confirmada. Pista para v2: excluir la barra de 9:30 ET y ampliar a unos 10 ETF líquidos. 2025–2026 sigue intacto.
+- **Siguiente:** diseñar G01 v2 multi-ETF y el laboratorio de simulaciones paralelas.
 
 ## Trabajo por etapas
 
@@ -76,3 +79,4 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 8 dic 2026, Lima | Claude | Paso 2 aprobado por Rivera. Paso 3 en `claude/paso3-reproduccion`: motor de reproducción sin red, 52 + 12 pruebas, Ruff limpio. | Rivera revisa; decidir cuenta gratuita de datos para el paso 4. |
 | 8 dic 2026, Lima | Claude | Paso 4 iniciado en `claude/paso4-datos`: cobertura IEX/SIP medida con la cuenta gratuita, sin guardar precios. | Completar costos, cotizaciones y BTC; protocolo G01. |
 | 8 dic 2026, Lima | Rivera | Aprueba los periodos de G01 y la idea del laboratorio de simulaciones. | Claude completa el paso 4. |
+| 8 dic 2026, Lima | Claude | Paso 5 en `claude/paso5-g01`: G01 v1 pre-registrado (etiqueta `G01-v1`) y evaluado; no cumple en validación. 60 + 12 pruebas. | Diseñar G01 v2 multi-ETF y el laboratorio. |

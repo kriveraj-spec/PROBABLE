@@ -1,0 +1,52 @@
+"""Descarga barras de 15 minutos de SPY a datos/ (carpeta ignorada por Git).
+
+Nunca descarga el periodo de prueba final de G01 (desde el 2 ene 2025) salvo con --prueba-final,
+que solo debe usarse una vez, después de fijar el protocolo. Uso:
+    uv run python -m herramientas.descargar_barras
+"""
+
+import argparse
+import os
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+from alpaca.data.enums import Adjustment, DataFeed
+from alpaca.data.historical import StockHistoricalDataClient
+from alpaca.data.requests import StockBarsRequest
+from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+from dotenv import load_dotenv
+
+RAIZ = Path(__file__).resolve().parents[1]
+INICIO_PRUEBA = datetime(2025, 1, 1, tzinfo=UTC)
+TRAMOS = {"sip": datetime(2016, 1, 1, tzinfo=UTC), "iex": datetime(2020, 7, 27, tzinfo=UTC)}
+
+
+def descargar(feed: str, inicio: datetime, fin: datetime) -> Path:
+    load_dotenv(RAIZ / ".env")
+    cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
+    pedido = StockBarsRequest(symbol_or_symbols="SPY", timeframe=TimeFrame(15, TimeFrameUnit.Minute),
+                              start=inicio, end=fin, feed=DataFeed(feed),
+                              adjustment=Adjustment.ALL)
+    df = cliente.get_stock_bars(pedido).df.reset_index()
+    destino = RAIZ / "datos" / f"spy_15m_{feed}_{inicio:%Y%m%d}_{fin:%Y%m%d}.parquet"
+    destino.parent.mkdir(exist_ok=True)
+    df.to_parquet(destino, index=False)
+    return destino
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--prueba-final", action="store_true")
+    args = ap.parse_args()
+    for feed, inicio in TRAMOS.items():
+        fin = datetime(2026, 12, 5, tzinfo=UTC) if args.prueba_final else INICIO_PRUEBA
+        if args.prueba_final:
+            inicio = INICIO_PRUEBA
+        ruta = descargar(feed, inicio, fin)
+        print(f"{feed}: {ruta.name} ({ruta.stat().st_size / 1e6:.1f} MB)")
+
+
+if __name__ == "__main__":
+    main()
