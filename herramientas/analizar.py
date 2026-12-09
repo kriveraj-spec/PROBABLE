@@ -16,6 +16,7 @@ import pandas as pd
 from herramientas import activos
 from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
+from herramientas.lab25 import realizada
 from probable import intradia, monitor, stooq
 from probable import pronostico as pn
 
@@ -182,6 +183,11 @@ def ficha(simbolo: str, barras: pd.DataFrame, cot, z: dict) -> tuple[str, pd.Ser
     if cierres.empty:
         return f"# {simbolo}\n\nAún no hay barras en vivo desde el {monitor.INICIO_VIGILANCIA}.\n", cierres, []
     vb, c = var_barra(cierres), costo(simbolo, cot)
+    if not activos.es_cripto(simbolo):  # LAB-25: varianza realizada con el salto de la noche, en cuanto hay 2 días
+        s = intradia.sesion(barras.assign(close=barras["close"].astype(float)))
+        if s["fecha"].nunique() >= 2:
+            sig = realizada(s.sort_values("inicio"), minimo=2)[1].iloc[-1]
+            vb = (sig / 100) ** 2 / 252 / 26
     filas = rangos(simbolo, vb, z, c)
     nivel, razones = confianza(simbolo, len(cierres), z)
     vol_anual = np.sqrt(vb * barras_por_dia(simbolo) * (365 if activos.es_cripto(simbolo) else 252))

@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 25 hipótesis (492 variantes en diseño) y 24 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 26 hipótesis (493 variantes en diseño) y 24 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -168,5 +168,5 @@ Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-25: Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios
 
 Usa barras de 15 minutos y cierres diarios de 16 activos, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB25_resultados.md`.
+En diseño la superó: p = 0.0003 (umbral 0.05), exceso medio +0.043 %, 1 variante(s). Winkler medio 1 sesión A 0,06805, B 0,06761 (−0,6 %); mejora en 13 de 16 activos; cobertura 89,4% frente a 89,1%.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB25_resultados.md`.

@@ -8,13 +8,13 @@ import sys
 import numpy as np
 import pandas as pd
 
-from herramientas import intradia_vivo as iv
 from herramientas.lab4 import RAIZ
 from herramientas.lab24 import prueba, winkler
 from probable import intradia
 from probable import pronostico as pn
 
-ACTIVOS = iv.ACCIONES
+ACTIVOS = ["SPY", "QQQ", "IWM", "DIA", "XLE", "XLF", "XLK", "XLV", "TLT", "GLD",
+           "CPER", "FCX", "SCCO", "NVDA", "AAPL", "MSFT"]
 FIN_CAL, PRUEBA, FIN, LAM = "2021-12-31", "2022-01-01", "2024-12-31", 0.94
 
 
