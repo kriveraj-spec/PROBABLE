@@ -38,6 +38,7 @@ def test_ciclo_diario_completo(tmp_path, monkeypatch):
     assert por_activo["GLD"] == len(sesiones) - 20  # el oro espera 20 sesiones de su propia volatilidad
     calificados = [p for p in diario if "resultado" in p]
     assert sum(p["activo"] == "SPY" for p in calificados) == len(sesiones) - 5
+    assert all("promesa_cumplida" in p["decision"] for p in calificados)  # la bitácora juzga cada decisión
     for p in calificados:  # cada calificación usa el cierre 5 sesiones después
         i = sesiones.get_loc(pd.Timestamp(p["fecha"]))
         assert np.isclose(p["resultado"]["r"], cierres[p["activo"]].iloc[i + 5] / p["cierre"] - 1)

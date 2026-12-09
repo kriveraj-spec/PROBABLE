@@ -16,7 +16,7 @@ import pandas as pd
 
 from herramientas import vigilar_tom
 from herramientas.lab4 import RAIZ
-from probable import freno, monitor, stooq
+from probable import bitacora, freno, monitor, stooq
 from probable import pronostico as pn
 from probable.lab7 import fred
 
@@ -62,6 +62,8 @@ def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: d
             final = cierres[p["activo"]].iloc[sesiones.index(f) + p["h"]]
             if pd.notna(final):
                 p["resultado"] = pn.calificar(p, float(final))
+                if "decision" in p:
+                    bitacora.calificar(p)
     comunes = [d for d in sesiones if d in vix.index]
     if comunes:
         d = comunes[-1]
@@ -77,6 +79,7 @@ def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: d
                 pr = pn.pronosticar(cal[a], float(vol) * k, float(c), str(d.date()), a).dict()
                 pr["vix"], pr["ajuste"] = float(vol), k  # se guarda la volatilidad sin corregir
                 pr["freno"], pr["tamano"] = f, pr["tamano"] * f
+                bitacora.anotar(pr, diario)
                 diario.append(pr)
     return diario
 
