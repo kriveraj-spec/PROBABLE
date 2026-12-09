@@ -17,6 +17,9 @@ def ejecutar(base=None, tom=False):
         from herramientas import vigilar_lab14
 
         vigilar_lab14.main()
+        from herramientas import pronostico_diario
+
+        pronostico_diario.main()
     try:
         from herramientas import decidir
 

@@ -1,0 +1,112 @@
+"""Pronóstico diario en vivo (simulado) a 5 sesiones para SPY, QQQ, IWM y DIA, con diario de
+aciertos que califica cada pronóstico cuando madura y corrige la escala con sus errores.
+Uso: uv run python -m herramientas.pronostico_diario
+
+Calibración: datos hasta 2024 (Stooq + VIX de FRED). En vivo solo usa cierres (Alpaca) y VIX
+(FRED) desde el 2026-12-09: el bloque 2025-01-02 … 2026-12-08 sigue sellado. No opera.
+Los pronósticos quedan en salidas/ (sin versionar); a coordinacion/ solo van agregados."""
+
+import io
+import json
+import sys
+import urllib.request
+
+import numpy as np
+import pandas as pd
+
+from herramientas import vigilar_tom
+from herramientas.lab4 import RAIZ
+from probable import monitor, stooq
+from probable import pronostico as pn
+from probable.lab7 import fred
+
+ACTIVOS = ["SPY", "QQQ", "IWM", "DIA"]
+DIARIO = RAIZ / "salidas" / "pronosticos.jsonl"
+DETALLE = RAIZ / "salidas" / "pronostico.md"
+RESUMEN = RAIZ / "coordinacion" / "Pronostico_diario.md"
+
+
+def calibracion() -> dict[str, np.ndarray]:
+    vix = fred("VIXCLS")
+    return {a: pn.tabla_z(stooq.leer(a)["cierre"], vix)["z"].to_numpy() for a in ACTIVOS}
+
+
+def vix_vivo() -> pd.Series:
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
+    with urllib.request.urlopen(url, timeout=30) as f:
+        df = pd.read_csv(io.StringIO(f.read().decode()), parse_dates=["observation_date"], index_col="observation_date")
+    s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
+    return s.loc[s.index >= pd.Timestamp(monitor.INICIO_VIGILANCIA)]
+
+
+def leer_diario(ruta=DIARIO) -> list[dict]:
+    return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()] if ruta.exists() else []
+
+
+def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: dict[str, np.ndarray]) -> list[dict]:
+    """Califica los pronósticos maduros y agrega los del último día con cierre y VIX (sin duplicar)."""
+    sesiones = list(cierres.index)
+    for p in diario:
+        f = pd.Timestamp(p["fecha"])
+        if "resultado" not in p and f in sesiones and sesiones.index(f) + p["h"] < len(sesiones):
+            final = cierres[p["activo"]].iloc[sesiones.index(f) + p["h"]]
+            if pd.notna(final):
+                p["resultado"] = pn.calificar(p, float(final))
+    comunes = [d for d in sesiones if d in vix.index]
+    if comunes:
+        d = comunes[-1]
+        hechos = {(p["fecha"], p["activo"]) for p in diario}
+        for a in ACTIVOS:
+            c = cierres.at[d, a] if a in cierres else np.nan
+            if pd.notna(c) and (str(d.date()), a) not in hechos:
+                vivos = np.array([p["resultado"]["r"] / float(pn.escala(p["vix"], p["h"]))
+                                  for p in diario if p["activo"] == a and "resultado" in p])
+                k = pn.ajuste_aprendido(cal[a], vivos)
+                pr = pn.pronosticar(cal[a], float(vix.at[d]) * k, float(c), str(d.date()), a).dict()
+                pr["ajuste"] = k
+                diario.append(pr)
+    return diario
+
+
+def agregados(diario: list[dict]) -> dict:
+    cal = [p for p in diario if "resultado" in p]
+    if not cal:
+        return {"pronosticos": len(diario), "calificados": 0}
+    r = [p["resultado"] for p in cal]
+    return {"pronosticos": len(diario), "calificados": len(cal),
+            "cobertura_5_95": float(np.mean([x["dentro"] for x in r])),
+            "brier_caida": float(np.mean([x["brier_caida"] for x in r])),
+            "brier_sube": float(np.mean([x["brier_sube"] for x in r])),
+            "subio": float(np.mean([x["subio"] for x in r]))}
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    cal = calibracion()
+    try:
+        cierres = vigilar_tom.descargar()
+    except ValueError:  # aún no hay barras diarias desde el inicio de la vigilancia
+        cierres = pd.DataFrame(columns=ACTIVOS)
+    vix = vix_vivo()
+    diario = actualizar(leer_diario(), cierres, vix, cal)
+    DIARIO.parent.mkdir(exist_ok=True)
+    DIARIO.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in diario), encoding="utf-8")
+    ag = agregados(diario)
+    ult = [p for p in diario if p["fecha"] == max((q["fecha"] for q in diario), default="")]
+    filas = ["| activo | cierre | VIX | peor razonable (5 %) | mediana | mejor razonable (95 %) | P(sube) | P(caída > 3 %) | tamaño máx. |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    filas += [f"| {p['activo']} | {p['cierre']:.2f} | {p['vix']:.1f} | {100 * p['p05']:+.1f} % | {100 * p['p50']:+.1f} % | "
+              f"{100 * p['p95']:+.1f} % | {100 * p['p_sube']:.0f} % | {100 * p['p_caida']:.0f} % | {100 * p['tamano']:.0f} % |" for p in ult]
+    estado = (f"Pronósticos del {ult[0]['fecha']} a 5 sesiones." if ult else
+              "Pendiente: aún no hay un cierre y un VIX posteriores al 2026-12-09.")
+    DETALLE.write_text("\n".join(["# Pronóstico diario (local, sin versionar)", "", estado, "", *(filas if ult else []), "",
+                                  "Tamaño máx.: fracción de la cuenta para que el escenario malo (5 %) no cueste más de 2 %.",
+                                  "Señal direccional: ninguna validada; P(sube) es la frecuencia histórica."]), encoding="utf-8")
+    RESUMEN.write_text("\n".join(["# Pronóstico diario: diario de aciertos (agregados)", "",
+                                  "Generado por `herramientas/pronostico_diario.py`. Solo agregados: los pronósticos viven en `salidas/`.", "",
+                                  *[f"- {k}: {round(v, 4) if isinstance(v, float) else v}" for k, v in ag.items()], ""]), encoding="utf-8")
+    print(estado, ag)
+
+
+if __name__ == "__main__":
+    main()
