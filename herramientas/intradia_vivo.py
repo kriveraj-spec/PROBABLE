@@ -20,6 +20,7 @@ import pandas as pd
 from herramientas import activos, descargar_cripto
 from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
+from herramientas.lab25 import realizada
 from probable import intradia, monitor, stooq
 from probable import pronostico as pn
 from probable.lab7 import fred
@@ -47,8 +48,12 @@ def calibracion() -> dict[str, dict]:
                    else RAIZ / "datos" / f"{a.lower()}_15m_sip_20160101_20250101.parquet")
         s = intradia.sesion(pd.read_parquet(archivo, columns=["timestamp", "close"]), cripto=a in CRIPTO)
         prf = intradia.perfil(s)
-        diarios = stooq.leer(a)["cierre"] if a in pdx.ACTIVOS else activos.cierres(a)
-        t = intradia.tabla(s, intradia.sigma_diaria(a, diarios, vix, VOL_PROPIA), prf)
+        if a in VOL_PROPIA and a not in CRIPTO:  # LAB-25: volatilidad realizada con las barras de 15 minutos
+            sig = realizada(s)[1] / 100
+        else:
+            diarios = stooq.leer(a)["cierre"] if a in pdx.ACTIVOS else activos.cierres(a)
+            sig = intradia.sigma_diaria(a, diarios, vix, VOL_PROPIA)
+        t = intradia.tabla(s, sig, prf)
         salida[a] = {"z": t["z"].to_numpy(), "perfil": prf}
     CAL.parent.mkdir(exist_ok=True)
     np.savez(CAL, cal=np.array(salida, dtype=object))
@@ -92,7 +97,12 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
         s = intradia.sesion(b, cripto=a in CRIPTO).sort_values("inicio").reset_index(drop=True)
         ultima = 95 if a in CRIPTO else 25
         cierre_dia = s.groupby("fecha")["close"].last()
-        sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
+        if a in VOL_PROPIA and a not in CRIPTO:
+            # LAB-25 (adoptado): varianza realizada. En vivo arranca con 5 días en vez de 20 para no esperar un mes;
+            # ese arranque no se validó aparte: la escala aprendida y la confianza lo vigilan.
+            sigma = (realizada(s, minimo=5)[1] / 100).shift(1)
+        else:
+            sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
         por_inicio = {str(x.inicio): i for i, x in s.iterrows()}
         z, prf = cal[a]["z"], cal[a]["perfil"]
         acum = prf.cumsum()

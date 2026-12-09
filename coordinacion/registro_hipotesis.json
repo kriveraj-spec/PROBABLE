@@ -1031,5 +1031,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-25",
+    "descripcion": "Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios",
+    "familia": "volatilidad",
+    "informacion": "barras de 15 minutos y cierres diarios de 16 activos",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-25",
+    "documento": "investigacion/LAB25_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0003,
+        "exceso": 0.000434,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Winkler medio 1 sesión A 0,06805, B 0,06761 (−0,6 %); mejora en 13 de 16 activos; cobertura 89,4% frente a 89,1%",
+        "umbral": 0.05,
+        "t": [
+          3.4
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

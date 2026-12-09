@@ -22,3 +22,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L17 | El diferencial de crédito no mejora P(caída) sobre la volatilidad; las series mensuales clásicas ya están en la volatilidad | LAB-22 |
 | L18 | Ejecutar a la apertura mejora poco las peores semanas (CVaR 5 % −2,52 % frente a −2,59 %); el primer golpe de un crash no se evita con el momento de ejecución | LAB-23 |
 | L19 | En reportes de resultados el rango de acciones individuales falla 1 de cada 4 veces; ensancharlo no mejora el puntaje global de forma significativa (p 0,25) | LAB-24 |
+| L20 | La volatilidad realizada de barras de 15 minutos mejora el rango a 1 día en 13 de 16 activos (p 0,0003, efecto pequeño) | LAB-25 |

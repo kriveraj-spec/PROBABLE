@@ -2,13 +2,14 @@
 
 Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba final sigue sellada.
 
-- Veredicto: **sin ventaja demostrada**. Hipótesis: 25 (17 descartada_diseno, 7 descartada_validacion, 1 pendiente_validacion). Variantes probadas: 492.
+- Veredicto: **sin ventaja demostrada**. Hipótesis: 26 (17 descartada_diseno, 7 descartada_validacion, 2 pendiente_validacion). Variantes probadas: 493.
 
 ## Decisiones vigentes
 
 - **¿Operar alguna señal propia (en simulación)?:** no operar.
 - **Riesgo del mercado de EE. UU. el próximo mes:** riesgo normal o bajo: tamaño habitual.
 - **LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente:** candidata: siguiente fase pre-registrada.
+- **LAB-25: Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios:** candidata: siguiente fase pre-registrada.
 
 ## Vigilancias en vivo
 
@@ -23,8 +24,8 @@ Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba fin
 
 ### Tendencia como complemento (LAB-14)
 
-- Estado: **calentando** (0 sesiones nuevas).
-- Faltan ≈ 332 sesiones para la primera evaluación (las reglas usan 250 días).
+- Estado: **calentando** (1 sesiones nuevas).
+- Faltan ≈ 331 sesiones para la primera evaluación (las reglas usan 250 días).
 
 ## Pronóstico diario: sorpresas por régimen de VIX
 
