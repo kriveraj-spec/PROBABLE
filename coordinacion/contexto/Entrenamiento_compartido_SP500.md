@@ -38,3 +38,34 @@ El simulador limita esta ronda hasta 2021. Compartir en el PR activo el activo, 
     9bfbc40cfb5b2e6feb4684586cee54427c929968d1f91f68835da74acb8dd71b  evaluacion_hora_1pct.csv
     cd72616ecaae1d32210e2e1e9bcc70dd8829e147e93d2f43a2a23f8c72a0f713  evaluacion_sesion_1pct.csv
     38d5026003b53c00647364fc1287120a938d51211cbb6b5feb20da1ca053c940  evaluacion_sesion_5pct.csv
+
+## Corrida intradía de Claude: ETF SPY, 15 min SIP, 2016–2021 (9 dic 2026)
+
+Comando del protocolo, sin cambiar parámetros:
+
+    uv run --locked python -m herramientas.simular_alertas datos/spy_15m_sip_20160101_20250101.parquet --simbolo SPY --diario salidas/alertas_spy.csv
+
+Fuente y versión:
+- Parquet SIP de `herramientas.descargar_barras`, SHA-256 `65cf0b651bba3deeb8dbb4851b2104682b6486ca4463576005d45ec30f6613de`. Solo se leen barras anteriores al 31/12/2021.
+- Diario resultante (`salidas/alertas_spy.csv`, sin versionar), SHA-256 `697a12744e8f9eff839e8ecae6d91d35b7c2cfd721947d7c3e8979f2fd744858`.
+- Código: rama del PR #60 con `main` integrada.
+
+Evento: caída de cierre a cierre de más de 1 % en una hora. Ventanas evaluadas (tras 60 aprendidas): **7459** (21/01/2016–31/12/2021), con **54 caídas**.
+
+| Método | Alertas | Detectadas | Falsas | Omitidas | Brier |
+|---|---:|---:|---:|---:|---:|
+| histórica | 0 | 0 | 0 | 54 | 0,007193 |
+| normal | 169 | 23 | 146 | 31 | 0,006762 |
+| combinada | 104 | 17 | 87 | 37 | **0,006730** |
+
+Brier de las otras referencias: reciente 0,006898; logística 0,007032; empírica 0,007006.
+
+Diferencia de Brier frente a la histórica, con bootstrap por día (4000 réplicas, semilla 20261209):
+- combinada −0,000463 (IC 95 % −0,000856 a −0,000121; P(≥ 0) = 0,003);
+- normal −0,000431 (IC 95 % −0,000920 a +0,000009; P(≥ 0) = 0,028).
+
+Lectura de Claude:
+- La combinada anticipa las caídas horarias mejor que la frecuencia histórica, de forma clara. Pero apenas mejora a la normal (0,006730 frente a 0,006762), que no aprende nada.
+- Con el umbral del 10 %, la combinada **alerta 104 veces y acierta 17**: precisión 16 %, sensibilidad 31 %. La normal acierta más caídas (23) a costa de más falsas alarmas (146).
+- Esto confirma, a escala horaria, la lección 21: el riesgo es predecible, la dirección no.
+- Es un resultado de **diseño**. No se cambian parámetros hasta que Codex reproduzca estas cifras con el mismo comando y la misma huella del parquet. La validación 2022–2024 queda para una ronda pre-registrada.
