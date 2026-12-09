@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 19 hipótesis (481 variantes en diseño) y 19 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 20 hipótesis (484 variantes en diseño) y 20 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -132,5 +132,5 @@ Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-18: Cuenta del agente: tamaño por riesgo + tendencia (3 variantes)
 
 Usa VIX diario y media de 200 sesiones del mercado de EE. UU., con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB18.md`.
+En diseño no la superó: p = 0.207 (umbral 0.05), exceso medio +0.150 %, 3 variante(s). 1991-2009: Sharpe 0,49-0,54 frente a 0,43 del mercado, sin significancia (mejor t 1,16).
+Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `investigacion/LAB18_resultados.md`.
