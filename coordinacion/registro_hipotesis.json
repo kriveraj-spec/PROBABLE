@@ -969,7 +969,21 @@
     "informacion": "diferencial Baa-Aaa (FRED), volatilidad mensual",
     "frecuencia": "mensual",
     "etiqueta": "LAB-22",
-    "documento": "investigacion/LAB22.md",
-    "fases": {}
+    "documento": "investigacion/LAB22_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.44,
+        "exceso": 0.000167,
+        "variantes": 2,
+        "potencia": 0.2,
+        "nota": "Brier base 0,08647; nivel 0,08681; cambio 0,08631 (p 0,44)",
+        "umbral": 0.05,
+        "t": [
+          -0.9,
+          0.15
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
