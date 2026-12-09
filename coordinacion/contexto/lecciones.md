@@ -17,3 +17,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L11 | Entre industrias y mercados, el bajo riesgo (volatilidad o beta) no gana a igual riesgo; la anomalía vive en acciones individuales | LAB-16 |
 | L12 | Reducir la exposición al mercado cuando sube la volatilidad controla pérdidas pero no gana más a igual riesgo; se usa para el tamaño, no como fuente de ganancia | LAB-17 |
 | L13 | Tamaño por riesgo, tendencia de 200 sesiones y su combinación mejoran el Sharpe del mercado en 1991–2009 sin significancia; el agente usa el tamaño por riesgo solo para controlar pérdidas | LAB-18 |
+| L14 | La estructura del VIX (VIX/VIX3M) a horizonte diario reduce caídas pero no gana más a igual riesgo; apostar al rebote tras el pánico pierde | LAB-19 |
