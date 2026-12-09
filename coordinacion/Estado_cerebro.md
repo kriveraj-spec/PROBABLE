@@ -170,3 +170,9 @@ Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `inv
 Usa barras de 15 minutos y cierres diarios de 16 activos, con frecuencia diaria.
 En diseño la superó: p = 0.0003 (umbral 0.05), exceso medio +0.043 %, 1 variante(s). Winkler medio 1 sesión A 0,06805, B 0,06761 (−0,6 %); mejora en 13 de 16 activos; cobertura 89,4% frente a 89,1%.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB25_resultados.md`.
+
+### LAB-26: Impulso intradía: el signo de la noche y la primera media hora predice la última media hora de SPY
+
+Usa barras de 15 minutos de SPY, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB26_resultados.md`.
