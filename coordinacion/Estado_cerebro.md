@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 27 hipótesis (494 variantes en diseño) y 25 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 28 hipótesis (495 variantes en diseño) y 26 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -180,5 +180,5 @@ Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-27: Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %
 
 Usa fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB27_resultados.md`.
+En diseño no la superó: p = 0.104 (umbral 0.05), exceso medio +0.430 %, 1 variante(s). 2022-2024: 412 eventos, CAR neto firmado +0,43% (IC -0,24 a +1,05); tras caídas -0,94%, tras subidas +0,05%; 2016-2021 +0,04%.
+Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB27_resultados.md`.

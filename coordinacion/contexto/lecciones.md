@@ -24,3 +24,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L19 | En reportes de resultados el rango de acciones individuales falla 1 de cada 4 veces; ensancharlo no mejora el puntaje global de forma significativa (p 0,25) | LAB-24 |
 | L20 | La volatilidad realizada de barras de 15 minutos mejora el rango a 1 día en 13 de 16 activos (p 0,0003, efecto pequeño) | LAB-25 |
 | L21 | El impulso intradía de media hora no predice en 2022–2024 (acierto 50 %, neto −2,4 pb/día) | LAB-26 |
+| L22 | La deriva tras reportes en 59 empresas grandes es pequeña y no significativa (+0,43 % en 20 días, p 0,10) | LAB-27 |
