@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 18 hipótesis (478 variantes en diseño) y 18 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 19 hipótesis (481 variantes en diseño) y 19 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -126,5 +126,5 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-17: Mercado de EE. UU. gestionado por volatilidad (3 variantes)
 
 Usa volatilidad realizada del mes anterior del mercado de EE. UU., con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB17.md`.
+En diseño no la superó: p = 0.6 (umbral 0.05), exceso medio +0.010 %, 3 variante(s). 1937-1975: ninguna variante supera al mercado a igual riesgo (mejor t 0,04).
+Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `investigacion/LAB17_resultados.md`.

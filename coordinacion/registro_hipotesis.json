@@ -871,7 +871,22 @@
     "informacion": "volatilidad realizada del mes anterior del mercado de EE. UU.",
     "frecuencia": "mensual",
     "etiqueta": "LAB-17",
-    "documento": "investigacion/LAB17.md",
-    "fases": {}
+    "documento": "investigacion/LAB17_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.6,
+        "exceso": 0.0001,
+        "variantes": 3,
+        "potencia": 0.25,
+        "nota": "1937-1975: ninguna variante supera al mercado a igual riesgo (mejor t 0,04)",
+        "umbral": 0.05,
+        "t": [
+          -1.228,
+          -0.935,
+          0.041
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
