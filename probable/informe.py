@@ -10,6 +10,25 @@ def _pct(x: float, signo: bool = False) -> str:
     return f"{100 * x:+.1f} %" if signo else f"{100 * x:.0f} %"
 
 
+VIX_ALTO = 25.0  # umbral fijo a priori: por encima de 25 el VIX se considera tensión (no ajustado a datos)
+
+
+def revisar_coherencia(hoy: list[dict], riesgo: dict | None) -> str | None:
+    """Compara la visión a 5 días (VIX del SPY) con la de 1 mes (simulador) y explica qué manda si se contradicen."""
+    spy = next((p for p in hoy if p["activo"] == "SPY"), None)
+    if spy is None or riesgo is None:
+        return None
+    corto = spy["vix"] >= VIX_ALTO
+    mensual = riesgo["decision"].startswith("riesgo elevado")
+    if corto and not mensual:
+        return (f"el VIX ({spy['vix']:.1f}) ya anticipa tensión, pero la volatilidad del último mes aún no. El riesgo está "
+                "subiendo rápido; manda el tamaño diario, que es el más prudente.")
+    if mensual and not corto:
+        return (f"el mes pasado fue agitado, pero el VIX ({spy['vix']:.1f}) ya se calmó. No amplío el tamaño hasta que "
+                "la calma se vea también en el mes.")
+    return "las visiones a 5 días y a 1 mes coinciden."
+
+
 def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict] | None = None,
              esperados: list[str] | None = None, vol_propia: set[str] | frozenset[str] = frozenset()) -> str:
     """`esperados`: mercados que debería cubrir; los que hoy no tienen pronóstico se nombran como pendientes.
@@ -35,6 +54,9 @@ def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict
                  " o les falta el cierre de hoy).")
     if riesgo:
         t.append(f"- Riesgo mensual: {riesgo['decision']}. {riesgo['razones'][0]}")
+    coherencia = revisar_coherencia(hoy, riesgo)
+    if coherencia:
+        t.append(f"- Coherencia entre horizontes: {coherencia}")
     t.append("")
 
     t += ["## Qué haría y por qué", ""]
