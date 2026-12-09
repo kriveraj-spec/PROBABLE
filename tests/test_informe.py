@@ -30,3 +30,13 @@ def test_nombra_mercados_pendientes_y_escala_propia():
     t = inf.redactar(diario, [], None, ["SPY", "GLD", "TLT"], {"GLD", "TLT"})
     assert "Aún sin pronóstico: TLT" in t
     assert "volatilidad propia 15.0" in t and "VIX 15.0" in t
+
+
+def test_coherencia_entre_horizontes():
+    from probable import informe as inf
+    elevado = {"decision": "riesgo elevado: reducir", "razones": ["x"]}
+    normal = {"decision": "riesgo normal o bajo: tamaño habitual", "razones": ["x"]}
+    assert "subiendo rápido" in inf.revisar_coherencia([{"activo": "SPY", "vix": 30.0}], normal)
+    assert "ya se calmó" in inf.revisar_coherencia([{"activo": "SPY", "vix": 15.0}], elevado)
+    assert "coinciden" in inf.revisar_coherencia([{"activo": "SPY", "vix": 15.0}], normal)
+    assert inf.revisar_coherencia([], normal) is None
