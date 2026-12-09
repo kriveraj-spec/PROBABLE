@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 23 hipótesis (490 variantes en diseño) y 23 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 24 hipótesis (491 variantes en diseño) y 23 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -156,5 +156,5 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente
 
 Usa SPY diario con apertura y cierre, VIX, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB23.md`.
+En diseño la superó: p = 0.0302 (umbral 0.05), exceso medio +0.076 %, 1 variante(s). CVaR 5% semanal -2,52% (apertura) frente a -2,59% (cierre); rend. anual 7,05% frente a 7,01%.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB23_resultados.md`.

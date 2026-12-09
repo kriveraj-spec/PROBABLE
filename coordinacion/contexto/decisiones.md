@@ -9,12 +9,12 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Predicción: Ninguna señal propia tiene predicción validada.
 - Decisión simulada: no operar
 - Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
-- Horizonte: todas las hipótesis. Cobertura: 21 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+- Horizonte: todas las hipótesis. Cobertura: 24 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 21; variantes probadas 487.
+- Contexto: hipótesis registradas 24; variantes probadas 491.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
@@ -369,3 +369,51 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Incertidumbre: fases completadas 1.
 - Contexto: familia volatilidad; información VIX/VIX3M diario (FRED); frecuencia diaria.
 - Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-21: Promedio simple del simulador y la logística para P(caída > 5 % a un mes)
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase -0.90
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: -0.00040 por periodo (p = 0.836)
+- Horizonte: mensual. Cobertura: volatilidad mensual del mercado. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.836 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 4.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia combinacion_riesgo; información volatilidad mensual del mercado; frecuencia mensual.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-22: Diferencial de crédito Baa-Aaa añadido a la volatilidad para P(caída > 5 % a un mes)
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase -0.90
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00017 por periodo (p = 0.44)
+- Horizonte: mensual. Cobertura: diferencial Baa-Aaa (FRED), volatilidad mensual. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.44 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 4.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia credito_riesgo; información diferencial Baa-Aaa (FRED), volatilidad mensual; frecuencia mensual.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente
+
+**Decisión: candidata: siguiente fase pre-registrada.**
+
+- Predicción: t de la última fase 1.90
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00076 por periodo (p = 0.0302)
+- Horizonte: diaria. Cobertura: SPY diario con apertura y cierre, VIX. Versión: decisor-1. Motivo de abstención: estado pendiente_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: pendiente_validacion.
+- Falta evidencia de las fases siguientes.
+- Probabilidad prudente de ventaja real tras costos: 5.0 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia ejecucion; información SPY diario con apertura y cierre, VIX; frecuencia diaria.
+- Qué la cambiaría: El resultado de la siguiente fase pre-registrada.

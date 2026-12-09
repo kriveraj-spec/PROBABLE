@@ -109,7 +109,8 @@ def cerradas(cierres, corte, simbolos=None):
     return cierres.reindex(index=dias, columns=simbolos or ACCIONES)
 
 
-def descargar(simbolos: list[str] | None = None) -> pd.DataFrame:
+def descargar(simbolos: list[str] | None = None, campo: str = "close") -> pd.DataFrame:
+    """Barras diarias desde el inicio de la vigilancia; `campo`: close (por defecto) u open."""
     simbolos = simbolos or ACCIONES
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.historical import StockHistoricalDataClient
@@ -129,7 +130,7 @@ def descargar(simbolos: list[str] | None = None) -> pd.DataFrame:
     if df.empty:
         raise ValueError("descarga vacía, se conserva la bitácora")
     df["sesion"] = pd.to_datetime(df["timestamp"].dt.tz_convert("America/New_York").dt.date)
-    cierres = df.pivot(index="sesion", columns="symbol", values="close").sort_index()
+    cierres = df.pivot(index="sesion", columns="symbol", values=campo).sort_index()
     if cierres.index.min().date() < monitor.INICIO_VIGILANCIA:
         raise ValueError("se recibieron datos del bloque sellado")
     return cerradas(cierres, fin, simbolos)

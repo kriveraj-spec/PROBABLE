@@ -993,7 +993,20 @@
     "informacion": "SPY diario con apertura y cierre, VIX",
     "frecuencia": "diaria",
     "etiqueta": "LAB-23",
-    "documento": "investigacion/LAB23.md",
-    "fases": {}
+    "documento": "investigacion/LAB23_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0302,
+        "exceso": 0.00076,
+        "variantes": 1,
+        "potencia": 0.3,
+        "nota": "CVaR 5% semanal -2,52% (apertura) frente a -2,59% (cierre); rend. anual 7,05% frente a 7,01%",
+        "umbral": 0.05,
+        "t": [
+          1.9
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

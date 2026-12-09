@@ -39,6 +39,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-19 | Estructura del VIX (VIX/VIX3M) a horizonte diario: curva, rebote tras pánico y gradual, 2008–2015 | Ninguna pasa (mejor t 0,33). Reduce caídas pero no gana más a igual riesgo; el rebote pierde | [resultados](../investigacion/LAB19_resultados.md) |
 | LAB-21 | Promedio del simulador y la logística para P(caída mensual > 5 %), 1970–2024 | No pasa: Brier 0,08613 frente a 0,08573 del simulador solo (p 0,84). Correlación 0,92 entre ambos. El simulador sigue solo | [resultados](../investigacion/LAB21_resultados.md) |
 | LAB-22 | Diferencial de crédito Baa−Aaa añadido a la volatilidad para P(caída mensual > 5 %), 1970–2024 | No pasa: nivel p 0,82, cambio p 0,44. Lo que sabe el crédito ya está en la volatilidad | [resultados](../investigacion/LAB22_resultados.md) |
+| LAB-23 | Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente (SPY, 2010–2024) | Pasa por poco (p 0,03): CVaR 5 % semanal −2,52 % frente a −2,59 %, mismo rendimiento. Se valida en vivo con una cuenta simulada paralela | [resultados](../investigacion/LAB23_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -68,6 +69,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 26. Combinar modelos de riesgo que leen la misma información no mejora nada: el simulador y la logística (correlación 0,92) promediados son peores que el simulador solo (LAB-21). Una mejora de riesgo necesita una fuente de información distinta, no otro modelo sobre la volatilidad.
 27. El crédito corporativo (nivel o cambio del diferencial Baa−Aaa) no añade información de riesgo a la volatilidad del mes (LAB-22). Curva, crédito, VIX y su estructura ya se reflejan en la volatilidad. Las mejoras de riesgo deben venir de la evidencia en vivo o de otro horizonte, no de otra serie mensual.
 28. Pruebas de estrés (pronóstico calibrado solo antes de cada crisis): el agente con tamaño por riesgo pierde como máximo −12 a −14 % en 2008, 2020 y 2022, frente a −46 %, −34 % y −25 % de mantener SPY. Su punto débil es el primer golpe de un crash rápido (peor semana −6 a −7 %), porque decide al cierre y ejecuta al día siguiente ([estrés](contexto/estres.md)).
+29. Ejecutar a la apertura en vez del cierre siguiente amortigua un poco las peores semanas (LAB-23, efecto pequeño), pero no resuelve el primer golpe de un crash: ese daño llega sin aviso previo y ninguna regla de ejecución lo evita.
 22. Toda decisión del cerebro separa la predicción, la decisión simulada y el resultado económico, con horizonte, cobertura, versión, motivo de abstención y próxima revisión ([evaluación de la guía de Codex](Evaluacion_guia_LAB12.md)).
 21. El régimen de mercado (volatilidad, tendencia y curva) y los meses análogos no anticipan la dirección del mes siguiente (1970–2024, R² fuera de muestra negativo), pero sí su riesgo: tras un mes de tensión, la probabilidad de una caída de más de 5 % es de 16,5 %, frente a 2,3 % tras un mes de calma ([contexto](contexto/LEEME.md)). El contexto sirve para dimensionar, no para apostar.
 
