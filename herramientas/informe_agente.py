@@ -7,7 +7,9 @@ import sys
 import pandas as pd
 
 from herramientas import pronostico_diario
+from herramientas.informe_spy import seccion_spy
 from herramientas.lab4 import RAIZ
+from herramientas.rango_spy import DIARIO
 from probable import cuenta, decisor, informe
 
 SALIDA = RAIZ / "salidas" / "informe_agente.md"
@@ -22,6 +24,7 @@ def main(cierres: pd.DataFrame | None = None) -> str:
     if cierres is not None and not cierres.empty and diario:
         cuentas = {n: cuenta.resumen(cuenta.simular(cierres, diario, p)) for n, p in cuenta.POLITICAS.items()}
     texto = informe.redactar(diario, decisiones, cuentas, pronostico_diario.ACTIVOS, pronostico_diario.VOL_PROPIA)
+    texto += "\n" + seccion_spy(DIARIO, pd.Timestamp.now(tz="UTC"))
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(texto, encoding="utf-8")
     print(f"Informe del agente en {SALIDA}")

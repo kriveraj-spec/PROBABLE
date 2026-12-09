@@ -56,3 +56,13 @@ datos locales (Alpaca, French, FRED, Stooq; ignorados por Git)
 ## Agente diario (desde el 2026-12-09)
 
 `herramientas/rutina.py --tom` → `pronostico_diario` (rango, riesgo y tamaño a 5 sesiones; diario de aciertos en `salidas/pronosticos.jsonl`; corrige su escala con los errores) → `cuenta_simulada` (cuentas de 10 000 USD simulados, sorpresas) → `informe_agente` (`probable/informe.py`: qué ve, qué haría y por qué, cuánto arriesgar, cómo van sus cuentas, qué aprendió). El informe queda en `salidas/informe_agente.md` (local); a `coordinacion/` solo van agregados.
+
+## Observación horaria de SPY integrada al informe
+
+La rutina busca un parquet local actualizado en `datos/spy_15m_observacion.parquet`. También acepta otra ruta:
+
+    uv run --locked python -m herramientas.rutina --barras-spy datos/spy_15m_observacion.parquet
+
+La fuente debe proporcionar barras de SPY de 15 minutos con timestamp de inicio zonificado, symbol, open y close. La rutina lee el parquet existente; su actualización corresponde al proveedor de datos. El modo de observación lee desde el 9 de diciembre de 2026. Para registrar a tiempo, la ejecución debe alcanzar el observador en el primer minuto de la ventana con la barra de formación ya cerrada y disponible. Una ejecución posterior permite calificar ventanas vencidas con datos completos. Durante las primeras 20 ventanas con resultado se registra la fase de formación. Si la rutina se llama únicamente al cierre diario se pueden calificar observaciones anteriores, pero se pierden las nuevas ventanas intradía.
+
+`salidas/rango_spy.sqlite` contiene predicciones y resultados del experimento. El informe diario lee las observaciones del protocolo vigente; distingue la hora de vencimiento en Lima, el contexto, el rango, la decisión simulada y su diferencia frente a mantener después de costos. Las corridas históricas tienen otro identificador. El módulo de cuentas a cinco sesiones conserva su política. La evidencia y la bibliografía del experimento están en el [PR #66](https://github.com/kriveraj-spec/PROBABLE/pull/66). La regla horaria sigue siendo experimental.
