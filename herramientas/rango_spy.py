@@ -20,6 +20,28 @@ DIARIO = Path(__file__).resolve().parents[1] / "salidas" / "rango_spy.sqlite"
 PROTOCOLO = "spy-rango80-contexto-v2"
 
 
+def calificar(p, retorno, apertura, final, coste=COSTE):
+    """Evalúa el pronóstico entregado y las tres decisiones sobre la misma posición."""
+    q = {"desde": p["desde"], "retorno": float(retorno)}
+    if p["accion"] == "esperar":
+        return q
+    for prefijo, l, u in [
+        ("modelo", p["bajo"], p["alto"]),
+        ("base", p["base_bajo"], p["base_alto"]),
+    ]:
+        q[prefijo + "_cubre"] = int(l <= retorno <= u)
+        q[prefijo + "_ancho"] = u - l
+        q[prefijo + "_score"] = u - l + 10 * (max(l - retorno, 0) + max(retorno - u, 0))
+    q["mantener"] = float(retorno)
+    for nombre, fraccion in [("reducir", 0.5), ("salir", 1)]:
+        q[nombre] = (
+            retorno
+            + fraccion * (apertura * (1 - coste) - final * (1 + coste)) / p["precio"]
+        )
+    q["elegida"] = q[p["accion"]]
+    return q
+
+
 def reproducir(barras, corte):
     """Emite primero, registra el resultado después. Los retornos se expresan en fracciones."""
     if (
@@ -72,51 +94,36 @@ def reproducir(barras, corte):
         yield "pronostico", p
         if hasta > corte or pd.isna(r):
             continue
-        q = {"desde": desde.isoformat(), "retorno": float(r)}
-        if p["accion"] != "esperar":
-            for prefijo, l, u in [("modelo", bajo, alto), ("base", -Z * sigma, Z * sigma)]:
-                q[prefijo + "_cubre"] = int(l <= r <= u)
-                q[prefijo + "_ancho"] = u - l
-                q[prefijo + "_score"] = u - l + 10 * (max(l - r, 0) + max(r - u, 0))
-            apertura = barras.at[desde, "open"]
-            final = precio * (1 + r)
-            # Misma posición inicial y final: vender una fracción y recomprarla al cierre.
-            q["mantener"] = float(r)
-            for nombre, fraccion in [("reducir", 0.5), ("salir", 1)]:
-                q[nombre] = r + fraccion * (apertura * (1 - COSTE) - final * (1 + COSTE)) / precio
-            q["elegida"] = q[p["accion"]]
-        yield "resultado", q
+        yield "resultado", calificar(p, r, barras.at[desde, "open"], precio * (1 + r))
         memoria.append(float(r / sigma))
 
 
-def guardar(eventos, ruta, observacion=False):
+def guardar(eventos, ruta, observacion=False, *, barras=None, corte=None):
     with sqlite3.connect(ruta) as db:
         db.execute("""CREATE TABLE IF NOT EXISTS diario
                    (protocolo TEXT, tipo TEXT, desde TEXT, registrado TEXT, datos TEXT,
                     PRIMARY KEY(protocolo,tipo,desde))""")
         protocolo = PROTOCOLO + ("-observado" if observacion else "-historico")
+        db.execute("BEGIN IMMEDIATE")
         filas = []
         for tipo, fila in eventos:
             ahora = datetime.now(UTC)
             datos = json.dumps(fila, sort_keys=True, allow_nan=False)
             clave = (protocolo, tipo, fila["desde"])
             anterior = db.execute(
-                "SELECT datos FROM diario WHERE protocolo=? AND tipo=? AND desde=?", clave
+                "SELECT datos FROM diario WHERE protocolo=? AND tipo=? AND desde=?",
+                clave,
             ).fetchone()
-            if anterior and anterior[0] != datos:
+            if observacion:
+                if tipo != "pronostico" or anterior:
+                    continue
+                demora = ahora - pd.Timestamp(fila["desde"])
+                if not pd.Timedelta(0) <= demora <= pd.Timedelta(minutes=1):
+                    continue
+            elif anterior and anterior[0] != datos:
                 raise ValueError(
                     f"El histórico cambió en {clave}; conservar el diario y usar otro archivo"
                 )
-            if observacion:
-                if tipo == "pronostico":
-                    demora = ahora - pd.Timestamp(fila["desde"])
-                    if not pd.Timedelta(0) <= demora <= pd.Timedelta(minutes=1):
-                        continue
-                elif not db.execute(
-                    "SELECT 1 FROM diario WHERE protocolo=? AND tipo='pronostico' AND desde=?",
-                    (protocolo, fila["desde"]),
-                ).fetchone():
-                    continue
             if not anterior:
                 db.execute(
                     "INSERT INTO diario VALUES(?,?,?,?,?)",
@@ -128,6 +135,48 @@ def guardar(eventos, ruta, observacion=False):
                     (protocolo, fila["desde"]),
                 ).fetchone()
                 filas.append({**fila, "accion": json.loads(original)["accion"]})
+        if observacion and barras is not None:
+            pendientes = db.execute(
+                """
+                SELECT p.datos FROM diario p WHERE p.protocolo=? AND p.tipo='pronostico'
+                AND NOT EXISTS (SELECT 1 FROM diario r WHERE r.protocolo=p.protocolo
+                    AND r.desde=p.desde AND r.tipo='resultado')""",
+                (protocolo,),
+            ).fetchall()
+            for (datos,) in pendientes:
+                p = json.loads(datos)
+                inicio, fin = pd.Timestamp(p["desde"]), pd.Timestamp(p["hasta"])
+                if fin > min(corte, datetime.now(UTC)):
+                    continue
+                tramo = barras.reindex(pd.date_range(inicio, periods=4, freq=PASO))
+                if tramo[["open", "close"]].isna().any().any():
+                    continue
+                final = float(tramo.close.iloc[-1])
+                r = final / p["precio"] - 1
+                # La primera apertura estrictamente posterior al minuto de registro.
+                q = calificar(p, r, float(tramo.open.iloc[1]), final)
+                q["demora_apertura_min"] = 15
+                db.execute(
+                    "INSERT INTO diario VALUES(?,?,?,?,?)",
+                    (
+                        protocolo,
+                        "resultado",
+                        p["desde"],
+                        datetime.now(UTC).isoformat(),
+                        json.dumps(q, sort_keys=True, allow_nan=False),
+                    ),
+                )
+            filas = [
+                dict(json.loads(q), accion=json.loads(p)["accion"])
+                for q, p in db.execute(
+                    """
+                SELECT r.datos,p.datos FROM diario r JOIN diario p USING(protocolo,desde)
+                WHERE r.protocolo=? AND r.tipo='resultado' AND p.tipo='pronostico'
+                AND json_extract(r.datos,'$.demora_apertura_min')=15
+                AND json_extract(r.datos,'$.modelo_score') IS NOT NULL""",
+                    (protocolo,),
+                )
+            ]
     return pd.DataFrame(filas)
 
 
@@ -146,10 +195,17 @@ def comparar_decisiones(d):
 
 
 def actualizar(parquet, diario, corte, observacion):
-    filtros = [("symbol", "==", "SPY"), ("timestamp", "<=", (corte - PASO).to_pydatetime())]
+    filtros = [
+        ("symbol", "==", "SPY"),
+        ("timestamp", "<=", (corte - PASO).to_pydatetime()),
+    ]
     if observacion:
         filtros.append(
-            ("timestamp", ">=", pd.Timestamp("2026-12-09", tz="America/New_York").to_pydatetime())
+            (
+                "timestamp",
+                ">=",
+                pd.Timestamp("2026-12-09", tz="America/New_York").to_pydatetime(),
+            )
         )
     barras = pd.read_parquet(
         parquet,
@@ -159,7 +215,13 @@ def actualizar(parquet, diario, corte, observacion):
     if barras.empty:
         raise ValueError("sin barras de SPY antes del corte")
     diario.parent.mkdir(parents=True, exist_ok=True)
-    return guardar(reproducir(barras, corte), diario, observacion=observacion)
+    return guardar(
+        reproducir(barras, corte),
+        diario,
+        observacion=observacion,
+        barras=barras,
+        corte=corte,
+    )
 
 
 def main():
@@ -174,7 +236,11 @@ def main():
         help="Registrar la ventana al abrirse, con barras locales posteriores al periodo sellado",
     )
     args = ap.parse_args()
-    corte = pd.Timestamp.now(tz="UTC") if args.observar else pd.Timestamp(args.corte or CORTE)
+    corte = (
+        pd.Timestamp.now(tz="UTC")
+        if args.observar
+        else pd.Timestamp(args.corte or CORTE)
+    )
     if corte.tz is None or (not args.observar and corte > CORTE):
         ap.error("usar corte con zona horaria dentro del tramo de diseño (hasta 2021)")
     d = actualizar(args.parquet, args.diario, corte, args.observar)
@@ -194,7 +260,9 @@ def main():
         print(d.drop(columns=["desde", "accion"]).mean().to_string())
         tabla, delta = comparar_decisiones(d)
         print(tabla.to_string())
-        print(f"Diferencia media frente a igual frecuencia de decisiones: {delta:.4f} pb/hora")
+        print(
+            f"Diferencia media frente a igual frecuencia de decisiones: {delta:.4f} pb/hora"
+        )
 
 
 if __name__ == "__main__":

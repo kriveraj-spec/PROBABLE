@@ -61,6 +61,14 @@ def seccion_spy(ruta, ahora):
                         f"El cierre quedó {acierto} del rango. Diferencia simulada frente a mantener, "
                         f"después de costos: {(q['elegida'] - q['mantener']) * 10000:+.2f} pb."
                     )
+                    if q.get("demora_apertura_min") == 15:
+                        lineas.append(
+                            "La simulación permite ajustar la posición desde la apertura de la barra siguiente, 15 minutos después del inicio."
+                        )
+                    else:
+                        lineas.append(
+                            "Esta calificación usó la apertura inicial según el criterio anterior."
+                        )
             if not q or q["desde"] != p["desde"]:
                 lineas.append("Última observación pendiente de calificación.")
         return titulo + " ".join(lineas) + "\n"
