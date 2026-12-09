@@ -8,6 +8,7 @@ tamaño (lecciones 21, 23 y L12)."""
 
 from __future__ import annotations
 
+import itertools
 from dataclasses import asdict, dataclass
 
 import numpy as np
@@ -138,3 +139,19 @@ def sorpresas_por_regimen(diario: list[dict], cortes: tuple[float, float], minim
                 avisos.append(f"En {g} el rango acierta {100 * cob:.0f} % ({len(ps)} casos): es demasiado ancho y "
                               "recorta el tamaño de más.")
     return tabla, avisos
+
+
+TRAMOS = (0.0, 0.05, 0.10, 0.20, 1.0001)
+
+
+def calibracion(prob: np.ndarray, ocurrio: np.ndarray, tramos=TRAMOS) -> list[dict]:
+    """Por tramo de probabilidad anunciada: casos, probabilidad media anunciada y frecuencia real.
+    Un agente confiable tiene ambas columnas parecidas."""
+    prob, ocurrio = np.asarray(prob, float), np.asarray(ocurrio, float)
+    filas = []
+    for lo, hi in itertools.pairwise(tramos):
+        m = (prob >= lo) & (prob < hi)
+        if m.any():
+            filas.append({"tramo": f"{100 * lo:.0f}–{min(100, 100 * hi):.0f} %", "casos": int(m.sum()),
+                          "anunciada": float(prob[m].mean()), "real": float(ocurrio[m].mean())})
+    return filas
