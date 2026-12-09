@@ -35,11 +35,13 @@ def main() -> None:
             aperturas = vigilar_tom.descargar(pronostico_diario.ACTIVOS, campo="open").reindex(index=cierres.index)
         except (ValueError, KeyError):
             aperturas = pd.DataFrame()
-        cuentas = [(nombre, pol, None) for nombre, pol in cuenta.POLITICAS.items()]
+        cuentas = [(nombre, pol, None, 5) for nombre, pol in cuenta.POLITICAS.items()]
+        cuentas += [(f"SPY con tamaño por riesgo a {h} día(s) (corto plazo)", cuenta.politica_tamano, None, h)
+                    for h in pronostico_diario.CORTOS]
         if not aperturas.empty:
-            cuentas.append(("SPY con tamaño por riesgo, ejecución a la apertura (LAB-23)", cuenta.politica_tamano, aperturas))
-        for nombre, pol, ejec in cuentas:
-            r = cuenta.resumen(cuenta.simular(cierres, diario, pol, ejecucion=ejec))
+            cuentas.append(("SPY con tamaño por riesgo, ejecución a la apertura (LAB-23)", cuenta.politica_tamano, aperturas, 5))
+        for nombre, pol, ejec, h in cuentas:
+            r = cuenta.resumen(cuenta.simular(cierres, diario, pol, ejecucion=ejec, horizonte=h))
             lineas.append(f"| {nombre} | {r['sesiones']} | {r['valor_final']:.0f} | {100 * r['rendimiento']:+.2f} % | "
                           f"{100 * r['caida_maxima']:.2f} % | {r['costos']:.2f} | {100 * r['exposicion_media']:.0f} % |")
     s = sorpresas(diario)

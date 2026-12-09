@@ -20,7 +20,7 @@ def test_ciclo_diario_completo(tmp_path, monkeypatch):
                               (pronostico_diario, "RESUMEN", "Pronostico_diario.md"), (cuenta_simulada, "RESUMEN", "Cuenta.md"),
                               (informe_agente, "SALIDA", "informe.md")):
         monkeypatch.setattr(mod, nombre, tmp_path / ruta)
-    monkeypatch.setattr(pronostico_diario, "calibracion", lambda: cal)
+    monkeypatch.setattr(pronostico_diario, "calibracion", lambda h=5: cal)
     monkeypatch.setattr(pronostico_diario, "vix_vivo", lambda: vix)
     monkeypatch.setattr(informe_agente.decisor, "DECISIONES", tmp_path / "no_existe.jsonl")
 
@@ -31,8 +31,10 @@ def test_ciclo_diario_completo(tmp_path, monkeypatch):
     cuenta_simulada.main()
 
     diario = [json.loads(x) for x in (tmp_path / "pronosticos.jsonl").read_text(encoding="utf-8").splitlines()]
-    claves = [(p["fecha"], p["activo"]) for p in diario]
+    claves = [(p["fecha"], p["activo"], p["h"]) for p in diario]
     assert len(claves) == len(set(claves))
+    assert {p["h"] for p in diario} == {1, 2, 5}
+    diario = [p for p in diario if p["h"] == 5]
     por_activo = pd.Series([p["activo"] for p in diario]).value_counts()
     assert por_activo["SPY"] == len(sesiones)
     assert por_activo["GLD"] == len(sesiones) - 20  # el oro espera 20 sesiones de su propia volatilidad

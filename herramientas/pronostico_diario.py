@@ -21,18 +21,25 @@ from probable import pronostico as pn
 from probable.lab7 import fred
 
 ACTIVOS = ["SPY", "QQQ", "IWM", "DIA", "XLE", "XLF", "XLK", "XLV", "TLT", "GLD"]
-VOL_PROPIA = {"TLT", "GLD"}  # su riesgo no sigue al VIX: se escala con su propia volatilidad
+VOL_PROPIA = {"TLT", "GLD"}
+CORTOS = (1, 2)  # horizontes cortos en sesiones: mañana y pasado mañana
+CORTO = CORTOS[0]
+
+
+def perdida(h: int) -> float:
+    """Pérdida tolerada en el escenario malo a h sesiones: el presupuesto semanal escalado por √(h/5)."""
+    return pn.PERDIDA_MAX * (h / pn.H) ** 0.5  # su riesgo no sigue al VIX: se escala con su propia volatilidad
 DIARIO = RAIZ / "salidas" / "pronosticos.jsonl"
 DETALLE = RAIZ / "salidas" / "pronostico.md"
 RESUMEN = RAIZ / "coordinacion" / "Pronostico_diario.md"
 
 
-def calibracion() -> dict[str, np.ndarray]:
+def calibracion(h: int = pn.H) -> dict[str, np.ndarray]:
     vix = fred("VIXCLS")
     salida = {}
     for a in ACTIVOS:
         c = stooq.leer(a)["cierre"]
-        salida[a] = pn.tabla_z(c, pn.vol_propia(c) if a in VOL_PROPIA else vix)["z"].to_numpy()
+        salida[a] = pn.tabla_z(c, pn.vol_propia(c) if a in VOL_PROPIA else vix, h)["z"].to_numpy()
     return salida
 
 
@@ -53,8 +60,10 @@ def leer_diario(ruta=None) -> list[dict]:
     return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()] if ruta.exists() else []
 
 
-def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: dict[str, np.ndarray]) -> list[dict]:
-    """Califica los pronósticos maduros y agrega los del último día con cierre y VIX (sin duplicar)."""
+def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: dict[str, np.ndarray],
+               cortos: dict[int, dict[str, np.ndarray]] | None = None) -> list[dict]:
+    """Califica los pronósticos maduros y agrega los del último día con cierre y VIX (sin duplicar).
+    Con `cortos` ({h: calibración}), además pronostica a esos horizontes cortos con el mismo método."""
     sesiones = list(cierres.index)
     for p in diario:
         f = pd.Timestamp(p["fecha"])
@@ -67,16 +76,17 @@ def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: d
     comunes = [d for d in sesiones if d in vix.index]
     if comunes:
         d = comunes[-1]
-        hechos = {(p["fecha"], p["activo"]) for p in diario}
+        hechos = {(p["fecha"], p["activo"], p["h"]) for p in diario}
         f = freno.estado([p for p in diario if "resultado" in p])["factor"]  # aprende de sus peores errores
-        for a in ACTIVOS:
+        planes = [(pn.H, cal)] + sorted((cortos or {}).items())
+        for (h, calh), a in ((x, a) for x in planes for a in ACTIVOS):
             c = cierres.at[d, a] if a in cierres else np.nan
             vol = (pn.vol_propia(cierres[a].dropna()).get(d, np.nan) if a in VOL_PROPIA else vix.at[d]) if pd.notna(c) else np.nan
-            if pd.notna(vol) and (str(d.date()), a) not in hechos:
+            if pd.notna(vol) and (str(d.date()), a, h) not in hechos:
                 vivos = np.array([p["resultado"]["r"] / float(pn.escala(p["vix"], p["h"]))
-                                  for p in diario if p["activo"] == a and "resultado" in p])
-                k = pn.ajuste_aprendido(cal[a], vivos)
-                pr = pn.pronosticar(cal[a], float(vol) * k, float(c), str(d.date()), a).dict()
+                                  for p in diario if p["activo"] == a and p["h"] == h and "resultado" in p])
+                k = pn.ajuste_aprendido(calh[a], vivos)
+                pr = pn.pronosticar(calh[a], float(vol) * k, float(c), str(d.date()), a, h, perdida(h)).dict()
                 pr["vix"], pr["ajuste"] = float(vol), k  # se guarda la volatilidad sin corregir
                 pr["freno"], pr["tamano"] = f, pr["tamano"] * f
                 bitacora.anotar(pr, diario)
@@ -99,17 +109,18 @@ def agregados(diario: list[dict]) -> dict:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    cal = calibracion()
+    cal, cortos = calibracion(), {h: calibracion(h) for h in CORTOS}
     try:
         cierres = vigilar_tom.descargar(ACTIVOS)
     except ValueError:  # aún no hay barras diarias desde el inicio de la vigilancia
         cierres = pd.DataFrame(columns=ACTIVOS)
     vix = vix_vivo()
-    diario = actualizar(leer_diario(), cierres, vix, cal)
+    diario = actualizar(leer_diario(), cierres, vix, cal, cortos)
     DIARIO.parent.mkdir(exist_ok=True)
     DIARIO.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in diario), encoding="utf-8")
-    ag = agregados(diario)
-    ult = [p for p in diario if p["fecha"] == max((q["fecha"] for q in diario), default="")]
+    ag = agregados([p for p in diario if p["h"] == pn.H])
+    ag_cortos = {h: agregados([p for p in diario if p["h"] == h]) for h in CORTOS}
+    ult = [p for p in diario if p["fecha"] == max((q["fecha"] for q in diario), default="") and p["h"] == pn.H]
     filas = ["| activo | cierre | VIX | peor razonable (5 %) | mediana | mejor razonable (95 %) | P(sube) | P(caída > 3 %) | tamaño máx. |",
              "|---|---|---|---|---|---|---|---|---|"]
     filas += [f"| {p['activo']} | {p['cierre']:.2f} | {p['vix']:.1f} | {100 * p['p05']:+.1f} % | {100 * p['p50']:+.1f} % | "
@@ -125,7 +136,11 @@ def main() -> None:
                                     if k != "calibracion_caida"], "",
                                   "Calibración del riesgo de caída > 3 % (anunciada frente a real):", "",
                                   *[f"- {f['tramo']}: {f['casos']} casos, anunciada {100 * f['anunciada']:.1f} %, "
-                                    f"real {100 * f['real']:.1f} %" for f in ag.get("calibracion_caida", [])], ""]), encoding="utf-8")
+                                    f"real {100 * f['real']:.1f} %" for f in ag.get("calibracion_caida", [])], "",
+                                  *[x for h, a in ag_cortos.items() for x in (
+                                      f"## Horizonte de {h} sesión(es) (desde el 2026-12-09)", "",
+                                      *[f"- {k}: {round(v, 4) if isinstance(v, float) else v}" for k, v in a.items()
+                                        if k != "calibracion_caida"], "")]]), encoding="utf-8")
     print(estado, ag)
 
 
