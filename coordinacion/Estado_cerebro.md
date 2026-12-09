@@ -140,3 +140,9 @@ Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `inv
 Usa VIX/VIX3M diario (FRED), con frecuencia diaria.
 En diseño no la superó: p = 0.671 (umbral 0.05), exceso medio +0.010 %, 3 variante(s). 2008-2015: ninguna supera al mercado a igual riesgo (mejor t 0,33).
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB19_resultados.md`.
+
+### LAB-21: Promedio simple del simulador y la logística para P(caída > 5 % a un mes)
+
+Usa volatilidad mensual del mercado, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB21.md`.
