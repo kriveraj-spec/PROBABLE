@@ -2,12 +2,13 @@
 
 Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba final sigue sellada.
 
-- Veredicto: **sin ventaja demostrada**. Hipótesis: 21 (14 descartada_diseno, 7 descartada_validacion). Variantes probadas: 487.
+- Veredicto: **sin ventaja demostrada**. Hipótesis: 25 (17 descartada_diseno, 7 descartada_validacion, 1 pendiente_validacion). Variantes probadas: 492.
 
 ## Decisiones vigentes
 
 - **¿Operar alguna señal propia (en simulación)?:** no operar.
 - **Riesgo del mercado de EE. UU. el próximo mes:** riesgo normal o bajo: tamaño habitual.
+- **LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente:** candidata: siguiente fase pre-registrada.
 
 ## Vigilancias en vivo
 

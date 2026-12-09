@@ -79,7 +79,7 @@ def test_rutina_continua_si_falla_la_entrada_horaria_y_la_cuenta(tmp_path, monke
     monkeypatch.setattr(
         rutina.importlib,
         "import_module",
-        lambda nombre: SimpleNamespace(main=modulo("decidir")),
+        lambda nombre: SimpleNamespace(main=modulo("decidir"), todas=modulo("fichas")),
     )
     monkeypatch.setattr(rutina.panel, "generar", lambda registro: "panel")
     monkeypatch.setattr(rutina.panel, "SALIDA", tmp_path / "panel.html")
@@ -91,6 +91,7 @@ def test_rutina_continua_si_falla_la_entrada_horaria_y_la_cuenta(tmp_path, monke
 
     monkeypatch.setattr(rango_spy, "actualizar", entrada)
     fallos = rutina.ejecutar(tom=True, barras_spy=tmp_path / "no_existe.parquet")
+    assert pasos.index("intradia_vivo") < pasos.index("fichas")
     assert len(fallos) == 2
     assert (
         pasos.index("observar")

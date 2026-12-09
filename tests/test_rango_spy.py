@@ -169,3 +169,22 @@ def test_apertura_cierre_arrastra_solo_el_ultimo_cierre_real():
     assert len(d) == 1
     assert d.iloc[0].retorno_previo == pytest.approx(0.02)
     assert d.iloc[0].retorno_real == pytest.approx(99 / 98 - 1)
+
+
+def test_cola_compara_a_igual_reduccion_media():
+    from herramientas.estres_spy import riesgo_y_costo
+
+    muestra = pd.DataFrame(
+        {
+            "demora_min": [15, 15, 0],
+            "coste_pb_lado": [5, 5, 5],
+            "accion": ["salir", "mantener", "salir"],
+            "retorno_real": [-0.01, 0.01, -0.2],
+            "delta_pb": [80, 0, 900],
+            "delta_salida_pb": [80, -120, 900],
+        }
+    )
+    tabla = riesgo_y_costo(muestra)
+    assert tabla.loc["regla", "media_peor_5pct_pb"] == -20
+    assert tabla.loc["reduccion_constante", "media_peor_5pct_pb"] == -60
+    assert tabla.loc["mantener", "media_pb"] == 0

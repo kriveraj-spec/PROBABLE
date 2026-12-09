@@ -77,6 +77,9 @@ def ejecutar(base=None, tom=False, barras_spy=None, sip_spy=False) -> list[str]:
         _paso("cuenta_simulada", _modulo("cuenta_simulada"), fallos)
     if not tom or len(fallos) > previos:
         _paso("informe_agente", _modulo("informe_agente"), fallos)
+    if tom:
+        _paso("intradia_vivo", _modulo("intradia_vivo"), fallos)
+        _paso("fichas", lambda: importlib.import_module("herramientas.analizar").todas(), fallos)
     _paso("revision_mensual", _modulo("revision_mensual"), fallos)
     html = panel.generar(registro)
     panel.SALIDA.parent.mkdir(parents=True, exist_ok=True)

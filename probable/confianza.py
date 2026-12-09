@@ -24,7 +24,7 @@ def evaluar(p: dict, diario: list[dict]) -> tuple[str, list[str]]:
         nivel = min(nivel, a)
         razones.append(razon)
 
-    vivos = [q for q in diario if q["activo"] == p["activo"] and "resultado" in q]
+    vivos = [q for q in diario if q["activo"] == p["activo"] and q.get("h") == p.get("h") and "resultado" in q]
     if len(vivos) < MIN_VIVO:
         bajar(1, f"solo {len(vivos)} pronósticos calificados en vivo (hacen falta {MIN_VIVO})")
     else:

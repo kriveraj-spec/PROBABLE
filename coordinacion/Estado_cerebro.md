@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 23 hipótesis (490 variantes en diseño) y 23 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 25 hipótesis (492 variantes en diseño) y 24 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -152,3 +152,15 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 Usa diferencial Baa-Aaa (FRED), volatilidad mensual, con frecuencia mensual.
 En diseño no la superó: p = 0.44 (umbral 0.05), exceso medio +0.017 %, 2 variante(s). Brier base 0,08647; nivel 0,08681; cambio 0,08631 (p 0,44).
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB22_resultados.md`.
+
+### LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente
+
+Usa SPY diario con apertura y cierre, VIX, con frecuencia diaria.
+En diseño la superó: p = 0.0302 (umbral 0.05), exceso medio +0.076 %, 1 variante(s). CVaR 5% semanal -2,52% (apertura) frente a -2,59% (cierre); rend. anual 7,05% frente a 7,01%.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB23_resultados.md`.
+
+### LAB-24: Ensanchar el rango de acciones individuales en las ventanas con reporte de resultados
+
+Usa cierres diarios de 5 acciones y fechas de 8-K ítem 2.02 (EDGAR), con frecuencia diaria.
+En diseño no la superó: p = 0.249 (umbral 0.05), exceso medio +0.109 %, 1 variante(s). Winkler medio A 0,15801, B 0,15692; cobertura en ventanas de reporte 75,7% (A) frente a 93,7% (B).
+Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB24_resultados.md`.

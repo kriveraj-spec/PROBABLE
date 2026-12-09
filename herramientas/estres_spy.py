@@ -31,12 +31,38 @@ def escenarios(barras, corte):
                         "accion": p["accion"],
                         "demora_min": minutos,
                         "coste_pb_lado": coste * 10000,
+                        "delta_salida_pb": (q["salir"] - q["mantener"]) * 10000,
                         "delta_pb": (q["elegida"] - q["mantener"]) * 10000,
                         "retorno_real": fila["retorno"],
                         "retorno_previo": p["contexto"]["retorno_ultima_hora"],
                     }
                 )
     return pd.DataFrame(filas)
+
+
+def riesgo_y_costo(d):
+    """Referencia descriptiva a igual reducción media. Cada ventana parte de una posición larga."""
+    x = d[(d.demora_min == 15) & (d.coste_pb_lado == 5)]
+    if x.empty:
+        return pd.DataFrame()
+    retorno = x.retorno_real * 10000
+    reduccion_media = x.accion.map(
+        {"mantener": 0.0, "reducir": 0.5, "salir": 1.0}
+    ).mean()
+    escenarios_pb = pd.DataFrame(
+        {
+            "mantener": retorno,
+            "regla": retorno + x.delta_pb,
+            "reduccion_constante": retorno + reduccion_media * x.delta_salida_pb,
+        }
+    )
+    k = int(np.ceil(len(x) * 0.05))
+    return pd.DataFrame(
+        {
+            "media_pb": escenarios_pb.mean(),
+            "media_peor_5pct_pb": escenarios_pb.apply(lambda v: v.nsmallest(k).mean()),
+        }
+    )
 
 
 def tendencia(d):
@@ -107,6 +133,8 @@ def main():
         .to_string()
     )
     print("Dirección del siguiente cierre:", tendencia(d))
+    print("Riesgo y costo por hora (15 min, 5 pb por lado):")
+    print(riesgo_y_costo(d).to_string())
     intervenciones = d[
         (d.accion != "mantener") & (d.demora_min == 15) & (d.coste_pb_lado == 5)
     ]

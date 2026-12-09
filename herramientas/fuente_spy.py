@@ -16,6 +16,10 @@ from herramientas import rango_spy
 INICIO = pd.Timestamp("2026-12-09", tz="America/New_York").tz_convert("UTC")
 
 
+class SinBarras(ValueError):
+    """El proveedor aún no entregó barras cerradas del periodo solicitado."""
+
+
 def descargar(inicio, fin):
     load_dotenv(rango_spy.DIARIO.parents[1] / ".env")
     clave, secreto = os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY")
@@ -82,7 +86,7 @@ def sincronizar(diario, corte, fuente=descargar):
             params=(fin.isoformat(),),
         )
     if barras.empty:
-        raise ValueError("SIP aún no devolvió barras cerradas para SPY")
+        raise SinBarras("SIP aún no devolvió barras cerradas para SPY")
     barras.index = pd.to_datetime(barras.pop("inicio"), utc=True)
     return rango_spy.guardar(
         rango_spy.reproducir(barras, corte),
