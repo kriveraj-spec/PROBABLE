@@ -100,16 +100,17 @@ def actualizar(v, nuevas, ruta):
     return alertas
 
 
-def cerradas(cierres, corte):
+def cerradas(cierres, corte, simbolos=None):
     """El corte ya descuenta el retraso del proveedor. Incluye cierres anticipados."""
     if cierres.empty:
         return cierres
     cal = mcal.get_calendar("NYSE").schedule(monitor.INICIO_VIGILANCIA, corte.date())
     dias = cal.index[cal.market_close <= corte]
-    return cierres.reindex(index=dias, columns=ACCIONES)
+    return cierres.reindex(index=dias, columns=simbolos or ACCIONES)
 
 
-def descargar() -> pd.DataFrame:
+def descargar(simbolos: list[str] | None = None) -> pd.DataFrame:
+    simbolos = simbolos or ACCIONES
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.historical import StockHistoricalDataClient
     from alpaca.data.requests import StockBarsRequest
@@ -121,16 +122,17 @@ def descargar() -> pd.DataFrame:
     if fin <= inicio:
         return pd.DataFrame()
     cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
-    df = cliente.get_stock_bars(StockBarsRequest(symbol_or_symbols=ACCIONES, timeframe=TimeFrame.Day,
-                                                 start=inicio, end=fin, feed=DataFeed.SIP,
-                                                 adjustment=Adjustment.ALL)).df.reset_index()
+    from herramientas.red import reintentar
+    pedido = StockBarsRequest(symbol_or_symbols=simbolos, timeframe=TimeFrame.Day, start=inicio, end=fin,
+                              feed=DataFeed.SIP, adjustment=Adjustment.ALL)
+    df = reintentar(lambda: cliente.get_stock_bars(pedido)).df.reset_index()
     if df.empty:
         raise ValueError("descarga vacía, se conserva la bitácora")
     df["sesion"] = pd.to_datetime(df["timestamp"].dt.tz_convert("America/New_York").dt.date)
     cierres = df.pivot(index="sesion", columns="symbol", values="close").sort_index()
     if cierres.index.min().date() < monitor.INICIO_VIGILANCIA:
         raise ValueError("se recibieron datos del bloque sellado")
-    return cerradas(cierres, fin)
+    return cerradas(cierres, fin, simbolos)
 
 
 def main() -> None:

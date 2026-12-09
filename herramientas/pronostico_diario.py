@@ -20,7 +20,8 @@ from probable import monitor, stooq
 from probable import pronostico as pn
 from probable.lab7 import fred
 
-ACTIVOS = ["SPY", "QQQ", "IWM", "DIA"]
+ACTIVOS = ["SPY", "QQQ", "IWM", "DIA", "XLE", "XLF", "XLK", "XLV", "TLT", "GLD"]
+VOL_PROPIA = {"TLT", "GLD"}  # su riesgo no sigue al VIX: se escala con su propia volatilidad
 DIARIO = RAIZ / "salidas" / "pronosticos.jsonl"
 DETALLE = RAIZ / "salidas" / "pronostico.md"
 RESUMEN = RAIZ / "coordinacion" / "Pronostico_diario.md"
@@ -28,13 +29,21 @@ RESUMEN = RAIZ / "coordinacion" / "Pronostico_diario.md"
 
 def calibracion() -> dict[str, np.ndarray]:
     vix = fred("VIXCLS")
-    return {a: pn.tabla_z(stooq.leer(a)["cierre"], vix)["z"].to_numpy() for a in ACTIVOS}
+    salida = {}
+    for a in ACTIVOS:
+        c = stooq.leer(a)["cierre"]
+        salida[a] = pn.tabla_z(c, pn.vol_propia(c) if a in VOL_PROPIA else vix)["z"].to_numpy()
+    return salida
 
 
 def vix_vivo() -> pd.Series:
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
-    with urllib.request.urlopen(url, timeout=30) as f:
-        df = pd.read_csv(io.StringIO(f.read().decode()), parse_dates=["observation_date"], index_col="observation_date")
+    def leer() -> bytes:
+        with urllib.request.urlopen(url, timeout=30) as f:
+            return f.read()
+
+    from herramientas.red import reintentar
+    df = pd.read_csv(io.StringIO(reintentar(leer).decode()), parse_dates=["observation_date"], index_col="observation_date")
     s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
     return s.loc[s.index >= pd.Timestamp(monitor.INICIO_VIGILANCIA)]
 
@@ -58,12 +67,13 @@ def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: d
         hechos = {(p["fecha"], p["activo"]) for p in diario}
         for a in ACTIVOS:
             c = cierres.at[d, a] if a in cierres else np.nan
-            if pd.notna(c) and (str(d.date()), a) not in hechos:
+            vol = (pn.vol_propia(cierres[a].dropna()).get(d, np.nan) if a in VOL_PROPIA else vix.at[d]) if pd.notna(c) else np.nan
+            if pd.notna(vol) and (str(d.date()), a) not in hechos:
                 vivos = np.array([p["resultado"]["r"] / float(pn.escala(p["vix"], p["h"]))
                                   for p in diario if p["activo"] == a and "resultado" in p])
                 k = pn.ajuste_aprendido(cal[a], vivos)
-                pr = pn.pronosticar(cal[a], float(vix.at[d]) * k, float(c), str(d.date()), a).dict()
-                pr["ajuste"] = k
+                pr = pn.pronosticar(cal[a], float(vol) * k, float(c), str(d.date()), a).dict()
+                pr["vix"], pr["ajuste"] = float(vol), k  # se guarda la volatilidad sin corregir
                 diario.append(pr)
     return diario
 
@@ -85,7 +95,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     cal = calibracion()
     try:
-        cierres = vigilar_tom.descargar()
+        cierres = vigilar_tom.descargar(ACTIVOS)
     except ValueError:  # aún no hay barras diarias desde el inicio de la vigilancia
         cierres = pd.DataFrame(columns=ACTIVOS)
     vix = vix_vivo()

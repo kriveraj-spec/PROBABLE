@@ -1,0 +1,49 @@
+import pytest
+
+from herramientas import red, rutina
+
+
+def test_reintenta_fallos_de_red_pero_no_datos_invalidos():
+    llamadas = []
+
+    def falla_dos_veces():
+        llamadas.append(1)
+        if len(llamadas) < 3:
+            raise ConnectionError("sin red")
+        return "ok"
+
+    assert red.reintentar(falla_dos_veces, dormir=lambda s: None) == "ok" and len(llamadas) == 3
+
+    def vacio():
+        llamadas.append(1)
+        raise ValueError("descarga vacía")
+
+    n = len(llamadas)
+    with pytest.raises(ValueError):
+        red.reintentar(vacio, dormir=lambda s: None)
+    assert len(llamadas) == n + 1
+    with pytest.raises(ConnectionError):
+        red.reintentar(lambda: (_ for _ in ()).throw(ConnectionError("x")), intentos=2, dormir=lambda s: None)
+
+
+def test_un_paso_que_falla_no_detiene_la_rutina(monkeypatch, tmp_path):
+    hechos = []
+
+    def falso(nombre):
+        def main():
+            hechos.append(nombre)
+            if nombre == "vigilar_tom":
+                raise ValueError("descarga vacía")
+        return main
+
+    monkeypatch.setattr(rutina, "_modulo", falso)
+    monkeypatch.setattr(rutina, "auditar", lambda base: None)
+    monkeypatch.setattr(rutina.panel, "generar", lambda r: "<html></html>")
+    monkeypatch.setattr(rutina.panel, "SALIDA", tmp_path / "panel.html")
+    monkeypatch.setattr(rutina, "FALLOS", tmp_path / "fallos.log")
+    monkeypatch.setattr(rutina.importlib, "import_module", lambda n: type("M", (), {"main": staticmethod(lambda: None)}))
+    fallos = rutina.ejecutar(tom=True)
+    assert hechos == ["vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "revision_mensual"]
+    assert len(fallos) == 1 and "vigilar_tom" in fallos[0]
+    assert "descarga vacía" in (tmp_path / "fallos.log").read_text(encoding="utf-8")
+    assert (tmp_path / "panel.html").exists()

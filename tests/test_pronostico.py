@@ -34,11 +34,31 @@ def test_diario_califica_y_no_duplica():
     cierres = pd.DataFrame({a: np.linspace(100, 107, 8) for a in pd_.ACTIVOS}, index=idx)
     vix = pd.Series(20.0, index=idx[:1])
     cal = {a: np.random.default_rng(2).standard_normal(3000) for a in pd_.ACTIVOS}
+    n = len(pd_.ACTIVOS) - len(pd_.VOL_PROPIA)  # bonos y oro esperan 20 sesiones de su propia volatilidad
     d = pd_.actualizar([], cierres.iloc[:1], vix, cal)
-    assert len(d) == 4 and all("resultado" not in p for p in d)
+    assert len(d) == n and all("resultado" not in p for p in d)
     d = pd_.actualizar(d, cierres, vix, cal)
-    assert len(d) == 4 and all(p["resultado"]["subio"] for p in d)
-    assert pd_.agregados(d)["calificados"] == 4
+    assert len(d) == n and all(p["resultado"]["subio"] for p in d)
+    assert pd_.agregados(d)["calificados"] == n
+
+
+def test_bonos_y_oro_usan_su_propia_volatilidad_tras_calentar():
+    idx = pd.bdate_range("2026-12-09", periods=30)
+    rng = np.random.default_rng(4)
+    cierres = pd.DataFrame({a: 100 * np.cumprod(1 + rng.normal(0, 0.01, 30)) for a in pd_.ACTIVOS}, index=idx)
+    vix = pd.Series(20.0, index=idx)
+    cal = {a: rng.standard_normal(3000) for a in pd_.ACTIVOS}
+    d = pd_.actualizar([], cierres, vix, cal)
+    oro = [p for p in d if p["activo"] == "GLD"]
+    assert len(oro) == 1 and 5 < oro[0]["vix"] < 40 and oro[0]["vix"] != 20.0
+
+
+def test_escala_aprendida_guarda_la_volatilidad_sin_corregir():
+    z = np.random.default_rng(5).standard_normal(4000)
+    diario = [{"fecha": f"2026-12-{i:02d}", "activo": "SPY", "h": 5, "vix": 20.0,
+               "resultado": {"r": 2 * float(pn.escala(20.0)) * z[i]}} for i in range(60)]
+    k = pn.ajuste_aprendido(z, np.array([p["resultado"]["r"] / float(pn.escala(p["vix"])) for p in diario]))
+    assert 1.3 < k <= 1.5
 
 
 def test_sorpresas_por_regimen_avisa_con_datos_suficientes():
