@@ -98,13 +98,15 @@ def reproducir(barras, corte):
         memoria.append(float(r / sigma))
 
 
-def guardar(eventos, ruta, observacion=False, *, barras=None, corte=None):
+def guardar(eventos, ruta, observacion=False, *, barras=None, corte=None, sip=False):
     with sqlite3.connect(ruta) as db:
         db.execute("""CREATE TABLE IF NOT EXISTS diario
                    (protocolo TEXT, tipo TEXT, desde TEXT, registrado TEXT, datos TEXT,
                     PRIMARY KEY(protocolo,tipo,desde))""")
         protocolo = PROTOCOLO + ("-observado" if observacion else "-historico")
         db.execute("BEGIN IMMEDIATE")
+        if sip:
+            protocolo += "-sip"
         filas = []
         for tipo, fila in eventos:
             ahora = datetime.now(UTC)

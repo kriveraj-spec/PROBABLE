@@ -18,6 +18,15 @@ def seccion_spy(ruta, ahora):
             # Una sola instantánea si otra rutina está registrando el cierre.
             db.execute("BEGIN")
 
+            reciente = db.execute(
+                "SELECT protocolo FROM diario WHERE protocolo IN (?,?) AND tipo='pronostico' "
+                "ORDER BY desde DESC, registrado DESC LIMIT 1",
+                (protocolo, protocolo + "-sip"),
+            ).fetchone()
+            if not reciente:
+                return titulo + "Pendiente de la primera observación horaria.\n"
+            protocolo = reciente[0]
+
             def ultima(tipo):
                 fila = db.execute(
                     "SELECT datos FROM diario WHERE protocolo=? AND tipo=? "
@@ -33,7 +42,8 @@ def seccion_spy(ruta, ahora):
             vigente = pd.Timestamp(p["desde"]) <= ahora < hasta
             estado = "Vigente" if vigente else "Vencida"
             fin = hasta.tz_convert("America/Lima").strftime("%Y-%m-%d %H:%M")
-            lineas = [f"{estado}. Fin de la ventana: {fin} (Lima)."]
+            fuente = "SIP de Alpaca" if protocolo.endswith("-sip") else "parquet local"
+            lineas = [f"{estado}. Fuente: {fuente}. Fin de la ventana: {fin} (Lima)."]
             if p["accion"] == "esperar":
                 lineas.append(f"En formación, con {p['n']} resultados previos.")
             else:

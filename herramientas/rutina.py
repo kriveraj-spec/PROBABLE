@@ -1,5 +1,5 @@
 """Audita el registro, actualiza las decisiones del cerebro y el panel sin abrir el navegador.
-La red solo se usa con --tom."""
+Acceso de red con --tom o --sip-spy."""
 
 import argparse
 import importlib
@@ -34,10 +34,22 @@ def _modulo(nombre: str):
     return lambda: importlib.import_module(f"herramientas.{nombre}").main()
 
 
-def ejecutar(base=None, tom=False, barras_spy=None) -> list[str]:
+def ejecutar(base=None, tom=False, barras_spy=None, sip_spy=False) -> list[str]:
     registro = auditar(base)
     fallos: list[str] = []
-    if barras_spy is None and BARRAS_SPY.is_file():
+    if sip_spy and barras_spy is not None:
+        raise ValueError("Elegir una única fuente de barras SPY")
+    if sip_spy:
+        from herramientas import fuente_spy, rango_spy
+
+        _paso(
+            "observacion_sip_spy",
+            lambda: fuente_spy.sincronizar(
+                rango_spy.DIARIO, pd.Timestamp.now(tz="UTC")
+            ),
+            fallos,
+        )
+    elif barras_spy is None and BARRAS_SPY.is_file():
         barras_spy = BARRAS_SPY
     if barras_spy is not None:
         from herramientas import rango_spy
@@ -86,9 +98,15 @@ if __name__ == "__main__":
         action="store_true",
         help="Consultar barras nuevas de Alpaca en simulación",
     )
-    parser.add_argument(
+    fuente = parser.add_mutually_exclusive_group()
+    fuente.add_argument(
+        "--sip-spy",
+        action="store_true",
+        help="Consultar datos SIP recientes de SPY con la conexión de mercado configurada",
+    )
+    fuente.add_argument(
         "--barras-spy",
         help="Parquet local actualizado de SPY de 15 minutos para observación simulada",
     )
     args = parser.parse_args()
-    sys.exit(1 if ejecutar(args.base, args.tom, args.barras_spy) else 0)
+    sys.exit(1 if ejecutar(args.base, args.tom, args.barras_spy, args.sip_spy) else 0)
