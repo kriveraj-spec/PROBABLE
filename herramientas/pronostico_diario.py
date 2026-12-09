@@ -33,8 +33,12 @@ def calibracion() -> dict[str, np.ndarray]:
 
 def vix_vivo() -> pd.Series:
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
-    with urllib.request.urlopen(url, timeout=30) as f:
-        df = pd.read_csv(io.StringIO(f.read().decode()), parse_dates=["observation_date"], index_col="observation_date")
+    def leer() -> bytes:
+        with urllib.request.urlopen(url, timeout=30) as f:
+            return f.read()
+
+    from herramientas.red import reintentar
+    df = pd.read_csv(io.StringIO(reintentar(leer).decode()), parse_dates=["observation_date"], index_col="observation_date")
     s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
     return s.loc[s.index >= pd.Timestamp(monitor.INICIO_VIGILANCIA)]
 

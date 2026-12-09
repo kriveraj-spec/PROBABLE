@@ -121,9 +121,10 @@ def descargar() -> pd.DataFrame:
     if fin <= inicio:
         return pd.DataFrame()
     cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
-    df = cliente.get_stock_bars(StockBarsRequest(symbol_or_symbols=ACCIONES, timeframe=TimeFrame.Day,
-                                                 start=inicio, end=fin, feed=DataFeed.SIP,
-                                                 adjustment=Adjustment.ALL)).df.reset_index()
+    from herramientas.red import reintentar
+    pedido = StockBarsRequest(symbol_or_symbols=ACCIONES, timeframe=TimeFrame.Day, start=inicio, end=fin,
+                              feed=DataFeed.SIP, adjustment=Adjustment.ALL)
+    df = reintentar(lambda: cliente.get_stock_bars(pedido)).df.reset_index()
     if df.empty:
         raise ValueError("descarga vacía, se conserva la bitácora")
     df["sesion"] = pd.to_datetime(df["timestamp"].dt.tz_convert("America/New_York").dt.date)
