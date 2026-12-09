@@ -23,8 +23,8 @@ Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba fin
 
 ### Tendencia como complemento (LAB-14)
 
-- Estado: **calentando** (0 sesiones nuevas).
-- Faltan ≈ 332 sesiones para la primera evaluación (las reglas usan 250 días).
+- Estado: **calentando** (1 sesiones nuevas).
+- Faltan ≈ 331 sesiones para la primera evaluación (las reglas usan 250 días).
 
 ## Pronóstico diario: sorpresas por régimen de VIX
 

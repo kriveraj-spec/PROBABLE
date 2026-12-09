@@ -164,3 +164,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa cierres diarios de 5 acciones y fechas de 8-K ítem 2.02 (EDGAR), con frecuencia diaria.
 En diseño no la superó: p = 0.249 (umbral 0.05), exceso medio +0.109 %, 1 variante(s). Winkler medio A 0,15801, B 0,15692; cobertura en ventanas de reporte 75,7% (A) frente a 93,7% (B).
 Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB24_resultados.md`.
+
+### LAB-25: Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios
+
+Usa barras de 15 minutos y cierres diarios de 16 activos, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB25_resultados.md`.
