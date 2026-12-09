@@ -146,3 +146,9 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 Usa volatilidad mensual del mercado, con frecuencia mensual.
 En diseño no la superó: p = 0.836 (umbral 0.05), exceso medio -0.040 %, 1 variante(s). Promedio sim+log Brier 0,08613 frente a 0,08573 del simulador; correlación 0,92.
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB21_resultados.md`.
+
+### LAB-22: Diferencial de crédito Baa-Aaa añadido a la volatilidad para P(caída > 5 % a un mes)
+
+Usa diferencial Baa-Aaa (FRED), volatilidad mensual, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB22.md`.
