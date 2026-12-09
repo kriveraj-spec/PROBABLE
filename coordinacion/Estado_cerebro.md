@@ -176,3 +176,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa barras de 15 minutos de SPY, con frecuencia intradía.
 En diseño no la superó: p = 0.967 (umbral 0.05), exceso medio -0.024 %, 1 variante(s). SPY 2022-2024: acierto del signo 50,0%, bruto -0,07 pb/día, neto -2,43 pb/día; 2016-2021 corr +0,09 pero acierto 47%.
 Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB26_resultados.md`.
+
+### LAB-27: Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %
+
+Usa fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB27_resultados.md`.
