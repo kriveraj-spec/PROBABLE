@@ -23,8 +23,15 @@ MEDIO_SPREAD = {"SPY": 0.18e-4, "QQQ": 0.28e-4, "IWM": 0.32e-4, "DIA": 0.30e-4, 
 DESLIZAMIENTO = 1e-4  # margen por ejecución (1 punto básico) además del spread; la comisión de Alpaca es 0
 
 
+TARIFA_CRIPTO = 0.0025  # comisión de Alpaca por lado en cripto (nivel inicial, tomador)
+MEDIO_SPREAD_CRIPTO = 5e-4  # supuesto prudente sin historia de cotizaciones; la ficha usa la cotización en vivo
+
+
 def costo_ida_vuelta(activo: str) -> float:
-    """Costo de entrar y salir: cruzar dos veces el medio spread más el margen de deslizamiento en cada lado."""
+    """Costo de entrar y salir: cruzar dos veces el medio spread más el margen de deslizamiento en cada lado
+    (y la comisión en cripto)."""
+    if "/" in activo:
+        return 2 * (MEDIO_SPREAD_CRIPTO + DESLIZAMIENTO + TARIFA_CRIPTO)
     return 2 * (MEDIO_SPREAD.get(activo, 2e-4) + DESLIZAMIENTO)
 
 
@@ -36,9 +43,15 @@ def decidir(ventaja: float, activo: str) -> tuple[bool, str]:
     return False, f"la ventaja esperada ({1e4 * ventaja:.1f} pb) no cubre el costo ({1e4 * c:.1f} pb)"
 
 
-def sesion(barras: pd.DataFrame) -> pd.DataFrame:
-    """Barras de la sesión regular (9:30–16:00 ET) con columnas fecha, franja (0..25) y cierre."""
+def sesion(barras: pd.DataFrame, cripto: bool = False) -> pd.DataFrame:
+    """Barras con columnas fecha, franja, inicio y close. Acciones: sesión regular 9:30–16:00 ET (franjas 0..25).
+    Cripto (opera siempre): día UTC completo (franjas 0..95); el horizonte no cruza la medianoche UTC."""
     d = barras.copy()
+    if cripto:
+        t = pd.to_datetime(d["timestamp"], utc=True)
+        minutos = t.dt.hour * 60 + t.dt.minute
+        d = d.assign(fecha=t.dt.normalize().dt.tz_localize(None), franja=minutos // 15, inicio=t)
+        return d.loc[minutos % 15 == 0, ["fecha", "franja", "inicio", "close"]]
     t = pd.to_datetime(d["timestamp"], utc=True).dt.tz_convert(ZONA)
     minutos = t.dt.hour * 60 + t.dt.minute - (9 * 60 + 30)
     d = d.assign(fecha=t.dt.normalize().dt.tz_localize(None), franja=minutos // 15, inicio=t)
@@ -86,7 +99,10 @@ def validar(t: pd.DataFrame, fin_cal: str, inicio: str, fin: str) -> dict:
     zc = np.sort(cal["z"].to_numpy())
     p = np.searchsorted(zc, (CAIDA / pr["s"]).to_numpy()) / len(zc)
     y = (pr["r"] < CAIDA).astype(float).to_numpy()
-    tramo = pd.cut(pr["franja"], [-1, 3, 10, 17], labels=["apertura", "media mañana", "mediodía"])
+    if t["franja"].max() > 25:  # cripto: tercios del día UTC
+        tramo = pd.cut(pr["franja"], [-1, 31, 63, 95], labels=["00–08 UTC", "08–16 UTC", "16–24 UTC"])
+    else:
+        tramo = pd.cut(pr["franja"], [-1, 3, 10, 17], labels=["apertura", "media mañana", "mediodía"])
     return {"ventanas": len(pr), "cobertura": float(dentro.mean()), "cobertura_fija": float(dentro_fijo.mean()),
             "por_tramo": {k: float(dentro[tramo == k].mean()) for k in tramo.cat.categories},
             "por_tramo_fija": {k: float(dentro_fijo[tramo == k].mean()) for k in tramo.cat.categories},

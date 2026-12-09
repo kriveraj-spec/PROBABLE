@@ -17,7 +17,7 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pandas as pd
 
-from herramientas import activos
+from herramientas import activos, descargar_cripto
 from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
 from probable import intradia, monitor, stooq
@@ -28,7 +28,9 @@ DIARIO = RAIZ / "salidas" / "intradia.jsonl"
 CAL = RAIZ / "salidas" / "intradia_calibracion.npz"
 RESUMEN = RAIZ / "coordinacion" / "Pronostico_intradia.md"
 EXTRA = ["CPER", "FCX", "SCCO", "NVDA", "AAPL", "MSFT"]  # activos concretos (herramientas/activos.py)
-SIMBOLOS = pdx.ACTIVOS + EXTRA
+CRIPTO = ["BTC/USD", "ETH/USD"]  # operan siempre: día UTC completo
+ACCIONES = pdx.ACTIVOS + EXTRA
+SIMBOLOS = ACCIONES + CRIPTO
 VOL_PROPIA = set(pdx.VOL_PROPIA) | set(EXTRA)  # el VIX no describe su riesgo propio
 PERDIDA = pn.PERDIDA_MAX * (intradia.BARRAS / 26 / pn.H) ** 0.5  # presupuesto semanal escalado a 2 horas
 
@@ -41,8 +43,9 @@ def calibracion() -> dict[str, dict]:
             return d
     vix, salida = fred("VIXCLS"), {}
     for a in SIMBOLOS:
-        s = intradia.sesion(pd.read_parquet(RAIZ / "datos" / f"{a.lower()}_15m_sip_20160101_20250101.parquet",
-                                            columns=["timestamp", "close"]))
+        archivo = (descargar_cripto.ruta(a) if a in CRIPTO
+                   else RAIZ / "datos" / f"{a.lower()}_15m_sip_20160101_20250101.parquet")
+        s = intradia.sesion(pd.read_parquet(archivo, columns=["timestamp", "close"]), cripto=a in CRIPTO)
         prf = intradia.perfil(s)
         diarios = stooq.leer(a)["cierre"] if a in pdx.ACTIVOS else activos.cierres(a)
         t = intradia.tabla(s, intradia.sigma_diaria(a, diarios, vix, VOL_PROPIA), prf)
@@ -66,9 +69,14 @@ def descargar() -> pd.DataFrame:
     if fin <= inicio:
         return pd.DataFrame(columns=["symbol", "timestamp", "close"])
     cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
-    pedido = StockBarsRequest(symbol_or_symbols=SIMBOLOS, timeframe=TimeFrame(15, TimeFrameUnit.Minute),
+    pedido = StockBarsRequest(symbol_or_symbols=ACCIONES, timeframe=TimeFrame(15, TimeFrameUnit.Minute),
                               start=inicio, end=fin, feed=DataFeed.SIP, adjustment=Adjustment.ALL)
     df = reintentar(lambda: cliente.get_stock_bars(pedido)).df.reset_index()
+    from alpaca.data.requests import CryptoBarsRequest
+    _, cri = activos._clientes()
+    cr = reintentar(lambda: cri.get_crypto_bars(CryptoBarsRequest(symbol_or_symbols=CRIPTO, timeframe=TimeFrame(15, TimeFrameUnit.Minute),
+                                                                   start=inicio, end=fin))).df.reset_index()
+    df = pd.concat([df, cr], ignore_index=True)
     if not df.empty and pd.to_datetime(df["timestamp"]).min().date() < monitor.INICIO_VIGILANCIA:
         raise ValueError("se recibieron datos del bloque sellado")
     return df
@@ -81,7 +89,8 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
         b = barras.loc[barras["symbol"] == a] if "symbol" in barras else barras.iloc[0:0]
         if b.empty:
             continue
-        s = intradia.sesion(b).sort_values("inicio").reset_index(drop=True)
+        s = intradia.sesion(b, cripto=a in CRIPTO).sort_values("inicio").reset_index(drop=True)
+        ultima = 95 if a in CRIPTO else 25
         cierre_dia = s.groupby("fecha")["close"].last()
         sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
         por_inicio = {str(x.inicio): i for i, x in s.iterrows()}
@@ -90,7 +99,7 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
         vivos = np.array([p["resultado"]["r"] / p["s"] for p in diario if p["activo"] == a and "resultado" in p])
         k = pn.ajuste_aprendido(z, vivos)
         for _, x in s.iterrows():
-            if x["franja"] + intradia.BARRAS > 25 or (str(x.inicio), a) in hechos or pd.isna(sigma.get(x["fecha"])):
+            if x["franja"] + intradia.BARRAS > ultima or (str(x.inicio), a) in hechos or pd.isna(sigma.get(x["fecha"])):
                 continue
             parte = float(acum.get(x["franja"] + intradia.BARRAS, 1.0) - acum.get(x["franja"], 0.0))
             esc = float(sigma[x["fecha"]]) * np.sqrt(parte / 252)

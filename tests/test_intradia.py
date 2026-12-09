@@ -42,3 +42,11 @@ def test_solo_entra_si_la_ventaja_supera_el_costo():
     assert 2e-4 < c < 3e-4
     assert intradia.decidir(c * 1.1, "SPY")[0] and not intradia.decidir(c * 0.9, "SPY")[0]
     assert intradia.costo_ida_vuelta("XLF") > c
+
+
+def test_cripto_dia_completo_y_costo():
+    t = pd.date_range("2026-12-09", periods=96 * 2, freq="15min", tz="UTC")
+    b = pd.DataFrame({"timestamp": t, "close": 100.0})
+    s = intradia.sesion(b, cripto=True)
+    assert len(s) == 192 and s["franja"].max() == 95
+    assert intradia.costo_ida_vuelta("BTC/USD") > 2 * intradia.TARIFA_CRIPTO
