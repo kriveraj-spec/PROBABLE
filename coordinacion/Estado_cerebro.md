@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 28 hipótesis (495 variantes en diseño) y 26 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 29 hipótesis (496 variantes en diseño) y 27 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -188,3 +188,9 @@ Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `inv
 Usa fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `coordinacion/Reportes_vivo.md`.
+
+### LAB-29: Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada
+
+Usa varianza realizada diaria de barras de 15 minutos de 16 activos, con frecuencia diaria.
+En diseño no la superó: p = 0.349 (umbral 0.05), exceso medio +0.007 %, 1 variante(s). Winkler A 0,06761, B 0,06755 (−0,1 %); 9 de 16 activos mejoran; cobertura 89,1 % frente a 89,0 %.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB29_resultados.md`.
