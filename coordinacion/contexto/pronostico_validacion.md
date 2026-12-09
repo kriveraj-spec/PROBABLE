@@ -27,3 +27,21 @@ Cuando el agente anuncia un tramo de probabilidad, ¿cae así de seguido?
 | QQQ | — | 8,4 → 3,0 % | 14,5 → 7,8 % | 24,5 → 16,6 % |
 
 (anunciada → real). SPY, DIA e IWM están bien calibrados, con un leve exceso de prudencia en el tramo alto. QQQ **exagera el riesgo casi al doble**, porque su calibración hasta 2009 está dominada por la burbuja de 2000–2002. En vivo se calibra con toda la historia hasta 2024, que diluye ese efecto, y el diario de aciertos corrige la escala con los errores. La calibración en vivo se publica en `coordinacion/Pronostico_diario.md`.
+
+## Ampliación a sectores, bonos y oro (9 dic 2026)
+
+El mismo método, calibrado hasta 2009 y probado en 2010–2024. Para bonos (TLT) y oro (GLD) la escala es su **propia volatilidad** (media exponencial, λ = 0,94), porque el VIX mide el riesgo de las acciones, no el de esos activos.
+
+| Activo | Escala | Cobertura 5–95 % | Calma / normal / tensión | Brier caída > 3 % (fija) |
+|---|---|---|---|---|
+| XLE | VIX | 93,2 % | 94 / 94 / 92 % | 0,1258 (0,1301) |
+| XLF | VIX | 93,8 % | 94 / 94 / 94 % | 0,0881 (0,0945) |
+| XLK | VIX | 86,5 % | 86 / 86 / 87 % | 0,0852 (0,0870) |
+| XLV | VIX | 86,4 % | 81 / 87 / 91 % | 0,0547 (0,0550) |
+| TLT | propia | 90,4 % | 85 / 90 / 96 % | 0,0560 (0,0567) |
+| GLD | propia | 88,2 % | 81 / 90 / 94 % | 0,0618 (0,0649) |
+
+- Con el VIX, TLT cubría solo 77 % (68 % en calma). Esto confirma que su riesgo no sigue al de las acciones.
+- XLK y XLV quedan algo estrechos (≈ 86 %). La corrección de escala en vivo los ajusta tras 40 calificaciones.
+- **Debilidad declarada:** elegir la escala por tipo de activo es una decisión de mecanismo, pero se tomó viendo estos números de 2010–2024. Por eso, la validación válida de esa elección es la vigilancia en vivo, no esta tabla.
+- En vivo, TLT y GLD necesitan 20 sesiones desde el 2026-12-09 para estimar su volatilidad sin tocar el bloque sellado. Los demás activos empiezan con el primer cierre.

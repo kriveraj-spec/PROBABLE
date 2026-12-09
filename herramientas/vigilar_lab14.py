@@ -49,8 +49,8 @@ def evaluar(cierres: pd.DataFrame) -> dict:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    vigilar_tom.ACCIONES = [MERCADO, *[a for v in ETF.values() for a in v]]  # misma descarga segura
-    cierres = vigilar_tom.descargar()
+    # Misma descarga segura, sin modificar la lista global de vigilar_tom (los pasos siguientes la usan)
+    cierres = vigilar_tom.descargar([MERCADO, *[a for v in ETF.values() for a in v]])
     res = evaluar(cierres)
     texto = ["# Vigilancia en vivo (simulada) de LAB-14", "",
              "Generado por `herramientas/vigilar_lab14.py`. Datos solo desde el 2026-12-09; no se opera.", "",

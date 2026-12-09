@@ -22,7 +22,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     diario = pronostico_diario.leer_diario()
     try:
-        cierres = vigilar_tom.descargar()[pronostico_diario.ACTIVOS]
+        cierres = vigilar_tom.descargar(pronostico_diario.ACTIVOS)
     except (ValueError, KeyError):
         cierres = pd.DataFrame()
     lineas = ["# Cuentas simuladas en vivo (agregados)", "",
