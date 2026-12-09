@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 17 hipótesis (414 variantes en diseño) y 17 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 18 hipótesis (478 variantes en diseño) y 18 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -120,5 +120,5 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-16: Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados
 
 Usa volatilidad y beta de 65 mercados (rejilla de 64 reglas), con frecuencia semanal y mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB16.md`.
+En diseño no la superó: p = 0.599 (umbral 0.05), exceso medio +0.022 %, 64 variante(s). Lote riesgo_bajo: 0 de 64 reglas pasan el diseño (mejor t 0.89).
+Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB16_resultados.md`.

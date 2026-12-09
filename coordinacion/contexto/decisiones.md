@@ -9,12 +9,12 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Predicción: Ninguna señal propia tiene predicción validada.
 - Decisión simulada: no operar
 - Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
-- Horizonte: todas las hipótesis. Cobertura: 17 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+- Horizonte: todas las hipótesis. Cobertura: 18 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 17; variantes probadas 414.
+- Contexto: hipótesis registradas 18; variantes probadas 478.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
@@ -303,4 +303,20 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Probabilidad prudente de ventaja real tras costos: 4.2 % (previa escéptica 5 %).
 - Incertidumbre: fases completadas 1.
 - Contexto: familia reversion; información reversión de corto plazo de 65 mercados (rejilla de 108 reglas); frecuencia diaria.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-16: Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 0.89
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00022 por periodo (p = 0.599)
+- Horizonte: semanal y mensual. Cobertura: volatilidad y beta de 65 mercados (rejilla de 64 reglas). Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.599 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 4.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia riesgo_bajo; información volatilidad y beta de 65 mercados (rejilla de 64 reglas); frecuencia semanal y mensual.
 - Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
