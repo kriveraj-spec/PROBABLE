@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 26 hipótesis (493 variantes en diseño) y 24 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 27 hipótesis (494 variantes en diseño) y 25 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -174,5 +174,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 ### LAB-26: Impulso intradía: el signo de la noche y la primera media hora predice la última media hora de SPY
 
 Usa barras de 15 minutos de SPY, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB26_resultados.md`.
+En diseño no la superó: p = 0.967 (umbral 0.05), exceso medio -0.024 %, 1 variante(s). SPY 2022-2024: acierto del signo 50,0%, bruto -0,07 pb/día, neto -2,43 pb/día; 2016-2021 corr +0,09 pero acierto 47%.
+Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB26_resultados.md`.
