@@ -182,3 +182,9 @@ Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `inv
 Usa fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY, con frecuencia eventos.
 En diseño no la superó: p = 0.104 (umbral 0.05), exceso medio +0.430 %, 1 variante(s). 2022-2024: 412 eventos, CAR neto firmado +0,43% (IC -0,24 a +1,05); tras caídas -0,94%, tras subidas +0,05%; 2016-2021 +0,04%.
 Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB27_resultados.md`.
+
+### LAB-28: Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09
+
+Usa fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `coordinacion/Reportes_vivo.md`.

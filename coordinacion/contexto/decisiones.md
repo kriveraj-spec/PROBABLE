@@ -9,12 +9,12 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Predicción: Ninguna señal propia tiene predicción validada.
 - Decisión simulada: no operar
 - Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
-- Horizonte: todas las hipótesis. Cobertura: 28 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+- Horizonte: todas las hipótesis. Cobertura: 29 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 28; variantes probadas 495.
+- Contexto: hipótesis registradas 29; variantes probadas 495.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
@@ -481,3 +481,19 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Incertidumbre: fases completadas 1.
 - Contexto: familia eventos; información fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY; frecuencia eventos.
 - Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-28: Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09
+
+**Decisión: seguir investigando.**
+
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: sin resultado
+- Horizonte: eventos. Cobertura: fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY. Versión: decisor-1. Motivo de abstención: estado preregistrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: preregistrada.
+- Falta evidencia de las fases siguientes.
+- Probabilidad prudente de ventaja real tras costos: 5.0 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 0.
+- Contexto: familia eventos; información fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY; frecuencia eventos.
+- Qué la cambiaría: El resultado de la siguiente fase pre-registrada.
