@@ -1,0 +1,71 @@
+"""Informe diario del agente en lenguaje simple: qué ve, qué haría y por qué, cuánto arriesgar,
+cómo van sus cuentas y qué aprendió de sus errores. Función pura: recibe los datos ya leídos."""
+
+from __future__ import annotations
+
+
+def _pct(x: float, signo: bool = False) -> str:
+    return f"{100 * x:+.1f} %" if signo else f"{100 * x:.0f} %"
+
+
+def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict] | None = None) -> str:
+    fechas = sorted({p["fecha"] for p in diario})
+    hoy = [p for p in diario if fechas and p["fecha"] == fechas[-1]]
+    por_asunto = {d["asunto"]: d for d in decisiones}
+    riesgo = por_asunto.get("Riesgo del mercado de EE. UU. el próximo mes")
+    operar = por_asunto.get("¿Operar alguna señal propia (en simulación)?")
+    t = [f"# Informe del agente · {fechas[-1] if fechas else 'sin datos en vivo aún'}", ""]
+
+    t += ["## Qué veo", ""]
+    if hoy:
+        for p in sorted(hoy, key=lambda q: q["activo"]):
+            t.append(f"- **{p['activo']}** (cierre {p['cierre']:.2f}, VIX {p['vix']:.1f}): en 5 sesiones lo razonable va de "
+                     f"{_pct(p['p05'], True)} a {_pct(p['p95'], True)}; riesgo de caer más de 3 %: {_pct(p['p_caida'])}.")
+    else:
+        t.append("- Aún no tengo cierres posteriores al 2026-12-09; el pronóstico diario empieza con el primero.")
+    if riesgo:
+        t.append(f"- Riesgo mensual: {riesgo['decision']}. {riesgo['razones'][0]}")
+    t.append("")
+
+    t += ["## Qué haría y por qué", ""]
+    if operar:
+        t.append(f"- {operar['decision'].capitalize()}. {' '.join(operar['razones'][:2])}")
+    t.append("- No tengo ninguna señal de dirección validada: nada predijo subir o bajar mejor que la tendencia "
+             "histórica (lecciones 20 y 21). Por eso no recomiendo entrar ni salir por dirección.")
+    t.append("- Donde sí tengo ventaja demostrada es en el riesgo, así que decido el **tamaño**.")
+    t.append("")
+
+    t += ["## Cuánto arriesgar", ""]
+    if hoy:
+        for p in sorted(hoy, key=lambda q: q["activo"]):
+            t.append(f"- {p['activo']}: como máximo {_pct(p['tamano'])} de la cuenta, para que una semana mala "
+                     f"(escenario del 5 %) no cueste más de 2 %.")
+    else:
+        t.append("- Sin pronóstico vivo todavía.")
+    t.append("")
+
+    if cuentas:
+        t += ["## Cómo van mis cuentas simuladas", ""]
+        for nombre, r in cuentas.items():
+            t.append(f"- {nombre}: {r['valor_final']:.0f} USD ({_pct(r['rendimiento'], True)}), "
+                     f"peor caída {_pct(r['caida_maxima'], True)}, en {r['sesiones']} sesiones.")
+        t.append("")
+
+    t += ["## Qué aprendí de mis errores", ""]
+    calificados = [p for p in diario if "resultado" in p]
+    if calificados:
+        fuera = [p for p in calificados if not p["resultado"]["dentro"]]
+        cob = 1 - len(fuera) / len(calificados)
+        t.append(f"- De {len(calificados)} pronósticos ya calificados, {_pct(cob)} cayeron dentro del rango (objetivo ≈ 90 %).")
+        for p in fuera[-5:]:
+            r = p["resultado"]["r"]
+            lado = "más abajo" if r < p["p05"] else "más arriba"
+            t.append(f"- Sorpresa: {p['activo']} del {p['fecha']} terminó en {_pct(r, True)}, {lado} de lo que esperaba.")
+        ajustes = {p["activo"]: p.get("ajuste", 1.0) for p in hoy}
+        corregidos = {a: k for a, k in ajustes.items() if k != 1.0}
+        t.append(f"- Escala corregida con mis errores: {corregidos}." if corregidos else
+                 "- Aún no corrijo la escala: necesito 40 calificaciones por mercado.")
+    else:
+        t.append("- Todavía no hay pronósticos maduros para calificar (tardan 5 sesiones).")
+    t.append("")
+    return "\n".join(t)

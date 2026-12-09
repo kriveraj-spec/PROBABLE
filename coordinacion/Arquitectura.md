@@ -52,3 +52,7 @@ datos locales (Alpaca, French, FRED, Stooq; ignorados por Git)
 2. Todo estudio pasa por `etiquetar` antes de calcularse y queda en el registro, aunque falle.
 3. El decisor nunca produce órdenes. El agente de riesgo veta todo lo que el cerebro no haya validado, y el motor solo actúa con un dictamen aprobado.
 4. A GitHub solo suben agregados: ni precios, ni pesos individuales, ni claves.
+
+## Agente diario (desde el 2026-12-09)
+
+`herramientas/rutina.py --tom` → `pronostico_diario` (rango, riesgo y tamaño a 5 sesiones; diario de aciertos en `salidas/pronosticos.jsonl`; corrige su escala con los errores) → `cuenta_simulada` (cuentas de 10 000 USD simulados, sorpresas) → `informe_agente` (`probable/informe.py`: qué ve, qué haría y por qué, cuánto arriesgar, cómo van sus cuentas, qué aprendió). El informe queda en `salidas/informe_agente.md` (local); a `coordinacion/` solo van agregados.
