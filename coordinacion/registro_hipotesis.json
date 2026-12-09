@@ -1077,5 +1077,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-27",
+    "descripcion": "Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %",
+    "familia": "eventos",
+    "informacion": "fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY",
+    "frecuencia": "eventos",
+    "etiqueta": "LAB-27",
+    "documento": "investigacion/LAB27_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.1042,
+        "exceso": 0.0043,
+        "variantes": 1,
+        "potencia": 0.4,
+        "nota": "2022-2024: 412 eventos, CAR neto firmado +0,43% (IC -0,24 a +1,05); tras caídas -0,94%, tras subidas +0,05%; 2016-2021 +0,04%",
+        "umbral": 0.05,
+        "t": [
+          1.3
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
