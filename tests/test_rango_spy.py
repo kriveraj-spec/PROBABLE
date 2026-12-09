@@ -41,3 +41,24 @@ def test_observacion_rechaza_avisos_retroactivos(tmp_path):
     guardar(reproducir(barras(), pd.Timestamp("2020-01-16 16:00", tz="America/New_York")), db, True)
     with sqlite3.connect(db) as c:
         assert c.execute("SELECT count(*) FROM diario").fetchone()[0] == 0
+
+
+def test_control_de_igual_frecuencia():
+    from itertools import permutations
+
+    from herramientas.rango_spy import comparar_decisiones
+
+    d = pd.DataFrame(
+        {
+            "accion": ["mantener", "salir", "mantener"],
+            "mantener": [-0.01, 0.01, 0.03],
+            "reducir": [-0.006, 0.004, 0.014],
+            "salir": [-0.002, -0.002, -0.002],
+            "elegida": [-0.01, -0.002, 0.03],
+        }
+    )
+    tabla, delta = comparar_decisiones(d)
+    alternativas = [np.mean([d.loc[i, a] for i, a in enumerate(p)]) for p in permutations(d.accion)]
+    assert delta == pytest.approx((d.elegida.mean() - np.mean(alternativas)) * 10000)
+    assert tabla.loc["reducir", "horas"] == 0
+    assert pd.isna(tabla.loc["reducir", "delta_vs_mantener_pb"])

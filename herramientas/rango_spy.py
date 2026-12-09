@@ -104,8 +104,26 @@ def guardar(eventos, ruta, observacion=False):
                     (*clave, ahora.isoformat(), datos),
                 )
             if tipo == "resultado" and "modelo_score" in fila:
-                filas.append(fila)
+                (original,) = db.execute(
+                    "SELECT datos FROM diario WHERE protocolo=? AND tipo='pronostico' AND desde=?",
+                    (protocolo, fila["desde"]),
+                ).fetchone()
+                filas.append({**fila, "accion": json.loads(original)["accion"]})
     return pd.DataFrame(filas)
+
+
+def comparar_decisiones(d):
+    """Mismo número de cada acción, redistribuido al azar sobre las mismas horas."""
+    acciones = ["mantener", "reducir", "salir"]
+    conteo = d.accion.value_counts().reindex(acciones, fill_value=0)
+    pesos = conteo / len(d)
+    # Esperanza exacta de la permutación, con el coste de cada acción en cada ventana.
+    referencia = d[acciones].mul(pesos, axis="columns").sum(axis=1)
+    diferencia = (d.elegida - d.mantener) * 10000
+    tabla = pd.DataFrame(
+        {"horas": conteo, "delta_vs_mantener_pb": diferencia.groupby(d.accion).mean()}
+    )
+    return tabla.reindex(acciones), float((d.elegida - referencia).mean() * 10000)
 
 
 def main():
@@ -150,7 +168,10 @@ def main():
             print("Sin observación vigente")
     print("Ventanas evaluadas:", len(d))
     if not d.empty:
-        print(d.drop(columns=["desde"]).mean().to_string())
+        print(d.drop(columns=["desde", "accion"]).mean().to_string())
+        tabla, delta = comparar_decisiones(d)
+        print(tabla.to_string())
+        print(f"Diferencia media frente a igual frecuencia de decisiones: {delta:.4f} pb/hora")
 
 
 if __name__ == "__main__":
