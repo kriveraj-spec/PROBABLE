@@ -116,3 +116,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa reversión de corto plazo de 65 mercados (rejilla de 108 reglas), con frecuencia diaria.
 En diseño no la superó: p = 0.953 (umbral 0.05), exceso medio +0.009 %, 108 variante(s). Lote reversion: 0 de 108 reglas pasan el diseño (mejor t 0.30).
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB15_resultados.md`.
+
+### LAB-16: Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados
+
+Usa volatilidad y beta de 65 mercados (rejilla de 64 reglas), con frecuencia semanal y mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB16.md`.

@@ -53,7 +53,24 @@ def catalogo_reversion() -> list[Regla]:
             product(familias, (1, 5, 20), ("vol", "igual"), UNIVERSOS)]
 
 
-CATALOGOS = {"tendencia": catalogo_tendencia, "reversion": catalogo_reversion}
+def catalogo_riesgo_bajo() -> list[Regla]:
+    """LAB-16: anomalía de bajo riesgo (Frazzini y Pedersen 2014). "bajavol"/"bajabeta" compran el
+    tercio de menor volatilidad o beta; las versiones "x" además venden el tercio de mayor."""
+    familias = [(f, (L,)) for f in ("bajavol", "bajavolx", "bajabeta", "bajabetax") for L in (60, 250)]
+    return [Regla(f, p, r, w, u) for (f, p), r, w, u in
+            product(familias, (5, 20), ("vol", "igual"), ("acciones", "todos"))]
+
+
+CATALOGOS = {"tendencia": catalogo_tendencia, "reversion": catalogo_reversion, "riesgo_bajo": catalogo_riesgo_bajo}
+
+
+def _tercios(riesgo: pd.DataFrame, largo_corto: bool) -> pd.DataFrame:
+    """+1 al tercio de menor riesgo del día; −1 al de mayor si largo_corto. NaN sin dato."""
+    rango = riesgo.rank(axis=1, pct=True)
+    s = (rango <= 1 / 3).astype(float)
+    if largo_corto:
+        s = s - (rango > 2 / 3).astype(float)
+    return s.where(riesgo.notna())
 
 
 def precios(r: pd.DataFrame) -> pd.DataFrame:
@@ -82,6 +99,15 @@ def senal(p: pd.DataFrame, regla: Regla) -> pd.DataFrame:
         (L,) = regla.parametros
         ret = p / p.shift(L) - 1
         return -np.sign(ret.sub(ret.median(axis=1), axis=0))
+    if regla.familia.startswith(("bajavol", "bajabeta")):
+        (L,) = regla.parametros
+        r = p.pct_change(fill_method=None)
+        if regla.familia.startswith("bajavol"):
+            riesgo = r.rolling(L, min_periods=L // 2).std()
+        else:
+            m = r.mean(axis=1)
+            riesgo = r.rolling(L, min_periods=L // 2).cov(m).div(m.rolling(L, min_periods=L // 2).var(), axis=0)
+        return _tercios(riesgo, regla.familia.endswith("x"))
     raise ValueError(regla.familia)
 
 
