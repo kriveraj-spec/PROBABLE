@@ -107,3 +107,5 @@ Integrado en main el 8 dic 2026, con un arreglo de Claude: el cerebro acepta nú
 - 2026-12-08: se crea esta memoria compartida.
 - 2026-12-08: LAB-5 con datos de French (autorizados por Rivera). Stooq bloquea las descargas automáticas con una verificación anti-robots, que no se salta.
 - 2026-12-08: LAB-4 cerrado en diseño. Se crea el plan maestro y el cerebro C1+C2 (registro con fases obligatorias y motor "sin ventaja por defecto").
+
+- Revisión de Codex tras LAB-15. La lectura de riesgo con corte en diciembre de 2024 corresponde a enero de 2025. El informe mensual, el panel y la explicación consultan el mes de referencia antes de mostrar la indicación de tamaño. Para actualizarla hace falta una lectura mensual completa con datos autorizados.

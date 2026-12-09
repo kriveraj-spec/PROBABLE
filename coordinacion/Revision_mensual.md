@@ -7,7 +7,10 @@ Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba fin
 ## Decisiones vigentes
 
 - **¿Operar alguna señal propia (en simulación)?:** no operar.
-- **Riesgo del mercado de EE. UU. el próximo mes:** riesgo normal o bajo: tamaño habitual.
+
+## Cobertura temporal
+
+- Riesgo del mercado de EE. UU. el próximo mes. Evaluación histórica para 2025-01, con datos hasta 2024-12. Pendiente de una estimación para 2026-12.
 
 ## Vigilancias en vivo
 
