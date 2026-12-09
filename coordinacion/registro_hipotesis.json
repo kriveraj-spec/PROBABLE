@@ -1054,5 +1054,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-26",
+    "descripcion": "Impulso intradía: el signo de la noche y la primera media hora predice la última media hora de SPY",
+    "familia": "intradia",
+    "informacion": "barras de 15 minutos de SPY",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-26",
+    "documento": "investigacion/LAB26_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9673,
+        "exceso": -0.000243,
+        "variantes": 1,
+        "potencia": 0.3,
+        "nota": "SPY 2022-2024: acierto del signo 50,0%, bruto -0,07 pb/día, neto -2,43 pb/día; 2016-2021 corr +0,09 pero acierto 47%",
+        "umbral": 0.05,
+        "t": [
+          -1.8
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
