@@ -106,3 +106,35 @@ def ajuste_aprendido(z_cal: np.ndarray, z_vivo: np.ndarray, minimo: int = MIN_AP
         return 1.0
     k = np.quantile(np.abs(z_vivo), 0.9) / np.quantile(np.abs(z_cal), 0.9)
     return float(np.clip(k, 0.7, 1.5))
+
+
+REGIMENES = ("calma", "normal", "tensión")
+
+
+def cortes_vix(vix: pd.Series) -> tuple[float, float]:
+    """Terciles fijos del VIX histórico (datos hasta 2024): separan calma, normal y tensión."""
+    return float(vix.quantile(1 / 3)), float(vix.quantile(2 / 3))
+
+
+def regimen(vix: float, cortes: tuple[float, float]) -> str:
+    return REGIMENES[0] if vix <= cortes[0] else REGIMENES[1] if vix <= cortes[1] else REGIMENES[2]
+
+
+def sorpresas_por_regimen(diario: list[dict], cortes: tuple[float, float], minimo: int = 20) -> tuple[dict, list[str]]:
+    """Cobertura del rango 5–95 % y lado de las sorpresas por régimen de VIX, con avisos cuando
+    un régimen se aleja del 90 % esperado con datos suficientes."""
+    tabla, avisos = {}, []
+    for g in REGIMENES:
+        ps = [p for p in diario if "resultado" in p and regimen(p["vix"], cortes) == g]
+        abajo = sum(p["resultado"]["r"] < p["p05"] for p in ps)
+        arriba = sum(p["resultado"]["r"] > p["p95"] for p in ps)
+        cob = 1 - (abajo + arriba) / len(ps) if ps else None
+        tabla[g] = {"calificados": len(ps), "cobertura": cob, "sorpresas_abajo": abajo, "sorpresas_arriba": arriba}
+        if cob is not None and len(ps) >= minimo:
+            if cob < 0.80:
+                avisos.append(f"En {g} el rango acierta {100 * cob:.0f} % ({len(ps)} casos): se queda corto; "
+                              f"{abajo} sorpresas abajo y {arriba} arriba.")
+            elif cob > 0.97:
+                avisos.append(f"En {g} el rango acierta {100 * cob:.0f} % ({len(ps)} casos): es demasiado ancho y "
+                              "recorta el tamaño de más.")
+    return tabla, avisos
