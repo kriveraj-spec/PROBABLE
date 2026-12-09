@@ -29,6 +29,10 @@ def ejecutar(base=None, tom=False):
         decidir.main()
     except FileNotFoundError as exc:  # sin datos locales (p. ej. en CI) el panel sale sin decisiones nuevas
         print(f"Decisor omitido: falta {exc.filename}")
+    if not tom:
+        from herramientas import informe_agente
+
+        informe_agente.main()
     from herramientas import revision_mensual
 
     revision_mensual.main()

@@ -41,6 +41,9 @@ def main() -> None:
                f"(esperado ≈ 10 %). Cada una se revisa en la revisión mensual."), ""]
     RESUMEN.write_text("\n".join(lineas), encoding="utf-8")
     print("\n".join(lineas))
+    from herramientas import informe_agente
+
+    informe_agente.main(cierres)
 
 
 if __name__ == "__main__":
