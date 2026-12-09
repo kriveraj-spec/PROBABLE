@@ -2,7 +2,7 @@
 
 Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba final sigue sellada.
 
-- Veredicto: **sin ventaja demostrada**. Hipótesis: 28 (19 descartada_diseno, 7 descartada_validacion, 2 pendiente_validacion). Variantes probadas: 495.
+- Veredicto: **sin ventaja demostrada**. Hipótesis: 29 (19 descartada_diseno, 7 descartada_validacion, 2 pendiente_validacion, 1 preregistrada). Variantes probadas: 495.
 
 ## Decisiones vigentes
 
@@ -10,6 +10,7 @@ Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba fin
 - **Riesgo del mercado de EE. UU. el próximo mes:** riesgo normal o bajo: tamaño habitual.
 - **LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente:** candidata: siguiente fase pre-registrada.
 - **LAB-25: Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios:** candidata: siguiente fase pre-registrada.
+- **LAB-28: Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09:** seguir investigando.
 
 ## Vigilancias en vivo
 

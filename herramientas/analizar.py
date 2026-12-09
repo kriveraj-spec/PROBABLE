@@ -208,6 +208,12 @@ def ficha(simbolo: str, barras: pd.DataFrame, cot, z: dict) -> tuple[str, pd.Ser
         t += ["", f"**Reporte de resultados:** el último fue el {rep[0]:%d/%m/%Y}; el próximo se espera hacia el {rep[1]:%d/%m/%Y} "
               f"(unas {faltan} sesiones). En ventanas con reporte el rango falló 1 de cada 4 veces (LAB-24)"
               + (": **está dentro del horizonte de 5 días; por precaución, usa como mucho la mitad del tamaño.**" if faltan <= 5 else ".")]
+    from herramientas import vigilar_reportes
+    senal = vigilar_reportes.activas(vigilar_reportes.leer()).get(simbolo)
+    if senal:
+        t += ["", (f"**Reacción fuerte a su reporte del {senal['reporte']}:** {_pct(senal['reaccion'], True)} frente a SPY. "
+              f"La regla de deriva diría {'abrir al alza' if senal['senal'] > 0 else 'evitar o vender'} 20 sesiones, pero está "
+              "**en observación, no validada** (LAB-27 no pasó; LAB-28 la mide solo con reportes futuros).")]
     t += ["", f"**Confianza {nivel}.**" + ("" if not razones else " " + " ".join(r[0].upper() + r[1:] + "." for r in razones)), "",
           "## Qué haría y por qué", ""]
     if not filas:
