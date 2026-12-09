@@ -122,3 +122,9 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 Usa volatilidad y beta de 65 mercados (rejilla de 64 reglas), con frecuencia semanal y mensual.
 En diseño no la superó: p = 0.599 (umbral 0.05), exceso medio +0.022 %, 64 variante(s). Lote riesgo_bajo: 0 de 64 reglas pasan el diseño (mejor t 0.89).
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB16_resultados.md`.
+
+### LAB-17: Mercado de EE. UU. gestionado por volatilidad (3 variantes)
+
+Usa volatilidad realizada del mes anterior del mercado de EE. UU., con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB17.md`.
