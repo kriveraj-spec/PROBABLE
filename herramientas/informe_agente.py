@@ -21,7 +21,7 @@ def main(cierres: pd.DataFrame | None = None) -> str:
     cuentas = None
     if cierres is not None and not cierres.empty and diario:
         cuentas = {n: cuenta.resumen(cuenta.simular(cierres, diario, p)) for n, p in cuenta.POLITICAS.items()}
-    texto = informe.redactar(diario, decisiones, cuentas)
+    texto = informe.redactar(diario, decisiones, cuentas, pronostico_diario.ACTIVOS, pronostico_diario.VOL_PROPIA)
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(texto, encoding="utf-8")
     print(f"Informe del agente en {SALIDA}")

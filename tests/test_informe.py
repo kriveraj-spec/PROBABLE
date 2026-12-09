@@ -20,3 +20,13 @@ def test_reporta_tamano_y_sorpresas():
     t = informe.redactar(d, dec, {"mantener SPY": {"valor_final": 10100, "rendimiento": 0.01, "caida_maxima": -0.02, "sesiones": 7}})
     assert "como máximo 50 %" in t and "Sorpresa: SPY del 2026-12-10" in t and "más abajo" in t
     assert "50 % cayeron dentro del rango" in t and "No operar" in t and "10100 USD" in t
+
+
+def test_nombra_mercados_pendientes_y_escala_propia():
+    from probable import informe as inf
+    base = {"fecha": "2026-12-10", "h": 5, "cierre": 100.0, "vix": 15.0, "p05": -0.03, "p50": 0.0, "p95": 0.03,
+            "p_sube": 0.55, "p_caida": 0.04, "tamano": 0.6}
+    diario = [{**base, "activo": "SPY"}, {**base, "activo": "GLD"}]
+    t = inf.redactar(diario, [], None, ["SPY", "GLD", "TLT"], {"GLD", "TLT"})
+    assert "Aún sin pronóstico: TLT" in t
+    assert "volatilidad propia 15.0" in t and "VIX 15.0" in t
