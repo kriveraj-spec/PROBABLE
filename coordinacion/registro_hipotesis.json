@@ -938,5 +938,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-21",
+    "descripcion": "Promedio simple del simulador y la logística para P(caída > 5 % a un mes)",
+    "familia": "combinacion_riesgo",
+    "informacion": "volatilidad mensual del mercado",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-21",
+    "documento": "investigacion/LAB21_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.836,
+        "exceso": -0.000405,
+        "variantes": 1,
+        "potencia": 0.2,
+        "nota": "Promedio sim+log Brier 0,08613 frente a 0,08573 del simulador; correlación 0,92",
+        "umbral": 0.05,
+        "t": [
+          -0.9
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
