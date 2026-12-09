@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass, field
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
 
 from probable import cerebro, contexto, escenarios
+from probable.vigencia import ASUNTO_RIESGO, aviso_temporal, fecha_lima
 
 VERSION = "decisor-1"
 DECISIONES = Path(__file__).resolve().parents[1] / "coordinacion" / "contexto" / "decisiones.jsonl"
@@ -62,7 +64,7 @@ def riesgo_de_mercado(ind: pd.DataFrame, reg: pd.DataFrame, t: pd.Period) -> Dec
                ("El centro de los escenarios es la media histórica: el contexto no anticipa la dirección (lección L6), "
                "así que P(sube) no es una señal.")]
     return Decision(
-        datos_hasta=str(t), asunto="Riesgo del mercado de EE. UU. el próximo mes",
+        datos_hasta=str(t), asunto=ASUNTO_RIESGO,
         decision="riesgo elevado: reducir el tamaño de cualquier exposición simulada" if alto
         else "riesgo normal o bajo: tamaño habitual", contexto=ctx,
         evidencia={"validación del simulador": "cobertura 5–95 % de 91 % (1970–2024)",
@@ -165,11 +167,16 @@ def guardar(decisiones: list[Decision], ruta: Path = DECISIONES) -> int:
     return len(nuevas)
 
 
-def explicar(decisiones: list[Decision]) -> str:
+def explicar(decisiones: list[Decision], hoy: date | None = None) -> str:
+    hoy = hoy or fecha_lima()
     lineas = [f"# Decisiones del cerebro (datos hasta {decisiones[0].datos_hasta})", "",
               ("Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, con qué contexto y evidencia, "
               "con qué probabilidad e incertidumbre, por qué, y qué la cambiaría. Historial completo en `decisiones.jsonl`."), ""]
     for d in decisiones:
+        aviso = aviso_temporal(d.asunto, d.datos_hasta, hoy)
+        if aviso:
+            lineas += [f"## {d.asunto}", "", aviso, ""]
+            continue
         lineas += [f"## {d.asunto}", "", f"**Decisión: {d.decision}.**", "",
                    f"- Predicción: {d.prediccion}", f"- Decisión simulada: {d.decision_simulada}",
                    f"- Resultado económico: {d.resultado_economico}",

@@ -8,6 +8,7 @@ from datetime import date
 
 from herramientas.lab4 import RAIZ
 from probable import cerebro, panel
+from probable.vigencia import aviso_temporal, fecha_lima
 
 LIMITE_INFORMATIVA = 120  # meses: una vigilancia que tarda más de 10 años en decidir no informa
 
@@ -17,7 +18,7 @@ def _leer(ruta):
 
 
 def generar(hoy: date | None = None) -> str:
-    hoy = hoy or date.today()
+    hoy = hoy or fecha_lima()
     reg = cerebro.Registro.cargar()
     tom = _leer(RAIZ / "coordinacion" / "Vigilancia_TOM.md")
     l14 = _leer(RAIZ / "coordinacion" / "Vigilancia_LAB14.md")
@@ -38,8 +39,18 @@ def generar(hoy: date | None = None) -> str:
               (f"- Veredicto: **{reg.veredicto()}**. Hipótesis: {len(reg.hipotesis)} "
               f"({', '.join(f'{v} {k}' for k, v in sorted(estados.items()))}). Variantes probadas: {reg.variantes_totales()}."),
               "", "## Decisiones vigentes", ""]
-    lineas += [f"- **{d['asunto']}:** {d['decision']}." for d in ds
-               if not (d["asunto"][:3] in ("G01", "LAB") and d["decision"] == "descartar")] or ["- Sin decisiones."]
+    actuales, historicas = [], []
+    for d in ds:
+        if d["asunto"][:3] in ("G01", "LAB") and d["decision"] == "descartar":
+            continue
+        aviso = aviso_temporal(d["asunto"], d.get("datos_hasta", ""), hoy)
+        if aviso:
+            historicas.append(f"- {d['asunto']}. {aviso}")
+        else:
+            actuales.append(f"- **{d['asunto']}:** {d['decision']}.")
+    lineas += actuales or ["- Sin decisiones."]
+    if historicas:
+        lineas += ["", "## Cobertura temporal", "", *historicas]
     lineas += ["", "## Vigilancias en vivo", "", "### Cambio de mes (LAB-6-TOM)", "",
                *[ln for ln in tom.splitlines() if ln.startswith("- ")], "",
                "### Tendencia como complemento (LAB-14)", "", *[ln for ln in l14.splitlines() if ln.startswith("- ")], "",

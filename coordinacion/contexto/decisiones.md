@@ -9,29 +9,17 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Predicción: Ninguna señal propia tiene predicción validada.
 - Decisión simulada: no operar
 - Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
-- Horizonte: todas las hipótesis. Cobertura: 17 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+- Horizonte: todas las hipótesis. Cobertura: 16 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 17; variantes probadas 414.
+- Contexto: hipótesis registradas 16; variantes probadas 306.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
 
-**Decisión: riesgo normal o bajo: tamaño habitual.**
-
-- Predicción: Distribución del exceso del próximo mes: intervalo 5–95 % de -6.86 % a 6.75 %; P(caída > 5 %) 9.95 %. No predice dirección.
-- Decisión simulada: riesgo normal o bajo: tamaño habitual
-- Resultado económico: No aplica: es una medida de riesgo, no una estrategia con P&L.
-- Horizonte: 1 mes. Cobertura: mercado de EE. UU. (French), 1927–2024; intervalo validado al 91 % en 1970–2024. Versión: decisor-1. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
-
-- Con la volatilidad de este mes (15.1 % anual), 10,000 escenarios dan un intervalo 5–95 % de -6.9 % a 6.8 % para el exceso del próximo mes.
-- Probabilidad de caer más de 5 %: 10.0 % (en un mes típico: 9.8 %).
-- El centro de los escenarios es la media histórica: el contexto no anticipa la dirección (lección L6), así que P(sube) no es una señal.
-- Incertidumbre: media % 0.74; mediana % 1.29; p5 % -6.86; p95 % 6.75; P(sube) % 62.38; P(caída) % 9.95.
-- Contexto: régimen tension|alcista|invertida; volatilidad anual % 15.1; distancia a la media de 10 meses % 6.9; curva 10a−3m (pp) -0.06; caída desde el máximo % -2.7.
-- Qué la cambiaría: Un cambio de volatilidad del mes; Que la cobertura del simulador se degrade en la vigilancia.
+Evaluación histórica para 2025-01, con datos hasta 2024-12. Pendiente de una estimación para 2026-12.
 
 ## G01-v1: Rechazo de nivel en velas de 15 min (SPY)
 

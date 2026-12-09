@@ -7,10 +7,11 @@ from __future__ import annotations
 import html
 import json
 import webbrowser
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from probable.cerebro import FASES, PREVIA, Registro, decision, probabilidad
+from probable.vigencia import aviso_temporal, fecha_lima
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "salidas" / "panel.html"
@@ -161,13 +162,18 @@ def ultimas_decisiones(ruta: Path = DECISIONES) -> list[dict]:
     return list(ultimas.values())
 
 
-def bloque_decisiones(ds: list[dict]) -> str:
+def bloque_decisiones(ds: list[dict], hoy: date | None = None) -> str:
+    hoy = hoy or fecha_lima()
     if not ds:
         return "<p class='tenue'>Aún no hay decisiones: corre <code>uv run python -m herramientas.decidir</code>.</p>"
     filas = []
     for d in ds:
         if d["asunto"][:3] in ("G01", "LAB") and d["decision"] == "descartar":
             continue  # las hipótesis descartadas ya están en la tabla de abajo
+        aviso = aviso_temporal(d["asunto"], d.get("datos_hasta", ""), hoy)
+        if aviso:
+            filas.append(f"<div class='caja'><b>{html.escape(d['asunto'])}</b><p>{html.escape(aviso)}</p></div>")
+            continue
         partes = [("Predicción", d.get("prediccion")), ("Decisión simulada", d.get("decision_simulada")),
                   ("Resultado económico", d.get("resultado_economico"))]
         razones = "".join(f"<li><b>{k}:</b> {html.escape(v)}</li>" for k, v in partes if v)
