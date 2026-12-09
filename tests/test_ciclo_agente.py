@@ -1,0 +1,52 @@
+"""Extremo a extremo del ciclo diario del agente con datos sintéticos y sin red:
+pronóstico → diario de aciertos → cuentas simuladas → informe, sesión a sesión."""
+
+import json
+
+import numpy as np
+import pandas as pd
+
+from herramientas import cuenta_simulada, informe_agente, pronostico_diario, vigilar_tom
+
+
+def test_ciclo_diario_completo(tmp_path, monkeypatch):
+    sesiones = pd.bdate_range("2026-12-09", periods=35)
+    rng = np.random.default_rng(7)
+    cierres = pd.DataFrame({a: 100 * np.cumprod(1 + rng.normal(0.0003, 0.012, len(sesiones)))
+                            for a in pronostico_diario.ACTIVOS}, index=sesiones)
+    vix = pd.Series(18 + 4 * rng.random(len(sesiones)), index=sesiones)
+    cal = {a: rng.standard_normal(4000) for a in pronostico_diario.ACTIVOS}
+    for mod, nombre, ruta in ((pronostico_diario, "DIARIO", "pronosticos.jsonl"), (pronostico_diario, "DETALLE", "p.md"),
+                              (pronostico_diario, "RESUMEN", "Pronostico_diario.md"), (cuenta_simulada, "RESUMEN", "Cuenta.md"),
+                              (informe_agente, "SALIDA", "informe.md")):
+        monkeypatch.setattr(mod, nombre, tmp_path / ruta)
+    monkeypatch.setattr(pronostico_diario, "calibracion", lambda: cal)
+    monkeypatch.setattr(pronostico_diario, "vix_vivo", lambda: vix)
+    monkeypatch.setattr(informe_agente.decisor, "DECISIONES", tmp_path / "no_existe.jsonl")
+
+    for k in range(1, len(sesiones) + 1):  # una corrida de la rutina por cierre
+        monkeypatch.setattr(vigilar_tom, "descargar", lambda simbolos=None, k=k: cierres.iloc[:k][simbolos or list(cierres)])
+        pronostico_diario.main()
+        pronostico_diario.main()  # repetir el mismo día no duplica
+    cuenta_simulada.main()
+
+    diario = [json.loads(x) for x in (tmp_path / "pronosticos.jsonl").read_text(encoding="utf-8").splitlines()]
+    claves = [(p["fecha"], p["activo"]) for p in diario]
+    assert len(claves) == len(set(claves))
+    por_activo = pd.Series([p["activo"] for p in diario]).value_counts()
+    assert por_activo["SPY"] == len(sesiones)
+    assert por_activo["GLD"] == len(sesiones) - 20  # el oro espera 20 sesiones de su propia volatilidad
+    calificados = [p for p in diario if "resultado" in p]
+    assert sum(p["activo"] == "SPY" for p in calificados) == len(sesiones) - 5
+    for p in calificados:  # cada calificación usa el cierre 5 sesiones después
+        i = sesiones.get_loc(pd.Timestamp(p["fecha"]))
+        assert np.isclose(p["resultado"]["r"], cierres[p["activo"]].iloc[i + 5] / p["cierre"] - 1)
+
+    resumen = (tmp_path / "Pronostico_diario.md").read_text(encoding="utf-8")
+    assert "calificados" in resumen and "Calibración" in resumen
+    assert not any(f"{c:.2f}" in resumen for c in cierres["SPY"])  # solo agregados, sin precios
+    cuentas = (tmp_path / "Cuenta.md").read_text(encoding="utf-8")
+    assert "mantener SPY" in cuentas and "Sorpresas" in cuentas
+    informe = (tmp_path / "informe.md").read_text(encoding="utf-8")
+    assert sesiones[-1].strftime("%Y-%m-%d") in informe and "Cómo van mis cuentas simuladas" in informe
+    assert "pronósticos ya calificados" in informe
