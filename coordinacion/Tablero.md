@@ -1,5 +1,7 @@
 # PROBABLE · Estado y siguiente paso
 
+Para continuar el PR #60, ver el [entrenamiento compartido del S&P 500](contexto/Entrenamiento_compartido_SP500.md) con estados reproducibles, resultados y siguiente prueba intradía.
+
 ## Relevo del 8 de diciembre
 
 Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
