@@ -188,3 +188,9 @@ Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `inv
 Usa fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `coordinacion/Reportes_vivo.md`.
+
+### LAB-29: Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada
+
+Usa varianza realizada diaria de barras de 15 minutos de 16 activos, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB29_resultados.md`.
