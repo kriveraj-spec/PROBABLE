@@ -232,9 +232,7 @@ def ficha(simbolo: str, barras: pd.DataFrame, cot, z: dict) -> tuple[str, pd.Ser
     return "\n".join(t) + "\n", cierres, filas
 
 
-def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
-    simbolo = (sys.argv[1] if len(sys.argv) > 1 else "SPY").upper()
+def generar(simbolo: str) -> str:
     barras, cot = descargar_vivo(simbolo)
     texto, cierres, filas = ficha(simbolo, barras, cot, calibracion(simbolo))
     SALIDA.mkdir(parents=True, exist_ok=True)
@@ -242,7 +240,22 @@ def main() -> None:
     if len(cierres) > 1:
         grafico(simbolo, cierres, filas, SALIDA / f"{nombre}.png")
     (SALIDA / f"{nombre}.md").write_text(texto, encoding="utf-8")
-    print(texto)
+    return texto
+
+
+def todas() -> None:
+    """Fichas de SPY y de toda la lista de seguimiento (la usa la rutina diaria); un fallo no frena a los demás."""
+    for simbolo in ["SPY", *activos.LISTA]:
+        try:
+            generar(simbolo)
+        except Exception as exc:  # noqa: BLE001
+            print(f"ficha {simbolo}: {type(exc).__name__}: {exc}")
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    simbolo = (sys.argv[1] if len(sys.argv) > 1 else "SPY").upper()
+    print(generar(simbolo))
 
 
 if __name__ == "__main__":

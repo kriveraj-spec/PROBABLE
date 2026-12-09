@@ -17,6 +17,7 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pandas as pd
 
+from herramientas import activos
 from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
 from probable import intradia, monitor, stooq
@@ -26,6 +27,9 @@ from probable.lab7 import fred
 DIARIO = RAIZ / "salidas" / "intradia.jsonl"
 CAL = RAIZ / "salidas" / "intradia_calibracion.npz"
 RESUMEN = RAIZ / "coordinacion" / "Pronostico_intradia.md"
+EXTRA = ["CPER", "FCX", "SCCO", "NVDA", "AAPL", "MSFT"]  # activos concretos (herramientas/activos.py)
+SIMBOLOS = pdx.ACTIVOS + EXTRA
+VOL_PROPIA = set(pdx.VOL_PROPIA) | set(EXTRA)  # el VIX no describe su riesgo propio
 PERDIDA = pn.PERDIDA_MAX * (intradia.BARRAS / 26 / pn.H) ** 0.5  # presupuesto semanal escalado a 2 horas
 
 
@@ -33,14 +37,15 @@ def calibracion() -> dict[str, dict]:
     """z y perfil por activo con las barras SIP 2016–2024 (se guarda en salidas/ para no recalcular)."""
     if CAL.exists():
         d = np.load(CAL, allow_pickle=True)["cal"].item()
-        if set(d) >= set(pdx.ACTIVOS):
+        if set(d) >= set(SIMBOLOS):
             return d
     vix, salida = fred("VIXCLS"), {}
-    for a in pdx.ACTIVOS:
+    for a in SIMBOLOS:
         s = intradia.sesion(pd.read_parquet(RAIZ / "datos" / f"{a.lower()}_15m_sip_20160101_20250101.parquet",
                                             columns=["timestamp", "close"]))
         prf = intradia.perfil(s)
-        t = intradia.tabla(s, intradia.sigma_diaria(a, stooq.leer(a)["cierre"], vix, pdx.VOL_PROPIA), prf)
+        diarios = stooq.leer(a)["cierre"] if a in pdx.ACTIVOS else activos.cierres(a)
+        t = intradia.tabla(s, intradia.sigma_diaria(a, diarios, vix, VOL_PROPIA), prf)
         salida[a] = {"z": t["z"].to_numpy(), "perfil": prf}
     CAL.parent.mkdir(exist_ok=True)
     np.savez(CAL, cal=np.array(salida, dtype=object))
@@ -61,7 +66,7 @@ def descargar() -> pd.DataFrame:
     if fin <= inicio:
         return pd.DataFrame(columns=["symbol", "timestamp", "close"])
     cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
-    pedido = StockBarsRequest(symbol_or_symbols=pdx.ACTIVOS, timeframe=TimeFrame(15, TimeFrameUnit.Minute),
+    pedido = StockBarsRequest(symbol_or_symbols=SIMBOLOS, timeframe=TimeFrame(15, TimeFrameUnit.Minute),
                               start=inicio, end=fin, feed=DataFeed.SIP, adjustment=Adjustment.ALL)
     df = reintentar(lambda: cliente.get_stock_bars(pedido)).df.reset_index()
     if not df.empty and pd.to_datetime(df["timestamp"]).min().date() < monitor.INICIO_VIGILANCIA:
@@ -72,13 +77,13 @@ def descargar() -> pd.DataFrame:
 def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: dict[str, dict]) -> list[dict]:
     """Califica lo vencido y agrega los pronósticos de las barras nuevas (sin duplicar ni mirar adelante)."""
     hechos = {(p["inicio"], p["activo"]) for p in diario}
-    for a in pdx.ACTIVOS:
+    for a in SIMBOLOS:
         b = barras.loc[barras["symbol"] == a] if "symbol" in barras else barras.iloc[0:0]
         if b.empty:
             continue
         s = intradia.sesion(b).sort_values("inicio").reset_index(drop=True)
         cierre_dia = s.groupby("fecha")["close"].last()
-        sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), pdx.VOL_PROPIA).shift(1)
+        sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
         por_inicio = {str(x.inicio): i for i, x in s.iterrows()}
         z, prf = cal[a]["z"], cal[a]["perfil"]
         acum = prf.cumsum()

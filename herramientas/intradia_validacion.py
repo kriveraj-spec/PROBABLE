@@ -5,6 +5,8 @@ import sys
 
 import pandas as pd
 
+from herramientas import activos
+from herramientas import intradia_vivo as iv
 from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
 from probable import intradia, stooq
@@ -18,13 +20,14 @@ def main() -> None:
     filas = ["| Activo | Ventanas | Cobertura 5–95 % (fija) | Apertura / media mañana / mediodía | Fija por tramo | Brier caída > 1 % (fija) |",
              "|---|---:|---|---|---|---|"]
     vix = fred("VIXCLS")
-    for a in pdx.ACTIVOS:
+    for a in pdx.ACTIVOS + iv.EXTRA:
         ruta = RAIZ / "datos" / f"{a.lower()}_15m_sip_20160101_20250101.parquet"
         if not ruta.exists():
             continue
         s = intradia.sesion(pd.read_parquet(ruta, columns=["timestamp", "close"]))
         prf = intradia.perfil(s.loc[s["fecha"] <= FIN_CAL])
-        t = intradia.tabla(s, intradia.sigma_diaria(a, stooq.leer(a)["cierre"], vix, pdx.VOL_PROPIA), prf)
+        diarios = stooq.leer(a)["cierre"] if a in pdx.ACTIVOS else activos.cierres(a)
+        t = intradia.tabla(s, intradia.sigma_diaria(a, diarios, vix, iv.VOL_PROPIA), prf)
         v = intradia.validar(t, FIN_CAL, INICIO, FIN)
         pt, pf = v["por_tramo"], v["por_tramo_fija"]
         filas.append(f"| {a} | {v['ventanas']} | {100 * v['cobertura']:.1f} % ({100 * v['cobertura_fija']:.1f} %) | "
