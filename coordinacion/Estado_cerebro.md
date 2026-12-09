@@ -128,3 +128,9 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 Usa volatilidad realizada del mes anterior del mercado de EE. UU., con frecuencia mensual.
 En diseño no la superó: p = 0.6 (umbral 0.05), exceso medio +0.010 %, 3 variante(s). 1937-1975: ninguna variante supera al mercado a igual riesgo (mejor t 0,04).
 Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `investigacion/LAB17_resultados.md`.
+
+### LAB-18: Cuenta del agente: tamaño por riesgo + tendencia (3 variantes)
+
+Usa VIX diario y media de 200 sesiones del mercado de EE. UU., con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB18.md`.
