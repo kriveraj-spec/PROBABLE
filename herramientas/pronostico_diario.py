@@ -16,7 +16,7 @@ import pandas as pd
 
 from herramientas import vigilar_tom
 from herramientas.lab4 import RAIZ
-from probable import monitor, stooq
+from probable import freno, monitor, stooq
 from probable import pronostico as pn
 from probable.lab7 import fred
 
@@ -66,6 +66,7 @@ def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: d
     if comunes:
         d = comunes[-1]
         hechos = {(p["fecha"], p["activo"]) for p in diario}
+        f = freno.estado([p for p in diario if "resultado" in p])["factor"]  # aprende de sus peores errores
         for a in ACTIVOS:
             c = cierres.at[d, a] if a in cierres else np.nan
             vol = (pn.vol_propia(cierres[a].dropna()).get(d, np.nan) if a in VOL_PROPIA else vix.at[d]) if pd.notna(c) else np.nan
@@ -75,6 +76,7 @@ def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: d
                 k = pn.ajuste_aprendido(cal[a], vivos)
                 pr = pn.pronosticar(cal[a], float(vol) * k, float(c), str(d.date()), a).dict()
                 pr["vix"], pr["ajuste"] = float(vol), k  # se guarda la volatilidad sin corregir
+                pr["freno"], pr["tamano"] = f, pr["tamano"] * f
                 diario.append(pr)
     return diario
 
