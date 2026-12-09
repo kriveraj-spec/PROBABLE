@@ -3,7 +3,7 @@
 import argparse
 import json
 import sqlite3
-from collections import deque
+from collections import defaultdict, deque
 from datetime import UTC, datetime
 from pathlib import Path
 from statistics import NormalDist
@@ -16,7 +16,7 @@ from probable.riesgo_corto import PASO, ventanas
 CORTE = pd.Timestamp("2021-12-31 16:00", tz="America/New_York")
 Z = NormalDist().inv_cdf(0.90)
 COSTE = 0.0005  # Por lado, sobre el nominal efectivamente negociado.
-PROTOCOLO = "spy-rango80-v1"
+PROTOCOLO = "spy-rango80-contexto-v2"
 
 
 def reproducir(barras, corte):
@@ -27,16 +27,34 @@ def reproducir(barras, corte):
     ):
         raise ValueError("precios ausentes o inválidos")
     memoria = deque(maxlen=120)
+    por_hora = defaultdict(lambda: deque(maxlen=20))
     for desde, hasta, sigma, r in ventanas(barras.close, "hora", corte).itertuples(
         index=False, name=None
     ):
         precio = float(barras.at[desde - PASO, "close"])
+        ny = desde.tz_convert("America/New_York")
+        previas = por_hora[(ny.hour, ny.minute)]
+        apertura = ny.normalize() + pd.Timedelta(hours=9, minutes=30)
+        inicio = barras.open.get(apertura)
+        contexto = {
+            "hora_ny": ny.strftime("%H:%M"),
+            "retorno_ultima_hora": precio / barras.at[desde - 5 * PASO, "close"] - 1,
+            "retorno_desde_apertura": None if pd.isna(inicio) else precio / inicio - 1,
+            "volatilidad_estimada_hora": sigma,
+            "sesiones_previas_misma_hora": len(previas),
+            "volatilidad_relativa": sigma / float(np.median(previas))
+            if len(previas) >= 5
+            else None,
+            "coste_supuesto_pb_por_lado": COSTE * 10000,
+        }
+        previas.append(sigma)
         p = {
             "desde": desde.isoformat(),
             "hasta": hasta.isoformat(),
             "precio": precio,
             "n": len(memoria),
             "accion": "esperar",
+            "contexto": contexto,
         }
         if len(memoria) >= 20:
             bajo, alto = np.quantile(memoria, [0.10, 0.90]) * sigma

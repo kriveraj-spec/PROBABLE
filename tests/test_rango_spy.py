@@ -62,3 +62,25 @@ def test_control_de_igual_frecuencia():
     assert delta == pytest.approx((d.elegida.mean() - np.mean(alternativas)) * 10000)
     assert tabla.loc["reducir", "horas"] == 0
     assert pd.isna(tabla.loc["reducir", "delta_vs_mantener_pb"])
+
+
+def test_contexto_usa_solo_sesiones_previas_y_velas_cerradas():
+    b = barras()
+    t = pd.Timestamp("2020-01-16 10:45", tz="America/New_York")
+    obs = [
+        p
+        for tipo, p in reproducir(b, t)
+        if tipo == "pronostico" and p["contexto"]["hora_ny"] == "10:45"
+    ]
+    c = obs[-1]["contexto"]
+    assert obs[4]["contexto"]["volatilidad_relativa"] is None
+    assert c["volatilidad_relativa"] == pytest.approx(
+        c["volatilidad_estimada_hora"]
+        / np.median([p["contexto"]["volatilidad_estimada_hora"] for p in obs[:-1][-20:]])
+    )
+    assert c["retorno_ultima_hora"] == pytest.approx(
+        b.at[t - pd.Timedelta(minutes=15), "close"] / b.at[t - pd.Timedelta(minutes=75), "close"]
+        - 1
+    )
+    b.loc[t:, "close"] *= 1.25
+    assert list(reproducir(b, t))[-1][1] == obs[-1]
