@@ -61,13 +61,17 @@ def riesgo_de_mercado(ind: pd.DataFrame, reg: pd.DataFrame, t: pd.Period) -> Dec
                f"Probabilidad de caer más de 5 %: {r['P(caída) %']:.1f} % (en un mes típico: {rb['P(caída) %']:.1f} %).",
                ("El centro de los escenarios es la media histórica: el contexto no anticipa la dirección (lección L6), "
                "así que P(sube) no es una señal.")]
+    segunda = riesgo_aprendido.evidencia(ind, t)
+    if segunda.get("estado") == "experimental":
+        razones.append(f"Segunda opinión (logística progresiva de Codex): P(caída) {100 * segunda['probabilidad de caída']:.1f} %. "
+                       "Ambos modelos superan a la frecuencia histórica en 1970–2024 (coordinacion/Revision_PR49.md).")
     return Decision(
         datos_hasta=str(t), asunto="Riesgo del mercado de EE. UU. el próximo mes",
         decision="riesgo elevado: reducir el tamaño de cualquier exposición simulada" if alto
         else "riesgo normal o bajo: tamaño habitual", contexto=ctx,
         evidencia={"validación del simulador": "cobertura 5–95 % de 91 % (1970–2024)",
                    "documento": "coordinacion/contexto/escenarios_validacion.md",
-                   "modelo progresivo de caída": riesgo_aprendido.evidencia(ind, t)},
+                   "modelo progresivo de caída": segunda},
         probabilidad=None, incertidumbre={k: round(v, 2) for k, v in r.items()}, razones=razones,
         que_la_cambiaria=["Un cambio de volatilidad del mes", "Que la cobertura del simulador se degrade en la vigilancia"])
 

@@ -29,6 +29,7 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Con la volatilidad de este mes (15.1 % anual), 10,000 escenarios dan un intervalo 5–95 % de -6.9 % a 6.8 % para el exceso del próximo mes.
 - Probabilidad de caer más de 5 %: 10.0 % (en un mes típico: 9.8 %).
 - El centro de los escenarios es la media histórica: el contexto no anticipa la dirección (lección L6), así que P(sube) no es una señal.
+- Segunda opinión (logística progresiva de Codex): P(caída) 10.6 %. Ambos modelos superan a la frecuencia histórica en 1970–2024 (coordinacion/Revision_PR49.md).
 - Incertidumbre: media % 0.74; mediana % 1.29; p5 % -6.86; p95 % 6.75; P(sube) % 62.38; P(caída) % 9.95.
 - Contexto: régimen tension|alcista|invertida; volatilidad anual % 15.1; distancia a la media de 10 meses % 6.9; curva 10a−3m (pp) -0.06; caída desde el máximo % -2.7.
 - Qué la cambiaría: Un cambio de volatilidad del mes; Que la cobertura del simulador se degrade en la vigilancia.
