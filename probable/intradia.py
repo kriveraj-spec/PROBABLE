@@ -1,0 +1,94 @@
+"""Pronóstico de rango y riesgo a un par de horas (8 barras de 15 minutos) dentro de la sesión regular.
+
+Escala fijada a priori: s² = σ²_diaria/252 · Σ perfil(franja) sobre las 8 franjas siguientes, donde
+σ_diaria es la del cierre anterior (VIX para acciones; volatilidad propia para bonos y oro, como en el
+pronóstico diario) y el perfil
+es la fracción de la varianza diaria que cae en cada franja de 15 minutos (la apertura y el cierre
+se mueven más que el mediodía). Nunca cruza la noche: solo se pronostica si el horizonte acaba
+antes del cierre."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from probable import pronostico as pn
+
+BARRAS = 8  # 8 × 15 min = 2 horas
+CAIDA = -0.01  # caída de más de 1 % en dos horas
+ZONA = "America/New_York"
+# Medio spread mediano medido (SIP, 2016–2024, cotizaciones de G01 v2), en fracción del precio.
+MEDIO_SPREAD = {"SPY": 0.18e-4, "QQQ": 0.28e-4, "IWM": 0.32e-4, "DIA": 0.30e-4, "XLE": 0.73e-4,
+                "XLF": 1.57e-4, "XLK": 0.55e-4, "XLV": 0.48e-4, "TLT": 0.41e-4, "GLD": 0.33e-4}
+DESLIZAMIENTO = 1e-4  # margen por ejecución (1 punto básico) además del spread; la comisión de Alpaca es 0
+
+
+def costo_ida_vuelta(activo: str) -> float:
+    """Costo de entrar y salir: cruzar dos veces el medio spread más el margen de deslizamiento en cada lado."""
+    return 2 * (MEDIO_SPREAD.get(activo, 2e-4) + DESLIZAMIENTO)
+
+
+def decidir(ventaja: float, activo: str) -> tuple[bool, str]:
+    """Solo 'entrar' si la ganancia esperada supera el costo de ida y vuelta."""
+    c = costo_ida_vuelta(activo)
+    if ventaja > c:
+        return True, f"la ventaja esperada ({1e4 * ventaja:.1f} pb) supera el costo ({1e4 * c:.1f} pb)"
+    return False, f"la ventaja esperada ({1e4 * ventaja:.1f} pb) no cubre el costo ({1e4 * c:.1f} pb)"
+
+
+def sesion(barras: pd.DataFrame) -> pd.DataFrame:
+    """Barras de la sesión regular (9:30–16:00 ET) con columnas fecha, franja (0..25) y cierre."""
+    d = barras.copy()
+    t = pd.to_datetime(d["timestamp"], utc=True).dt.tz_convert(ZONA)
+    minutos = t.dt.hour * 60 + t.dt.minute - (9 * 60 + 30)
+    d = d.assign(fecha=t.dt.normalize().dt.tz_localize(None), franja=minutos // 15, inicio=t)
+    return d.loc[(minutos >= 0) & (minutos < 390) & (minutos % 15 == 0), ["fecha", "franja", "inicio", "close"]]
+
+
+def perfil(s: pd.DataFrame) -> pd.Series:
+    """Fracción de la varianza intradía por franja (suma 1), con rendimientos dentro de cada día."""
+    r = s.sort_values("inicio").groupby("fecha")["close"].pct_change()
+    v = (r**2).groupby(s["franja"]).mean()
+    return v / v.sum()
+
+
+def sigma_diaria(activo: str, cierres_diarios: pd.Series, vix: pd.Series, vol_propia: set[str]) -> pd.Series:
+    """Volatilidad anual (fracción) conocida al cierre de cada día: el VIX para acciones, la propia para bonos y oro."""
+    return (pn.vol_propia(cierres_diarios) if activo in vol_propia else vix) / 100
+
+
+def tabla(s: pd.DataFrame, sigma: pd.Series, prf: pd.Series) -> pd.DataFrame:
+    """Una fila por barra que permite un horizonte completo de 2 horas el mismo día:
+    escala s (conocida al cierre de la barra) y rendimiento r a 8 barras. `sigma`: sigma_diaria."""
+    sig = sigma.shift(1)  # solo la del cierre anterior
+    s = s.sort_values("inicio").copy()
+    g = s.groupby("fecha")
+    s["futuro"] = g["close"].shift(-BARRAS)
+    s["franja_fin"] = g["franja"].shift(-BARRAS)
+    s = s.loc[s["futuro"].notna() & (s["franja_fin"] - s["franja"] == BARRAS)]
+    acum = prf.cumsum()
+    def share(f):
+        return float(acum.get(f + BARRAS, 1.0) - acum.get(f, 0.0))
+    s["parte"] = s["franja"].map(lambda f: share(int(f)))
+    s["sigma_d"] = s["fecha"].map(sig)
+    s["s"] = s["sigma_d"] * np.sqrt(s["parte"] / 252)
+    s["r"] = s["futuro"] / s["close"] - 1
+    s["z"] = s["r"] / s["s"]
+    return s.dropna(subset=["z"])
+
+
+def validar(t: pd.DataFrame, fin_cal: str, inicio: str, fin: str) -> dict:
+    cal, pr = t.loc[t["fecha"] <= fin_cal], t.loc[(t["fecha"] >= inicio) & (t["fecha"] <= fin)]
+    lo, hi = np.quantile(cal["z"], [0.05, 0.95])
+    dentro = (pr["z"] >= lo) & (pr["z"] <= hi)
+    rlo, rhi = np.quantile(cal["r"], [0.05, 0.95])  # referencia: rango fijo de rendimientos crudos
+    dentro_fijo = (pr["r"] >= rlo) & (pr["r"] <= rhi)
+    zc = np.sort(cal["z"].to_numpy())
+    p = np.searchsorted(zc, (CAIDA / pr["s"]).to_numpy()) / len(zc)
+    y = (pr["r"] < CAIDA).astype(float).to_numpy()
+    tramo = pd.cut(pr["franja"], [-1, 3, 10, 17], labels=["apertura", "media mañana", "mediodía"])
+    return {"ventanas": len(pr), "cobertura": float(dentro.mean()), "cobertura_fija": float(dentro_fijo.mean()),
+            "por_tramo": {k: float(dentro[tramo == k].mean()) for k in tramo.cat.categories},
+            "por_tramo_fija": {k: float(dentro_fijo[tramo == k].mean()) for k in tramo.cat.categories},
+            "caidas": float(y.mean()), "brier": float(np.mean((p - y) ** 2)),
+            "brier_fijo": float(np.mean((float(np.mean(cal["r"] < CAIDA)) - y) ** 2))}
