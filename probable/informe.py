@@ -3,6 +3,8 @@ cómo van sus cuentas y qué aprendió de sus errores. Función pura: recibe los
 
 from __future__ import annotations
 
+from probable import confianza
+
 
 def _pct(x: float, signo: bool = False) -> str:
     return f"{100 * x:+.1f} %" if signo else f"{100 * x:.0f} %"
@@ -46,8 +48,10 @@ def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict
     t += ["## Cuánto arriesgar", ""]
     if hoy:
         for p in sorted(hoy, key=lambda q: q["activo"]):
+            nivel, razones = confianza.evaluar(p, diario)
             t.append(f"- {p['activo']}: como máximo {_pct(p['tamano'])} de la cuenta, para que una semana mala "
-                     f"(escenario del 5 %) no cueste más de 2 %.")
+                     f"(escenario del 5 %) no cueste más de 2 %. Confianza **{nivel}**"
+                     + (f": {'; '.join(razones)}." if razones else "."))
     else:
         t.append("- Sin pronóstico vivo todavía.")
     t.append("")
