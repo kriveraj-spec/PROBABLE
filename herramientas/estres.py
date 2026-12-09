@@ -26,13 +26,12 @@ def diario_crisis(cierre: pd.Series, vix: pd.Series, inicio: str, fin: str, con_
     dias = [d for d in cierre.loc[inicio:fin].index if d in vix.index]
     diario: list[dict] = []
     for i, d in enumerate(dias):
-        for q in diario:  # califica lo que ya venció (5 sesiones)
-            j = dias.index(pd.Timestamp(q["fecha"]))
-            if "resultado" not in q and j + H <= i:
-                q["resultado"] = pn.calificar(q, float(cierre.at[dias[j + H]]))
+        if i >= H:  # califica el pronóstico que vence hoy (5 sesiones)
+            q = diario[i - H]
+            q["resultado"] = pn.calificar(q, float(cierre.at[d]))
         p = pn.pronosticar(z, float(vix.at[d]), float(cierre.at[d]), str(d.date()), "SPY").dict()
         if con_freno:
-            p["tamano"] *= freno.estado([q for q in diario if "resultado" in q])["factor"]
+            p["tamano"] *= freno.estado(diario[: max(0, i - H + 1)])["factor"]
         diario.append(p)
     return diario
 

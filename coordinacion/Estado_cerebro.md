@@ -152,3 +152,9 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 Usa diferencial Baa-Aaa (FRED), volatilidad mensual, con frecuencia mensual.
 En diseño no la superó: p = 0.44 (umbral 0.05), exceso medio +0.017 %, 2 variante(s). Brier base 0,08647; nivel 0,08681; cambio 0,08631 (p 0,44).
 Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB22_resultados.md`.
+
+### LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente
+
+Usa SPY diario con apertura y cierre, VIX, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB23.md`.
