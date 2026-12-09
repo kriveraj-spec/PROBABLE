@@ -28,8 +28,10 @@ POLITICAS = {"mantener SPY": politica_mantener, "SPY con tamaño por riesgo": po
 
 
 def simular(cierres: pd.DataFrame, diario: list[dict], politica, capital: float = CAPITAL,
-            costo: float = COSTO, banda: float = BANDA) -> pd.DataFrame:
-    """Una fila por sesión: valor de la cuenta, exposición y costo pagado."""
+            costo: float = COSTO, banda: float = BANDA, ejecucion: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Una fila por sesión: valor de la cuenta (al cierre), exposición y costo pagado.
+    `ejecucion`: precios a los que se ejecuta lo decidido el día anterior (p. ej., la apertura);
+    por defecto, el cierre de la sesión siguiente."""
     por_fecha: dict[str, dict[str, dict]] = {}
     for p in diario:
         por_fecha.setdefault(p["fecha"], {})[p["activo"]] = p
@@ -37,21 +39,22 @@ def simular(cierres: pd.DataFrame, diario: list[dict], politica, capital: float 
     unidades = dict.fromkeys(activos, 0.0)
     efectivo, pendiente, filas = capital, None, []
     for d, precios in cierres.iterrows():
-        valor = efectivo + sum(unidades[a] * precios[a] for a in activos if pd.notna(precios[a]))
+        px = precios if ejecucion is None else ejecucion.loc[d].reindex(activos).fillna(precios)
+        valor = efectivo + sum(unidades[a] * px[a] for a in activos if pd.notna(px[a]))
         pagado = 0.0
-        if pendiente is not None:  # ejecuta al cierre de hoy lo decidido ayer
+        if pendiente is not None:  # ejecuta hoy (al cierre, o al precio de `ejecucion`) lo decidido ayer
             for a in activos:
-                if pd.isna(precios[a]):
+                if pd.isna(px[a]):
                     continue
-                if abs(pendiente.get(a, 0.0) - unidades[a] * precios[a] / valor) < banda and pendiente.get(a, 0.0) > 0:
+                if abs(pendiente.get(a, 0.0) - unidades[a] * px[a] / valor) < banda and pendiente.get(a, 0.0) > 0:
                     continue
-                objetivo = pendiente.get(a, 0.0) * valor / precios[a]
+                objetivo = pendiente.get(a, 0.0) * valor / px[a]
                 delta = objetivo - unidades[a]
-                pagado += abs(delta) * precios[a] * costo
-                efectivo -= delta * precios[a]
+                pagado += abs(delta) * px[a] * costo
+                efectivo -= delta * px[a]
                 unidades[a] = objetivo
             efectivo -= pagado
-            valor -= pagado
+        valor = efectivo + sum(unidades[a] * precios[a] for a in activos if pd.notna(precios[a]))
         expo = sum(unidades[a] * precios[a] for a in activos if pd.notna(precios[a])) / valor if valor else 0.0
         filas.append({"sesion": d, "valor": valor, "exposicion": expo, "costo": pagado})
         decisiones = por_fecha.get(str(pd.Timestamp(d).date()))

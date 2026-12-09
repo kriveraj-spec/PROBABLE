@@ -25,7 +25,7 @@ def test_ciclo_diario_completo(tmp_path, monkeypatch):
     monkeypatch.setattr(informe_agente.decisor, "DECISIONES", tmp_path / "no_existe.jsonl")
 
     for k in range(1, len(sesiones) + 1):  # una corrida de la rutina por cierre
-        monkeypatch.setattr(vigilar_tom, "descargar", lambda simbolos=None, k=k: cierres.iloc[:k][simbolos or list(cierres)])
+        monkeypatch.setattr(vigilar_tom, "descargar", lambda simbolos=None, campo="close", k=k: (cierres if campo == "close" else cierres * 0.999).iloc[:k][simbolos or list(cierres)])
         pronostico_diario.main()
         pronostico_diario.main()  # repetir el mismo día no duplica
     cuenta_simulada.main()
@@ -47,7 +47,7 @@ def test_ciclo_diario_completo(tmp_path, monkeypatch):
     assert "calificados" in resumen and "Calibración" in resumen
     assert not any(f"{c:.2f}" in resumen for c in cierres["SPY"])  # solo agregados, sin precios
     cuentas = (tmp_path / "Cuenta.md").read_text(encoding="utf-8")
-    assert "mantener SPY" in cuentas and "Sorpresas" in cuentas
+    assert "mantener SPY" in cuentas and "Sorpresas" in cuentas and "apertura (LAB-23)" in cuentas
     informe = (tmp_path / "informe.md").read_text(encoding="utf-8")
     assert sesiones[-1].strftime("%Y-%m-%d") in informe and "Cómo van mis cuentas simuladas" in informe
     assert "pronósticos ya calificados" in informe

@@ -20,3 +20,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L14 | La estructura del VIX (VIX/VIX3M) a horizonte diario reduce caídas pero no gana más a igual riesgo; apostar al rebote tras el pánico pierde | LAB-19 |
 | L16 | Promediar dos modelos de riesgo muy correlacionados (0,92) diluye al mejor; combinar solo vale con información distinta | LAB-21 |
 | L17 | El diferencial de crédito no mejora P(caída) sobre la volatilidad; las series mensuales clásicas ya están en la volatilidad | LAB-22 |
+| L18 | Ejecutar a la apertura mejora poco las peores semanas (CVaR 5 % −2,52 % frente a −2,59 %); el primer golpe de un crash no se evita con el momento de ejecución | LAB-23 |
