@@ -134,3 +134,9 @@ Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `inv
 Usa VIX diario y media de 200 sesiones del mercado de EE. UU., con frecuencia diaria.
 En diseño no la superó: p = 0.207 (umbral 0.05), exceso medio +0.150 %, 3 variante(s). 1991-2009: Sharpe 0,49-0,54 frente a 0,43 del mercado, sin significancia (mejor t 1,16).
 Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `investigacion/LAB18_resultados.md`.
+
+### LAB-19: Estructura del VIX (VIX/VIX3M) para los próximos días (3 variantes)
+
+Usa VIX/VIX3M diario (FRED), con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB19.md`.
