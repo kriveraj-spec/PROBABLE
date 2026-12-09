@@ -8,7 +8,10 @@ def _pct(x: float, signo: bool = False) -> str:
     return f"{100 * x:+.1f} %" if signo else f"{100 * x:.0f} %"
 
 
-def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict] | None = None) -> str:
+def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict] | None = None,
+             esperados: list[str] | None = None, vol_propia: set[str] | frozenset[str] = frozenset()) -> str:
+    """`esperados`: mercados que debería cubrir; los que hoy no tienen pronóstico se nombran como pendientes.
+    `vol_propia`: mercados escalados con su propia volatilidad (no con el VIX)."""
     fechas = sorted({p["fecha"] for p in diario})
     hoy = [p for p in diario if fechas and p["fecha"] == fechas[-1]]
     por_asunto = {d["asunto"]: d for d in decisiones}
@@ -19,10 +22,15 @@ def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict
     t += ["## Qué veo", ""]
     if hoy:
         for p in sorted(hoy, key=lambda q: q["activo"]):
-            t.append(f"- **{p['activo']}** (cierre {p['cierre']:.2f}, VIX {p['vix']:.1f}): en 5 sesiones lo razonable va de "
+            escala = "volatilidad propia" if p["activo"] in vol_propia else "VIX"
+            t.append(f"- **{p['activo']}** (cierre {p['cierre']:.2f}, {escala} {p['vix']:.1f}): en 5 sesiones lo razonable va de "
                      f"{_pct(p['p05'], True)} a {_pct(p['p95'], True)}; riesgo de caer más de 3 %: {_pct(p['p_caida'])}.")
     else:
         t.append("- Aún no tengo cierres posteriores al 2026-12-09; el pronóstico diario empieza con el primero.")
+    faltan = sorted(set(esperados or []) - {p["activo"] for p in hoy})
+    if hoy and faltan:
+        t.append(f"- Aún sin pronóstico: {', '.join(faltan)} (necesitan 20 sesiones en vivo para medir su propia volatilidad"
+                 " o les falta el cierre de hoy).")
     if riesgo:
         t.append(f"- Riesgo mensual: {riesgo['decision']}. {riesgo['razones'][0]}")
     t.append("")
