@@ -112,6 +112,24 @@ def rangos(simbolo: str, vb: float, z: dict[int, np.ndarray], c_ida_vuelta: floa
     return filas
 
 
+def proximo_reporte(simbolo: str, hoy: pd.Timestamp) -> tuple[pd.Timestamp, pd.Timestamp] | None:
+    """Último 8-K de resultados en EDGAR y el próximo esperado (último + intervalo mediano entre reportes)."""
+    from herramientas import lab24
+    if simbolo not in lab24.ACCIONES:
+        return None
+    try:
+        f = [x for x in lab24.reportes(simbolo) if x <= hoy]
+    except OSError:
+        return None
+    if len(f) < 4:
+        return None
+    gap = pd.Series(f).diff().dt.days.iloc[-8:].median()
+    prox = f[-1] + pd.Timedelta(days=int(gap))
+    while prox < hoy:
+        prox += pd.Timedelta(days=int(gap))
+    return f[-1], prox
+
+
 def confianza(simbolo: str, n_barras: int, z: dict) -> tuple[str, list[str]]:
     razones = []
     if not z:
@@ -178,6 +196,12 @@ def ficha(simbolo: str, barras: pd.DataFrame, cot, z: dict) -> tuple[str, pd.Ser
          "|---|---|---|---|---|---|"]
     t += [f"| {f['horizonte']} | {_pct(f['p05'], True)} a {_pct(f['p95'], True)} | {_pct(f['p50'], True)} | "
           f"{_pct(f['p_caida'])} (> {100 * -f['umbral']:.1f} %) | {_pct(f['tamano'])} | {'sí' if f['cubre'] else 'no'} |" for f in filas]
+    rep = proximo_reporte(simbolo, pd.Timestamp(cierres.index[-1].date()))
+    if rep:
+        faltan = np.busday_count(cierres.index[-1].date(), rep[1].date())
+        t += ["", f"**Reporte de resultados:** el último fue el {rep[0]:%d/%m/%Y}; el próximo se espera hacia el {rep[1]:%d/%m/%Y} "
+              f"(unas {faltan} sesiones). En ventanas con reporte el rango falló 1 de cada 4 veces (LAB-24)"
+              + (": **está dentro del horizonte de 5 días; por precaución, usa como mucho la mitad del tamaño.**" if faltan <= 5 else ".")]
     t += ["", f"**Confianza {nivel}.**" + ("" if not razones else " " + " ".join(r[0].upper() + r[1:] + "." for r in razones)), "",
           "## Qué haría y por qué", ""]
     if not filas:
