@@ -20,7 +20,7 @@ from probable import intradia, monitor, stooq
 from probable import pronostico as pn
 
 SALIDA = RAIZ / "salidas" / "fichas"
-TARIFA_CRIPTO = 0.0025  # comisión de Alpaca por lado en cripto (nivel inicial, tomador)
+TARIFA_CRIPTO = intradia.TARIFA_CRIPTO
 HORIZONTES = {"2 horas": None, "1 día": 1, "2 días": 2, "5 días": 5}
 
 
