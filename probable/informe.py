@@ -3,7 +3,7 @@ cómo van sus cuentas y qué aprendió de sus errores. Función pura: recibe los
 
 from __future__ import annotations
 
-from probable import confianza
+from probable import bitacora, confianza
 
 
 def _pct(x: float, signo: bool = False) -> str:
@@ -95,6 +95,9 @@ def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict
             r = p["resultado"]["r"]
             lado = "más abajo" if r < p["p05"] else "más arriba"
             t.append(f"- Sorpresa: {p['activo']} del {p['fecha']} terminó en {_pct(r, True)}, {lado} de lo que esperaba.")
+        for nivel, x in bitacora.lecciones(diario).items():
+            t.append(f"- Decisiones con confianza {nivel}: {x['decisiones']}, rango acertado {_pct(x['rango_acertado'])}, "
+                     f"semanas que rompieron la promesa de perder como máximo 2 %: {_pct(x['promesas_rotas'])}.")
         ajustes = {p["activo"]: p.get("ajuste", 1.0) for p in hoy}
         corregidos = {a: k for a, k in ajustes.items() if k != 1.0}
         t.append(f"- Escala corregida con mis errores: {corregidos}." if corregidos else
