@@ -888,5 +888,30 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-18",
+    "descripcion": "Cuenta del agente: tamaño por riesgo + tendencia (3 variantes)",
+    "familia": "agente",
+    "informacion": "VIX diario y media de 200 sesiones del mercado de EE. UU.",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-18",
+    "documento": "investigacion/LAB18_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.207,
+        "exceso": 0.0015,
+        "variantes": 3,
+        "potencia": 0.25,
+        "nota": "1991-2009: Sharpe 0,49-0,54 frente a 0,43 del mercado, sin significancia (mejor t 1,16)",
+        "umbral": 0.05,
+        "t": [
+          0.67,
+          1.159,
+          1.123
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
