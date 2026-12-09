@@ -48,7 +48,8 @@ def vix_vivo() -> pd.Series:
     return s.loc[s.index >= pd.Timestamp(monitor.INICIO_VIGILANCIA)]
 
 
-def leer_diario(ruta=DIARIO) -> list[dict]:
+def leer_diario(ruta=None) -> list[dict]:
+    ruta = ruta or DIARIO  # se resuelve al llamar (permite redirigirlo en pruebas)
     return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()] if ruta.exists() else []
 
 
