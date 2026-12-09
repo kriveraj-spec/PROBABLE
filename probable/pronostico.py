@@ -109,6 +109,13 @@ def ajuste_aprendido(z_cal: np.ndarray, z_vivo: np.ndarray, minimo: int = MIN_AP
     return float(np.clip(k, 0.7, 1.5))
 
 
+def vol_propia(cierre: pd.Series, lam: float = 0.94, minimo: int = 20) -> pd.Series:
+    """Volatilidad anual (en %, como el VIX) por media móvil exponencial de los rendimientos
+    diarios, para activos cuyo riesgo no sigue al VIX (bonos, oro). NaN antes de `minimo` datos."""
+    r = np.log(cierre).diff()
+    return np.sqrt((r**2).ewm(alpha=1 - lam, min_periods=minimo).mean() * 252) * 100
+
+
 REGIMENES = ("calma", "normal", "tensión")
 
 

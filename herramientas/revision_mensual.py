@@ -35,7 +35,8 @@ def generar(hoy: date | None = None) -> str:
         from herramientas import pronostico_diario
         from probable.lab7 import fred
 
-        tabla, av = pn.sorpresas_por_regimen(pronostico_diario.leer_diario(), pn.cortes_vix(fred("VIXCLS")))
+        tabla, av = pn.sorpresas_por_regimen(
+            [p for p in pronostico_diario.leer_diario() if p["activo"] not in pronostico_diario.VOL_PROPIA], pn.cortes_vix(fred("VIXCLS")))
         avisos += av
         sorpresas = [f"- {g}: {t['calificados']} calificados"
                      + (f", rango acertado {100 * t['cobertura']:.0f} %, sorpresas abajo {t['sorpresas_abajo']}, "
