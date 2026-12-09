@@ -52,3 +52,21 @@ def test_reversion_va_contra_el_movimiento_y_no_mira_el_futuro():
     p2.iloc[-1] = [5.0, 0.1]
     pd.testing.assert_frame_equal(s.iloc[:-1], fabrica.senal(p2, fabrica.Regla("rev", (1,), 1, "igual", "todos")).iloc[:-1])
     assert np.isnan(s.iloc[0]).all()
+
+
+def test_riesgo_bajo_compra_lo_tranquilo_sin_mirar_el_futuro():
+    import numpy as np
+    import pandas as pd
+
+    from probable import fabrica
+    assert len(fabrica.catalogo_riesgo_bajo()) == 64
+    rng = np.random.default_rng(0)
+    r = pd.DataFrame(rng.normal(0, 1, (300, 3)) * [0.005, 0.01, 0.03], columns=list("ABC"))
+    p = fabrica.precios(r)
+    s = fabrica.senal(p, fabrica.Regla("bajavolx", (60,), 5, "igual", "todos"))
+    assert s.iloc[-1].tolist() == [1.0, 0.0, -1.0]
+    p2 = p.copy()
+    p2.iloc[-1] *= 3
+    pd.testing.assert_frame_equal(s.iloc[:-1], fabrica.senal(p2, fabrica.Regla("bajavolx", (60,), 5, "igual", "todos")).iloc[:-1])
+    b = fabrica.senal(p, fabrica.Regla("bajabeta", (60,), 5, "igual", "todos"))
+    assert b.iloc[-1].sum() == 1.0

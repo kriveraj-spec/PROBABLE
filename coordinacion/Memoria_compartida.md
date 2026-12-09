@@ -33,6 +33,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-13 | Fábrica de tendencias: 198 reglas (momentum, cruces, rupturas; rebalanceo de 1, 5 y 20 días; 3 universos) en 65 mercados diarios | Diseño 1995–2009: ninguna supera al mercado (mejor t 0,96; p ajustado 0,56). La tendencia tiene correlación −0,3 con el mercado: candidata como complemento, no como reemplazo | [resultados](../investigacion/LAB13_resultados.md) |
 | LAB-14 | Mercado de EE. UU. + tendencia lenta de 65 mercados a igual riesgo (complemento, no reemplazo) | Diseño 1995–2009: Sharpe 0,70 frente a 0,32, pero p = 0,056 (no pasa por poco); la validación no se abre. Propuesto: vigilancia en vivo y consulta a Codex sobre una réplica | [resultados](../investigacion/LAB14_resultados.md) |
 | LAB-15 | Reversión de corto plazo: 108 reglas en 65 mercados (primer lote automático, `herramientas/lote.py`) | Diseño 1995–2009: ninguna pasa (mejor t 0,30). La reversión diaria pierde tras costos; cierra la familia | [resultados](../investigacion/LAB15_resultados.md) |
+| LAB-16 | Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados (segundo lote automático) | Diseño 1995–2009: ninguna pasa (mejor t 0,89). Las industrias tranquilas son casi el mercado (corr. 0,92); el largo-corto pierde | [resultados](../investigacion/LAB16_resultados.md) |
 
 ## Lecciones acumuladas
 

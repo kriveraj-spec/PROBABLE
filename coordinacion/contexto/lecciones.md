@@ -14,3 +14,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L8 | Un diseño que pasa y una validación que falla es lo normal: la previa escéptica (≈ 5–10 %) está justificada | LAB-10 |
 | L9 | Sin hipótesis validada, la única decisión permitida es "no operar"; el agente de riesgo la impone | C4 (`riesgo.py`) |
 | L10 | En 65 mercados diarios, la reversión de corto plazo pierde tras costos; a semanas y meses domina la persistencia | LAB-15 |
+| L11 | Entre industrias y mercados, el bajo riesgo (volatilidad o beta) no gana a igual riesgo; la anomalía vive en acciones individuales | LAB-16 |
