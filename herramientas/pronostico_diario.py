@@ -77,7 +77,8 @@ def agregados(diario: list[dict]) -> dict:
             "cobertura_5_95": float(np.mean([x["dentro"] for x in r])),
             "brier_caida": float(np.mean([x["brier_caida"] for x in r])),
             "brier_sube": float(np.mean([x["brier_sube"] for x in r])),
-            "subio": float(np.mean([x["subio"] for x in r]))}
+            "subio": float(np.mean([x["subio"] for x in r])),
+            "calibracion_caida": pn.calibracion(np.array([p["p_caida"] for p in cal]), np.array([x["cayo"] for x in r]))}
 
 
 def main() -> None:
@@ -104,7 +105,11 @@ def main() -> None:
                                   "Señal direccional: ninguna validada; P(sube) es la frecuencia histórica."]), encoding="utf-8")
     RESUMEN.write_text("\n".join(["# Pronóstico diario: diario de aciertos (agregados)", "",
                                   "Generado por `herramientas/pronostico_diario.py`. Solo agregados: los pronósticos viven en `salidas/`.", "",
-                                  *[f"- {k}: {round(v, 4) if isinstance(v, float) else v}" for k, v in ag.items()], ""]), encoding="utf-8")
+                                  *[f"- {k}: {round(v, 4) if isinstance(v, float) else v}" for k, v in ag.items()
+                                    if k != "calibracion_caida"], "",
+                                  "Calibración del riesgo de caída > 3 % (anunciada frente a real):", "",
+                                  *[f"- {f['tramo']}: {f['casos']} casos, anunciada {100 * f['anunciada']:.1f} %, "
+                                    f"real {100 * f['real']:.1f} %" for f in ag.get("calibracion_caida", [])], ""]), encoding="utf-8")
     print(estado, ag)
 
 

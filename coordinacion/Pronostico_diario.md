@@ -4,3 +4,6 @@ Generado por `herramientas/pronostico_diario.py`. Solo agregados: los pronóstic
 
 - pronosticos: 0
 - calificados: 0
+
+Calibración del riesgo de caída > 3 % (anunciada frente a real):
+

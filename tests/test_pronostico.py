@@ -50,3 +50,11 @@ def test_sorpresas_por_regimen_avisa_con_datos_suficientes():
     assert any("tensión" in a and "se queda corto" in a for a in avisos)
     assert any("calma" in a and "demasiado ancho" in a for a in avisos)
     assert not any("normal" in a for a in avisos)
+
+
+def test_calibracion_por_tramos():
+    p = np.array([0.02] * 100 + [0.15] * 100)
+    y = np.array([1] * 2 + [0] * 98 + [1] * 15 + [0] * 85)
+    f = pn.calibracion(p, y)
+    assert [x["casos"] for x in f] == [100, 100]
+    assert np.isclose(f[0]["real"], 0.02) and np.isclose(f[1]["anunciada"], 0.15)

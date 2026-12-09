@@ -14,3 +14,16 @@ Lectura:
 - P(caída > 3 % en 5 días) del modelo gana a la frecuencia fija en los 4 activos.
 - QQQ queda ancho (97 %) porque su calibración incluye la burbuja de 2000–2002. El diario en vivo lo corregirá con `ajuste_aprendido` tras 40 calificaciones.
 - P(sube) no tiene ventaja: en la calibración es 53–56 %, en la prueba subió el 56–61 % de las veces. Es la tendencia alcista, no una predicción.
+
+## Calibración del riesgo de caída > 3 % (calibrado hasta 2009, probado 2010–2024)
+
+Cuando el agente anuncia un tramo de probabilidad, ¿cae así de seguido?
+
+| Activo | 0–5 % | 5–10 % | 10–20 % | 20 % o más |
+|---|---|---|---|---|
+| SPY | 2,9 → 2,8 % | 7,0 → 6,2 % | 13,6 → 13,5 % | 23,5 → 20,0 % |
+| DIA | 2,9 → 2,7 % | 7,4 → 5,9 % | 14,0 → 12,0 % | 24,3 → 18,2 % |
+| IWM | 3,8 → 2,1 % | 7,4 → 6,8 % | 13,9 → 12,7 % | 23,8 → 20,2 % |
+| QQQ | — | 8,4 → 3,0 % | 14,5 → 7,8 % | 24,5 → 16,6 % |
+
+(anunciada → real). SPY, DIA e IWM están bien calibrados, con un leve exceso de prudencia en el tramo alto. QQQ **exagera el riesgo casi al doble**, porque su calibración hasta 2009 está dominada por la burbuja de 2000–2002. En vivo se calibra con toda la historia hasta 2024, que diluye ese efecto, y el diario de aciertos corrige la escala con los errores. La calibración en vivo se publica en `coordinacion/Pronostico_diario.md`.
