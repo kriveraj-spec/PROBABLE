@@ -28,13 +28,15 @@ POLITICAS = {"mantener SPY": politica_mantener, "SPY con tamaño por riesgo": po
 
 
 def simular(cierres: pd.DataFrame, diario: list[dict], politica, capital: float = CAPITAL,
-            costo: float = COSTO, banda: float = BANDA, ejecucion: pd.DataFrame | None = None) -> pd.DataFrame:
+            costo: float = COSTO, banda: float = BANDA, ejecucion: pd.DataFrame | None = None,
+            horizonte: int = 5) -> pd.DataFrame:
     """Una fila por sesión: valor de la cuenta (al cierre), exposición y costo pagado.
     `ejecucion`: precios a los que se ejecuta lo decidido el día anterior (p. ej., la apertura);
     por defecto, el cierre de la sesión siguiente."""
     por_fecha: dict[str, dict[str, dict]] = {}
-    for p in diario:
-        por_fecha.setdefault(p["fecha"], {})[p["activo"]] = p
+    for p in diario:  # solo los pronósticos del horizonte con que decide esta cuenta
+        if p.get("h", horizonte) == horizonte:
+            por_fecha.setdefault(p["fecha"], {})[p["activo"]] = p
     activos = list(cierres.columns)
     unidades = dict.fromkeys(activos, 0.0)
     efectivo, pendiente, filas = capital, None, []

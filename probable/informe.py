@@ -34,7 +34,8 @@ def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict
     """`esperados`: mercados que debería cubrir; los que hoy no tienen pronóstico se nombran como pendientes.
     `vol_propia`: mercados escalados con su propia volatilidad (no con el VIX)."""
     fechas = sorted({p["fecha"] for p in diario})
-    hoy = [p for p in diario if fechas and p["fecha"] == fechas[-1]]
+    hoy = [p for p in diario if fechas and p["fecha"] == fechas[-1] and p.get("h", 5) == 5]
+    manana = [p for p in diario if fechas and p["fecha"] == fechas[-1] and p.get("h", 5) < 5]
     por_asunto = {d["asunto"]: d for d in decisiones}
     riesgo = por_asunto.get("Riesgo del mercado de EE. UU. el próximo mes")
     operar = por_asunto.get("¿Operar alguna señal propia (en simulación)?")
@@ -58,6 +59,17 @@ def redactar(diario: list[dict], decisiones: list[dict], cuentas: dict[str, dict
     if coherencia:
         t.append(f"- Coherencia entre horizontes: {coherencia}")
     t.append("")
+
+    if manana:
+        t += ["## Corto plazo (1 y 2 sesiones)", ""]
+        for p in sorted(manana, key=lambda q: (q["h"], q["activo"])):
+            nivel, _ = confianza.evaluar(p, diario)
+            t.append(f"- **{p['activo']} a {p['h']} sesión(es)**: lo razonable va de {_pct(p['p05'], True)} a {_pct(p['p95'], True)}; "
+                     f"como máximo {_pct(p['tamano'])} de la cuenta para que el escenario malo no cueste más de "
+                     f"{_pct(-0.02 * (p['h'] / 5) ** 0.5, True)}. Confianza {nivel}.")
+        t.append("- A tan corto plazo el costo de entrar y salir pesa más: las cuentas a 1 y 2 días solo rebalancea si el tamaño "
+                 "cambia más de 10 puntos, y su costo se reporta aparte.")
+        t.append("")
 
     t += ["## Qué haría y por qué", ""]
     if operar:

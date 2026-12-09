@@ -45,3 +45,35 @@ El mismo método, calibrado hasta 2009 y probado en 2010–2024. Para bonos (TLT
 - XLK y XLV quedan algo estrechos (≈ 86 %). La corrección de escala en vivo los ajusta tras 40 calificaciones.
 - **Debilidad declarada:** elegir la escala por tipo de activo es una decisión de mecanismo, pero se tomó viendo estos números de 2010–2024. Por eso, la validación válida de esa elección es la vigilancia en vivo, no esta tabla.
 - En vivo, TLT y GLD necesitan 20 sesiones desde el 2026-12-09 para estimar su volatilidad sin tocar el bloque sellado. Los demás activos empiezan con el primer cierre.
+
+## Horizontes cortos: 1 y 2 sesiones (9 dic 2026)
+
+El mismo método (calibrado hasta 2009, probado en 2010–2024), con el cuantil del horizonte. El tamaño usa el presupuesto semanal de 2 % escalado por √(h/5): 0,9 % a 1 sesión y 1,3 % a 2.
+
+| Activo | Horizonte | Cobertura 5–95 % | Calma / normal / tensión | Brier caída > 3 % (fija) |
+|---|---|---|---|---|
+| SPY | 1 | 92.3 % | 96 / 92 / 89 % | 0.0108 (0.0115) |
+| QQQ | 1 | 97.1 % | 97 / 97 / 97 % | 0.0194 (0.0221) |
+| IWM | 1 | 92.7 % | 93 / 93 / 93 % | 0.0202 (0.0215) |
+| DIA | 1 | 92.2 % | 95 / 92 / 90 % | 0.0089 (0.0097) |
+| XLE | 1 | 95.3 % | 96 / 96 / 95 % | 0.0331 (0.0357) |
+| XLF | 1 | 96.5 % | 97 / 96 / 96 % | 0.0190 (0.0233) |
+| XLK | 1 | 86.2 % | 88 / 87 / 83 % | 0.0185 (0.0193) |
+| XLV | 1 | 86.3 % | 85 / 86 / 89 % | 0.0080 (0.0084) |
+| TLT | 1 | 89.9 % | 88 / 90 / 92 % | 0.0026 (0.0026) |
+| GLD | 1 | 90.2 % | 88 / 90 / 93 % | 0.0071 (0.0074) |
+| SPY | 2 | 91.7 % | 95 / 91 / 89 % | 0.0258 (0.0275) |
+| QQQ | 2 | 97.0 % | 97 / 97 / 97 % | 0.0430 (0.0482) |
+| IWM | 2 | 91.7 % | 91 / 91 / 92 % | 0.0460 (0.0490) |
+| DIA | 2 | 91.4 % | 94 / 91 / 90 % | 0.0220 (0.0234) |
+| XLE | 2 | 95.4 % | 96 / 95 / 95 % | 0.0692 (0.0738) |
+| XLF | 2 | 96.1 % | 97 / 96 / 96 % | 0.0427 (0.0496) |
+| XLK | 2 | 86.8 % | 88 / 87 / 86 % | 0.0420 (0.0432) |
+| XLV | 2 | 86.0 % | 83 / 86 / 89 % | 0.0198 (0.0205) |
+| TLT | 2 | 90.6 % | 88 / 91 / 93 % | 0.0113 (0.0110) |
+| GLD | 2 | 90.2 % | 86 / 90 / 94 % | 0.0188 (0.0204) |
+
+- **Cobertura:** el rango acierta entre 86 y 97 % a 1 y 2 sesiones, igual que a 5. En tensión se mantiene cerca de 90 % en los índices.
+- **Riesgo de caída de más de 3 %:** el modelo gana a la frecuencia fija en todos los mercados, salvo TLT, donde empata o queda apenas peor.
+- **Mercados descalibrados:** QQQ, XLE y XLF quedan anchos (95–97 %) y XLK y XLV estrechos (86 %), igual que a 5 sesiones. La corrección de escala en vivo los ajusta tras 40 calificaciones. A 1 sesión las 40 calificaciones llegan en 8 semanas, en vez de 40.
+- **Dirección:** P(sube) sigue siendo la frecuencia histórica. A 1 o 2 días tampoco hay señal de dirección validada (lecciones 20, 21 y 29), así que el agente no dirá «entrar» por dirección; solo dimensiona el riesgo.

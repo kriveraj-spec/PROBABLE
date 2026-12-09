@@ -78,3 +78,21 @@ def test_calibracion_por_tramos():
     f = pn.calibracion(p, y)
     assert [x["casos"] for x in f] == [100, 100]
     assert np.isclose(f[0]["real"], 0.02) and np.isclose(f[1]["anunciada"], 0.15)
+
+
+def test_horizonte_corto_se_pronostica_y_califica_al_dia_siguiente():
+    idx = pd.bdate_range("2026-12-09", periods=3)
+    cierres = pd.DataFrame({a: [100.0, 101.0, 102.0] for a in pd_.ACTIVOS}, index=idx)
+    vix = pd.Series(20.0, index=idx)
+    z = np.random.default_rng(9).standard_normal(3000)
+    cal = {a: z for a in pd_.ACTIVOS}
+    d = pd_.actualizar([], cierres.iloc[:1], vix, cal, {1: cal, 2: cal})
+    corto = [p for p in d if p["h"] == pd_.CORTO]
+    assert len(corto) == len(pd_.ACTIVOS) - len(pd_.VOL_PROPIA)
+    largo = next(p for p in d if p["h"] == 5 and p["activo"] == "SPY")
+    spy = next(p for p in corto if p["activo"] == "SPY")
+    assert spy["p95"] < largo["p95"] and spy["tamano"] >= largo["tamano"] * 0.99
+    d = pd_.actualizar(d, cierres.iloc[:2], vix, cal, {1: cal, 2: cal})
+    assert all("resultado" in p for p in d if p["h"] == pd_.CORTO and p["fecha"] == "2026-12-09")
+    assert not any("resultado" in p for p in d if p["h"] in (2, 5))
+    assert len([p for p in d if p["h"] == 2]) == 2 * (len(pd_.ACTIVOS) - len(pd_.VOL_PROPIA))
