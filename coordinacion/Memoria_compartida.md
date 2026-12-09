@@ -34,6 +34,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-14 | Mercado de EE. UU. + tendencia lenta de 65 mercados a igual riesgo (complemento, no reemplazo) | Diseño 1995–2009: Sharpe 0,70 frente a 0,32, pero p = 0,056 (no pasa por poco); la validación no se abre. Propuesto: vigilancia en vivo y consulta a Codex sobre una réplica | [resultados](../investigacion/LAB14_resultados.md) |
 | LAB-15 | Reversión de corto plazo: 108 reglas en 65 mercados (primer lote automático, `herramientas/lote.py`) | Diseño 1995–2009: ninguna pasa (mejor t 0,30). La reversión diaria pierde tras costos; cierra la familia | [resultados](../investigacion/LAB15_resultados.md) |
 | LAB-16 | Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados (segundo lote automático) | Diseño 1995–2009: ninguna pasa (mejor t 0,89). Las industrias tranquilas son casi el mercado (corr. 0,92); el largo-corto pierde | [resultados](../investigacion/LAB16_resultados.md) |
+| LAB-17 | Mercado de EE. UU. gestionado por volatilidad (1/varianza, 1/volatilidad, terciles), 1937–1975 | Ninguna pasa: 1/varianza rinde menos que el mercado a igual riesgo (t −1,2). La volatilidad sirve para controlar pérdidas, no para ganar más | [resultados](../investigacion/LAB17_resultados.md) |
 
 ## Lecciones acumuladas
 

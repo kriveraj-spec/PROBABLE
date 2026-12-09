@@ -15,3 +15,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L9 | Sin hipótesis validada, la única decisión permitida es "no operar"; el agente de riesgo la impone | C4 (`riesgo.py`) |
 | L10 | En 65 mercados diarios, la reversión de corto plazo pierde tras costos; a semanas y meses domina la persistencia | LAB-15 |
 | L11 | Entre industrias y mercados, el bajo riesgo (volatilidad o beta) no gana a igual riesgo; la anomalía vive en acciones individuales | LAB-16 |
+| L12 | Reducir la exposición al mercado cuando sube la volatilidad controla pérdidas pero no gana más a igual riesgo; se usa para el tamaño, no como fuente de ganancia | LAB-17 |
