@@ -33,3 +33,18 @@ La regla solo dice «entrar» si la ganancia esperada supera ese costo. Hoy la �
 ## Vivo
 
 `uv run python -m herramientas.intradia_vivo --ahora` califica lo vencido y pronostica cada barra nueva desde el 2026-12-09. Necesita el cierre anterior, así que los primeros pronósticos salen el 10 de diciembre.
+
+## Activos concretos a 2 horas (9 dic 2026)
+
+Se usa el mismo método, con su volatilidad propia como escala diaria. Calibración 2016–2021, prueba 2022–2024; CPER tiene menos barras porque cotiza menos.
+
+| Activo | Ventanas | Cobertura 5–95 % (fija) | Apertura / media mañana / mediodía | Fija por tramo | Brier caída > 1 % (fija) |
+|---|---:|---|---|---|---|
+| CPER | 7059 | 87.9 % (88.1 %) | 86 / 88 / 89 % | 79 / 88 / 94 % | 0.02099 (0.02094) |
+| FCX | 12746 | 90.4 % (94.5 %) | 92 / 90 / 90 % | 90 / 95 / 96 % | 0.08765 (0.09132) |
+| SCCO | 12731 | 92.0 % (89.3 %) | 92 / 92 / 92 % | 81 / 90 / 92 % | 0.06450 (0.06417) |
+| NVDA | 12801 | 88.9 % (82.3 %) | 87 / 90 / 88 % | 72 / 84 / 85 % | 0.12374 (0.12872) |
+| AAPL | 12801 | 86.5 % (87.6 %) | 86 / 88 / 85 % | 82 / 90 / 88 % | 0.04937 (0.05039) |
+| MSFT | 12793 | 90.2 % (87.0 %) | 88 / 91 / 90 % | 80 / 89 / 88 % | 0.04761 (0.04838) |
+
+El rango acierta 86,5–92 %. En la apertura, el rango fijo falla mucho (Nvidia 72 %) y este no (87 %). Los 6 entran al diario en vivo. Cripto queda pendiente, porque opera las 24 horas y necesita su propio perfil del día.

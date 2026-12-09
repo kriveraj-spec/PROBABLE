@@ -30,8 +30,9 @@ def ejecutar(base=None, tom=False) -> list[str]:
     registro = auditar(base)
     fallos: list[str] = []
     if tom:
-        for nombre in ("vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada"):
+        for nombre in ("vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "intradia_vivo"):
             _paso(nombre, _modulo(nombre), fallos)
+        _paso("fichas", lambda: importlib.import_module("herramientas.analizar").todas(), fallos)
 
     def decidir():
         try:
