@@ -20,6 +20,9 @@ def ejecutar(base=None, tom=False):
         from herramientas import pronostico_diario
 
         pronostico_diario.main()
+        from herramientas import cuenta_simulada
+
+        cuenta_simulada.main()
     try:
         from herramientas import decidir
 
