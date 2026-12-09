@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 21 hipótesis (487 variantes en diseño) y 21 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 22 hipótesis (489 variantes en diseño) y 22 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -144,5 +144,5 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-20: Alertas horarias de caída en SPY (aprendiz combinado del PR #60), validación 2022–2024
 
 Usa barras de 15 minutos de SPY (SIP), volatilidad reciente, con frecuencia horaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB20.md`.
+En diseño no la superó: p = 0.23 (umbral 0.05), exceso medio +0.013 %, 2 variante(s). Validación 2022-2024 registrada como fase única: Brier combinada 0,005705 frente a 0,005839, p 0,23.
+Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB20_resultados.md`.

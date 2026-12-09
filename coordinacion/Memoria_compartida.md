@@ -37,6 +37,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-17 | Mercado de EE. UU. gestionado por volatilidad (1/varianza, 1/volatilidad, terciles), 1937–1975 | Ninguna pasa: 1/varianza rinde menos que el mercado a igual riesgo (t −1,2). La volatilidad sirve para controlar pérdidas, no para ganar más | [resultados](../investigacion/LAB17_resultados.md) |
 | LAB-18 | Cuenta del agente: tamaño por riesgo, tendencia de 200 sesiones y su combinación, 1991–2009 | Ninguna pasa: Sharpe 0,49–0,54 frente a 0,43, sin significancia (mejor t 1,16). El agente en vivo usa el tamaño por riesgo | [resultados](../investigacion/LAB18_resultados.md) |
 | LAB-19 | Estructura del VIX (VIX/VIX3M) a horizonte diario: curva, rebote tras pánico y gradual, 2008–2015 | Ninguna pasa (mejor t 0,33). Reduce caídas pero no gana más a igual riesgo; el rebote pierde | [resultados](../investigacion/LAB19_resultados.md) |
+| LAB-20 | Alertas horarias de caída > 1 % en SPY (aprendiz combinado del PR #60), validación 2022–2024 | No se confirma: Brier 0,005705 frente a 0,005839 de la histórica (p 0,23). 46 avisos, 4 aciertos. No entra al agente | [resultados](../investigacion/LAB20_resultados.md) |
 
 ## Lecciones acumuladas
 

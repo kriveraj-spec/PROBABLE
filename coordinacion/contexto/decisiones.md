@@ -9,12 +9,12 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Predicción: Ninguna señal propia tiene predicción validada.
 - Decisión simulada: no operar
 - Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
-- Horizonte: todas las hipótesis. Cobertura: 21 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+- Horizonte: todas las hipótesis. Cobertura: 22 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 21; variantes probadas 487.
+- Contexto: hipótesis registradas 22; variantes probadas 489.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
@@ -368,4 +368,20 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Probabilidad prudente de ventaja real tras costos: 4.2 % (previa escéptica 5 %).
 - Incertidumbre: fases completadas 1.
 - Contexto: familia volatilidad; información VIX/VIX3M diario (FRED); frecuencia diaria.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-20: Alertas horarias de caída en SPY (aprendiz combinado del PR #60), validación 2022–2024
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 0.74
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00013 por periodo (p = 0.23)
+- Horizonte: horaria. Cobertura: barras de 15 minutos de SPY (SIP), volatilidad reciente. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.23 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 3.7 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia riesgo_corto; información barras de 15 minutos de SPY (SIP), volatilidad reciente; frecuencia horaria.
 - Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.

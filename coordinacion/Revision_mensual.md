@@ -2,7 +2,7 @@
 
 Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba final sigue sellada.
 
-- Veredicto: **sin ventaja demostrada**. Hipótesis: 21 (14 descartada_diseno, 7 descartada_validacion). Variantes probadas: 487.
+- Veredicto: **sin ventaja demostrada**. Hipótesis: 22 (15 descartada_diseno, 7 descartada_validacion). Variantes probadas: 489.
 
 ## Decisiones vigentes
 

@@ -946,7 +946,21 @@
     "informacion": "barras de 15 minutos de SPY (SIP), volatilidad reciente",
     "frecuencia": "horaria",
     "etiqueta": "LAB-20",
-    "documento": "investigacion/LAB20.md",
-    "fases": {}
+    "documento": "investigacion/LAB20_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.23,
+        "exceso": 0.000134,
+        "variantes": 2,
+        "potencia": 0.3,
+        "nota": "Validación 2022-2024 registrada como fase única: Brier combinada 0,005705 frente a 0,005839, p 0,23",
+        "umbral": 0.05,
+        "t": [
+          0.74,
+          1.1
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
