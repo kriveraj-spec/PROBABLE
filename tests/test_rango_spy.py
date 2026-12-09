@@ -1,0 +1,43 @@
+import sqlite3
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from herramientas.rango_spy import guardar, reproducir
+
+
+def barras():
+    idx = pd.date_range("2020-01-02", "2020-01-17", freq="15min", tz="America/New_York")
+    a = pd.Series(100 + np.sin(np.arange(len(idx)) * 0.6), index=idx)
+    return pd.DataFrame({"open": a + 0.02, "close": a})
+
+
+def test_ventana_sin_futuro_y_costes(tmp_path):
+    b = barras()
+    corte = pd.Timestamp("2020-01-16 10:45", tz="America/New_York")
+    db = tmp_path / "d.sqlite"
+    a = list(reproducir(b, corte))
+    assert a[-1][0] == "pronostico" and a[-1][1]["n"] >= 20
+    guardar(a, db)
+    despues = list(reproducir(b, corte + pd.Timedelta(hours=1)))
+    assert despues[: len(a)] == a
+    res = despues[len(a)][1]
+    assert res["reducir"] == pytest.approx((res["mantener"] + res["salir"]) / 2)
+    precio = a[-1][1]["precio"]
+    esperado = b.at[corte, "open"] * 0.9995 / precio - 1 - (1 + res["retorno"]) * 0.0005
+    assert res["salir"] == pytest.approx(esperado)
+    guardar(despues, db)
+    guardar(despues, db)
+    with sqlite3.connect(db) as c:
+        assert c.execute("SELECT count(*) FROM diario").fetchone()[0] == len(despues)
+    a[-1][1]["precio"] += 1
+    with pytest.raises(ValueError):
+        guardar(a, db)
+
+
+def test_observacion_rechaza_avisos_retroactivos(tmp_path):
+    db = tmp_path / "d.sqlite"
+    guardar(reproducir(barras(), pd.Timestamp("2020-01-16 16:00", tz="America/New_York")), db, True)
+    with sqlite3.connect(db) as c:
+        assert c.execute("SELECT count(*) FROM diario").fetchone()[0] == 0
