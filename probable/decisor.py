@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from probable import cerebro, contexto, escenarios
+from probable import cerebro, contexto, escenarios, riesgo_aprendido
 
 VERSION = "decisor-1"
 DECISIONES = Path(__file__).resolve().parents[1] / "coordinacion" / "contexto" / "decisiones.jsonl"
@@ -66,7 +66,8 @@ def riesgo_de_mercado(ind: pd.DataFrame, reg: pd.DataFrame, t: pd.Period) -> Dec
         decision="riesgo elevado: reducir el tamaño de cualquier exposición simulada" if alto
         else "riesgo normal o bajo: tamaño habitual", contexto=ctx,
         evidencia={"validación del simulador": "cobertura 5–95 % de 91 % (1970–2024)",
-                   "documento": "coordinacion/contexto/escenarios_validacion.md"},
+                   "documento": "coordinacion/contexto/escenarios_validacion.md",
+                   "modelo progresivo de caída": riesgo_aprendido.evidencia(ind, t)},
         probabilidad=None, incertidumbre={k: round(v, 2) for k, v in r.items()}, razones=razones,
         que_la_cambiaria=["Un cambio de volatilidad del mes", "Que la cobertura del simulador se degrade en la vigilancia"])
 
