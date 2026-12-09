@@ -8,6 +8,7 @@ from datetime import date
 
 from herramientas.lab4 import RAIZ
 from probable import cerebro, panel
+from probable import pronostico as pn
 
 LIMITE_INFORMATIVA = 120  # meses: una vigilancia que tarda más de 10 años en decidir no informa
 
@@ -29,6 +30,19 @@ def generar(hoy: date | None = None) -> str:
                       "no se toma ninguna decisión con ella.")
     if "calentando" in l14:
         avisos.append("LAB-14 sigue calentando: aún no hay evaluación en vivo.")
+    sorpresas = []
+    try:
+        from herramientas import pronostico_diario
+        from probable.lab7 import fred
+
+        tabla, av = pn.sorpresas_por_regimen(pronostico_diario.leer_diario(), pn.cortes_vix(fred("VIXCLS")))
+        avisos += av
+        sorpresas = [f"- {g}: {t['calificados']} calificados"
+                     + (f", rango acertado {100 * t['cobertura']:.0f} %, sorpresas abajo {t['sorpresas_abajo']}, "
+                        f"arriba {t['sorpresas_arriba']}." if t["cobertura"] is not None else ".")
+                     for g, t in tabla.items()]
+    except FileNotFoundError:  # sin datos locales (p. ej. en CI)
+        sorpresas = ["- Sin datos locales del VIX."]
     estados = {}
     for h in reg.hipotesis.values():
         estados[h.estado] = estados.get(h.estado, 0) + 1
@@ -43,6 +57,7 @@ def generar(hoy: date | None = None) -> str:
     lineas += ["", "## Vigilancias en vivo", "", "### Cambio de mes (LAB-6-TOM)", "",
                *[ln for ln in tom.splitlines() if ln.startswith("- ")], "",
                "### Tendencia como complemento (LAB-14)", "", *[ln for ln in l14.splitlines() if ln.startswith("- ")], "",
+               "## Pronóstico diario: sorpresas por régimen de VIX", "", *sorpresas, "",
                "## Avisos de salud", ""]
     lineas += [f"- {a}" for a in avisos] or ["- Ninguno."]
     return "\n".join(lineas) + "\n"

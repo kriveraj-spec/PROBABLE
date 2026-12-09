@@ -25,6 +25,12 @@ Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba fin
 - Estado: **calentando** (0 sesiones nuevas).
 - Faltan ≈ 332 sesiones para la primera evaluación (las reglas usan 250 días).
 
+## Pronóstico diario: sorpresas por régimen de VIX
+
+- calma: 0 calificados.
+- normal: 0 calificados.
+- tensión: 0 calificados.
+
 ## Avisos de salud
 
 - La vigilancia del cambio de mes necesita ≈ 471 meses para decidir: con este efecto (0,25 %) y este ruido no es informativa. Se mantiene solo como registro; no se toma ninguna decisión con ella.

@@ -39,3 +39,14 @@ def test_diario_califica_y_no_duplica():
     d = pd_.actualizar(d, cierres, vix, cal)
     assert len(d) == 4 and all(p["resultado"]["subio"] for p in d)
     assert pd_.agregados(d)["calificados"] == 4
+
+
+def test_sorpresas_por_regimen_avisa_con_datos_suficientes():
+    def p(vix, r):
+        return {"vix": vix, "p05": -0.03, "p95": 0.03, "resultado": {"r": r}}
+    diario = [p(35, -0.06)] * 8 + [p(35, 0.0)] * 17 + [p(12, 0.0)] * 25 + [p(18, 0.01)] * 5
+    tabla, avisos = pn.sorpresas_por_regimen(diario, (15.0, 22.0))
+    assert tabla["tensión"]["sorpresas_abajo"] == 8 and tabla["normal"]["calificados"] == 5
+    assert any("tensión" in a and "se queda corto" in a for a in avisos)
+    assert any("calma" in a and "demasiado ancho" in a for a in avisos)
+    assert not any("normal" in a for a in avisos)
