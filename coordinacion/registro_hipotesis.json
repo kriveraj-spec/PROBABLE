@@ -1008,5 +1008,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-24",
+    "descripcion": "Ensanchar el rango de acciones individuales en las ventanas con reporte de resultados",
+    "familia": "eventos",
+    "informacion": "cierres diarios de 5 acciones y fechas de 8-K ítem 2.02 (EDGAR)",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-24",
+    "documento": "investigacion/LAB24_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.2492,
+        "exceso": 0.001092,
+        "variantes": 1,
+        "potencia": 0.3,
+        "nota": "Winkler medio A 0,15801, B 0,15692; cobertura en ventanas de reporte 75,7% (A) frente a 93,7% (B)",
+        "umbral": 0.05,
+        "t": [
+          0.68
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
