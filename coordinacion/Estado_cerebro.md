@@ -158,3 +158,9 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 Usa SPY diario con apertura y cierre, VIX, con frecuencia diaria.
 En diseño la superó: p = 0.0302 (umbral 0.05), exceso medio +0.076 %, 1 variante(s). CVaR 5% semanal -2,52% (apertura) frente a -2,59% (cierre); rend. anual 7,05% frente a 7,01%.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB23_resultados.md`.
+
+### LAB-24: Ensanchar el rango de acciones individuales en las ventanas con reporte de resultados
+
+Usa cierres diarios de 5 acciones y fechas de 8-K ítem 2.02 (EDGAR), con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB24_resultados.md`.

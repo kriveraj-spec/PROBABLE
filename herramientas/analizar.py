@@ -140,8 +140,10 @@ def grafico(simbolo: str, cierres: pd.Series, filas: list[dict], destino) -> Non
         ax.fill_between(x, [ultimo, ultimo * (1 + f["p05"])], [ultimo, ultimo * (1 + f["p95"])],
                         alpha=0.18 if f["horizonte"] == "2 horas" else 0.10, color="#d08c2b",
                         label=f"rango razonable a {f['horizonte']}")
-    marcas = list(range(0, n, max(1, n // 6)))
-    ax.set_xticks(marcas, [t[i].strftime("%d %b %H:%M") for i in marcas], fontsize=8)
+    marcas = list(range(0, n, max(1, n // 5)))
+    formato = "%H:%M" if t[0].date() == t[-1].date() else "%d/%m %H:%M"
+    ax.set_xticks(marcas, [t[i].strftime(formato) for i in marcas], fontsize=8)
+    ax.set_xlabel("hora de Nueva York", fontsize=8)
     ax.set_title(f"{simbolo}: en vivo desde el {monitor.INICIO_VIGILANCIA:%d/%m/%Y}", fontsize=11)
     ax.grid(alpha=0.25)
     ax.legend(fontsize=8, loc="upper left", frameon=False)
