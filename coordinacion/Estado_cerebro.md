@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 21 hipótesis (487 variantes en diseño) y 21 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 22 hipótesis (488 variantes en diseño) y 22 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -144,5 +144,5 @@ Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-21: Promedio simple del simulador y la logística para P(caída > 5 % a un mes)
 
 Usa volatilidad mensual del mercado, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB21.md`.
+En diseño no la superó: p = 0.836 (umbral 0.05), exceso medio -0.040 %, 1 variante(s). Promedio sim+log Brier 0,08613 frente a 0,08573 del simulador; correlación 0,92.
+Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB21_resultados.md`.
