@@ -921,7 +921,22 @@
     "informacion": "VIX/VIX3M diario (FRED)",
     "frecuencia": "diaria",
     "etiqueta": "LAB-19",
-    "documento": "investigacion/LAB19.md",
-    "fases": {}
+    "documento": "investigacion/LAB19_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.671,
+        "exceso": 0.0001,
+        "variantes": 3,
+        "potencia": 0.2,
+        "nota": "2008-2015: ninguna supera al mercado a igual riesgo (mejor t 0,33)",
+        "umbral": 0.05,
+        "t": [
+          0.325,
+          -1.093,
+          -0.272
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 20 hipótesis (484 variantes en diseño) y 20 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 21 hipótesis (487 variantes en diseño) y 21 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -138,5 +138,5 @@ Estimación interna de ventaja: 4.0 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-19: Estructura del VIX (VIX/VIX3M) para los próximos días (3 variantes)
 
 Usa VIX/VIX3M diario (FRED), con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB19.md`.
+En diseño no la superó: p = 0.671 (umbral 0.05), exceso medio +0.010 %, 3 variante(s). 2008-2015: ninguna supera al mercado a igual riesgo (mejor t 0,33).
+Estimación interna de ventaja: 4.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB19_resultados.md`.
