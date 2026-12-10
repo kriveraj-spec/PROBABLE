@@ -13,8 +13,7 @@ INICIO = pd.Timestamp("2016-01-01", tz="UTC")
 FIN = pd.Timestamp("2022-01-01", tz="UTC")
 
 
-def cargar(archivos):
-    tablas = []
+def leer_bloques(archivos):
     rutas = []
     for archivo in archivos:
         if archivo.is_dir():
@@ -33,8 +32,11 @@ def cargar(archivos):
                 ("timestamp", "<", FIN.to_pydatetime()),
             ],
         )
-        for ticker, bloque in b.groupby("symbol"):
-            tablas.append(muestras(bloque).assign(activo=ticker))
+        yield from b.groupby("symbol")
+
+
+def cargar(archivos):
+    tablas = [muestras(bloque).assign(activo=ticker) for ticker, bloque in leer_bloques(archivos)]
     if not tablas:
         raise ValueError("Sin observaciones de diseño")
     panel = pd.concat(tablas).sort_index()

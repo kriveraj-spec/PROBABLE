@@ -37,3 +37,28 @@ El promedio fue −1,49 % en las cinco operaciones. Cuatro ocurrieron en marzo d
 Desde la raíz, ejecutar `uv run --locked python -m herramientas.entrenar_entradas datos` con los parquet SIP de los ETF en ese directorio. Para reproducir solo SPY, pasar la ruta de ese archivo. El programa acepta también varias rutas explícitas. Comparar el resultado por turno con el efectivo, el control y la cesta en los instantes elegidos. Anotar qué símbolos había realmente en cada corrida y usar `--salidas` para conservar cada universo por separado.
 
 En `salidas/entradas_2h/`, el CSV guarda para cada turno el mejor candidato, número de candidatos, acción, estimación, entrada y salida previstas, retorno observado y comparadores. Cuando la acción es esperar, el resultado de la cartera es cero y el retorno del candidato queda como referencia. El JSON guarda los parámetros del ajuste final por activo. Esta versión tiene salida fija a dos horas y carece de una estimación de la mejor hora de venta. Los cambios de horario, costos o variables se registran como experimentos distintos.
+
+## Revisión del 10 de diciembre · elección de activo y hora de venta
+
+En la [reproducción con 16 activos de Claude](https://github.com/kriveraj-spec/PROBABLE/pull/84#issuecomment-7569311519), el selector abrió 508 posiciones en los mismos 2.007 turnos. Los activos elegidos rindieron 3,9 pb por operación menos que la cesta disponible en esos mismos instantes. FCX, NVDA y XLE concentraron 484 de las 508 entradas. Las 508 corresponden a su corrida. El desglose de salidas que sigue se reprodujo con el archivo SIP de SPY.
+
+Para distinguir la calidad de la compra de la hora de venta, se congelaron las cinco compras de la corrida SPY. Se reconstruyeron ocho ventas alternativas por compra, una en cada apertura de vela entre 15 y 120 minutos después de entrar. Cada alternativa parte del mismo precio de compra y paga 5 pb por lado. Las cinco salidas a 120 minutos reprodujeron sus retornos originales con tolerancia absoluta de 1e-12. Un hueco de precio detiene la comparación.
+
+| Forma de vender | Retorno neto medio por compra SPY |
+|---|---:|
+| Siempre a los 60 minutos | −1,5523 % |
+| Siempre a los 120 minutos (original) | −1,4874 % |
+| Plazo elegido con las compras de años previos | −0,4549 % |
+| Mejor de las ocho ventas, con el futuro ya conocido | −0,0725 % |
+
+El plazo aprendido es una referencia exploratoria. Se escoge una vez al año el plazo con mayor retorno medio en las operaciones de años anteriores, agrupando los activos; ante empate se toma el mayor plazo. Sin datos se conserva la salida original. La primera compra de SPY salió a 120 minutos. Para las cuatro compras de marzo de 2020, el único ejemplo anterior favorecía 15 minutos. Esa concentración impide atribuir capacidad general al ajuste.
+
+Solo 2 de las 5 compras tuvieron alguna venta netamente positiva en las aperturas consideradas. Incluso elegir a posteriori la mejor de esas ocho aperturas para cada compra dejó un promedio negativo. Este límite describe estas entradas, este costo y estos precios discretos. Una orden intravela o un horizonte distinto requerirían otro estudio.
+
+Para reproducir las salidas en el universo de Claude, ejecutar desde la raíz:
+
+```powershell
+uv run --locked python -m herramientas.revisar_salidas_2h datos
+```
+
+Con los mismos 16 archivos, el primer control es reproducir las 508 compras. El CSV local `salidas/entradas_2h/salidas_por_compra.csv` contiene el activo, entrada, vencimiento original, los ocho retornos, la historia disponible para elegir el plazo y el techo retrospectivo. La prioridad para el siguiente diseño de entradas es contrastar el sesgo hacia activos volátiles con el rendimiento por unidad de riesgo. La prueba actual sigue siendo retrospectiva y se limita al desarrollo previo a 2022.
