@@ -89,7 +89,7 @@ def main():
             vistos.add(simbolo)
             panel = preparar(muestras(b).assign(activo=simbolo))
             d, _ = buscar(panel)
-            pron, estados[simbolo] = memoria_probabilistica.reproducir(panel)
+            pron, estados[simbolo] = memoria_probabilistica.reproducir(panel, db)
             pronosticos.append(pron)
             puntajes.append(memoria_probabilistica.puntajes(pron).assign(activo=simbolo))
             m = reproducir(d, db)

@@ -6,16 +6,20 @@ import numpy as np
 import pandas as pd
 
 from herramientas.direccion_dos_horas import flujos
+from probable import diario_probabilidades as diario_db
 from probable.aprendizaje_tres_resultados import (
     CLASES,
     EXPERTOS,
-    aprender,
-    iniciar,
-    pronosticar,
 )
+from probable.memoria_senales import abrir, instante
 
 
-def reproducir(panel):
+def reproducir(panel, db=None, hasta=None):
+    if db is None:
+        with abrir(":memory:") as temporal:
+            return reproducir(panel, temporal, hasta=hasta)
+    diario_db.preparar_diario(db)
+    limite = pd.Timestamp(instante(hasta)) if hasta is not None else None
     if (
         panel.empty
         or panel.activo.nunique() != 1
@@ -23,21 +27,43 @@ def reproducir(panel):
         or not panel.index.is_monotonic_increasing
     ):
         raise ValueError("Se requiere un historial cronológico único por activo")
-    if not np.isfinite(panel.bruto).all() or not (panel.salida > panel.index).all():
+    if not (panel.salida > panel.index).all():
         raise ValueError("Resultado histórico o vencimiento inválido")
-    estado, filas, pendientes = iniciar(), [], []
+    simbolo = str(panel.activo.iloc[0])
+    filas, pendientes = [], []
+    if limite is not None:
+        if db.execute(
+            "SELECT 1 FROM prob_estado_v1 WHERE activo=? AND reloj>?", (simbolo, instante(limite))
+        ).fetchone():
+            raise ValueError("El diario ya avanzó más allá del corte solicitado")
+        panel = panel.loc[panel.index <= limite]
+    if len(panel):
+        if db.execute(
+            "SELECT 1 FROM prob_evento_v1 WHERE activo=? AND recibido IS NULL AND hora<? LIMIT 1",
+            (simbolo, instante(panel.index[0])),
+        ).fetchone():
+            raise ValueError("El lote debe incluir la ventana pendiente anterior para liquidarla")
+        conocidas = db.execute(
+            "SELECT hora FROM prob_evento_v1 WHERE activo=? AND hora BETWEEN ? AND ?",
+            (simbolo, instante(panel.index[0]), instante(panel.index[-1])),
+        )
+        fechas = {instante(t) for t in panel.index}
+        if any(r[0] not in fechas for r in conocidas):
+            raise ValueError("El histórico omitió una ventana registrada")
 
     def liquidar(hasta):
         while pendientes and (hasta is None or pendientes[0][0] <= hasta):
-            _, indice, bruto, pred = heapq.heappop(pendientes)
+            vence, indice, bruto = heapq.heappop(pendientes)
             largo, corto = flujos(bruto)
             clase = "largo" if largo > 0 else "corto" if corto > 0 else "sin_margen"
-            aprender(estado, pred, clase)
+            diario_db.resolver(db, simbolo, filas[indice]["decision"], vence, bruto, clase)
             filas[indice]["resultado"] = clase
 
     for i, (hora, f) in enumerate(panel.iterrows()):
         liquidar(hora)
-        pred = pronosticar(estado, tarde=f.tarde, impulso=f.impulso, riesgo=f.riesgo)
+        pred = diario_db.emitir(
+            db, simbolo, hora, f.salida, tarde=f.tarde, impulso=f.impulso, riesgo=f.riesgo
+        )
         fila = {
             "decision": hora,
             "activo": f.activo,
@@ -48,16 +74,19 @@ def reproducir(panel):
             fila[c] = pred["prob"][k]
             fila["base_" + c] = pred["componentes"][0][k]
             fila["solo_riesgo_" + c] = pred["componentes"][EXPERTOS.index("riesgo")][k]
+        fila["resultado"] = None
         filas.append(fila)
-        heapq.heappush(pendientes, (f.salida, i, f.bruto, pred))
-    liquidar(None)
-    estado["activo"] = str(panel.activo.iloc[0])
-    estado["ultimo_vencimiento"] = panel.salida.max().isoformat()
-    return pd.DataFrame(filas).set_index("decision"), estado
+        heapq.heappush(pendientes, (f.salida, i, f.bruto))
+    liquidar(limite)
+    if not filas:
+        raise ValueError("Sin turnos hasta el corte")
+    return pd.DataFrame(filas).set_index("decision"), diario_db.leer_estado(db, simbolo)
 
 
 def puntajes(diario):
-    d = diario.loc[(diario.index.year >= 2018) & (diario.index.year < 2022)].copy()
+    d = diario.loc[
+        (diario.index.year >= 2018) & (diario.index.year < 2022) & diario.resultado.notna()
+    ].copy()
     partes = []
     for prefijo in ("", "base_", "solo_riesgo_"):
         p = d[[prefijo + c for c in CLASES]].to_numpy()
