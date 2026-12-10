@@ -230,3 +230,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
 En diseño no la superó: p = 0.805 (umbral 0.05), exceso medio -0.032 %, 1 variante(s). Winkler A (escala aprendida) 0,11289, B (ACI) 0,11321; cobertura 89,2 % frente a 89,1 %. La escala aprendida ya corrige la falta de cobertura (sin ella, 87,6 % en LAB-33).
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB35_resultados.md`.
+
+### LAB-36: Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo
+
+Usa barras de 15 minutos SIP y VIX diario de 8 ETF de acciones, con frecuencia diaria (horizonte de 5 sesiones).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB36_resultados.md`.
