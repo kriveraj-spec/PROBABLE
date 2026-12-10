@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
@@ -13,7 +14,7 @@ INICIO = pd.Timestamp("2016-01-01", tz="UTC")
 FIN = pd.Timestamp("2022-01-01", tz="UTC")
 
 
-def leer_bloques(archivos):
+def leer_bloques(archivos, columnas_extra=()):
     rutas = []
     for archivo in archivos:
         if archivo.is_dir():
@@ -23,16 +24,42 @@ def leer_bloques(archivos):
             rutas.extend(encontrados)
         else:
             rutas.append(archivo)
-    for ruta in rutas:
+
+    def grupos(fuente):
         b = pd.read_parquet(
-            ruta,
-            columns=["symbol", "timestamp", "open", "high", "low", "close", "volume"],
+            fuente,
+            columns=[
+                "symbol",
+                "timestamp",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume",
+                *columnas_extra,
+            ],
             filters=[
                 ("timestamp", ">=", INICIO.to_pydatetime()),
                 ("timestamp", "<", FIN.to_pydatetime()),
             ],
         )
         yield from b.groupby("symbol")
+
+    for ruta in rutas:
+        if ruta.suffix.lower() == ".zip":
+            with ZipFile(ruta) as archivo:
+                nombres = [
+                    n
+                    for n in archivo.namelist()
+                    if n.lower().endswith(".parquet") and not Path(n).name.startswith("._")
+                ]
+                if not nombres:
+                    raise ValueError(f"ZIP sin archivos parquet: {ruta}")
+                for nombre in sorted(nombres):
+                    with archivo.open(nombre) as fuente:
+                        yield from grupos(fuente)
+        else:
+            yield from grupos(ruta)
 
 
 def cargar(archivos):

@@ -55,15 +55,16 @@ def muestras(barras):
     return pd.concat(partes).set_index("decision").sort_index()
 
 
-def entrenar(historial, objetivo="neto"):
+def entrenar(historial, objetivo="neto", variables=None):
     """Ajuste fijo por activo, con objetivo configurable y estandarización del pasado."""
+    campos = RASGOS if variables is None else list(variables)
     modelos = {}
     for activo, filas in historial.groupby("activo", sort=True):
         f = filas.dropna(subset=[objetivo])
         if len(f) < 250:
             continue
-        escala = StandardScaler().fit(f[RASGOS])
-        ajuste = Ridge(alpha=100).fit(escala.transform(f[RASGOS]), f[objetivo])
+        escala = StandardScaler().fit(f[campos])
+        ajuste = Ridge(alpha=100).fit(escala.transform(f[campos]), f[objetivo])
         modelos[activo] = {
             "media": escala.mean_.tolist(),
             "escala": escala.scale_.tolist(),
@@ -71,6 +72,8 @@ def entrenar(historial, objetivo="neto"):
             "constante": float(ajuste.intercept_),
             "ventanas": len(f),
         }
+        if variables is not None:
+            modelos[activo]["variables"] = campos
     return modelos
 
 
@@ -80,7 +83,7 @@ def puntuar(filas, modelos):
         if activo not in modelos:
             continue
         m = modelos[activo]
-        z = (f[RASGOS].to_numpy() - m["media"]) / m["escala"]
+        z = (f[m.get("variables", RASGOS)].to_numpy() - m["media"]) / m["escala"]
         partes.append(f.assign(estimado=z @ m["pesos"] + m["constante"]))
     if not partes:
         return filas.iloc[:0].assign(estimado=np.nan)
