@@ -49,20 +49,21 @@ def muestras(barras):
         x["salida"] = x.entrada + PLAZO
         x = x.loc[x.salida < actual.cierre_sesion].dropna(subset=RASGOS)
         compra, venta = (p.open.reindex(x[k]).to_numpy() for k in ("entrada", "salida"))
+        x["bruto"] = venta / compra - 1
         x["neto"] = venta * (1 - COSTO_POR_LADO) / (compra * (1 + COSTO_POR_LADO)) - 1
         partes.append(x)
     return pd.concat(partes).set_index("decision").sort_index()
 
 
-def entrenar(historial):
-    """Ajuste fijo por activo, con rendimientos netos y estandarización del pasado."""
+def entrenar(historial, objetivo="neto"):
+    """Ajuste fijo por activo, con objetivo configurable y estandarización del pasado."""
     modelos = {}
     for activo, filas in historial.groupby("activo", sort=True):
-        f = filas.dropna(subset=["neto"])
+        f = filas.dropna(subset=[objetivo])
         if len(f) < 250:
             continue
         escala = StandardScaler().fit(f[RASGOS])
-        ajuste = Ridge(alpha=100).fit(escala.transform(f[RASGOS]), f.neto)
+        ajuste = Ridge(alpha=100).fit(escala.transform(f[RASGOS]), f[objetivo])
         modelos[activo] = {
             "media": escala.mean_.tolist(),
             "escala": escala.scale_.tolist(),
