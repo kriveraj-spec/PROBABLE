@@ -212,3 +212,9 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 Usa VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF, con frecuencia diaria (horizonte de 5 sesiones).
 En diseño la superó: p = 0.0003 (umbral 0.05), exceso medio +0.231 %, 1 variante(s). H1 pasa: Winkler A 0,12011, B 0,11780 (−1,9 %), 7 de 8 ETF; pero cobertura de B 86,999 % < 87 % pre-registrado: no se adopta. A cubre 86,7 %.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB32_resultados.md`.
+
+### LAB-33: Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)
+
+Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB33_resultados.md`.

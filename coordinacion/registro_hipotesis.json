@@ -1202,5 +1202,15 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-33",
+    "descripcion": "Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)",
+    "familia": "calibracion",
+    "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-33",
+    "documento": "investigacion/LAB33_resultados.md",
+    "fases": {}
   }
 ]
