@@ -1225,5 +1225,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-34",
+    "descripcion": "Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)",
+    "familia": "busqueda_autonoma",
+    "informacion": "barras de 15 minutos de 16 activos y VIX diario",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-34",
+    "documento": "investigacion/LAB34_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.955,
+        "exceso": 9.6e-06,
+        "variantes": 9254,
+        "potencia": 0.5,
+        "nota": "9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955)",
+        "umbral": 0.05,
+        "t": [
+          1.3
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
