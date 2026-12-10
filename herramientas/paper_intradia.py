@@ -38,6 +38,7 @@ CIERRE_FORZADO = hora(15, 50)
 # partir de las 15:40, o que sigue abierta desde las 15:00, se cierra con una orden «al cierre» (MOC,
 # TimeInForce.CLS) para que no quede abierta de noche. Alpaca acepta esas órdenes hasta las 15:50.
 LIMITE_FIABLE = hora(15, 40)
+MUERTAS = {"canceled", "expired", "rejected"}  # órdenes que ya no se van a ejecutar
 DESDE_CIERRE = hora(15, 0)
 PAUSA = 120  # segundos entre revisiones en bucle
 
@@ -156,9 +157,16 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
     if enviar:
         for o in ops:  # precios reales de ejecución
             for clave, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):
-                if pid in o and o.get(clave) is None:
+                if pid in o and o.get(clave) is None and "salida_estado" not in o:
                     r = cli.get_order_by_id(o[pid])
                     o[clave] = float(r.filled_avg_price) if r.filled_avg_price else None
+                    estado = str(getattr(r, "status", "") or "").lower().split(".")[-1]
+                    if pid == "salida_id" and o[clave] is None and estado in MUERTAS:
+                        if o["fecha"] == hoy:  # la salida no se hizo: se vuelve a cerrar en esta misma corrida
+                            for k in ("salida_id", "salida_hora", "salida_tipo"):
+                                o.pop(k, None)
+                        else:  # de otro día: la posición ya la absorbió la cuenta diaria; no se cuenta
+                            o["salida_estado"] = estado
 
     def mandar(simbolo, lado, cantidad, etiqueta, al_cierre=False):
         if not enviar:

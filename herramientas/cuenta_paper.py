@@ -318,7 +318,8 @@ def main(argv: list[str] | None = None) -> None:
     from alpaca.trading.enums import OrderSide, TimeInForce
     from alpaca.trading.requests import MarketOrderRequest
     for o in cli.get_orders():  # órdenes propias viejas sin ejecutar: se cancelan para no duplicar
-        if str(o.client_order_id or "").startswith("probable-"):
+        cid = str(o.client_order_id or "")  # las de horas («probable-h-») no son de los libros: no se tocan
+        if cid.startswith("probable-") and not cid.startswith("probable-h-"):
             cli.cancel_order_by_id(o.id)
     BITACORA.parent.mkdir(exist_ok=True)
     with BITACORA.open("a", encoding="utf-8") as f:

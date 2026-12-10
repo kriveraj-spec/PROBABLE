@@ -82,3 +82,26 @@ def test_al_cierre():
     assert not pi._al_cierre(nueve.replace(hour=11, minute=5), nueve.replace(hour=10, minute=5))
     assert pi._al_cierre(nueve.replace(hour=15, minute=30), nueve.replace(hour=15, minute=5))
     assert not pi._al_cierre(nueve.replace(hour=15, minute=55), nueve.replace(hour=15, minute=51))  # Alpaca ya no acepta
+
+
+class Cancela(Falso):
+    def get_order_by_id(self, i):
+        if i == "id1":
+            return SimpleNamespace(filled_avg_price="700.0", status="filled")
+        return SimpleNamespace(filled_avg_price=None, status="OrderStatus.CANCELED")
+
+
+def test_salida_cancelada(tmp_path, monkeypatch):
+    monkeypatch.setattr(pi, "DIARIO", tmp_path / "d.jsonl")
+    monkeypatch.setattr(pi, "RESUMEN", tmp_path / "r.md")
+    cli = Cancela()
+    pi.paso(cli, datetime(2026, 12, 10, 12, 5, tzinfo=pi.NY), True, barras={"SPY": barras([700.0, 696.0])}, prev={"SPY": 699.0})
+    pi.paso(cli, datetime(2026, 12, 10, 13, 6, tzinfo=pi.NY), True, barras={}, prev={})  # sale con id2
+    hechos = pi.paso(cli, datetime(2026, 12, 10, 13, 36, tzinfo=pi.NY), True, barras={}, prev={})
+    assert "cierra rebote_15m SPY" in hechos  # id2 se canceló el mismo día: se vuelve a mandar
+    pi.paso(cli, datetime(2026, 12, 11, 8, 5, tzinfo=pi.NY), True, barras={}, prev={})
+    op = next(o for o in pi.leer() if o["estrategia"] == "rebote_15m")
+    assert op["salida_estado"] == "canceled" and op["precio_salida"] is None  # otro día: no se cuenta ni se repite
+    n = len(cli.ordenes)
+    pi.paso(cli, datetime(2026, 12, 11, 8, 35, tzinfo=pi.NY), True, barras={}, prev={})
+    assert len(cli.ordenes) == n
