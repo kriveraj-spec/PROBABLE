@@ -32,3 +32,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L27 | Recalibrar con los últimos 750 z empata con la calibración fija (p 0,37) | LAB-33 |
 | L28 | La búsqueda autónoma de 9.254 reglas intradía no encuentra ventaja (Reality Check p 0,158; 0/10 en prueba); lo que persiste es lo que pierde | LAB-34 |
 | L29 | ACI empata con la escala aprendida (p 0,81); la escala aprendida ya da 89,2 % de cobertura a 5 sesiones | LAB-35 |
+| L30 | Con la escala aprendida en ambos, la mezcla a 5 sesiones ya no mejora (p 0,18) | LAB-36 |
