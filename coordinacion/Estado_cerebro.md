@@ -218,3 +218,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
 En diseño no la superó: p = 0.366 (umbral 0.05), exceso medio +0.037 %, 1 variante(s). Winkler A 0,11458, B 0,11421 (−0,3 %); cobertura 87,6 % frente a 87,8 %; mejora XLK (75,5 → 82,4 %) pero empeora otros.
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB33_resultados.md`.
+
+### LAB-34: Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)
+
+Usa barras de 15 minutos de 16 activos y VIX diario, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB34_resultados.md`.
