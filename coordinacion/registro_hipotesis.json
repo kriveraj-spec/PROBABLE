@@ -1248,5 +1248,15 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-35",
+    "descripcion": "Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)",
+    "familia": "calibracion",
+    "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-35",
+    "documento": "investigacion/LAB35_resultados.md",
+    "fases": {}
   }
 ]

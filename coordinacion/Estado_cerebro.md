@@ -224,3 +224,9 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 Usa barras de 15 minutos de 16 activos y VIX diario, con frecuencia intradía.
 En diseño no la superó: p = 0.955 (umbral 0.05), exceso medio +0.001 %, 9254 variante(s). 9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955).
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB34_resultados.md`.
+
+### LAB-35: Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)
+
+Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB35_resultados.md`.
