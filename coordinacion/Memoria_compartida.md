@@ -97,6 +97,12 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 41. Una mejora medida contra el sistema sin sus correcciones en vivo puede desaparecer al compararla con el sistema real (LAB-36: de −1,9 % a −0,4 %). El rango diario ya cubre 89–90 %; ahí queda poco por ganar con esta información.
 42. Desde el 2026-12-10 la rutina manda órdenes de práctica a la cuenta **paper** de Alpaca (autorizado por Rivera: «si, tienes mi permiso compleamnte», «hazlo de muchisimas maneras»). Lo hace `herramientas/cuenta_paper.py` con 10 libros virtuales de 9.000 USD, contrastados contra solo SPY y contra uno al azar. Solo opera en paper: se niega si la clave no empieza con PK. Para detenerlo, crear `salidas/PARAR_PAPER`. Nada de esto está validado.
 43. Corto plazo en la cuenta paper (2026-12-10, pedido por Rivera: «integra algo para corto plazo, osea ns horas dias»):
+44. La cuenta paper puede correr en la nube (`.github/workflows/paper.yml`; Rivera: «automatiza esta baina osea por si se apaga que siga chambeando»).
+    - **Cuándo:** cada 30 minutos en horario de mercado (horas) y a las 21:30 UTC (diaria).
+    - **Activación:** cuando Rivera guarda los secretos ALPACA_API_KEY y ALPACA_SECRET_KEY de paper.
+    - **Estado:** vive en la rama `estado-paper`.
+    - **Traspaso:** desde que esa rama existe, la laptop no manda órdenes (`cuenta_paper.nube_activa`).
+    - **Costo:** unos 600–750 minutos de Actions al mes, dentro de los 2.000 gratis de un repositorio privado.
     - **Horas:** `herramientas/paper_intradia.py` con 6 estrategias de horas (control `azar_horas`), que abren y cierran el mismo día. Corre con la tarea PROBABLE_intradia a las 9:20 y el informe queda en `coordinacion/Paper_intradia.md`.
     - **1 día:** 3 libros en `cuenta_paper` (`rebote_1d`, `impulso_1d` y el control `azar_1d`).
     - **Capital:** los libros diarios bajaron a 6.000 USD. Las 10 órdenes del primer plan, de 9.000 USD, se cancelaron antes de ejecutarse.

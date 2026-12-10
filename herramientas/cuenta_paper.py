@@ -216,6 +216,20 @@ def ordenes(objetivo: dict[str, float], actual: dict[str, float], precios: pd.Se
 
 # ---------------- conexión (solo paper) ----------------
 
+def nube_activa() -> bool:
+    """La cuenta paper la opera la nube (GitHub Actions) desde que existe la rama `estado-paper`.
+    En la laptop, si la nube ya opera, no se manda nada para no duplicar órdenes."""
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        return False
+    import subprocess
+    try:
+        r = subprocess.run(["git", "ls-remote", "--heads", "origin", "estado-paper"], capture_output=True, text=True, check=False,
+                           timeout=30, cwd=RAIZ)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return bool(r.stdout.strip())
+
+
 def cliente_paper():
     from alpaca.trading.client import TradingClient
     from dotenv import load_dotenv
@@ -276,6 +290,9 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv if argv is not None else sys.argv[1:])
     if PARAR.exists():
         print(f"Detenido: existe {PARAR}")
+        return
+    if args.enviar and nube_activa():
+        print("La cuenta paper la opera la nube (rama estado-paper): la laptop no manda órdenes.")
         return
     cli = cliente_paper()
     c = contexto(cli)
