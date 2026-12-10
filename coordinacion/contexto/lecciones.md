@@ -29,3 +29,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L24 | Mezclar VIX y volatilidad realizada mejora el rango de los ETF de acciones 1,7 % (p < 0,001) | LAB-30 |
 | L25 | En cripto (Alpaca) la realizada de 15 minutos es peor que la media diaria (p 0,90) | LAB-31 |
 | L26 | A 5 sesiones la mezcla mejora el puntaje (p 0,0003) pero no se adopta: cobertura 86,999 % < 87 % pre-registrado | LAB-32 |
+| L27 | Recalibrar con los últimos 750 z empata con la calibración fija (p 0,37) | LAB-33 |

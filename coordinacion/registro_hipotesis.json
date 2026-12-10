@@ -1202,5 +1202,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-33",
+    "descripcion": "Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)",
+    "familia": "calibracion",
+    "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-33",
+    "documento": "investigacion/LAB33_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.3658,
+        "exceso": 0.000372,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A 0,11458, B 0,11421 (−0,3 %); cobertura 87,6 % frente a 87,8 %; mejora XLK (75,5 → 82,4 %) pero empeora otros",
+        "umbral": 0.05,
+        "t": [
+          0.4
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
