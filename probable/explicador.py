@@ -52,4 +52,9 @@ def explicar(r: Registro) -> str:
 
 if __name__ == "__main__":
     SALIDA.write_text(explicar(Registro.cargar()), encoding="utf-8")
+    try:  # el mapa de grep se mantiene al día con cada cambio del registro
+        from herramientas import mapa
+        mapa.main()
+    except ImportError:
+        pass
     print(f"escrito {SALIDA}")

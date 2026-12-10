@@ -1,0 +1,156 @@
+# Mapa de PROBABLE
+
+Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con grep: cada línea empieza con una etiqueta (MOD, HIP, DOC, REGLA) y se entiende sola.
+
+## Reglas que siempre aplican
+
+- REGLA Solo simulación: no hay órdenes ni dinero real; ninguna clave en el chat ni en Git (viven en `.env`).
+- REGLA Bloque sellado 2025-01-02 a 2026-12-08: nunca se abre. El vivo empieza el 2026-12-09 (`monitor.INICIO_VIGILANCIA`).
+- REGLA Toda hipótesis nueva: protocolo `investigacion/LABN.md` con adenda C7 → `herramientas.etiquetar` → registro → correr → registrar evidencia → `probable.explicador` → memoria y lecciones.
+- REGLA `datos/` y `salidas/` no se versionan: en Git solo agregados.
+- REGLA Pruebas: `uv run --locked pytest -o addopts='' -q`; estilo: `uv run --locked ruff check .`.
+
+## Documentos clave
+
+- DOC `coordinacion/Memoria_compartida.md` · tabla de todos los LAB y lecciones numeradas
+- DOC `coordinacion/contexto/lecciones.md` · lecciones como reglas (L-filas)
+- DOC `coordinacion/Estado_cerebro.md` · qué cree el cerebro y por qué (lo genera el explicador)
+- DOC `coordinacion/contexto/corto_plazo.md` · pronóstico a 2 horas, 1–2 días y costos
+- DOC `coordinacion/contexto/activos.md` · lista de activos y la ficha
+- DOC `coordinacion/Tablero.md` · estado y pendientes
+
+## Módulos y comandos
+
+- MOD `probable.__main__` · CMD `uv run python -m probable.__main__` · Demostración del paso 3: uv run python -m probable Recorre el escenario ficticio, simula un reinicio a mitad de camino y muestra los avisos. La bitácora se escr…
+- MOD `probable.adaptador_comparador` · Convierte operaciones del laboratorio en jornadas para probable.comparador (de Codex). Cada estrategia es una cartera con el mismo capital por ETF. Cada operaci…
+- MOD `probable.bitacora` · Bitácora de decisiones: qué decidió el agente, con qué confianza, y qué pasó después. Cada pronóstico diario ya guarda el tamaño decidido, el freno, la escala a…
+- MOD `probable.cerebro` · CMD `uv run python -m probable.cerebro` · Cerebro de PROBABLE, componentes C1 y C2 (coordinacion/Plan_maestro.md). C1, registro de hipótesis y evidencia: cada hipótesis avanza por fases en orden (prereg…
+- MOD `probable.comparador` · Comparación descriptiva de dos carteras simuladas con el mismo capital inicial.
+- MOD `probable.confianza` · Cuánta confianza merece cada pronóstico, y por qué (reglas fijas, sin ajustar a datos). Combina lo que se sabe de la validación histórica de cada mercado con su…
+- MOD `probable.config` · Parámetros aprobados por Rivera el 8 de diciembre de 2026 (paso 2). Solo simulación.
+- MOD `probable.contexto` · Capa de contexto del cerebro (B1 de coordinacion/Plan_cerebro.md). Clasifica cada mes (1927–2024) en un régimen de mercado con información conocida al cierre de…
+- MOD `probable.control_horario` · Referencia descriptiva de LAB-1 con las mismas ventanas y nominal por operación.
+- MOD `probable.control_mensual` · Control descriptivo para LAB-2/3. Se barajan fechas, conservando las señales conjuntas.
+- MOD `probable.cuenta` · Cuentas simuladas que operan con las decisiones del agente y se comparan con solo mantener. Se reconstruyen desde cero en cada corrida a partir de los cierres y…
+- MOD `probable.decisor` · Decisor explicado del cerebro (B3 de coordinacion/Plan_cerebro.md). Junta el registro de hipótesis, el contexto de mercado y el simulador de escenarios, y produ…
+- MOD `probable.diagnostico` · Diagnóstico de decisiones (guía de Codex, PR #39): separa predicción, decisión simulada y resultado económico. Mide el acierto **de las posiciones que de verdad…
+- MOD `probable.escenario` · Escenario ficticio del paso 3 (lunes 7-dic-2026; Lima = UTC-5). Sin datos reales.
+- MOD `probable.escenarios` · Simulador de escenarios del cerebro (B2 de coordinacion/Plan_cerebro.md). Miles de escenarios del exceso del mercado por bootstrap, con la **anchura** ajustada …
+- MOD `probable.evaluador` · Evaluación progresiva y descriptiva sobre operaciones de diseño de memoria_v1.
+- MOD `probable.explicador` · CMD `uv run python -m probable.explicador` · Cerebro C6: explicador. Redacta en español llano qué se probó, qué se cree y por qué, a partir del registro de hipótesis (C1–C3).
+- MOD `probable.fabrica` · Fábrica de hipótesis por lotes (LAB-13 en adelante). Genera una rejilla grande de reglas, calcula sus carteras diarias netas de costos sobre el panel de 65 merc…
+- MOD `probable.french` · Lectura de la biblioteca de datos de Kenneth French (Dartmouth), descargada en datos/french/. Los archivos son rendimientos diarios en porcentaje, de cierre a c…
+- MOD `probable.freno` · Freno por colas: el agente aprende de sus peores errores. Si las caídas por debajo del límite del 5 % (p05) ocurren en vivo más seguido de lo prometido, el tama…
+- MOD `probable.g01` · G01: ¿el volumen ayuda a distinguir una ruptura que se sostiene? (protocolos v1 y v2) Funciones puras sobre barras de 15 minutos de un activo. Reglas en investi…
+- MOD `probable.impulso` · LAB-2/3 exploratorio. Una decisión por sesión completa de NYSE. Solo diseño.
+- MOD `probable.informe` · Informe diario del agente en lenguaje simple: qué ve, qué haría y por qué, cuánto arriesgar, cómo van sus cuentas y qué aprendió de sus errores. Función pura: r…
+- MOD `probable.intradia` · Pronóstico de rango y riesgo a un par de horas (8 barras de 15 minutos) dentro de la sesión regular. Escala fijada a priori: s² = σ²_diaria/252 · Σ perfil(franj…
+- MOD `probable.lab10` · LAB-10: cartera de primas de riesgo con riesgo controlado (investigacion/LAB10.md). Cambio de objetivo aprobado por Rivera (2026-12-08): además de buscar anomal…
+- MOD `probable.lab11` · LAB-11: lector de mercado propio (investigacion/LAB11.md). Modelos que "leen el gráfico" (la secuencia de los últimos 60 rendimientos diarios) y deciden si el a…
+- MOD `probable.lab4` · LAB-4: rotación, tendencia y calendario de baja frecuencia (investigacion/LAB4.md). Funciones puras sobre un panel de aperturas y cierres diarios (sesiones × ET…
+- MOD `probable.lab5` · LAB-5: cambio de mes y momentum de industrias con historia larga (investigacion/LAB5.md). Rendimientos diarios de cierre a cierre (biblioteca de French). El cos…
+- MOD `probable.lab7` · LAB-7: predicción del rendimiento mensual del mercado con información que no sale del precio (investigacion/LAB7.md). Regresiones predictivas recursivas, evalua…
+- MOD `probable.lab8` · LAB-8: seguimiento de tendencia (time-series momentum) en muchos mercados líquidos, sin nicho fijo (investigacion/LAB8.md). Moskowitz, Ooi y Pedersen (2012); Hu…
+- MOD `probable.lab9` · LAB-9: aprendizaje automático con validación walk-forward estricta sobre el universo de 16 mercados de LAB-8 (investigacion/LAB9.md). Gu, Kelly y Xiu (2020) par…
+- MOD `probable.laboratorio` · Laboratorio de simulaciones: muchas estrategias simples sobre los mismos datos y costos. Reglas en investigacion/Laboratorio.md. Funciones puras: reciben barras…
+- MOD `probable.memoria_lab` · Memoria local de investigación LAB-1. Solo aprende de operaciones cerradas de diseño.
+- MOD `probable.monitor` · Cerebro C5: vigilancia secuencial en vivo (simulada) y alertas. Acumula evidencia nueva, mes a mes, de una hipótesis ya cerrada en el laboratorio, sin operar y …
+- MOD `probable.motor` · Paso 3: reproducción local sin red. Procesa eventos ficticios o grabados en orden de llegada y guarda una bitácora de solo adiciones (JSONL). Al reiniciar, reco…
+- MOD `probable.panel` · CMD `uv run python -m probable.panel` · Panel visual local: qué se probó, qué falló y por qué, el veredicto del cerebro y la vigilancia del cambio de mes. Un único HTML sin dependencias ni red.
+- MOD `probable.pronostico` · Pronóstico diario a h sesiones por mercado: rango probable, P(sube), riesgo de caída y tamaño. Método (histórico filtrado por el VIX): el rendimiento a h sesion…
+- MOD `probable.propuestas` · Cerebro C7: filtro de propuestas de hipótesis (coordinacion/Plantilla_hipotesis.md). Antes de pre-registrar una tanda, Claude o Codex llenan una propuesta. Este…
+- MOD `probable.riesgo` · Cerebro C4: agente de riesgo con veto (coordinacion/Plan_maestro.md). Toda propuesta de entrada pasa por `revisar` antes de convertirse en una posición ficticia…
+- MOD `probable.riesgo_aprendido` · Pronóstico mensual experimental. Actualiza una regresión logística al madurar cada etiqueta.
+- MOD `probable.stooq` · Lectura de los CSV diarios de Stooq que Rivera descargó a mano en datos/stooq/. Precios ajustados por dividendos y divisiones según Stooq. Se descarta todo lo p…
+- MOD `herramientas.activos` · CMD `uv run python -m herramientas.activos` · Lista de seguimiento de activos concretos (materias primas, empresas y cripto) y su validación. Cada activo usa su propia calibración: barras diarias de Alpaca …
+- MOD `herramientas.analizar` · CMD `uv run python -m herramientas.analizar` · Ficha de un activo para decidir a corto plazo: uv run python -m herramientas.analizar SPY Muestra solo datos en vivo (desde el 2026-12-09); la historia hasta 20…
+- MOD `herramientas.auditar_registro` · CMD `uv run python -m herramientas.auditar_registro` · Comprueba el registro, su historia en Git y el informe generado. Sin datos de mercado.
+- MOD `herramientas.auditar_stooq` · CMD `uv run python -m herramientas.auditar_stooq` · Compara los diarios de Stooq con los de Alpaca SIP (ajustados) en 2016–2024.
+- MOD `herramientas.cobertura_alpaca` · CMD `uv run python -m herramientas.cobertura_alpaca` · Paso 4: cobertura de barras diarias de SPY en IEX y SIP (Alpaca) y razón de volumen. Solo lectura de datos de mercado. No opera, no consulta la cuenta y no guar…
+- MOD `herramientas.comparar_laboratorio` · CMD `uv run python -m herramientas.comparar_laboratorio` · Pasa la tanda 1 del laboratorio por el comparador de carteras de Codex.
+- MOD `herramientas.contexto` · CMD `uv run python -m herramientas.contexto` · Construye la base de contexto del cerebro (B1) con datos hasta 2024-12 y la valida: ¿el régimen o los meses análogos anticipan el mes siguiente mejor que la med…
+- MOD `herramientas.cuenta_simulada` · CMD `uv run python -m herramientas.cuenta_simulada` · Cuentas simuladas en vivo: operan con el diario de pronósticos desde el 2026-12-09 y se comparan con solo mantener SPY. Registra las sorpresas (movimientos fuer…
+- MOD `herramientas.decidir` · CMD `uv run python -m herramientas.decidir` · Corre el decisor explicado y guarda sus decisiones.
+- MOD `herramientas.descargar_barras` · CMD `uv run python -m herramientas.descargar_barras` · Descarga barras de 15 minutos (SPY por omisión) a datos/ (carpeta ignorada por Git). Nunca descarga el periodo de prueba final de G01 (desde el 2 ene 2025) salv…
+- MOD `herramientas.descargar_cripto` · CMD `uv run python -m herramientas.descargar_cripto` · Barras de 15 minutos de cripto (Alpaca) de 2021 a 2024, a datos/ (sin versionar). El bloque 2025+ sigue sellado.
+- MOD `herramientas.diagnostico_decisiones` · CMD `uv run python -m herramientas.diagnostico_decisiones` · Diagnóstico de las decisiones de LAB-11 (diseño, desde la caché) y LAB-12 (recalculado en memoria, sin cambios en el modelo).
+- MOD `herramientas.entrenar_riesgo` · CMD `uv run python -m herramientas.entrenar_riesgo` · Entrenamiento progresivo del riesgo de caída. Ejecutar con --muestra-sp500 o con datos locales.
+- MOD `herramientas.escenarios` · CMD `uv run python -m herramientas.escenarios` · Valida el simulador de escenarios contra lo que de verdad pasó (1970–2024, fuera de muestra): cobertura del intervalo 5–95 % y calibración de P(caída > 5 %), co…
+- MOD `herramientas.estres` · CMD `uv run python -m herramientas.estres` · Pruebas de estrés: ¿cuánto perdería la cuenta del agente si se repitiera una crisis? Para cada crisis, el pronóstico de SPY se calibra **solo con datos anterior…
+- MOD `herramientas.estudio_freno` · CMD `uv run python -m herramientas.estudio_freno` · Evalúa el freno por colas (probable/freno.py, reglas fijadas en el commit 355f159 antes de este estudio). Simula 15 «arranques en vivo» independientes, uno cada…
+- MOD `herramientas.estudio_g01` · CMD `uv run python -m herramientas.estudio_g01` · Evaluación de G01 v1 (investigacion/G01_v1.md).
+- MOD `herramientas.estudio_g01_v2` · CMD `uv run python -m herramientas.estudio_g01_v2` · Evaluación de G01 v2, etapa 1 (investigacion/G01_v2.md).
+- MOD `herramientas.etiquetar` · CMD `uv run python -m herramientas.etiquetar` · Pre-registro con control del revisor C7 (Debilidades n.º 15).
+- MOD `herramientas.impulso` · CMD `uv run python -m herramientas.impulso` · Ejecutar con --demo o --datos datos --activo SPY. Las salidas son locales.
+- MOD `herramientas.informe_agente` · CMD `uv run python -m herramientas.informe_agente` · Escribe el informe diario del agente en salidas/informe_agente.md (local, sin versionar).
+- MOD `herramientas.intradia_validacion` · CMD `uv run python -m herramientas.intradia_validacion` · Valida el pronóstico a dos horas (probable/intradia.py): calibra en 2016–2021 y prueba en 2022–2024.
+- MOD `herramientas.intradia_vivo` · CMD `uv run python -m herramientas.intradia_vivo` · Pronóstico a dos horas en vivo, con diario de aciertos (salidas/intradia.jsonl, sin versionar). Cada corrida descarga las barras de 15 minutos desde el inicio d…
+- MOD `herramientas.lab10` · CMD `uv run python -m herramientas.lab10` · LAB-10 (investigacion/LAB10.md): cartera de primas de riesgo contra solo acciones.
+- MOD `herramientas.lab11` · CMD `uv run python -m herramientas.lab11` · LAB-11 (investigacion/LAB11.md): lector de mercado propio.
+- MOD `herramientas.lab12` · CMD `uv run python -m herramientas.lab12` · LAB-12 (investigacion/LAB12.md): réplica de GBM a 5 días en 2010-2024.
+- MOD `herramientas.lab13` · CMD `uv run python -m herramientas.lab13` · LAB-13 (investigacion/LAB13.md): fábrica de tendencias.
+- MOD `herramientas.lab14` · CMD `uv run python -m herramientas.lab14` · LAB-14 (investigacion/LAB14.md): tendencia lenta como complemento del mercado.
+- MOD `herramientas.lab17` · CMD `uv run python -m herramientas.lab17` · LAB-17 (investigacion/LAB17.md): mercado de EE. UU. gestionado por volatilidad.
+- MOD `herramientas.lab18` · CMD `uv run python -m herramientas.lab18` · LAB-18 (investigacion/LAB18.md): cuenta del agente, tamaño por riesgo + tendencia.
+- MOD `herramientas.lab19` · CMD `uv run python -m herramientas.lab19` · LAB-19 (investigacion/LAB19.md): estructura del VIX para el mercado de los próximos días.
+- MOD `herramientas.lab21` · CMD `uv run python -m herramientas.lab21` · LAB-21 (investigacion/LAB21.md): promedio simple del simulador y la logística para P(caída > 5 % a un mes).
+- MOD `herramientas.lab22` · CMD `uv run python -m herramientas.lab22` · LAB-22 (investigacion/LAB22.md): ¿el diferencial de crédito mejora P(caída > 5 % a un mes) sobre la volatilidad?
+- MOD `herramientas.lab23` · CMD `uv run python -m herramientas.lab23` · LAB-23 (investigacion/LAB23.md): ejecutar a la apertura frente al cierre siguiente.
+- MOD `herramientas.lab24` · CMD `uv run python -m herramientas.lab24` · LAB-24: ensanchar el rango en las ventanas con reporte de resultados (protocolo en investigacion/LAB24.md).
+- MOD `herramientas.lab25` · CMD `uv run python -m herramientas.lab25` · LAB-25: volatilidad realizada con barras de 15 minutos frente a la de cierres diarios (protocolo en investigacion/LAB25.md).
+- MOD `herramientas.lab26` · CMD `uv run python -m herramientas.lab26` · LAB-26: impulso intradía, la primera media hora (con la noche) predice la última (protocolo en investigacion/LAB26.md).
+- MOD `herramientas.lab27` · CMD `uv run python -m herramientas.lab27` · LAB-27: deriva tras la reacción al reporte de resultados (protocolo en investigacion/LAB27.md).
+- MOD `herramientas.lab29` · CMD `uv run python -m herramientas.lab29` · LAB-29: volatilidad HAR logarítmica frente a la media exponencial de la varianza realizada (protocolo en investigacion/LAB29.md).
+- MOD `herramientas.lab30` · CMD `uv run python -m herramientas.lab30` · LAB-30: VIX frente a la mezcla VIX + volatilidad realizada en 8 ETF de acciones (protocolo en investigacion/LAB30.md).
+- MOD `herramientas.lab4` · CMD `uv run python -m herramientas.lab4` · LAB-4 en el periodo de diseño (investigacion/LAB4.md).
+- MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
+- MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
+- MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
+- MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
+- MOD `herramientas.lab9` · CMD `uv run python -m herramientas.lab9` · LAB-9 (investigacion/LAB9.md): aprendizaje automático walk-forward en 16 mercados.
+- MOD `herramientas.laboratorio` · CMD `uv run python -m herramientas.laboratorio` · Laboratorio de simulaciones, tanda 1 (investigacion/Laboratorio.md).
+- MOD `herramientas.lote` · CMD `uv run python -m herramientas.lote` · Laboratorio automático por lotes: corre un catálogo de la fábrica ya pre-registrado y deja el resultado en el cerebro sin pasos a mano.
+- MOD `herramientas.mapa` · CMD `uv run python -m herramientas.mapa` · Mapa compacto del proyecto para buscar con grep: una línea por módulo, por comando y por hipótesis. Se regenera con `uv run python -m herramientas.mapa` (tambié…
+- MOD `herramientas.pronostico_diario` · CMD `uv run python -m herramientas.pronostico_diario` · Pronóstico diario en vivo (simulado) a 5 sesiones para SPY, QQQ, IWM y DIA, con diario de aciertos que califica cada pronóstico cuando madura y corrige la escal…
+- MOD `herramientas.red` · Reintentos para las consultas de red de la rutina (Alpaca y FRED).
+- MOD `herramientas.revision_impulso` · CMD `uv run python -m herramientas.revision_impulso` · Revisión de Claude de LAB-2 y LAB-3 (PR #19) sobre las salidas de diseño.
+- MOD `herramientas.revision_mensual` · CMD `uv run python -m herramientas.revision_mensual` · Revisión mensual del cerebro: junta en una página el estado de las vigilancias en vivo, las decisiones vigentes y los avisos de salud.
+- MOD `herramientas.rutina` · CMD `uv run python -m herramientas.rutina` · Audita el registro, actualiza las decisiones del cerebro y el panel sin abrir el navegador. La red solo se usa con --tom.
+- MOD `herramientas.sembrar_cerebro` · CMD `uv run python -m herramientas.sembrar_cerebro` · Crea coordinacion/registro_hipotesis.json con los experimentos ya cerrados. Uso único: uv run python -m herramientas.sembrar_cerebro Las cifras vienen de los do…
+- MOD `herramientas.vigilar_lab14` · CMD `uv run python -m herramientas.vigilar_lab14` · Vigilancia en vivo (simulada) de LAB-14: mercado de EE. UU. + tendencia lenta, con ETF como sustitutos de los 65 mercados.
+- MOD `herramientas.vigilar_reportes` · CMD `uv run python -m herramientas.vigilar_reportes` · LAB-28: vigila en vivo la regla de LAB-27 con reportes publicados desde el inicio de la vigilancia. Guarda los eventos en salidas/reportes_vivo.jsonl (sin versi…
+- MOD `herramientas.vigilar_tom` · CMD `uv run python -m herramientas.vigilar_tom` · Vigilancia en vivo (simulada) del cambio de mes TOM_-4_+3 en 8 ETF de acciones.
+
+## Hipótesis registradas
+
+- HIP `G01-v1` [velas] Rechazo de nivel en velas de 15 min (SPY) · p 0.001, pasa · decisión descartar · `investigacion/G01_v1_resultados.md`
+- HIP `G01-v2` [velas] G01 sin la vela de 9:30, 10 ETF · p 0.65, no pasa · decisión descartar · `investigacion/G01_v2_resultados.md`
+- HIP `LAB-1` [reversión] 24 reversiones diarias con filtros de régimen · p 0.99, no pasa · decisión descartar · `investigacion/Laboratorio_resultados.md`
+- HIP `LAB-2/3` [momentum intradía] 36 variantes intradía de momentum y rupturas (Codex) · p 0.86, no pasa · decisión descartar · `coordinacion/Impulso_revision.md`
+- HIP `LAB-4` [baja frecuencia] Rotación, tendencia y calendario · p 0.67, no pasa · decisión descartar · `investigacion/LAB4_resultados.md`
+- HIP `LAB-5-TOM` [calendario] Cambio de mes del mercado de EE. UU. con historia larga · p 0.0005, pasa · decisión descartar · `investigacion/LAB5.md`
+- HIP `LAB-5-IND` [momentum transversal] Momentum de 10 industrias con historia larga · p 0.005, pasa · decisión descartar · `investigacion/LAB5.md`
+- HIP `LAB-6-TOM` [calendario] Ventana ancha −4/+3 del cambio de mes (elegida tras LAB-5) · p 0.046, pasa · decisión descartar · `investigacion/LAB6.md`
+- HIP `LAB-7` [predicción del mercado] Predicción mensual del mercado con VIX, prima de varianza, tasas y crédito · p 0.206, no pasa · decisión descartar · `investigacion/LAB7_resultados.md`
+- HIP `LAB-8` [tendencia multiactivo] Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos) · p 0.0005, pasa · decisión descartar · `investigacion/LAB8_resultados.md`
+- HIP `LAB-9` [aprendizaje automático] Aprendizaje automático (ridge, boosting, bosque, ensamble) en 16 mercados · p 0.001, pasa · decisión descartar · `investigacion/LAB9_resultados.md`
+- HIP `LAB-10` [primas de riesgo] Cartera de primas de riesgo (acciones, plazo, carry, volatilidad) contra solo acciones · p 0.013, pasa · decisión descartar · `investigacion/LAB10_resultados.md`
+- HIP `LAB-11` [lectura de gráficos] Lector de mercado propio: CNN, LSTM y boosting leen el gráfico de 60 días y deciden sube o baja en 65 mercados · p 0.11, no pasa · decisión descartar · `investigacion/LAB11_resultados.md`
+- HIP `LAB-12` [lectura de gráficos] Réplica fuera de muestra (2010-2024) del mejor lector de LAB-11: GBM a 5 días, sin cambios · p 0.993, no pasa · decisión descartar · `investigacion/LAB12_resultados.md`
+- HIP `LAB-13` [tendencia] Fábrica de tendencias: 198 reglas (momentum, cruces, rupturas) en 65 mercados diarios contra el mercado · p 0.563, no pasa · decisión descartar · `investigacion/LAB13_resultados.md`
+- HIP `LAB-14` [tendencia] Tendencia lenta de 65 mercados como complemento del mercado de EE. UU. · p 0.056, no pasa · decisión descartar · `investigacion/LAB14_resultados.md`
+- HIP `LAB-15` [reversion] Reversión de corto plazo: 108 reglas en 65 mercados diarios · p 0.953, no pasa · decisión descartar · `investigacion/LAB15_resultados.md`
+- HIP `LAB-16` [riesgo_bajo] Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados · p 0.599, no pasa · decisión descartar · `investigacion/LAB16_resultados.md`
+- HIP `LAB-17` [volatilidad] Mercado de EE. UU. gestionado por volatilidad (3 variantes) · p 0.6, no pasa · decisión descartar · `investigacion/LAB17_resultados.md`
+- HIP `LAB-18` [agente] Cuenta del agente: tamaño por riesgo + tendencia (3 variantes) · p 0.207, no pasa · decisión descartar · `investigacion/LAB18_resultados.md`
+- HIP `LAB-19` [volatilidad] Estructura del VIX (VIX/VIX3M) para los próximos días (3 variantes) · p 0.671, no pasa · decisión descartar · `investigacion/LAB19_resultados.md`
+- HIP `LAB-21` [combinacion_riesgo] Promedio simple del simulador y la logística para P(caída > 5 % a un mes) · p 0.836, no pasa · decisión descartar · `investigacion/LAB21_resultados.md`
+- HIP `LAB-22` [credito_riesgo] Diferencial de crédito Baa-Aaa añadido a la volatilidad para P(caída > 5 % a un mes) · p 0.44, no pasa · decisión descartar · `investigacion/LAB22_resultados.md`
+- HIP `LAB-23` [ejecucion] Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente · p 0.0302, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB23_resultados.md`
+- HIP `LAB-24` [eventos] Ensanchar el rango de acciones individuales en las ventanas con reporte de resultados · p 0.249, no pasa · decisión descartar · `investigacion/LAB24_resultados.md`
+- HIP `LAB-25` [volatilidad] Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios · p 0.0003, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB25_resultados.md`
+- HIP `LAB-26` [intradia] Impulso intradía: el signo de la noche y la primera media hora predice la última media hora de SPY · p 0.967, no pasa · decisión descartar · `investigacion/LAB26_resultados.md`
+- HIP `LAB-27` [eventos] Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 % · p 0.104, no pasa · decisión descartar · `investigacion/LAB27_resultados.md`
+- HIP `LAB-28` [eventos] Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09 · sin resultado · decisión seguir investigando · `coordinacion/Reportes_vivo.md`
+- HIP `LAB-29` [volatilidad] Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada · p 0.349, no pasa · decisión descartar · `investigacion/LAB29_resultados.md`
+- HIP `LAB-30` [volatilidad] Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones · p 0, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB30_resultados.md`
