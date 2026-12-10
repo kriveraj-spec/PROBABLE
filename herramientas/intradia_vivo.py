@@ -21,6 +21,7 @@ from herramientas import activos, descargar_cripto
 from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
 from herramientas.lab25 import realizada
+from herramientas.lab30 import ETF, mezcla
 from probable import intradia, monitor, stooq
 from probable import pronostico as pn
 from probable.lab7 import fred
@@ -50,6 +51,8 @@ def calibracion() -> dict[str, dict]:
         prf = intradia.perfil(s)
         if a in VOL_PROPIA and a not in CRIPTO:  # LAB-25: volatilidad realizada con las barras de 15 minutos
             sig = realizada(s)[1] / 100
+        elif a in ETF:  # LAB-30: mitad VIX, mitad volatilidad realizada
+            sig = mezcla(vix, realizada(s)[1]) / 100
         else:
             diarios = stooq.leer(a)["cierre"] if a in pdx.ACTIVOS else activos.cierres(a)
             sig = intradia.sigma_diaria(a, diarios, vix, VOL_PROPIA)
@@ -101,6 +104,10 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
             # LAB-25 (adoptado): varianza realizada. En vivo arranca con 5 días en vez de 20 para no esperar un mes;
             # ese arranque no se validó aparte: la escala aprendida y la confianza lo vigilan.
             sigma = (realizada(s, minimo=5)[1] / 100).shift(1)
+        elif a in ETF:  # LAB-30 (adoptado): mitad VIX, mitad realizada; solo VIX hasta tener 5 días de realizada
+            v = vix.reindex(cierre_dia.index).ffill()
+            rv = realizada(s, minimo=5)[1].reindex(cierre_dia.index)
+            sigma = (mezcla(v, rv).reindex(cierre_dia.index).fillna(v) / 100).shift(1)
         else:
             sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
         por_inicio = {str(x.inicio): i for i, x in s.iterrows()}

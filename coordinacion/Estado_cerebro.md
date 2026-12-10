@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 29 hipótesis (496 variantes en diseño) y 27 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 30 hipótesis (497 variantes en diseño) y 27 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -194,3 +194,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa varianza realizada diaria de barras de 15 minutos de 16 activos, con frecuencia diaria.
 En diseño no la superó: p = 0.349 (umbral 0.05), exceso medio +0.007 %, 1 variante(s). Winkler A 0,06761, B 0,06755 (−0,1 %); 9 de 16 activos mejoran; cobertura 89,1 % frente a 89,0 %.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB29_resultados.md`.
+
+### LAB-30: Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones
+
+Usa VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF, con frecuencia diaria.
+En diseño la superó: p = 0 (umbral 0.05), exceso medio +0.091 %, 1 variante(s). Winkler A (VIX) 0,05317, B (mezcla) 0,05226 (−1,7 %); 7 de 8 ETF mejoran; cobertura 88,5 % frente a 88,4 %, más pareja entre ETF.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB30_resultados.md`.

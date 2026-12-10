@@ -1133,5 +1133,28 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-30",
+    "descripcion": "Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones",
+    "familia": "volatilidad",
+    "informacion": "VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-30",
+    "documento": "investigacion/LAB30_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0,
+        "exceso": 0.000915,
+        "variantes": 1,
+        "potencia": 0.9,
+        "nota": "Winkler A (VIX) 0,05317, B (mezcla) 0,05226 (−1,7 %); 7 de 8 ETF mejoran; cobertura 88,5 % frente a 88,4 %, más pareja entre ETF",
+        "umbral": 0.05,
+        "t": [
+          4.0
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

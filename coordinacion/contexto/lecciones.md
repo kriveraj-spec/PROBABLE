@@ -26,3 +26,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L21 | El impulso intradía de media hora no predice en 2022–2024 (acierto 50 %, neto −2,4 pb/día) | LAB-26 |
 | L22 | La deriva tras reportes en 59 empresas grandes es pequeña y no significativa (+0,43 % en 20 días, p 0,10) | LAB-27 |
 | L23 | El HAR no mejora a la media exponencial de la RV de 15 minutos (p 0,35) | LAB-29 |
+| L24 | Mezclar VIX y volatilidad realizada mejora el rango de los ETF de acciones 1,7 % (p < 0,001) | LAB-30 |
