@@ -1,0 +1,7 @@
+# Aprendizaje de tres resultados económicos a dos horas
+
+Experimento del cerebro en el laboratorio. Antes de cada turno se emiten tres probabilidades excluyentes: compra con retorno neto positivo, corto con retorno neto positivo, o ninguno de los dos cubre costos. Se conservan horizonte, retraso y flujos del PR 84. La estimación se emite también en los turnos que el selector dejaba pasar.
+
+Cuatro estimadores de frecuencias por activo usan (1) todo el historial, (2) el turno, (3) el signo del impulso de las dos velas y (4) el riesgo previo a dos horas en tres bandas, con fronteras en 0,2 % y 0,5 %. Cada distribución comienza con un pseudoconteo en cada clase. La mezcla empieza con pesos iguales. Al vencer un pronóstico, cada peso se multiplica por la probabilidad que ese estimador asignó al resultado observado. El 1 % del peso total se redistribuye por igual entre los cuatro después de cada actualización para que un estimador pueda recuperarse. Los conteos usan solo resultados ya conocidos. El estado y los resultados se reconstruyen cronológicamente.
+
+Entrenamiento inicial desde 2016, evaluación predecir-y-después-aprender en 2018–2021. Comparar el Brier multiclase (suma de tres errores cuadrados por turno) y la pérdida logarítmica contra el estimador de todo el historial actualizado en los mismos instantes. Desglosar por año y distinguir la previsión de que algún lado cubra costos de la dirección condicionada a que alguno los cubra. Este experimento mide probabilidades; no establece una regla de inversión.
