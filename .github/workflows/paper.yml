@@ -1,0 +1,78 @@
+# Cuenta paper de Alpaca en la nube: sigue operando aunque la laptop esté apagada (pedido de Rivera, 10 dic 2026).
+# Solo cuenta PAPER (dinero simulado): el código se niega si la clave no empieza con PK.
+# Se activa cuando Rivera guarda ALPACA_API_KEY y ALPACA_SECRET_KEY (las de paper) como secretos del repositorio;
+# sin ellos cada corrida termina en segundos sin hacer nada. El estado (libros y operaciones) vive en la rama
+# `estado-paper`; desde que esa rama existe, la laptop deja de mandar órdenes para no duplicarlas.
+# Para detenerlo: desactivar este workflow en la pestaña Actions, o borrar los secretos.
+name: Cuenta paper
+
+on:
+  schedule:
+    - cron: "5,35 13-20 * * 1-5"  # horas: cada 30 minutos (UTC; cubre el horario de verano de Nueva York)
+    - cron: "30 21 * * 1-5"       # 1 día y largo plazo: después del cierre
+  workflow_dispatch:
+    inputs:
+      que:
+        description: "intradia o diaria"
+        default: "intradia"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cuenta-paper
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Hay claves paper
+        id: claves
+        run: |
+          if [ -z "$ALPACA_API_KEY" ] || [ -z "$ALPACA_SECRET_KEY" ]; then
+            echo "Sin secretos de Alpaca: no se hace nada."; echo "hay=no" >> "$GITHUB_OUTPUT"
+          else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v5
+        if: steps.claves.outputs.hay == 'si'
+      - uses: astral-sh/setup-uv@v7
+        if: steps.claves.outputs.hay == 'si'
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch, que aquí no se usa)
+        if: steps.claves.outputs.hay == 'si'
+        run: uv sync --locked --no-install-package torch
+      - name: Traer el estado
+        if: steps.claves.outputs.hay == 'si'
+        run: |
+          mkdir -p salidas
+          if git fetch -q origin estado-paper; then
+            git archive FETCH_HEAD | tar -x -C .
+          fi
+      - name: Operar
+        if: steps.claves.outputs.hay == 'si'
+        env:
+          EVENTO: ${{ github.event.schedule }}
+          QUE: ${{ inputs.que }}
+        run: |
+          if [ "$EVENTO" = "30 21 * * 1-5" ] || [ "$QUE" = "diaria" ]; then
+            uv run --locked --no-sync python -m herramientas.cuenta_paper --enviar
+          else
+            uv run --locked --no-sync python -m herramientas.paper_intradia --enviar
+          fi
+      - name: Guardar el estado en la rama estado-paper
+        if: always() && steps.claves.outputs.hay == 'si'
+        run: |
+          mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
+          cp salidas/paper_*.json* "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+          cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
+          cd "$RUNNER_TEMP/estado"
+          git init -q -b estado-paper
+          git add -A
+          git -c user.name=probable-paper -c user.email=probable-paper@users.noreply.github.com commit -q -m "Estado de la cuenta paper" || exit 0
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" estado-paper

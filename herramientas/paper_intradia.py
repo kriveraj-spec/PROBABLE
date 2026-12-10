@@ -5,9 +5,9 @@ símbolos, topes). Cada estrategia tiene un libro virtual de `CAPITAL` USD, solo
 operación por día, y todo se cierra antes de las 15:50 de Nueva York. Las señales usan barras de 15
 minutos IEX en vivo (las SIP gratuitas llegan con 15 minutos de retraso) y solo del día en curso.
 
-Corre en bucle durante la sesión (`--bucle`, lo lanza la tarea programada PROBABLE_intradia a las 9:20)
-o una vez por llamada. Cada operación guarda su precio real de ejecución; `informe()` estima, por
-estrategia, aciertos, ganancia media en puntos básicos y su intervalo, contra la de azar.
+En la nube (GitHub Actions, `.github/workflows/paper.yml`) corre una vez cada 30 minutos, por eso las
+ventanas de entrada duran al menos 30 minutos. En la laptop puede correr en bucle (`--bucle`).
+Cada operación guarda su precio real de ejecución; `informe()` estima, por estrategia, aciertos, ganancia media en puntos básicos y su intervalo, contra la de azar.
 
 Uso: uv run python -m herramientas.paper_intradia [--bucle] [--enviar]"""
 
@@ -66,9 +66,9 @@ def _azar(b, prev, ahora):
 
 # nombre: (símbolo, condición, hora mínima de entrada, hora máxima de entrada, minutos que se mantiene)
 ESTRATEGIAS = {
-    "dia_completo": ("SPY", _siempre, "10:00", "10:30", 345),  # deriva intradía: 10:00 a 15:45
-    "ultima_hora": ("SPY", _siempre, "15:00", "15:15", 45),
-    "salto_alto_mediodia": ("SPY", _salto_alto, "11:00", "11:30", 120),  # el «patrón» de LAB-34, ahora en vivo
+    "dia_completo": ("SPY", _siempre, "10:00", "10:45", 345),  # deriva intradía: 10:00 a 15:45
+    "ultima_hora": ("SPY", _siempre, "15:00", "15:35", 45),
+    "salto_alto_mediodia": ("SPY", _salto_alto, "11:00", "11:45", 120),  # el «patrón» de LAB-34, ahora en vivo
     "rebote_15m": ("SPY", _caida_15m, "10:00", "14:30", 60),
     "rebote_dia_rojo": ("QQQ", _dia_rojo, "13:00", "14:30", 60),
     "azar_horas": ("SPY", _azar, "10:00", "14:30", 60),
@@ -207,6 +207,9 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv if argv is not None else sys.argv[1:])
     if cp.PARAR.exists():
         print(f"Detenido: existe {cp.PARAR}")
+        return
+    if args.enviar and cp.nube_activa():
+        print("La cuenta paper la opera la nube (rama estado-paper): la laptop no manda órdenes.")
         return
     cli = cp.cliente_paper()
     while True:
