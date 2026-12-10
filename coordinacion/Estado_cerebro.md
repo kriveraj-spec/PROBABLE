@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 33 hipótesis (500 variantes en diseño) y 29 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 34 hipótesis (9754 variantes en diseño) y 30 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -222,5 +222,5 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-34: Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)
 
 Usa barras de 15 minutos de 16 activos y VIX diario, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB34_resultados.md`.
+En diseño no la superó: p = 0.955 (umbral 0.05), exceso medio +0.001 %, 9254 variante(s). 9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955).
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB34_resultados.md`.

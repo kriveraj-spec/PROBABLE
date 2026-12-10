@@ -30,3 +30,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L25 | En cripto (Alpaca) la realizada de 15 minutos es peor que la media diaria (p 0,90) | LAB-31 |
 | L26 | A 5 sesiones la mezcla mejora el puntaje (p 0,0003) pero no se adopta: cobertura 86,999 % < 87 % pre-registrado | LAB-32 |
 | L27 | Recalibrar con los últimos 750 z empata con la calibración fija (p 0,37) | LAB-33 |
+| L28 | La búsqueda autónoma de 9.254 reglas intradía no encuentra ventaja (Reality Check p 0,158; 0/10 en prueba); lo que persiste es lo que pierde | LAB-34 |

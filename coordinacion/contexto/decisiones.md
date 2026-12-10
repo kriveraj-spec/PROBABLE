@@ -9,12 +9,12 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Predicción: Ninguna señal propia tiene predicción validada.
 - Decisión simulada: no operar
 - Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
-- Horizonte: todas las hipótesis. Cobertura: 34 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+- Horizonte: todas las hipótesis. Cobertura: 35 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 34; variantes probadas 500.
+- Contexto: hipótesis registradas 35; variantes probadas 9754.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
@@ -576,4 +576,20 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Probabilidad prudente de ventaja real tras costos: 2.2 % (previa escéptica 5 %).
 - Incertidumbre: fases completadas 1.
 - Contexto: familia calibracion; información cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario; frecuencia diaria (horizonte de 5 sesiones).
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-34: Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 1.30
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00001 por periodo (p = 0.955)
+- Horizonte: intradía. Cobertura: barras de 15 minutos de 16 activos y VIX diario. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.955 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.7 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia busqueda_autonoma; información barras de 15 minutos de 16 activos y VIX diario; frecuencia intradía.
 - Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
