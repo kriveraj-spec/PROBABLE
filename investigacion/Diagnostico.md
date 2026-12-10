@@ -40,6 +40,7 @@ El rango a 5 sesiones promete 90 % y en 2022–2024 cubrió 87 % (LAB-32, LAB-33
 ## Ciclo de propuestas (proponer, aplicar y, si falla, la siguiente)
 
 1. **LAB-35:** que el rango aprenda de cada acierto y cada fallo (inferencia conforme adaptativa, ACI) en vez de la escala acumulada.
-2. Si no pasa: ACI con la mezcla VIX + volatilidad propia a 5 sesiones (une LAB-32 y LAB-35).
+   - **Resultado:** no pasa (p 0,81). La escala aprendida vigente ya cubre 89,2 %.
+2. **LAB-36:** la mezcla VIX + volatilidad propia en el pronóstico diario de los 8 ETF, junto con la escala aprendida, como funcionaría en vivo.
 3. Si no pasa: tamaño de posición por riesgo con el rango mejorado, medido como caída máxima de la cuenta simulada (no dirección).
 4. La dirección solo se sigue midiendo en vivo (LAB-28 y los diarios), sin más búsquedas en datos viejos.
