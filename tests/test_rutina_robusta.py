@@ -41,11 +41,11 @@ def test_un_paso_que_falla_no_detiene_la_rutina(monkeypatch, tmp_path):
     monkeypatch.setattr(rutina.panel, "generar", lambda r: "<html></html>")
     monkeypatch.setattr(rutina.panel, "SALIDA", tmp_path / "panel.html")
     monkeypatch.setattr(rutina, "FALLOS", tmp_path / "fallos.log")
-    monkeypatch.setattr(rutina.importlib, "import_module", lambda n: type("M", (), {"main": staticmethod(lambda: None),
+    monkeypatch.setattr(rutina.importlib, "import_module", lambda n: type("M", (), {"main": staticmethod(lambda *a: hechos.append("cuenta_paper") if a else None),
                                                                                           "todas": staticmethod(lambda: hechos.append("fichas"))}))
     fallos = rutina.ejecutar(tom=True)
     assert hechos == ["vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "intradia_vivo",
-                      "vigilar_reportes", "fichas", "revision_mensual"]
+                      "vigilar_reportes", "fichas", "cuenta_paper", "revision_mensual"]
     assert len(fallos) == 1 and "vigilar_tom" in fallos[0]
     assert "descarga vacía" in (tmp_path / "fallos.log").read_text(encoding="utf-8")
     assert (tmp_path / "panel.html").exists()

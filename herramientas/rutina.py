@@ -33,6 +33,8 @@ def ejecutar(base=None, tom=False) -> list[str]:
         for nombre in ("vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "intradia_vivo", "vigilar_reportes"):
             _paso(nombre, _modulo(nombre), fallos)
         _paso("fichas", lambda: importlib.import_module("herramientas.analizar").todas(), fallos)
+        # Órdenes de práctica en la cuenta paper de Alpaca (autorizadas por Rivera el 2026-12-10).
+        _paso("cuenta_paper", lambda: importlib.import_module("herramientas.cuenta_paper").main(["--enviar"]), fallos)
 
     def decidir():
         try:
