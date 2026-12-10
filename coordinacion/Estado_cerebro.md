@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 35 hipótesis (9755 variantes en diseño) y 31 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 36 hipótesis (9756 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -230,3 +230,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
 En diseño no la superó: p = 0.805 (umbral 0.05), exceso medio -0.032 %, 1 variante(s). Winkler A (escala aprendida) 0,11289, B (ACI) 0,11321; cobertura 89,2 % frente a 89,1 %. La escala aprendida ya corrige la falta de cobertura (sin ella, 87,6 % en LAB-33).
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB35_resultados.md`.
+
+### LAB-36: Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo
+
+Usa barras de 15 minutos SIP y VIX diario de 8 ETF de acciones, con frecuencia diaria (horizonte de 5 sesiones).
+En diseño no la superó: p = 0.183 (umbral 0.05), exceso medio +0.043 %, 1 variante(s). Con la escala aprendida en ambos: Winkler A 0,11750, B 0,11707 (−0,4 %), cobertura 89,7 % los dos. La corrección absorbe casi toda la ventaja de la mezcla (−1,9 % sin ella, LAB-32).
+Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB36_resultados.md`.

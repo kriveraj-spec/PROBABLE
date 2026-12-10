@@ -107,6 +107,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab33` · CMD `uv run python -m herramientas.lab33` · LAB-33: cuantiles de z móviles (últimos 750 cerrados) frente a fijos en el pronóstico diario (protocolo en investigacion/LAB33.md).
 - MOD `herramientas.lab34` · CMD `uv run python -m herramientas.lab34` · LAB-34: búsqueda autónoma de reglas intradía que aprende de sus errores, con control de suerte (protocolo en investigacion/LAB34.md).
 - MOD `herramientas.lab35` · CMD `uv run python -m herramientas.lab35` · LAB-35: rango con inferencia conforme adaptativa (ACI) frente a la escala aprendida vigente (protocolo en investigacion/LAB35.md).
+- MOD `herramientas.lab36` · CMD `uv run python -m herramientas.lab36` · LAB-36: mezcla VIX + realizada frente a solo el VIX, ambos con la escala aprendida como en vivo (protocolo en investigacion/LAB36.md).
 - MOD `herramientas.lab4` · CMD `uv run python -m herramientas.lab4` · LAB-4 en el periodo de diseño (investigacion/LAB4.md).
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
@@ -164,3 +165,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-33` [calibracion] Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones) · p 0.366, no pasa · decisión descartar · `investigacion/LAB33_resultados.md`
 - HIP `LAB-34` [busqueda_autonoma] Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez) · p 0.955, no pasa · decisión descartar · `investigacion/LAB34_resultados.md`
 - HIP `LAB-35` [calibracion] Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones) · p 0.805, no pasa · decisión descartar · `investigacion/LAB35_resultados.md`
+- HIP `LAB-36` [volatilidad] Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo · p 0.183, no pasa · decisión descartar · `investigacion/LAB36_resultados.md`
