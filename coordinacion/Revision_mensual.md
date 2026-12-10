@@ -2,7 +2,7 @@
 
 Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba final sigue sellada.
 
-- Veredicto: **sin ventaja demostrada**. Hipótesis: 30 (20 descartada_diseno, 7 descartada_validacion, 2 pendiente_validacion, 1 preregistrada). Variantes probadas: 496.
+- Veredicto: **sin ventaja demostrada**. Hipótesis: 31 (20 descartada_diseno, 7 descartada_validacion, 3 pendiente_validacion, 1 preregistrada). Variantes probadas: 497.
 
 ## Decisiones vigentes
 
@@ -11,6 +11,7 @@ Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba fin
 - **LAB-23: Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente:** candidata: siguiente fase pre-registrada.
 - **LAB-25: Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios:** candidata: siguiente fase pre-registrada.
 - **LAB-28: Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09:** seguir investigando.
+- **LAB-30: Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones:** candidata: siguiente fase pre-registrada.
 
 ## Vigilancias en vivo
 

@@ -7,6 +7,7 @@ Escribe salidas/fichas/<activo>.md y su gráfico .png (sin versionar)."""
 
 from __future__ import annotations
 
+import functools
 import sys
 from datetime import UTC, datetime, timedelta
 
@@ -17,6 +18,7 @@ from herramientas import activos
 from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
 from herramientas.lab25 import realizada
+from herramientas.lab30 import ETF, PESO
 from probable import intradia, monitor, stooq
 from probable import pronostico as pn
 
@@ -173,6 +175,16 @@ def grafico(simbolo: str, cierres: pd.Series, filas: list[dict], destino) -> Non
     plt.close(fig)
 
 
+@functools.cache
+def vix_hoy() -> float | None:
+    """Último VIX publicado (FRED); None si no se puede leer, y entonces la ficha usa solo la realizada."""
+    try:
+        v = pdx.vix_vivo()
+        return float(v.iloc[-1]) if len(v) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _pct(x: float, signo: bool = False) -> str:
     return f"{100 * x:+.2f} %" if signo else f"{100 * x:.0f} %"
 
@@ -187,6 +199,10 @@ def ficha(simbolo: str, barras: pd.DataFrame, cot, z: dict) -> tuple[str, pd.Ser
         s = intradia.sesion(barras.assign(close=barras["close"].astype(float)))
         if s["fecha"].nunique() >= 2:
             sig = realizada(s.sort_values("inicio"), minimo=2)[1].iloc[-1]
+            if simbolo in ETF:  # LAB-30: mitad VIX, mitad realizada
+                v = vix_hoy()
+                if v is not None:
+                    sig = PESO * v + (1 - PESO) * sig
             vb = (sig / 100) ** 2 / 252 / 26
     filas = rangos(simbolo, vb, z, c)
     nivel, razones = confianza(simbolo, len(cierres), z)
