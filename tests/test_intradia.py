@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -35,6 +37,7 @@ def test_vivo_pronostica_califica_y_no_duplica():
     i = barras.index[(barras["symbol"] == "SPY") & (pd.to_datetime(barras["timestamp"]).dt.tz_convert("America/New_York").astype(str) == p["inicio"])][0]
     assert np.isclose(p["resultado"]["r"], barras.at[i + 8, "close"] / p["cierre"] - 1)
     assert len(iv.actualizar(d, barras, vix, cal)) == len(d)
+    json.dumps(d)  # el diario se guarda en JSON: sin tipos de numpy (falló en vivo el 2026-12-10)
 
 
 def test_solo_entra_si_la_ventaja_supera_el_costo():
