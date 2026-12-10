@@ -47,6 +47,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-28 | Deriva tras reportes evaluada solo con reportes futuros | En curso: vigilancia diaria; se evalúa con 300 eventos o el 2028-12-31 | [vivo](Reportes_vivo.md) |
 | LAB-29 | Volatilidad HAR (día, semana, mes) frente a la media exponencial de la RV de 15 minutos | No pasa (p 0,35): empate, −0,1 % de puntaje | [resultados](../investigacion/LAB29_resultados.md) |
 | LAB-30 | Mezcla 50/50 del VIX y la volatilidad realizada en 8 ETF de acciones | Pasa (p < 0,001): rango a 1 día 1,7 % mejor, 7 de 8 ETF, cobertura más pareja (84–92 % frente a 81–95 %). Adoptada en el diario a 2 horas y la ficha | [resultados](../investigacion/LAB30_resultados.md) |
+| LAB-31 | Volatilidad realizada de 15 minutos en BTC/USD y ETH/USD | No pasa (p 0,90): es peor (+2,3 % de puntaje) en ambos y también a 2 horas; probable ruido de microestructura de una sola plaza | [resultados](../investigacion/LAB31_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -83,6 +84,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 33. Ni el evento con información nueva (reporte de resultados) da una señal de entrada fiable en empresas grandes: la deriva va en la dirección esperada pero es pequeña y no significativa. Elegir a posteriori el lado que funcionó (ventas tras caídas) sería sobreajuste.
 34. Con la RV de 15 minutos, la escala de riesgo está cerca de su techo: el HAR no mejora a la media exponencial (LAB-29). Las pruebas de dirección a 1 día con 3 años de prueba no tienen potencia para efectos de unos pocos pb (el revisor bloqueó «mantener solo de noche»); la dirección corta solo se podrá juzgar acumulando datos en vivo.
 35. Combinar información distinta gana donde refinar la misma no gana: el VIX (hacia adelante, del mercado) más la realizada (hacia atrás, del propio activo) mejora 1,7 % (LAB-30), mientras que el HAR sobre la misma realizada empató (LAB-29).
+36. Lo que sirve en un mercado no se traslada solo: la realizada de 15 minutos mejora acciones (LAB-25) pero empeora la cripto de Alpaca (LAB-31), quizá por el ruido de una sola plaza poco líquida. Cada adopción se prueba por mercado.
 22. Toda decisión del cerebro separa la predicción, la decisión simulada y el resultado económico, con horizonte, cobertura, versión, motivo de abstención y próxima revisión ([evaluación de la guía de Codex](Evaluacion_guia_LAB12.md)).
 21. El régimen de mercado (volatilidad, tendencia y curva) y los meses análogos no anticipan la dirección del mes siguiente (1970–2024, R² fuera de muestra negativo), pero sí su riesgo: tras un mes de tensión, la probabilidad de una caída de más de 5 % es de 16,5 %, frente a 2,3 % tras un mes de calma ([contexto](contexto/LEEME.md)). El contexto sirve para dimensionar, no para apostar.
 

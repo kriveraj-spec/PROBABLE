@@ -1165,6 +1165,19 @@
     "frecuencia": "diaria",
     "etiqueta": "LAB-31",
     "documento": "investigacion/LAB31_resultados.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.9,
+        "exceso": -0.002977,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A 0,13212, B 0,13510 (+2,3 %, peor); peor en BTC y ETH, también a 2 horas; cobertura 89,0 % en ambos",
+        "umbral": 0.05,
+        "t": [
+          -1.3
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]

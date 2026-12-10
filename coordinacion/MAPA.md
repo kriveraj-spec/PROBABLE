@@ -155,4 +155,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-28` [eventos] Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09 · sin resultado · decisión seguir investigando · `coordinacion/Reportes_vivo.md`
 - HIP `LAB-29` [volatilidad] Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada · p 0.349, no pasa · decisión descartar · `investigacion/LAB29_resultados.md`
 - HIP `LAB-30` [volatilidad] Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones · p 0, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB30_resultados.md`
-- HIP `LAB-31` [volatilidad] Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD · sin resultado · decisión seguir investigando · `investigacion/LAB31_resultados.md`
+- HIP `LAB-31` [volatilidad] Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD · p 0.9, no pasa · decisión descartar · `investigacion/LAB31_resultados.md`
