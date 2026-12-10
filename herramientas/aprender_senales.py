@@ -1,11 +1,13 @@
 """Reproduce el aprendizaje de cada señal del selector y mide errores y oportunidades omitidas."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from herramientas import memoria_probabilistica
 from herramientas.buscar_reglas_2h import REGLAS, buscar
 from herramientas.direccion_dos_horas import preparar
 from herramientas.entrenar_entradas import leer_bloques
@@ -77,20 +79,32 @@ def main():
     parser.add_argument("--salidas", type=Path, default=Path("salidas/memoria_senales"))
     args = parser.parse_args()
     args.salidas.mkdir(parents=True, exist_ok=True)
-    tablas, totales = [], []
+    tablas, totales, pronosticos, puntajes = [], [], [], []
+    estados = {}
     with abrir(args.salidas / "experiencias.sqlite") as db:
         vistos = set()
         for simbolo, b in leer_bloques(args.parquet):
             if simbolo in vistos:
                 raise ValueError(f"Histórico duplicado para {simbolo}")
             vistos.add(simbolo)
-            d, _ = buscar(preparar(muestras(b).assign(activo=simbolo)))
+            panel = preparar(muestras(b).assign(activo=simbolo))
+            d, _ = buscar(panel)
+            pron, estados[simbolo] = memoria_probabilistica.reproducir(panel)
+            pronosticos.append(pron)
+            puntajes.append(memoria_probabilistica.puntajes(pron).assign(activo=simbolo))
             m = reproducir(d, db)
             tablas.append(m)
             totales.append({"activo": simbolo, **resumen(m)})
     if not tablas:
         raise ValueError("Sin barras de diseño")
     pd.concat(tablas).to_csv(args.salidas / "decisiones.csv")
+    pd.concat(pronosticos).to_csv(args.salidas / "probabilidades.csv")
+    metricas = pd.concat(puntajes)
+    metricas.to_csv(args.salidas / "evaluacion_probabilidades.csv", index=False)
+    (args.salidas / "estado_probabilidades.json").write_text(
+        json.dumps(estados, indent=2), encoding="utf-8"
+    )
+    print(metricas[metricas.periodo == "total"].round(5).to_string(index=False))
     tabla = pd.DataFrame(totales)
     tabla.to_csv(args.salidas / "resumen.csv", index=False)
     print(tabla.round(4).to_string(index=False))
