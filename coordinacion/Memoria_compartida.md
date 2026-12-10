@@ -48,6 +48,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-29 | Volatilidad HAR (día, semana, mes) frente a la media exponencial de la RV de 15 minutos | No pasa (p 0,35): empate, −0,1 % de puntaje | [resultados](../investigacion/LAB29_resultados.md) |
 | LAB-30 | Mezcla 50/50 del VIX y la volatilidad realizada en 8 ETF de acciones | Pasa (p < 0,001): rango a 1 día 1,7 % mejor, 7 de 8 ETF, cobertura más pareja (84–92 % frente a 81–95 %). Adoptada en el diario a 2 horas y la ficha | [resultados](../investigacion/LAB30_resultados.md) |
 | LAB-31 | Volatilidad realizada de 15 minutos en BTC/USD y ETH/USD | No pasa (p 0,90): es peor (+2,3 % de puntaje) en ambos y también a 2 horas; probable ruido de microestructura de una sola plaza | [resultados](../investigacion/LAB31_resultados.md) |
+| LAB-32 | Mezcla VIX + realizada en el rango a 5 sesiones de 8 ETF | H1 pasa (p 0,0003, −1,9 % de puntaje) pero la cobertura quedó en 86,999 % < 87 % pre-registrado: no se adopta. Con solo el VIX la cobertura a 5 sesiones también se queda corta (86,7 %) | [resultados](../investigacion/LAB32_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -85,6 +86,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 34. Con la RV de 15 minutos, la escala de riesgo está cerca de su techo: el HAR no mejora a la media exponencial (LAB-29). Las pruebas de dirección a 1 día con 3 años de prueba no tienen potencia para efectos de unos pocos pb (el revisor bloqueó «mantener solo de noche»); la dirección corta solo se podrá juzgar acumulando datos en vivo.
 35. Combinar información distinta gana donde refinar la misma no gana: el VIX (hacia adelante, del mercado) más la realizada (hacia atrás, del propio activo) mejora 1,7 % (LAB-30), mientras que el HAR sobre la misma realizada empató (LAB-29).
 36. Lo que sirve en un mercado no se traslada solo: la realizada de 15 minutos mejora acciones (LAB-25) pero empeora la cripto de Alpaca (LAB-31), quizá por el ruido de una sola plaza poco líquida. Cada adopción se prueba por mercado.
+37. Las reglas de adopción se cumplen aunque falle por una milésima (LAB-32): cambiarlas tras ver el dato sería sobreajuste. El hallazgo útil es otro: el rango a 5 sesiones de los ETF cubre menos de lo prometido (86,7 %) en 2022–2024, con o sin mezcla.
 22. Toda decisión del cerebro separa la predicción, la decisión simulada y el resultado económico, con horizonte, cobertura, versión, motivo de abstención y próxima revisión ([evaluación de la guía de Codex](Evaluacion_guia_LAB12.md)).
 21. El régimen de mercado (volatilidad, tendencia y curva) y los meses análogos no anticipan la dirección del mes siguiente (1970–2024, R² fuera de muestra negativo), pero sí su riesgo: tras un mes de tensión, la probabilidad de una caída de más de 5 % es de 16,5 %, frente a 2,3 % tras un mes de calma ([contexto](contexto/LEEME.md)). El contexto sirve para dimensionar, no para apostar.
 

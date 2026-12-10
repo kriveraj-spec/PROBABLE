@@ -157,4 +157,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-29` [volatilidad] Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada · p 0.349, no pasa · decisión descartar · `investigacion/LAB29_resultados.md`
 - HIP `LAB-30` [volatilidad] Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones · p 0, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB30_resultados.md`
 - HIP `LAB-31` [volatilidad] Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD · p 0.9, no pasa · decisión descartar · `investigacion/LAB31_resultados.md`
-- HIP `LAB-32` [volatilidad] Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones · sin resultado · decisión seguir investigando · `investigacion/LAB32_resultados.md`
+- HIP `LAB-32` [volatilidad] Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones · p 0.0003, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB32_resultados.md`
