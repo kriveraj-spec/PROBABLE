@@ -51,6 +51,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | LAB-32 | Mezcla VIX + realizada en el rango a 5 sesiones de 8 ETF | H1 pasa (p 0,0003, −1,9 % de puntaje) pero la cobertura quedó en 86,999 % < 87 % pre-registrado: no se adopta. Con solo el VIX la cobertura a 5 sesiones también se queda corta (86,7 %) | [resultados](../investigacion/LAB32_resultados.md) |
 | LAB-33 | Cuantiles del rango con los últimos 750 z cerrados frente a calibración fija (10 activos, 5 sesiones) | No pasa (p 0,37): empate; arregla XLK pero empeora QQQ, DIA, XLF y XLV | [resultados](../investigacion/LAB33_resultados.md) |
 | LAB-34 | Búsqueda autónoma: 9.254 reglas intradía en 16 activos, 3 rondas de aprendizaje con validación | No pasa: Reality Check p 0,158; 0 de 10 elegidas pasan Holm en 2022–2024. Lo que persiste son las perdedoras (las que operan más) | [resultados](../investigacion/LAB34_resultados.md) |
+| LAB-35 | Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente | No pasa (p 0,81): empate. La escala aprendida ya lleva la cobertura a 5 sesiones a 89,2 % | [resultados](../investigacion/LAB35_resultados.md) |
 
 ## Lecciones acumuladas
 
@@ -91,6 +92,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 37. Las reglas de adopción se cumplen aunque falle por una milésima (LAB-32): cambiarlas tras ver el dato sería sobreajuste. El hallazgo útil es otro: el rango a 5 sesiones de los ETF cubre menos de lo prometido (86,7 %) en 2022–2024, con o sin mezcla.
 38. La falta de cobertura a 5 sesiones en 2022–2024 no se corrige recalibrando la forma (LAB-33 empata): lo que falló fue la escala en algunas semanas, no los cuantiles.
 39. Buscar a fuerza bruta entre miles de reglas intradía no crea ventaja (LAB-34): la mejor de 9.254 no supera a la suerte, y lo único que se repite entre periodos es qué pierde (operar seguido, vender en mercados alcistas). Una correlación positiva entre periodos puede venir solo de los perdedores: hay que mirar los deciles altos.
+40. Antes de atacar un problema, medirlo con el sistema tal como corre en vivo (LAB-35): la falta de cobertura a 5 sesiones ya la corregía la escala aprendida, que LAB-32 y LAB-33 no incluían.
 22. Toda decisión del cerebro separa la predicción, la decisión simulada y el resultado económico, con horizonte, cobertura, versión, motivo de abstención y próxima revisión ([evaluación de la guía de Codex](Evaluacion_guia_LAB12.md)).
 21. El régimen de mercado (volatilidad, tendencia y curva) y los meses análogos no anticipan la dirección del mes siguiente (1970–2024, R² fuera de muestra negativo), pero sí su riesgo: tras un mes de tensión, la probabilidad de una caída de más de 5 % es de 16,5 %, frente a 2,3 % tras un mes de calma ([contexto](contexto/LEEME.md)). El contexto sirve para dimensionar, no para apostar.
 

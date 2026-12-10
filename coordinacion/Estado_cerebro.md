@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 34 hipótesis (9754 variantes en diseño) y 30 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 35 hipótesis (9755 variantes en diseño) y 31 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -224,3 +224,9 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 Usa barras de 15 minutos de 16 activos y VIX diario, con frecuencia intradía.
 En diseño no la superó: p = 0.955 (umbral 0.05), exceso medio +0.001 %, 9254 variante(s). 9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955).
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB34_resultados.md`.
+
+### LAB-35: Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)
+
+Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
+En diseño no la superó: p = 0.805 (umbral 0.05), exceso medio -0.032 %, 1 variante(s). Winkler A (escala aprendida) 0,11289, B (ACI) 0,11321; cobertura 89,2 % frente a 89,1 %. La escala aprendida ya corrige la falta de cobertura (sin ella, 87,6 % en LAB-33).
+Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB35_resultados.md`.
