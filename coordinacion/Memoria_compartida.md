@@ -102,6 +102,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
     - **Activación:** cuando Rivera guarda los secretos ALPACA_API_KEY y ALPACA_SECRET_KEY de paper.
     - **Estado:** vive en la rama `estado-paper`.
     - **Traspaso:** desde que esa rama existe, la laptop no manda órdenes (`cuenta_paper.nube_activa`).
+    - **Activa desde el 10-dic-2026 17:15 Lima.** La rama `estado-paper` se creó con el estado de la laptop (libros, órdenes y 2 posiciones de horas que quedaron abiertas porque la laptop se detuvo a las 13:02 NY). Prueba manual intradía y rutina diaria corridas en la nube con éxito: las claves paper funcionan y se mandaron órdenes reales a la cuenta paper (cierre de esas 2 posiciones, en cola para la apertura, y el rebalanceo del día 2).
+    - **La nube es la principal.** En la laptop `PROBABLE_rutina` sigue útil (auditoría, panel) y su paso de cuenta paper se salta solo. `PROBABLE_intradia` ya no hace nada; para apagarla: `schtasks /Change /TN PROBABLE_intradia /DISABLE`. Ojo: si se borra la rama `estado-paper`, la laptop vuelve a mandar órdenes; los archivos `salidas/paper_*` de la laptop ya no se actualizan (el estado vigente está en `estado-paper`).
     - **Costo:** unos 600–750 minutos de Actions al mes, dentro de los 2.000 gratis de un repositorio privado.
     - **Horas:** `herramientas/paper_intradia.py` con 6 estrategias de horas (control `azar_horas`), que abren y cierran el mismo día. Corre con la tarea PROBABLE_intradia a las 9:20 y el informe queda en `coordinacion/Paper_intradia.md`.
     - **1 día:** 3 libros en `cuenta_paper` (`rebote_1d`, `impulso_1d` y el control `azar_1d`).
