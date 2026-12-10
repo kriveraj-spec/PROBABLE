@@ -25,11 +25,11 @@ def preparar(panel):
     return p
 
 
-def flujos(bruto):
+def flujos(bruto, costo=COSTO_POR_LADO, prestamo=PRESTAMO):
     """Beneficio por unidad de nominal de entrada, pagando el costo sobre cada ejecución."""
     cambio = 1 + bruto
-    largo = cambio * (1 - COSTO_POR_LADO) - (1 + COSTO_POR_LADO)
-    corto = (1 - COSTO_POR_LADO) - cambio * (1 + COSTO_POR_LADO) - PRESTAMO
+    largo = cambio * (1 - costo) - (1 + costo)
+    corto = (1 - costo) - cambio * (1 + costo) - prestamo
     return largo, corto
 
 
