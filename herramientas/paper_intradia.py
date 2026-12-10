@@ -33,6 +33,12 @@ CAPITAL = 5_000.0
 DIARIO = RAIZ / "salidas" / "paper_intradia.jsonl"  # una línea por operación (entrada y salida)
 RESUMEN = RAIZ / "coordinacion" / "Paper_intradia.md"
 CIERRE_FORZADO = hora(15, 50)
+# En la nube (GitHub Actions) se revisa cada 30 minutos y la última corrida con mercado abierto cae a las
+# 15:35 de Nueva York en invierno; además el cron de GitHub puede llegar tarde. Una posición que vence a
+# partir de las 15:40, o que sigue abierta desde las 15:00, se cierra con una orden «al cierre» (MOC,
+# TimeInForce.CLS) para que no quede abierta de noche. Alpaca acepta esas órdenes hasta las 15:50.
+LIMITE_FIABLE = hora(15, 40)
+DESDE_CIERRE = hora(15, 0)
 PAUSA = 120  # segundos entre revisiones en bucle
 
 
@@ -126,6 +132,23 @@ def cierre_previo(simbolos: list[str], hoy) -> dict[str, float]:
     return {s: float(c[s].dropna().iloc[-1]) for s in simbolos if s in c and c[s].notna().any()}
 
 
+def _al_cierre(vence: datetime, ahora: datetime) -> bool:
+    """¿Conviene dejar ya una orden al cierre? Solo antes de las 15:50 (luego Alpaca la rechaza)."""
+    return ahora.time() < CIERRE_FORZADO and (vence.time() >= LIMITE_FIABLE or ahora.time() >= DESDE_CIERRE)
+
+
+def _ejecutada(cli, orden_id: str, enviar: bool, intentos: int = 10) -> bool:
+    """Espera (hasta ~20 s) a que se llene la compra; sin la posición, Alpaca rechazaría la venta."""
+    if not enviar:
+        return True
+    for i in range(intentos):
+        if cli.get_order_by_id(orden_id).filled_avg_price:
+            return True
+        if i < intentos - 1:
+            time.sleep(2)
+    return False
+
+
 def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str]:
     """Una revisión: completa precios, cierra lo vencido y abre lo que toque. Devuelve lo que hizo.
     `barras` y `prev` se pueden pasar ya calculados (pruebas)."""
@@ -137,22 +160,28 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                     r = cli.get_order_by_id(o[pid])
                     o[clave] = float(r.filled_avg_price) if r.filled_avg_price else None
 
-    def mandar(simbolo, lado, cantidad, etiqueta):
+    def mandar(simbolo, lado, cantidad, etiqueta, al_cierre=False):
         if not enviar:
             return f"plan-{uuid.uuid4().hex[:6]}"
         from alpaca.trading.enums import OrderSide, TimeInForce
         from alpaca.trading.requests import MarketOrderRequest
-        r = cli.submit_order(MarketOrderRequest(symbol=simbolo, qty=cantidad, time_in_force=TimeInForce.DAY,
+        tif = TimeInForce.CLS if al_cierre else TimeInForce.DAY
+        r = cli.submit_order(MarketOrderRequest(symbol=simbolo, qty=cantidad, time_in_force=tif,
                                                 side=OrderSide.BUY if lado == "buy" else OrderSide.SELL,
                                                 client_order_id=f"probable-h-{etiqueta[:20]}-{uuid.uuid4().hex[:8]}"))
         return str(r.id)
 
-    for o in ops:  # salidas: al vencer o a la hora de cierre forzado
+    for o in ops:  # salidas: al vencer, a la hora de cierre forzado o con orden al cierre
         if "salida_id" in o:
             continue
-        if ahora >= datetime.fromisoformat(o["vence"]) or ahora.time() >= CIERRE_FORZADO or o["fecha"] != hoy:
+        vence = datetime.fromisoformat(o["vence"])
+        if ahora >= vence or ahora.time() >= CIERRE_FORZADO or o["fecha"] != hoy:
             o["salida_id"], o["salida_hora"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"]), ahora.isoformat()
             hechos.append(f"cierra {o['estrategia']} {o['simbolo']}")
+        elif _al_cierre(vence, ahora):
+            o["salida_id"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
+            o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
+            hechos.append(f"cierra al cierre {o['estrategia']} {o['simbolo']}")
     hechas = {o["estrategia"] for o in ops if o["fecha"] == hoy}
     pendientes = {n: e for n, e in ESTRATEGIAS.items() if n not in hechas and _h(e[2]) <= ahora.time() <= _h(e[3])}
     if pendientes and ahora.time() < CIERRE_FORZADO:
@@ -164,7 +193,7 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
             if b.empty or not cond(b, prev.get(s), ahora):
                 continue
             precio = float(b["close"].iloc[-1])
-            cantidad = cp.fraccion(CAPITAL / precio)
+            cantidad = float(int(CAPITAL / precio))  # acciones enteras: Alpaca no acepta fracciones al cierre
             if s not in cp.PERMITIDOS or cantidad * precio > cp.TOPE_ORDEN or cantidad <= 0:
                 continue
             vence = min(ahora + timedelta(minutes=minutos), datetime.combine(ahora.date(), CIERRE_FORZADO, NY))
@@ -172,6 +201,11 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                         "entrada_hora": ahora.isoformat(), "vence": vence.isoformat(),
                         "entrada_id": mandar(s, "buy", cantidad, n), "precio_entrada": None, "precio_salida": None})
             hechos.append(f"abre {n} {s} {cantidad}")
+            if _al_cierre(vence, ahora) and _ejecutada(cli, ops[-1]["entrada_id"], enviar):
+                o = ops[-1]  # no habrá otra corrida fiable antes del cierre: se deja ya la orden al cierre
+                o["salida_id"] = mandar(s, "sell", cantidad, n, al_cierre=True)
+                o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
+                hechos.append(f"cierra al cierre {n} {s}")
     if enviar:
         guardar(ops)
         RESUMEN.write_text(informe(ops), encoding="utf-8")
