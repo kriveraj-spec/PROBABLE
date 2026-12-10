@@ -32,7 +32,7 @@ from herramientas.lab4 import RAIZ
 
 ETF = ["SPY", "QQQ", "IWM", "DIA", "XLE", "XLF", "XLK", "XLV", "TLT", "GLD"]
 PERMITIDOS = set(ETF)
-CAPITAL_LIBRO = 9_000.0  # 10 libros: 90 % de una cuenta paper de 100.000 USD
+CAPITAL_LIBRO = 6_000.0  # 13 libros diarios (78 %) más 6 de horas de 5.000 USD que no se superponen del todo
 COSTO = 0.0002  # 2 pb por lado, para la contabilidad virtual
 TOPE_ORDEN = 30_000.0  # dólares por orden
 TOPE_EXPOSICION = 0.95  # fracción del patrimonio paper que puede quedar invertida (bruto)
@@ -110,6 +110,28 @@ def tendencia_viva(c: Contexto) -> dict[str, float]:
     return {a: 1 / len(ETF) for a in arriba}
 
 
+def _uno_dia(c: Contexto) -> pd.Series:
+    return (c.cierres.iloc[-1] / c.cierres.iloc[-2] - 1).dropna() if len(c.cierres) >= 2 else pd.Series(dtype=float)
+
+
+def rebote_1d(c: Contexto) -> dict[str, float]:
+    """Corto plazo (1 día): compra el ETF que más cayó hoy y lo cambia mañana."""
+    r = _uno_dia(c)
+    return {str(r.idxmin()): 1.0} if len(r) else {}
+
+
+def impulso_1d(c: Contexto) -> dict[str, float]:
+    """Corto plazo (1 día): compra el ETF que más subió hoy."""
+    r = _uno_dia(c)
+    return {str(r.idxmax()): 1.0} if len(r) else {}
+
+
+def azar_1d(c: Contexto) -> dict[str, float]:
+    """Control de suerte de 1 día: un ETF al azar cada día (semilla = la fecha)."""
+    rng = np.random.default_rng(int(c.hoy.strftime("%Y%m%d")))
+    return {str(rng.choice(ETF)): 1.0}
+
+
 def aleatorio(c: Contexto) -> dict[str, float]:
     """Control de suerte: 3 ETF al azar cada semana (semilla = la semana). Si una estrategia no le gana
     a esta, lo que gana es suerte."""
@@ -119,7 +141,8 @@ def aleatorio(c: Contexto) -> dict[str, float]:
 
 
 ESTRATEGIAS = {f.__name__: f for f in (mantener_spy, sesenta_cuarenta, igual_peso, vol_objetivo, cambio_de_mes,
-                                        agente, reportes, momento_vivo, tendencia_viva, aleatorio)}
+                                        agente, reportes, momento_vivo, tendencia_viva, aleatorio,
+                                        rebote_1d, impulso_1d, azar_1d)}
 
 
 def en_ventana_tom(dia: pd.Timestamp | None, sesiones: list[pd.Timestamp]) -> bool:
@@ -235,14 +258,15 @@ def resumen(libros: dict) -> str:
     base = libros.get("mantener_spy", {}).get("historia", [])
     v_spy = base[-1][1] if base else CAPITAL_LIBRO
     filas = [f"| {n} | {lb['historia'][-1][1]:,.2f} | {100 * (lb['historia'][-1][1] / CAPITAL_LIBRO - 1):+.2f} % | "
-             f"{100 * (lb['historia'][-1][1] - v_spy) / CAPITAL_LIBRO:+.2f} pp | {len(lb['historia'])} |"
+             f"{100 * (lb['historia'][-1][1] - v_spy) / CAPITAL_LIBRO:+.2f} pp | "
+             f"{100 * (lb['historia'][-1][1] / lb['historia'][-2][1] - 1) if len(lb['historia']) > 1 else 0:+.2f} % | {len(lb['historia'])} |"
              for n, lb in sorted(libros.items(), key=lambda x: -x[1]["historia"][-1][1])]
     return "\n".join(["# Cuenta paper: muchas maneras a la vez", "",
                       ("Generado por `herramientas/cuenta_paper.py`. Dinero simulado (cuenta paper de Alpaca). "
                       f"Cada libro arrancó con {CAPITAL_LIBRO:,.0f} USD virtuales."), "",
                       ("Nada de esto está validado: se juzga en vivo contra `mantener_spy` y contra `aleatorio` "
                       "(si una estrategia no le gana al azar, lo que gana es suerte)."), "",
-                      "| libro | valor USD | rendimiento | frente a SPY | días |", "|---|---:|---:|---:|---:|", *filas, ""])
+                      "| libro | valor USD | rendimiento | frente a SPY | último día | días |", "|---|---:|---:|---:|---:|---:|", *filas, ""])
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -264,7 +288,10 @@ def main(argv: list[str] | None = None) -> None:
     libros = rebalancear(libros, {n: f(c) for n, f in ESTRATEGIAS.items()}, precios, hoy)
     cuenta = cli.get_account()
     # Posiciones de otros símbolos (si Rivera opera a mano en la cuenta paper) no se tocan.
-    actual = {p.symbol: float(p.qty) for p in cli.get_all_positions() if p.symbol in PERMITIDOS}
+    from herramientas import paper_intradia  # lo intradía aún abierto no es de los libros diarios
+    intradia = paper_intradia.abiertas()
+    actual = {p.symbol: fraccion(float(p.qty) - intradia.get(p.symbol, 0.0))
+              for p in cli.get_all_positions() if p.symbol in PERMITIDOS}
     plan = ordenes(neto(libros), actual, precios, float(cuenta.equity))
     for o in plan:
         print(f"{o['lado']:4} {o['cantidad']:>9.3f} {o['simbolo']}")
