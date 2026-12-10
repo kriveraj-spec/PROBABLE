@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 31 hipótesis (498 variantes en diseño) y 28 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 32 hipótesis (499 variantes en diseño) y 28 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -206,3 +206,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa barras de 15 minutos de BTC/USD y ETH/USD, con frecuencia diaria.
 En diseño no la superó: p = 0.9 (umbral 0.05), exceso medio -0.298 %, 1 variante(s). Winkler A 0,13212, B 0,13510 (+2,3 %, peor); peor en BTC y ETH, también a 2 horas; cobertura 89,0 % en ambos.
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB31_resultados.md`.
+
+### LAB-32: Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones
+
+Usa VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF, con frecuencia diaria (horizonte de 5 sesiones).
+En diseño la superó: p = 0.0003 (umbral 0.05), exceso medio +0.231 %, 1 variante(s). H1 pasa: Winkler A 0,12011, B 0,11780 (−1,9 %), 7 de 8 ETF; pero cobertura de B 86,999 % < 87 % pre-registrado: no se adopta. A cubre 86,7 %.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB32_resultados.md`.

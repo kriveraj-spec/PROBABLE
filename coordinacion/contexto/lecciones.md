@@ -28,3 +28,4 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L23 | El HAR no mejora a la media exponencial de la RV de 15 minutos (p 0,35) | LAB-29 |
 | L24 | Mezclar VIX y volatilidad realizada mejora el rango de los ETF de acciones 1,7 % (p < 0,001) | LAB-30 |
 | L25 | En cripto (Alpaca) la realizada de 15 minutos es peor que la media diaria (p 0,90) | LAB-31 |
+| L26 | A 5 sesiones la mezcla mejora el puntaje (p 0,0003) pero no se adopta: cobertura 86,999 % < 87 % pre-registrado | LAB-32 |
