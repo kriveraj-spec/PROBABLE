@@ -127,13 +127,13 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
                            "s": esc, "ajuste": k, "p05": q05, "p50": q50, "p95": q95,
                            "p_caida": float(np.mean(z * esc * k < intradia.CAIDA)),
                            "tamano": 1.0 if q05 >= 0 else min(1.0, PERDIDA / -q05),
-                           "ventaja": ventaja, "costo": intradia.costo_ida_vuelta(a), "entrar": entrar, "porque": porque})
+                           "ventaja": ventaja, "costo": float(intradia.costo_ida_vuelta(a)), "entrar": bool(entrar), "porque": porque})
         for p in diario:  # califica lo vencido, también lo recién agregado
             if p["activo"] == a and "resultado" not in p and p["inicio"] in por_inicio:
                 i = por_inicio[p["inicio"]] + intradia.BARRAS
                 if i < len(s) and s.at[i, "fecha"] == s.at[i - intradia.BARRAS, "fecha"]:
-                    r = s.at[i, "close"] / p["cierre"] - 1
-                    p["resultado"] = {"r": r, "dentro": p["p05"] <= r <= p["p95"], "cayo": r < intradia.CAIDA,
+                    r = float(s.at[i, "close"] / p["cierre"] - 1)  # tipos de Python: el diario se guarda en JSON
+                    p["resultado"] = {"r": r, "dentro": bool(p["p05"] <= r <= p["p95"]), "cayo": bool(r < intradia.CAIDA),
                                       "brier_caida": (p["p_caida"] - float(r < intradia.CAIDA)) ** 2}
     return diario
 
