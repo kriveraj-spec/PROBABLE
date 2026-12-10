@@ -102,6 +102,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab27` · CMD `uv run python -m herramientas.lab27` · LAB-27: deriva tras la reacción al reporte de resultados (protocolo en investigacion/LAB27.md).
 - MOD `herramientas.lab29` · CMD `uv run python -m herramientas.lab29` · LAB-29: volatilidad HAR logarítmica frente a la media exponencial de la varianza realizada (protocolo en investigacion/LAB29.md).
 - MOD `herramientas.lab30` · CMD `uv run python -m herramientas.lab30` · LAB-30: VIX frente a la mezcla VIX + volatilidad realizada en 8 ETF de acciones (protocolo en investigacion/LAB30.md).
+- MOD `herramientas.lab31` · CMD `uv run python -m herramientas.lab31` · LAB-31: volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD (protocolo en investigacion/LAB31.md).
 - MOD `herramientas.lab4` · CMD `uv run python -m herramientas.lab4` · LAB-4 en el periodo de diseño (investigacion/LAB4.md).
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
@@ -154,3 +155,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-28` [eventos] Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09 · sin resultado · decisión seguir investigando · `coordinacion/Reportes_vivo.md`
 - HIP `LAB-29` [volatilidad] Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada · p 0.349, no pasa · decisión descartar · `investigacion/LAB29_resultados.md`
 - HIP `LAB-30` [volatilidad] Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones · p 0, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB30_resultados.md`
+- HIP `LAB-31` [volatilidad] Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD · sin resultado · decisión seguir investigando · `investigacion/LAB31_resultados.md`
