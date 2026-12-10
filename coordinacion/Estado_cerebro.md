@@ -206,3 +206,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa barras de 15 minutos de BTC/USD y ETH/USD, con frecuencia diaria.
 En diseño no la superó: p = 0.9 (umbral 0.05), exceso medio -0.298 %, 1 variante(s). Winkler A 0,13212, B 0,13510 (+2,3 %, peor); peor en BTC y ETH, también a 2 horas; cobertura 89,0 % en ambos.
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB31_resultados.md`.
+
+### LAB-32: Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones
+
+Usa VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF, con frecuencia diaria (horizonte de 5 sesiones).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB32_resultados.md`.
