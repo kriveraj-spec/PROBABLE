@@ -100,7 +100,7 @@ def test_salida_cancelada(tmp_path, monkeypatch):
     hechos = pi.paso(cli, datetime(2026, 12, 10, 13, 36, tzinfo=pi.NY), True, barras={}, prev={})
     assert "cierra rebote_15m SPY" in hechos  # id2 se canceló el mismo día: se vuelve a mandar
     pi.paso(cli, datetime(2026, 12, 11, 8, 5, tzinfo=pi.NY), True, barras={}, prev={})
-    op = [o for o in pi.leer() if o["estrategia"] == "rebote_15m"][0]
+    op = next(o for o in pi.leer() if o["estrategia"] == "rebote_15m")
     assert op["salida_estado"] == "canceled" and op["precio_salida"] is None  # otro día: no se cuenta ni se repite
     n = len(cli.ordenes)
     pi.paso(cli, datetime(2026, 12, 11, 8, 35, tzinfo=pi.NY), True, barras={}, prev={})
