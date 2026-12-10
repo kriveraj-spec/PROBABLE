@@ -34,12 +34,31 @@ DETALLE = RAIZ / "salidas" / "pronostico.md"
 RESUMEN = RAIZ / "coordinacion" / "Pronostico_diario.md"
 
 
-def calibracion(h: int = pn.H) -> dict[str, np.ndarray]:
-    vix = fred("VIXCLS")
-    salida = {}
-    for a in ACTIVOS:
-        c = stooq.leer(a)["cierre"]
-        salida[a] = pn.tabla_z(c, pn.vol_propia(c) if a in VOL_PROPIA else vix, h)["z"].to_numpy()
+CALIBRACION = RAIZ / "salidas" / "calibracion_pronostico.npz"
+
+
+def calibracion(h: int = pn.H, cache=None) -> dict[str, np.ndarray]:
+    """z calibrados con datos hasta 2024 (Stooq y FRED locales). Se guardan ordenados y sin fechas en
+    `salidas/calibracion_pronostico.npz` (solo la distribución, no la serie de precios): así la nube,
+    que no tiene los datos locales, pronostica igual. Todo lo que se usa de z (cuantiles y frecuencias)
+    no depende del orden, así que el resultado es idéntico."""
+    cache = cache or CALIBRACION
+    try:
+        vix = fred("VIXCLS")
+        salida = {}
+        for a in ACTIVOS:
+            c = stooq.leer(a)["cierre"]
+            salida[a] = np.sort(pn.tabla_z(c, pn.vol_propia(c) if a in VOL_PROPIA else vix, h)["z"].to_numpy())
+    except FileNotFoundError:
+        if not cache.exists():
+            raise
+        with np.load(cache) as f:
+            return {a: f[f"{a}_h{h}"] for a in ACTIVOS}
+    cache.parent.mkdir(exist_ok=True)
+    previo = dict(np.load(cache)) if cache.exists() else {}
+    nuevo = previo | {f"{a}_h{h}": z for a, z in salida.items()}
+    if set(nuevo) != set(previo) or any(not np.array_equal(nuevo[k], previo[k]) for k in nuevo):
+        np.savez_compressed(cache, **nuevo)
     return salida
 
 
