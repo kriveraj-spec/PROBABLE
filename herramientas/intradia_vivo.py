@@ -40,12 +40,27 @@ VOL_PROPIA = set(pdx.VOL_PROPIA) | set(EXTRA)  # el VIX no describe su riesgo pr
 PERDIDA = pn.PERDIDA_MAX * (intradia.BARRAS / 26 / pn.H) ** 0.5  # presupuesto semanal escalado a 2 horas
 
 
+ESCALA_SESION = "sesion"  # LAB-38: escala con la volatilidad de la sesión en curso (acciones y ETF; cripto no)
+CAL_REPO = RAIZ / "calibraciones" / "intradia_2h.npz"  # versión compacta (2.001 cuantiles de z, sin fechas)
+
+
+def _vigente(d: dict) -> bool:
+    return set(d) >= set(SIMBOLOS) and all(d[a].get("escala") == ESCALA_SESION for a in ACCIONES)
+
+
+def compactar(d: dict, puntos: int = 2001) -> dict:
+    """Guarda cada z como sus cuantiles: mismo rango, misma probabilidad de caída y misma memoria, sin fechas."""
+    return {a: {**v, "z": np.quantile(v["z"], np.linspace(0, 1, puntos))} for a, v in d.items()}
+
+
 def calibracion() -> dict[str, dict]:
-    """z y perfil por activo con las barras SIP 2016–2024 (se guarda en salidas/ para no recalcular)."""
-    if CAL.exists():
-        d = np.load(CAL, allow_pickle=True)["cal"].item()
-        if set(d) >= set(SIMBOLOS):
-            return d
+    """z y perfil por activo con las barras SIP 2016–2024. Orden: salidas/ (local o de la nube), la versión
+    compacta del repositorio y, si ninguna está al día, se recalcula con los datos locales."""
+    for ruta in (CAL, CAL_REPO):
+        if ruta.exists():
+            d = np.load(ruta, allow_pickle=True)["cal"].item()
+            if _vigente(d):
+                return d
     vix, salida = fred("VIXCLS"), {}
     for a in SIMBOLOS:
         archivo = (descargar_cripto.ruta(a) if a in CRIPTO
@@ -59,8 +74,8 @@ def calibracion() -> dict[str, dict]:
         else:
             diarios = stooq.leer(a)["cierre"] if a in pdx.ACTIVOS else activos.cierres(a)
             sig = intradia.sigma_diaria(a, diarios, vix, VOL_PROPIA)
-        t = intradia.tabla(s, sig, prf)
-        salida[a] = {"z": t["z"].to_numpy(), "perfil": prf}
+        t = intradia.tabla(s, sig, prf, en_curso=a not in CRIPTO)
+        salida[a] = {"z": t["z"].to_numpy(), "perfil": prf, "escala": None if a in CRIPTO else ESCALA_SESION}
     CAL.parent.mkdir(exist_ok=True)
     np.savez(CAL, cal=np.array(salida, dtype=object))
     return salida
@@ -186,6 +201,10 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
             sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
         z, prf = cal[a]["z"], cal[a]["perfil"]
         partes = intradia.partes_dos_horas(prf)
+        # LAB-38: la escala suma lo que ya se movió la sesión (solo si la calibración se hizo igual).
+        en_curso = cal[a].get("escala") == ESCALA_SESION
+        rv_hoy, lam = intradia.rv_sesion(s), intradia.peso_sesion(prf)
+        escala = cal[a].get("escala")
         # Ambas rutas (diario previo y lote nuevo) alimentan la misma cola cronológica.
         memoria = intradia.MemoriaEscala(z)
         for p in diario:
@@ -193,13 +212,15 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
                 continue
             if "resultado" not in p:
                 _calificar(p, cierres)
-            if "resultado" in p:
+            # La memoria solo aprende de pronósticos hechos con la misma escala que la calibración vigente.
+            if "resultado" in p and p.get("escala") == escala:
                 memoria.registrar(pd.Timestamp(p["inicio"]), p["resultado"]["r"], p["s"])
         cuantiles = np.quantile(z, pn.CUANTILES)
         media = float(np.mean(z))
         # Mezcla aprendida entre la escala fija y la memoria (réplica en 16 activos, Respuesta_Claude_04):
         # cada sesión vota con el Winkler de sus pronósticos ya calificados; el peso se fija antes de la sesión.
-        perdidas = [_perdidas(p, cuantiles) for p in diario if p["activo"] == a and valido(p) and "resultado" in p]
+        perdidas = [_perdidas(p, cuantiles) for p in diario
+                    if p["activo"] == a and valido(p) and "resultado" in p and p.get("escala") == escala]
         pesos = {}
         for _, x in s.iterrows():
             if x["franja"] + intradia.BARRAS > ultima or (x.inicio, a) in hechos:
@@ -208,6 +229,8 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
             vol = sigma.get(x["fecha"], np.nan)
             if not all(math.isfinite(v) and v > 0 for v in (vol, parte, x["close"])):
                 continue
+            if en_curso:
+                vol = float(intradia.sigma_en_curso(vol, rv_hoy.loc[x.name], lam.get(x["franja"], 0.0)))
             esc = float(vol * np.sqrt(parte / 252))
             m = memoria.ajuste(x.inicio)
             fecha = str(x["fecha"].date())
@@ -220,7 +243,7 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
             ventaja = media * esc * k  # deriva histórica: no hay señal de dirección validada
             entrar, porque = intradia.decidir(ventaja, a)
             pred = {"inicio": str(x.inicio), "fecha": str(x["fecha"].date()), "activo": a, "cierre": float(x["close"]),
-                           "s": esc, "ajuste": k, "ajuste_memoria": m, "peso_memoria": w, "p05": q05, "p50": q50, "p95": q95,
+                           "s": esc, "escala": escala, "ajuste": k, "ajuste_memoria": m, "peso_memoria": w, "p05": q05, "p50": q50, "p95": q95,
                            "p_caida": float(np.mean(z * esc * k < intradia.CAIDA)),
                            "tamano": 1.0 if q05 >= 0 else min(1.0, PERDIDA / -q05),
                            "ventaja": ventaja, "costo": float(intradia.costo_ida_vuelta(a)), "entrar": bool(entrar), "porque": porque}
