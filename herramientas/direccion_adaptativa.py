@@ -152,7 +152,7 @@ def reproducir(barras):
     return d, estado
 
 
-def control(d, lado, repeticiones=10000):
+def control(d, lado, repeticiones=10000, *, salida_temprana=None):
     """Permuta jornadas completas del mismo mes con idéntico calendario elegible."""
     rng = np.random.default_rng(107)
     total = np.zeros(repeticiones)
@@ -165,7 +165,18 @@ def control(d, lado, repeticiones=10000):
         largos = np.stack([dia.largo.to_numpy() for dia in dias])
         cortos = np.stack([dia.corto.to_numpy() for dia in dias])
         # La celda i,j ejecuta el plan del día i a precios del día j.
-        beneficios = (acciones > 0) @ largos.T + (acciones < 0) @ cortos.T
+        if salida_temprana is None:
+            beneficios = (acciones > 0) @ largos.T + (acciones < 0) @ cortos.T
+        else:
+            temprano = np.stack([dia[salida_temprana].to_numpy() for dia in dias])
+            largo60 = np.stack([dia.largo60.to_numpy() for dia in dias])
+            corto60 = np.stack([dia.corto60.to_numpy() for dia in dias])
+            beneficios = (
+                ((acciones > 0) & temprano) @ largo60.T
+                + ((acciones < 0) & temprano) @ corto60.T
+                + ((acciones > 0) & ~temprano) @ largos.T
+                + ((acciones < 0) & ~temprano) @ cortos.T
+            )
         indices = np.arange(len(dias))
         orden = rng.permuted(np.tile(indices, (repeticiones, 1)), axis=1)
         total += beneficios[indices, orden].sum(axis=1)
