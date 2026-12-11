@@ -48,7 +48,7 @@ def main() -> None:
     p1 = ultimos(pdx.leer_diario(), "fecha", lambda p: p["h"] == 1)
     diario_2h = ([json.loads(x) for x in intradia_vivo.DIARIO.read_text(encoding="utf-8").splitlines() if x.strip()]
                  if intradia_vivo.DIARIO.exists() else [])
-    p2 = ultimos(diario_2h, "inicio")
+    p2 = intradia_vivo.vigentes(diario_2h, ahora)
     lineas, avisos = si.evaluar(ahora, posiciones, cp.leer_libros(), paper_intradia.leer(), p1, p2, pendientes,
                                 proxima_diaria(ahora), corrida, VIGILADOS)
     previas: dict[str, str] = {}
