@@ -60,7 +60,9 @@ Rivera quiere que PROBABLE acierte **cuándo sube y cuándo baja**. Las pruebas 
 
 ## Adenda C7
 
-Si el revisor objeta, la respuesta se agrega aquí antes de etiquetar.
+Objeción: «potencia insuficiente: con estos datos el efecto esperado no se detectaría».
+
+Respuesta: se acepta. Con unos 600 días y 5 pb esperados, t ≈ 2,4: la potencia ronda el 65–70 %, no el 80 %. No se amplía la fracción elegida ni se suma 2025+ para ganar potencia, porque eso cambiaría la prueba después de diseñarla. Un fallo se leerá como «no demostrado». Si el resultado queda cerca del umbral, el siguiente paso es dejar el modelo congelado y medirlo en vivo en paper, no repetirlo con los mismos años.
 
 ```propuesta
 {"id": "LAB-41", "mecanismo": "La dirección a 2 horas casi nunca es predecible, pero puede serlo en pocas situaciones extremas que se reconocen mirando varios mercados a la vez (flujos que mueven bonos, oro e índice juntos, o un activo que se separa del índice); abstenerse fuera de ellas evita pagar costos en ruido", "referencia": "López de Prado 2018 (Advances in Financial Machine Learning, cap. 3: meta-etiquetado); Geifman y El-Yaniv 2017 (Selective classification for deep neural networks); Gu, Kelly y Xiu 2020 (Empirical asset pricing via machine learning, RFS)", "informacion": "barras SIP de 15 minutos de 15 activos, VWAP de la sesión y VIX de FRED", "frecuencia": "intradía (2 horas)", "variantes": 1, "n_esperado": 600, "sigma": 0.005, "efecto_esperado": 0.0005}
