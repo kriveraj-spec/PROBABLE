@@ -1,0 +1,112 @@
+{
+  "barras": {
+    "SPY": "e3b229820b30154e0e6c978365a3b42b272794365f4b92d41cc6c87a49b252df"
+  },
+  "carteras": [
+    {
+      "caida_maxima_pb": 17.303706321507793,
+      "doble_pb": 0.2821523879773421,
+      "ic95_pb": [
+        -9.852076655197517e-05,
+        1.0416430293939614
+      ],
+      "meses_activos": 1,
+      "modelo": "lineal",
+      "neto_pb": 0.34147579789724314,
+      "operaciones": 5,
+      "sin_mejor_mes_pb": 0.0
+    },
+    {
+      "caida_maxima_pb": 697.9186776200896,
+      "doble_pb": -0.8174483312240362,
+      "ic95_pb": [
+        -1.423055566958725,
+        -0.06933258238457429
+      ],
+      "meses_activos": 6,
+      "modelo": "individual",
+      "neto_pb": -0.6487499001883414,
+      "operaciones": 16,
+      "sin_mejor_mes_pb": -0.6923796404961207
+    },
+    {
+      "caida_maxima_pb": 4399.7048260648435,
+      "doble_pb": -9.23750847340831,
+      "ic95_pb": [
+        -7.6917632658324475,
+        -1.1918613295054303
+      ],
+      "meses_activos": 41,
+      "modelo": "individual_base",
+      "neto_pb": -4.329329529379524,
+      "operaciones": 463,
+      "sin_mejor_mes_pb": -4.567482789563069
+    },
+    {
+      "caida_maxima_pb": 0.0,
+      "doble_pb": 0.0,
+      "ic95_pb": [
+        0.0,
+        0.0
+      ],
+      "meses_activos": 0,
+      "modelo": "selector",
+      "neto_pb": 0.0,
+      "operaciones": 0,
+      "sin_mejor_mes_pb": 0.0
+    },
+    {
+      "caida_maxima_pb": 0.0,
+      "doble_pb": 0.0,
+      "ic95_pb": [
+        0.0,
+        0.0
+      ],
+      "meses_activos": 0,
+      "modelo": "efectivo",
+      "neto_pb": 0.0,
+      "operaciones": 0,
+      "sin_mejor_mes_pb": 0.0
+    }
+  ],
+  "codigo": "ef719ab10b6b1b1351a0052f2e3bb9e69ab5c1e4eeeb11ca633c084b3d314032",
+  "esperas": {
+    "mixtas": 4,
+    "sin_cambio": 587,
+    "solo_ganancias": 120,
+    "solo_perdidas": 171,
+    "total": 882
+  },
+  "faltan": [
+    "AAPL",
+    "CPER",
+    "DIA",
+    "FCX",
+    "GLD",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SCCO",
+    "TLT",
+    "XLE",
+    "XLF",
+    "XLK",
+    "XLV"
+  ],
+  "motivos_selector": {
+    "calentamiento": 126,
+    "pocas_sesiones_activas": 34,
+    "sin_ventaja_reciente": 848
+  },
+  "protocolo": 1,
+  "python": "3.12.16",
+  "sesiones": 1008,
+  "transferencia": null,
+  "versiones": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pandas-market-calendars": "5.7.1",
+    "scipy": "1.18.1"
+  }
+}

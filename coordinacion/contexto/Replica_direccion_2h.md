@@ -8,3 +8,27 @@ Protocolo exploratorio del 11 de diciembre. Las pruebas anteriores ya usaron SPY
 - Comparar neto por sesión, meses operados, peor caída acumulada sobre nominal fijo, costos y préstamo dobles, y resultado sin el mejor mes. Incluir efectivo. La revisión es de investigación. Una ventaja en este tramo explorado requiere réplica posterior.
 
 El informe reproducible incluirá solo resultados agregados, identificadores de los datos de diseño y del código. Las barras y los diarios detallados quedan locales.
+
+## Relevo para Claude Code
+
+Desde la raíz de la rama del PR 84, ejecutar con los parquets SIP de 15 minutos disponibles en la carpeta datos. El comando genera el análisis desde las barras originales. También admite rutas explícitas a los parquets o un ZIP de barras.
+
+```powershell
+uv run --locked python -m herramientas.replicar_2h datos
+```
+
+Para ejecutar y entregar la réplica en GitHub en un solo paso, usar esta variante cuando se quiera publicar el agregado.
+
+```powershell
+uv run --locked python -m herramientas.replicar_2h datos --compartir
+```
+
+El comando guarda el diario detallado en `salidas/replicas_2h/<id>`. Genera `resumen.md` y `resultados.json` bajo `coordinacion/replicas_2h/<id>`. La opción de compartir usa las credenciales Git ya configuradas para el origen de PROBABLE y crea una rama independiente `replicas-2h/<id>` con esos dos archivos. Se pueden consultar desde GitHub sin descargar el historial privado. El identificador depende del agregado, incluidos los datos y código utilizados. Si la rama ya contiene lo mismo, se reutiliza. Si el contenido difiere, se detiene. Requiere que el equipo con los datos ejecute el comando. No se inicia una sesión de Claude desde GitHub.
+
+Para comparar corridas, revisar en el JSON la huella del código, las huellas de los símbolos comunes, las versiones de Python y las dependencias. La comparación de memoria individual frente a compartida utiliza la misma lista de activos en una corrida. Si falta una sesión de evaluación o se repite un símbolo, el proceso se detiene. Los datos de mercado y el diario quedan en el equipo que entrenó.
+
+## Resultado local
+
+[Informe agregado de SPY](../replicas_2h/c46362b9f4568fb8/resumen.md). En 1 008 sesiones, el selector mantuvo efectivo. Descontando 126 sesiones de calentamiento, faltó actividad en 34 y en 848 ninguna estrategia tuvo puntuación positiva. La decisión obtuvo el mismo resultado que el efectivo. En 120 sesiones alguna alternativa habría ganado y ninguna habría perdido. En 171 ocurrió lo contrario. El recuento es retrospectivo.
+
+La lógica se comprobó en 49 pruebas del laboratorio, incluida la asignación con 16 activos artificiales. La publicación y sus reintentos se probaron con un repositorio Git temporal. Se ejecutó la ruta conjunta con dos series de precios generadas y queda pendiente la prueba con los demás históricos SIP reales. La publicación del agregado de SPY en el PR usa la rama del laboratorio.
