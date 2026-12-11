@@ -9,7 +9,7 @@ name: Cuenta paper
 on:
   schedule:
     - cron: "5,35 13-20 * * 1-5"  # horas: cada 30 minutos (UTC; cubre el horario de verano de Nueva York)
-    - cron: "30 21 * * 1-5"       # 1 día y largo plazo: después del cierre
+    - cron: "15 23 * * 1-5"       # 1 día y largo plazo: respaldo tardío (Alpaca publica la barra diaria después de las 17:00 NY)
   workflow_dispatch:
     inputs:
       que:
@@ -60,7 +60,7 @@ jobs:
           EVENTO: ${{ github.event.schedule }}
           QUE: ${{ inputs.que }}
         run: |
-          if [ "$EVENTO" = "30 21 * * 1-5" ] || [ "$QUE" = "diaria" ]; then
+          if [ "$EVENTO" = "15 23 * * 1-5" ] || [ "$QUE" = "diaria" ]; then
             # Primero el cerebro: califica los pronósticos maduros (aprende de sus errores) y pronostica hoy.
             # Si falla, la cuenta sigue: el libro «agente» usa el último pronóstico que haya.
             uv run --locked --no-sync python -m herramientas.pronostico_diario || echo "::warning::pronostico_diario falló"

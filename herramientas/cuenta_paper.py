@@ -268,6 +268,11 @@ def contexto(cli) -> Contexto:
                     reportes={t: int(np.sign(e["senal"])) for t, e in vivas.items()})
 
 
+def incompletos(cierres: pd.DataFrame) -> list[str]:
+    """Activos sin cierre en la última sesión ya terminada (Alpaca aún no publica su barra diaria)."""
+    return [] if cierres.empty else sorted(cierres.columns[cierres.iloc[-1].isna()])
+
+
 def resumen(libros: dict) -> str:
     base = libros.get("mantener_spy", {}).get("historia", [])
     v_spy = base[-1][1] if base else CAPITAL_LIBRO
@@ -296,8 +301,14 @@ def main(argv: list[str] | None = None) -> None:
         return
     cli = cliente_paper()
     c = contexto(cli)
-    precios = c.cierres.ffill().iloc[-1]
     hoy = str(c.hoy.date())
+    faltan = incompletos(c.cierres)
+    if faltan:
+        # Alpaca publica la barra diaria SIP un rato después del cierre (el 11-dic aún no estaba a las 17:00 NY).
+        # Rebalancear con el cierre anterior marcaría el día como hecho con precios viejos: se espera.
+        print(f"Cierres de {hoy} aún sin publicar ({', '.join(faltan)}); no se rebalancea. Se reintenta en la próxima corrida.")
+        return
+    precios = c.cierres.ffill().iloc[-1]
     libros = leer_libros()
     if args.enviar and any(lb["historia"] and lb["historia"][-1][0] == hoy for lb in libros.values()):
         print(f"Los libros ya se rebalancearon con el cierre de {hoy}; no se repite.")
