@@ -1,0 +1,67 @@
+from datetime import UTC, datetime
+
+from probable import situacion as si
+
+AHORA = datetime(2026, 12, 11, 18, 0, tzinfo=UTC)  # 13:00 de Lima
+P1 = {"SPY": {"fecha": "2026-12-10", "cierre": 700.0, "p05": -0.02}}
+P2 = {"SPY": {"inicio": "2026-12-10 20:45", "cierre": 700.0, "p05": -0.01, "entrar": False, "porque": "no cubre el costo"},
+      "QQQ": {"inicio": "2026-12-10 20:45", "cierre": 600.0, "p05": -0.01, "entrar": True, "porque": "ventaja > costo"}}
+LIBROS = {"agente": {"acciones": {"SPY": 2.0}}, "otro": {"acciones": {"SPY": 1.0, "XLK": 3.0}}}
+DIARIA = datetime(2026, 12, 11, 21, 30, tzinfo=UTC)
+CORRIDA = datetime(2026, 12, 11, 18, 30, tzinfo=UTC)
+
+
+def evaluar(posiciones, ops=(), pendientes=(), p1=P1, vigilados=("SPY", "QQQ", "IWM")):
+    return si.evaluar(AHORA, posiciones, LIBROS, list(ops), p1, P2, set(pendientes), DIARIA, CORRIDA, list(vigilados))
+
+
+def test_posiciones_primero_y_contrato():
+    ops = [{"fecha": "2026-12-11", "estrategia": "rebote_15m", "simbolo": "SPY", "cantidad": 7.0, "senal_precio": 701.0,
+            "precio_entrada": 701.0, "vence": "2026-12-11T14:05:00-05:00"}]
+    lineas, avisos = evaluar({"SPY": {"cantidad": 10.0, "precio": 699.0}, "XLK": {"cantidad": 3.0, "precio": 300.0}}, ops)
+    assert [x.origen for x in lineas][:3] == ["horas", "libros", "libros"]  # posiciones antes que vigilancia
+    h = lineas[0]
+    assert h.estado == "MANTENIMIENTO" and "693.99" in h.invalidacion and h.proxima_revision == "11-12 13:30"
+    spy = next(x for x in lineas if x.origen == "libros" and x.activo == "SPY")
+    assert spy.estado == "MANTENIMIENTO" and "686.00" in spy.invalidacion  # 10 − 7 de horas = 3 de los libros
+    assert spy.proxima_revision.startswith("11-12 16:30")
+    assert next(x for x in lineas if x.activo == "QQQ").estado == "ENTRADA"
+    assert not avisos
+
+
+def test_invalidacion_rota_propone_reducir_sin_ordenar():
+    lineas, _ = evaluar({"SPY": {"cantidad": 3.0, "precio": 680.0}})
+    spy = next(x for x in lineas if x.activo == "SPY")
+    assert spy.estado == "REDUCCIÓN" and spy.rota and "no es una orden" in spy.accion
+
+
+def test_descuadre_bloquea_entradas():
+    lineas, avisos = evaluar({"SPY": {"cantidad": 5.0, "precio": 700.0}})
+    assert any("no cuadra" in a for a in avisos)
+    assert "conciliación" in next(x for x in lineas if x.activo == "SPY").accion
+    assert next(x for x in lineas if x.activo == "QQQ").estado == "ESPERA"  # ya no ENTRADA
+
+
+def test_orden_pendiente_no_es_descuadre():
+    lineas, avisos = evaluar({"SPY": {"cantidad": 5.0, "precio": 700.0}}, pendientes={"SPY", "XLK"})
+    assert not avisos
+    assert next(x for x in lineas if x.activo == "SPY").estado == "REDUCCIÓN"
+    assert next(x for x in lineas if x.activo == "XLK").estado == "ENTRADA"
+
+
+def test_datos_vencidos_bloquean():
+    _, avisos = evaluar({"SPY": {"cantidad": 3.0, "precio": 700.0}, "XLK": {"cantidad": 3.0, "precio": 1.0}},
+                        p1={"SPY": {"fecha": "2026-12-01", "cierre": 700.0, "p05": -0.02}})
+    assert any("vencido" in a for a in avisos)
+
+
+def test_alertas_solo_si_cambia():
+    lineas, _ = evaluar({"SPY": {"cantidad": 3.0, "precio": 700.0}, "XLK": {"cantidad": 3.0, "precio": 300.0}})
+    primeras = si.nuevas(lineas, {})
+    assert {x.activo for x in primeras} == {"SPY", "XLK", "QQQ"}  # de la vigilancia solo alerta una entrada
+    previas = {f"{x.origen}|{x.activo}": x.clave() for x in primeras}
+    assert si.nuevas(lineas, previas) == []
+    rotas, _ = evaluar({"SPY": {"cantidad": 3.0, "precio": 600.0}, "XLK": {"cantidad": 3.0, "precio": 300.0}})
+    assert [x.activo for x in si.nuevas(rotas, previas)] == ["SPY"]
+    texto = si.redactar(AHORA, rotas, [], si.nuevas(rotas, previas))
+    assert "13:00 de Lima" in texto and "REDUCCIÓN ⚠" in texto
