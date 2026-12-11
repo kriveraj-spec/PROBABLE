@@ -54,6 +54,10 @@ jobs:
           if git fetch -q origin estado-paper; then
             git archive FETCH_HEAD | tar -x -C .
           fi
+          # Apuestas externas de dirección (liga LAB-42): rama propia, solo lectura aquí.
+          if git fetch -q origin apuestas-direccion; then
+            git show FETCH_HEAD:salidas/apuestas_direccion.jsonl > salidas/apuestas_direccion.jsonl || true
+          fi
       - name: Operar
         if: steps.claves.outputs.hay == 'si'
         env:
@@ -66,6 +70,7 @@ jobs:
             uv run --locked --no-sync python -m herramientas.pronostico_diario || echo "::warning::pronostico_diario falló"
             # Pronóstico a dos horas: una corrida al final del día pronostica y califica toda la sesión.
             uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
+            uv run --locked --no-sync python -m herramientas.liga_direccion || echo "::warning::liga_direccion falló"
             uv run --locked --no-sync python -m herramientas.cuenta_simulada || echo "::warning::cuenta_simulada falló"
             uv run --locked --no-sync python -m herramientas.cuenta_paper --enviar
           else
@@ -74,6 +79,7 @@ jobs:
             # Una vez por hora (corridas de :35) para cuidar los minutos gratis de Actions.
             if [ "$(date -u +%M)" -ge 30 ]; then
               uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
+              uv run --locked --no-sync python -m herramientas.liga_direccion || echo "::warning::liga_direccion falló"
             fi
           fi
           # Qué hacer ahora, activo por activo (solo lee la cuenta; no manda órdenes).
@@ -83,9 +89,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
-             coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
+             coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
+             coordinacion/Liga_direccion.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
           cd "$RUNNER_TEMP/estado"
           git init -q -b estado-paper
           git add -A
