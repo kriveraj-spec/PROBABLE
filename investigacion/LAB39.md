@@ -31,7 +31,13 @@ Rivera quiere que PROBABLE sepa **cuándo sube y cuándo baja**. Las señales de
 
 ## Adenda C7
 
-Si el revisor objeta, la respuesta se agrega aquí antes de etiquetar.
+Objeción: «potencia insuficiente: con estos datos el efecto esperado no se detectaría».
+
+Respuesta: es cierto. Con 4 pb diarios, σ 0,8 % y unas 750 sesiones, t ≈ 1,4, así que la potencia es de alrededor del 40 %. Se acepta y se fija cómo leerlo:
+- si H1 o H2 no pasan, el resultado es «no demostrado», no «no existe»;
+- no se alarga la muestra hacia 2025+ ni se cambia el umbral después de ver datos;
+- la noche tiene menos varianza que la sesión completa, así que el σ real de la regla N debería ser menor que 0,8 % (se informará);
+- si queda cerca del umbral, el siguiente paso es la vigilancia en vivo, no otra prueba sobre los mismos años.
 
 ```propuesta
 {"id": "LAB-39", "mecanismo": "El premio por cargar acciones de noche, cuando no se puede operar ni cubrir, se cobra entre el cierre y la apertura; durante la sesión el flujo institucional empuja en contra, así que la subida se concentra de noche", "referencia": "Cliff, Cooper y Gulen 2008 (Return differences between trading and non-trading hours); Kelly y Clark 2011 (Returns in trading versus non-trading hours, J. Economics and Finance); Lou, Polk y Skouras 2019 (A tug of war: Overnight versus intraday expected returns, JFE)", "informacion": "barras SIP de 15 minutos (aperturas y cierres de la sesión) de 15 activos", "frecuencia": "diaria (noche frente a día)", "variantes": 1, "n_esperado": 750, "sigma": 0.008, "efecto_esperado": 0.0004}
