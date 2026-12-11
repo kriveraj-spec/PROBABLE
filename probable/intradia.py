@@ -9,12 +9,17 @@ antes del cierre."""
 
 from __future__ import annotations
 
+import heapq
+from datetime import timedelta
+
 import numpy as np
 import pandas as pd
 
 from probable import pronostico as pn
 
 BARRAS = 8  # 8 × 15 min = 2 horas
+VELA = timedelta(minutes=15)
+HORIZONTE = BARRAS * VELA
 CAIDA = -0.01  # caída de más de 1 % en dos horas
 ZONA = "America/New_York"
 # Medio spread mediano medido (SIP, 2016–2024, cotizaciones de G01 v2), en fracción del precio.
@@ -25,6 +30,34 @@ DESLIZAMIENTO = 1e-4  # margen por ejecución (1 punto básico) además del spre
 
 TARIFA_CRIPTO = 0.0025  # comisión de Alpaca por lado en cripto (nivel inicial, tomador)
 MEDIO_SPREAD_CRIPTO = 5e-4  # supuesto prudente sin historia de cotizaciones; la ficha usa la cotización en vivo
+
+
+class MemoriaEscala:
+    """Incorpora los errores de cada activo a partir del cierre de su vela objetivo."""
+
+    def __init__(self, z: np.ndarray):
+        self.calibracion = z
+        self.pendientes = []
+        self.vencidos = []
+        self.ultimo = None
+        self.factor = 1.0
+
+    def registrar(self, inicio: pd.Timestamp, retorno: float, escala: float) -> None:
+        if not np.isfinite(retorno) or not np.isfinite(escala) or escala <= 0:
+            raise ValueError("Resultado o escala inválidos")
+        heapq.heappush(self.pendientes, (inicio + HORIZONTE, retorno / escala))
+
+    def ajuste(self, inicio: pd.Timestamp) -> float:
+        if self.ultimo is not None and inicio < self.ultimo:
+            raise ValueError("La memoria requiere decisiones en orden cronológico")
+        self.ultimo = inicio
+        cantidad = len(self.vencidos)
+        while self.pendientes and self.pendientes[0][0] <= inicio:
+            _, error = heapq.heappop(self.pendientes)
+            self.vencidos.append(error)
+        if len(self.vencidos) > cantidad:
+            self.factor = pn.ajuste_aprendido(self.calibracion, np.asarray(self.vencidos))
+        return self.factor
 
 
 def costo_ida_vuelta(activo: str) -> float:
@@ -62,7 +95,17 @@ def perfil(s: pd.DataFrame) -> pd.Series:
     """Fracción de la varianza intradía por franja (suma 1), con rendimientos dentro de cada día."""
     r = s.sort_values("inicio").groupby("fecha")["close"].pct_change()
     v = (r**2).groupby(s["franja"]).mean()
+    # En la apertura no hay retorno previo de la misma sesión.
+    if 0 in v.index:
+        v.loc[0] = 0.0
     return v / v.sum()
+
+
+def partes_dos_horas(prf: pd.Series) -> pd.Series:
+    """Suma las ocho franjas posteriores. Admite perfiles antiguos con NaN en apertura."""
+    perfil_ordenado = prf.reindex(range(int(prf.index.max()) + 1))
+    return perfil_ordenado.rolling(BARRAS).sum().shift(-BARRAS)
+
 
 
 def sigma_diaria(activo: str, cierres_diarios: pd.Series, vix: pd.Series, vol_propia: set[str]) -> pd.Series:
@@ -79,10 +122,8 @@ def tabla(s: pd.DataFrame, sigma: pd.Series, prf: pd.Series) -> pd.DataFrame:
     s["futuro"] = g["close"].shift(-BARRAS)
     s["franja_fin"] = g["franja"].shift(-BARRAS)
     s = s.loc[s["futuro"].notna() & (s["franja_fin"] - s["franja"] == BARRAS)]
-    acum = prf.cumsum()
-    def share(f):
-        return float(acum.get(f + BARRAS, 1.0) - acum.get(f, 0.0))
-    s["parte"] = s["franja"].map(lambda f: share(int(f)))
+    s["parte"] = s["franja"].map(partes_dos_horas(prf))
+    s = s.loc[np.isfinite(s["parte"]) & (s["parte"] > 0)]
     s["sigma_d"] = s["fecha"].map(sig)
     s["s"] = s["sigma_d"] * np.sqrt(s["parte"] / 252)
     s["r"] = s["futuro"] / s["close"] - 1

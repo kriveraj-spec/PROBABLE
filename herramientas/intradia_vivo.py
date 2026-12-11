@@ -10,9 +10,12 @@ Uso: uv run python -m herramientas.intradia_vivo [--ahora]"""
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -87,17 +90,88 @@ def descargar() -> pd.DataFrame:
     df = pd.concat([df, cr], ignore_index=True)
     if not df.empty and pd.to_datetime(df["timestamp"]).min().date() < monitor.INICIO_VIGILANCIA:
         raise ValueError("se recibieron datos del bloque sellado")
-    return df
+    # El proveedor etiqueta cada barra por su apertura.
+    return df.loc[pd.to_datetime(df["timestamp"], utc=True) + intradia.VELA <= fin]
+
+
+VELA = intradia.VELA
+HORIZONTE = intradia.HORIZONTE
+
+
+def valido(p: dict) -> bool:
+    """Una predicción incompleta no aporta evidencia ni puede sugerir una entrada."""
+    campos = ("s", "cierre", "p05", "p50", "p95", "p_caida", "ventaja", "ajuste", "tamano", "costo")
+    resultado = p.get("resultado")
+    if "resultado" in p:
+        if not isinstance(resultado, dict) or not {"dentro", "cayo"} <= resultado.keys():
+            return False
+        if not all(resultado.get(k) is not None and math.isfinite(resultado[k])
+                   for k in ("r", "brier_caida")):
+            return False
+    if any(p.get(k) is None or not math.isfinite(p[k]) for k in campos):
+        return False
+    return (
+        p["s"] > 0 and p["cierre"] > 0 and p["ajuste"] > 0
+        and p["p05"] <= p["p50"] <= p["p95"] and 0 <= p["p_caida"] <= 1
+        and 0 < p["tamano"] <= 1 and p["costo"] >= 0 and "excluido" not in p
+    )
+
+
+def normalizar(diario: list[dict]) -> None:
+    """Conserva las claves originales para evitar reemitir a posteriori una predicción fallida."""
+    for p in diario:
+        if not valido(p):
+            p.setdefault("excluido", "pronóstico incompleto o inválido")
+            p.update(entrar=False, tamano=None, p_caida=None, porque=p["excluido"])
+            if "resultado" in p:
+                p["resultado_original"] = p.pop("resultado")
+            for registro in (p, p.get("resultado_original") or {}):
+                for k, valor in registro.items():
+                    if isinstance(valor, float) and not math.isfinite(valor):
+                        registro[k] = None
+
+
+def vigentes(diario: list[dict], ahora: datetime) -> dict[str, dict]:
+    """La etiqueta de Alpaca indica apertura. El horizonte empieza al cierre de la vela."""
+    ultimos = {}
+    for p in diario:
+        decision = datetime.fromisoformat(p["inicio"]) + VELA
+        if decision.tzinfo is None or decision > ahora:
+            continue
+        a = p["activo"]
+        if a not in ultimos or decision >= ultimos[a][0]:
+            ultimos[a] = (decision, p)
+    return {a: p for a, (t, p) in ultimos.items()
+            if ahora < t + HORIZONTE and "resultado" not in p and valido(p)}
+
+
+def _calificar(p: dict, cierres: pd.Series) -> None:
+    """Exige el cierre exacto de las dos horas, incluso si faltaron barras intermedias."""
+    inicio = pd.Timestamp(p["inicio"])
+    fin = inicio + HORIZONTE
+    precio = cierres.get(fin)
+    if precio is None or not math.isfinite(precio) or precio <= 0 or inicio.date() != fin.date():
+        return
+    r = float(precio / p["cierre"] - 1)
+    p["resultado"] = {"r": r, "dentro": bool(p["p05"] <= r <= p["p95"]),
+                      "cayo": bool(r < intradia.CAIDA),
+                      "brier_caida": (p["p_caida"] - float(r < intradia.CAIDA)) ** 2}
 
 
 def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: dict[str, dict]) -> list[dict]:
     """Califica lo vencido y agrega los pronósticos de las barras nuevas (sin duplicar ni mirar adelante)."""
-    hechos = {(p["inicio"], p["activo"]) for p in diario}
+    normalizar(diario)
+    hechos = {(pd.Timestamp(p["inicio"]), p["activo"]) for p in diario}
+    if len(hechos) != len(diario):
+        raise ValueError("Pronósticos duplicados en el diario intradía")
     for a in SIMBOLOS:
         b = barras.loc[barras["symbol"] == a] if "symbol" in barras else barras.iloc[0:0]
         if b.empty:
             continue
         s = intradia.sesion(b, cripto=a in CRIPTO).sort_values("inicio").reset_index(drop=True)
+        if s.inicio.duplicated().any():
+            raise ValueError(f"Barras duplicadas de {a}")
+        cierres = s.set_index("inicio")["close"]
         ultima = 95 if a in CRIPTO else 25
         cierre_dia = s.groupby("fecha")["close"].last()
         if a in VOL_PROPIA and a not in CRIPTO:
@@ -110,42 +184,65 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
             sigma = (mezcla(v, rv).reindex(cierre_dia.index).fillna(v) / 100).shift(1)
         else:
             sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
-        por_inicio = {str(x.inicio): i for i, x in s.iterrows()}
         z, prf = cal[a]["z"], cal[a]["perfil"]
-        acum = prf.cumsum()
-        vivos = np.array([p["resultado"]["r"] / p["s"] for p in diario if p["activo"] == a and "resultado" in p])
-        k = pn.ajuste_aprendido(z, vivos)
-        for _, x in s.iterrows():
-            if x["franja"] + intradia.BARRAS > ultima or (str(x.inicio), a) in hechos or pd.isna(sigma.get(x["fecha"])):
+        partes = intradia.partes_dos_horas(prf)
+        # Ambas rutas (diario previo y lote nuevo) alimentan la misma cola cronológica.
+        memoria = intradia.MemoriaEscala(z)
+        for p in diario:
+            if p["activo"] != a or not valido(p):
                 continue
-            parte = float(acum.get(x["franja"] + intradia.BARRAS, 1.0) - acum.get(x["franja"], 0.0))
-            esc = float(sigma[x["fecha"]]) * np.sqrt(parte / 252)
-            q05, q50, q95 = (float(np.quantile(z, q)) * esc * k for q in pn.CUANTILES)
-            ventaja = float(np.mean(z)) * esc * k  # deriva histórica: no hay señal de dirección validada
+            if "resultado" not in p:
+                _calificar(p, cierres)
+            if "resultado" in p:
+                memoria.registrar(pd.Timestamp(p["inicio"]), p["resultado"]["r"], p["s"])
+        cuantiles = np.quantile(z, pn.CUANTILES)
+        media = float(np.mean(z))
+        for _, x in s.iterrows():
+            if x["franja"] + intradia.BARRAS > ultima or (x.inicio, a) in hechos:
+                continue
+            parte = partes.get(x["franja"], np.nan)
+            vol = sigma.get(x["fecha"], np.nan)
+            if not all(math.isfinite(v) and v > 0 for v in (vol, parte, x["close"])):
+                continue
+            esc = float(vol * np.sqrt(parte / 252))
+            k = memoria.ajuste(x.inicio)
+            q05, q50, q95 = (float(q) * esc * k for q in cuantiles)
+            ventaja = media * esc * k  # deriva histórica: no hay señal de dirección validada
             entrar, porque = intradia.decidir(ventaja, a)
-            diario.append({"inicio": str(x.inicio), "fecha": str(x["fecha"].date()), "activo": a, "cierre": float(x["close"]),
+            pred = {"inicio": str(x.inicio), "fecha": str(x["fecha"].date()), "activo": a, "cierre": float(x["close"]),
                            "s": esc, "ajuste": k, "p05": q05, "p50": q50, "p95": q95,
                            "p_caida": float(np.mean(z * esc * k < intradia.CAIDA)),
                            "tamano": 1.0 if q05 >= 0 else min(1.0, PERDIDA / -q05),
-                           "ventaja": ventaja, "costo": float(intradia.costo_ida_vuelta(a)), "entrar": bool(entrar), "porque": porque})
-        for p in diario:  # califica lo vencido, también lo recién agregado
-            if p["activo"] == a and "resultado" not in p and p["inicio"] in por_inicio:
-                i = por_inicio[p["inicio"]] + intradia.BARRAS
-                if i < len(s) and s.at[i, "fecha"] == s.at[i - intradia.BARRAS, "fecha"]:
-                    r = float(s.at[i, "close"] / p["cierre"] - 1)  # tipos de Python: el diario se guarda en JSON
-                    p["resultado"] = {"r": r, "dentro": bool(p["p05"] <= r <= p["p95"]), "cayo": bool(r < intradia.CAIDA),
-                                      "brier_caida": (p["p_caida"] - float(r < intradia.CAIDA)) ** 2}
+                           "ventaja": ventaja, "costo": float(intradia.costo_ida_vuelta(a)), "entrar": bool(entrar), "porque": porque}
+            if not valido(pred):
+                raise ValueError(f"Pronóstico inválido de {a} en {x.inicio}")
+            _calificar(pred, cierres)
+            diario.append(pred)
+            if "resultado" in pred:
+                memoria.registrar(x.inicio, pred["resultado"]["r"], esc)
     return diario
 
 
 def agregados(diario: list[dict]) -> dict:
-    cal = [p for p in diario if "resultado" in p]
+    cal = [p for p in diario if valido(p) and "resultado" in p]
+    conteos = {"pronosticos": len(diario), "calificados": len(cal),
+               "excluidos": sum(not valido(p) for p in diario)}
     if not cal:
-        return {"pronosticos": len(diario), "calificados": 0}
-    return {"pronosticos": len(diario), "calificados": len(cal),
+        return conteos
+    return {**conteos,
             "cobertura_5_95": float(np.mean([p["resultado"]["dentro"] for p in cal])),
             "caidas_mas_1": float(np.mean([p["resultado"]["cayo"] for p in cal])),
             "brier_caida": float(np.mean([p["resultado"]["brier_caida"] for p in cal]))}
+
+
+def guardar(diario: list[dict]) -> None:
+    """Mantiene intacto el último diario completo si falla la escritura."""
+    with TemporaryDirectory(dir=DIARIO.parent) as carpeta:
+        temporal = Path(carpeta) / DIARIO.name
+        with temporal.open("w", encoding="utf-8") as salida:
+            for p in diario:
+                salida.write(json.dumps(p, ensure_ascii=False, allow_nan=False) + "\n")
+        temporal.replace(DIARIO)
 
 
 def main() -> None:
@@ -158,16 +255,20 @@ def main() -> None:
         barras, vix = pd.DataFrame(), pd.Series(dtype=float)
     if not barras.empty:
         diario = actualizar(diario, barras, vix, calibracion())
+    else:
+        normalizar(diario)
     DIARIO.parent.mkdir(exist_ok=True)
-    DIARIO.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in diario), encoding="utf-8")
+    guardar(diario)
     ag = agregados(diario)
     RESUMEN.write_text("\n".join(["# Pronóstico a dos horas: diario de aciertos (agregados)", "",
                                   "Generado por `herramientas/intradia_vivo.py`. Solo agregados; los pronósticos viven en `salidas/`.", "",
                                   *[f"- {k}: {round(v, 4) if isinstance(v, float) else v}" for k, v in ag.items()], ""]),
                        encoding="utf-8")
-    if "--ahora" in sys.argv and diario:
-        ultimo = max(p["inicio"] for p in diario)
-        for p in sorted((p for p in diario if p["inicio"] == ultimo), key=lambda q: q["activo"]):
+    if "--ahora" in sys.argv:
+        actuales = vigentes(diario, datetime.now(UTC))
+        if not actuales:
+            print("Sin pronósticos vigentes de dos horas.")
+        for p in sorted(actuales.values(), key=lambda q: q["activo"]):
             print(f"{p['activo']}: próximas 2 h entre {100 * p['p05']:+.2f} % y {100 * p['p95']:+.2f} %; "
                   f"P(caer > 1 %) {100 * p['p_caida']:.1f} %; tamaño máx. {100 * p['tamano']:.0f} %; "
                   f"{'entrar' if p['entrar'] else 'no entrar'}: {p['porque']}")
