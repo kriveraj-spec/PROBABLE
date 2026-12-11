@@ -71,14 +71,16 @@ jobs:
           else
             uv run --locked --no-sync python -m herramientas.paper_intradia --enviar
           fi
+          # Qué hacer ahora, activo por activo (solo lee la cuenta; no manda órdenes).
+          uv run --locked --no-sync python -m herramientas.situacion || echo "::warning::situacion falló"
       - name: Guardar el estado en la rama estado-paper
         if: always() && steps.claves.outputs.hay == 'si'
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
-             coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
+             coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
           cd "$RUNNER_TEMP/estado"
           git init -q -b estado-paper
           git add -A
