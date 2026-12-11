@@ -24,3 +24,9 @@ Cobertura por año: 2022: A 90.4 %, B 90.0 %; 2023: A 88.9 %, B 88.2 %; 2024: A 
 
 - **H1, B frente a A:** diferencia -0.000318 (positiva: B mejor), IC 95 % -0.001036 a 0.000426, p = 0.8055 con 120 conglomerados → **no pasa**.
 - **Adopción:** no.
+
+## Lectura
+
+- **ACI no mejora:** empata con la escala aprendida vigente (p 0,81). No se adopta.
+- **Hallazgo útil:** la escala aprendida que ya usa el sistema lleva la cobertura a 5 sesiones de 87,6 % (sin corrección, LAB-33) a 89,2 %, casi el 90 % prometido. El problema que motivó LAB-32 a LAB-35 ya estaba resuelto en vivo, aunque esos estudios no lo incluían.
+- **Consecuencia:** la mezcla VIX + volatilidad propia de LAB-32, que mejoraba el puntaje 1,9 % pero se quedó a una milésima de la cobertura mínima, se debe volver a probar **junto con** la escala aprendida, como funcionaría en vivo. Es el siguiente protocolo (LAB-36).
