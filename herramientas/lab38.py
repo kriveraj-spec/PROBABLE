@@ -19,16 +19,9 @@ FIN_CAL, PRUEBA, FIN = "2022-01-01", "2022-01-01", "2025-01-01"
 
 def tabla(s: pd.DataFrame, sigma: pd.Series, prf: pd.Series) -> pd.DataFrame:
     """La tabla de `intradia.tabla` con dos escalas: sa (vigente) y sb (con la sesión en curso hasta la vela cerrada)."""
-    t = intradia.tabla(s, sigma, prf)
-    s = s.sort_values("inicio")
-    r2 = np.log(s["close"]).groupby(s["fecha"]).diff() ** 2  # rendimiento de la vela f frente a la f − 1 del mismo día
-    rv = r2.fillna(0.0).groupby(s["fecha"]).cumsum()
-    acum = prf.reindex(range(int(prf.index.max()) + 1)).fillna(0.0).cumsum()
-    t = t.join(pd.DataFrame({"rv": rv}, index=s.index), how="left")
-    lam = t["franja"].map(acum).clip(0, 1)
-    var_hoy = np.where(lam > 0, 252 * t["rv"] / lam.where(lam > 0), 0.0)
-    var_b = (1 - lam) * t["sigma_d"] ** 2 + lam * var_hoy
-    return t.assign(sa=t["s"], sb=np.sqrt(var_b) * np.sqrt(t["parte"] / 252), lam=lam)
+    a = intradia.tabla(s, sigma, prf)
+    b = intradia.tabla(s, sigma, prf, en_curso=True)
+    return a.assign(sa=a["s"], sb=b["s"].reindex(a.index))
 
 
 def evaluar(barras: pd.DataFrame) -> pd.DataFrame:

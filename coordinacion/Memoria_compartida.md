@@ -56,6 +56,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 | PR106-réplica | Mezcla escala fija + memoria del rango a 2 horas (Codex) en 16 activos, 2018–21 y 2022–24 | Pasa de forma consistente: la mezcla mejora el Winkler frente a la base en 30 de 32 casos y frente a la memoria sola en 30 de 32 (efectos pequeños). **Integrada en vivo** | [Respuesta_Claude_04](Respuesta_Claude_04.md) |
 | PR84-réplica | 7 estudios de dirección y entradas a 2 horas de Codex en 15 activos (CPER sin liquidez a 15 min) | Ninguno gana al efectivo ni al azar de igual frecuencia; los 30 dictámenes de autocrítica dicen «esperar». PR 84 queda como investigación | [Respuesta_Claude_04](Respuesta_Claude_04.md) |
 | LAB-37 | Mezcla base + memoria del PR 106 en el rango diario a 5 sesiones (10 activos, 2022–24) | No pasa (p 0,92): empeora el puntaje y baja la cobertura a 87,4 % (XLK 78,9 %). Con un voto por día y ventanas solapadas, el peso se va a la escala fija en años tranquilos. Se queda la escala aprendida | [resultados](../investigacion/LAB37_resultados.md) |
+| LAB-38 | Rango de 2 horas cuya escala suma lo que ya se movió la sesión (λ = fracción del perfil transcurrida), 15 activos, 2022–24 | **Pasa** (p < 0,0001): −3,7 pb de Winkler (−1,4 %), mejora en 15 de 15, cobertura 88,9 %. **Adoptado en vivo** para acciones y ETF | [resultados](../investigacion/LAB38_resultados.md) |
 
 ## Lecciones acumuladas
 

@@ -197,3 +197,37 @@ def test_diario_anterior_sin_mezcla_usa_su_ajuste_como_memoria():
     p = {"fecha": "2026-12-09", "s": 0.01, "ajuste": 2.0, "resultado": {"r": 0.0}}
     _, base, memoria = iv._perdidas(p, np.array([-1.0, 0.0, 1.0]))
     assert np.isclose(base, 0.02) and np.isclose(memoria, 0.04)
+
+
+def test_escala_con_la_sesion_en_curso_sin_mirar_adelante():
+    barras = _barras(3)
+    vix, cal = _contexto()
+    base = iv.actualizar([], barras, vix, cal)
+    cal["SPY"]["escala"] = iv.ESCALA_SESION
+    nueva = iv.actualizar([], barras, vix, cal)
+    assert len(base) == len(nueva) and all(p["escala"] == iv.ESCALA_SESION for p in nueva)
+    aperturas = [(a, b) for a, b in zip(base, nueva) if pd.Timestamp(a["inicio"]).strftime("%H:%M") == "09:30"]
+    assert aperturas and all(np.isclose(a["s"], b["s"]) for a, b in aperturas)  # λ = 0 al abrir
+    assert any(not np.isclose(a["s"], b["s"]) for a, b in zip(base, nueva))
+    corto = iv.actualizar([], barras.iloc[:40], vix, cal)  # cortar el futuro no cambia lo ya pronosticado
+    assert all(np.isclose(p["s"], q["s"]) for p, q in zip(corto, nueva))
+
+
+def test_memoria_ignora_pronosticos_de_otra_escala():
+    barras = _barras(6)
+    vix, cal = _contexto()
+    viejo = iv.actualizar([], barras.iloc[:104], vix, cal)  # escala anterior (sin etiqueta)
+    cal["SPY"]["escala"] = iv.ESCALA_SESION
+    d = iv.actualizar([dict(p) for p in viejo], barras, vix, cal)
+    nuevos = [p for p in d if p.get("escala") == iv.ESCALA_SESION]
+    assert nuevos and all(p["ajuste_memoria"] == 1 for p in nuevos[:40])  # empieza de cero
+
+
+def test_calibracion_compacta_del_repositorio(tmp_path, monkeypatch):
+    z = np.random.default_rng(0).normal(size=5000)
+    c = iv.compactar({"X": {"z": z, "perfil": None}}, puntos=2001)["X"]["z"]
+    assert len(c) == 2001 and np.isclose(np.quantile(c, 0.05), np.quantile(z, 0.05), atol=1e-3)
+    d = np.load(iv.CAL_REPO, allow_pickle=True)["cal"].item()
+    assert iv._vigente(d)
+    monkeypatch.setattr(iv, "CAL", tmp_path / "no_existe.npz")
+    assert iv._vigente(iv.calibracion())

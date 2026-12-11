@@ -140,11 +140,33 @@ def sigma_diaria(activo: str, cierres_diarios: pd.Series, vix: pd.Series, vol_pr
     return (pn.vol_propia(cierres_diarios) if activo in vol_propia else vix) / 100
 
 
-def tabla(s: pd.DataFrame, sigma: pd.Series, prf: pd.Series) -> pd.DataFrame:
+def rv_sesion(s: pd.DataFrame) -> pd.Series:
+    """Suma acumulada de rendimientos² de 15 minutos dentro de la sesión hasta cada vela cerrada (0 en la apertura)."""
+    s = s.sort_values("inicio")
+    r2 = np.log(s["close"]).groupby(s["fecha"]).diff() ** 2
+    return r2.fillna(0.0).groupby(s["fecha"]).cumsum()
+
+
+def peso_sesion(prf: pd.Series) -> pd.Series:
+    """λ(f): fracción del perfil horario ya transcurrida al cierre de la vela f (LAB-38)."""
+    return prf.reindex(range(int(prf.index.max()) + 1)).fillna(0.0).cumsum().clip(0, 1)
+
+
+def sigma_en_curso(sigma_previa, rv, lam):
+    """LAB-38 (adoptado): la varianza diaria mezcla la del cierre previo con la que lleva la sesión,
+    (1 − λ)·σ_prev² + λ·252·RV/λ. Con λ = 0 (apertura) es σ_prev."""
+    sigma_previa, rv, lam = np.asarray(sigma_previa, float), np.asarray(rv, float), np.asarray(lam, float)
+    hoy = np.where(lam > 0, 252 * rv / np.where(lam > 0, lam, 1.0), 0.0)
+    return np.sqrt((1 - lam) * sigma_previa**2 + lam * hoy)
+
+
+def tabla(s: pd.DataFrame, sigma: pd.Series, prf: pd.Series, en_curso: bool = False) -> pd.DataFrame:
     """Una fila por barra que permite un horizonte completo de 2 horas el mismo día:
-    escala s (conocida al cierre de la barra) y rendimiento r a 8 barras. `sigma`: sigma_diaria."""
+    escala s (conocida al cierre de la barra) y rendimiento r a 8 barras. `sigma`: sigma_diaria.
+    Con `en_curso`, la escala suma lo que ya se movió la sesión (LAB-38)."""
     sig = sigma.shift(1)  # solo la del cierre anterior
     s = s.sort_values("inicio").copy()
+    s["rv"] = rv_sesion(s)
     g = s.groupby("fecha")
     s["futuro"] = g["close"].shift(-BARRAS)
     s["franja_fin"] = g["franja"].shift(-BARRAS)
@@ -152,6 +174,8 @@ def tabla(s: pd.DataFrame, sigma: pd.Series, prf: pd.Series) -> pd.DataFrame:
     s["parte"] = s["franja"].map(partes_dos_horas(prf))
     s = s.loc[np.isfinite(s["parte"]) & (s["parte"] > 0)]
     s["sigma_d"] = s["fecha"].map(sig)
+    if en_curso:
+        s["sigma_d"] = sigma_en_curso(s["sigma_d"], s["rv"], s["franja"].map(peso_sesion(prf)))
     s["s"] = s["sigma_d"] * np.sqrt(s["parte"] / 252)
     s["r"] = s["futuro"] / s["close"] - 1
     s["z"] = s["r"] / s["s"]
