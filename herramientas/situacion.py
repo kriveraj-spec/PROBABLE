@@ -47,7 +47,7 @@ def linea_liga() -> str:
                         f"{r['sobre_deriva_pb']:+.1f} pb sobre «siempre sube»" for n, r in otros)
     estado = (f"candidato a revisión: {', '.join(cand)}" if cand else
               "ninguna señal de dirección validada; no se apuesta a la dirección")
-    return f"\n**Dirección (liga en vivo, LAB-42):** {estado}. {detalle}.\n"
+    return f"\n**Dirección (liga en vivo, LAB-42):** {estado}." + (f" {detalle}." if detalle else "") + "\n"
 
 
 def main() -> None:
