@@ -197,6 +197,10 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
                 memoria.registrar(pd.Timestamp(p["inicio"]), p["resultado"]["r"], p["s"])
         cuantiles = np.quantile(z, pn.CUANTILES)
         media = float(np.mean(z))
+        # Mezcla aprendida entre la escala fija y la memoria (réplica en 16 activos, Respuesta_Claude_04):
+        # cada sesión vota con el Winkler de sus pronósticos ya calificados; el peso se fija antes de la sesión.
+        perdidas = [_perdidas(p, cuantiles) for p in diario if p["activo"] == a and valido(p) and "resultado" in p]
+        pesos = {}
         for _, x in s.iterrows():
             if x["franja"] + intradia.BARRAS > ultima or (x.inicio, a) in hechos:
                 continue
@@ -205,12 +209,18 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
             if not all(math.isfinite(v) and v > 0 for v in (vol, parte, x["close"])):
                 continue
             esc = float(vol * np.sqrt(parte / 252))
-            k = memoria.ajuste(x.inicio)
+            m = memoria.ajuste(x.inicio)
+            fecha = str(x["fecha"].date())
+            if fecha not in pesos:
+                previas = [q for q in perdidas if q[0] < fecha]
+                pesos[fecha] = intradia.pesos_mezcla(*zip(*previas))[1] if previas else 0.5
+            w = pesos[fecha]
+            k = 1 + w * (m - 1)
             q05, q50, q95 = (float(q) * esc * k for q in cuantiles)
             ventaja = media * esc * k  # deriva histórica: no hay señal de dirección validada
             entrar, porque = intradia.decidir(ventaja, a)
             pred = {"inicio": str(x.inicio), "fecha": str(x["fecha"].date()), "activo": a, "cierre": float(x["close"]),
-                           "s": esc, "ajuste": k, "p05": q05, "p50": q50, "p95": q95,
+                           "s": esc, "ajuste": k, "ajuste_memoria": m, "peso_memoria": w, "p05": q05, "p50": q50, "p95": q95,
                            "p_caida": float(np.mean(z * esc * k < intradia.CAIDA)),
                            "tamano": 1.0 if q05 >= 0 else min(1.0, PERDIDA / -q05),
                            "ventaja": ventaja, "costo": float(intradia.costo_ida_vuelta(a)), "entrar": bool(entrar), "porque": porque}
@@ -220,7 +230,16 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
             diario.append(pred)
             if "resultado" in pred:
                 memoria.registrar(x.inicio, pred["resultado"]["r"], esc)
+                perdidas.append(_perdidas(pred, cuantiles))
     return diario
+
+
+def _perdidas(p: dict, cuantiles) -> tuple[str, float, float]:
+    """Winkler de la escala fija y de la escala con memoria para un pronóstico calificado.
+    Los pronósticos anteriores a la mezcla guardaban la memoria en `ajuste`."""
+    m = p.get("ajuste_memoria", p["ajuste"])
+    lo, hi, r = cuantiles[0] * p["s"], cuantiles[-1] * p["s"], p["resultado"]["r"]
+    return p["fecha"], float(intradia.winkler(lo, hi, r)), float(intradia.winkler(lo * m, hi * m, r))
 
 
 def agregados(diario: list[dict]) -> dict:

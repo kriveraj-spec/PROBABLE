@@ -83,6 +83,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.estudio_g01` · CMD `uv run python -m herramientas.estudio_g01` · Evaluación de G01 v1 (investigacion/G01_v1.md).
 - MOD `herramientas.estudio_g01_v2` · CMD `uv run python -m herramientas.estudio_g01_v2` · Evaluación de G01 v2, etapa 1 (investigacion/G01_v2.md).
 - MOD `herramientas.etiquetar` · CMD `uv run python -m herramientas.etiquetar` · Pre-registro con control del revisor C7 (Debilidades n.º 15).
+- MOD `herramientas.evaluar_memoria_2h` · CMD `uv run python -m herramientas.evaluar_memoria_2h` · Compara el rango fijo y el ajustado por errores vencidos en la misma muestra SIP.
 - MOD `herramientas.impulso` · CMD `uv run python -m herramientas.impulso` · Ejecutar con --demo o --datos datos --activo SPY. Las salidas son locales.
 - MOD `herramientas.informe_agente` · CMD `uv run python -m herramientas.informe_agente` · Escribe el informe diario del agente en salidas/informe_agente.md (local, sin versionar).
 - MOD `herramientas.intradia_validacion` · CMD `uv run python -m herramientas.intradia_validacion` · Valida el pronóstico a dos horas (probable/intradia.py): calibra en 2016–2021 y prueba en 2022–2024.
@@ -122,6 +123,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.paper_intradia` · CMD `uv run python -m herramientas.paper_intradia` · Cuenta paper de Alpaca, corto plazo: estrategias de horas que abren y cierran el mismo día. Mismas garantías que `cuenta_paper` (solo paper, clave PK, paro con …
 - MOD `herramientas.pronostico_diario` · CMD `uv run python -m herramientas.pronostico_diario` · Pronóstico diario en vivo (simulado) a 5 sesiones para SPY, QQQ, IWM y DIA, con diario de aciertos que califica cada pronóstico cuando madura y corrige la escal…
 - MOD `herramientas.red` · Reintentos para las consultas de red de la rutina (Alpaca y FRED).
+- MOD `herramientas.reparar_barras` · CMD `uv run python -m herramientas.reparar_barras` · Completa las barras regulares de 15 minutos que faltan en un parquet SIP (15 minutos sin operaciones). La barra insertada repite el último cierre (apertura = má…
 - MOD `herramientas.revision_impulso` · CMD `uv run python -m herramientas.revision_impulso` · Revisión de Claude de LAB-2 y LAB-3 (PR #19) sobre las salidas de diseño.
 - MOD `herramientas.revision_mensual` · CMD `uv run python -m herramientas.revision_mensual` · Revisión mensual del cerebro: junta en una página el estado de las vigilancias en vivo, las decisiones vigentes y los avisos de salud.
 - MOD `herramientas.rutina` · CMD `uv run python -m herramientas.rutina` · Audita el registro, actualiza las decisiones del cerebro y el panel sin abrir el navegador. La red solo se usa con --tom.

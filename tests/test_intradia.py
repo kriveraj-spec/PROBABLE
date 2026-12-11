@@ -165,3 +165,35 @@ def test_error_de_escritura_conserva_el_diario(tmp_path, monkeypatch):
         iv.guardar([{"numero": 2}, {"numero": np.nan}])
     assert json.loads(ruta.read_text()) == {"numero": 1}
     assert list(tmp_path.iterdir()) == [ruta]
+
+
+def test_winkler_igual_al_de_lab24():
+    from herramientas.lab24 import winkler
+
+    r = np.array([-0.03, 0.0, 0.02])
+    assert np.allclose(intradia.winkler(-0.01, 0.01, r), winkler(-0.01, 0.01, r))
+
+
+def test_vivo_aplica_la_mezcla_aprendida_por_sesion():
+    barras = _barras(6)
+    vix, cal = _contexto()
+    d = iv.actualizar([], barras, vix, cal)
+    for p in d:
+        assert np.isclose(p["ajuste"], 1 + p["peso_memoria"] * (p["ajuste_memoria"] - 1))
+        assert 0.005 <= p["peso_memoria"] <= 0.995
+    por_dia = {}
+    for p in d:
+        por_dia.setdefault(p["fecha"], set()).add(p["peso_memoria"])
+    assert all(len(v) == 1 for v in por_dia.values())  # un solo peso por sesión
+    assert por_dia[d[0]["fecha"]] == {0.5}
+    # El peso de cada sesión sale solo de las sesiones anteriores.
+    cuantiles = np.quantile(cal["SPY"]["z"], intradia.pn.CUANTILES)
+    fechas = sorted(por_dia)
+    previas = [iv._perdidas(p, cuantiles) for p in d if p["fecha"] < fechas[3] and "resultado" in p]
+    assert por_dia[fechas[3]] == {intradia.pesos_mezcla(*zip(*previas))[1]}
+
+
+def test_diario_anterior_sin_mezcla_usa_su_ajuste_como_memoria():
+    p = {"fecha": "2026-12-09", "s": 0.01, "ajuste": 2.0, "resultado": {"r": 0.0}}
+    _, base, memoria = iv._perdidas(p, np.array([-1.0, 0.0, 1.0]))
+    assert np.isclose(base, 0.02) and np.isclose(memoria, 0.04)
