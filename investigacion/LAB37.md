@@ -30,7 +30,12 @@ En el rango a 2 horas, mezclar la escala fija con la escala que aprende de sus e
 
 ## Adenda C7
 
-Si el revisor objeta, la respuesta se agrega aquí antes de etiquetar.
+- **Objeción:** «la información 'cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario' ya se probó y se descartó».
+  - **Respuesta:** no se busca una señal nueva en esa información. Se cambia cómo el rango combina su escala fija con la que aprende de sus errores. Es la misma situación que LAB-35. La regla viene de otro horizonte (2 horas), donde se replicó en 16 activos. Es una sola variante, fijada antes de correr.
+- **Objeción:** «potencia insuficiente: con estos datos el efecto esperado no se detectaría».
+  - **Respuesta:** es cierto, y se declara antes de correr. En 2 horas la mezcla mejoró el puntaje cerca de 0,8 % frente a la memoria sola. Aquí eso equivale a unos 0,001, cerca del mínimo detectable con 120 conglomerados.
+  - Si H1 no pasa, el resultado se lee como «no demostrado» y no como «la mezcla es peor».
+  - La regla de adopción no se relaja: solo se adopta si H1 pasa.
 
 ```propuesta
 {"id": "LAB-37", "mecanismo": "La escala aprendida acumula todos los errores en vivo y puede quedar ancha o angosta de más; una mezcla con la escala fija, ponderada por el puntaje reciente de cada una, elige la que viene funcionando mejor y reduce el puntaje de Winkler, como pasó en el rango a 2 horas en 16 activos", "referencia": "Vovk (agregación de expertos, 1990); Cesa-Bianchi y Lugosi 2006 (Prediction, Learning, and Games); réplica de Claude del PR 106 (Respuesta_Claude_04)", "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario", "frecuencia": "diaria (horizonte de 5 sesiones)", "variantes": 1, "n_esperado": 7500, "sigma": 0.04, "efecto_esperado": 0.001}
