@@ -70,6 +70,11 @@ jobs:
             uv run --locked --no-sync python -m herramientas.cuenta_paper --enviar
           else
             uv run --locked --no-sync python -m herramientas.paper_intradia --enviar
+            # Rango a dos horas vigente durante la sesión (antes solo existía el de la noche anterior).
+            # Una vez por hora (corridas de :35) para cuidar los minutos gratis de Actions.
+            if [ "$(date -u +%M)" -ge 30 ]; then
+              uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
+            fi
           fi
           # Qué hacer ahora, activo por activo (solo lee la cuenta; no manda órdenes).
           uv run --locked --no-sync python -m herramientas.situacion || echo "::warning::situacion falló"

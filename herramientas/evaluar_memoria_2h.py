@@ -13,17 +13,9 @@ from probable import intradia
 
 def mezclar(prueba, lo, hi):
     """Cada sesión tiene un solo voto. Los pesos se fijan antes de la primera vela."""
-    perdidas = pd.DataFrame(index=prueba.index)
-    for nombre, escala in [("base", prueba.s), ("memoria", prueba.s * prueba.ajuste)]:
-        perdidas[nombre] = winkler(lo * escala, hi * escala, prueba.r)
-    pesos = {}
-    peso = 0.5
-    for fecha, base, memoria in perdidas.groupby(prueba.fecha).mean().itertuples():
-        pesos[fecha] = peso
-        if base != memoria:
-            razon = np.exp((base - memoria) / (base + memoria))
-            posterior = peso * razon / (1 - peso + peso * razon)
-            peso = 0.99 * posterior + 0.005
+    perdidas = {nombre: winkler(lo * escala, hi * escala, prueba.r)
+                for nombre, escala in [("base", prueba.s), ("memoria", prueba.s * prueba.ajuste)]}
+    pesos, _ = intradia.pesos_mezcla(prueba.fecha, perdidas["base"], perdidas["memoria"])
     return prueba.fecha.map(pesos)
 
 
@@ -39,19 +31,21 @@ def intervalo(diferencias):
     return np.quantile(valores[indices].mean(axis=1), [0.025, 0.975])
 
 
-def evaluar(barras: pd.DataFrame) -> pd.DataFrame:
+def evaluar(barras: pd.DataFrame, prueba_desde: str = "2018-01-01", hasta: str = "2022-01-01") -> pd.DataFrame:
+    """Calibra desde 2016 hasta `prueba_desde` y evalúa hasta `hasta` (exclusivo). Por defecto, el diseño de Codex;
+    la réplica de Claude usa además prueba_desde=2022-01-01, hasta=2025-01-01."""
     s = intradia.sesion(barras).sort_values("inicio")
     if s.inicio.duplicated().any() or not np.isfinite(s.close).all() or (s.close <= 0).any():
         raise ValueError("Hay barras duplicadas o precios inválidos")
-    s = s.loc[(s.fecha >= "2016-01-01") & (s.fecha < "2022-01-01")]
-    entrenamiento = s.loc[s.fecha < "2018-01-01"]
+    s = s.loc[(s.fecha >= "2016-01-01") & (s.fecha < hasta)]
+    entrenamiento = s.loc[s.fecha < prueba_desde]
     if entrenamiento.empty:
         raise ValueError("Faltan sesiones de calibración")
     perfil = intradia.perfil(entrenamiento)
     sigma = realizada(s)[1] / 100
     t = intradia.tabla(s, sigma, perfil)
-    z = t.loc[t.fecha < "2018-01-01", "z"].to_numpy()
-    prueba = t.loc[t.fecha >= "2018-01-01"].copy()
+    z = t.loc[t.fecha < prueba_desde, "z"].to_numpy()
+    prueba = t.loc[t.fecha >= prueba_desde].copy()
     if not len(z) or prueba.empty or not np.isfinite(t.z).all():
         raise ValueError("Se necesita calibración y evaluación con escalas válidas")
 
@@ -109,20 +103,24 @@ def evaluar(barras: pd.DataFrame) -> pd.DataFrame:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archivos", type=Path, nargs="+")
+    parser.add_argument("--prueba-desde", default="2018-01-01")
+    parser.add_argument("--hasta", default="2022-01-01", help="exclusivo; nunca después de 2025-01-01 (bloque sellado)")
     args = parser.parse_args()
+    if pd.Timestamp(args.hasta) > pd.Timestamp("2025-01-01"):
+        raise SystemExit("2025 en adelante es la prueba final sellada")
     for archivo in args.archivos:
         barras = pd.read_parquet(
             archivo,
             columns=["symbol", "timestamp", "close"],
             filters=[
                 ("timestamp", ">=", pd.Timestamp("2016-01-01", tz="UTC")),
-                ("timestamp", "<", pd.Timestamp("2022-01-01", tz="UTC")),
+                ("timestamp", "<", pd.Timestamp(args.hasta, tz="UTC")),
             ],
         )
         if barras.empty:
             raise ValueError(f"Sin datos de diseño en {archivo}")
         for activo, grupo in barras.groupby("symbol"):
-            print(evaluar(grupo).assign(activo=activo).round(6).to_string(index=False))
+            print(evaluar(grupo, args.prueba_desde, args.hasta).assign(activo=activo).round(6).to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -60,6 +60,33 @@ class MemoriaEscala:
         return self.factor
 
 
+ALFA_RANGO = 0.10  # rango 5–95 %: la pérdida de Winkler castiga con 2/α cada salida
+
+
+def winkler(lo, hi, r):
+    """Pérdida de intervalo (ancho + castigo por quedar fuera); menor es mejor."""
+    return (hi - lo) + 2 / ALFA_RANGO * np.maximum(lo - r, 0) + 2 / ALFA_RANGO * np.maximum(r - hi, 0)
+
+
+def pesos_mezcla(fechas, perdida_base, perdida_memoria) -> tuple[dict, float]:
+    """Peso de la memoria por sesión, aprendido con las sesiones anteriores (PR 106, revisado por Claude).
+
+    Cada sesión vota una vez con su Winkler medio de la escala fija frente a la escala con memoria.
+    El peso de una sesión se fija antes de su primera vela; arranca en 0,5 y queda entre 0,005 y 0,995.
+    Devuelve el peso usado en cada sesión y el que tocaría a la sesión siguiente.
+    Réplica en 16 activos (2018–21 y 2022–24): la mezcla mejora a la escala fija en 30 de 32 casos y a la
+    memoria sola en 30 de 32 (coordinacion/Respuesta_Claude_04.md)."""
+    tabla = pd.DataFrame({"fecha": list(fechas), "base": list(perdida_base), "memoria": list(perdida_memoria)})
+    pesos, peso = {}, 0.5
+    for fecha, base, memoria in tabla.groupby("fecha")[["base", "memoria"]].mean().itertuples():
+        pesos[fecha] = peso
+        if base != memoria:
+            razon = np.exp((base - memoria) / (base + memoria))
+            posterior = peso * razon / (1 - peso + peso * razon)
+            peso = 0.99 * posterior + 0.005
+    return pesos, peso
+
+
 def costo_ida_vuelta(activo: str) -> float:
     """Costo de entrar y salir: cruzar dos veces el medio spread más el margen de deslizamiento en cada lado
     (y la comisión en cripto)."""
