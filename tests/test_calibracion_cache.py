@@ -27,3 +27,19 @@ def test_la_nube_usa_la_distribucion_guardada(tmp_path, monkeypatch):
         pdx.calibracion(1, cache)  # un horizonte que nunca se calibró no se inventa
     with pytest.raises(FileNotFoundError):
         pdx.calibracion(5, tmp_path / "no_hay.npz")
+
+
+def test_vix_de_cboe_completa_lo_que_fred_no_tiene(monkeypatch):
+    fred = "observation_date,VIXCLS\n2026-12-09,20.7\n2026-12-10,\n"
+    cboe = "DATE,OPEN,HIGH,LOW,CLOSE\n12/08/2026,19,21,18,19.5\n12/09/2026,20,22,19,99.0\n12/10/2026,21,24,20,23.4\n"
+    monkeypatch.setattr(pdx, "_bajar", lambda url: (cboe if "cboe" in url else fred).encode())
+    v = pdx.vix_vivo()
+    assert v[pd.Timestamp("2026-12-09")] == 20.7  # lo que FRED ya tiene no se toca
+    assert v[pd.Timestamp("2026-12-10")] == 23.4  # el día que FRED aún no publica sale de Cboe
+
+    def falla(url):
+        if "cboe" in url:
+            raise OSError("sin red")
+        return fred.encode()
+    monkeypatch.setattr(pdx, "_bajar", falla)
+    assert list(pdx.vix_vivo().index) == [pd.Timestamp("2026-12-09")]

@@ -40,7 +40,8 @@ def main() -> None:
     ahora = datetime.now(UTC)
     cli = cp.cliente_paper()
     reloj = cli.get_clock()
-    posiciones = {p.symbol: {"cantidad": float(p.qty), "precio": float(p.current_price or 0) or None}
+    posiciones = {p.symbol: {"cantidad": float(p.qty), "precio": float(p.current_price or 0) or None,
+                             "cierre_previo": float(p.lastday_price or 0) or None}
                   for p in cli.get_all_positions()}
     pendientes = {o.symbol for o in cli.get_orders() if str(o.client_order_id or "").startswith("probable-")}
     corrida = ahora + timedelta(minutes=30) if reloj.is_open else reloj.next_open.astimezone(UTC)
