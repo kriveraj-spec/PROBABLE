@@ -44,7 +44,9 @@ Para todos ellos la única prueba honesta es en vivo (como LAB-28).
 
 ## Adenda C7
 
-Si el revisor objeta, la respuesta se agrega aquí antes de etiquetar.
+Objeción: «potencia insuficiente: con estos datos el efecto esperado no se detectaría».
+
+Respuesta: es cierto para el mínimo de 200 apuestas, que es un piso y no un tamaño final. La liga es prospectiva y sigue acumulando: no hay una fecha de corte que obligue a decidir con poca potencia. Mientras no se cumpla la regla, la lectura es «sin evidencia todavía». No se baja el umbral ni se elige el mejor momento para mirar: la regla se evalúa siempre con todo lo acumulado.
 
 ```propuesta
 {"id": "LAB-42", "mecanismo": "Evaluación prospectiva: una señal de dirección solo demuestra algo si apuesta antes de que pase; la liga compara cada competidor con la deriva y con una moneda en las mismas ventanas de 2 horas", "referencia": "Harvey, Liu y Zhu 2016 (... and the cross-section of expected returns, RFS: el umbral de evidencia sube con cada prueba); McLean y Pontiff 2016 (Does academic research destroy stock return predictability?, J. Finance); LAB-28 de PROBABLE (vigilancia prospectiva)", "informacion": "diario intradía en vivo (velas de 15 minutos de Alpaca desde 2026-12-09) y apuestas externas con hora", "frecuencia": "intradía (2 horas), 5 decisiones por sesión", "variantes": 1, "n_esperado": 200, "sigma": 0.006, "efecto_esperado": 0.0008}
