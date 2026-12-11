@@ -65,3 +65,10 @@ def test_alertas_solo_si_cambia():
     assert [x.activo for x in si.nuevas(rotas, previas)] == ["SPY"]
     texto = si.redactar(AHORA, rotas, [], si.nuevas(rotas, previas))
     assert "13:00 de Lima" in texto and "REDUCCIÓN ⚠" in texto
+
+
+def test_invalidacion_sobre_el_ultimo_cierre():
+    # pronóstico viejo (cierre 700) pero el último cierre fue 650: el nivel sale de 650, no de 700
+    lineas, _ = evaluar({"SPY": {"cantidad": 3.0, "precio": 645.0, "cierre_previo": 650.0}})
+    spy = next(x for x in lineas if x.activo == "SPY")
+    assert "637.00" in spy.invalidacion and spy.estado == "MANTENIMIENTO" and not spy.rota

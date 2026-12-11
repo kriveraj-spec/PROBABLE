@@ -86,7 +86,10 @@ def evaluar(ahora: datetime, posiciones: dict[str, dict], libros: dict, ops_hora
         if abs(real) < TOLERANCIA and meta < TOLERANCIA:
             continue
         p1, precio = pronos_1d.get(s), posiciones.get(s, {}).get("precio")
-        nivel = _nivel(p1["cierre"], p1["p05"]) if p1 else None
+        # El pronóstico a 1 día suele ser de una sesión anterior (el VIX llega con un día de retraso): se usa su
+        # ancho (p05) sobre el último cierre conocido, no su precio viejo.
+        ref = posiciones.get(s, {}).get("cierre_previo") or (p1["cierre"] if p1 else None)
+        nivel = _nivel(ref, p1["p05"]) if p1 and ref else None
         rota = bool(nivel and precio and precio < nivel)
         inval = f"bajo {nivel:.2f} (escenario malo a 1 día)" if nivel else "sin pronóstico a 1 día"
         if abs(real - meta) < TOLERANCIA:
