@@ -150,3 +150,64 @@ def test_cobertura_cuenta_fechas_sin_inventar_velas():
         "velas_ausentes": 2,
         "sesiones_afectadas": 1,
     }
+
+
+def test_reintentar_sin_identidad_ni_diario(tmp_path, monkeypatch):
+    import hashlib
+    import os
+
+    from herramientas import compartir_replica as envio
+    from herramientas.informe_replica import serializar, texto
+
+    for persona in ("AUTHOR", "COMMITTER"):
+        for campo in ("NAME", "EMAIL"):
+            monkeypatch.delenv(f"GIT_{persona}_{campo}", raising=False)
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    origen = tmp_path / "destino.git"
+    local = tmp_path / "local"
+    subprocess.run(["git", "init", "--bare", "-q", str(origen)], check=True)
+    subprocess.run(["git", "init", "-q", str(local)], check=True)
+    envio._git(local, "config", "user.useConfigOnly", "true")
+    arbol = envio._git(local, "mktree", contenido="")
+    with pytest.raises(RuntimeError, match="commit-tree.*128"):
+        envio._git(local, "commit-tree", arbol, "-m", "prueba")
+
+    informe = {
+        "protocolo": 1,
+        "carteras": [],
+        "transferencia": None,
+        "faltan": [],
+        "sesiones": 1008,
+        "barras": {"SPY": "abc"},
+        "motivos_selector": {},
+        "esperas": dict.fromkeys(
+            ["total", "solo_perdidas", "solo_ganancias", "mixtas", "sin_cambio"], 0
+        ),
+    }
+    contenido = serializar(informe)
+    identificador = hashlib.sha256(contenido.encode()).hexdigest()[:16]
+    carpeta = local / "coordinacion" / "replicas_2h" / identificador
+    carpeta.mkdir(parents=True)
+    archivo = carpeta / "resultados.json"
+    archivo.write_text(contenido, encoding="utf-8")
+    (carpeta / "resumen.md").write_text("texto ajeno")
+    monkeypatch.setattr(
+        envio,
+        "compartir",
+        lambda raiz, clave, md, datos: envio._enviar(
+            raiz, str(origen), clave, md, datos
+        ),
+    )
+    envio.publicar_guardado(local, carpeta)
+    envio.publicar_guardado(local, carpeta)
+    ref = f"replicas-2h/{identificador}"
+    assert envio._git(origen, "show", f"{ref}:resumen.md") == texto(informe).strip()
+    assert (
+        envio._git(origen, "log", "-1", "--format=%ae", ref)
+        == "replicas@probable.invalid"
+    )
+    assert envio._identidad(local)
+    archivo.write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="no coincide"):
+        envio.publicar_guardado(local, carpeta)

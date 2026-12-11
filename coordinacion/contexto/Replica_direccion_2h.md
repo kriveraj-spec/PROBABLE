@@ -36,3 +36,7 @@ La lógica se comprobó en 49 pruebas del laboratorio, incluida la asignación c
 ## Datos incompletos
 
 Con `--parcial` el programa comprueba las velas regulares del calendario NYSE de 2016 a 2021 antes de entrenar cada símbolo. Si falta alguna, excluye el símbolo completo y registra las cantidades de velas y jornadas afectadas. La exclusión puede cambiar el universo y sesgar la comparación hacia los activos con mejor cobertura. Revisar la lista de exclusiones antes de interpretar una réplica. Los símbolos repetidos y las barras inválidas siguen deteniendo la corrida.
+
+## Reintentar una publicación
+
+Si el informe ya se guardó, ejecutar `uv run --no-project python -m herramientas.compartir_replica ID` desde la raíz de la copia que lo generó. Sustituir ID por el identificador de 16 caracteres o la ruta de la carpeta. La utilidad verifica el identificador del JSON y reconstruye el resumen sin consultar datos de mercado. Si falta el nombre o correo de Git, se completa solo para ese commit con la identidad de laboratorio PROBABLE y replicas@probable.invalid. La autenticación sigue a cargo del usuario de GitHub configurado en el equipo.
