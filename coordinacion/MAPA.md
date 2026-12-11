@@ -113,6 +113,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab36` · CMD `uv run python -m herramientas.lab36` · LAB-36: mezcla VIX + realizada frente a solo el VIX, ambos con la escala aprendida como en vivo (protocolo en investigacion/LAB36.md).
 - MOD `herramientas.lab37` · CMD `uv run python -m herramientas.lab37` · LAB-37: mezcla base + memoria (regla del PR 106) frente a la escala aprendida vigente en el rango diario (protocolo en investigacion/LAB37.md).
 - MOD `herramientas.lab38` · CMD `uv run python -m herramientas.lab38` · LAB-38: escala del rango de 2 horas con la volatilidad de la sesión en curso (protocolo en investigacion/LAB38.md).
+- MOD `herramientas.lab39` · CMD `uv run python -m herramientas.lab39` · LAB-39: ¿el mercado sube de noche y no de día? (protocolo en investigacion/LAB39.md).
 - MOD `herramientas.lab4` · CMD `uv run python -m herramientas.lab4` · LAB-4 en el periodo de diseño (investigacion/LAB4.md).
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
