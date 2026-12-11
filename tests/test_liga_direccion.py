@@ -64,3 +64,11 @@ def test_linea_de_la_situacion(tmp_path, monkeypatch):
 def test_solo_cuenta_desde_el_pre_registro():
     d = [_p("2026-12-11 09:45:00-05:00", 0.01), _p("2026-12-14 09:45:00-05:00", 0.01)]
     assert L.liga(d, [])["siempre sube (deriva)"]["apuestas"] == 1
+
+
+def test_linea_sin_apuestas_no_deja_puntos_sueltos(tmp_path, monkeypatch):
+    from herramientas import situacion
+    monkeypatch.setattr(situacion.cp, "RAIZ", tmp_path)
+    (tmp_path / "salidas").mkdir()
+    (tmp_path / "salidas" / "liga_direccion.json").write_text("{}")
+    assert ". ." not in situacion.linea_liga()
