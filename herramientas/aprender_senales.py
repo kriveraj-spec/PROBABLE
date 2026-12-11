@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from herramientas import memoria_probabilistica
+from herramientas import memoria_probabilistica, valor_esperado_2h
 from herramientas.buscar_reglas_2h import REGLAS, buscar
 from herramientas.direccion_dos_horas import preparar
 from herramientas.entrenar_entradas import leer_bloques
@@ -80,6 +80,7 @@ def main():
     args = parser.parse_args()
     args.salidas.mkdir(parents=True, exist_ok=True)
     tablas, totales, pronosticos, puntajes = [], [], [], []
+    decisiones_valor, resumen_valor = [], []
     estados = {}
     with abrir(args.salidas / "experiencias.sqlite") as db:
         vistos = set()
@@ -90,6 +91,9 @@ def main():
             panel = preparar(muestras(b).assign(activo=simbolo))
             d, _ = buscar(panel)
             pron, estados[simbolo] = memoria_probabilistica.reproducir(panel, db)
+            valor = valor_esperado_2h.evaluar(panel, pron)
+            decisiones_valor.append(valor)
+            resumen_valor.append(valor_esperado_2h.resumir(valor))
             pronosticos.append(pron)
             puntajes.append(memoria_probabilistica.puntajes(pron).assign(activo=simbolo))
             m = reproducir(d, db)
@@ -97,6 +101,8 @@ def main():
             totales.append({"activo": simbolo, **resumen(m)})
     if not tablas:
         raise ValueError("Sin barras de diseño")
+    pd.concat(decisiones_valor).to_csv(args.salidas / "decisiones_valor.csv")
+    pd.DataFrame(resumen_valor).to_csv(args.salidas / "resumen_valor.csv", index=False)
     pd.concat(tablas).to_csv(args.salidas / "decisiones.csv")
     pd.concat(pronosticos).to_csv(args.salidas / "probabilidades.csv")
     metricas = pd.concat(puntajes)
