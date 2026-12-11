@@ -43,11 +43,11 @@ def tabla(diario: list[dict]) -> pd.DataFrame:
             continue
         t = pd.Timestamp(p["inicio"]).tz_convert(intradia.ZONA)
         franja = (t.hour * 60 + t.minute - (9 * 60 + 30)) // 15
-        filas.append({"inicio": t, "fecha": str(t.date()), "activo": p["activo"], "franja": franja,
+        filas.append({"inicio": t, "fecha": str(t.date()), "activo": p["activo"], "franja": franja, "cierre": p.get("cierre"),
                       "p05": p.get("p05"), "p95": p.get("p95"), "valido": "excluido" not in p, "r": _r(p),
                       "costo": float(p.get("costo") or intradia.costo_ida_vuelta(p["activo"]))})
     if not filas:
-        return pd.DataFrame(columns=["inicio", "fecha", "activo", "franja", "p05", "p95", "valido", "r", "costo"])
+        return pd.DataFrame(columns=["inicio", "fecha", "activo", "franja", "cierre", "p05", "p95", "valido", "r", "costo"])
     return pd.DataFrame(filas).sort_values(["activo", "inicio"]).reset_index(drop=True)
 
 
