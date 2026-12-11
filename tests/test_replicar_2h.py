@@ -138,3 +138,15 @@ def test_esperas_sin_doble_conteo_ni_calentamiento():
         "mixtas": 1,
         "sin_cambio": 1,
     }
+
+
+def test_cobertura_cuenta_fechas_sin_inventar_velas():
+    from herramientas.replicar_2h import revisar_cobertura
+
+    horas = pd.date_range("2020-11-27 14:30", periods=14, freq="15min", tz="UTC")
+    barras = pd.DataFrame({"timestamp": horas})
+    assert revisar_cobertura(barras, horas) is None
+    assert revisar_cobertura(barras.drop(index=[2, 8]), horas) == {
+        "velas_ausentes": 2,
+        "sesiones_afectadas": 1,
+    }

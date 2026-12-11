@@ -156,17 +156,42 @@ def revisar_esperas(diario):
     }
 
 
-def replicar(archivos):
+def revisar_cobertura(barras, esperadas):
+    """Cuenta aperturas esperadas sin rellenar huecos ni leer precios posteriores."""
+    horas = pd.DatetimeIndex(pd.to_datetime(barras.timestamp, utc=True))
+    faltantes = esperadas.difference(horas)
+    if faltantes.empty:
+        return None
+    return {
+        "velas_ausentes": len(faltantes),
+        "sesiones_afectadas": faltantes.normalize().nunique(),
+    }
+
+
+def replicar(archivos, *, parcial=False):
     # El orden también decide los empates entre estrategias.
     planes = {"lineal": [], "individual": [], "individual_base": []}
     paneles, datos = {}, {}
     sesiones = mcal.get_calendar("NYSE").schedule(
-        start_date="2018-01-01", end_date="2021-12-31"
+        start_date="2016-01-01", end_date="2021-12-31"
     )
-    calendario = pd.DatetimeIndex(sesiones.market_close, name="cierre_sesion")
+    calendario = pd.DatetimeIndex(
+        sesiones.loc["2018":].market_close, name="cierre_sesion"
+    )
+    esperadas = mcal.date_range(
+        sesiones, frequency="15min", closed="left", force_close=False
+    )
+    excluidos = {}
     for simbolo, barras in leer_bloques(archivos):
-        if simbolo not in CLAUDE or simbolo in datos:
+        if simbolo not in CLAUDE or simbolo in datos or simbolo in excluidos:
             raise ValueError(f"Símbolo inesperado o duplicado: {simbolo}")
+        print(f"Revisando {simbolo}...", flush=True)
+        if parcial:
+            incidencia = revisar_cobertura(barras, esperadas)
+            if incidencia:
+                excluidos[simbolo] = incidencia
+                print(f"{simbolo} excluido: {incidencia}", flush=True)
+                continue
         datos[simbolo] = huella_datos(barras)
         d, _ = reproducir(barras)
         fechas = pd.DatetimeIndex(d.cierre_sesion.unique(), name="cierre_sesion")
@@ -178,6 +203,7 @@ def replicar(archivos):
     if not datos:
         raise ValueError("Sin datos de diseño")
     if len(datos) > 1:
+        print(f"Comparando memorias de {len(datos)} activos...", flush=True)
         planes.update(compartida=[], compartida_base=[])
         registrar_episodios(planes, "compartida", pd.concat(paneles.values()))
     filas, contraste, diario = evaluar(planes, calendario)
@@ -186,6 +212,7 @@ def replicar(archivos):
         "codigo": huella_codigo(),
         "barras": datos,
         "faltan": sorted(CLAUDE - set(datos)),
+        "excluidos_por_cobertura": excluidos,
         "sesiones": len(calendario),
         "python": platform.python_version(),
         "versiones": {
@@ -219,6 +246,15 @@ def texto(informe):
             f"| {r['modelo']} | {r['operaciones']} | {r['meses_activos']} | {r['neto_pb']:.4f} | "
             f"{r['doble_pb']:.4f} | {r['sin_mejor_mes_pb']:.4f} | {r['caida_maxima_pb']:.4f} |"
         )
+    if informe.get("excluidos_por_cobertura"):
+        lineas.extend(
+            ["", "Réplica parcial. Faltan barras regulares en estos activos.", ""]
+        )
+        for simbolo, detalle in sorted(informe["excluidos_por_cobertura"].items()):
+            lineas.append(
+                f"- {simbolo} con {detalle['velas_ausentes']} velas ausentes "
+                f"en {detalle['sesiones_afectadas']} sesiones."
+            )
     t = informe["transferencia"]
     lineas.append("")
     if t is None:
@@ -326,8 +362,13 @@ def main():
         action="store_true",
         help="Publicar solo los dos agregados en una rama nueva de PROBABLE",
     )
+    parser.add_argument(
+        "--parcial",
+        action="store_true",
+        help="Excluir y documentar activos con huecos en las sesiones regulares de 2016–2021",
+    )
     args = parser.parse_args()
-    informe, diario = replicar(args.parquet)
+    informe, diario = replicar(args.parquet, parcial=args.parcial)
     ruta = guardar(informe, diario, args.salidas, args.destino)
     print(texto(informe))
     print(f"Informe compartible en {ruta}")

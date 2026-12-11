@@ -32,3 +32,7 @@ Para comparar corridas, revisar en el JSON la huella del código, las huellas de
 [Informe agregado de SPY](../replicas_2h/c46362b9f4568fb8/resumen.md). En 1 008 sesiones, el selector mantuvo efectivo. Descontando 126 sesiones de calentamiento, faltó actividad en 34 y en 848 ninguna estrategia tuvo puntuación positiva. La decisión obtuvo el mismo resultado que el efectivo. En 120 sesiones alguna alternativa habría ganado y ninguna habría perdido. En 171 ocurrió lo contrario. El recuento es retrospectivo.
 
 La lógica se comprobó en 49 pruebas del laboratorio, incluida la asignación con 16 activos artificiales. La publicación y sus reintentos se probaron con un repositorio Git temporal. Se ejecutó la ruta conjunta con dos series de precios generadas y queda pendiente la prueba con los demás históricos SIP reales. La publicación del agregado de SPY en el PR usa la rama del laboratorio.
+
+## Datos incompletos
+
+Con `--parcial` el programa comprueba las velas regulares del calendario NYSE de 2016 a 2021 antes de entrenar cada símbolo. Si falta alguna, excluye el símbolo completo y registra las cantidades de velas y jornadas afectadas. La exclusión puede cambiar el universo y sesgar la comparación hacia los activos con mejor cobertura. Revisar la lista de exclusiones antes de interpretar una réplica. Los símbolos repetidos y las barras inválidas siguen deteniendo la corrida.
