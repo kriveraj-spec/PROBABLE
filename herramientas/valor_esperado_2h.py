@@ -21,6 +21,38 @@ def decidir(historial, probabilidades, riesgo):
     return bruto, lado
 
 
+def _corregir_optimismo(d):
+    """Aprende del resultado de todas las propuestas originales al vencer su ventana."""
+    historial = {lado: deque(maxlen=20) for lado in (-1, 1)}
+    pendientes, propuestas = [], []
+    for f in d.loc[d.lado.ne(0)].itertuples():
+        while pendientes and pendientes[0][0] <= f.Index:
+            _, _, lado, error = heappop(pendientes)
+            historial[lado].append(error)
+        errores = historial[f.lado]
+        correccion = min(0.0, sum(errores) / (len(errores) + 10))
+        ajustado = f.neto_esperado + correccion
+        propuestas.append(
+            (f.Index, len(errores), ajustado, f.lado if ajustado > 0 else 0)
+        )
+        heappush(pendientes, (f.salida, f.Index, f.lado, f.neto - f.neto_esperado))
+
+    campos = [
+        "decision",
+        "experiencias_lado",
+        "neto_propuesta_ajustado",
+        "lado_filtrado",
+    ]
+    ajustes = (
+        pd.DataFrame(propuestas, columns=campos).set_index("decision").reindex(d.index)
+    )
+    d["experiencias_lado"] = ajustes.experiencias_lado.astype("Int64")
+    d["neto_propuesta_ajustado"] = ajustes.neto_propuesta_ajustado.astype(float)
+    d["lado_filtrado"] = ajustes.lado_filtrado.astype("Int64").fillna(0).astype(int)
+    d["neto_filtrado"] = d.neto.where(d.lado_filtrado.ne(0), 0.0)
+    return d
+
+
 def evaluar(panel, pron):
     if (
         panel.empty
@@ -83,7 +115,7 @@ def evaluar(panel, pron):
         ],
         default="movimiento_insuficiente",
     )
-    return d
+    return _corregir_optimismo(d)
 
 
 def resumir(d):
@@ -93,15 +125,36 @@ def resumir(d):
     azar = control_azar(m)
     neto = m.neto.mean() * 1e4
     operaciones = m.loc[m.lado.ne(0)]
+    acepta = operaciones.lado_filtrado.ne(0)
+    cuota = acepta.groupby(
+        [operaciones.index.year, operaciones.tarde, operaciones.lado]
+    ).transform("mean")
     return {
+        "propuestas_aceptadas": int(acepta.sum()),
+        "ganancias_vetadas": int((~acepta & operaciones.neto.gt(0)).sum()),
+        "perdidas_vetadas": int((~acepta & operaciones.neto.lt(0)).sum()),
+        "error_absoluto_original_pb": (operaciones.neto - operaciones.neto_esperado)
+        .abs()
+        .mean()
+        * 1e4,
+        "error_absoluto_ajustado_pb": (
+            operaciones.neto - operaciones.neto_propuesta_ajustado
+        )
+        .abs()
+        .mean()
+        * 1e4,
+        "filtrado_pb_turno": m.neto_filtrado.mean() * 1e4,
+        "control_aceptacion_pb_turno": (cuota * operaciones.neto).sum() * 1e4 / len(m),
         "activo": m.activo.iloc[0],
         "turnos": len(m),
         "largos": int(m.lado.eq(1).sum()),
         "cortos": int(m.lado.eq(-1).sum()),
         "esperas": int(m.lado.eq(0).sum()),
         "aciertos_netos": int(operaciones.neto.gt(0).sum()),
-        "ganancia_media_pb": operaciones.loc[operaciones.neto.gt(0), "neto"].mean() * 1e4,
-        "perdida_media_pb": operaciones.loc[operaciones.neto.lt(0), "neto"].mean() * 1e4,
+        "ganancia_media_pb": operaciones.loc[operaciones.neto.gt(0), "neto"].mean()
+        * 1e4,
+        "perdida_media_pb": operaciones.loc[operaciones.neto.lt(0), "neto"].mean()
+        * 1e4,
         "esperado_pb_operacion": operaciones.neto_esperado.mean() * 1e4,
         "realizado_pb_operacion": operaciones.neto.mean() * 1e4,
         "neto_pb_turno": neto,

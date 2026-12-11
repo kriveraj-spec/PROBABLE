@@ -2,7 +2,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from herramientas.valor_esperado_2h import decidir, evaluar
+from herramientas.valor_esperado_2h import (
+    _corregir_optimismo,
+    decidir,
+    evaluar,
+    resumir,
+)
 
 
 def test_una_clase_mas_probable_puede_perder_por_magnitud_o_costos():
@@ -46,3 +51,42 @@ def test_solo_aprende_al_vencimiento_incluso_si_espero():
     assert nuevo.bruto_esperado.iloc[35] != anterior.bruto_esperado.iloc[35]
     with pytest.raises(ValueError, match="alineado"):
         evaluar(panel, pron.iloc[::-1])
+
+
+def test_optimismo_respeta_vencimientos_y_aprende_de_propuestas_vetadas():
+    t = pd.date_range("2020-01-01", periods=6, freq="h", tz="UTC")
+    d = pd.DataFrame(
+        {
+            "salida": [t[2], t[3], t[4], t[5], t[5], t[5] + pd.Timedelta("1h")],
+            "lado": [1, 1, 1, -1, 1, 1],
+            "neto_esperado": 0.001,
+            "neto": [-0.12, 0.001, 0.20, -0.1, 0.001, 0.001],
+        },
+        index=t,
+    )
+    m = _corregir_optimismo(d)
+    assert m.lado_filtrado.tolist() == [1, 1, 0, -1, 1, 1]
+    assert m.experiencias_lado.tolist() == [0, 0, 1, 0, 3, 4]
+    assert m.neto_propuesta_ajustado.iloc[2] == pytest.approx(0.001 - 0.121 / 11)
+    assert m.neto_filtrado.iloc[2] == 0
+
+
+def test_sin_propuestas_reporta_efectivo_y_error_indefinido():
+    t = pd.date_range("2020-01-01", periods=2, freq="D", tz="UTC")
+    d = pd.DataFrame(
+        {
+            "activo": "A",
+            "tarde": 0,
+            "salida": t + pd.Timedelta("2h"),
+            "bruto": 0.0,
+            "riesgo": 0.01,
+        },
+        index=t,
+    )
+    p = d.rename(columns={"salida": "vence"}).assign(
+        largo=0.3, corto=0.3, sin_margen=0.4
+    )
+    r = resumir(evaluar(d, p))
+    assert r["propuestas_aceptadas"] == 0
+    assert r["filtrado_pb_turno"] == r["control_aceptacion_pb_turno"] == 0
+    assert np.isnan(r["error_absoluto_ajustado_pb"])
