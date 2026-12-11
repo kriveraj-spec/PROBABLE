@@ -57,3 +57,21 @@ def test_clave_paper_pasa_el_candado(monkeypatch):
     monkeypatch.setenv("ALPACA_SECRET_KEY", "x")
     cli = cp.cliente_paper()  # no se conecta: solo construye el cliente
     assert "paper-api" in cli._base_url.value
+
+
+def test_no_rebalancea_sin_el_cierre_de_hoy(monkeypatch, capsys):
+    import numpy as np
+    import pandas as pd
+
+    from herramientas import cuenta_paper as cp
+
+    cierres = pd.DataFrame({"SPY": [700.0, np.nan], "QQQ": [600.0, 601.0]},
+                           index=pd.to_datetime(["2026-12-10", "2026-12-11"]))
+    assert cp.incompletos(cierres) == ["SPY"]
+    assert cp.incompletos(cierres.iloc[:1]) == []
+    c = cp.Contexto(hoy=cierres.index[-1], cierres=cierres, vix=None, siguiente=None, sesiones=[], agente={}, reportes={})
+    monkeypatch.setattr(cp, "cliente_paper", lambda: object())
+    monkeypatch.setattr(cp, "contexto", lambda cli: c)
+    monkeypatch.setattr(cp, "leer_libros", lambda: (_ for _ in ()).throw(AssertionError("no debía rebalancear")))
+    cp.main([])
+    assert "aún sin publicar (SPY)" in capsys.readouterr().out
