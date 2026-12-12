@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from herramientas.integridad_sip import leer_rango, sesion_historica
 from herramientas.lab24 import winkler
 from herramientas.lab25 import realizada
 from probable import intradia
@@ -34,7 +35,9 @@ def intervalo(diferencias):
 def evaluar(barras: pd.DataFrame, prueba_desde: str = "2018-01-01", hasta: str = "2022-01-01") -> pd.DataFrame:
     """Calibra desde 2016 hasta `prueba_desde` y evalúa hasta `hasta` (exclusivo). Por defecto, el diseño de Codex;
     la réplica de Claude usa además prueba_desde=2022-01-01, hasta=2025-01-01."""
-    s = intradia.sesion(barras).sort_values("inicio")
+    if not pd.Timestamp("2016-01-01") < pd.Timestamp(prueba_desde) < pd.Timestamp(hasta) <= pd.Timestamp("2025-01-01"):
+        raise ValueError("Cortes inválidos o prueba final sellada")
+    s = sesion_historica(barras, hasta)
     if s.inicio.duplicated().any() or not np.isfinite(s.close).all() or (s.close <= 0).any():
         raise ValueError("Hay barras duplicadas o precios inválidos")
     s = s.loc[(s.fecha >= "2016-01-01") & (s.fecha < hasta)]
@@ -109,14 +112,7 @@ def main():
     if pd.Timestamp(args.hasta) > pd.Timestamp("2025-01-01"):
         raise SystemExit("2025 en adelante es la prueba final sellada")
     for archivo in args.archivos:
-        barras = pd.read_parquet(
-            archivo,
-            columns=["symbol", "timestamp", "close"],
-            filters=[
-                ("timestamp", ">=", pd.Timestamp("2016-01-01", tz="UTC")),
-                ("timestamp", "<", pd.Timestamp(args.hasta, tz="UTC")),
-            ],
-        )
+        barras = leer_rango(archivo, args.hasta)
         if barras.empty:
             raise ValueError(f"Sin datos de diseño en {archivo}")
         for activo, grupo in barras.groupby("symbol"):

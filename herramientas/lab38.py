@@ -1,5 +1,5 @@
 """LAB-38: escala del rango de 2 horas con la volatilidad de la sesión en curso (protocolo en investigacion/LAB38.md).
-Uso: uv run python -m herramientas.lab38 CARPETA_PARQUETS_REPARADOS"""
+Uso: uv run python -m herramientas.lab38 CARPETA_PARQUETS_SIP"""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from herramientas.integridad_sip import leer_rango, sesion_historica
 from herramientas.lab4 import RAIZ
 from herramientas.lab24 import prueba, winkler
 from herramientas.lab25 import realizada
@@ -25,7 +26,7 @@ def tabla(s: pd.DataFrame, sigma: pd.Series, prf: pd.Series) -> pd.DataFrame:
 
 
 def evaluar(barras: pd.DataFrame) -> pd.DataFrame:
-    s = intradia.sesion(barras).sort_values("inicio").reset_index(drop=True)
+    s = sesion_historica(barras, FIN).reset_index(drop=True)
     s = s.loc[s.fecha < FIN]
     prf = intradia.perfil(s.loc[s.fecha < FIN_CAL])
     sigma = realizada(s)[1] / 100
@@ -45,7 +46,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     partes = []
     for f in sorted(Path(sys.argv[1]).glob("*_15m_sip_*.parquet")):
-        b = pd.read_parquet(f, columns=["symbol", "timestamp", "close"])
+        b = leer_rango(f, FIN)
         partes.append(evaluar(b).assign(activo=b.symbol.iloc[0]))
     d = pd.concat(partes)
     h1 = prueba(d)
