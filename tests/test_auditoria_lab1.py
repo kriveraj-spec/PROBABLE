@@ -274,3 +274,30 @@ def test_motor_lab1_bloquea_relleno_y_salto_a_otra_vela(corta):
         lab.diario(g01.sesion_regular(r))
     with pytest.raises(ValueError, match="relleno"):
         lab.diario(g01.sesion_regular(r.drop(columns="sintetica")))
+
+
+def test_referencia_publicada_coherente_sin_necesitar_parquet():
+    from probable.diario_experimentos import huella
+
+    ruta = cli.RAIZ / "coordinacion" / "A1_resultados.json"
+    paquete = json.loads(ruta.read_text(encoding="utf-8"))
+    protocolo = paquete["manifiesto"]
+    assert huella(protocolo) == paquete["clave"]
+    assert huella(paquete["resultado"]) == paquete["sha_resultado"]
+    balance = paquete["resultado"]["lab1"]
+    n = balance["sesiones"]
+    assert sum(c["sesiones"] for c in balance["cortes"]) == n
+    assert all(c["historia_hasta"] < c["inicio"] <= c["fin"] for c in balance["cortes"])
+    anuales = pd.DataFrame(balance["anuales"])
+    assert not anuales.duplicated(["estrategia", "anio"]).any()
+    assert {r["nombre"] for r in protocolo["reglas"]} == {r["estrategia"] for r in balance["total"]}
+    for r in balance["total"]:
+        grupo = anuales.loc[anuales.estrategia == r["estrategia"]]
+        assert sorted(grupo.anio) == protocolo["anios"]
+        assert grupo.operaciones.sum() == r["operaciones"]
+        assert r["doble_pb"] <= r["neto_pb"]
+        assert r["exceso_pb"] == pytest.approx(r["neto_pb"] - r["equivalente_pb"])
+        for columna in ("neto", "equivalente", "doble", "retraso"):
+            assert grupo[columna].sum() * 1e4 / n == pytest.approx(r[columna + "_pb"])
+        if r["p_max_t"] is not None:
+            assert 0 <= r["p_bruto"] <= r["p_max_t"] <= 1
