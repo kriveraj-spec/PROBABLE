@@ -14,7 +14,7 @@ from probable import intradia
 from probable.diario_experimentos import registrar
 
 
-def calcular(b):
+def fallos_diarios(b):
     s = intradia.sesion(b).sort_values("inicio")
     perfil = intradia.perfil(s.loc[s.fecha < "2018-01-01"])
     t = intradia.tabla(s, realizada(s)[1] / 100, perfil, en_curso=True)
@@ -23,7 +23,11 @@ def calcular(b):
     y = (~pr.z.between(lo, hi)).groupby(pr.fecha).mean()
     if len(y) != 1008 or len(pr) != 18036:
         raise ValueError("Cobertura de ventanas distinta de A1")
-    panel = f.retrospectiva(y)
+    return y
+
+
+def calcular(b):
+    panel = f.retrospectiva(fallos_diarios(b))
     test = f.contrastes(panel)
 
     def resumen(g):
