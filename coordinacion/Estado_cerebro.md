@@ -260,3 +260,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Calendario del NYSE y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB45.md`.
+
+### LAB-44b: Rango de 2 horas en días FOMC con cuantiles que aprenden de las reuniones anteriores
+
+Usa Calendario FOMC y barras SIP de 15 min, 16 activos, 2016–2024, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB44b.md`.
