@@ -164,6 +164,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab41` · CMD `uv run python -m herramientas.lab41` · LAB-41: dirección a 2 horas solo cuando el modelo está muy seguro (protocolo en investigacion/LAB41.md).
 - MOD `herramientas.lab43` · CMD `uv run python -m herramientas.lab43` · LAB-43: rincones de dirección a 2 horas por activo, hora y movimiento del día (protocolo en investigacion/LAB43.md). Elige y congela la tabla de `rincones-v1` p…
 - MOD `herramientas.lab44` · CMD `uv run python -m herramientas.lab44` · LAB-44: días de la Reserva Federal (FOMC) — rango a 2 horas y deriva previa al anuncio (protocolo en investigacion/LAB44.md).
+- MOD `herramientas.lab45` · CMD `uv run python -m herramientas.lab45` · LAB-45: eventos del calendario del mercado (vencimiento de opciones y feriados) — protocolo en investigacion/LAB45.md.
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
@@ -241,3 +242,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-42-CODEX-v1` [dirección prospectiva] Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42 · sin resultado · decisión seguir investigando · `investigacion/LAB42_Codex_v1.md`
 - HIP `LAB-43` [dirección prospectiva] Rincones de dirección a 2 horas por activo, hora y movimiento del día; la tabla congelada compite en vivo en LAB-42 como rincones-v1 · sin resultado · decisión seguir investigando · `investigacion/LAB43.md`
 - HIP `LAB-44` [eventos] Días FOMC: ensanchar el rango de 2 horas que cruza el anuncio de las 14:00 (H1) y deriva previa al anuncio (H2) · sin resultado · decisión seguir investigando · `investigacion/LAB44.md`
+- HIP `LAB-45` [eventos] Calendario del mercado: semana de vencimiento de opciones, semana siguiente y víspera de feriado · sin resultado · decisión seguir investigando · `investigacion/LAB45.md`

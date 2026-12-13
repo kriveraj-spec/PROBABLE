@@ -254,3 +254,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Calendario de la Reserva Federal verificado y barras SIP de 15 minutos de 16 activos, 2016–2024, con frecuencia intradía a dos horas y 24 horas.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB44.md`.
+
+### LAB-45: Calendario del mercado: semana de vencimiento de opciones, semana siguiente y víspera de feriado
+
+Usa Calendario del NYSE y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB45.md`.
