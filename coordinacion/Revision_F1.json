@@ -1,0 +1,672 @@
+{
+  "activos": {
+    "DIA": {
+      "brier": {
+        "acumulada": 0.09559604292166653,
+        "nominal": 0.09549382716049383,
+        "reciente": 0.09377801992434645
+      },
+      "delta_brier": {
+        "acumulada": -0.0018180229973200736,
+        "nominal": -0.0017158072361473816
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.13398338474261667,
+            "nominal": 0.13444444444444445,
+            "reciente": 0.13398338474261667
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": -0.00046105970182776945
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.1027584508591904,
+          "sesgo": -0.05279710469636516,
+          "sesiones": 20,
+          "tasa_fallos": 0.15555555555555556,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.1566767300415143,
+            "nominal": 0.1636307961504812,
+            "reciente": 0.15590018044619422
+          },
+          "delta_brier": {
+            "acumulada": -0.0007765495953200888,
+            "nominal": -0.007730615704286974
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.17875109361329833,
+          "sesgo": -0.013287401574803154,
+          "sesiones": 127,
+          "tasa_fallos": 0.19203849518810148,
+          "ventanas": 2274
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.08569477218921626,
+            "nominal": 0.08453865014840624,
+            "reciente": 0.0836808983417215
+          },
+          "delta_brier": {
+            "acumulada": -0.0020138738474947534,
+            "nominal": -0.0008577518066847382
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.09278132662279004,
+          "sesgo": -0.0003919860627177585,
+          "sesiones": 861,
+          "tasa_fallos": 0.0931733126855078,
+          "ventanas": 15402
+        }
+      },
+      "probabilidad_media": 0.10381079377807036,
+      "sesgo": -0.0030564901725469162,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.0015236138465224483,
+          "nominal": -0.0011848622820462135
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.10686728395061727,
+      "ventanas": 18036
+    },
+    "GLD": {
+      "brier": {
+        "acumulada": 0.07612583158605343,
+        "nominal": 0.07631393298059964,
+        "reciente": 0.07541756297990458
+      },
+      "delta_brier": {
+        "acumulada": -0.0007082686061488382,
+        "nominal": -0.0008963700006950602
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.172409853971142,
+            "nominal": 0.17666666666666667,
+            "reciente": 0.172409853971142
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": -0.004256812695524648
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.12914870199497822,
+          "sesgo": -0.07918463133835513,
+          "sesiones": 20,
+          "tasa_fallos": 0.20833333333333334,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.11772675644500182,
+            "nominal": 0.12111111111111113,
+            "reciente": 0.12024286265432098
+          },
+          "delta_brier": {
+            "acumulada": 0.0025161062093191676,
+            "nominal": -0.0008682484567901292
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.15805555555555556,
+          "sesgo": 0.019166666666666665,
+          "sesiones": 20,
+          "tasa_fallos": 0.1388888888888889,
+          "ventanas": 360
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.07327696903968903,
+            "nominal": 0.07331496786042241,
+            "reciente": 0.07248744747028364
+          },
+          "delta_brier": {
+            "acumulada": -0.0007895215694053847,
+            "nominal": -0.0008275203901387655
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.08976842286501377,
+          "sesgo": 0.010624713039485756,
+          "sesiones": 968,
+          "tasa_fallos": 0.07914370982552801,
+          "ventanas": 17316
+        }
+      },
+      "probabilidad_media": 0.09190468103605556,
+      "sesgo": 0.009012264810306009,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.0006224538714585114,
+          "nominal": -0.0007320500946544442
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.08289241622574955,
+      "ventanas": 18036
+    },
+    "IWM": {
+      "brier": {
+        "acumulada": 0.09055204320300751,
+        "nominal": 0.09042328042328043,
+        "reciente": 0.0890883099415812
+      },
+      "delta_brier": {
+        "acumulada": -0.0014637332614263114,
+        "nominal": -0.0013349704816992222
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.11972153864828541,
+            "nominal": 0.11888888888888889,
+            "reciente": 0.11972153864828541
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": 0.0008326497593965171
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.10935389085811709,
+          "sesgo": -0.02675722025299404,
+          "sesiones": 20,
+          "tasa_fallos": 0.13611111111111113,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.1561844195402447,
+            "nominal": 0.162046783625731,
+            "reciente": 0.15422560307017544
+          },
+          "delta_brier": {
+            "acumulada": -0.001958816470069274,
+            "nominal": -0.007821180555555564
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.1798611111111111,
+          "sesgo": -0.010197368421052622,
+          "sesiones": 76,
+          "tasa_fallos": 0.19005847953216373,
+          "ventanas": 1368
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.08444299659057815,
+            "nominal": 0.08383040935672514,
+            "reciente": 0.08298842084957765
+          },
+          "delta_brier": {
+            "acumulada": -0.0014545757410005015,
+            "nominal": -0.0008419885071475036
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.09362512183235867,
+          "sesgo": 0.0013371101364522409,
+          "sesiones": 912,
+          "tasa_fallos": 0.09228801169590643,
+          "ventanas": 16308
+        }
+      },
+      "probabilidad_media": 0.10043912040944235,
+      "sesgo": -8.998011965817565e-05,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.001185969207538366,
+          "nominal": -0.000819849941767607
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.10052910052910052,
+      "ventanas": 18036
+    },
+    "SPY": {
+      "brier": {
+        "acumulada": 0.09520272669468753,
+        "nominal": 0.09509700176366843,
+        "reciente": 0.0939166319772188
+      },
+      "delta_brier": {
+        "acumulada": -0.0012860947174687413,
+        "nominal": -0.0011803697864496315
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.12590191677528448,
+            "nominal": 0.12555555555555556,
+            "reciente": 0.12590191677528448
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": 0.00034636121972891215
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.1016801645599128,
+          "sesgo": -0.04276427988453163,
+          "sesiones": 20,
+          "tasa_fallos": 0.14444444444444443,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.13677851853553272,
+            "nominal": 0.13984749455337692,
+            "reciente": 0.13569614651416123
+          },
+          "delta_brier": {
+            "acumulada": -0.0010823720213714906,
+            "nominal": -0.004151348039215692
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.1784313725490196,
+          "sesgo": 0.01612200435729849,
+          "sesiones": 102,
+          "tasa_fallos": 0.16230936819172112,
+          "ventanas": 1824
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.08972336487823367,
+            "nominal": 0.08925758715826436,
+            "reciente": 0.0883847852743639
+          },
+          "delta_brier": {
+            "acumulada": -0.0013385796038697508,
+            "nominal": -0.0008728018839004586
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.09479245046400803,
+          "sesgo": -0.004279533483822415,
+          "sesiones": 886,
+          "tasa_fallos": 0.09907198394783044,
+          "ventanas": 15852
+        }
+      },
+      "probabilidad_media": 0.10339257381181484,
+      "sesgo": -0.0029786783927706895,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.0010222498585926517,
+          "nominal": -0.0007577034726134556
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.10637125220458553,
+      "ventanas": 18036
+    },
+    "XLE": {
+      "brier": {
+        "acumulada": 0.0880663708866528,
+        "nominal": 0.08795414462081129,
+        "reciente": 0.08691665624109488
+      },
+      "delta_brier": {
+        "acumulada": -0.0011497146455579342,
+        "nominal": -0.0010374883797164185
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.14861799306970014,
+            "nominal": 0.15,
+            "reciente": 0.14861799306970014
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": -0.0013820069302998578
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.13485574624373647,
+          "sesgo": -0.040144253756263515,
+          "sesiones": 20,
+          "tasa_fallos": 0.175,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.13121811868404412,
+            "nominal": 0.1339057239057239,
+            "reciente": 0.13141151094276093
+          },
+          "delta_brier": {
+            "acumulada": 0.0001933922587168063,
+            "nominal": -0.0024942129629629745
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.1656144781144781,
+          "sesgo": 0.010732323232323232,
+          "sesiones": 66,
+          "tasa_fallos": 0.15488215488215487,
+          "ventanas": 1176
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.08366393292755435,
+            "nominal": 0.08331887201735359,
+            "reciente": 0.0823931343898128
+          },
+          "delta_brier": {
+            "acumulada": -0.0012707985377415475,
+            "nominal": -0.0009257376275407771
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.0937002892263196,
+          "sesgo": 0.0020516992046276245,
+          "sesiones": 922,
+          "tasa_fallos": 0.09164859002169197,
+          "ventanas": 16500
+        }
+      },
+      "probabilidad_media": 0.09922553288402475,
+      "sesgo": 0.0017828521080106435,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.0009648170756744088,
+          "nominal": -0.0007280433251747653
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.0974426807760141,
+      "ventanas": 18036
+    },
+    "XLF": {
+      "brier": {
+        "acumulada": 0.11026708551142404,
+        "nominal": 0.1107936507936508,
+        "reciente": 0.10838435988571475
+      },
+      "delta_brier": {
+        "acumulada": -0.0018827256257092923,
+        "nominal": -0.0024092909079360446
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.08606971277706069,
+            "nominal": 0.08555555555555557,
+            "reciente": 0.08606971277706069
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": 0.0005141572215051195
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.09481060373865238,
+          "sesgo": 0.0003661592942079406,
+          "sesiones": 20,
+          "tasa_fallos": 0.09444444444444444,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.17106236120702664,
+            "nominal": 0.18229832572298327,
+            "reciente": 0.1708095906265855
+          },
+          "delta_brier": {
+            "acumulada": -0.00025277058044116825,
+            "nominal": -0.011488735096397775
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.18208713850837138,
+          "sesgo": -0.03328576864535768,
+          "sesiones": 146,
+          "tasa_fallos": 0.21537290715372906,
+          "ventanas": 2616
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.10030014632274149,
+            "nominal": 0.09899445764053841,
+            "reciente": 0.09809007158880971
+          },
+          "delta_brier": {
+            "acumulada": -0.0022100747339317767,
+            "nominal": -0.0009043860517286939
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.10192662971760359,
+          "sesgo": -0.0093164423330694,
+          "sesiones": 842,
+          "tasa_fallos": 0.11124307205067299,
+          "ventanas": 15060
+        }
+      },
+      "probabilidad_media": 0.11339598861033481,
+      "sesgo": -0.012596074881728675,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.0015800346172946548,
+          "nominal": -0.001804741812880019
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.1259920634920635,
+      "ventanas": 18036
+    },
+    "XLK": {
+      "brier": {
+        "acumulada": 0.10078010078049619,
+        "nominal": 0.1008289241622575,
+        "reciente": 0.10004535586084952
+      },
+      "delta_brier": {
+        "acumulada": -0.0007347449196466728,
+        "nominal": -0.0007835683014079787
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.10225304572632207,
+            "nominal": 0.10111111111111112,
+            "reciente": 0.10225304572632207
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": 0.0011419346152109686
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.092611795890827,
+          "sesgo": -0.02127709299806188,
+          "sesiones": 20,
+          "tasa_fallos": 0.11388888888888889,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.14002426527823725,
+            "nominal": 0.14333333333333334,
+            "reciente": 0.13955862268518518
+          },
+          "delta_brier": {
+            "acumulada": -0.0004656425930520609,
+            "nominal": -0.003774710648148158
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.16968055555555556,
+          "sesgo": 0.0030138888888888715,
+          "sesiones": 100,
+          "tasa_fallos": 0.16666666666666669,
+          "ventanas": 1788
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.09632753845088964,
+            "nominal": 0.09603603603603604,
+            "reciente": 0.09554594090618397
+          },
+          "delta_brier": {
+            "acumulada": -0.0007815975447056757,
+            "nominal": -0.0004900951298520788
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.09992492492492493,
+          "sesgo": -0.007620120120120116,
+          "sesiones": 888,
+          "tasa_fallos": 0.10754504504504504,
+          "ventanas": 15888
+        }
+      },
+      "probabilidad_media": 0.10670002460982682,
+      "sesgo": -0.006836130592995052,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.0004945961377335333,
+          "nominal": -0.0004999918425220999
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.11353615520282187,
+      "ventanas": 18036
+    },
+    "XLV": {
+      "brier": {
+        "acumulada": 0.10021912976449752,
+        "nominal": 0.1002557319223986,
+        "reciente": 0.0990051345020396
+      },
+      "delta_brier": {
+        "acumulada": -0.0012139952624579287,
+        "nominal": -0.0012505974203589985
+      },
+      "mejora_ambos": true,
+      "por_estado": {
+        "calentamiento": {
+          "brier": {
+            "acumulada": 0.12103152195835118,
+            "nominal": 0.1211111111111111,
+            "reciente": 0.12103152195835118
+          },
+          "delta_brier": {
+            "acumulada": 0.0,
+            "nominal": -7.958915275993079e-05
+          },
+          "mejora_ambos": false,
+          "probabilidad_media": 0.1063106463193894,
+          "sesgo": -0.032578242569499496,
+          "sesiones": 20,
+          "tasa_fallos": 0.1388888888888889,
+          "ventanas": 360
+        },
+        "cautela": {
+          "brier": {
+            "acumulada": 0.1504518549898025,
+            "nominal": 0.15585858585858586,
+            "reciente": 0.15006851501122334
+          },
+          "delta_brier": {
+            "acumulada": -0.00038333997857917067,
+            "nominal": -0.00579007084736253
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.17375000000000002,
+          "sesgo": -0.008573232323232316,
+          "sesiones": 110,
+          "tasa_fallos": 0.18232323232323233,
+          "ventanas": 1968
+        },
+        "seguimiento": {
+          "brier": {
+            "acumulada": 0.09345164956101162,
+            "nominal": 0.09281447734750696,
+            "reciente": 0.09210593221828511
+          },
+          "delta_brier": {
+            "acumulada": -0.0013457173427265188,
+            "nominal": -0.0007085451292218604
+          },
+          "mejora_ambos": true,
+          "probabilidad_media": 0.09836750189825359,
+          "sesgo": -0.0051505947861301,
+          "sesiones": 878,
+          "tasa_fallos": 0.10351809668438369,
+          "ventanas": 15708
+        }
+      },
+      "probabilidad_media": 0.10675136864390322,
+      "sesgo": -0.00606829625909501,
+      "sesiones": 1008,
+      "sin_bloque": {
+        "bloques": 989,
+        "depende_de_un_tramo": false,
+        "mejora_ambos": 989,
+        "peor_delta": {
+          "acumulada": -0.0009915470333951033,
+          "nominal": -0.000737837812109155
+        },
+        "primer_reves": null,
+        "sesiones_por_bloque": 20
+      },
+      "tasa_fallos": 0.11281966490299823,
+      "ventanas": 18036
+    }
+  },
+  "excluidos": [
+    "AAPL",
+    "CPER",
+    "FCX",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SCCO",
+    "TLT"
+  ],
+  "fuentes": {
+    "herramientas/consultar_f1.py": "ba71ec39f3f5f1cd0cd58f62d0476bcee2ba223edbee7fb152ac6751c74d145d",
+    "herramientas/sala_riesgo.py": "9c2fab323d9b7e8303d5211000a9707b7aa0ed1f5e32937288c32c60bc3356bb",
+    "investigacion/Revision_rango_F1.md": "58ef727bffc28411db2c1077fd1ceee9ff4276485728e0328b8ff703910b6d07",
+    "probable/diario_experimentos.py": "1340bd14a5d5f31f80e230108918a92647363750a575bd3fef869470181e43cb",
+    "probable/memoria_f1.py": "b2fdda680d59e0aace041435e58380db5de207f47fc92f68b8755f3387fbb28b",
+    "probable/revision_rango.py": "f13d47e7d3fe294e4bb24b8cc48eaefd8bf555247b9df3d9c06cd992947e3258"
+  },
+  "sha_resultado_f1": "6d9a2fc68e601cb9f64950d3793489c112e371d223d9a6a832af40462b219427",
+  "sha_revision": "be33602d98071185ac9917663bdc776fc1a5fdc7a7c497214bbd6d62dc44b03b"
+}

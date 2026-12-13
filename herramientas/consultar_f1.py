@@ -3,7 +3,7 @@
 import argparse
 import json
 import sqlite3
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from probable.diario_experimentos import huella
@@ -12,21 +12,31 @@ from probable.memoria_f1 import Diario, calendario
 RAIZ = Path(__file__).resolve().parents[1]
 
 
-def consultar(ruta, informe, activo, dia):
+def resultados(informe):
     paquete = json.loads(informe.read_text(encoding="utf-8"))
     resultado = paquete["resultado"]
     if paquete["sha_resultado"] != huella(resultado):
         raise ValueError("La huella del resultado no coincide con el informe")
+    return resultado
+
+
+@contextmanager
+def verificado(ruta, resultado, activo):
     if activo not in resultado["activos"]:
         raise ValueError("Activo sin serie íntegra en esta réplica")
-    if dia not in calendario():
-        raise ValueError("Fecha fuera del calendario de diseño")
     version = resultado["activos"][activo]["version"]
     with closing(sqlite3.connect(ruta.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         diario = Diario(db, activo, version)
         if diario.huella_diario() != resultado["activos"][activo]["sha_diario"]:
             raise ValueError("El diario local no corresponde al informe")
+        yield diario
+
+
+def consultar(ruta, informe, activo, dia):
+    if dia not in calendario():
+        raise ValueError("Fecha fuera del calendario de diseño")
+    with verificado(ruta, resultados(informe), activo) as diario:
         p = diario.explicar(dia)
     apertura = calendario()[dia][0].tz_convert("America/Lima")
     lineas = [
