@@ -112,7 +112,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.entrenar_entradas` · CMD `uv run python -m herramientas.entrenar_entradas` · Entrenamiento histórico y reproducción de decisiones, sin conexión al bróker.
 - MOD `herramientas.entrenar_riesgo` · CMD `uv run python -m herramientas.entrenar_riesgo` · Entrenamiento progresivo del riesgo de caída. Ejecutar con --muestra-sp500 o con datos locales.
 - MOD `herramientas.entrenar_sp500` · CMD `uv run python -m herramientas.entrenar_sp500` · Entrenamiento reproducible. Ejecutar desde este directorio con el entorno de PROBABLE.
-- MOD `herramientas.escenarios` · CMD `uv run python -m herramientas.escenarios` · Valida el simulador de escenarios contra lo que de verdad pasó (1970–2024, fuera de muestra): cobertura del intervalo 5–95 % y calibración de P(caída > 5 %), co…
+- MOD `herramientas.escenarios` · CMD `uv run python -m herramientas.escenarios` · LAB-53: miles de escenarios con justificación, registrados ANTES de que pase y calificados solos contra lo real (protocolo en investigacion/LAB53.md). Corre en …
 - MOD `herramientas.esperar_cierre` · CMD `uv run python -m herramientas.esperar_cierre` · Espera, dentro de la corrida diaria, a que Alpaca publique los cierres del día. Alpaca publica la barra diaria SIP un rato después de las 17:00 de Nueva York (a…
 - MOD `herramientas.estres` · CMD `uv run python -m herramientas.estres` · Pruebas de estrés: ¿cuánto perdería la cuenta del agente si se repitiera una crisis? Para cada crisis, el pronóstico de SPY se calibra **solo con datos anterior…
 - MOD `herramientas.estres_direccion` · CMD `uv run python -m herramientas.estres_direccion` · Seis escenarios sintéticos para evaluar decisiones y abstenciones sin datos de mercado.
@@ -268,4 +268,5 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-52` [intermercado] La cripto de la noche (BTC 16:00→9:45) anticipa QQQ/SPY de 9:45 a 11:45 · sin resultado · decisión seguir investigando · `investigacion/LAB52.md`
 - HIP `LAB-T1` [traders] Mano caliente: copiar en la liga al competidor con mejor neto de las 20 sesiones previas si su t ≥ 1,645 · sin resultado · decisión seguir investigando · `investigacion/LAB_T1.md`
 - HIP `LAB-T2` [traders] Liquidez de la Fed (Druckenmiller): la semana tras subir la liquidez neta o los activos de la Fed rinde más · sin resultado · decisión seguir investigando · `investigacion/LAB_T2.md`
+- HIP `LAB-53` [direccion-en-vivo] Miles de escenarios diarios con justificación (10 familias × 10 activos × 3 horizontes × 1.000 caminos) calificados solos contra lo real · sin resultado · decisión seguir investigando · `investigacion/LAB53.md`
 - HIP `LAB-T8` [traders] Decisor integral: todas las señales validadas + costo + noticias como veto + 1/4 de Kelly + freno por racha · sin resultado · decisión seguir investigando · `investigacion/LAB_T8.md`

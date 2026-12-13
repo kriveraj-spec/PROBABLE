@@ -83,7 +83,7 @@ def main() -> None:
              "|---|---|---|---:|---:|---:|---:|---:|---|"]
     filas, ps = [], {}
     for cripto in ("BTC", "ETH"):
-        archivos = sorted(carpeta.glob(f"{'bitcoin' if cripto == 'BTC' else 'ethereum'}_15m_*.parquet"))
+        archivos = sorted(carpeta.glob(f"{cripto.lower()}_usd_15m_*.parquet"))
         if not archivos:
             continue
         n = noche(pd.read_parquet(archivos[0]), pd.DatetimeIndex(dias))
@@ -98,6 +98,8 @@ def main() -> None:
                 if cripto == "BTC" and a in ACTIVOS:
                     ps[clave] = r["p"]
                 filas.append((clave, r))
+    if len(ps) < 4:
+        raise SystemExit(f"Faltan datos: solo {len(ps)} de las 4 pruebas (¿no se encontraron las barras de BTC?).")
     orden = sorted(ps, key=ps.get)
     pasa, seguir = {}, True
     for i, k in enumerate(orden):
