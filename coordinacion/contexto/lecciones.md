@@ -33,3 +33,7 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L28 | La búsqueda autónoma de 9.254 reglas intradía no encuentra ventaja (Reality Check p 0,158; 0/10 en prueba); lo que persiste es lo que pierde | LAB-34 |
 | L29 | ACI empata con la escala aprendida (p 0,81); la escala aprendida ya da 89,2 % de cobertura a 5 sesiones | LAB-35 |
 | L30 | Con la escala aprendida en ambos, la mezcla a 5 sesiones ya no mejora (p 0,18) | LAB-36 |
+| L31 | Una estimación mejor de los fallos de un intervalo no da la dirección del precio. Conservar las exclusiones en el ajuste y distinguir el modelo base de la mezcla. | [F1 en 16 activos](../../investigacion/Replica_F1_16_resultados.md) |
+| L32 | Comparar umbrales de fracciones con conteos enteros. Repetir la prueba de recaída y de estrés moderado antes de retirar alertas. | [F2 y F3 descartadas](../../investigacion/Replica_F1_16_resultados.md) |
+| L33 | Un salto sobre una vela ausente no equivale a un retorno de 15 minutos. Interrumpir el aprendizaje de volatilidad y conservar el vencimiento exacto del pronóstico previo. | [Continuidad SIP](../../investigacion/Revision_rango_F1_resultados.md) |
+| L34 | Una mejora acumulada puede ocultar errores recientes. Contrastar las dos referencias y los dos periodos antes de interpretar el resultado. | [Revisión de apertura](../../investigacion/Revision_rango_F1_resultados.md) |

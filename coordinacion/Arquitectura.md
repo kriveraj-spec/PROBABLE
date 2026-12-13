@@ -53,6 +53,14 @@ datos locales (Alpaca, French, FRED, Stooq; ignorados por Git)
 3. El decisor nunca produce órdenes. El agente de riesgo veta todo lo que el cerebro no haya validado, y el motor solo actúa con un dictamen aprobado.
 4. A GitHub solo suben agregados: ni precios, ni pesos individuales, ni claves.
 
+## Memoria de fiabilidad de dos horas · laboratorio
+
+`herramientas.replica_f1` aplica el filtro de `integridad_sip` a las series de diseño y obtiene conteos completos por sesión desde `fiabilidad_2h`. `probable.memoria_f1` fija la estimación antes de aceptar el cierre. Las tablas de aperturas y cierres viven en `salidas/f1/memoria_f1.sqlite`. La identidad del modelo combina fuentes, horizonte y calibración anterior a 2018. La huella del diario completo se calcula después para comprobar el informe. `probable.diario_experimentos` conserva intentos, resultados, divergencias y fallos en `salidas/f1/auditoria.sqlite`.
+
+`herramientas.consultar_f1` abre el diario en modo lectura, verifica la versión y la huella y explica una sesión histórica con los errores disponibles antes de abrir. `probable.umbrales` contrasta los empates con conteos enteros. Ninguno invoca el motor, el decisor, el bróker ni la vigilancia. Ver [alcance, límites y reproducción](../investigacion/Replica_F1_16_resultados.md).
+
+El [panel retrospectivo](../investigacion/Revision_rango_F1_resultados.md) se genera con `herramientas.sala_riesgo` desde el diario verificado. `probable.revision_rango` evalúa cada apertura con el historial previo y separa la puntuación del desenlace. Solo se comparte el resumen agregado. El HTML privado conserva la serie de diseño en la máquina. `herramientas.diagnosticar_huecos` examina por separado la cobertura SIP en los 16 originales. La ruta de simulación intradía comprueba continuidad y distingue hora de corte del lote y recepción para una vela terminal ausente.
+
 ## Agente diario (desde el 2026-12-09)
 
 `herramientas/rutina.py --tom` → `pronostico_diario` (rango, riesgo y tamaño a 5 sesiones; diario de aciertos en `salidas/pronosticos.jsonl`; corrige su escala con los errores) → `cuenta_simulada` (cuentas de 10 000 USD simulados, sorpresas) → `informe_agente` (`probable/informe.py`: qué ve, qué haría y por qué, cuánto arriesgar, cómo van sus cuentas, qué aprendió). El informe queda en `salidas/informe_agente.md` (local); a `coordinacion/` solo van agregados.

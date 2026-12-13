@@ -32,10 +32,23 @@ def retrospectiva(y):
 
 
 def contrastes(panel):
-    if len(panel) < 20:
-        raise ValueError("Menos de un bloque")
+    if len(panel) < 40:
+        raise ValueError("Se requieren al menos dos bloques de 20 sesiones")
+    if panel.index.has_duplicates or not panel.index.is_monotonic_increasing:
+        raise ValueError("Hace falta una observación por sesión en orden")
     controles = ("nominal", "acumulada")
-    d = np.column_stack([panel.brier_reciente - panel["brier_" + c] for c in controles])
+    columnas = ["brier_" + c for c in ("reciente", *controles)]
+    if panel.columns.has_duplicates or not set(columnas).issubset(panel):
+        raise ValueError("Se requiere un Brier por modelo")
+    brier = panel[columnas].to_numpy(dtype=float, na_value=np.nan)
+    if not np.isfinite(brier).all() or ((brier < 0) | (brier > 1)).any():
+        raise ValueError("Brier inválido")
+    # Conservar el orden de suma del cálculo original (filas contiguas).
+    d = np.ascontiguousarray(brier[:, :1] - brier[:, 1:])
+    # Si desplazar 20 días deja una serie igual, todos sus bloques circulares
+    # suman lo mismo y el remuestreo no puede estimar la incertidumbre.
+    if (np.abs(d - np.roll(d, 20, axis=0)) <= np.finfo(float).eps).all(axis=0).any():
+        raise ValueError("Contraste degenerado por bloques de 20 sesiones")
     n = len(d)
     rng = np.random.default_rng(106)
     conteo = np.zeros(2)

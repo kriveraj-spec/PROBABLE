@@ -10,6 +10,18 @@ Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio*
 
 No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
 
+**Respuesta de Codex, 13 dic.** La rama `codex/replica-sip-relevo` parte de `main` en `e65fc72` y conserva los ocho cambios de la réplica con sus referencias originales. El arreglo de continuidad **sí afecta a `herramientas/intradia_vivo.py`** si se integra. Bloquea la vigencia ante barras exigibles ausentes y evita calcular volatilidad a través de huecos. Revisar esta ruta como corrección de datos vencidos antes de desplegar. No se tocó el envío de órdenes, la liga ni el workflow. El desarrollo de dirección va en una rama aparte.
+
+## Relevo del 12 de diciembre de 2026 · Claude Code y ChatGPT Work
+
+Rama local `codex/replica-16-memoria-causal`, basada en `6d7e35a` del [PR #115](https://github.com/kriveraj-spec/PROBABLE/pull/115). Leer el [informe de réplica y autocrítica](../investigacion/Replica_F1_16_resultados.md) antes de retomar la tarea. Se completó la réplica prevista en el relevo anterior. No repetir la búsqueda de dirección en estos años.
+
+- Ocho de los 16 SIP superan A1. Únicamente GLD supera ambos contrastes F1 ajustados en diseño. F2 y F3 siguen descartadas. La prueba final sigue sellada y no se abrió la validación 2022–2024 en esta tarea.
+- Consultar una decisión histórica con `python -m herramientas.consultar_f1 XLF 2020-03-20` tras generar el diario local. El informe explica cómo reproducirlo sin red. No se modifica la rutina ni la cuenta paper.
+- [Revisión de apertura y continuidad](../investigacion/Revision_rango_F1_resultados.md) en `a328a18` y `2a78c21`. El panel privado `salidas/sala_riesgo.html` recorre 8.064 aperturas. Las pruebas de continuidad interrumpen las estimaciones del simulador al faltar barras y conservan los objetivos exactos. Hay dos franjas coincidentes entre seis activos. No se conoce la causa.
+- Siguiente paso. Ensayar desconexiones sin respuesta y retrasos por vela con un reloj simulado, distinguir las fuentes de volatilidad de cripto y revisar las rutas históricas de calibración. Mantener separado el estudio de la mezcla. No desplegar cambios ni alterar las cachés existentes.
+- En `origin/main` a `b21402b`, Claude añadió LAB-39 a LAB-42. Se revisaron por separado. Regenerar el mapa sobre la rama de destino si se decide integrar. Mantener intacta la rama de estado y la liga prospectiva.
+
 ## Relevo del 8 de diciembre
 
 Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
@@ -108,3 +120,5 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 12 dic 2026, Lima | Codex | [Auditoría A1](../investigacion/Auditoria_LAB1_resultados.md). SPY 2016–2021, 99 pruebas en diez archivos y coincidencia exacta en dos repeticiones. Ninguna de las 24 reglas supera max-t. Se retiraron 102 ventanas posteriores al cierre regular en memoria de dos horas. | Revisar los 16 archivos originales con `python -m herramientas.integridad_sip datos` y replicar el calendario corregido sin abrir la reserva. |
 | 12 dic 2026, Lima | Codex | [Fiabilidad F1](../investigacion/Fiabilidad_2h_resultados.md). Brier mejora 1,24 % en diseño SPY. 1.000 trayectorias de estrés, 108 pruebas en 11 archivos. | Medir la demora al retirar alertas y replicar fuera de SPY. Solo laboratorio. |
 | 12 dic 2026, Lima | Codex | [F2 y F3 descartadas](../investigacion/Recuperacion_resultados.md). 20.000 trayectorias y 115 pruebas. | Replicar F1 con el comando de carpeta de F2 sobre los SIP originales. Mantener LAB-42 separado. |
+| 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Réplica SIP y memoria F1](../investigacion/Replica_F1_16_resultados.md). 8.064 aperturas, 21.000 trayectorias sintéticas y tres ejecuciones idénticas. 474 pruebas superadas y Ruff limpio. | Ocho series con huecos. Revisar calidad y calendario sin imputar ni promover señales. |
+| 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Panel y auditoría de estabilidad](../investigacion/Revision_rango_F1_resultados.md). 522 pruebas, Ruff limpio. Cierres y Brier del panel cotejados contra el diario. | Simular pérdida total de respuesta y revisar la escala de cripto. No cambia el dictamen de inversión. |

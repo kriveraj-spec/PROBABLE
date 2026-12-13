@@ -11,27 +11,52 @@ from herramientas.reparar_barras import calendario
 from probable import g01
 
 INICIO, FIN = "2016-01-01", "2022-01-01"
+FIN_HISTORICO = "2025-01-01"
 PRECIOS = ["open", "high", "low", "close"]
 CAMPOS = ["timestamp", "symbol", *PRECIOS, "volume", "trade_count"]
 
 
-def leer(ruta: Path) -> pd.DataFrame:
-    esquema = pq.read_schema(ruta)
-    if not getattr(esquema.field("timestamp").type, "tz", None):
-        raise ValueError("timestamp sin zona horaria")
-    columnas = CAMPOS + (["sintetica"] if "sintetica" in esquema.names else [])
+def _intervalo(inicio, fin, limite):
+    inicio, fin = pd.Timestamp(inicio), pd.Timestamp(fin)
+    if any(
+        pd.isna(t) or t.tz is not None or t != t.normalize() for t in (inicio, fin)
+    ) or not pd.Timestamp(INICIO) <= inicio < fin <= pd.Timestamp(limite):
+        raise ValueError("Corte fuera de investigación")
+    return inicio, fin
+
+
+def _leer(ruta, fin, obligatorias, opcionales):
+    # El filtro temporal descarta NaT en silencio. Comprobar solo los contadores
+    # del pie de Parquet antes de pedir filas, sin ampliar el periodo de lectura.
+    with pq.ParquetFile(ruta) as archivo:
+        esquema = archivo.schema_arrow
+        if not getattr(esquema.field("timestamp").type, "tz", None):
+            raise ValueError("timestamp sin zona horaria")
+        posicion = archivo.schema.names.index("timestamp")
+        for i in range(archivo.num_row_groups):
+            estadisticas = archivo.metadata.row_group(i).column(posicion).statistics
+            if estadisticas is None or not estadisticas.has_null_count:
+                raise ValueError("No se pueden descartar timestamps nulos sin estadísticas")
+            if estadisticas.null_count:
+                raise ValueError("timestamps nulos sin fecha atribuible")
+    columnas = obligatorias + [c for c in opcionales if c in esquema.names]
     return pd.read_parquet(
         ruta,
         engine="pyarrow",
         columns=columnas,
         filters=[
             ("timestamp", ">=", pd.Timestamp(INICIO, tz="UTC")),
-            ("timestamp", "<", pd.Timestamp(FIN, tz="UTC")),
+            ("timestamp", "<", pd.Timestamp(fin, tz="UTC")),
         ],
     )
 
 
+def leer(ruta: Path) -> pd.DataFrame:
+    return _leer(ruta, FIN, CAMPOS, ["sintetica"])
+
+
 def auditar(b, simbolo, inicio=INICIO, fin=FIN):
+    inicio, fin = _intervalo(inicio, fin, FIN)
     if b.empty or b.symbol.isna().any() or not b.symbol.eq(simbolo).all():
         raise ValueError("Símbolo incorrecto, mezclado o sin datos")
     if not isinstance(b.timestamp.dtype, pd.DatetimeTZDtype) or b.timestamp.isna().any():
@@ -96,19 +121,9 @@ def auditar(b, simbolo, inicio=INICIO, fin=FIN):
 
 def leer_rango(ruta, fin):
     """Lectura histórica para los estudios de rango de renta variable."""
-    if not pd.Timestamp(INICIO) < pd.Timestamp(fin) <= pd.Timestamp("2025-01-01"):
-        raise ValueError("Corte fuera de investigación")
-    nombres = pq.read_schema(ruta).names
-    columnas = ["symbol", "timestamp", "close"]
-    columnas.extend(c for c in ("sintetica", "volume", "trade_count") if c in nombres)
-    return pd.read_parquet(
-        ruta,
-        engine="pyarrow",
-        columns=columnas,
-        filters=[
-            ("timestamp", ">=", pd.Timestamp(INICIO, tz="UTC")),
-            ("timestamp", "<", pd.Timestamp(fin, tz="UTC")),
-        ],
+    _, fin = _intervalo(INICIO, fin, FIN_HISTORICO)
+    return _leer(
+        ruta, fin, ["symbol", "timestamp", "close"], ["sintetica", "volume", "trade_count"]
     )
 
 
@@ -116,9 +131,14 @@ def sesion_historica(barras, fin):
     """Aplicar calendario antes de crear objetivos. No conectar dos lados de un hueco."""
     from probable import intradia
 
-    t = pd.to_datetime(barras.timestamp, utc=True)
+    _, fin = _intervalo(INICIO, fin, FIN_HISTORICO)
+    if not isinstance(barras.timestamp.dtype, pd.DatetimeTZDtype) or barras.timestamp.isna().any():
+        raise ValueError("Se requieren timestamps con zona y sin nulos")
+    t = barras.timestamp.dt.tz_convert("UTC")
     datos = barras.loc[(t >= pd.Timestamp(INICIO, tz="UTC")) & (t < pd.Timestamp(fin, tz="UTC"))]
-    if datos.empty or ("symbol" in datos and datos.symbol.nunique(dropna=False) != 1):
+    if datos.empty or (
+        "symbol" in datos and (datos.symbol.isna().any() or datos.symbol.nunique() != 1)
+    ):
         raise ValueError("Se requiere un activo por serie")
     reg = g01.sesion_regular(datos)
     if "sintetica" in reg:
@@ -127,11 +147,21 @@ def sesion_historica(barras, fin):
         reg = reg.loc[~reg.sintetica.fillna(True)]
     for c in ("volume", "trade_count"):
         if c in reg:
+            if (
+                reg[c].dtype.kind not in "iuf"
+                or reg[c].isna().any()
+                or not np.isfinite(reg[c]).all()
+                or (reg[c] < 0).any()
+                or (c == "trade_count" and (reg[c] % 1 != 0).any())
+            ):
+                raise ValueError(f"Valor inválido en {c}")
             reg = reg.loc[reg[c] > 0]
     if (
         reg.empty
         or reg.timestamp.duplicated().any()
         or not reg.timestamp.dt.floor("15min").eq(reg.timestamp).all()
+        or reg.close.dtype.kind not in "iuf"
+        or reg.close.isna().any()
         or not np.isfinite(reg.close).all()
         or (reg.close <= 0).any()
     ):
