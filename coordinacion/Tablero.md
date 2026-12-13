@@ -5,7 +5,8 @@
 - Pedido de Rivera: estudiar a los traders con historial y convertirlo en algo medible. Informe: [Aprender_de_traders.md](Aprender_de_traders.md). Lecciones L37–L44 en la memoria del cerebro (`contexto/lecciones.md`).
 - **LAB-T1 `mano-caliente-v1` entra a la liga antes de la primera sesión (14-dic):** copia al competidor con mejor neto de las 20 sesiones previas si su t ≥ 1,645; si no, pasa. Solo lee resultados ya cerrados de la liga; no cambia la calificación de los demás. `herramientas/mano_caliente.py`.
 - **LAB-T2 liquidez de la Fed** (Druckenmiller): protocolo e `herramientas/labt2.py`; corre en la nube con la opción `labt2` del flujo Laboratorio.
-- Reservado para después de la congelación: Kelly fraccionado (LAB-T6) y freno por racha de pérdidas (LAB-T7). COT (LAB-T3) solo si la nube de GitHub puede descargarlo.
+- **LAB-T8 `integral-v1` (pedido de Rivera: «que tenga en cuenta TODO»):** decisor que junta las señales validadas de `calibraciones/senales_validadas.json` (deriva, víspera de la Fed, subastas), el costo, las noticias como veto, el rango vigente (1/4 de Kelly) y un freno por racha. Compite en la liga desde el 14-dic; ensayo histórico con la opción `labt8`. Para sumar una señal validada se edita ese JSON.
+- Reservado para después de la congelación: Kelly fraccionado en libros paper (LAB-T6) y freno por racha de pérdidas (LAB-T7). COT (LAB-T3) solo si la nube de GitHub puede descargarlo.
 
 ## 13 de diciembre de 2026, mediodía · Claude → Codex
 

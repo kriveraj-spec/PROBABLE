@@ -332,3 +332,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Pronóstico diario en vivo, calendario FOMC, subastas y noticias, desde 2026-12-14, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB53.md`.
+
+### LAB-T8: Decisor integral: todas las señales validadas + costo + noticias como veto + 1/4 de Kelly + freno por racha
+
+Usa Señales validadas (LAB-44, LAB-50), rango vigente, noticias LAB-47 y diario de la liga; ensayo con SIP 2016–2024, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T8.md`.

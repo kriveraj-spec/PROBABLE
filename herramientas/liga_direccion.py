@@ -166,10 +166,13 @@ def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = N
     votos["noticias-v1 (LAB-47)"] = noticias_v1(t, rasgos or [])
     from herramientas.subastas import subastas_v1
     votos["subastas-v1 (LAB-50)"] = subastas_v1(t, subastas or [])
+    # LAB-T8: decisor integral (todas las señales validadas + costo + noticias como veto + Kelly + freno).
+    from herramientas import integral
+    votos["integral-v1 (LAB-T8)"], extra_integral = integral.votos(t, rasgos or [], votos["subastas-v1 (LAB-50)"])
     from herramientas import forzado
     pf = forzado.probabilidad(t, rasgos or [])
     votos["forzado-v1 (LAB-48)"] = forzado.votos(pf)
-    extra: dict[str, dict] = {"forzado-v1 (LAB-48)": forzado.brier(t, pf)}
+    extra: dict[str, dict] = {"forzado-v1 (LAB-48)": forzado.brier(t, pf), "integral-v1 (LAB-T8)": extra_integral}
     for autor in sorted({x.get("autor") for x in apuestas if x.get("autor")}):
         d, tardias = externas(t, apuestas, autor)
         votos[f"{autor} (en vivo)"] = d

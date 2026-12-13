@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import io
 import sys
+import time
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -22,8 +23,16 @@ INDICES = ("SPY", "QQQ", "IWM", "DIA")
 
 def serie_fred(codigo: str) -> pd.Series:
     pedido = urllib.request.Request(FRED.format(codigo), headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
-    with urllib.request.urlopen(pedido, timeout=60) as r:
-        df = pd.read_csv(io.StringIO(r.read().decode()))
+    for intento in range(5):  # FRED a veces tarda en responder a los servidores de GitHub
+        try:
+            with urllib.request.urlopen(pedido, timeout=120) as r:
+                df = pd.read_csv(io.StringIO(r.read().decode()))
+            break
+        except (TimeoutError, OSError) as e:
+            print(f"FRED {codigo}: intento {intento + 1} falló ({e})")
+            time.sleep(20 * (intento + 1))
+    else:
+        raise SystemExit(f"FRED {codigo} no respondió tras 5 intentos")
     df.columns = ["fecha", "valor"]
     s = pd.to_numeric(df.valor, errors="coerce")
     s.index = pd.to_datetime(df.fecha).dt.date
