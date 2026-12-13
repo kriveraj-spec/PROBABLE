@@ -23,3 +23,9 @@ def test_tlt_baja_solo_en_las_5_sesiones_previas_y_si_ya_estaba_anunciada():
     assert list(tarde) == [0, 0, 0, -1, 0]
     t2 = t.assign(activo="SPY")
     assert subastas.subastas_v1(t2, [{"fecha": "2027-01-12", "visto_en": "2027-01-01T00:00:00+00:00"}]).sum() == 0
+
+
+def test_lee_treasurydirect():
+    filas = [{"auctionDate": "2026-12-16T00:00:00", "securityTerm": "20-Year", "securityType": "Bond"},
+             {"auctionDate": "2026-12-17T00:00:00", "securityTerm": "13-Week", "securityType": "Bill"}]
+    assert subastas.de_treasurydirect(filas) == ["2026-12-16"]
