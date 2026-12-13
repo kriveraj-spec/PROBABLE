@@ -176,6 +176,8 @@ Integrado en main el 8 dic 2026, con un arreglo de Claude: el cerebro acepta nú
 
 ## Historial de decisiones
 
+- 2026-12-13, Claude. **PR #84 de Codex (entradas y dirección a 2 h) integrado como laboratorio**, a pedido de Rivera («integra todo lo que ha hecho GPT»). Solo agrega archivos (14 herramientas, 7 módulos, notas en `coordinacion/contexto/`, réplica `coordinacion/replicas_2h/`); no toca el vivo. Su veredicto sigue: sin ventaja de dirección en 15 activos. Queda disponible para reutilizar (autocrítica de episodios, valor esperado 2 h, memoria de señales).
+
 - 2026-12-13, Claude. **PR #124 de Codex integrado y codex-v1 entra solo a la liga.** Revisado `probable/direccion.py` (media y dispersión ponderadas con olvido, tamaño efectivo de Kish: correctos) y la regla congelada (etiqueta `LAB-42-CODEX-v1`, PR creado el 13-dic 13:09 UTC, antes de la primera sesión). Faltaba la «entrega puntual»: ahora `paper.yml`, en las corridas de :35, ejecuta `cerebro_direccion intradia --registrar` justo después de `intradia_vivo` y guarda los votos en `salidas/apuestas_codex.jsonl` (rama `estado-paper`, con la hora del runner de GitHub). La liga lee ese archivo junto a `apuestas-direccion`. Límite: si la corrida de :35 llega más de 10 min tarde, se pierde esa vela (la liga solo admite votos hasta 30 min tras el cierre). No cambia ninguna regla de la liga ni de codex-v1.
 
 - 2026-12-13, Claude. **La semana en una página** (`coordinacion/Semana.md` en `estado-paper`, se rehace en cada corrida diaria): ¿funcionó? (revisiones por sesión, salidas tardías), ¿acierta el riesgo? (cobertura 2 h y 1 día frente al 90 %), ¿acierta al decir entrar o esperar?, ¿hay dirección? (liga) y la cuenta paper frente a los controles. Solo lee lo guardado.
