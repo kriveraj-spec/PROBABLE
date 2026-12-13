@@ -74,6 +74,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `probable.revision_rango` · Autocrítica descriptiva de F1 con las probabilidades originales de apertura. El llamador aporta la historia completa de un activo y una versión desde el inicio …
 - MOD `probable.riesgo` · Cerebro C4: agente de riesgo con veto (coordinacion/Plan_maestro.md). Toda propuesta de entrada pasa por `revisar` antes de convertirse en una posición ficticia…
 - MOD `probable.riesgo_aprendido` · Pronóstico mensual experimental. Actualiza una regresión logística al madurar cada etiqueta.
+- MOD `probable.riesgo_corto` · Riesgo de cierre a cierre para un solo activo. Aprendizaje por ventanas ya vencidas.
 - MOD `probable.selector_cartera_2h` · Selección antes de abrir, con resultados de carteras simuladas al cierre previo.
 - MOD `probable.semana` · Informe de la semana en una página: ¿el sistema está funcionando y está acertando? Función pura sobre lo que la nube ya guarda (sin red): fiabilidad (revisiones…
 - MOD `probable.situacion` · Situación: qué hacer ahora, activo por activo (todo en simulación). Cumple el contrato de comportamiento de CLAUDE.md: primero las posiciones abiertas, luego la…
@@ -109,20 +110,24 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.direccion_dos_horas` · CMD `uv run python -m herramientas.direccion_dos_horas` · Simula largo, corto o efectivo en las mismas ventanas de dos horas del PR 84.
 - MOD `herramientas.entrenar_entradas` · CMD `uv run python -m herramientas.entrenar_entradas` · Entrenamiento histórico y reproducción de decisiones, sin conexión al bróker.
 - MOD `herramientas.entrenar_riesgo` · CMD `uv run python -m herramientas.entrenar_riesgo` · Entrenamiento progresivo del riesgo de caída. Ejecutar con --muestra-sp500 o con datos locales.
+- MOD `herramientas.entrenar_sp500` · CMD `uv run python -m herramientas.entrenar_sp500` · Entrenamiento reproducible. Ejecutar desde este directorio con el entorno de PROBABLE.
 - MOD `herramientas.escenarios` · CMD `uv run python -m herramientas.escenarios` · Valida el simulador de escenarios contra lo que de verdad pasó (1970–2024, fuera de muestra): cobertura del intervalo 5–95 % y calibración de P(caída > 5 %), co…
 - MOD `herramientas.esperar_cierre` · CMD `uv run python -m herramientas.esperar_cierre` · Espera, dentro de la corrida diaria, a que Alpaca publique los cierres del día. Alpaca publica la barra diaria SIP un rato después de las 17:00 de Nueva York (a…
 - MOD `herramientas.estres` · CMD `uv run python -m herramientas.estres` · Pruebas de estrés: ¿cuánto perdería la cuenta del agente si se repitiera una crisis? Para cada crisis, el pronóstico de SPY se calibra **solo con datos anterior…
 - MOD `herramientas.estres_direccion` · CMD `uv run python -m herramientas.estres_direccion` · Seis escenarios sintéticos para evaluar decisiones y abstenciones sin datos de mercado.
+- MOD `herramientas.estres_spy` · CMD `uv run python -m herramientas.estres_spy` · Prueba pareada de demora y costos sobre decisiones congeladas de SPY.
 - MOD `herramientas.estudio_freno` · CMD `uv run python -m herramientas.estudio_freno` · Evalúa el freno por colas (probable/freno.py, reglas fijadas en el commit 355f159 antes de este estudio). Simula 15 «arranques en vivo» independientes, uno cada…
 - MOD `herramientas.estudio_g01` · CMD `uv run python -m herramientas.estudio_g01` · Evaluación de G01 v1 (investigacion/G01_v1.md).
 - MOD `herramientas.estudio_g01_v2` · CMD `uv run python -m herramientas.estudio_g01_v2` · Evaluación de G01 v2, etapa 1 (investigacion/G01_v2.md).
 - MOD `herramientas.etiquetar` · CMD `uv run python -m herramientas.etiquetar` · Pre-registro con control del revisor C7 (Debilidades n.º 15).
 - MOD `herramientas.evaluar_memoria_2h` · CMD `uv run python -m herramientas.evaluar_memoria_2h` · Compara el rango fijo y el ajustado por errores vencidos en la misma muestra SIP.
 - MOD `herramientas.fiabilidad_2h` · CMD `uv run python -m herramientas.fiabilidad_2h` · Diagnóstico de diseño sin red. Usar el parquet original de SPY.
+- MOD `herramientas.fuente_spy` · Ingesta incremental de barras SIP cerradas para el observador horario.
 - MOD `herramientas.impulso` · CMD `uv run python -m herramientas.impulso` · Ejecutar con --demo o --datos datos --activo SPY. Las salidas son locales.
 - MOD `herramientas.informe_agente` · CMD `uv run python -m herramientas.informe_agente` · Escribe el informe diario del agente en salidas/informe_agente.md (local, sin versionar).
 - MOD `herramientas.informe_replica` · Formato del informe de réplica, sin dependencias de entrenamiento.
 - MOD `herramientas.informe_semanal` · CMD `uv run python -m herramientas.informe_semanal` · Escribe coordinacion/Semana.md: la semana en una página (fiabilidad, rangos, entrar/esperar, liga y cuenta paper frente a controles). Solo lee lo que la nube ya…
+- MOD `herramientas.informe_spy` · Lectura del diario de observaciones horarias para el informe común.
 - MOD `herramientas.integridad_sip` · CMD `uv run python -m herramientas.integridad_sip` · Control estricto previo a cualquier simulación A1. Sin imputación.
 - MOD `herramientas.intradia_validacion` · CMD `uv run python -m herramientas.intradia_validacion` · Valida el pronóstico a dos horas (probable/intradia.py): calibra en 2016–2021 y prueba en 2022–2024.
 - MOD `herramientas.intradia_vivo` · CMD `uv run python -m herramientas.intradia_vivo` · Pronóstico a dos horas en vivo, con diario de aciertos (salidas/intradia.jsonl, sin versionar). Cada corrida descarga las barras de 15 minutos desde el inicio d…
@@ -134,6 +139,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab17` · CMD `uv run python -m herramientas.lab17` · LAB-17 (investigacion/LAB17.md): mercado de EE. UU. gestionado por volatilidad.
 - MOD `herramientas.lab18` · CMD `uv run python -m herramientas.lab18` · LAB-18 (investigacion/LAB18.md): cuenta del agente, tamaño por riesgo + tendencia.
 - MOD `herramientas.lab19` · CMD `uv run python -m herramientas.lab19` · LAB-19 (investigacion/LAB19.md): estructura del VIX para el mercado de los próximos días.
+- MOD `herramientas.lab20` · CMD `uv run python -m herramientas.lab20` · LAB-20 (investigacion/LAB20.md): validación 2022–2024 de las alertas horarias de caída en SPY.
 - MOD `herramientas.lab21` · CMD `uv run python -m herramientas.lab21` · LAB-21 (investigacion/LAB21.md): promedio simple del simulador y la logística para P(caída > 5 % a un mes).
 - MOD `herramientas.lab22` · CMD `uv run python -m herramientas.lab22` · LAB-22 (investigacion/LAB22.md): ¿el diferencial de crédito mejora P(caída > 5 % a un mes) sobre la volatilidad?
 - MOD `herramientas.lab23` · CMD `uv run python -m herramientas.lab23` · LAB-23 (investigacion/LAB23.md): ejecutar a la apertura frente al cierre siguiente.
@@ -167,6 +173,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.memoria_probabilistica` · Reproduce pronósticos y liquida ventanas a su hora en el laboratorio de memoria.
 - MOD `herramientas.paper_intradia` · CMD `uv run python -m herramientas.paper_intradia` · Cuenta paper de Alpaca, corto plazo: estrategias de horas que abren y cierran el mismo día. Mismas garantías que `cuenta_paper` (solo paper, clave PK, paro con …
 - MOD `herramientas.pronostico_diario` · CMD `uv run python -m herramientas.pronostico_diario` · Pronóstico diario en vivo (simulado) a 5 sesiones para SPY, QQQ, IWM y DIA, con diario de aciertos que califica cada pronóstico cuando madura y corrige la escal…
+- MOD `herramientas.rango_spy` · CMD `uv run python -m herramientas.rango_spy` · Simulación de una posición larga en SPY. Barras Alpaca de 15 min, inicio en UTC.
 - MOD `herramientas.recuperacion_2h` · CMD `uv run python -m herramientas.recuperacion_2h` · F2 sobre la misma muestra de diseño que F1. Sin descargas.
 - MOD `herramientas.red` · Reintentos para las consultas de red de la rutina (Alpaca y FRED).
 - MOD `herramientas.reparar_barras` · CMD `uv run python -m herramientas.reparar_barras` · Completa las barras regulares de 15 minutos que faltan en un parquet SIP (causa desconocida). La barra marcada como sintetica repite el último cierre regular de…
@@ -179,6 +186,8 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.sala_riesgo` · CMD `uv run python -m herramientas.sala_riesgo` · Revisión local de aperturas de dos horas y autocrítica de F1, sin cotizaciones ni red.
 - MOD `herramientas.sembrar_cerebro` · CMD `uv run python -m herramientas.sembrar_cerebro` · Crea coordinacion/registro_hipotesis.json con los experimentos ya cerrados. Uso único: uv run python -m herramientas.sembrar_cerebro Las cifras vienen de los do…
 - MOD `herramientas.senales_negociacion` · CMD `uv run python -m herramientas.senales_negociacion` · Compara si el VWAP y el número de transacciones mejoran las decisiones de dos horas.
+- MOD `herramientas.sesion_spy` · CMD `uv run python -m herramientas.sesion_spy` · Observación horaria SIP durante una sesión regular o auditoría de una fecha.
+- MOD `herramientas.simular_alertas` · CMD `uv run python -m herramientas.simular_alertas` · Reproduce alertas horarias de riesgo con un parquet de descargar_barras.
 - MOD `herramientas.situacion` · CMD `uv run python -m herramientas.situacion` · Escribe la situación del momento (qué hacer, activo por activo) en coordinacion/Situacion.md y agrega las alertas nuevas a salidas/alertas.jsonl. Solo lee la cu…
 - MOD `herramientas.valor_esperado_2h` · Evalúa en el laboratorio el tamaño de los movimientos aprendidos por clase.
 - MOD `herramientas.vigilar_lab14` · CMD `uv run python -m herramientas.vigilar_lab14` · Vigilancia en vivo (simulada) de LAB-14: mercado de EE. UU. + tendencia lenta, con ETF como sustitutos de los 65 mercados.
