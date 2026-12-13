@@ -1,0 +1,415 @@
+{
+  "protocolo": {
+    "control": {
+      "AAPL": {
+        "estado": "rechazado",
+        "motivo": "2 ausentes en 1 sesiones, primera 2016-02-22 15:30:00+00:00"
+      },
+      "CPER": {
+        "estado": "rechazado",
+        "motivo": "21498 ausentes en 1293 sesiones, primera 2016-01-04 15:00:00+00:00"
+      },
+      "DIA": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 31622,
+        "sesiones": 1511,
+        "sha256": "f08378b89543c914bfd3686fd6870b885ac288f5d4cb5927738d60256ade7ceb",
+        "simbolo": "DIA"
+      },
+      "FCX": {
+        "estado": "rechazado",
+        "motivo": "25 ausentes en 1 sesiones, primera 2021-10-25 13:45:00+00:00"
+      },
+      "GLD": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 41550,
+        "sesiones": 1511,
+        "sha256": "e4b4d473a060e126ad135dab7d89f879ce4934a6c62c450d8b7d78dae79e5d3b",
+        "simbolo": "GLD"
+      },
+      "IWM": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 44631,
+        "sesiones": 1511,
+        "sha256": "62bb0966879f443a8222c5e04ef779ceeb78f9e7071d96c99f61b8943a78c3d4",
+        "simbolo": "IWM"
+      },
+      "MSFT": {
+        "estado": "rechazado",
+        "motivo": "2 ausentes en 1 sesiones, primera 2016-02-22 15:30:00+00:00"
+      },
+      "NVDA": {
+        "estado": "rechazado",
+        "motivo": "2 ausentes en 1 sesiones, primera 2016-02-22 15:30:00+00:00"
+      },
+      "QQQ": {
+        "estado": "rechazado",
+        "motivo": "2 ausentes en 1 sesiones, primera 2016-02-22 15:30:00+00:00"
+      },
+      "SCCO": {
+        "estado": "rechazado",
+        "motivo": "1 ausentes en 1 sesiones, primera 2020-03-16 13:30:00+00:00"
+      },
+      "SPY": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 54574,
+        "sesiones": 1511,
+        "sha256": "c676aa1488f66631878cfe256568716763c3833d02454d5e9c7568b12c175060",
+        "simbolo": "SPY"
+      },
+      "TLT": {
+        "estado": "rechazado",
+        "motivo": "2 ausentes en 1 sesiones, primera 2016-02-22 15:30:00+00:00"
+      },
+      "XLE": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 28131,
+        "sesiones": 1511,
+        "sha256": "83c74847016426a8dbbc1d23e3b95c279473f43ac64fe2eb08a50dd334f5e825",
+        "simbolo": "XLE"
+      },
+      "XLF": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 30634,
+        "sesiones": 1511,
+        "sha256": "4e91f959262ec65bc7b9b4c1444cd463ab1be4fdfae2f2bde74b6360620a503a",
+        "simbolo": "XLF"
+      },
+      "XLK": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 16295,
+        "sesiones": 1511,
+        "sha256": "cdc3825cd54c0550ac9601fb4b7daa568ab431f7ae1fb8d86d6b779c2efb23c9",
+        "simbolo": "XLK"
+      },
+      "XLV": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 10338,
+        "sesiones": 1511,
+        "sha256": "a3c509c137f279f3019c1de86de52794409113a26b02acbb6b09f64d94ea3020",
+        "simbolo": "XLV"
+      }
+    },
+    "fuentes": {
+      "herramientas/fiabilidad_2h.py": "3ef021908a481736a568fa2341ece48a775707948e9a7b95c4247182e2bc0f40",
+      "herramientas/integridad_sip.py": "14ded9210b5081a82157928135360b44435db18d368f5648a95cf7b4e486c61c",
+      "herramientas/lab25.py": "e960a6225facddd1b4d5082b0197d022e27473807ff3b87c4607fbe9993608fa",
+      "herramientas/recuperacion_2h.py": "7f4aaa136ecd62157571195afb0458047b0a6ef51f1a9fac7fdae54e489ed686",
+      "investigacion/Recuperacion_F2.md": "9956102af38210910d6a60b40e183b100732d0297d7710114df9aec292d8819e",
+      "probable/fiabilidad.py": "c48db70c60047496ce8e721ce87beadbd634422afd0b8c5c2174edc035d9ac29",
+      "probable/intradia.py": "96cadd4062c365e8d5e2fe12db657e7616343acfeeac2a6856f744b8dfeea73f",
+      "probable/recuperacion.py": "c0b98116931bb023c0633cd4e5a1451c9e07a317aa9b4649db43dd82c92d89ce"
+    },
+    "id": "F2",
+    "semilla": 122026
+  },
+  "resultado": {
+    "activos": {
+      "DIA": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.08797800549862535,
+            "delta": -0.0018180229973200738,
+            "holm": 0.005498625343664084,
+            "p": 0.002749312671832042
+          },
+          "nominal": {
+            "ajuste_universo": 0.2599350162459385,
+            "delta": -0.0017158072361473816,
+            "holm": 0.016245938515371157,
+            "p": 0.016245938515371157
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.2174603174603175,
+          "sesiones": 105
+        },
+        "retiradas": {
+          "fallos": 0.07070707070707072,
+          "sesiones": 22
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.09458948164964057,
+          "sesiones": 881
+        }
+      },
+      "GLD": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.023994001499625092,
+            "delta": -0.0007082686061488383,
+            "holm": 0.0014996250937265683,
+            "p": 0.0014996250937265683
+          },
+          "nominal": {
+            "ajuste_universo": 0.015996000999750064,
+            "delta": -0.0008963700006950602,
+            "holm": 0.000999750062484379,
+            "p": 0.0004998750312421895
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.13071895424836602,
+          "sesiones": 17
+        },
+        "retiradas": {
+          "fallos": 0.1851851851851852,
+          "sesiones": 3
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.08175888439046333,
+          "sesiones": 988
+        }
+      },
+      "IWM": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.07998000499875031,
+            "delta": -0.0014637332614263116,
+            "holm": 0.0049987503124218945,
+            "p": 0.0024993751562109472
+          },
+          "nominal": {
+            "ajuste_universo": 0.21994501374656336,
+            "delta": -0.001334970481699222,
+            "holm": 0.01374656335916021,
+            "p": 0.01374656335916021
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.2116402116402116,
+          "sesiones": 63
+        },
+        "retiradas": {
+          "fallos": 0.08547008547008547,
+          "sesiones": 13
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.09322842155460181,
+          "sesiones": 932
+        }
+      },
+      "SPY": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.2879280179955011,
+            "delta": -0.0012860947174687413,
+            "holm": 0.01799550112471882,
+            "p": 0.00899775056235941
+          },
+          "nominal": {
+            "ajuste_universo": 0.5318670332416896,
+            "delta": -0.0011803697864496319,
+            "holm": 0.0332416895776056,
+            "p": 0.0332416895776056
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.18273092369477914,
+          "sesiones": 83
+        },
+        "retiradas": {
+          "fallos": 0.07309941520467837,
+          "sesiones": 19
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.10007358351729213,
+          "sesiones": 906
+        }
+      },
+      "XLE": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.08797800549862535,
+            "delta": -0.001149714645557934,
+            "holm": 0.005498625343664084,
+            "p": 0.002749312671832042
+          },
+          "nominal": {
+            "ajuste_universo": 0.09997500624843789,
+            "delta": -0.0010374883797164183,
+            "holm": 0.006248437890527368,
+            "p": 0.006248437890527368
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.1599616858237548,
+          "sesiones": 58
+        },
+        "retiradas": {
+          "fallos": 0.11805555555555555,
+          "sesiones": 8
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.09341825902335456,
+          "sesiones": 942
+        }
+      },
+      "XLF": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.1279680079980005,
+            "delta": -0.0018827256257092926,
+            "holm": 0.007998000499875032,
+            "p": 0.003999000249937516
+          },
+          "nominal": {
+            "ajuste_universo": 0.13596600849787552,
+            "delta": -0.002409290907936045,
+            "holm": 0.00849787553111722,
+            "p": 0.00849787553111722
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.23783287419651056,
+          "sesiones": 121
+        },
+        "retiradas": {
+          "fallos": 0.07638888888888888,
+          "sesiones": 24
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.11169048538689326,
+          "sesiones": 863
+        }
+      },
+      "XLK": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 1.0,
+            "delta": -0.0007347449196466726,
+            "holm": 0.09197700574856287,
+            "p": 0.053486628342914275
+          },
+          "nominal": {
+            "ajuste_universo": 1.0,
+            "delta": -0.0007835683014079788,
+            "holm": 0.09197700574856287,
+            "p": 0.04598850287428143
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.1776406035665295,
+          "sesiones": 81
+        },
+        "retiradas": {
+          "fallos": 0.11988304093567251,
+          "sesiones": 19
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.10768477728830153,
+          "sesiones": 908
+        }
+      },
+      "XLV": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.31992001999500125,
+            "delta": -0.0012139952624579283,
+            "holm": 0.019995001249687578,
+            "p": 0.009997500624843789
+          },
+          "nominal": {
+            "ajuste_universo": 0.3599100224943764,
+            "delta": -0.0012505974203589983,
+            "holm": 0.022494376405898527,
+            "p": 0.022494376405898527
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.20153664302600474,
+          "sesiones": 94
+        },
+        "retiradas": {
+          "fallos": 0.06944444444444445,
+          "sesiones": 16
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.10430586488492946,
+          "sesiones": 898
+        }
+      }
+    },
+    "conclusion": "descartar F2",
+    "escenarios": {
+      "estable": {
+        "control": {
+          "f1": 0.002683333333333333,
+          "f2": 0.00215,
+          "inferior": 0.00015911411948935528,
+          "reduccion": 0.0005333333333333334,
+          "superior": 0.0009075525471773114
+        },
+        "pasa": true
+      },
+      "fuerte": {
+        "deteccion": {
+          "f1": 0.7593833333333333,
+          "f2": 0.7590166666666667,
+          "inferior": 7.608583693197027e-05,
+          "reduccion": 0.00036666666666666667,
+          "superior": 0.0006572474964013631
+        },
+        "pasa": true,
+        "recuperacion": {
+          "f1": 0.45616666666666666,
+          "f2": 0.24855,
+          "inferior": 0.20270968409190707,
+          "reduccion": 0.20761666666666667,
+          "superior": 0.21252364924142628
+        }
+      },
+      "moderado": {
+        "deteccion": {
+          "f1": 0.49796666666666667,
+          "f2": 0.47868333333333335,
+          "inferior": 0.01661354820596575,
+          "reduccion": 0.019283333333333336,
+          "superior": 0.021953118460700922
+        },
+        "pasa": true,
+        "recuperacion": {
+          "f1": 0.23808333333333334,
+          "f2": 0.15601666666666666,
+          "inferior": 0.07681151792527531,
+          "reduccion": 0.08206666666666666,
+          "superior": 0.08732181540805802
+        }
+      },
+      "recaida": {
+        "deteccion": {
+          "f1": 0.6801739130434783,
+          "f2": 0.6026521739130435,
+          "inferior": 0.07384321652969049,
+          "reduccion": 0.07752173913043477,
+          "superior": 0.08120026173117904
+        },
+        "pasa": false,
+        "recuperacion": {
+          "f1": 0.4428,
+          "f2": 0.24533333333333332,
+          "inferior": 0.19191270022171622,
+          "reduccion": 0.1974666666666667,
+          "superior": 0.2030206331116172
+        }
+      }
+    },
+    "faltan": 8
+  }
+}
