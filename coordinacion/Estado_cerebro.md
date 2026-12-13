@@ -296,3 +296,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Fechas de subasta de fiscaldata.treasury.gov y cierres diarios SIP de TLT, 2016–2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB50.md`.
+
+### LAB-51: Prima por anuncio de resultados: subida en los 5 días previos y en la ventana del anuncio
+
+Usa Fechas de 8-K 2.02 (EDGAR) y cierres diarios ajustados de Alpaca de 60 empresas, 2016–2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB51.md`.
