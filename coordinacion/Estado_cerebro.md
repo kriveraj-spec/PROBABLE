@@ -314,3 +314,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras de 15 min de BTC/ETH (Alpaca) y SIP de acciones, 2021–2024, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB52.md`.
+
+### LAB-53: Miles de escenarios diarios con justificación (10 familias × 10 activos × 3 horizontes × 1.000 caminos) calificados solos contra lo real
+
+Usa Pronóstico diario en vivo, calendario FOMC, subastas y noticias, desde 2026-12-14, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB53.md`.

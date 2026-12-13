@@ -71,6 +71,8 @@ jobs:
             # Primero el cerebro: califica los pronósticos maduros (aprende de sus errores) y pronostica hoy.
             # Si falla, la cuenta sigue: el libro «agente» usa el último pronóstico que haya.
             uv run --locked --no-sync python -m herramientas.pronostico_diario || echo "::warning::pronostico_diario falló"
+            # Miles de escenarios con justificación, guardados antes de que pase y calificados al vencer (LAB-53).
+            uv run --locked --no-sync python -m herramientas.escenarios || echo "::warning::escenarios falló"
             # Pronóstico a dos horas: una corrida al final del día pronostica y califica toda la sesión.
             uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
             uv run --locked --no-sync python -m herramientas.liga_direccion || echo "::warning::liga_direccion falló"
@@ -104,10 +106,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
              coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
-             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
+             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Escenarios.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
           cd "$RUNNER_TEMP/estado"
           git init -q -b estado-paper
           git add -A
