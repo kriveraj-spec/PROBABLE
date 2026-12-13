@@ -41,6 +41,13 @@ LIMITE_FIABLE = hora(15, 40)
 MUERTAS = {"canceled", "expired", "rejected"}  # órdenes que ya no se van a ejecutar
 DESDE_CIERRE = hora(15, 0)
 PAUSA = 120  # segundos entre revisiones en bucle
+# Red de seguridad en el corredor (desde el 13-dic-2026): el despertador de la nube puede fallar (el 11-dic una
+# compra de las 13:26 se vendió recién a las 16:51, fuera de horario). Por eso, apenas se llena una compra de
+# horas se deja también una venta «al cierre» (MOC) en Alpaca: si no llega ninguna corrida, la posición igual
+# sale ese día. Cuando sí llega la corrida del vencimiento, se cancela esa red y se vende a mercado.
+TOLERANCIA_SALIDA = timedelta(minutes=20)  # una salida más tarde que esto ya no mide la estrategia: es «tardía»
+LATIDOS = RAIZ / "salidas" / "paper_latidos.json"  # horas de cada corrida con mercado abierto (por día)
+ESPERADAS = 13  # corridas por sesión con el despertador cada 30 min (9:35 a 15:35 de Nueva York)
 
 
 def _h(t: str) -> hora:
@@ -150,6 +157,65 @@ def _ejecutada(cli, orden_id: str, enviar: bool, intentos: int = 10) -> bool:
     return False
 
 
+def _estado(r) -> str:
+    return str(getattr(r, "status", "") or "").lower().split(".")[-1]
+
+
+def _quitar_red(cli, red_id: str, enviar: bool, intentos: int = 10) -> str:
+    """Cancela la venta al cierre de seguridad. Devuelve «cancelada», «ejecutada» o «sigue» (no se pudo)."""
+    if not enviar:
+        return "cancelada"
+    try:
+        cli.cancel_order_by_id(red_id)
+    except Exception as e:  # noqa: BLE001 - Alpaca no deja cancelar una orden ya llenada o ya en subasta
+        print(f"No se pudo cancelar la red {red_id}: {e}", flush=True)
+    for i in range(intentos):  # la cancelación es asíncrona: hasta que no termine, las acciones siguen retenidas
+        r = cli.get_order_by_id(red_id)
+        if r.filled_avg_price:
+            return "ejecutada"
+        if _estado(r) in MUERTAS:
+            return "cancelada"
+        if i < intentos - 1:
+            time.sleep(1)
+    return "sigue"
+
+
+def tardia(o: dict) -> bool:
+    """¿La salida llegó tan tarde que el resultado ya no mide la estrategia (p. ej. vendida al día siguiente)?"""
+    if "salida_hora" not in o:
+        return False
+    salida, vence = datetime.fromisoformat(o["salida_hora"]), datetime.fromisoformat(o["vence"])
+    if o.get("salida_tipo") == "red":  # salió con la red al cierre porque no llegó la corrida del vencimiento
+        return datetime.combine(vence.date(), CIERRE_FORZADO, vence.tzinfo) - vence > TOLERANCIA_SALIDA
+    if o.get("salida_tipo") == "al_cierre":
+        return False
+    return salida - vence > TOLERANCIA_SALIDA
+
+
+def latido(ahora: datetime) -> None:
+    """Anota una corrida con mercado abierto (para saber si el despertador de la nube funciona)."""
+    d = json.loads(LATIDOS.read_text(encoding="utf-8")) if LATIDOS.exists() else {}
+    d.setdefault(ahora.date().isoformat(), []).append(ahora.strftime("%H:%M"))
+    d = dict(sorted(d.items())[-30:])
+    LATIDOS.parent.mkdir(exist_ok=True)
+    LATIDOS.write_text(json.dumps(d), encoding="utf-8")
+
+
+def aviso_latidos(hoy: str, minimo: int = ESPERADAS - 3) -> str | None:
+    """Aviso si la última sesión con registro (anterior a `hoy`) tuvo muy pocas corridas de horas."""
+    if not LATIDOS.exists():
+        return None
+    d = {k: v for k, v in json.loads(LATIDOS.read_text(encoding="utf-8")).items() if k < hoy}
+    if not d:
+        return None
+    dia = max(d)
+    n = len(set(d[dia]))
+    if n >= minimo:
+        return None
+    return (f"El {dia} solo hubo {n} de {ESPERADAS} revisiones de horas ({', '.join(sorted(set(d[dia])))} NY): "
+            "el despertador de la nube falló; las salidas de horas quedaron a cargo de la red al cierre.")
+
+
 def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str]:
     """Una revisión: completa precios, cierra lo vencido y abre lo que toque. Devuelve lo que hizo.
     `barras` y `prev` se pueden pasar ya calculados (pruebas)."""
@@ -160,7 +226,7 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                 if pid in o and o.get(clave) is None and "salida_estado" not in o:
                     r = cli.get_order_by_id(o[pid])
                     o[clave] = float(r.filled_avg_price) if r.filled_avg_price else None
-                    estado = str(getattr(r, "status", "") or "").lower().split(".")[-1]
+                    estado = _estado(r)
                     if pid == "salida_id" and o[clave] is None and estado in MUERTAS:
                         if o["fecha"] == hoy:  # la salida no se hizo: se vuelve a cerrar en esta misma corrida
                             for k in ("salida_id", "salida_hora", "salida_tipo"):
@@ -179,17 +245,38 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                                                 client_order_id=f"probable-h-{etiqueta[:20]}-{uuid.uuid4().hex[:8]}"))
         return str(r.id)
 
+    def red_es_salida(o, tipo="al_cierre"):
+        o["salida_id"], o["salida_hora"], o["salida_tipo"] = o.pop("red_id"), ahora.isoformat(), tipo
+
+    abierto = ahora.time() < hora(16, 0)  # main() solo llama con el mercado abierto, salvo la corrida de cierre
     for o in ops:  # salidas: al vencer, a la hora de cierre forzado o con orden al cierre
-        if "salida_id" in o:
+        if "salida_id" in o or "salida_estado" in o:
             continue
         vence = datetime.fromisoformat(o["vence"])
-        if ahora >= vence or ahora.time() >= CIERRE_FORZADO or o["fecha"] != hoy:
+        if o.get("red_id") and (o["fecha"] != hoy or not abierto or ahora.time() >= CIERRE_FORZADO):
+            # Ya no se puede cancelar la red (o no hubo corrida a tiempo): la salida es la red.
+            red_es_salida(o, "red" if ahora >= vence + TOLERANCIA_SALIDA else "al_cierre")
+            hechos.append(f"sale con la red al cierre {o['estrategia']} {o['simbolo']}")
+        elif ahora >= vence or ahora.time() >= CIERRE_FORZADO or o["fecha"] != hoy:
+            if o.get("red_id"):
+                quitar = _quitar_red(cli, o["red_id"], enviar)
+                if quitar != "cancelada":  # ya se ejecutó o sigue retenida: esa es la salida
+                    red_es_salida(o)
+                    hechos.append(f"sale con la red al cierre {o['estrategia']} {o['simbolo']}")
+                    continue
+                o["red_cancelada"] = o.pop("red_id")
             o["salida_id"], o["salida_hora"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"]), ahora.isoformat()
-            hechos.append(f"cierra {o['estrategia']} {o['simbolo']}")
+            hechos.append(f"cierra {o['estrategia']} {o['simbolo']}" + (" (tarde)" if tardia(o) else ""))
         elif _al_cierre(vence, ahora):
-            o["salida_id"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
-            o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
+            if o.get("red_id"):  # la red ya es una orden al cierre: no hace falta otra
+                red_es_salida(o)
+            else:
+                o["salida_id"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
+                o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
             hechos.append(f"cierra al cierre {o['estrategia']} {o['simbolo']}")
+        elif not o.get("red_id") and _ejecutada(cli, o["entrada_id"], enviar, intentos=1):
+            o["red_id"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
+            hechos.append(f"red al cierre {o['estrategia']} {o['simbolo']}")
     hechas = {o["estrategia"] for o in ops if o["fecha"] == hoy}
     pendientes = {n: e for n, e in ESTRATEGIAS.items() if n not in hechas and _h(e[2]) <= ahora.time() <= _h(e[3])}
     if pendientes and ahora.time() < CIERRE_FORZADO:
@@ -209,11 +296,15 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                         "entrada_hora": ahora.isoformat(), "vence": vence.isoformat(),
                         "entrada_id": mandar(s, "buy", cantidad, n), "precio_entrada": None, "precio_salida": None})
             hechos.append(f"abre {n} {s} {cantidad}")
-            if _al_cierre(vence, ahora) and _ejecutada(cli, ops[-1]["entrada_id"], enviar):
-                o = ops[-1]  # no habrá otra corrida fiable antes del cierre: se deja ya la orden al cierre
-                o["salida_id"] = mandar(s, "sell", cantidad, n, al_cierre=True)
-                o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
-                hechos.append(f"cierra al cierre {n} {s}")
+            if _ejecutada(cli, ops[-1]["entrada_id"], enviar):
+                o = ops[-1]
+                if _al_cierre(vence, ahora):  # no habrá otra corrida fiable antes del cierre: sale ya al cierre
+                    o["salida_id"] = mandar(s, "sell", cantidad, n, al_cierre=True)
+                    o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
+                    hechos.append(f"cierra al cierre {n} {s}")
+                else:  # red de seguridad: si no llega la corrida del vencimiento, sale igual al cierre
+                    o["red_id"] = mandar(s, "sell", cantidad, n, al_cierre=True)
+                    hechos.append(f"red al cierre {n} {s}")
     if enviar:
         guardar(ops)
         RESUMEN.write_text(informe(ops), encoding="utf-8")
@@ -226,7 +317,7 @@ def informe(ops: list[dict]) -> str:
     rng = np.random.default_rng(0)
     for n in ESTRATEGIAS:
         r = np.array([(o["precio_salida"] / o["precio_entrada"] - 1) * 1e4 for o in ops
-                      if o["estrategia"] == n and o.get("precio_entrada") and o.get("precio_salida")])
+                      if o["estrategia"] == n and o.get("precio_entrada") and o.get("precio_salida") and not tardia(o)])
         if len(r) == 0:
             filas.append(f"| {n} | 0 | – | – | – |")
             continue
@@ -238,7 +329,23 @@ def informe(ops: list[dict]) -> str:
                       ("Una estrategia solo es candidata si su intervalo queda por encima de 0 **y** le gana a `azar_horas` "
                       "durante muchas operaciones. Con pocas operaciones el intervalo es muy ancho: es normal."), "",
                       "| estrategia | operaciones cerradas | ganadoras | media pb | intervalo 90 % pb |",
-                      "|---|---:|---:|---:|---:|", *filas, ""])
+                      "|---|---:|---:|---:|---:|", *filas, "", *_pie(ops)])
+
+
+def _pie(ops: list[dict]) -> list[str]:
+    """Lo que no entra en la tabla: salidas tardías (no miden la estrategia) y corridas por sesión."""
+    pie = []
+    tard = [o for o in ops if tardia(o)]
+    if tard:
+        pie.append(f"Fuera de la tabla: {len(tard)} operación(es) con salida tardía (más de "
+                   f"{int(TOLERANCIA_SALIDA.total_seconds() // 60)} min después del vencimiento), porque no miden la "
+                   "estrategia: " + "; ".join(f"{o['fecha']} {o['estrategia']}" for o in tard) + ".")
+    if LATIDOS.exists():
+        d = json.loads(LATIDOS.read_text(encoding="utf-8"))
+        ult = sorted(d)[-5:]
+        pie.append("Revisiones con mercado abierto (se esperan " + str(ESPERADAS) + " por sesión): "
+                   + ", ".join(f"{k}: {len(set(d[k]))}" for k in ult) + ".")
+    return [y for x in pie for y in (x, "")]
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -257,6 +364,8 @@ def main(argv: list[str] | None = None) -> None:
     while True:
         ahora = datetime.now(NY)
         if cli.get_clock().is_open:
+            if args.enviar:
+                latido(ahora)
             for h in paso(cli, ahora, args.enviar):
                 print(f"{ahora:%H:%M} {h}", flush=True)
         elif not args.bucle or ahora.time() >= hora(16, 0):

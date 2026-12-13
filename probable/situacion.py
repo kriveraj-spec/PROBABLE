@@ -54,7 +54,8 @@ def evaluar(ahora: datetime, posiciones: dict[str, dict], libros: dict, ops_hora
         avisos.append(f"Pronóstico a 1 día vencido (último: {ultimo or 'ninguno'}): entradas bloqueadas.")
 
     abiertas_h = [o for o in ops_horas if "salida_id" not in o
-                  or (o.get("salida_tipo") == "al_cierre" and o.get("precio_salida") is None and o["fecha"] == ahora.date().isoformat())]
+                  or (o.get("salida_tipo") in ("al_cierre", "red") and o.get("precio_salida") is None
+                      and o["fecha"] == ahora.date().isoformat())]
     horas: dict[str, float] = {}
     for o in abiertas_h:
         horas[o["simbolo"]] = horas.get(o["simbolo"], 0.0) + o["cantidad"]
@@ -71,12 +72,13 @@ def evaluar(ahora: datetime, posiciones: dict[str, dict], libros: dict, ops_hora
         nivel = _nivel(ref, p2["p05"]) if p2 else None
         precio = posiciones.get(s, {}).get("precio")
         rota = bool(nivel and precio and precio < nivel)
-        al_cierre = o.get("salida_tipo") == "al_cierre"
+        al_cierre = o.get("salida_tipo") in ("al_cierre", "red")
         vence = datetime.fromisoformat(o["vence"])
         lineas.append(Linea(
             s, "SALIDA" if al_cierre else "MANTENIMIENTO",
             f"operación de horas «{o['estrategia']}» abierta a {ref:.2f}",
-            "sale con la orden al cierre ya enviada" if al_cierre else f"mantener hasta {lima(vence)} y salir",
+            "sale con la orden al cierre ya enviada" if al_cierre else
+            f"mantener hasta {lima(vence)} y salir" + (" (red al cierre ya puesta en Alpaca)" if o.get("red_id") else ""),
             f"bajo {nivel:.2f} (escenario malo a 2 h)" if nivel else "sin pronóstico a 2 h: solo el vencimiento",
             lima(min(vence, proxima_corrida)), "horas", rota))
 
