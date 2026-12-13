@@ -1,5 +1,7 @@
-"""Comprueba cada fecha de `probable.calendario.FOMC` contra las páginas de la Reserva Federal.
-Escribe las confirmadas en salidas/fomc_verificadas.json. Uso: uv run python -m herramientas.verificar_fomc"""
+"""Comprueba cada fecha de `probable.calendario.FOMC` contra las páginas de la Reserva Federal y escribe las
+confirmadas en salidas/fomc_verificadas.json. Con --proximas, lee el calendario vigente de la Fed y guarda las
+reuniones de este año y el siguiente en calibraciones/fomc_proximas.json (para el aviso de Situación).
+Uso: uv run python -m herramientas.verificar_fomc [--proximas]"""
 
 from __future__ import annotations
 
@@ -8,9 +10,10 @@ import json
 import re
 import sys
 import urllib.request
+from datetime import UTC, date, datetime
 from pathlib import Path
 
-from probable.calendario import FOMC
+from probable.calendario import FOMC, PROXIMAS
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "salidas" / "fomc_verificadas.json"
@@ -32,8 +35,44 @@ def aparece(t: str, d) -> bool:
     return re.search(rf"{mes}\s+(\d+\s*-\s*)?{d.day}\b(?!\s*-\s*\d)", t) is not None
 
 
+MES = {m[:3]: i + 1 for i, m in enumerate(MESES)}
+_M = "|".join(MESES + [m[:3] for m in MESES])
+REUNION = re.compile(rf"\b(?:({_M})/)?({_M})\s+(\d{{1,2}})\s*[-–]\s*(\d{{1,2}})\b(?!\s*,)")
+
+
+def reuniones(bloque: str, anio: int) -> list[date]:
+    """Reuniones programadas (siempre de dos días, «January 26-27» o «Oct/Nov 31-1») de un año: día del anuncio."""
+    out = set()
+    for m in REUNION.finditer(bloque):
+        mes = MES[m.group(2)[:3]]
+        try:
+            d = date(anio, mes, int(m.group(4)))
+        except ValueError:
+            continue
+        if d.weekday() in (1, 2, 3):  # martes a jueves
+            out.add(d)
+    return sorted(out)
+
+
+def proximas() -> None:
+    hoy = datetime.now(UTC).date()
+    t = texto(BASE + "fomccalendars.htm")
+    fechas, dudas = [], []
+    for anio in (hoy.year, hoy.year + 1):
+        r = reuniones(_bloque(t, anio), anio)
+        (fechas.extend(r) if len(r) == 8 else dudas.append(f"{anio}: {len(r)} reuniones leídas (se esperan 8)"))
+    PROXIMAS.parent.mkdir(exist_ok=True)
+    PROXIMAS.write_text(json.dumps({"fuente": BASE + "fomccalendars.htm", "consultado": hoy.isoformat(),
+                                    "fechas": [d.isoformat() for d in fechas], "dudas": dudas}, indent=1),
+                        encoding="utf-8")
+    print(f"Próximas reuniones FOMC: {', '.join(d.isoformat() for d in fechas) or 'ninguna'}. {' '.join(dudas)}")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--proximas" in sys.argv[1:]:
+        proximas()
+        return
     paginas: dict[int, str] = {}
     try:
         recientes = texto(BASE + "fomccalendars.htm")
