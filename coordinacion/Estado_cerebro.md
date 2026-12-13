@@ -308,3 +308,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Subastas anunciadas en fiscaldata.treasury.gov y diario intradía en vivo, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB50b.md`.
+
+### LAB-52: La cripto de la noche (BTC 16:00→9:45) anticipa QQQ/SPY de 9:45 a 11:45
+
+Usa Barras de 15 min de BTC/ETH (Alpaca) y SIP de acciones, 2021–2024, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB52.md`.

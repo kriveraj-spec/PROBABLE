@@ -172,6 +172,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab50` · CMD `uv run python -m herramientas.lab50` · LAB-50: subastas del Tesoro y precio de los bonos largos (protocolo en investigacion/LAB50.md).
 - MOD `herramientas.lab51` · CMD `uv run python -m herramientas.lab51` · LAB-51: prima por anuncio de resultados y subida previa (protocolo en investigacion/LAB51.md).
+- MOD `herramientas.lab52` · CMD `uv run python -m herramientas.lab52` · LAB-52: la cripto de la noche anticipa la primera parte de la sesión de acciones (protocolo en investigacion/LAB52.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
@@ -260,3 +261,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-50` [eventos] Subastas del Tesoro a 10/20/30 años: TLT baja antes y se recupera después · sin resultado · decisión seguir investigando · `investigacion/LAB50.md`
 - HIP `LAB-51` [eventos] Prima por anuncio de resultados: subida en los 5 días previos y en la ventana del anuncio · sin resultado · decisión seguir investigando · `investigacion/LAB51.md`
 - HIP `LAB-50b` [eventos] Competidor congelado subastas-v1: TLT baja en las 5 sesiones previas a subastas largas ya anunciadas · sin resultado · decisión seguir investigando · `investigacion/LAB50b.md`
+- HIP `LAB-52` [intermercado] La cripto de la noche (BTC 16:00→9:45) anticipa QQQ/SPY de 9:45 a 11:45 · sin resultado · decisión seguir investigando · `investigacion/LAB52.md`
