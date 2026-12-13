@@ -166,6 +166,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab44` · CMD `uv run python -m herramientas.lab44` · LAB-44: días de la Reserva Federal (FOMC) — rango a 2 horas y deriva previa al anuncio (protocolo en investigacion/LAB44.md).
 - MOD `herramientas.lab44b` · CMD `uv run python -m herramientas.lab44b` · LAB-44b: rango de 2 horas en días de la Fed con cuantiles que aprenden reunión a reunión (protocolo en investigacion/LAB44b.md).
 - MOD `herramientas.lab45` · CMD `uv run python -m herramientas.lab45` · LAB-45: eventos del calendario del mercado (vencimiento de opciones y feriados) — protocolo en investigacion/LAB45.md.
+- MOD `herramientas.lab46` · CMD `uv run python -m herramientas.lab46` · LAB-46: datos de empleo e inflación de las 8:30 (protocolo en investigacion/LAB46.md).
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
@@ -197,6 +198,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.situacion` · CMD `uv run python -m herramientas.situacion` · Escribe la situación del momento (qué hacer, activo por activo) en coordinacion/Situacion.md y agrega las alertas nuevas a salidas/alertas.jsonl. Solo lee la cu…
 - MOD `herramientas.valor_esperado_2h` · Evalúa en el laboratorio el tamaño de los movimientos aprendidos por clase.
 - MOD `herramientas.verificar_fomc` · CMD `uv run python -m herramientas.verificar_fomc` · Comprueba cada fecha de `probable.calendario.FOMC` contra las páginas de la Reserva Federal y escribe las confirmadas en salidas/fomc_verificadas.json. Con --pr…
+- MOD `herramientas.verificar_macro` · CMD `uv run python -m herramientas.verificar_macro` · Comprueba las fechas de `probable.calendario.EMPLEO` e `IPC` contra el archivo de publicaciones de la BLS y escribe salidas/macro_verificadas.json.
 - MOD `herramientas.vigilar_lab14` · CMD `uv run python -m herramientas.vigilar_lab14` · Vigilancia en vivo (simulada) de LAB-14: mercado de EE. UU. + tendencia lenta, con ETF como sustitutos de los 65 mercados.
 - MOD `herramientas.vigilar_reportes` · CMD `uv run python -m herramientas.vigilar_reportes` · LAB-28: vigila en vivo la regla de LAB-27 con reportes publicados desde el inicio de la vigilancia. Guarda los eventos en salidas/reportes_vivo.jsonl (sin versi…
 - MOD `herramientas.vigilar_tom` · CMD `uv run python -m herramientas.vigilar_tom` · Vigilancia en vivo (simulada) del cambio de mes TOM_-4_+3 en 8 ETF de acciones.
@@ -245,3 +247,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-44` [eventos] Días FOMC: ensanchar el rango de 2 horas que cruza el anuncio de las 14:00 (H1) y deriva previa al anuncio (H2) · sin resultado · decisión seguir investigando · `investigacion/LAB44.md`
 - HIP `LAB-45` [eventos] Calendario del mercado: semana de vencimiento de opciones, semana siguiente y víspera de feriado · sin resultado · decisión seguir investigando · `investigacion/LAB45.md`
 - HIP `LAB-44b` [eventos] Rango de 2 horas en días FOMC con cuantiles que aprenden de las reuniones anteriores · sin resultado · decisión seguir investigando · `investigacion/LAB44b.md`
+- HIP `LAB-46` [eventos] Prima por anuncio en los días del informe de empleo y del IPC (8:30) · sin resultado · decisión seguir investigando · `investigacion/LAB46.md`

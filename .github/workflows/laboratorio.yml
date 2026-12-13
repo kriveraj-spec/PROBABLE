@@ -9,7 +9,7 @@ on:
       lab:
         description: "Estudio a correr"
         type: choice
-        options: [lab43, lab44, lab44b, lab45, calendario]
+        options: [lab43, lab44, lab44b, lab45, lab46, calendario]
 
 permissions:
   contents: write
@@ -40,6 +40,9 @@ jobs:
       - name: Calendario FOMC verificado en federalreserve.gov
         if: startsWith(inputs.lab, 'lab44')
         run: uv run --locked --no-sync python -m herramientas.verificar_fomc
+      - name: Fechas de empleo e IPC verificadas en bls.gov
+        if: inputs.lab == 'lab46'
+        run: uv run --locked --no-sync python -m herramientas.verificar_macro || true
       - name: Estudio
         if: inputs.lab != 'calendario'
         run: uv run --locked --no-sync python -m herramientas.${{ inputs.lab }} datos
@@ -50,5 +53,6 @@ jobs:
           git checkout -b "laboratorio-${{ inputs.lab }}"
           git add investigacion/ calibraciones/
           git add -f salidas/fomc_verificadas.json 2>/dev/null || true
+          git add -f salidas/macro_verificadas.json 2>/dev/null || true
           git commit -qm "Resultados de ${{ inputs.lab }} (corrida ${{ github.run_id }})"
           git push -f origin "laboratorio-${{ inputs.lab }}"
