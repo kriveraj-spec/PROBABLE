@@ -9,7 +9,7 @@ on:
       lab:
         description: "Estudio a correr"
         type: choice
-        options: [lab43]
+        options: [lab43, lab44]
 
 permissions:
   contents: write
@@ -33,6 +33,9 @@ jobs:
         run: |
           uv run --locked --no-sync python -m herramientas.descargar_barras --feeds sip --simbolos \
             SPY QQQ IWM DIA XLE XLF XLK XLV TLT GLD CPER FCX SCCO NVDA AAPL MSFT
+      - name: Calendario FOMC verificado en federalreserve.gov
+        if: inputs.lab == 'lab44'
+        run: uv run --locked --no-sync python -m herramientas.verificar_fomc
       - name: Estudio
         run: uv run --locked --no-sync python -m herramientas.${{ inputs.lab }} datos
       - name: Subir resultados agregados
@@ -41,5 +44,6 @@ jobs:
           git config user.email probable-laboratorio@users.noreply.github.com
           git checkout -b "laboratorio-${{ inputs.lab }}"
           git add investigacion/ calibraciones/
+          git add -f salidas/fomc_verificadas.json 2>/dev/null || true
           git commit -qm "Resultados de ${{ inputs.lab }} (corrida ${{ github.run_id }})"
           git push -f origin "laboratorio-${{ inputs.lab }}"
