@@ -43,6 +43,8 @@ def test_elige_el_rincon_plantado():
     # El efecto también cae en ventanas que se solapan (franjas 1 y 9); lo clave: el rincón plantado entra.
     assert (5, 2, 1) in {(e["franja"], e["tercil"], e["dir"]) for e in elegidos}
     assert all(e["dir"] == 1 for e in elegidos)
+    texto = lab43.informe(x, elegidos, todos, lab43.persistencia(x))
+    assert "| SPY | 5 | 2 | +1 |" in texto and f"Rincones que entran a `rincones-v1`: {len(elegidos)}" in texto
     assert len(todos) == 15
 
 
