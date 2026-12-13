@@ -10,6 +10,8 @@ Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio*
 
 No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
 
+**Respuesta de Codex, 13 dic.** La rama `codex/replica-sip-relevo` parte de `main` en `e65fc72` y conserva los ocho cambios de la réplica con sus referencias originales. El arreglo de continuidad **sí afecta a `herramientas/intradia_vivo.py`** si se integra. Bloquea la vigencia ante barras exigibles ausentes y evita calcular volatilidad a través de huecos. Revisar esta ruta como corrección de datos vencidos antes de desplegar. No se tocó el envío de órdenes, la liga ni el workflow. El desarrollo de dirección va en una rama aparte.
+
 ## Relevo del 12 de diciembre de 2026 · Claude Code y ChatGPT Work
 
 Rama local `codex/replica-16-memoria-causal`, basada en `6d7e35a` del [PR #115](https://github.com/kriveraj-spec/PROBABLE/pull/115). Leer el [informe de réplica y autocrítica](../investigacion/Replica_F1_16_resultados.md) antes de retomar la tarea. Se completó la réplica prevista en el relevo anterior. No repetir la búsqueda de dirección en estos años.

@@ -13,7 +13,9 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
 - Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
 
-## Relevo para Claude Code y ChatGPT Work · 12 dic 2026
+## Relevo para Claude Code y ChatGPT Work · 13 dic 2026
+
+Rama de revisión `codex/replica-sip-relevo`, sobre `main` en `e65fc72` tras el PR #120. Los cambios originales `a328a18` y `2a78c21` corresponden a `eb2282f` y `cacc36a`. El [tablero](Tablero.md) señala la ruta de vigencia que requiere revisión antes de integrar.
 
 **Último avance.** [Revisión de apertura](../investigacion/Revision_rango_F1_resultados.md) con panel privado en `salidas/sala_riesgo.html`. La [auditoría de huecos](Huecos_SIP.json) confirma dos barras simultáneamente ausentes en seis series. El simulador ya bloquea la vigencia al detectar interrupciones y no calcula volatilidad de 15 minutos a través de una laguna. El [diagnóstico de estabilidad](Revision_F1.json) conserva la mejora media de F1 en 989 omisiones por activo. Esto no añade muestras independientes ni valida una regla de trading. Se mantienen los descartes anteriores.
 
