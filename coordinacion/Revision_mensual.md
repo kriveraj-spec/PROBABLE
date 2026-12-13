@@ -32,9 +32,7 @@ Generado por `herramientas/revision_mensual.py`. Solo simulación; la prueba fin
 
 ## Pronóstico diario: sorpresas por régimen de VIX
 
-- calma: 0 calificados.
-- normal: 0 calificados.
-- tensión: 0 calificados.
+- Sin datos locales del VIX.
 
 ## Avisos de salud
 

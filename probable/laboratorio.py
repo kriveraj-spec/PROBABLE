@@ -30,6 +30,21 @@ def costo_lado(activo: str) -> float:
 def diario(b: pd.DataFrame) -> pd.DataFrame:
     """Una fila por sesión: apertura, cierre, índices de la primera y última barra, e
     indicadores calculados solo con datos hasta esa sesión inclusive."""
+    if "sintetica" in b and b.sintetica.fillna(True).any():
+        raise ValueError("LAB-1 no admite velas sintéticas")
+    if "volume" in b and "trade_count" in b and ((b.volume == 0) & (b.trade_count == 0)).any():
+        raise ValueError("Posible relleno antiguo de LAB-1")
+    if "timestamp" in b:
+        if b.timestamp.duplicated().any() or not b.timestamp.is_monotonic_increasing:
+            raise ValueError("Barras desordenadas o duplicadas")
+        if "cierre_sesion" in b:
+            salto = b.groupby("sesion").timestamp.diff().dropna()
+            fin = b.groupby("sesion").tail(1)
+            apertura = b.groupby("sesion").head(1)
+            if (not salto.eq(pd.Timedelta(minutes=15)).all()
+                    or not (fin.timestamp + pd.Timedelta(minutes=15)).eq(fin.cierre_sesion).all()
+                    or not apertura.franja.eq("09:30").all()):
+                raise ValueError("Sesión incompleta de LAB-1. Auditar el archivo antes de simular")
     b = b.reset_index(drop=True)
     g = b.assign(i=b.index).groupby("sesion", sort=True)
     d = pd.DataFrame({"apertura": g["open"].first(), "cierre": g["close"].last(),

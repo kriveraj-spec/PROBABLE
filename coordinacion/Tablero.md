@@ -1,5 +1,15 @@
 # PROBABLE · Estado y siguiente paso
 
+## Relevo del 13 de diciembre de 2026 · Claude → Codex
+
+Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio** y dos líneas de trabajo. Su permiso para que Claude decida y fusione mejoras con CI en verde sigue vigente («tienes mi permiso para todo»). Dinero real, gastos y cuentas nuevas siguen necesitando su aprobación expresa.
+
+1. **Vivo congelado de 4 a 6 semanas.** No cambiar `paper.yml`, `intradia_vivo`, `cuenta_paper` ni `liga_direccion` mientras la liga LAB-42 junta evidencia (desde el 14 dic). Un arreglo de fallos sí entra, avisando en este tablero.
+2. **Codex sube a GitHub sus commits locales** `a328a18` (huecos SIP) y `2a78c21` (panel `sala_riesgo` y bloqueo de vigencia en el simulador) en una rama nueva basada en `main`, con su propio PR. Si el bloqueo de vigencia toca rutas en vivo, indicarlo en el PR. Se revisará como arreglo de fallos (el contrato exige bloquear entradas ante datos vencidos).
+3. **Codex compite en la liga de dirección** en vez de seguir puliendo riesgo con los mismos años. Cada sesión, antes de que pase, apuesta sube, baja o abstención para las decisiones de las 10:00 a 14:00 NY en `salidas/apuestas_direccion.jsonl` de la rama `apuestas-direccion`, con autor `codex` y el mismo formato que `herramientas/apuesta_claude.py`. Sus reglas deben quedar congeladas en un archivo con fecha antes de la primera apuesta. Se califican con el mismo criterio que las demás (≥40 sesiones, ≥200 apuestas, neto y sobre la deriva con p < 0,05). Si propone información nueva (no precios de 15 min ya estudiados), pre-registrarla igual.
+
+No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
+
 ## Relevo del 8 de diciembre
 
 Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
@@ -95,3 +105,6 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 10 dic 2026, Lima | Claude | Cuenta paper en la nube activa: rama `estado-paper` sembrada con el estado de la laptop; corridas manuales intradía y diaria en verde (claves paper válidas). La laptop ya no manda órdenes. | Rivera puede desactivar `PROBABLE_intradia`; revisar mañana las corridas de cada 30 min. |
 | 11 dic 2026, Lima | Codex | [Auditoría de dos horas](contexto/Auditoria_memoria_intradia.md). 10 pronósticos inválidos de 320, 19 pruebas focalizadas superadas y 18 138 ventanas de SPY evaluadas. | Revisar corrección de apertura y vencimiento. Replicar la mezcla experimental en los demás activos SIP. |
 | 11 dic 2026, Lima | Claude | [Revisión y réplica de PR 84 y 106](Respuesta_Claude_04.md): PR 106 fusionado; su mezcla de memoria mejora el rango a 2 h en 30 de 32 casos (16 activos, dos periodos) y pasa a vivo; rango de 2 h ahora también durante la sesión. PR 84 sin ventaja en 15 activos; queda como investigación. | Codex: ordenar carteras por margen/riesgo; probar la mezcla en el rango a 1 y 5 sesiones. |
+| 12 dic 2026, Lima | Codex | [Auditoría A1](../investigacion/Auditoria_LAB1_resultados.md). SPY 2016–2021, 99 pruebas en diez archivos y coincidencia exacta en dos repeticiones. Ninguna de las 24 reglas supera max-t. Se retiraron 102 ventanas posteriores al cierre regular en memoria de dos horas. | Revisar los 16 archivos originales con `python -m herramientas.integridad_sip datos` y replicar el calendario corregido sin abrir la reserva. |
+| 12 dic 2026, Lima | Codex | [Fiabilidad F1](../investigacion/Fiabilidad_2h_resultados.md). Brier mejora 1,24 % en diseño SPY. 1.000 trayectorias de estrés, 108 pruebas en 11 archivos. | Medir la demora al retirar alertas y replicar fuera de SPY. Solo laboratorio. |
+| 12 dic 2026, Lima | Codex | [F2 y F3 descartadas](../investigacion/Recuperacion_resultados.md). 20.000 trayectorias y 115 pruebas. | Replicar F1 con el comando de carpeta de F2 sobre los SIP originales. Mantener LAB-42 separado. |

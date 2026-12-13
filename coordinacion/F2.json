@@ -1,0 +1,184 @@
+{
+  "protocolo": {
+    "control": {
+      "AAPL": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "CPER": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "DIA": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "FCX": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "GLD": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "IWM": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "MSFT": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "NVDA": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "QQQ": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "SCCO": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "SPY": {
+        "barras": 39142,
+        "estado": "íntegro",
+        "faltantes": 0,
+        "fuera_sesion": 54574,
+        "sesiones": 1511,
+        "sha256": "c676aa1488f66631878cfe256568716763c3833d02454d5e9c7568b12c175060",
+        "simbolo": "SPY"
+      },
+      "TLT": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "XLE": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "XLF": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "XLK": {
+        "archivos": 0,
+        "estado": "ausente"
+      },
+      "XLV": {
+        "archivos": 0,
+        "estado": "ausente"
+      }
+    },
+    "fuentes": {
+      "herramientas/fiabilidad_2h.py": "3ef021908a481736a568fa2341ece48a775707948e9a7b95c4247182e2bc0f40",
+      "herramientas/integridad_sip.py": "14ded9210b5081a82157928135360b44435db18d368f5648a95cf7b4e486c61c",
+      "herramientas/lab25.py": "e960a6225facddd1b4d5082b0197d022e27473807ff3b87c4607fbe9993608fa",
+      "herramientas/recuperacion_2h.py": "7f4aaa136ecd62157571195afb0458047b0a6ef51f1a9fac7fdae54e489ed686",
+      "investigacion/Recuperacion_F2.md": "9956102af38210910d6a60b40e183b100732d0297d7710114df9aec292d8819e",
+      "probable/fiabilidad.py": "c48db70c60047496ce8e721ce87beadbd634422afd0b8c5c2174edc035d9ac29",
+      "probable/intradia.py": "96cadd4062c365e8d5e2fe12db657e7616343acfeeac2a6856f744b8dfeea73f",
+      "probable/recuperacion.py": "c0b98116931bb023c0633cd4e5a1451c9e07a317aa9b4649db43dd82c92d89ce"
+    },
+    "id": "F2",
+    "semilla": 122026
+  },
+  "resultado": {
+    "activos": {
+      "SPY": {
+        "contrastes_f1": {
+          "acumulada": {
+            "ajuste_universo": 0.2879280179955011,
+            "delta": -0.0012860947174687413,
+            "holm": 0.01799550112471882,
+            "p": 0.00899775056235941
+          },
+          "nominal": {
+            "ajuste_universo": 0.5318670332416896,
+            "delta": -0.0011803697864496319,
+            "holm": 0.0332416895776056,
+            "p": 0.0332416895776056
+          }
+        },
+        "mantenidas": {
+          "fallos": 0.18273092369477914,
+          "sesiones": 83
+        },
+        "retiradas": {
+          "fallos": 0.07309941520467837,
+          "sesiones": 19
+        },
+        "sin_alerta_f1": {
+          "fallos": 0.10007358351729213,
+          "sesiones": 906
+        }
+      }
+    },
+    "conclusion": "descartar F2",
+    "escenarios": {
+      "estable": {
+        "control": {
+          "f1": 0.002683333333333333,
+          "f2": 0.00215,
+          "inferior": 0.00015911411948935528,
+          "reduccion": 0.0005333333333333334,
+          "superior": 0.0009075525471773114
+        },
+        "pasa": true
+      },
+      "fuerte": {
+        "deteccion": {
+          "f1": 0.7593833333333333,
+          "f2": 0.7590166666666667,
+          "inferior": 7.608583693197027e-05,
+          "reduccion": 0.00036666666666666667,
+          "superior": 0.0006572474964013631
+        },
+        "pasa": true,
+        "recuperacion": {
+          "f1": 0.45616666666666666,
+          "f2": 0.24855,
+          "inferior": 0.20270968409190707,
+          "reduccion": 0.20761666666666667,
+          "superior": 0.21252364924142628
+        }
+      },
+      "moderado": {
+        "deteccion": {
+          "f1": 0.49796666666666667,
+          "f2": 0.47868333333333335,
+          "inferior": 0.01661354820596575,
+          "reduccion": 0.019283333333333336,
+          "superior": 0.021953118460700922
+        },
+        "pasa": true,
+        "recuperacion": {
+          "f1": 0.23808333333333334,
+          "f2": 0.15601666666666666,
+          "inferior": 0.07681151792527531,
+          "reduccion": 0.08206666666666666,
+          "superior": 0.08732181540805802
+        }
+      },
+      "recaida": {
+        "deteccion": {
+          "f1": 0.6801739130434783,
+          "f2": 0.6026521739130435,
+          "inferior": 0.07384321652969049,
+          "reduccion": 0.07752173913043477,
+          "superior": 0.08120026173117904
+        },
+        "pasa": false,
+        "recuperacion": {
+          "f1": 0.4428,
+          "f2": 0.24533333333333332,
+          "inferior": 0.19191270022171622,
+          "reduccion": 0.1974666666666667,
+          "superior": 0.2030206331116172
+        }
+      }
+    },
+    "faltan": 15
+  }
+}

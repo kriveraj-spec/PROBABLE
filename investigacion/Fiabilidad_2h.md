@@ -1,0 +1,5 @@
+# Fiabilidad del rango de dos horas · diagnóstico F1
+
+Especificación previa al cálculo, sobre diseño ya conocido. SPY SIP auditado por A1. Usar la escala en curso de LAB-38, sin la mezcla, con perfil y cuantiles 5 y 95 ajustados en 2016–2017. Evaluar 2018–2021 sin reajustar esos parámetros. No abrir periodos posteriores.
+
+Cada apertura pronosticar la fracción de ventanas que saldrán del intervalo ese día. Una sesión equivale a un voto. Agregar los fallos de las 20 sesiones anteriores y regularizar con 20 sesiones al 10 % nominal. En calentamiento emplear la historia disponible. Marcar cautela desde 20 sesiones si la probabilidad alcanza 15 %. Comparar con 10 % constante y con toda la historia anterior regularizada igual. Medir Brier medio por sesión sobre eventos individuales. Dos contrastes pareados por bloques circulares de 20 sesiones con 4000 réplicas y corrección de Holm. Exigir mejora frente a ambos al 5 % para considerar una futura réplica. Alerta solo descriptiva. No cambiar órdenes, modelos activos ni parámetros tras ver el resultado.
