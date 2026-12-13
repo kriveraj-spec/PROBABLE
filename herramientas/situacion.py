@@ -90,7 +90,7 @@ def main() -> None:
         for x in nuevas:
             f.write(json.dumps({"hora_utc": ahora.isoformat(), "hora_lima": si.lima(ahora), "clave": x.clave(),
                                 **si.a_dict(x)}, ensure_ascii=False) + "\n")
-    texto = si.redactar(ahora, lineas, avisos, nuevas) + linea_liga()
+    texto = si.redactar(ahora, lineas, avisos, nuevas, si.marcador(diario_2h)) + linea_liga()
     SALIDA.write_text(texto, encoding="utf-8")
     print(texto)
 

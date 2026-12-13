@@ -98,3 +98,14 @@ def test_pronostico_bloqueado_por_huecos_dice_esperar():
     lineas, _ = si.evaluar(AHORA, {}, {}, [], P1, {}, set(), DIARIA, CORRIDA, ["IWM"], {"IWM"})
     iwm = lineas[0]
     assert iwm.estado == "ESPERA" and "bloqueado" in iwm.motivo
+
+
+def test_marcador_de_decisiones():
+    d = [{"entrar": False, "costo": 0.0002, "resultado": {"r": -0.003}},
+         {"entrar": False, "costo": 0.0002, "resultado": {"r": 0.004}},
+         {"entrar": True, "costo": 0.0002, "resultado": {"r": 0.001}},
+         {"entrar": False, "costo": 0.0002, "resultado": {"r": 0.01}, "excluido": "inválido"},
+         {"entrar": False, "costo": 0.0002}]
+    tabla = si.marcador(d)
+    assert "| ESPERAR | 2 | +5.0 | 50 % |" in tabla and "| ENTRAR | 1 | +10.0 | 100 % |" in tabla
+    assert "¿Acierta?" in si.redactar(AHORA, [], [], [], tabla)

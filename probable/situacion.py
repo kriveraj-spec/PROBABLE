@@ -181,6 +181,24 @@ def del_agente(libro: dict | None, pronos_5d: dict[str, dict], pronos_1d: dict[s
     return lineas
 
 
+def marcador(diario_2h: list[dict]) -> list[str]:
+    """¿Acierta al decir ENTRAR o ESPERAR a 2 horas? Con los pronósticos ya calificados en vivo: cuánto se
+    movió el activo después y en qué fracción de los casos entrar habría cubierto el costo de ida y vuelta.
+    «Esperar» acierta cuando entrar no habría cubierto el costo."""
+    filas = []
+    for nombre, entrar in (("ENTRAR", True), ("ESPERAR", False)):
+        g = [p for p in diario_2h if "resultado" in p and "excluido" not in p and "bloqueado_desde" not in p
+             and bool(p.get("entrar")) == entrar and p.get("costo") is not None]
+        if not g:
+            filas.append(f"| {nombre} | 0 | – | – |")
+            continue
+        r = [p["resultado"]["r"] for p in g]
+        cubre = sum(x > p["costo"] for x, p in zip(r, g, strict=True)) / len(g)
+        acierto = cubre if entrar else 1 - cubre
+        filas.append(f"| {nombre} | {len(g)} | {1e4 * sum(r) / len(r):+.1f} | {_pct(acierto)} |")
+    return ["| decisión | casos | movimiento medio después (pb) | acierto |", "|---|---:|---:|---:|", *filas]
+
+
 def nuevas(lineas: list[Linea], previas: dict[str, str]) -> list[Linea]:
     """Solo lo que cambió respecto del último estado avisado de cada activo (evita alertas repetidas).
     `previas`: {«origen|activo»: última clave}. De la vigilancia solo alerta una ENTRADA. De la suma de libros
@@ -190,7 +208,8 @@ def nuevas(lineas: list[Linea], previas: dict[str, str]) -> list[Linea]:
             and (x.origen != "libros" or x.rota or "conciliación" in x.accion)]
 
 
-def redactar(ahora: datetime, lineas: list[Linea], avisos: list[str], alertas: list[Linea]) -> str:
+def redactar(ahora: datetime, lineas: list[Linea], avisos: list[str], alertas: list[Linea],
+             historial: list[str] | None = None) -> str:
     def tabla(filas: list[Linea]) -> list[str]:
         return ["| activo | estado | motivo | acción | invalidación | próxima revisión (Lima) |", "|---|---|---|---|---|---|",
                 *[f"| {x.activo} | {x.estado}{' ⚠' if x.rota else ''} | {x.motivo} | {x.accion} | {x.invalidacion} | {x.proxima_revision} |"
@@ -212,7 +231,11 @@ def redactar(ahora: datetime, lineas: list[Linea], avisos: list[str], alertas: l
         ("Suma de todos los libros, incluidos los experimentos y los controles al azar: muestra órdenes y conciliación, "
          "**no** recomendaciones."), "",
         *(tabla(pos) if pos else ["Sin posiciones."]), "",
-        "## Vigilancia", "", *tabla(vig), ""])
+        "## Vigilancia", "", *tabla(vig), "",
+        *(["## ¿Acierta? Decisiones a 2 h ya calificadas (en vivo)", "",
+            ("Acierto de ENTRAR: el movimiento cubrió el costo de ida y vuelta. Acierto de ESPERAR: no lo habría "
+             "cubierto. Activos con costos muy distintos (cripto) se mezclan: es un termómetro, no una prueba."), "",
+            *historial, ""] if historial else [])])
 
 
 def a_dict(x: Linea) -> dict:
