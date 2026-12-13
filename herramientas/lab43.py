@@ -116,8 +116,7 @@ def informe(x: pd.DataFrame, elegidos: list[dict], todos: pd.DataFrame, pers: di
               "## Los 15 rincones más fuertes (antes de las reglas de bloques)", "",
               "| activo | franja | tercil | dir | fechas | neto (pb) | p | 2016–19 | 2020–21 | 2022–24 | ¿entra? |",
               "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
-    for r in top.itertuples(index=False):
-        d = r._asdict()
+    for d in top.to_dict("records"):
         lineas.append(f"| {d['activo']} | {d['franja']} | {d['tercil']} | {d['dir']:+d} | {d['fechas']} | "
                       f"{d['neto_pb']:+.1f} | {d['p']:.1e} | {d['neto_2016–2019']:+.1f} | {d['neto_2020–2021']:+.1f} | "
                       f"{d['neto_2022–2024']:+.1f} | {'sí' if d['entra'] else 'no'} |")
