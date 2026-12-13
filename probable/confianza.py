@@ -26,7 +26,8 @@ def evaluar(p: dict, diario: list[dict]) -> tuple[str, list[str]]:
 
     vivos = [q for q in diario if q["activo"] == p["activo"] and q.get("h") == p.get("h") and "resultado" in q]
     if len(vivos) < MIN_VIVO:
-        bajar(1, f"solo {len(vivos)} pronósticos calificados en vivo (hacen falta {MIN_VIVO})")
+        bajar(1, (f"solo {len(vivos)} pronósticos calificados en vivo" if vivos else "aún ningún pronóstico calificado en vivo")
+             + f" (hacen falta {MIN_VIVO})")
     else:
         cob = sum(q["resultado"]["dentro"] for q in vivos) / len(vivos)
         if not 0.80 <= cob <= 0.97:

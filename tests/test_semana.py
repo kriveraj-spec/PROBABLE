@@ -29,3 +29,12 @@ def test_semana_completa():
 def test_semana_vacia():
     t = semana.redactar(datetime(2026, 12, 13, tzinfo=UTC), SES[:3], {}, 13, [], pi.tardia, [], [], {}, {})
     assert "Aún no hay registro" in t and "Sin apuestas" in t
+
+
+def test_libros_sin_cambio_quedan_en_su_lugar():
+    """Un libro en +0,00 % va entre los positivos y los negativos, no al final (0 no es «sin dato»)."""
+    libros = {"gana": {"historia": [["2026-12-08", 100], ["2026-12-11", 101]]},
+              "quieto": {"historia": [["2026-12-08", 100], ["2026-12-11", 100]]},
+              "pierde": {"historia": [["2026-12-08", 100], ["2026-12-11", 98]]}}
+    t = semana.redactar(datetime(2026, 12, 13, tzinfo=UTC), SES[:3], {}, 13, [], pi.tardia, [], [], libros, {})
+    assert t.index("gana") < t.index("quieto") < t.index("pierde")

@@ -79,15 +79,16 @@ jobs:
             uv run --locked --no-sync python -m herramientas.informe_semanal || echo "::warning::informe_semanal falló"
           else
             uv run --locked --no-sync python -m herramientas.paper_intradia --enviar
-            # Rango a dos horas vigente durante la sesión (antes solo existía el de la noche anterior).
-            # Una vez por hora (corridas de :35) para cuidar los minutos gratis de Actions.
-            if [ "$(date -u +%M)" -ge 30 ]; then
-              uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
-              # Competidor codex-v1 (regla congelada LAB-42-CODEX-v1): vota a la hora, dentro de los 30 min tras la vela.
+            # Rango a dos horas vigente durante la sesión: en cada corrida (:05 y :35).
+            uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
+            # Competidor codex-v1 (regla congelada LAB-42-CODEX-v1). Sus votos valen entre el cierre de la vela de
+            # decisión (10:00, 11:00 … 14:00 NY) y 30 min después: solo las corridas de :05 caen dentro. Las de :35
+            # llegaban siempre tarde (10:35 > 10:30) y codex-v1 no votaba nunca (detectado por Codex, 13-dic).
+            if [ "$(date -u +%M)" -lt 30 ]; then
               uv run --locked --no-sync python -m herramientas.cerebro_direccion intradia \
                 --apuestas salidas/apuestas_codex.jsonl --registrar > /dev/null || echo "::warning::codex-v1 no votó"
-              uv run --locked --no-sync python -m herramientas.liga_direccion || echo "::warning::liga_direccion falló"
             fi
+            uv run --locked --no-sync python -m herramientas.liga_direccion || echo "::warning::liga_direccion falló"
           fi
           # Qué hacer ahora, activo por activo (solo lee la cuenta; no manda órdenes).
           uv run --locked --no-sync python -m herramientas.situacion || echo "::warning::situacion falló"
