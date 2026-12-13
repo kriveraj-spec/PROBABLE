@@ -178,8 +178,10 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
 - MOD `herramientas.lab9` · CMD `uv run python -m herramientas.lab9` · LAB-9 (investigacion/LAB9.md): aprendizaje automático walk-forward en 16 mercados.
 - MOD `herramientas.laboratorio` · CMD `uv run python -m herramientas.laboratorio` · Laboratorio de simulaciones, tanda 1 (investigacion/Laboratorio.md).
+- MOD `herramientas.labt2` · CMD `uv run python -m herramientas.labt2` · LAB-T2: la liquidez de la Fed y la semana siguiente (protocolo en investigacion/LAB_T2.md). Idea de Druckenmiller («lo que mueve al mercado en conjunto es la li…
 - MOD `herramientas.liga_direccion` · CMD `uv run python -m herramientas.liga_direccion` · Liga de dirección en vivo: cada competidor dice «sube», «baja» o «paso» ANTES de cada ventana de 2 horas, y se califica contra «siempre sube» (la deriva) y una …
 - MOD `herramientas.lote` · CMD `uv run python -m herramientas.lote` · Laboratorio automático por lotes: corre un catálogo de la fábrica ya pre-registrado y deja el resultado en el cerebro sin pasos a mano.
+- MOD `herramientas.mano_caliente` · Competidor «mano-caliente-v1» de la liga de dirección (LAB-T1, protocolo en investigacion/LAB_T1.md). Idea tomada de la evidencia sobre traders (Barber, Lee, Li…
 - MOD `herramientas.mapa` · CMD `uv run python -m herramientas.mapa` · Mapa compacto del proyecto para buscar con grep: una línea por módulo, por comando y por hipótesis. Se regenera con `uv run python -m herramientas.mapa` (tambié…
 - MOD `herramientas.memoria_probabilistica` · Reproduce pronósticos y liquida ventanas a su hora en el laboratorio de memoria.
 - MOD `herramientas.noticias` · CMD `uv run python -m herramientas.noticias` · Capa de noticias (LAB-47, protocolo en investigacion/LAB47.md). Tres pasos, todos sin gasto: recolectar (nube, en cada corrida intradía) titulares gratuitos: no…
@@ -262,4 +264,6 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-51` [eventos] Prima por anuncio de resultados: subida en los 5 días previos y en la ventana del anuncio · sin resultado · decisión seguir investigando · `investigacion/LAB51.md`
 - HIP `LAB-50b` [eventos] Competidor congelado subastas-v1: TLT baja en las 5 sesiones previas a subastas largas ya anunciadas · sin resultado · decisión seguir investigando · `investigacion/LAB50b.md`
 - HIP `LAB-52` [intermercado] La cripto de la noche (BTC 16:00→9:45) anticipa QQQ/SPY de 9:45 a 11:45 · sin resultado · decisión seguir investigando · `investigacion/LAB52.md`
+- HIP `LAB-T1` [traders] Mano caliente: copiar en la liga al competidor con mejor neto de las 20 sesiones previas si su t ≥ 1,645 · sin resultado · decisión seguir investigando · `investigacion/LAB_T1.md`
+- HIP `LAB-T2` [traders] Liquidez de la Fed (Druckenmiller): la semana tras subir la liquidez neta o los activos de la Fed rinde más · sin resultado · decisión seguir investigando · `investigacion/LAB_T2.md`
 - HIP `LAB-53` [direccion-en-vivo] Miles de escenarios diarios con justificación (10 familias × 10 activos × 3 horizontes × 1.000 caminos) calificados solos contra lo real · sin resultado · decisión seguir investigando · `investigacion/LAB53.md`
