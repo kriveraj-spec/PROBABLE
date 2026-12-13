@@ -15,6 +15,12 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 
 ## Relevo para Claude Code y ChatGPT Work · 13 dic 2026
 
+**Cerebro de dirección.** [Regla congelada](../investigacion/LAB42_Codex_v1.md) en la etiqueta `LAB-42-CODEX-v1` del 13 dic, antes del primer voto. Rama de revisión `codex/cerebro-sombra` sobre `ca0ba4c` tras integrarse el [PR #121](https://github.com/kriveraj-spec/PROBABLE/pull/121). La misma regla aprende por activo y horizonte, contrasta tres referencias y se abstiene por falta de evidencia o costos. La simulación del informe diario no escribe en la cuenta ni en el diario de decisiones. Registro con 38 entradas y 9.756 variantes de diseño. La nueva hipótesis está preinscrita sin resultados de mercado.
+
+**[Informe de autocrítica](../investigacion/LAB42_Codex_v1_resultados.md).** Dos reproducciones idénticas de 184.320 predicciones sintéticas. Hubo pérdidas al invertirse el patrón y también con 86,21 % de acierto ante pérdidas infrecuentes. El modelo mantiene las reglas iniciales. No compensar esos errores eligiendo umbrales sobre las mismas series. Antes de contar votos externos comprobar que la vela llega a tiempo y que existe sello de publicación. El reloj de la rutina y el retraso de datos pueden dejar la ventana sin cubrir.
+
+### Archivo de la réplica SIP
+
 Rama de revisión `codex/replica-sip-relevo`, sobre `main` en `e65fc72` tras el PR #120. Los cambios originales `a328a18` y `2a78c21` corresponden a `eb2282f` y `cacc36a`. El [tablero](Tablero.md) señala la ruta de vigencia que requiere revisión antes de integrar.
 
 **Último avance.** [Revisión de apertura](../investigacion/Revision_rango_F1_resultados.md) con panel privado en `salidas/sala_riesgo.html`. La [auditoría de huecos](Huecos_SIP.json) confirma dos barras simultáneamente ausentes en seis series. El simulador ya bloquea la vigencia al detectar interrupciones y no calcula volatilidad de 15 minutos a través de una laguna. El [diagnóstico de estabilidad](Revision_F1.json) conserva la mejora media de F1 en 989 omisiones por activo. Esto no añade muestras independientes ni valida una regla de trading. Se mantienen los descartes anteriores.

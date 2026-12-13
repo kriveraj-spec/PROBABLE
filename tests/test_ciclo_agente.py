@@ -5,12 +5,13 @@ import json
 
 import numpy as np
 import pandas as pd
+import pandas_market_calendars as mcal
 
 from herramientas import cuenta_simulada, informe_agente, pronostico_diario, vigilar_tom
 
 
 def test_ciclo_diario_completo(tmp_path, monkeypatch):
-    sesiones = pd.bdate_range("2026-12-09", periods=35)
+    sesiones = mcal.get_calendar("NYSE").valid_days("2026-12-09", "2027-03-01", tz=None)[:35]
     rng = np.random.default_rng(7)
     cierres = pd.DataFrame({a: 100 * np.cumprod(1 + rng.normal(0.0003, 0.012, len(sesiones)))
                             for a in pronostico_diario.ACTIVOS}, index=sesiones)
@@ -28,7 +29,9 @@ def test_ciclo_diario_completo(tmp_path, monkeypatch):
         monkeypatch.setattr(vigilar_tom, "descargar", lambda simbolos=None, campo="close", k=k: (cierres if campo == "close" else cierres * 0.999).iloc[:k][simbolos or list(cierres)])
         pronostico_diario.main()
         pronostico_diario.main()  # repetir el mismo día no duplica
+    original = pronostico_diario.DIARIO.read_bytes()
     cuenta_simulada.main()
+    assert pronostico_diario.DIARIO.read_bytes() == original
 
     diario = [json.loads(x) for x in (tmp_path / "pronosticos.jsonl").read_text(encoding="utf-8").splitlines()]
     claves = [(p["fecha"], p["activo"], p["h"]) for p in diario]
@@ -53,3 +56,5 @@ def test_ciclo_diario_completo(tmp_path, monkeypatch):
     informe = (tmp_path / "informe.md").read_text(encoding="utf-8")
     assert sesiones[-1].strftime("%Y-%m-%d") in informe and "Cómo van mis cuentas simuladas" in informe
     assert "pronósticos ya calificados" in informe
+    anexo = informe.split("## Dirección de SPY en simulación paralela")[1]
+    assert anexo.count("P(sube)") == 3 and anexo.count("incluidas abstenciones") == 3
