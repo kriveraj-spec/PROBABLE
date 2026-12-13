@@ -1,0 +1,73 @@
+{
+  "protocolo": {
+    "fuentes": {
+      "herramientas/confirmacion_f3.py": "19bfc297dd06bd4fe0b65b42c2e7271a6cb76e768b0e738b2add5c40aa8cccb6",
+      "investigacion/Recuperacion_F3.md": "6765c12a0600ce336b3c6714e985f86ba9fc8a81220f4b20da7646af0b938d05",
+      "probable/recuperacion.py": "c0b98116931bb023c0633cd4e5a1451c9e07a317aa9b4649db43dd82c92d89ce"
+    },
+    "id": "F3",
+    "numpy": "2.5.5",
+    "semilla": 345712
+  },
+  "resultado": {
+    "conclusion": "descartar F3",
+    "escenarios": {
+      "estable": {
+        "f1": 0.0026055555555555554,
+        "f3": 0.002588888888888889,
+        "pasa": true
+      },
+      "fuerte": {
+        "deteccion": {
+          "f1": 0.7582111111111111,
+          "f3": 0.7581888888888889,
+          "inferior": -4.444444444444444e-05,
+          "reduccion": 2.2222222222222217e-05,
+          "superior": 8.888888888888887e-05
+        },
+        "pasa": true,
+        "recuperacion": {
+          "f1": 0.4593777777777778,
+          "f3": 0.39755555555555555,
+          "inferior": 0.058941033223508014,
+          "reduccion": 0.061822222222222216,
+          "superior": 0.06470341122093641
+        }
+      },
+      "moderado": {
+        "deteccion": {
+          "f1": 0.5075888888888889,
+          "f3": 0.5072888888888889,
+          "inferior": 9.787447129511528e-05,
+          "reduccion": 0.0003,
+          "superior": 0.0005021255287048846
+        },
+        "pasa": false,
+        "recuperacion": {
+          "f1": 0.2421222222222222,
+          "f3": 0.2315222222222222,
+          "inferior": 0.009139685058352658,
+          "reduccion": 0.010600000000000002,
+          "superior": 0.012060314941647346
+        }
+      },
+      "recaida": {
+        "deteccion": {
+          "f1": 0.6525169171684885,
+          "f3": 0.6372611968696331,
+          "inferior": 0.01307161209941667,
+          "reduccion": 0.01525572029885531,
+          "superior": 0.017439828498293952
+        },
+        "pasa": true,
+        "recuperacion": {
+          "f1": 0.4393888888888889,
+          "f3": 0.3782888888888889,
+          "inferior": 0.058186071705787455,
+          "reduccion": 0.061099999999999995,
+          "superior": 0.06401392829421253
+        }
+      }
+    }
+  }
+}

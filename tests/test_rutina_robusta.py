@@ -37,15 +37,42 @@ def test_un_paso_que_falla_no_detiene_la_rutina(monkeypatch, tmp_path):
         return main
 
     monkeypatch.setattr(rutina, "_modulo", falso)
+    monkeypatch.setattr(rutina, "traer_nube", lambda: hechos.append("traer_nube"))
     monkeypatch.setattr(rutina, "auditar", lambda base: None)
     monkeypatch.setattr(rutina.panel, "generar", lambda r: "<html></html>")
     monkeypatch.setattr(rutina.panel, "SALIDA", tmp_path / "panel.html")
     monkeypatch.setattr(rutina, "FALLOS", tmp_path / "fallos.log")
-    monkeypatch.setattr(rutina.importlib, "import_module", lambda n: type("M", (), {"main": staticmethod(lambda: None),
+    monkeypatch.setattr(rutina.importlib, "import_module", lambda n: type("M", (), {"main": staticmethod(lambda *a: hechos.append("cuenta_paper") if a else None),
                                                                                           "todas": staticmethod(lambda: hechos.append("fichas"))}))
     fallos = rutina.ejecutar(tom=True)
-    assert hechos == ["vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "intradia_vivo",
-                      "fichas", "revision_mensual"]
+    assert hechos == ["traer_nube", "vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "intradia_vivo",
+                      "vigilar_reportes", "fichas", "cuenta_paper", "revision_mensual"]
     assert len(fallos) == 1 and "vigilar_tom" in fallos[0]
     assert "descarga vacía" in (tmp_path / "fallos.log").read_text(encoding="utf-8")
     assert (tmp_path / "panel.html").exists()
+
+
+def test_traer_nube_copia_el_estado(monkeypatch, tmp_path):
+    import subprocess
+
+    def git(cwd, *a):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True, capture_output=True)
+
+    remoto, nube, local = tmp_path / "remoto.git", tmp_path / "nube", tmp_path / "local"
+    git(tmp_path, "init", "-q", "--bare", str(remoto))
+    (nube / "salidas").mkdir(parents=True)
+    (nube / "salidas" / "pronosticos.jsonl").write_text('{"a": 1}\n', encoding="utf-8")
+    (nube / "otra.txt").write_text("no se copia", encoding="utf-8")
+    git(tmp_path, "init", "-q", "-b", "estado-paper", str(nube))
+    git(nube, "add", "-A")
+    git(nube, "commit", "-qm", "estado")
+    git(nube, "push", "-q", str(remoto), "estado-paper")
+    git(tmp_path, "init", "-q", str(local))
+    git(local, "remote", "add", "origin", str(remoto))
+    from herramientas import cuenta_paper
+    monkeypatch.setattr(cuenta_paper, "nube_activa", lambda: True)
+    assert rutina.traer_nube(local) == 1
+    assert (local / "salidas" / "pronosticos.jsonl").read_text(encoding="utf-8") == '{"a": 1}\n'
+    assert not (local / "otra.txt").exists()
+    monkeypatch.setattr(cuenta_paper, "nube_activa", lambda: False)
+    assert rutina.traer_nube(local) == 0

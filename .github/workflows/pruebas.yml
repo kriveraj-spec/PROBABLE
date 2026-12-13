@@ -29,7 +29,17 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: uv run --locked python -m herramientas.auditar_registro --base "$BASE_SHA"
+        run: |
+          # Si main avanzó, la base del evento puede quedar fuera del checkout de dos niveles.
+          if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          fi
+          uv run --locked python -m herramientas.auditar_registro --base "$BASE_SHA"
+          # Proteger también la base efectiva de la integración temporal que prueba GitHub.
+          BASE_ACTUAL=$(git rev-parse HEAD^1)
+          if [ "$BASE_ACTUAL" != "$BASE_SHA" ]; then
+            uv run --locked python -m herramientas.auditar_registro --base "$BASE_ACTUAL"
+          fi
       - name: Estilo (Ruff)
         run: uv run --locked ruff check .
       - name: Pruebas

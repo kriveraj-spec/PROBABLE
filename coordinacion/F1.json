@@ -1,0 +1,121 @@
+{
+  "protocolo": {
+    "datos": {
+      "barras": 39142,
+      "faltantes": 0,
+      "fuera_sesion": 54574,
+      "sesiones": 1511,
+      "sha256": "c676aa1488f66631878cfe256568716763c3833d02454d5e9c7568b12c175060",
+      "simbolo": "SPY"
+    },
+    "fuentes": {
+      "herramientas/fiabilidad_2h.py": "68a2f094ab2a032b2a9908bfc393bc7640c591ac6284582260916165ab83df95",
+      "herramientas/integridad_sip.py": "14ded9210b5081a82157928135360b44435db18d368f5648a95cf7b4e486c61c",
+      "herramientas/lab25.py": "e960a6225facddd1b4d5082b0197d022e27473807ff3b87c4607fbe9993608fa",
+      "investigacion/Fiabilidad_2h.md": "b65b1a4c812cd72f60c6f69261230add10d44a2ce5b005890be9e059555f86e5",
+      "probable/fiabilidad.py": "c48db70c60047496ce8e721ce87beadbd634422afd0b8c5c2174edc035d9ac29",
+      "probable/intradia.py": "96cadd4062c365e8d5e2fe12db657e7616343acfeeac2a6856f744b8dfeea73f"
+    },
+    "id": "F1",
+    "peso_prior": 20,
+    "prior": 0.1,
+    "semillas": [
+      106,
+      20261212
+    ],
+    "umbral": 0.15,
+    "ventana": 20
+  },
+  "resultado": {
+    "con_alerta": {
+      "brier": {
+        "brier_acumulada": 0.13677851853553272,
+        "brier_nominal": 0.1398474945533769,
+        "brier_reciente": 0.13569614651416123
+      },
+      "fallos": 0.16230936819172112,
+      "sesiones": 102
+    },
+    "conclusion": "requiere réplica",
+    "contrastes": {
+      "acumulada": {
+        "delta": -0.0012860947174687413,
+        "holm": 0.01799550112471882,
+        "p": 0.00899775056235941
+      },
+      "nominal": {
+        "delta": -0.0011803697864496319,
+        "holm": 0.0332416895776056,
+        "p": 0.0332416895776056
+      }
+    },
+    "estres": {
+      "cambio": {
+        "alertas_dias_61_90": 0.7576,
+        "alertas_dias_91_120": 0.4567333333333333,
+        "trayectorias": 500
+      },
+      "estable": {
+        "alertas_dias_61_90": 0.0030666666666666668,
+        "alertas_dias_91_120": 0.0026666666666666666,
+        "trayectorias": 500
+      }
+    },
+    "por_anio": {
+      "2018": {
+        "brier": {
+          "brier_acumulada": 0.13652229116688994,
+          "brier_nominal": 0.13961487383798138,
+          "brier_reciente": 0.136017058871967
+        },
+        "fallos": 0.16201859229747678,
+        "sesiones": 251
+      },
+      "2019": {
+        "brier": {
+          "brier_acumulada": 0.06953812168783657,
+          "brier_nominal": 0.0664373897707231,
+          "brier_reciente": 0.06652261078042328
+        },
+        "fallos": 0.07054673721340389,
+        "sesiones": 252
+      },
+      "2020": {
+        "brier": {
+          "brier_acumulada": 0.08049893050805598,
+          "brier_nominal": 0.08009222661396576,
+          "brier_reciente": 0.078846199006978
+        },
+        "fallos": 0.08761528326745718,
+        "sesiones": 253
+      },
+      "2021": {
+        "brier": {
+          "brier_acumulada": 0.09447387833921697,
+          "brier_nominal": 0.09447971781305116,
+          "brier_reciente": 0.0945075277410347
+        },
+        "fallos": 0.10559964726631393,
+        "sesiones": 252
+      }
+    },
+    "sin_alerta": {
+      "brier": {
+        "brier_acumulada": 0.09052200840796987,
+        "brier_nominal": 0.0900588668138337,
+        "brier_reciente": 0.0892129780227286
+      },
+      "fallos": 0.10007358351729213,
+      "sesiones": 906
+    },
+    "total": {
+      "brier": {
+        "brier_acumulada": 0.09520272669468756,
+        "brier_nominal": 0.09509700176366843,
+        "brier_reciente": 0.0939166319772188
+      },
+      "fallos": 0.10637125220458554,
+      "sesiones": 1008
+    }
+  }
+}

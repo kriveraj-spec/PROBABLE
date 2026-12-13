@@ -24,3 +24,18 @@ Versión estructurada de las lecciones de la [memoria compartida](../Memoria_com
 | L19 | En reportes de resultados el rango de acciones individuales falla 1 de cada 4 veces; ensancharlo no mejora el puntaje global de forma significativa (p 0,25) | LAB-24 |
 | L20 | La volatilidad realizada de barras de 15 minutos mejora el rango a 1 día en 13 de 16 activos (p 0,0003, efecto pequeño) | LAB-25 |
 | L21 | El impulso intradía de media hora no predice en 2022–2024 (acierto 50 %, neto −2,4 pb/día) | LAB-26 |
+| L22 | La deriva tras reportes en 59 empresas grandes es pequeña y no significativa (+0,43 % en 20 días, p 0,10) | LAB-27 |
+| L23 | El HAR no mejora a la media exponencial de la RV de 15 minutos (p 0,35) | LAB-29 |
+| L24 | Mezclar VIX y volatilidad realizada mejora el rango de los ETF de acciones 1,7 % (p < 0,001) | LAB-30 |
+| L25 | En cripto (Alpaca) la realizada de 15 minutos es peor que la media diaria (p 0,90) | LAB-31 |
+| L26 | A 5 sesiones la mezcla mejora el puntaje (p 0,0003) pero no se adopta: cobertura 86,999 % < 87 % pre-registrado | LAB-32 |
+| L27 | Recalibrar con los últimos 750 z empata con la calibración fija (p 0,37) | LAB-33 |
+| L28 | La búsqueda autónoma de 9.254 reglas intradía no encuentra ventaja (Reality Check p 0,158; 0/10 en prueba); lo que persiste es lo que pierde | LAB-34 |
+| L29 | ACI empata con la escala aprendida (p 0,81); la escala aprendida ya da 89,2 % de cobertura a 5 sesiones | LAB-35 |
+| L30 | Con la escala aprendida en ambos, la mezcla a 5 sesiones ya no mejora (p 0,18) | LAB-36 |
+| L31 | Una estimación mejor de los fallos de un intervalo no da la dirección del precio. Conservar las exclusiones en el ajuste y distinguir el modelo base de la mezcla. | [F1 en 16 activos](../../investigacion/Replica_F1_16_resultados.md) |
+| L32 | Comparar umbrales de fracciones con conteos enteros. Repetir la prueba de recaída y de estrés moderado antes de retirar alertas. | [F2 y F3 descartadas](../../investigacion/Replica_F1_16_resultados.md) |
+| L33 | Un salto sobre una vela ausente no equivale a un retorno de 15 minutos. Interrumpir el aprendizaje de volatilidad y conservar el vencimiento exacto del pronóstico previo. | [Continuidad SIP](../../investigacion/Revision_rango_F1_resultados.md) |
+| L34 | Una mejora acumulada puede ocultar errores recientes. Contrastar las dos referencias y los dos periodos antes de interpretar el resultado. | [Revisión de apertura](../../investigacion/Revision_rango_F1_resultados.md) |
+| L35 | Medir el neto tras costos junto con el acierto. En el escenario sintético de cola, 25 aciertos de 29 decisiones produjeron una pérdida media de 23,97 pb. | [Dirección en sombra](../../investigacion/LAB42_Codex_v1_resultados.md) |
+| L36 | Puntuar también las abstenciones al medir probabilidad. Separar el costo de adaptarse tras un giro del resultado del periodo completo. | [Inversión de patrón](../../investigacion/LAB42_Codex_v1_resultados.md) |

@@ -34,24 +34,67 @@ DETALLE = RAIZ / "salidas" / "pronostico.md"
 RESUMEN = RAIZ / "coordinacion" / "Pronostico_diario.md"
 
 
-def calibracion(h: int = pn.H) -> dict[str, np.ndarray]:
-    vix = fred("VIXCLS")
-    salida = {}
-    for a in ACTIVOS:
-        c = stooq.leer(a)["cierre"]
-        salida[a] = pn.tabla_z(c, pn.vol_propia(c) if a in VOL_PROPIA else vix, h)["z"].to_numpy()
+CALIBRACION = RAIZ / "salidas" / "calibracion_pronostico.npz"
+
+
+def calibracion(h: int = pn.H, cache=None) -> dict[str, np.ndarray]:
+    """z calibrados con datos hasta 2024 (Stooq y FRED locales). Se guardan ordenados y sin fechas en
+    `salidas/calibracion_pronostico.npz` (solo la distribución, no la serie de precios): así la nube,
+    que no tiene los datos locales, pronostica igual. Todo lo que se usa de z (cuantiles y frecuencias)
+    no depende del orden, así que el resultado es idéntico."""
+    cache = cache or CALIBRACION
+    try:
+        vix = fred("VIXCLS")
+        salida = {}
+        for a in ACTIVOS:
+            c = stooq.leer(a)["cierre"]
+            salida[a] = np.sort(pn.tabla_z(c, pn.vol_propia(c) if a in VOL_PROPIA else vix, h)["z"].to_numpy())
+    except FileNotFoundError:
+        if not cache.exists():
+            raise
+        with np.load(cache) as f:
+            return {a: f[f"{a}_h{h}"] for a in ACTIVOS}
+    cache.parent.mkdir(exist_ok=True)
+    previo = dict(np.load(cache)) if cache.exists() else {}
+    nuevo = previo | {f"{a}_h{h}": z for a, z in salida.items()}
+    if set(nuevo) != set(previo) or any(not np.array_equal(nuevo[k], previo[k]) for k in nuevo):
+        np.savez_compressed(cache, **nuevo)
     return salida
 
 
-def vix_vivo() -> pd.Series:
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
+CBOE_VIX = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+
+
+def _bajar(url: str) -> bytes:
+    from herramientas.red import reintentar
+
     def leer() -> bytes:
         with urllib.request.urlopen(url, timeout=30) as f:
             return f.read()
+    return reintentar(leer)
 
-    from herramientas.red import reintentar
-    df = pd.read_csv(io.StringIO(reintentar(leer).decode()), parse_dates=["observation_date"], index_col="observation_date")
+
+def vix_cboe(texto: str) -> pd.Series:
+    """Cierres del VIX publicados por Cboe (DATE en MM/DD/YYYY, CLOSE): la misma serie que VIXCLS de FRED."""
+    df = pd.read_csv(io.StringIO(texto))
+    df.columns = [c.strip().upper() for c in df.columns]
+    s = pd.Series(pd.to_numeric(df["CLOSE"], errors="coerce").to_numpy(),
+                  index=pd.to_datetime(df["DATE"], format="%m/%d/%Y")).dropna()
+    return s.sort_index()
+
+
+def vix_vivo() -> pd.Series:
+    """VIX de FRED desde el inicio de la vigilancia. FRED publica el cierre al día siguiente; Cboe lo publica
+    la misma tarde, así que se agregan de Cboe solo los días que FRED aún no tiene (si Cboe falla, se sigue
+    solo con FRED). Con eso el pronóstico de hoy usa el VIX de hoy y el de 1 día cubre la sesión siguiente."""
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
+    df = pd.read_csv(io.StringIO(_bajar(url).decode()), parse_dates=["observation_date"], index_col="observation_date")
     s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
+    try:
+        c = vix_cboe(_bajar(CBOE_VIX).decode())
+        s = pd.concat([s, c.loc[c.index > s.index.max()]]) if len(s) else c
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"VIX de Cboe no disponible ({type(exc).__name__}); se usa solo FRED.")
     return s.loc[s.index >= pd.Timestamp(monitor.INICIO_VIGILANCIA)]
 
 

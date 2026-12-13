@@ -26,13 +26,43 @@ def _modulo(nombre: str):
     return lambda: importlib.import_module(f"herramientas.{nombre}").main()
 
 
+def traer_nube(raiz=None) -> int:
+    """Si la cuenta paper y el cerebro corren en la nube (rama `estado-paper`), copia su estado a esta
+    máquina antes de seguir: así el panel y el informe local muestran lo mismo que la nube y los diarios
+    no se bifurcan. Devuelve cuántos archivos copió (0 si no hay nube o no hay red)."""
+    import subprocess
+    from pathlib import Path
+
+    from herramientas import cuenta_paper
+    raiz = Path(raiz or cuenta_paper.RAIZ)
+    if not cuenta_paper.nube_activa():
+        return 0
+
+    def git(*args) -> bytes:
+        return subprocess.run(["git", *args], cwd=raiz, capture_output=True, check=True, timeout=120).stdout
+
+    git("fetch", "-q", "origin", "estado-paper")
+    n = 0
+    for ruta in git("ls-tree", "-r", "--name-only", "FETCH_HEAD").decode().split():
+        if ruta.startswith(("salidas/", "coordinacion/")):
+            destino = raiz / ruta
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(git("show", f"FETCH_HEAD:{ruta}"))
+            n += 1
+    print(f"Estado de la nube copiado: {n} archivo(s).")
+    return n
+
+
 def ejecutar(base=None, tom=False) -> list[str]:
     registro = auditar(base)
     fallos: list[str] = []
     if tom:
-        for nombre in ("vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "intradia_vivo"):
+        _paso("traer_nube", traer_nube, fallos)
+        for nombre in ("vigilar_tom", "vigilar_lab14", "pronostico_diario", "cuenta_simulada", "intradia_vivo", "vigilar_reportes"):
             _paso(nombre, _modulo(nombre), fallos)
         _paso("fichas", lambda: importlib.import_module("herramientas.analizar").todas(), fallos)
+        # Órdenes de práctica en la cuenta paper de Alpaca (autorizadas por Rivera el 2026-12-10).
+        _paso("cuenta_paper", lambda: importlib.import_module("herramientas.cuenta_paper").main(["--enviar"]), fallos)
 
     def decidir():
         try:

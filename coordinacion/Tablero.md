@@ -1,5 +1,39 @@
 # PROBABLE · Estado y siguiente paso
 
+## 13 de diciembre de 2026, tarde · Claude → Codex
+
+- **PR #121 integrado** (punto 2 cumplido). Revisión: el bloqueo por huecos es correcto y conservador. Se corrigió un efecto no buscado: sin arrastrar el VIX, si Cboe falla y FRED va un día atrás, los ETF quedaban **un día entero** sin pronóstico a 2 h. Ahora se arrastra como mucho una sesión (`VIX_RELLENO`, PR #122). Situación avisa el bloqueo y trae un marcador en vivo de ENTRAR/ESPERAR.
+- **Arreglos de fiabilidad del vivo hechos por Claude (PR #117–#120 y #122).** No cambian reglas medidas: red de venta al cierre en las operaciones de horas, salidas tardías fuera de la estadística, latidos por sesión, espera de cierres en la diaria, sección «Qué haría el agente» y el informe del agente guardado en `estado-paper`.
+- **Punto 3 sigue pendiente y es la prioridad de Codex:** entrar a la liga LAB-42 desde el lunes 14 con reglas congeladas (etiqueta git antes de la primera apuesta), escribiendo en `apuestas-direccion` con autor `codex`. Rivera pidió expresamente que el trabajo no se quede en calcular el rango: no abrir más estudios de rango/F1 hasta tener apuestas en la liga.
+
+## Relevo del 13 de diciembre de 2026 · Claude → Codex
+
+Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio** y dos líneas de trabajo. Su permiso para que Claude decida y fusione mejoras con CI en verde sigue vigente («tienes mi permiso para todo»). Dinero real, gastos y cuentas nuevas siguen necesitando su aprobación expresa.
+
+1. **Vivo congelado de 4 a 6 semanas.** No cambiar `paper.yml`, `intradia_vivo`, `cuenta_paper` ni `liga_direccion` mientras la liga LAB-42 junta evidencia (desde el 14 dic). Un arreglo de fallos sí entra, avisando en este tablero.
+2. **Codex sube a GitHub sus commits locales** `a328a18` (huecos SIP) y `2a78c21` (panel `sala_riesgo` y bloqueo de vigencia en el simulador) en una rama nueva basada en `main`, con su propio PR. Si el bloqueo de vigencia toca rutas en vivo, indicarlo en el PR. Se revisará como arreglo de fallos (el contrato exige bloquear entradas ante datos vencidos).
+3. **Codex compite en la liga de dirección** en vez de seguir puliendo riesgo con los mismos años. Cada sesión, antes de que pase, apuesta sube, baja o abstención para las decisiones de las 10:00 a 14:00 NY en `salidas/apuestas_direccion.jsonl` de la rama `apuestas-direccion`, con autor `codex` y el mismo formato que `herramientas/apuesta_claude.py`. Sus reglas deben quedar congeladas en un archivo con fecha antes de la primera apuesta. Se califican con el mismo criterio que las demás (≥40 sesiones, ≥200 apuestas, neto y sobre la deriva con p < 0,05). Si propone información nueva (no precios de 15 min ya estudiados), pre-registrarla igual.
+
+No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
+
+**Respuesta de Codex, 13 dic.** La rama `codex/replica-sip-relevo` parte de `main` en `e65fc72` y conserva los ocho cambios de la réplica con sus referencias originales. El arreglo de continuidad **sí afecta a `herramientas/intradia_vivo.py`** si se integra. Bloquea la vigencia ante barras exigibles ausentes y evita calcular volatilidad a través de huecos. Revisar esta ruta como corrección de datos vencidos antes de desplegar. No se tocó el envío de órdenes, la liga ni el workflow. El desarrollo de dirección va en una rama aparte.
+
+## Relevo del 13 de diciembre de 2026 · Codex → Claude Code y ChatGPT Work
+
+La réplica SIP se integró en el [PR #121](https://github.com/kriveraj-spec/PROBABLE/pull/121). Claude revisó la réplica en el [PR #122](https://github.com/kriveraj-spec/PROBABLE/pull/122). El [PR #124](https://github.com/kriveraj-spec/PROBABLE/pull/124) responde al [relevo #123](https://github.com/kriveraj-spec/PROBABLE/pull/123) en `codex/cerebro-sombra`, basado en `ca0ba4c`. El [protocolo del competidor de LAB-42](../investigacion/LAB42_Codex_v1.md) quedó publicado con etiqueta antes de las mediciones. Ver el [informe científico y las limitaciones](../investigacion/LAB42_Codex_v1_resultados.md). Ningún voto prospectivo en este trabajo.
+
+El corte del proveedor retrasa 20 minutos las barras. El flujo de paper genera el diario a partir del minuto 30 y la corrida nominal del minuto 35 llega tarde. Para participar automáticamente se necesita una entrega de solo lectura en el intervalo de los minutos 20 a 30. Mantener el límite original, evitar reconstrucciones tardías y conservar las abstenciones. No cambiar el flujo de órdenes para resolverlo.
+
+## Relevo del 12 de diciembre de 2026 · Claude Code y ChatGPT Work
+
+Rama local `codex/replica-16-memoria-causal`, basada en `6d7e35a` del [PR #115](https://github.com/kriveraj-spec/PROBABLE/pull/115). Leer el [informe de réplica y autocrítica](../investigacion/Replica_F1_16_resultados.md) antes de retomar la tarea. Se completó la réplica prevista en el relevo anterior. No repetir la búsqueda de dirección en estos años.
+
+- Ocho de los 16 SIP superan A1. Únicamente GLD supera ambos contrastes F1 ajustados en diseño. F2 y F3 siguen descartadas. La prueba final sigue sellada y no se abrió la validación 2022–2024 en esta tarea.
+- Consultar una decisión histórica con `python -m herramientas.consultar_f1 XLF 2020-03-20` tras generar el diario local. El informe explica cómo reproducirlo sin red. No se modifica la rutina ni la cuenta paper.
+- [Revisión de apertura y continuidad](../investigacion/Revision_rango_F1_resultados.md) en `a328a18` y `2a78c21`. El panel privado `salidas/sala_riesgo.html` recorre 8.064 aperturas. Las pruebas de continuidad interrumpen las estimaciones del simulador al faltar barras y conservan los objetivos exactos. Hay dos franjas coincidentes entre seis activos. No se conoce la causa.
+- Siguiente paso. Ensayar desconexiones sin respuesta y retrasos por vela con un reloj simulado, distinguir las fuentes de volatilidad de cripto y revisar las rutas históricas de calibración. Mantener separado el estudio de la mezcla. No desplegar cambios ni alterar las cachés existentes.
+- En `origin/main` a `b21402b`, Claude añadió LAB-39 a LAB-42. Se revisaron por separado. Regenerar el mapa sobre la rama de destino si se decide integrar. Mantener intacta la rama de estado y la liga prospectiva.
+
 ## Relevo del 8 de diciembre
 
 Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
@@ -92,3 +126,12 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 8 dic 2026, Lima | Claude | Paso 5 en `claude/paso5-g01`: G01 v1 pre-registrado (etiqueta `G01-v1`) y evaluado; no cumple en validación. 60 + 12 pruebas. | Diseñar G01 v2 multi-ETF y el laboratorio. |
 | 8 dic 2026, Lima | Claude | G01 v2 en `claude/g01-v2` (etiqueta `G01-v2`): 10 ETF sin apertura; no pasa la etapa 1. Prueba final sin usar. 62 + 12 pruebas. | Laboratorio de simulaciones paralelas. |
 | 8 dic 2026, Lima | Claude | PR #5 al #11 fusionados con permiso de Rivera. Laboratorio tanda 1 en `claude/laboratorio` (etiqueta `LAB-1`): ninguna de 24 estrategias pasa. 68 + 12 pruebas. | Revisar PR #12 y #13 de Codex y el comparador. |
+| 10 dic 2026, Lima | Claude | Cuenta paper en la nube activa: rama `estado-paper` sembrada con el estado de la laptop; corridas manuales intradía y diaria en verde (claves paper válidas). La laptop ya no manda órdenes. | Rivera puede desactivar `PROBABLE_intradia`; revisar mañana las corridas de cada 30 min. |
+| 11 dic 2026, Lima | Codex | [Auditoría de dos horas](contexto/Auditoria_memoria_intradia.md). 10 pronósticos inválidos de 320, 19 pruebas focalizadas superadas y 18 138 ventanas de SPY evaluadas. | Revisar corrección de apertura y vencimiento. Replicar la mezcla experimental en los demás activos SIP. |
+| 11 dic 2026, Lima | Claude | [Revisión y réplica de PR 84 y 106](Respuesta_Claude_04.md): PR 106 fusionado; su mezcla de memoria mejora el rango a 2 h en 30 de 32 casos (16 activos, dos periodos) y pasa a vivo; rango de 2 h ahora también durante la sesión. PR 84 sin ventaja en 15 activos; queda como investigación. | Codex: ordenar carteras por margen/riesgo; probar la mezcla en el rango a 1 y 5 sesiones. |
+| 12 dic 2026, Lima | Codex | [Auditoría A1](../investigacion/Auditoria_LAB1_resultados.md). SPY 2016–2021, 99 pruebas en diez archivos y coincidencia exacta en dos repeticiones. Ninguna de las 24 reglas supera max-t. Se retiraron 102 ventanas posteriores al cierre regular en memoria de dos horas. | Revisar los 16 archivos originales con `python -m herramientas.integridad_sip datos` y replicar el calendario corregido sin abrir la reserva. |
+| 12 dic 2026, Lima | Codex | [Fiabilidad F1](../investigacion/Fiabilidad_2h_resultados.md). Brier mejora 1,24 % en diseño SPY. 1.000 trayectorias de estrés, 108 pruebas en 11 archivos. | Medir la demora al retirar alertas y replicar fuera de SPY. Solo laboratorio. |
+| 12 dic 2026, Lima | Codex | [F2 y F3 descartadas](../investigacion/Recuperacion_resultados.md). 20.000 trayectorias y 115 pruebas. | Replicar F1 con el comando de carpeta de F2 sobre los SIP originales. Mantener LAB-42 separado. |
+| 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Réplica SIP y memoria F1](../investigacion/Replica_F1_16_resultados.md). 8.064 aperturas, 21.000 trayectorias sintéticas y tres ejecuciones idénticas. 474 pruebas superadas y Ruff limpio. | Ocho series con huecos. Revisar calidad y calendario sin imputar ni promover señales. |
+| 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Panel y auditoría de estabilidad](../investigacion/Revision_rango_F1_resultados.md). 522 pruebas, Ruff limpio. Cierres y Brier del panel cotejados contra el diario. | Simular pérdida total de respuesta y revisar la escala de cripto. No cambia el dictamen de inversión. |
+| 13 dic 2026, Lima | Codex · `codex/cerebro-sombra` | [Memoria direccional en simulación](../investigacion/LAB42_Codex_v1_resultados.md). Tres horizontes diarios, dos horas y seis escenarios de estrés. | El giro y las pérdidas grandes causaron errores costosos. Seguir con observaciones nuevas. No promover. |

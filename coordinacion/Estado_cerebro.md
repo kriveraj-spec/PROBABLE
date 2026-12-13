@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 27 hipótesis (494 variantes en diseño) y 25 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 36 hipótesis (9756 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -176,3 +176,69 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa barras de 15 minutos de SPY, con frecuencia intradía.
 En diseño no la superó: p = 0.967 (umbral 0.05), exceso medio -0.024 %, 1 variante(s). SPY 2022-2024: acierto del signo 50,0%, bruto -0,07 pb/día, neto -2,43 pb/día; 2016-2021 corr +0,09 pero acierto 47%.
 Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB26_resultados.md`.
+
+### LAB-27: Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %
+
+Usa fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY, con frecuencia eventos.
+En diseño no la superó: p = 0.104 (umbral 0.05), exceso medio +0.430 %, 1 variante(s). 2022-2024: 412 eventos, CAR neto firmado +0,43% (IC -0,24 a +1,05); tras caídas -0,94%, tras subidas +0,05%; 2016-2021 +0,04%.
+Estimación interna de ventaja: 3.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB27_resultados.md`.
+
+### LAB-28: Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09
+
+Usa fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `coordinacion/Reportes_vivo.md`.
+
+### LAB-29: Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada
+
+Usa varianza realizada diaria de barras de 15 minutos de 16 activos, con frecuencia diaria.
+En diseño no la superó: p = 0.349 (umbral 0.05), exceso medio +0.007 %, 1 variante(s). Winkler A 0,06761, B 0,06755 (−0,1 %); 9 de 16 activos mejoran; cobertura 89,1 % frente a 89,0 %.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB29_resultados.md`.
+
+### LAB-30: Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones
+
+Usa VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF, con frecuencia diaria.
+En diseño la superó: p = 0 (umbral 0.05), exceso medio +0.091 %, 1 variante(s). Winkler A (VIX) 0,05317, B (mezcla) 0,05226 (−1,7 %); 7 de 8 ETF mejoran; cobertura 88,5 % frente a 88,4 %, más pareja entre ETF.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB30_resultados.md`.
+
+### LAB-31: Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD
+
+Usa barras de 15 minutos de BTC/USD y ETH/USD, con frecuencia diaria.
+En diseño no la superó: p = 0.9 (umbral 0.05), exceso medio -0.298 %, 1 variante(s). Winkler A 0,13212, B 0,13510 (+2,3 %, peor); peor en BTC y ETH, también a 2 horas; cobertura 89,0 % en ambos.
+Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB31_resultados.md`.
+
+### LAB-32: Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones
+
+Usa VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF, con frecuencia diaria (horizonte de 5 sesiones).
+En diseño la superó: p = 0.0003 (umbral 0.05), exceso medio +0.231 %, 1 variante(s). H1 pasa: Winkler A 0,12011, B 0,11780 (−1,9 %), 7 de 8 ETF; pero cobertura de B 86,999 % < 87 % pre-registrado: no se adopta. A cubre 86,7 %.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB32_resultados.md`.
+
+### LAB-33: Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)
+
+Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
+En diseño no la superó: p = 0.366 (umbral 0.05), exceso medio +0.037 %, 1 variante(s). Winkler A 0,11458, B 0,11421 (−0,3 %); cobertura 87,6 % frente a 87,8 %; mejora XLK (75,5 → 82,4 %) pero empeora otros.
+Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB33_resultados.md`.
+
+### LAB-34: Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)
+
+Usa barras de 15 minutos de 16 activos y VIX diario, con frecuencia intradía.
+En diseño no la superó: p = 0.955 (umbral 0.05), exceso medio +0.001 %, 9254 variante(s). 9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955).
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB34_resultados.md`.
+
+### LAB-35: Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)
+
+Usa cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario, con frecuencia diaria (horizonte de 5 sesiones).
+En diseño no la superó: p = 0.805 (umbral 0.05), exceso medio -0.032 %, 1 variante(s). Winkler A (escala aprendida) 0,11289, B (ACI) 0,11321; cobertura 89,2 % frente a 89,1 %. La escala aprendida ya corrige la falta de cobertura (sin ella, 87,6 % en LAB-33).
+Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB35_resultados.md`.
+
+### LAB-36: Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo
+
+Usa barras de 15 minutos SIP y VIX diario de 8 ETF de acciones, con frecuencia diaria (horizonte de 5 sesiones).
+En diseño no la superó: p = 0.183 (umbral 0.05), exceso medio +0.043 %, 1 variante(s). Con la escala aprendida en ambos: Winkler A 0,11750, B 0,11707 (−0,4 %), cobertura 89,7 % los dos. La corrección absorbe casi toda la ventaja de la mezcla (−1,9 % sin ella, LAB-32).
+Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB36_resultados.md`.
+
+### LAB-42-CODEX-v1: Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42
+
+Usa Diario prospectivo de 15 minutos de LAB-42 y predicciones externas selladas de codex-v1, con frecuencia intradía a dos horas.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB42_Codex_v1.md`.

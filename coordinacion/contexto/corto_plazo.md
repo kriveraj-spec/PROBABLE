@@ -62,3 +62,5 @@ Día UTC completo, 96 franjas; el horizonte no cruza la medianoche UTC. Calibrac
 - **Riesgo de caída:** el Brier gana con claridad.
 - **Costo de ida y vuelta:** unos 72 pb, por la comisión de 0,25 % por lado, así que a 2 horas nunca conviene operar.
 - **Arranque en vivo:** los pronósticos de los activos con volatilidad propia (los 6 nuevos, TLT, GLD, BTC y ETH) empiezan cuando haya 20 cierres en vivo. Cripto llega a 20 cierres hacia el 29 de diciembre y las acciones hacia el 8 de enero. Los ETF que usan el VIX empiezan el 10 de diciembre.
+
+- **Escala de riesgo de los ETF de acciones (LAB-30):** mitad VIX y mitad volatilidad realizada de 15 minutos. Hasta juntar 5 días de realizada en vivo, se usa solo el VIX.

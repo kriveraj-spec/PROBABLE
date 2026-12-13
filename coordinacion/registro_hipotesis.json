@@ -1077,5 +1077,232 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-27",
+    "descripcion": "Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %",
+    "familia": "eventos",
+    "informacion": "fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY",
+    "frecuencia": "eventos",
+    "etiqueta": "LAB-27",
+    "documento": "investigacion/LAB27_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.1042,
+        "exceso": 0.0043,
+        "variantes": 1,
+        "potencia": 0.4,
+        "nota": "2022-2024: 412 eventos, CAR neto firmado +0,43% (IC -0,24 a +1,05); tras caídas -0,94%, tras subidas +0,05%; 2016-2021 +0,04%",
+        "umbral": 0.05,
+        "t": [
+          1.3
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-28",
+    "descripcion": "Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09",
+    "familia": "eventos",
+    "informacion": "fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY",
+    "frecuencia": "eventos",
+    "etiqueta": "LAB-28",
+    "documento": "coordinacion/Reportes_vivo.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-29",
+    "descripcion": "Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada",
+    "familia": "volatilidad",
+    "informacion": "varianza realizada diaria de barras de 15 minutos de 16 activos",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-29",
+    "documento": "investigacion/LAB29_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.3488,
+        "exceso": 6.8e-05,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Winkler A 0,06761, B 0,06755 (−0,1 %); 9 de 16 activos mejoran; cobertura 89,1 % frente a 89,0 %",
+        "umbral": 0.05,
+        "t": [
+          0.4
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-30",
+    "descripcion": "Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones",
+    "familia": "volatilidad",
+    "informacion": "VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-30",
+    "documento": "investigacion/LAB30_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0,
+        "exceso": 0.000915,
+        "variantes": 1,
+        "potencia": 0.9,
+        "nota": "Winkler A (VIX) 0,05317, B (mezcla) 0,05226 (−1,7 %); 7 de 8 ETF mejoran; cobertura 88,5 % frente a 88,4 %, más pareja entre ETF",
+        "umbral": 0.05,
+        "t": [
+          4.0
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-31",
+    "descripcion": "Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD",
+    "familia": "volatilidad",
+    "informacion": "barras de 15 minutos de BTC/USD y ETH/USD",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-31",
+    "documento": "investigacion/LAB31_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9,
+        "exceso": -0.002977,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A 0,13212, B 0,13510 (+2,3 %, peor); peor en BTC y ETH, también a 2 horas; cobertura 89,0 % en ambos",
+        "umbral": 0.05,
+        "t": [
+          -1.3
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-32",
+    "descripcion": "Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones",
+    "familia": "volatilidad",
+    "informacion": "VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-32",
+    "documento": "investigacion/LAB32_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0003,
+        "exceso": 0.002309,
+        "variantes": 1,
+        "potencia": 0.9,
+        "nota": "H1 pasa: Winkler A 0,12011, B 0,11780 (−1,9 %), 7 de 8 ETF; pero cobertura de B 86,999 % < 87 % pre-registrado: no se adopta. A cubre 86,7 %",
+        "umbral": 0.05,
+        "t": [
+          3.4
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-33",
+    "descripcion": "Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)",
+    "familia": "calibracion",
+    "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-33",
+    "documento": "investigacion/LAB33_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.3658,
+        "exceso": 0.000372,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A 0,11458, B 0,11421 (−0,3 %); cobertura 87,6 % frente a 87,8 %; mejora XLK (75,5 → 82,4 %) pero empeora otros",
+        "umbral": 0.05,
+        "t": [
+          0.4
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-34",
+    "descripcion": "Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)",
+    "familia": "busqueda_autonoma",
+    "informacion": "barras de 15 minutos de 16 activos y VIX diario",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-34",
+    "documento": "investigacion/LAB34_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.955,
+        "exceso": 9.6e-06,
+        "variantes": 9254,
+        "potencia": 0.5,
+        "nota": "9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955)",
+        "umbral": 0.05,
+        "t": [
+          1.3
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-35",
+    "descripcion": "Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)",
+    "familia": "calibracion",
+    "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-35",
+    "documento": "investigacion/LAB35_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.8055,
+        "exceso": -0.000318,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A (escala aprendida) 0,11289, B (ACI) 0,11321; cobertura 89,2 % frente a 89,1 %. La escala aprendida ya corrige la falta de cobertura (sin ella, 87,6 % en LAB-33)",
+        "umbral": 0.05,
+        "t": [
+          -0.9
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-36",
+    "descripcion": "Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo",
+    "familia": "volatilidad",
+    "informacion": "barras de 15 minutos SIP y VIX diario de 8 ETF de acciones",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-36",
+    "documento": "investigacion/LAB36_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.183,
+        "exceso": 0.000432,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Con la escala aprendida en ambos: Winkler A 0,11750, B 0,11707 (−0,4 %), cobertura 89,7 % los dos. La corrección absorbe casi toda la ventaja de la mezcla (−1,9 % sin ella, LAB-32)",
+        "umbral": 0.05,
+        "t": [
+          0.9
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-42-CODEX-v1",
+    "descripcion": "Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42",
+    "familia": "dirección prospectiva",
+    "informacion": "Diario prospectivo de 15 minutos de LAB-42 y predicciones externas selladas de codex-v1",
+    "frecuencia": "intradía a dos horas",
+    "etiqueta": "LAB-42-CODEX-v1",
+    "documento": "investigacion/LAB42_Codex_v1.md",
+    "fases": {}
   }
 ]

@@ -9,12 +9,12 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Predicción: Ninguna señal propia tiene predicción validada.
 - Decisión simulada: no operar
 - Resultado económico: Sin P&L: no hay posiciones simuladas abiertas.
-- Horizonte: todas las hipótesis. Cobertura: 27 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+- Horizonte: todas las hipótesis. Cobertura: 37 hipótesis registradas. Versión: decisor-1. Motivo de abstención: sin ventaja demostrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
 
 - Ninguna hipótesis superó diseño y validación fuera de muestra.
 - El agente de riesgo (C4) veta cualquier orden sin ventaja validada (regla L9).
 - Incertidumbre: umbral de la próxima prueba final 0.0304.
-- Contexto: hipótesis registradas 27; variantes probadas 494.
+- Contexto: hipótesis registradas 37; variantes probadas 9756.
 - Qué la cambiaría: Una hipótesis que pase validación y prueba final pre-registradas.
 
 ## Riesgo del mercado de EE. UU. el próximo mes
@@ -464,4 +464,164 @@ Generado por `herramientas/decidir.py`. Cada decisión dice qué se decidió, co
 - Probabilidad prudente de ventaja real tras costos: 3.7 % (previa escéptica 5 %).
 - Incertidumbre: fases completadas 1.
 - Contexto: familia intradia; información barras de 15 minutos de SPY; frecuencia intradía.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-27: Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 1.30
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00430 por periodo (p = 0.104)
+- Horizonte: eventos. Cobertura: fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.104 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 3.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia eventos; información fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY; frecuencia eventos.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-28: Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09
+
+**Decisión: seguir investigando.**
+
+- Predicción: sin evaluación
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: sin resultado
+- Horizonte: eventos. Cobertura: fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY. Versión: decisor-1. Motivo de abstención: estado preregistrada. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: preregistrada.
+- Falta evidencia de las fases siguientes.
+- Probabilidad prudente de ventaja real tras costos: 5.0 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 0.
+- Contexto: familia eventos; información fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY; frecuencia eventos.
+- Qué la cambiaría: El resultado de la siguiente fase pre-registrada.
+
+## LAB-29: Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 0.40
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00007 por periodo (p = 0.349)
+- Horizonte: diaria. Cobertura: varianza realizada diaria de barras de 15 minutos de 16 activos. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.349 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.7 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia volatilidad; información varianza realizada diaria de barras de 15 minutos de 16 activos; frecuencia diaria.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-30: Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones
+
+**Decisión: candidata: siguiente fase pre-registrada.**
+
+- Predicción: t de la última fase 4.00
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00092 por periodo (p = 0)
+- Horizonte: diaria. Cobertura: VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF. Versión: decisor-1. Motivo de abstención: estado pendiente_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: pendiente_validacion.
+- Falta evidencia de las fases siguientes.
+- Probabilidad prudente de ventaja real tras costos: 5.0 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia volatilidad; información VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF; frecuencia diaria.
+- Qué la cambiaría: El resultado de la siguiente fase pre-registrada.
+
+## LAB-31: Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase -1.30
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: -0.00298 por periodo (p = 0.9)
+- Horizonte: diaria. Cobertura: barras de 15 minutos de BTC/USD y ETH/USD. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.9 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia volatilidad; información barras de 15 minutos de BTC/USD y ETH/USD; frecuencia diaria.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-32: Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones
+
+**Decisión: candidata: siguiente fase pre-registrada.**
+
+- Predicción: t de la última fase 3.40
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00231 por periodo (p = 0.0003)
+- Horizonte: diaria (horizonte de 5 sesiones). Cobertura: VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF. Versión: decisor-1. Motivo de abstención: estado pendiente_validacion. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: pendiente_validacion.
+- Falta evidencia de las fases siguientes.
+- Probabilidad prudente de ventaja real tras costos: 5.0 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia volatilidad; información VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF; frecuencia diaria (horizonte de 5 sesiones).
+- Qué la cambiaría: El resultado de la siguiente fase pre-registrada.
+
+## LAB-33: Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 0.40
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00037 por periodo (p = 0.366)
+- Horizonte: diaria (horizonte de 5 sesiones). Cobertura: cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.366 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia calibracion; información cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario; frecuencia diaria (horizonte de 5 sesiones).
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-34: Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 1.30
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00001 por periodo (p = 0.955)
+- Horizonte: intradía. Cobertura: barras de 15 minutos de 16 activos y VIX diario. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.955 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.7 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia busqueda_autonoma; información barras de 15 minutos de 16 activos y VIX diario; frecuencia intradía.
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-35: Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase -0.90
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: -0.00032 por periodo (p = 0.805)
+- Horizonte: diaria (horizonte de 5 sesiones). Cobertura: cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.805 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia calibracion; información cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario; frecuencia diaria (horizonte de 5 sesiones).
+- Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.
+
+## LAB-36: Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo
+
+**Decisión: descartar.**
+
+- Predicción: t de la última fase 0.90
+- Decisión simulada: ninguna posición: el agente de riesgo la veta
+- Resultado económico: exceso medio a igual riesgo frente al mercado: 0.00043 por periodo (p = 0.183)
+- Horizonte: diaria (horizonte de 5 sesiones). Cobertura: barras de 15 minutos SIP y VIX diario de 8 ETF de acciones. Versión: decisor-1. Motivo de abstención: estado descartada_diseno. Próxima revisión: con los datos de vigilancia desde 2026-12-09 (2025-01 a 2026-12-08 sigue sellado), o cuando cambie el registro.
+
+- Estado: descartada_diseno.
+- No superó la fase de diseno (p = 0.183 frente al umbral 0.05).
+- Probabilidad prudente de ventaja real tras costos: 2.2 % (previa escéptica 5 %).
+- Incertidumbre: fases completadas 1.
+- Contexto: familia volatilidad; información barras de 15 minutos SIP y VIX diario de 8 ETF de acciones; frecuencia diaria (horizonte de 5 sesiones).
 - Qué la cambiaría: Nada sobre esta misma hipótesis: reprobar no se revierte mirando otra vez los mismos datos; Solo una hipótesis nueva, pre-registrada con otra información o mecanismo.

@@ -1,0 +1,170 @@
+"""Liga de dirección en vivo: cada competidor dice «sube», «baja» o «paso» ANTES de cada ventana de 2 horas,
+y se califica contra «siempre sube» (la deriva) y una moneda (protocolo en investigacion/LAB42.md).
+
+Solo lee el diario intradía (`salidas/intradia.jsonl`, una fila por vela con su cierre y, al madurar, el
+rendimiento a 2 horas) y las apuestas externas (`salidas/apuestas_direccion.jsonl`, p. ej. de Claude). No manda
+órdenes. Las reglas de promoción están fijas en el protocolo: ningún competidor se promueve solo.
+Uso: uv run python -m herramientas.liga_direccion"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from collections.abc import Callable
+
+import numpy as np
+import pandas as pd
+
+from herramientas.lab4 import RAIZ
+from herramientas.lab39 import bootstrap
+from probable import intradia
+
+DIARIO = RAIZ / "salidas" / "intradia.jsonl"
+APUESTAS = RAIZ / "salidas" / "apuestas_direccion.jsonl"
+SALIDA = RAIZ / "salidas" / "liga_direccion.json"
+RESUMEN = RAIZ / "coordinacion" / "Liga_direccion.md"
+FRANJAS = (1, 5, 9, 13, 17)  # decisiones al cierre de las velas de 10:00, 11:00, 12:00, 13:00 y 14:00 (NY)
+TOLERANCIA = pd.Timedelta(minutes=30)  # una apuesta externa vale si se hizo a más tardar 30 min tras el cierre de la vela
+MIN_SESIONES, MIN_APUESTAS, ALFA = 40, 200, 0.05
+ENTRADA = "2026-12-14"  # primera sesión tras el pre-registro: lo anterior ya se había visto y no cuenta
+
+
+def _r(p: dict) -> float | None:
+    res = p.get("resultado") or p.get("resultado_original")
+    return None if res is None else float(res["r"])
+
+
+def tabla(diario: list[dict]) -> pd.DataFrame:
+    """Una fila por (activo, vela) de acciones y ETF con franja, cierre, banda vigente y rendimiento a 2 h."""
+    filas = []
+    for p in diario:
+        if "/" in p["activo"]:  # cripto: fuera de la liga v1 (otro horario y otros costos)
+            continue
+        t = pd.Timestamp(p["inicio"]).tz_convert(intradia.ZONA)
+        franja = (t.hour * 60 + t.minute - (9 * 60 + 30)) // 15
+        filas.append({"inicio": t, "fecha": str(t.date()), "activo": p["activo"], "franja": franja, "cierre": p.get("cierre"),
+                      "p05": p.get("p05"), "p95": p.get("p95"), "valido": "excluido" not in p, "r": _r(p),
+                      "costo": float(p.get("costo") or intradia.costo_ida_vuelta(p["activo"]))})
+    if not filas:
+        return pd.DataFrame(columns=["inicio", "fecha", "activo", "franja", "cierre", "p05", "p95", "valido", "r", "costo"])
+    return pd.DataFrame(filas).sort_values(["activo", "inicio"]).reset_index(drop=True)
+
+
+def deriva(t: pd.DataFrame) -> pd.Series:
+    return pd.Series(1.0, index=t.index)
+
+
+def moneda(t: pd.DataFrame) -> pd.Series:
+    """Control al azar reproducible: el signo sale de un hash de (activo, vela), no de los precios."""
+    def signo(a: str, i: pd.Timestamp) -> float:
+        return 1.0 if hashlib.sha256(f"{a}|{i.isoformat()}".encode()).digest()[0] % 2 == 0 else -1.0
+    return pd.Series([signo(a, i) for a, i in zip(t.activo, t.inicio)], index=t.index)
+
+
+def ruptura_sigue(t: pd.DataFrame) -> pd.Series:
+    """Pista post-hoc de LAB-40 (ETF revirtieron solo 45 %): si la ventana de 2 h que termina en esta vela se salió
+    de su banda, apostar a que sigue. Ese resultado se conoce al cierre de esta vela. Si no hubo ruptura: paso (0)."""
+    previo = t.set_index(["activo", "inicio"])
+    out = pd.Series(0.0, index=t.index)
+    for k, (a, i) in enumerate(zip(t.activo, t.inicio)):
+        clave = (a, i - intradia.HORIZONTE)
+        if clave not in previo.index:
+            continue
+        q = previo.loc[clave]
+        if not q.valido or q.r is None or not np.isfinite(q.r) or q.p05 is None or q.p95 is None:
+            continue
+        if q.r > q.p95:
+            out.iloc[k] = 1.0
+        elif q.r < q.p05:
+            out.iloc[k] = -1.0
+    return out
+
+
+def externas(t: pd.DataFrame, apuestas: list[dict], autor: str) -> tuple[pd.Series, int]:
+    """Apuestas de un autor externo. Solo cuentan las hechas antes de TOLERANCIA tras el cierre de la vela."""
+    out, tardias = pd.Series(0.0, index=t.index), 0
+    idx = {(a, i): k for k, (a, i) in enumerate(zip(t.activo, t.inicio))}
+    for x in apuestas:
+        if x.get("autor") != autor:
+            continue
+        i = pd.Timestamp(x["inicio"]).tz_convert(intradia.ZONA)
+        if pd.Timestamp(x["hecho_en"]) > i + intradia.VELA + TOLERANCIA:
+            tardias += 1
+            continue
+        k = idx.get((x["activo"], i))
+        if k is not None and x.get("dir") in (1, -1, 0):
+            out.iloc[k] = float(x["dir"])
+    return out, tardias
+
+
+def calificar(t: pd.DataFrame, d: pd.Series) -> dict:
+    """Acierto, rendimiento firmado bruto y neto, y ventaja sobre «siempre sube» en las mismas ventanas."""
+    m = (d != 0) & t.r.notna()
+    x = t.loc[m].assign(dir=d[m])
+    if x.empty:
+        return {"apuestas": 0, "sesiones": 0}
+    x = x.assign(firmado=x.dir * x.r, neto=x.dir * x.r - x.costo, extra=x.dir * x.r - x.r)
+    por_dia = x.groupby("fecha")[["neto", "extra"]].mean()
+    res = {"apuestas": len(x), "sesiones": int(por_dia.shape[0]), "sube_%": 100 * float((x.dir > 0).mean()),
+           "acierto_%": 100 * float((x.firmado > 0).mean()), "bruto_pb": 1e4 * float(x.firmado.mean()),
+           "neto_pb": 1e4 * float(x.neto.mean()), "sobre_deriva_pb": 1e4 * float(x.extra.mean())}
+    if len(por_dia) >= 20:  # con menos sesiones que un bloque del bootstrap, p no significa nada
+        res["p_neto"] = bootstrap(por_dia.neto.to_numpy(), semilla=42)["p"]
+        res["p_sobre_deriva"] = bootstrap(por_dia.extra.to_numpy(), semilla=42)["p"]
+    res["candidato"] = bool(res["sesiones"] >= MIN_SESIONES and res["apuestas"] >= MIN_APUESTAS
+                            and res.get("p_neto", 1) < ALFA and res.get("p_sobre_deriva", 1) < ALFA)
+    return res
+
+
+COMPETIDORES: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
+    "siempre sube (deriva)": deriva, "moneda (control)": moneda, "ruptura sigue (LAB-40)": ruptura_sigue}
+
+
+def liga(diario: list[dict], apuestas: list[dict]) -> dict:
+    t = tabla(diario)
+    if not t.empty:
+        t = t.loc[t.franja.isin(FRANJAS) & (t.fecha >= ENTRADA)].reset_index(drop=True)
+    if t.empty:
+        return {}
+    res = {n: calificar(t, f(t)) for n, f in COMPETIDORES.items()}
+    for autor in sorted({x.get("autor") for x in apuestas if x.get("autor")}):
+        d, tardias = externas(t, apuestas, autor)
+        res[f"{autor} (en vivo)"] = calificar(t, d) | {"tardias": tardias}
+    return res
+
+
+def _leer(ruta) -> list[dict]:
+    return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()] if ruta.exists() else []
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    res = liga(_leer(DIARIO), _leer(APUESTAS))
+    SALIDA.parent.mkdir(exist_ok=True)
+    SALIDA.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def v(r: dict, k: str, f: str = "{:+.1f}") -> str:
+        return f.format(r[k]) if k in r else "—"
+
+    filas = ["| Competidor | Apuestas | Sesiones | Dice sube | Acierto | Bruto (pb) | Neto (pb) | Sobre la deriva (pb) | p | ¿Candidato? |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for n, r in res.items():
+        filas.append(f"| {n} | {r.get('apuestas', 0)} | {r.get('sesiones', 0)} | {v(r, 'sube_%', '{:.0f} %')} | "
+                     f"{v(r, 'acierto_%', '{:.1f} %')} | {v(r, 'bruto_pb')} | {v(r, 'neto_pb')} | {v(r, 'sobre_deriva_pb')} | "
+                     f"{v(r, 'p_sobre_deriva', '{:.3f}')} | {'sí' if r.get('candidato') else 'no'} |")
+    RESUMEN.write_text("\n".join([
+        "# Liga de dirección en vivo", "",
+        ("Generado por `herramientas/liga_direccion.py` (protocolo en `investigacion/LAB42.md`). Cada competidor apuesta "
+        "sube o baja para las 2 horas siguientes al cierre de las velas de 10:00, 11:00, 12:00, 13:00 y 14:00 (NY), "
+        "antes de que pase. «Sobre la deriva» compara con comprar siempre en las mismas ventanas; p es unilateral "
+        "(bootstrap por bloques de sesiones)."), "",
+        (f"Candidato = al menos {MIN_SESIONES} sesiones y {MIN_APUESTAS} apuestas, neto > 0 y sobre la deriva > 0, ambos "
+        f"con p < {ALFA}. Un candidato no opera solo: pasa a revisión y, si se aprueba, a un libro paper con control."), "",
+        *(filas if res else ["Sin apuestas calificadas todavía (la liga cuenta desde " + ENTRADA + ")."]), ""]),
+        encoding="utf-8")
+    print("\n".join(filas))
+
+
+if __name__ == "__main__":
+    main()
