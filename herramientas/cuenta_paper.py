@@ -318,8 +318,13 @@ def main(argv: list[str] | None = None) -> None:
     libros = rebalancear(libros, {n: f(c) for n, f in ESTRATEGIAS.items()}, precios, hoy)
     cuenta = cli.get_account()
     # Posiciones de otros símbolos (si Rivera opera a mano en la cuenta paper) no se tocan.
-    from herramientas import paper_intradia  # lo intradía aún abierto no es de los libros diarios
+    from herramientas import (
+        paper_fomc,  # la deriva previa a la Fed tampoco (LAB-44)
+        paper_intradia,  # lo intradía aún abierto no es de los libros diarios
+    )
     intradia = paper_intradia.abiertas()
+    for s, q in paper_fomc.abiertas().items():
+        intradia[s] = intradia.get(s, 0.0) + q
     actual = {p.symbol: fraccion(float(p.qty) - intradia.get(p.symbol, 0.0))
               for p in cli.get_all_positions() if p.symbol in PERMITIDOS}
     plan = ordenes(neto(libros), actual, precios, float(cuenta.equity))
