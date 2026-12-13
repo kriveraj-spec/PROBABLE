@@ -123,6 +123,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.etiquetar` · CMD `uv run python -m herramientas.etiquetar` · Pre-registro con control del revisor C7 (Debilidades n.º 15).
 - MOD `herramientas.evaluar_memoria_2h` · CMD `uv run python -m herramientas.evaluar_memoria_2h` · Compara el rango fijo y el ajustado por errores vencidos en la misma muestra SIP.
 - MOD `herramientas.fiabilidad_2h` · CMD `uv run python -m herramientas.fiabilidad_2h` · Diagnóstico de diseño sin red. Usar el parquet original de SPY.
+- MOD `herramientas.forzado` · Competidor «forzado-v1» de la liga (LAB-48, protocolo en investigacion/LAB48.md): dice sube o baja en TODAS las decisiones, sin opción de esperar, con una proba…
 - MOD `herramientas.fuente_spy` · Ingesta incremental de barras SIP cerradas para el observador horario.
 - MOD `herramientas.impulso` · CMD `uv run python -m herramientas.impulso` · Ejecutar con --demo o --datos datos --activo SPY. Las salidas son locales.
 - MOD `herramientas.informe_agente` · CMD `uv run python -m herramientas.informe_agente` · Escribe el informe diario del agente en salidas/informe_agente.md (local, sin versionar).
@@ -177,6 +178,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lote` · CMD `uv run python -m herramientas.lote` · Laboratorio automático por lotes: corre un catálogo de la fábrica ya pre-registrado y deja el resultado en el cerebro sin pasos a mano.
 - MOD `herramientas.mapa` · CMD `uv run python -m herramientas.mapa` · Mapa compacto del proyecto para buscar con grep: una línea por módulo, por comando y por hipótesis. Se regenera con `uv run python -m herramientas.mapa` (tambié…
 - MOD `herramientas.memoria_probabilistica` · Reproduce pronósticos y liquida ventanas a su hora en el laboratorio de memoria.
+- MOD `herramientas.noticias` · CMD `uv run python -m herramientas.noticias` · Capa de noticias (LAB-47, protocolo en investigacion/LAB47.md). Tres pasos, todos sin gasto: recolectar (nube, en cada corrida intradía) titulares gratuitos: no…
 - MOD `herramientas.paper_fomc` · CMD `uv run python -m herramientas.paper_fomc` · Cuenta paper: deriva previa al anuncio de la Fed (LAB-44, H2) con su placebo. `fomc_previa` compra SPY, QQQ, IWM y DIA (CAPITAL repartido) a partir de las 14:00…
 - MOD `herramientas.paper_intradia` · CMD `uv run python -m herramientas.paper_intradia` · Cuenta paper de Alpaca, corto plazo: estrategias de horas que abren y cierran el mismo día. Mismas garantías que `cuenta_paper` (solo paper, clave PK, paro con …
 - MOD `herramientas.pronostico_diario` · CMD `uv run python -m herramientas.pronostico_diario` · Pronóstico diario en vivo (simulado) a 5 sesiones para SPY, QQQ, IWM y DIA, con diario de aciertos que califica cada pronóstico cuando madura y corrige la escal…
@@ -248,3 +250,5 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-45` [eventos] Calendario del mercado: semana de vencimiento de opciones, semana siguiente y víspera de feriado · sin resultado · decisión seguir investigando · `investigacion/LAB45.md`
 - HIP `LAB-44b` [eventos] Rango de 2 horas en días FOMC con cuantiles que aprenden de las reuniones anteriores · sin resultado · decisión seguir investigando · `investigacion/LAB44b.md`
 - HIP `LAB-46` [eventos] Prima por anuncio en los días del informe de empleo y del IPC (8:30) · sin resultado · decisión seguir investigando · `investigacion/LAB46.md`
+- HIP `LAB-47` [noticias] Noticias leídas por Claude como rasgos (activo, signo, intensidad) y regla congelada noticias-v1 en la liga · sin resultado · decisión seguir investigando · `investigacion/LAB47.md`
+- HIP `LAB-48` [direccion-en-vivo] Modo a presión: forzado-v1 siempre vota sube o baja con probabilidad congelada (deriva, Fed, noticias) · sin resultado · decisión seguir investigando · `investigacion/LAB48.md`

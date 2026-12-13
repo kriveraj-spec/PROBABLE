@@ -57,6 +57,7 @@ jobs:
           # Apuestas externas de dirección (liga LAB-42): rama propia, solo lectura aquí.
           if git fetch -q origin apuestas-direccion; then
             git show FETCH_HEAD:salidas/apuestas_direccion.jsonl > salidas/apuestas_direccion.jsonl || true
+            git show FETCH_HEAD:salidas/rasgos_noticias.jsonl > salidas/rasgos_noticias.jsonl 2>/dev/null || true
           fi
       - name: Operar
         if: steps.claves.outputs.hay == 'si'
@@ -79,6 +80,8 @@ jobs:
             uv run --locked --no-sync python -m herramientas.informe_semanal || echo "::warning::informe_semanal falló"
           else
             uv run --locked --no-sync python -m herramientas.paper_intradia --enviar
+            # Titulares gratuitos (Alpaca y Fed) para la lectura de Claude (LAB-47). No decide nada.
+            uv run --locked --no-sync python -m herramientas.noticias recolectar || echo "::warning::noticias falló"
             # Deriva previa a la Fed (LAB-44) y su placebo: libro aparte, activo desde el 15-ene-2027.
             uv run --locked --no-sync python -m herramientas.paper_fomc --enviar || echo "::warning::paper_fomc falló"
             # Rango a dos horas vigente durante la sesión: en cada corrida (:05 y :35).
@@ -99,7 +102,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
              coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
              coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true

@@ -272,3 +272,15 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Fechas de publicación de la BLS y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB46.md`.
+
+### LAB-47: Noticias leídas por Claude como rasgos (activo, signo, intensidad) y regla congelada noticias-v1 en la liga
+
+Usa Titulares de Alpaca y comunicados de la Fed, en vivo desde 2026-12-14, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB47.md`.
+
+### LAB-48: Modo a presión: forzado-v1 siempre vota sube o baja con probabilidad congelada (deriva, Fed, noticias)
+
+Usa Diario intradía en vivo, calendario FOMC y rasgos de noticias, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB48.md`.
