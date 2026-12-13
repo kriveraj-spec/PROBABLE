@@ -23,6 +23,8 @@ PROXIMAS = RAIZ / "salidas" / "subastas_proximas.jsonl"
 BASE = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/"
 # Dos fuentes: «upcoming_auctions» (a veces atrasada) y «auctions_query», que trae la subasta desde su anuncio.
 FUENTES = ("upcoming_auctions", "auctions_query")
+# Tercera fuente, en tiempo real: valores anunciados en TreasuryDirect.
+TREASURYDIRECT = "https://www.treasurydirect.gov/TA_WS/securities/announced?format=json"
 ANTES = 5
 LARGAS = re.compile(r"^(9|10|19|20|29|30)-Year")  # nuevas y reaperturas («9-Year 10-Month») a 10, 20 y 30 años
 
@@ -30,6 +32,11 @@ LARGAS = re.compile(r"^(9|10|19|20|29|30)-Year")  # nuevas y reaperturas («9-Ye
 def largas(filas: list[dict]) -> list[str]:
     return sorted({f["auction_date"] for f in filas
                    if LARGAS.match(str(f.get("security_term", ""))) and f.get("security_type") in ("Note", "Bond")})
+
+
+def de_treasurydirect(filas: list[dict]) -> list[str]:
+    return largas([{"auction_date": str(f.get("auctionDate", ""))[:10], "security_term": f.get("securityTerm", ""),
+                    "security_type": f.get("securityType", f.get("type", ""))} for f in filas])
 
 
 def actualizar(ruta: Path = PROXIMAS, ahora: datetime | None = None) -> int:
@@ -45,6 +52,12 @@ def actualizar(ruta: Path = PROXIMAS, ahora: datetime | None = None) -> int:
                 fechas |= set(largas(json.loads(r.read())["data"]))
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
             print(f"fiscaldata {fuente}: {e}")
+    try:
+        pedido = urllib.request.Request(TREASURYDIRECT, headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
+        with urllib.request.urlopen(pedido, timeout=30) as r:
+            fechas |= {f for f in de_treasurydirect(json.loads(r.read())) if f >= str(ahora.date())}
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError) as e:
+        print(f"treasurydirect: {e}")
     vistas = {x["fecha"] for x in leer(ruta)}
     nuevas = [f for f in sorted(fechas) if f not in vistas]
     ruta.parent.mkdir(parents=True, exist_ok=True)
