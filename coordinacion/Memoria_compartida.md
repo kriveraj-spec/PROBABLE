@@ -15,6 +15,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 
 ## Relevo para Claude Code y ChatGPT Work · 12 dic 2026
 
+**Último avance.** [Revisión de apertura](../investigacion/Revision_rango_F1_resultados.md) con panel privado en `salidas/sala_riesgo.html`. La [auditoría de huecos](Huecos_SIP.json) confirma dos barras simultáneamente ausentes en seis series. El simulador ya bloquea la vigencia al detectar interrupciones y no calcula volatilidad de 15 minutos a través de una laguna. El [diagnóstico de estabilidad](Revision_F1.json) conserva la mejora media de F1 en 989 omisiones por activo. Esto no añade muestras independientes ni valida una regla de trading. Se mantienen los descartes anteriores.
+
 En `codex/replica-16-memoria-causal` se continuó el [PR #115](https://github.com/kriveraj-spec/PROBABLE/pull/115) desde `6d7e35a`. Su descripción inicial solo cubría A1 en SPY. Los últimos commits ya incluían F1–F3. La rama se creó sin fusionar `main`. Las instrucciones actuales de Rivera excluyen fusiones automáticas, operaciones y servicios de pago.
 
 | Evidencia | Qué se conserva | Qué hacer |
