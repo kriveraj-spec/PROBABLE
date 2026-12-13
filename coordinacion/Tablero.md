@@ -10,6 +10,15 @@ Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio*
 
 No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
 
+## Relevo del 12 de diciembre de 2026 · Claude Code y ChatGPT Work
+
+Rama local `codex/replica-16-memoria-causal`, basada en `6d7e35a` del [PR #115](https://github.com/kriveraj-spec/PROBABLE/pull/115). Leer el [informe de réplica y autocrítica](../investigacion/Replica_F1_16_resultados.md) antes de retomar la tarea. Se completó la réplica prevista en el relevo anterior. No repetir la búsqueda de dirección en estos años.
+
+- Ocho de los 16 SIP superan A1. Únicamente GLD supera ambos contrastes F1 ajustados en diseño. F2 y F3 siguen descartadas. La prueba final sigue sellada y no se abrió la validación 2022–2024 en esta tarea.
+- Consultar una decisión histórica con `python -m herramientas.consultar_f1 XLF 2020-03-20` tras generar el diario local. El informe explica cómo reproducirlo sin red. No se modifica la rutina ni la cuenta paper.
+- Pendientes por orden de trabajo. Revisar el origen de los huecos coincidentes y los saltos de volatilidad en rutas no estrictas. Después, contrastar la calibración histórica con calendario corregido antes de considerar su reemplazo. Mantener el estudio de la mezcla separado de F1.
+- En `origin/main` a `b21402b`, Claude añadió LAB-39 a LAB-42. Se revisaron por separado. Regenerar el mapa sobre la rama de destino si se decide integrar. Mantener intacta la rama de estado y la liga prospectiva.
+
 ## Relevo del 8 de diciembre
 
 Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
@@ -108,3 +117,4 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 12 dic 2026, Lima | Codex | [Auditoría A1](../investigacion/Auditoria_LAB1_resultados.md). SPY 2016–2021, 99 pruebas en diez archivos y coincidencia exacta en dos repeticiones. Ninguna de las 24 reglas supera max-t. Se retiraron 102 ventanas posteriores al cierre regular en memoria de dos horas. | Revisar los 16 archivos originales con `python -m herramientas.integridad_sip datos` y replicar el calendario corregido sin abrir la reserva. |
 | 12 dic 2026, Lima | Codex | [Fiabilidad F1](../investigacion/Fiabilidad_2h_resultados.md). Brier mejora 1,24 % en diseño SPY. 1.000 trayectorias de estrés, 108 pruebas en 11 archivos. | Medir la demora al retirar alertas y replicar fuera de SPY. Solo laboratorio. |
 | 12 dic 2026, Lima | Codex | [F2 y F3 descartadas](../investigacion/Recuperacion_resultados.md). 20.000 trayectorias y 115 pruebas. | Replicar F1 con el comando de carpeta de F2 sobre los SIP originales. Mantener LAB-42 separado. |
+| 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Réplica SIP y memoria F1](../investigacion/Replica_F1_16_resultados.md). 8.064 aperturas, 21.000 trayectorias sintéticas y tres ejecuciones idénticas. 474 pruebas superadas y Ruff limpio. | Ocho series con huecos. Revisar calidad y calendario sin imputar ni promover señales. |

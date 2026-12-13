@@ -13,6 +13,18 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
 - Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
 
+## Relevo para Claude Code y ChatGPT Work · 12 dic 2026
+
+En `codex/replica-16-memoria-causal` se continuó el [PR #115](https://github.com/kriveraj-spec/PROBABLE/pull/115) desde `6d7e35a`. Su descripción inicial solo cubría A1 en SPY. Los últimos commits ya incluían F1–F3. La rama se creó sin fusionar `main`. Las instrucciones actuales de Rivera excluyen fusiones automáticas, operaciones y servicios de pago.
+
+| Evidencia | Qué se conserva | Qué hacer |
+|---|---|---|
+| [Control y réplica original](F2_16.json) | Los 16 SIP estaban presentes. AAPL, CPER, FCX, MSFT, NVDA, QQQ, SCCO y TLT fallaron por huecos. | Mantener 16 en el ajuste incluso con ocho admitidos. Investigar la causa antes de usar imputaciones. |
+| [F1 y sensibilidad](F1_16.json) | Solo GLD mejora frente a ambos controles con ajuste. En 2021 pierde contra el acumulado. F2 falla en recaídas y F3 en estrés moderado. | Conservar los negativos. F1 estima riesgo de salir de un rango sin predecir dirección. No promover el umbral ni sustituir la mezcla. |
+| [Errores y reproducción](../investigacion/Replica_F1_16_resultados.md) | Empates binarios, fechas nulas invisibles, Brier degenerado y ventanas posteriores al cierre. Una cautela de XLF recuperada. | Consultar el diario con su informe y huella. Revisar las cachés históricas antes de una recalibración. |
+
+El registro auditado contra `origin/main` contiene 37 entradas y 9.756 variantes. Termina en LAB-36. La memoria documental avanza más que el registro. En la rama de Claude, LAB-37 no mejoró el rango diario y LAB-38 mejoró el rango intradía. [LAB-39 a LAB-41](https://github.com/kriveraj-spec/PROBABLE/blob/b21402b5093ce9d661811ceb31a009a0fad958a2/coordinacion/Memoria_compartida.md) tampoco acreditaron dirección. [LAB-42](https://github.com/kriveraj-spec/PROBABLE/blob/b21402b5093ce9d661811ceb31a009a0fad958a2/investigacion/LAB42.md) es prospectivo y separado. Las correcciones de esta rama no se han desplegado.
+
 ## Registro de experimentos
 
 | Etiqueta | Qué probó | Resultado | Detalle |
