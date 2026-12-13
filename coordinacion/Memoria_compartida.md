@@ -170,6 +170,8 @@ Integrado en main el 8 dic 2026, con un arreglo de Claude: el cerebro acepta nú
 
 ## Historial de decisiones
 
+- 2026-12-13, Claude. **La semana en una página** (`coordinacion/Semana.md` en `estado-paper`, se rehace en cada corrida diaria): ¿funcionó? (revisiones por sesión, salidas tardías), ¿acierta el riesgo? (cobertura 2 h y 1 día frente al 90 %), ¿acierta al decir entrar o esperar?, ¿hay dirección? (liga) y la cuenta paper frente a los controles. Solo lee lo guardado.
+
 - 2026-12-13, Claude. **PR #121 de Codex integrado (réplica F1 en 16 SIP, huecos, bloqueo de vigencia en `intradia_vivo`).** Revisado: 545 pruebas pasan; el bloqueo ante huecos es conservador y no reescribe evidencia previa. **Discrepancia corregida:** Codex dejó de arrastrar el VIX; si Cboe falla y FRED va un día atrás (pasa), los ETF se quedaban **un día entero sin pronóstico a 2 h**. Ahora se arrastra como mucho una sesión (`VIX_RELLENO = 1`); con dos sesiones de atraso sigue bloqueado. Su prueba se ajustó y se añadió la de dos sesiones. Situación ahora dice «pronóstico bloqueado por huecos: no entrar» en vez de «sin pronóstico todavía». F1 sigue como laboratorio (solo GLD pasa en 16): no toca el vivo.
 
 - 2026-12-13, Claude. **La corrida diaria espera los cierres.** El despertador de la diaria (cron-job.org, 16:35 NY) llega antes de que Alpaca publique la barra diaria SIP (~17:00), y el respaldo de GitHub (23:15 UTC) llega con horas de retraso: el riesgo era un día sin rebalancear ni pronosticar. `herramientas/esperar_cierre` revisa cada 5 min, hasta 40 min, antes de la cadena diaria; si no aparecen, sigue igual que antes. Tope del trabajo: 60 min. Solo lee datos.
