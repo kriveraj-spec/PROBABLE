@@ -31,7 +31,9 @@ def largas(filas: list[dict]) -> list[str]:
 
 def actualizar(ruta: Path = PROXIMAS, ahora: datetime | None = None) -> int:
     ahora = ahora or datetime.now(UTC)
-    q = urllib.parse.urlencode({"fields": "auction_date,security_term,security_type", "page[size]": 200})
+    # Solo subastas desde hoy, las más recientes primero (sin filtro, la API devuelve registros viejos).
+    q = urllib.parse.urlencode({"fields": "auction_date,security_term,security_type", "page[size]": 200,
+                                "filter": f"auction_date:gte:{ahora.date()}", "sort": "-record_date"}, safe=":,")
     pedido = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
     with urllib.request.urlopen(pedido, timeout=30) as r:
         fechas = largas(json.loads(r.read())["data"])
