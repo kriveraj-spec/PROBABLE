@@ -20,7 +20,9 @@ from probable import intradia
 
 RAIZ = Path(__file__).resolve().parents[1]
 PROXIMAS = RAIZ / "salidas" / "subastas_proximas.jsonl"
-API = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/upcoming_auctions"
+BASE = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/"
+# Dos fuentes: «upcoming_auctions» (a veces atrasada) y «auctions_query», que trae la subasta desde su anuncio.
+FUENTES = ("upcoming_auctions", "auctions_query")
 ANTES = 5
 LARGAS = re.compile(r"^(9|10|19|20|29|30)-Year")  # nuevas y reaperturas («9-Year 10-Month») a 10, 20 y 30 años
 
@@ -35,14 +37,16 @@ def actualizar(ruta: Path = PROXIMAS, ahora: datetime | None = None) -> int:
     # Solo subastas desde hoy, las más recientes primero (sin filtro, la API devuelve registros viejos).
     q = urllib.parse.urlencode({"fields": "auction_date,security_term,security_type", "page[size]": 200,
                                 "filter": f"auction_date:gte:{ahora.date()}"}, safe=":,")
-    pedido = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
-    try:
-        with urllib.request.urlopen(pedido, timeout=30) as r:
-            fechas = largas(json.loads(r.read())["data"])
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"fiscaldata respondió {e.code}: {e.read()[:300]!r}") from e
+    fechas: set[str] = set()
+    for fuente in FUENTES:
+        pedido = urllib.request.Request(f"{BASE}{fuente}?{q}", headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
+        try:
+            with urllib.request.urlopen(pedido, timeout=30) as r:
+                fechas |= set(largas(json.loads(r.read())["data"]))
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            print(f"fiscaldata {fuente}: {e}")
     vistas = {x["fecha"] for x in leer(ruta)}
-    nuevas = [f for f in fechas if f not in vistas]
+    nuevas = [f for f in sorted(fechas) if f not in vistas]
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with ruta.open("a", encoding="utf-8") as h:
         for f in nuevas:
