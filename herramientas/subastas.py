@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
@@ -33,10 +34,13 @@ def actualizar(ruta: Path = PROXIMAS, ahora: datetime | None = None) -> int:
     ahora = ahora or datetime.now(UTC)
     # Solo subastas desde hoy, las más recientes primero (sin filtro, la API devuelve registros viejos).
     q = urllib.parse.urlencode({"fields": "auction_date,security_term,security_type", "page[size]": 200,
-                                "filter": f"auction_date:gte:{ahora.date()}", "sort": "-record_date"}, safe=":,")
+                                "filter": f"auction_date:gte:{ahora.date()}"}, safe=":,")
     pedido = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
-    with urllib.request.urlopen(pedido, timeout=30) as r:
-        fechas = largas(json.loads(r.read())["data"])
+    try:
+        with urllib.request.urlopen(pedido, timeout=30) as r:
+            fechas = largas(json.loads(r.read())["data"])
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"fiscaldata respondió {e.code}: {e.read()[:300]!r}") from e
     vistas = {x["fecha"] for x in leer(ruta)}
     nuevas = [f for f in fechas if f not in vistas]
     ruta.parent.mkdir(parents=True, exist_ok=True)
