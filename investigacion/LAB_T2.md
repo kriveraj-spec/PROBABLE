@@ -22,3 +22,7 @@ Si pasa una: competidor congelado semanal en la liga (sube la semana tras liquid
 ## Adenda C7
 
 Objeción: «2020 (compras masivas de la Fed) puede dominar todo». Respuesta: se acepta el riesgo; por eso se exige que la diferencia tenga el mismo signo en los tres bloques para hablar de efecto estable, aunque la decisión formal sea la de Holm.
+
+## Adenda de fuente (13-dic, antes de obtener ningún dato)
+
+FRED no responde a los servidores de GitHub (dos corridas cortadas por tiempo de espera, sin datos leídos). Si FRED falla, `labt2.py` toma las mismas medidas del paquete completo del H.4.1 en el programa de descarga de la propia Reserva Federal (federalreserve.gov/datadownload), eligiendo por descripción el nivel del miércoles de activos totales, cuenta general del Tesoro y repos inversos. El archivo de resultados dice qué serie se usó. El diseño no cambia.

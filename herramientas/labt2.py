@@ -21,22 +21,77 @@ FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}&cosd=2015-06-01&co
 INDICES = ("SPY", "QQQ", "IWM", "DIA")
 
 
-def serie_fred(codigo: str) -> pd.Series:
+def serie_fred(codigo: str, intentos: int = 2) -> pd.Series | None:
     pedido = urllib.request.Request(FRED.format(codigo), headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
-    for intento in range(5):  # FRED a veces tarda en responder a los servidores de GitHub
+    for intento in range(intentos):  # FRED no suele responder a los servidores de GitHub: se prueba poco
         try:
-            with urllib.request.urlopen(pedido, timeout=120) as r:
+            with urllib.request.urlopen(pedido, timeout=45) as r:
                 df = pd.read_csv(io.StringIO(r.read().decode()))
-            break
-        except (TimeoutError, OSError) as e:
+            df.columns = ["fecha", "valor"]
+            s = pd.to_numeric(df.valor, errors="coerce")
+            s.index = pd.to_datetime(df.fecha).dt.date
+            return s.dropna()
+        except (TimeoutError, OSError, ValueError) as e:
             print(f"FRED {codigo}: intento {intento + 1} falló ({e})")
-            time.sleep(20 * (intento + 1))
-    else:
-        raise SystemExit(f"FRED {codigo} no respondió tras 5 intentos")
-    df.columns = ["fecha", "valor"]
-    s = pd.to_numeric(df.valor, errors="coerce")
-    s.index = pd.to_datetime(df.fecha).dt.date
-    return s.dropna()
+            time.sleep(5)
+    return None
+
+
+# Respaldo: paquete completo del H.4.1 en el programa de descarga de la propia Reserva Federal (SDMX en un zip).
+DDP = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip"
+BUSCAR = {  # medida: (palabras que debe tener la descripción, palabras que no debe tener)
+    "WALCL": (("total assets", "wednesday level"), ("change", "consolidated", "reserve bank of", "eliminations")),
+    "WDTGAL": (("treasury, general account", "wednesday level"), ("change", "reserve bank of")),
+    "RRPONTSYD": (("reverse repurchase agreements", "wednesday level"),
+                  ("change", "foreign official", "others", "reserve bank of", "maturity", "within")),
+}
+
+
+def series_ddp(contenido: bytes) -> dict[str, tuple[str, pd.Series]]:
+    """Lee todas las series semanales del zip (SDMX) con su descripción."""
+    import xml.etree.ElementTree as ET
+    import zipfile
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(contenido)) as z:
+        for nombre in z.namelist():
+            if not nombre.lower().endswith(".xml"):
+                continue
+            for _, el in ET.iterparse(z.open(nombre)):
+                if not el.tag.endswith("Series"):
+                    continue
+                desc = " ".join(t.text or "" for t in el.iter() if t.tag.endswith(("AnnotationText", "Text"))).strip()
+                obs = [(o.get("TIME_PERIOD"), o.get("OBS_VALUE")) for o in el.iter() if o.tag.endswith("Obs")]
+                if el.get("SERIES_NAME") and obs:
+                    s = pd.Series(pd.to_numeric([v for _, v in obs], errors="coerce"),
+                                  index=[pd.Timestamp(t).date() for t, _ in obs]).dropna()
+                    out[el.get("SERIES_NAME")] = (desc or el.get("SERIES_NAME"), s)
+                el.clear()
+    return out
+
+
+def elegir(series: dict[str, tuple[str, pd.Series]], codigo: str) -> tuple[str, str, pd.Series]:
+    si, no = BUSCAR[codigo]
+    cand = [(n, d, s) for n, (d, s) in series.items()
+            if all(w in d.lower() for w in si) and not any(w in d.lower() for w in no)]
+    if not cand:
+        raise SystemExit(f"H.4.1: ninguna serie para {codigo}. Ejemplos: " +
+                         " | ".join(d[:120] for d, _ in list(series.values())[:40]))
+    return min(cand, key=lambda x: len(x[1]))  # la descripción más corta = la medida total
+
+
+def datos_liquidez() -> tuple[dict[str, pd.Series], list[str]]:
+    datos = {c: serie_fred(c) for c in BUSCAR}
+    fuentes = [f"FRED {c}" for c, s in datos.items() if s is not None]
+    if any(s is None for s in datos.values()):
+        pedido = urllib.request.Request(DDP, headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
+        with urllib.request.urlopen(pedido, timeout=180) as r:
+            todas = series_ddp(r.read())
+        for c, s in datos.items():
+            if s is None:
+                n, d, serie = elegir(todas, c)
+                datos[c] = serie
+                fuentes.append(f"H.4.1 {n} («{d[:100]}») en lugar de {c}")
+    return datos, fuentes
 
 
 def a_millones(s: pd.Series) -> pd.Series:
@@ -82,7 +137,9 @@ def semanas(cierre: pd.Series, liq: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    liq = liquidez(serie_fred("WALCL"), serie_fred("WDTGAL"), serie_fred("RRPONTSYD"))
+    datos, fuentes = datos_liquidez()
+    liq = liquidez(datos["WALCL"], datos["WDTGAL"], datos["RRPONTSYD"])
+    liq = liq[(liq.index >= date(2015, 6, 1)) & (liq.index <= date(2024, 12, 31))]
     cc = {}
     for f in sorted(Path(sys.argv[1]).glob("*_15m_sip_*.parquet")):
         b = pd.read_parquet(f, columns=["symbol", "timestamp", "close"])
@@ -99,7 +156,8 @@ def main() -> None:
     pasa = holm({h: x["p"] for h, x in res.items()})
     texto = ["# LAB-T2 · resultados", "",
              "Generado por `herramientas/labt2.py` con el protocolo de `investigacion/LAB_T2.md` (fusionado antes de la corrida).",
-             f"Semanas de 5 sesiones desde la primera sesión tras cada H.4.1, 2016–2024, promedio de {', '.join(INDICES)}. FRED: WALCL, WDTGAL, RRPONTSYD. Holm sobre 2.", "",
+             "Fuentes: " + "; ".join(fuentes) + ".",
+             f"Semanas de 5 sesiones desde la primera sesión tras cada H.4.1, 2016–2024, promedio de {', '.join(INDICES)}. Holm sobre 2.", "",
              "| hipótesis | semanas tras subida | media tras subida (pb) | media tras bajada (pb) | diferencia (pb) | sube | p | ¿pasa? | 2016–19 | 2020–21 | 2022–24 |",
              "|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|"]
     bloques = (("2016-01-01", "2020-01-01"), ("2020-01-01", "2022-01-01"), ("2022-01-01", "2025-01-01"))

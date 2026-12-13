@@ -128,3 +128,19 @@ def test_calibracion_real_se_queda_quieta_a_2h():
     t = L.tabla([_fila("2024-01-31 09:45:00-05:00")])
     x = integral.decidir(t, integral.activas(t, {date(2024, 1, 31)}), pd.Series(0.0, index=t.index))
     assert (x.dir == 0).all()
+
+
+def test_labt2_lee_el_paquete_h41_de_la_fed():
+    import io
+    import zipfile
+    xml = """<?xml version="1.0"?><m:DataSet xmlns:m="x" xmlns:c="y">
+    <m:Series SERIES_NAME="TA.WW"><c:Annotations><c:Annotation><c:AnnotationText>Total assets: Wednesday level</c:AnnotationText></c:Annotation></c:Annotations>
+      <m:Obs TIME_PERIOD="2020-01-01" OBS_VALUE="4000000"/><m:Obs TIME_PERIOD="2020-01-08" OBS_VALUE="4100000"/></m:Series>
+    <m:Series SERIES_NAME="TA.CH"><c:Annotations><c:Annotation><c:AnnotationText>Total assets: Wednesday level: change</c:AnnotationText></c:Annotation></c:Annotations>
+      <m:Obs TIME_PERIOD="2020-01-08" OBS_VALUE="100000"/></m:Series></m:DataSet>"""
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("H41_data.xml", xml)
+    series = labt2.series_ddp(b.getvalue())
+    nombre, _, s = labt2.elegir(series, "WALCL")
+    assert nombre == "TA.WW" and s.iloc[-1] == 4_100_000
