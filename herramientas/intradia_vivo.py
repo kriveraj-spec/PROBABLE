@@ -69,7 +69,7 @@ def _cabe(inicio: pd.Timestamp, activo: str) -> bool:
     inicio = inicio.tz_convert("UTC")
     fin = inicio + HORIZONTE
     if activo in CRIPTO:
-        return inicio.date() == fin.date()
+        return inicio == inicio.floor("15min") and inicio.date() == fin.date()
     rejilla = _rejilla_nyse(inicio.year)
     return inicio in rejilla and fin in rejilla
 
@@ -142,7 +142,9 @@ def descargar() -> pd.DataFrame:
     if not df.empty and pd.to_datetime(df["timestamp"]).min().date() < monitor.INICIO_VIGILANCIA:
         raise ValueError("se recibieron datos del bloque sellado")
     # El proveedor etiqueta cada barra por su apertura.
-    return df.loc[pd.to_datetime(df["timestamp"], utc=True) + intradia.VELA <= fin]
+    lote = df.loc[pd.to_datetime(df["timestamp"], utc=True) + intradia.VELA <= fin].copy()
+    lote.attrs["corte_utc"] = fin
+    return lote
 
 
 def valido(p: dict) -> bool:
@@ -166,7 +168,28 @@ def valido(p: dict) -> bool:
 
 def _admisible(p: dict) -> bool:
     """Excluir las ventanas antiguas fuera de horario sin reescribir su evidencia."""
-    return valido(p) and _cabe(pd.Timestamp(p["inicio"]), p["activo"])
+    if not valido(p):
+        return False
+    inicio = pd.Timestamp(p["inicio"])
+    if not _cabe(inicio, p["activo"]):
+        return False
+    zona = "UTC" if p["activo"] in CRIPTO else intradia.ZONA
+    return p.get("fecha") == str(inicio.tz_convert(zona).date()) and not _bloqueado(p, inicio + VELA)
+
+
+def _bloqueado(p: dict, ahora: datetime) -> bool:
+    if "bloqueado_desde" not in p:
+        return False
+    desde = pd.to_datetime(p["bloqueado_desde"], errors="coerce")
+    return pd.isna(desde) or desde.tzinfo is None or ahora >= desde
+
+
+def _marcar_hueco(p: dict, bloqueos: dict) -> None:
+    """No cambia la decisión previa. Solo registra desde cuándo deja de ser utilizable."""
+    desde = bloqueos.get(p["fecha"])
+    if (desde is not None and desde < pd.Timestamp(p["inicio"]) + VELA + HORIZONTE
+            and not _bloqueado(p, desde)):
+        p["bloqueado_desde"] = desde.tz_convert("UTC").isoformat()
 
 
 def normalizar(diario: list[dict]) -> None:
@@ -193,8 +216,9 @@ def vigentes(diario: list[dict], ahora: datetime) -> dict[str, dict]:
         a = p["activo"]
         if a not in ultimos or decision >= ultimos[a][0]:
             ultimos[a] = (decision, p)
-    return {a: p for a, (t, p) in ultimos.items()
-            if ahora < t + HORIZONTE and "resultado" not in p and _admisible(p)}
+    return {a: {k: v for k, v in p.items() if k != "bloqueado_desde"} for a, (t, p) in ultimos.items()
+            if ahora < t + HORIZONTE and "resultado" not in p and _admisible(p)
+            and not _bloqueado(p, ahora)}
 
 
 def _calificar(p: dict, cierres: pd.Series) -> None:
@@ -210,6 +234,91 @@ def _calificar(p: dict, cierres: pd.Series) -> None:
                       "brier_caida": (p["p_caida"] - float(r < intradia.CAIDA)) ** 2}
 
 
+def _observaciones(b: pd.DataFrame, activo: str) -> pd.DataFrame:
+    """Un dato inválido interrumpe la secuencia. Su hora sigue indicando cuándo se detectó."""
+    precios = pd.to_numeric(b["close"], errors="coerce")
+    valido = np.isfinite(precios) & (precios > 0)
+    if "sintetica" in b:
+        valido &= b.sintetica.eq(False).fillna(False)
+    for campo in ("volume", "trade_count"):
+        if campo in b:
+            observado = pd.to_numeric(b[campo], errors="coerce")
+            valido &= np.isfinite(observado) & (observado > 0)
+    s = _sesion(b.assign(close=precios.where(valido)), activo)
+    s = s.loc[s.inicio.eq(s.inicio.dt.floor("15min"))]
+    if s.inicio.duplicated().any():
+        raise ValueError(f"Barras duplicadas de {activo}")
+    return s
+
+
+def revisar_entrega(diario, barras, corte, recibido):
+    """Bloquear la vigencia si falta la última vela ya exigible en un lote completo.
+
+    El corte incorpora la demora del proveedor. El bloqueo solo rige desde la
+    recepción. No se supone que una vela en formación ya debía estar disponible.
+    """
+    corte, recibido = pd.Timestamp(corte), pd.Timestamp(recibido)
+    if (pd.isna(corte) or pd.isna(recibido) or corte.tzinfo is None
+            or recibido.tzinfo is None or recibido < corte):
+        raise ValueError("Corte y recepción deben tener zona y respetar la cronología")
+    esperada = corte.tz_convert("UTC").floor("15min") - VELA
+    disponibles = set()
+    if not barras.empty:
+        ultima = barras.loc[pd.to_datetime(barras.timestamp, utc=True) == esperada]
+        for activo, grupo in ultima.groupby("symbol"):
+            if _observaciones(grupo, activo).close.notna().any():
+                disponibles.add(activo)
+    for p in diario:
+        if "resultado" in p or p["activo"] in disponibles or not _admisible(p):
+            continue
+        decision = pd.Timestamp(p["inicio"]) + VELA
+        if decision <= corte and recibido < decision + HORIZONTE:
+            _marcar_hueco(p, {p["fecha"]: recibido})
+
+
+def _continuidad(s: pd.DataFrame, activo: str):
+    """Los pronósticos de hoy solo requieren el prefijo hasta su propia vela."""
+    inicio, fin = s.fecha.min(), s.fecha.max()
+    if activo in CRIPTO:
+        previstas = pd.Series(96, index=pd.date_range(inicio, fin))
+    else:
+        rejillas = [_rejilla_nyse(a) for a in range(inicio.year, fin.year + 1)]
+        dias = rejillas[0].append(rejillas[1:]).tz_convert(intradia.ZONA).normalize().tz_localize(None)
+        previstas = dias.value_counts().sort_index().loc[inicio:fin]
+    continua = s.close.notna() & s.groupby("fecha").cumcount().eq(s.franja)
+    prefijo = s.loc[continua.groupby(s.fecha).cummin()]
+    completas = prefijo.groupby("fecha").size().reindex(previstas.index, fill_value=0).eq(previstas)
+    previa = completas.shift(1, fill_value=False)
+    aptas = prefijo.loc[prefijo.fecha.map(previa)]
+    # En la primera sesión del lote solo son observables los huecos del propio día.
+    interrupcion = ~s.index.isin(prefijo.index) | ((s.fecha > inicio) & ~s.fecha.map(previa))
+    corte = s.loc[interrupcion].groupby("fecha").inicio.min()
+    bloqueos = {str(d.date()): t + VELA for d, t in corte.items()}
+    return prefijo, aptas, completas, bloqueos
+
+
+def _sigma_previa(s, activo, completas, vix):
+    """Desplaza sobre el calendario completo. La RV no enlaza lados opuestos de un hueco."""
+    fechas = completas.index
+    v = pd.to_numeric(vix.reindex(fechas), errors="coerce")
+    v = v.where(np.isfinite(v) & (v > 0))
+    if activo in CRIPTO:
+        cierres = s.groupby("fecha").close.last().reindex(fechas).where(completas)
+        sigma = intradia.sigma_diaria(activo, cierres, v, VOL_PROPIA)
+    else:
+        normales = s.loc[s.fecha.map(completas)]
+        bloque = normales.fecha.map((~completas).cumsum())
+        partes = [realizada(g, minimo=5)[1] for _, g in normales.groupby(bloque)]
+        rv = pd.concat(partes).reindex(fechas) if partes else pd.Series(np.nan, index=fechas)
+        if activo in ETF:
+            # LAB-30 usa solo VIX durante el calentamiento. No propagar un VIX ni una RV viejos.
+            ambos = v.notna() & rv.notna()
+            sigma = mezcla(v[ambos], rv[ambos]).reindex(fechas).fillna(v) / 100
+        else:
+            sigma = rv / 100
+    return sigma.where(completas).shift(1)
+
+
 def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: dict[str, dict]) -> list[dict]:
     """Califica lo vencido y agrega los pronósticos de las barras nuevas (sin duplicar ni mirar adelante)."""
     normalizar(diario)
@@ -220,23 +329,12 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
         b = barras.loc[barras["symbol"] == a] if "symbol" in barras else barras.iloc[0:0]
         if b.empty:
             continue
-        s = _sesion(b, a)
-        if s.empty:
+        observadas = _observaciones(b, a)
+        if observadas.empty:
             continue
-        if s.inicio.duplicated().any():
-            raise ValueError(f"Barras duplicadas de {a}")
-        cierres = s.set_index("inicio")["close"]
-        cierre_dia = s.groupby("fecha")["close"].last()
-        if a in VOL_PROPIA and a not in CRIPTO:
-            # LAB-25 (adoptado): varianza realizada. En vivo arranca con 5 días en vez de 20 para no esperar un mes;
-            # ese arranque no se validó aparte: la escala aprendida y la confianza lo vigilan.
-            sigma = (realizada(s, minimo=5)[1] / 100).shift(1)
-        elif a in ETF:  # LAB-30 (adoptado): mitad VIX, mitad realizada; solo VIX hasta tener 5 días de realizada
-            v = vix.reindex(cierre_dia.index).ffill()
-            rv = realizada(s, minimo=5)[1].reindex(cierre_dia.index)
-            sigma = (mezcla(v, rv).reindex(cierre_dia.index).fillna(v) / 100).shift(1)
-        else:
-            sigma = intradia.sigma_diaria(a, cierre_dia, vix.reindex(cierre_dia.index), VOL_PROPIA).shift(1)
+        cierres = observadas.set_index("inicio")["close"].dropna()
+        prefijo, s, completas, bloqueos = _continuidad(observadas, a)
+        sigma = _sigma_previa(prefijo, a, completas, vix)
         z, prf = cal[a]["z"], cal[a]["perfil"]
         partes = intradia.partes_dos_horas(prf)
         # LAB-38: la escala suma lo que ya se movió la sesión (solo si la calibración se hizo igual).
@@ -250,10 +348,11 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
         for p in diario:
             if p["activo"] != a or not _admisible(p):
                 continue
+            _marcar_hueco(p, bloqueos)
             if "resultado" not in p:
                 _calificar(p, cierres)
             # La memoria solo aprende de pronósticos hechos con la misma escala que la calibración vigente.
-            if "resultado" in p and p.get("escala") == escala:
+            if "resultado" in p and p.get("escala") == escala and _admisible(p):
                 memoria.registrar(pd.Timestamp(p["inicio"]), p["resultado"]["r"], p["s"])
                 perdidas.append(_perdidas(p, cuantiles))
         media = float(np.mean(z))
@@ -287,6 +386,7 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
                            "ventaja": ventaja, "costo": float(intradia.costo_ida_vuelta(a)), "entrar": bool(entrar), "porque": porque}
             if not valido(pred):
                 raise ValueError(f"Pronóstico inválido de {a} en {x.inicio}")
+            _marcar_hueco(pred, bloqueos)
             _calificar(pred, cierres)
             diario.append(pred)
             if "resultado" in pred:
@@ -331,6 +431,7 @@ def main() -> None:
     diario = [json.loads(x) for x in DIARIO.read_text(encoding="utf-8").splitlines() if x.strip()] if DIARIO.exists() else []
     try:
         barras = descargar()
+        recibido = datetime.now(UTC)
         vix = pdx.vix_vivo()
     except ValueError:
         barras, vix = pd.DataFrame(), pd.Series(dtype=float)
@@ -338,6 +439,8 @@ def main() -> None:
         diario = actualizar(diario, barras, vix, calibracion())
     else:
         normalizar(diario)
+    if "corte_utc" in barras.attrs:
+        revisar_entrega(diario, barras, barras.attrs["corte_utc"], recibido)
     DIARIO.parent.mkdir(exist_ok=True)
     guardar(diario)
     ag = agregados(diario)
