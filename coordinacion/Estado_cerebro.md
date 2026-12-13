@@ -314,3 +314,15 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras de 15 min de BTC/ETH (Alpaca) y SIP de acciones, 2021–2024, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB52.md`.
+
+### LAB-T1: Mano caliente: copiar en la liga al competidor con mejor neto de las 20 sesiones previas si su t ≥ 1,645
+
+Usa Resultados de la propia liga de dirección en vivo (desde 2026-12-14), con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T1.md`.
+
+### LAB-T2: Liquidez de la Fed (Druckenmiller): la semana tras subir la liquidez neta o los activos de la Fed rinde más
+
+Usa FRED WALCL, WTREGEN, RRPONTSYD y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia semanal.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T2.md`.
