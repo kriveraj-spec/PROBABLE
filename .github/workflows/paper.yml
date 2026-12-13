@@ -83,6 +83,9 @@ jobs:
             # Una vez por hora (corridas de :35) para cuidar los minutos gratis de Actions.
             if [ "$(date -u +%M)" -ge 30 ]; then
               uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
+              # Competidor codex-v1 (regla congelada LAB-42-CODEX-v1): vota a la hora, dentro de los 30 min tras la vela.
+              uv run --locked --no-sync python -m herramientas.cerebro_direccion intradia \
+                --apuestas salidas/apuestas_codex.jsonl --registrar > /dev/null || echo "::warning::codex-v1 no votó"
               uv run --locked --no-sync python -m herramientas.liga_direccion || echo "::warning::liga_direccion falló"
             fi
           fi
@@ -93,7 +96,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
              coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
              coordinacion/Liga_direccion.md coordinacion/Semana.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
