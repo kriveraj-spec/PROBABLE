@@ -26,7 +26,7 @@ concurrency:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60  # la corrida diaria puede esperar hasta 40 min a que Alpaca publique los cierres
     env:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -65,6 +65,8 @@ jobs:
           QUE: ${{ inputs.que }}
         run: |
           if [ "$EVENTO" = "15 23 * * 1-5" ] || [ "$QUE" = "diaria" ]; then
+            # Si el despertador llega antes de que Alpaca publique los cierres (~17:00 NY), espera hasta 40 min.
+            uv run --locked --no-sync python -m herramientas.esperar_cierre || echo "::warning::esperar_cierre falló"
             # Primero el cerebro: califica los pronósticos maduros (aprende de sus errores) y pronostica hoy.
             # Si falla, la cuenta sigue: el libro «agente» usa el último pronóstico que haya.
             uv run --locked --no-sync python -m herramientas.pronostico_diario || echo "::warning::pronostico_diario falló"
