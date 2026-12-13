@@ -290,3 +290,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras SIP de 15 min, 16 activos, 2016–2024, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB49.md`.
+
+### LAB-50: Subastas del Tesoro a 10/20/30 años: TLT baja antes y se recupera después
+
+Usa Fechas de subasta de fiscaldata.treasury.gov y cierres diarios SIP de TLT, 2016–2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB50.md`.

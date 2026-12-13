@@ -170,6 +170,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab46` · CMD `uv run python -m herramientas.lab46` · LAB-46: datos de empleo e inflación de las 8:30 (protocolo en investigacion/LAB46.md).
 - MOD `herramientas.lab49` · CMD `uv run python -m herramientas.lab49` · LAB-49: modo a presión «como vida real» (protocolo en investigacion/LAB49.md). Un modelo empieza sin saber nada en una fecha al azar, decide sube o baja en cada…
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
+- MOD `herramientas.lab50` · CMD `uv run python -m herramientas.lab50` · LAB-50: subastas del Tesoro y precio de los bonos largos (protocolo en investigacion/LAB50.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
@@ -254,3 +255,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-47` [noticias] Noticias leídas por Claude como rasgos (activo, signo, intensidad) y regla congelada noticias-v1 en la liga · sin resultado · decisión seguir investigando · `investigacion/LAB47.md`
 - HIP `LAB-48` [direccion-en-vivo] Modo a presión: forzado-v1 siempre vota sube o baja con probabilidad congelada (deriva, Fed, noticias) · sin resultado · decisión seguir investigando · `investigacion/LAB48.md`
 - HIP `LAB-49` [direccion-en-vivo] Modo a presión como vida real: logístico en línea y mezclador de expertos sin memoria, siempre sube o baja, miles de simulaciones · sin resultado · decisión seguir investigando · `investigacion/LAB49.md`
+- HIP `LAB-50` [eventos] Subastas del Tesoro a 10/20/30 años: TLT baja antes y se recupera después · sin resultado · decisión seguir investigando · `investigacion/LAB50.md`
