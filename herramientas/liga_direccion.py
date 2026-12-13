@@ -26,6 +26,8 @@ APUESTAS = RAIZ / "salidas" / "apuestas_direccion.jsonl"
 APUESTAS_NUBE = RAIZ / "salidas" / "apuestas_codex.jsonl"
 # Rasgos de noticias leídos por Claude (LAB-47), rama apuestas-direccion; los usa la regla congelada noticias-v1.
 RASGOS = RAIZ / "salidas" / "rasgos_noticias.jsonl"
+# Subastas largas del Tesoro anunciadas, con la hora en que la nube las vio (LAB-50, competidor subastas-v1).
+SUBASTAS = RAIZ / "salidas" / "subastas_proximas.jsonl"
 SALIDA = RAIZ / "salidas" / "liga_direccion.json"
 RESUMEN = RAIZ / "coordinacion" / "Liga_direccion.md"
 FRANJAS = (1, 5, 9, 13, 17)  # decisiones al cierre de las velas de 10:00, 11:00, 12:00, 13:00 y 14:00 (NY)
@@ -149,7 +151,8 @@ COMPETIDORES: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
     "rincones-v1 (LAB-43)": rincones_v1}
 
 
-def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = None) -> dict:
+def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = None,
+         subastas: list[dict] | None = None) -> dict:
     t = tabla(diario)
     if not t.empty:
         # Cierre de la vela de 9:30 del mismo día (para rincones-v1); se calcula antes de quedarse con las franjas.
@@ -161,6 +164,8 @@ def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = N
     res = {n: calificar(t, f(t)) for n, f in COMPETIDORES.items()}
     from herramientas.noticias import noticias_v1
     res["noticias-v1 (LAB-47)"] = calificar(t, noticias_v1(t, rasgos or []))
+    from herramientas.subastas import subastas_v1
+    res["subastas-v1 (LAB-50)"] = calificar(t, subastas_v1(t, subastas or []))
     from herramientas import forzado
     pf = forzado.probabilidad(t, rasgos or [])
     res["forzado-v1 (LAB-48)"] = calificar(t, forzado.votos(pf)) | forzado.brier(t, pf)
@@ -176,7 +181,7 @@ def _leer(ruta) -> list[dict]:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    res = liga(_leer(DIARIO), _leer(APUESTAS) + _leer(APUESTAS_NUBE), _leer(RASGOS))
+    res = liga(_leer(DIARIO), _leer(APUESTAS) + _leer(APUESTAS_NUBE), _leer(RASGOS), _leer(SUBASTAS))
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 

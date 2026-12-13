@@ -302,3 +302,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Fechas de 8-K 2.02 (EDGAR) y cierres diarios ajustados de Alpaca de 60 empresas, 2016–2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB51.md`.
+
+### LAB-50b: Competidor congelado subastas-v1: TLT baja en las 5 sesiones previas a subastas largas ya anunciadas
+
+Usa Subastas anunciadas en fiscaldata.treasury.gov y diario intradía en vivo, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB50b.md`.
