@@ -24,6 +24,12 @@ Se usaron 128 trayectorias de 240 ventanas en cada escenario. Los seis escenario
 
 La versión permanece congelada con estos errores. Investigar en una propuesta posterior cómo suspender decisiones al detectar cambios de régimen o pérdidas asimétricas. Esa propuesta necesitará datos nuevos y controles propios. No escoger parámetros ni certificar una mejora con estas trayectorias.
 
+## Ensayo de integración con la liga
+
+Se reprodujeron las primeras 24 sesiones NYSE completas desde el 14 de diciembre con barras artificiales. Cada día alternó el signo del movimiento. Para la franja f de 0 a 25 se usó un cierre de 100 más o menos 0,1 × f, banda ±2 % y costo de 5 pb. El diario de ensayo guardó las primeras 18 filas con sus resultados calculados a ocho barras, igual que la estructura del productor. Se adelantó solo el reloj de prueba a 23 minutos después de cada cierre de decisión. El ensayo comprueba compatibilidad y persistencia. No reproduce la disponibilidad real del proveedor.
+
+En cada llamada se releyeron los archivos temporales desde disco. La liga reconoció 120 registros, 60 direcciones y 60 abstenciones. No encontró votos tardíos. Al día siguiente de la última sesión se habían calificado 120 ventanas y 72 cumplían los requisitos de aprendizaje. Repetir la última llamada no alteró un solo byte. No se enviaron estos votos de prueba a la rama compartida.
+
 ## Reproducción y uso
 
 ```powershell
