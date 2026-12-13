@@ -119,13 +119,40 @@ def calificar(t: pd.DataFrame, d: pd.Series) -> dict:
     return res
 
 
+RINCONES = RAIZ / "calibraciones" / "lab43_rincones.json"
+
+
+def rincones_v1(t: pd.DataFrame) -> pd.Series:
+    """LAB-43, tabla congelada: si (activo, franja, tercil del movimiento desde el cierre de la vela de 9:30) es un
+    rincón elegido, apuesta su dirección; si no, pasa. Solo usa velas cerradas a la hora de decidir."""
+    out = pd.Series(0.0, index=t.index)
+    if not RINCONES.exists() or "c0" not in t:
+        return out
+    tab = json.loads(RINCONES.read_text(encoding="utf-8"))
+    elegidos = {(r["activo"], int(r["franja"]), int(r["tercil"])): float(r["dir"]) for r in tab.get("rincones", [])}
+    if not elegidos:
+        return out
+    for k, (a, f, c, c0) in enumerate(zip(t.activo, t.franja, t.cierre, t.c0)):
+        corte = tab["cortes"].get(a, {}).get(str(int(f)))
+        if corte is None or c is None or c0 is None or not np.isfinite(c0) or not c0:
+            continue
+        m = c / c0 - 1
+        terc = 0 if m <= corte[0] else (1 if m <= corte[1] else 2)
+        out.iloc[k] = elegidos.get((a, int(f), terc), 0.0)
+    return out
+
+
 COMPETIDORES: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
-    "siempre sube (deriva)": deriva, "moneda (control)": moneda, "ruptura sigue (LAB-40)": ruptura_sigue}
+    "siempre sube (deriva)": deriva, "moneda (control)": moneda, "ruptura sigue (LAB-40)": ruptura_sigue,
+    "rincones-v1 (LAB-43)": rincones_v1}
 
 
 def liga(diario: list[dict], apuestas: list[dict]) -> dict:
     t = tabla(diario)
     if not t.empty:
+        # Cierre de la vela de 9:30 del mismo día (para rincones-v1); se calcula antes de quedarse con las franjas.
+        c0 = t.loc[t.franja == 0].set_index(["activo", "fecha"])["cierre"]
+        t["c0"] = [c0.get((a, f), np.nan) for a, f in zip(t.activo, t.fecha)]
         t = t.loc[t.franja.isin(FRANJAS) & (t.fecha >= ENTRADA)].reset_index(drop=True)
     if t.empty:
         return {}
