@@ -35,6 +35,21 @@ def proxima_diaria(ahora: datetime) -> datetime:
     return t
 
 
+def linea_liga() -> str:
+    """Una línea honesta sobre dirección: qué dice la liga en vivo (LAB-42) y si alguien ya es candidato."""
+    ruta = cp.RAIZ / "salidas" / "liga_direccion.json"
+    if not ruta.exists():
+        return ""
+    liga = json.loads(ruta.read_text(encoding="utf-8"))
+    cand = [n for n, r in liga.items() if r.get("candidato")]
+    otros = [(n, r) for n, r in liga.items() if r.get("apuestas") and not n.startswith("siempre sube")]
+    detalle = "; ".join(f"{n}: {r['acierto_%']:.0f} % de acierto en {r['apuestas']} apuestas, "
+                        f"{r['sobre_deriva_pb']:+.1f} pb sobre «siempre sube»" for n, r in otros)
+    estado = (f"candidato a revisión: {', '.join(cand)}" if cand else
+              "ninguna señal de dirección validada; no se apuesta a la dirección")
+    return f"\n**Dirección (liga en vivo, LAB-42):** {estado}." + (f" {detalle}." if detalle else "") + "\n"
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ahora = datetime.now(UTC)
@@ -63,7 +78,7 @@ def main() -> None:
         for x in nuevas:
             f.write(json.dumps({"hora_utc": ahora.isoformat(), "hora_lima": si.lima(ahora), "clave": x.clave(),
                                 **si.a_dict(x)}, ensure_ascii=False) + "\n")
-    texto = si.redactar(ahora, lineas, avisos, nuevas)
+    texto = si.redactar(ahora, lineas, avisos, nuevas) + linea_liga()
     SALIDA.write_text(texto, encoding="utf-8")
     print(texto)
 
