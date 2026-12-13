@@ -1,17 +1,56 @@
 {
-  "nota": "Conciencia del decisor integral (LAB-T8): solo señales que pasaron su prueba pre-registrada, con la ventaja medida por ventana de 2 h. Para sumar una señal nueva, agregarla aquí tras pasar su laboratorio. Ventajas medidas en 2016–2024: se encogen a la mitad (maldición del ganador, L8/L40).",
+  "nota": "Conciencia del decisor integral (LAB-T8): solo señales que pasaron su prueba pre-registrada, con la ventaja medida por ventana de 2 h. Para sumar una señal nueva, agregarla aquí tras pasar su laboratorio. Ventajas medidas en 2016–2024: se encogen a la mitad (maldición del ganador, L8/L40). Adenda 13-dic (LAB-T8, antes de la primera sesión de la liga): pb_2h se midió dentro de cada ventana de 2 h; la ventaja de la Fed y de las subastas está sobre todo en mantener la posición (incluida la noche), por eso cada señal guarda también su forma de posición (pb_posicion) para el libro integral tras la congelación.",
   "encogimiento": 0.5,
   "fraccion_kelly": 0.25,
   "veto_noticias": 2,
-  "freno": {"sesiones": 10, "min_sesiones": 5, "t": -2.0},
+  "freno": {
+    "sesiones": 10,
+    "min_sesiones": 5,
+    "t": -2.0
+  },
   "senales": [
-    {"id": "deriva", "lab": "base (todas las pruebas)", "activos": ["SPY", "QQQ", "IWM", "DIA"], "signo": 1, "pb_2h": 1.7,
-     "cuando": "siempre", "por_que": "media normal de los índices, +5,6 pb por día ≈ 1,7 pb por 2 h"},
-    {"id": "fomc_previa", "lab": "LAB-44 H2", "activos": ["SPY", "QQQ", "IWM", "DIA"], "signo": 1, "pb_2h": 7.8,
-     "cuando": "víspera desde las 14:00 y el día de la Fed en ventanas que terminan a más tardar a las 14:00",
-     "por_que": "+24,5 pb de 14:00 de la víspera a 13:45 del día (unas 25 velas) ≈ 7,8 pb por 2 h"},
-    {"id": "subastas_previa", "lab": "LAB-50 H1", "activos": ["TLT"], "signo": -1, "pb_2h": 1.4,
-     "cuando": "las 5 sesiones que terminan en una subasta larga ya anunciada",
-     "por_que": "−4,7 pb por día ≈ −1,4 pb por 2 h; no cubre el costo a 2 h: sirve como posición de varios días"}
+    {
+      "id": "deriva",
+      "lab": "base (todas las pruebas)",
+      "activos": [
+        "SPY",
+        "QQQ",
+        "IWM",
+        "DIA"
+      ],
+      "signo": 1,
+      "pb_2h": 0.6,
+      "cuando": "siempre",
+      "por_que": "LAB-T8: bruto medio de los índices en ventanas de 2 h de 10:00 a 14:00, 2016–2024 (neto −1,9 pb + costo ≈ 2,5 pb)"
+    },
+    {
+      "id": "fomc_previa",
+      "lab": "LAB-44 H2",
+      "activos": [
+        "SPY",
+        "QQQ",
+        "IWM",
+        "DIA"
+      ],
+      "signo": 1,
+      "pb_2h": 1.6,
+      "cuando": "víspera desde las 14:00 y el día de la Fed en ventanas que terminan a más tardar a las 14:00",
+      "por_que": "LAB-T8: bruto medio en las ventanas de 2 h de la víspera y del día (≈ 1,6 pb); los +24,5 pb de LAB-44 vienen sobre todo de mantener la posición de 14:00 de la víspera a 13:45 del día, noche incluida",
+      "pb_posicion": 24.5,
+      "posicion": "comprar a las 14:00 de la víspera y vender a las 13:45 del día de la Fed (un solo costo)"
+    },
+    {
+      "id": "subastas_previa",
+      "lab": "LAB-50 H1",
+      "activos": [
+        "TLT"
+      ],
+      "signo": -1,
+      "pb_2h": 1.4,
+      "cuando": "las 5 sesiones que terminan en una subasta larga ya anunciada",
+      "por_que": "−4,7 pb por día ≈ −1,4 pb por 2 h; no cubre el costo a 2 h: sirve como posición de varios días",
+      "pb_posicion": 23.5,
+      "posicion": "vender TLT al cierre 6 sesiones antes de la subasta y recomprar al cierre del día de la subasta (5 días × −4,7 pb, un solo costo)"
+    }
   ]
 }

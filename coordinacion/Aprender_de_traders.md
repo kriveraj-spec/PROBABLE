@@ -78,6 +78,8 @@ Conclusión para PROBABLE: los 40+ laboratorios fallidos son lo normal, no un er
 
 **Decisor integral (LAB-T8, `integral-v1`).** Junta todo lo que el proyecto ya sabe y decide con las reglas de los traders: suma las señales validadas (`calibraciones/senales_validadas.json`), apuesta solo si la ventaja supera el costo, se queda quieto en el resto, usa las noticias como veto, fija el tamaño con 1/4 de Kelly según el rango vigente y para una sesión tras una mala racha. Compite en la liga desde el 14-dic. Protocolo en [LAB_T8](../investigacion/LAB_T8.md).
 
+**Primer resultado (ensayo 2016–2024, [LAB_T8_resultados](../investigacion/LAB_T8_resultados.md)):** a 2 h el integral pierde ~1 pb por apuesta tras costos. La ventaja de la Fed solo existe si se mantiene la posición todo el evento, noche incluida, pagando el costo una vez (L45). Por eso en la liga se queda quieto y la forma rentable irá a un libro paper de posiciones de evento.
+
 
 Las reglas L37–L44 se agregaron a [lecciones del cerebro](contexto/lecciones.md), la memoria propia del agente. Las que cambian el vivo (Kelly fraccionado, freno por racha) esperan a mediados de enero, cuando termina la congelación.
 
