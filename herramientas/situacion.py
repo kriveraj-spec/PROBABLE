@@ -66,6 +66,9 @@ def main() -> None:
     p2 = intradia_vivo.vigentes(diario_2h, ahora)
     lineas, avisos = si.evaluar(ahora, posiciones, cp.leer_libros(), paper_intradia.leer(), p1, p2, pendientes,
                                 proxima_diaria(ahora), corrida, VIGILADOS)
+    aviso = paper_intradia.aviso_latidos(ahora.astimezone(paper_intradia.NY).date().isoformat())
+    if aviso:
+        avisos.append(aviso)
     previas: dict[str, str] = {}
     if ALERTAS.exists():
         for x in ALERTAS.read_text(encoding="utf-8").splitlines():
