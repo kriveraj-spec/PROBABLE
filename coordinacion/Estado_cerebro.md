@@ -242,3 +242,9 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 Usa Diario prospectivo de 15 minutos de LAB-42 y predicciones externas selladas de codex-v1, con frecuencia intradía a dos horas.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB42_Codex_v1.md`.
+
+### LAB-43: Rincones de dirección a 2 horas por activo, hora y movimiento del día; la tabla congelada compite en vivo en LAB-42 como rincones-v1
+
+Usa Barras SIP de 15 minutos de 16 activos, 2016–2024, con frecuencia intradía a dos horas.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB43.md`.

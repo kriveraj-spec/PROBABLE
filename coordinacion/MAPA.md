@@ -161,6 +161,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab4` · CMD `uv run python -m herramientas.lab4` · LAB-4 en el periodo de diseño (investigacion/LAB4.md).
 - MOD `herramientas.lab40` · CMD `uv run python -m herramientas.lab40` · LAB-40: cuando el precio rompe el rango de 2 horas, ¿revierte o sigue? (protocolo en investigacion/LAB40.md).
 - MOD `herramientas.lab41` · CMD `uv run python -m herramientas.lab41` · LAB-41: dirección a 2 horas solo cuando el modelo está muy seguro (protocolo en investigacion/LAB41.md).
+- MOD `herramientas.lab43` · CMD `uv run python -m herramientas.lab43` · LAB-43: rincones de dirección a 2 horas por activo, hora y movimiento del día (protocolo en investigacion/LAB43.md). Elige y congela la tabla de `rincones-v1` p…
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
@@ -234,3 +235,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-35` [calibracion] Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones) · p 0.805, no pasa · decisión descartar · `investigacion/LAB35_resultados.md`
 - HIP `LAB-36` [volatilidad] Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo · p 0.183, no pasa · decisión descartar · `investigacion/LAB36_resultados.md`
 - HIP `LAB-42-CODEX-v1` [dirección prospectiva] Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42 · sin resultado · decisión seguir investigando · `investigacion/LAB42_Codex_v1.md`
+- HIP `LAB-43` [dirección prospectiva] Rincones de dirección a 2 horas por activo, hora y movimiento del día; la tabla congelada compite en vivo en LAB-42 como rincones-v1 · sin resultado · decisión seguir investigando · `investigacion/LAB43.md`

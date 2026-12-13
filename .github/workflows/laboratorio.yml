@@ -1,0 +1,45 @@
+# Laboratorio en la nube: corre un estudio pre-registrado con barras SIP descargadas en el momento (no se versionan:
+# licencia de datos). Solo sube los resultados agregados a una rama `laboratorio-<lab>` para revisarlos en un PR.
+# Nunca descarga 2025+ (periodo sellado): `descargar_barras` sin --prueba-final termina el 31-dic-2024.
+name: Laboratorio
+
+on:
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: "Estudio a correr"
+        type: choice
+        options: [lab43]
+
+permissions:
+  contents: write
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch)
+        run: uv sync --locked --no-install-package torch
+      - name: Barras SIP 2016–2024
+        run: |
+          uv run --locked --no-sync python -m herramientas.descargar_barras --feeds sip --simbolos \
+            SPY QQQ IWM DIA XLE XLF XLK XLV TLT GLD CPER FCX SCCO NVDA AAPL MSFT
+      - name: Estudio
+        run: uv run --locked --no-sync python -m herramientas.${{ inputs.lab }} datos
+      - name: Subir resultados agregados
+        run: |
+          git config user.name probable-laboratorio
+          git config user.email probable-laboratorio@users.noreply.github.com
+          git checkout -b "laboratorio-${{ inputs.lab }}"
+          git add investigacion/ calibraciones/
+          git commit -qm "Resultados de ${{ inputs.lab }} (corrida ${{ github.run_id }})"
+          git push -f origin "laboratorio-${{ inputs.lab }}"
