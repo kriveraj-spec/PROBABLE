@@ -123,11 +123,67 @@ def evaluar(ahora: datetime, posiciones: dict[str, dict], libros: dict, ops_hora
     return lineas, avisos
 
 
+def _pct(x: float) -> str:
+    return f"{100 * x:.0f} %"
+
+
+UMBRAL_PESO = 0.02  # cambios de peso menores (2 puntos del capital del libro) se tratan como «mantener»
+
+
+def del_agente(libro: dict | None, pronos_5d: dict[str, dict], pronos_1d: dict[str, dict], precios: dict[str, float],
+               avisos: list[str], proxima_diaria: datetime, actuales: dict[str, float] | None = None) -> list[Linea]:
+    """Qué haría el agente, activo por activo: solo el libro «agente» (los demás libros son experimentos y
+    controles al azar, no recomendaciones). Compara lo que tenía antes de la última decisión con lo de ahora
+    y explica con su pronóstico a 5 días (tamaño, confianza, razones). Todo en simulación."""
+    if not libro:
+        return []
+    ahora_q, antes_q = libro.get("acciones", {}), libro.get("previas", libro.get("acciones", {}))
+    def peso(q: dict) -> dict[str, float]:
+        v = libro.get("efectivo", 0.0) + sum(x * precios.get(a, 0.0) for a, x in q.items())
+        return {a: x * precios.get(a, 0.0) / v for a, x in q.items()} if v > 0 else {}
+    w1, w0 = peso(ahora_q), peso(antes_q)
+    bloqueo = next((a for a in avisos if "bloqueadas" in a or "no cuadra" in a), None)
+    rev = f"{lima(proxima_diaria)} (rutina diaria)"
+    lineas = []
+    for s in sorted(set(w1) | set(w0) | set(pronos_5d)):
+        a, b = w0.get(s, 0.0), w1.get(s, 0.0)
+        p5, p1 = pronos_5d.get(s, {}), pronos_1d.get(s)
+        dec = p5.get("decision", {})
+        # Se muestra el riesgo (lo validado en vivo), no la «probabilidad de subir», que es casi toda deriva histórica.
+        por = [f"5 % peor a 5 días: {100 * p5['p05']:+.1f} %"] if p5.get("p05") is not None else []
+        if dec.get("confianza"):
+            por.append(f"confianza {dec['confianza']}")
+        por += dec.get("razones", [])[:1]
+        motivo = "; ".join(por) or "sin pronóstico a 5 días"
+        if b < 1e-6 and a < 1e-6:
+            estado, accion = "ESPERA", "no entrar"
+        elif a < 1e-6:
+            estado, accion = "ENTRADA", f"comprar hasta {_pct(b)} del capital"
+        elif b < 1e-6:
+            estado, accion = "SALIDA", f"vender todo (tenía {_pct(a)})"
+        elif b - a > UMBRAL_PESO:
+            estado, accion = "ENTRADA", f"aumentar de {_pct(a)} a {_pct(b)} del capital"
+        elif a - b > UMBRAL_PESO:
+            estado, accion = "REDUCCIÓN", f"reducir de {_pct(a)} a {_pct(b)} del capital"
+        else:
+            estado, accion = "MANTENIMIENTO", f"mantener {_pct(b)} del capital"
+        if estado == "ENTRADA" and bloqueo:
+            estado, accion, motivo = "ESPERA", "no entrar hasta que se resuelva el aviso de datos", f"{bloqueo} ({motivo})"
+        ref = precios.get(s)
+        nivel = _nivel(ref, p1["p05"]) if p1 and ref else None
+        precio = (actuales or {}).get(s)
+        inval = f"bajo {nivel:.2f} (escenario malo a 1 día)" if nivel and b > 1e-6 else "—"
+        lineas.append(Linea(s, estado, motivo, accion, inval, rev, "agente", bool(nivel and precio and precio < nivel and b > 1e-6)))
+    return lineas
+
+
 def nuevas(lineas: list[Linea], previas: dict[str, str]) -> list[Linea]:
     """Solo lo que cambió respecto del último estado avisado de cada activo (evita alertas repetidas).
-    `previas`: {«origen|activo»: última clave}. De la vigilancia solo alerta una ENTRADA."""
+    `previas`: {«origen|activo»: última clave}. De la vigilancia solo alerta una ENTRADA. De la suma de libros
+    (que incluye controles al azar) solo alerta una invalidación rota o un descuadre, no las órdenes de rutina."""
     return [x for x in lineas if previas.get(f"{x.origen}|{x.activo}") != x.clave()
-            and (x.origen != "vigilancia" or x.estado == "ENTRADA")]
+            and (x.origen != "vigilancia" or x.estado == "ENTRADA")
+            and (x.origen != "libros" or x.rota or "conciliación" in x.accion)]
 
 
 def redactar(ahora: datetime, lineas: list[Linea], avisos: list[str], alertas: list[Linea]) -> str:
@@ -135,7 +191,8 @@ def redactar(ahora: datetime, lineas: list[Linea], avisos: list[str], alertas: l
         return ["| activo | estado | motivo | acción | invalidación | próxima revisión (Lima) |", "|---|---|---|---|---|---|",
                 *[f"| {x.activo} | {x.estado}{' ⚠' if x.rota else ''} | {x.motivo} | {x.accion} | {x.invalidacion} | {x.proxima_revision} |"
                   for x in filas]]
-    pos = [x for x in lineas if x.origen != "vigilancia"]
+    ag = [x for x in lineas if x.origen == "agente"]
+    pos = [x for x in lineas if x.origen in ("horas", "libros")]
     vig = [x for x in lineas if x.origen == "vigilancia"]
     return "\n".join([
         f"# Situación a las {lima(ahora)} de Lima (simulación)", "",
@@ -143,7 +200,14 @@ def redactar(ahora: datetime, lineas: list[Linea], avisos: list[str], alertas: l
          "y una decisión no confirma una ejecución. ⚠ = el precio ya rompió la invalidación."), "",
         "## Datos", "", *([f"- {a}" for a in avisos] or ["- Sin problemas detectados."]), "",
         "## Alertas nuevas", "", *([f"- {x.activo}: {x.estado} · {x.motivo} · {x.accion}" for x in alertas] or ["- Ninguna."]), "",
-        "## Posiciones abiertas (primero)", "", *(tabla(pos) if pos else ["Sin posiciones."]), "",
+        *(["## Qué haría el agente (a días, simulación)", "",
+            ("Solo el libro «agente» (pronóstico a 5 días con su tamaño por riesgo). Compara lo que tenía antes de su "
+             "última decisión con lo de ahora. No hay ventaja de dirección demostrada: es un tamaño por riesgo, no una apuesta."),
+            "", *tabla(ag), ""] if ag else []),
+        "## Posiciones abiertas de la cuenta paper", "",
+        ("Suma de todos los libros, incluidos los experimentos y los controles al azar: muestra órdenes y conciliación, "
+         "**no** recomendaciones."), "",
+        *(tabla(pos) if pos else ["Sin posiciones."]), "",
         "## Vigilancia", "", *tabla(vig), ""])
 
 

@@ -58,7 +58,7 @@ def test_datos_vencidos_bloquean():
 def test_alertas_solo_si_cambia():
     lineas, _ = evaluar({"SPY": {"cantidad": 3.0, "precio": 700.0}, "XLK": {"cantidad": 3.0, "precio": 300.0}})
     primeras = si.nuevas(lineas, {})
-    assert {x.activo for x in primeras} == {"SPY", "XLK", "QQQ"}  # de la vigilancia solo alerta una entrada
+    assert {x.activo for x in primeras} == {"QQQ"}  # vigilancia: solo entradas; libros: solo riesgo o descuadre
     previas = {f"{x.origen}|{x.activo}": x.clave() for x in primeras}
     assert si.nuevas(lineas, previas) == []
     rotas, _ = evaluar({"SPY": {"cantidad": 3.0, "precio": 600.0}, "XLK": {"cantidad": 3.0, "precio": 300.0}})
@@ -72,3 +72,23 @@ def test_invalidacion_sobre_el_ultimo_cierre():
     lineas, _ = evaluar({"SPY": {"cantidad": 3.0, "precio": 645.0, "cierre_previo": 650.0}})
     spy = next(x for x in lineas if x.activo == "SPY")
     assert "637.00" in spy.invalidacion and spy.estado == "MANTENIMIENTO" and not spy.rota
+
+
+def test_del_agente_explica_el_cambio_y_no_mezcla_controles():
+    libro = {"efectivo": 0.0, "acciones": {"SPY": 6.0, "QQQ": 4.0}, "previas": {"SPY": 6.0, "XLK": 10.0}}
+    p5 = {"SPY": {"p_sube": 0.55, "p05": -0.031, "decision": {"confianza": "baja", "razones": ["solo 1 pronósticos calificados"]}},
+          "QQQ": {"p_sube": 0.52}, "IWM": {"p_sube": 0.5}}
+    precios = {"SPY": 500.0, "QQQ": 500.0, "XLK": 200.0}
+    lineas = si.del_agente(libro, p5, {"SPY": {"p05": -0.02}}, precios, [], DIARIA, {"SPY": 480.0})
+    por = {x.activo: x for x in lineas}
+    assert por["QQQ"].estado == "ENTRADA" and "40 %" in por["QQQ"].accion
+    assert por["XLK"].estado == "SALIDA" and por["IWM"].estado == "ESPERA"
+    assert por["SPY"].estado == "MANTENIMIENTO" and "confianza baja" in por["SPY"].motivo and "-3.1 %" in por["SPY"].motivo
+    assert por["SPY"].rota and "490.00" in por["SPY"].invalidacion  # 480 < 500 × 0,98
+    bloq = si.del_agente(libro, p5, {}, precios, ["Pronóstico a 1 día vencido: entradas bloqueadas."], DIARIA)
+    assert next(x for x in bloq if x.activo == "QQQ").estado == "ESPERA"
+    # las órdenes agregadas de los libros (con controles al azar) no generan alertas; las del agente sí
+    assert all(x.origen == "agente" for x in si.nuevas(lineas + evaluar({"SPY": {"cantidad": 3.0, "precio": 700.0}}, pendientes={"XLK"})[0], {})
+               if x.origen != "vigilancia")
+    texto = si.redactar(AHORA, lineas, [], [])
+    assert texto.index("Qué haría el agente") < texto.index("Posiciones abiertas") and "no** recomendaciones" in texto

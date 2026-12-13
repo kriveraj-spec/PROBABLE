@@ -178,6 +178,8 @@ def rebalancear(libros: dict, objetivos: dict[str, dict[str, float]], precios: p
         for a in set(lb["acciones"]) | set(nuevo):
             dq = nuevo.get(a, 0) - lb["acciones"].get(a, 0)
             lb["efectivo"] -= dq * float(precios[a]) + abs(dq) * float(precios[a]) * COSTO
+        if not (lb["historia"] and lb["historia"][-1][0] == hoy):  # lo que tenía antes de decidir hoy (para explicar el cambio)
+            lb["previas"] = dict(lb["acciones"])
         lb["acciones"] = {a: q for a, q in nuevo.items() if q}
         punto = [hoy, round(valor(lb, precios), 2)]
         if lb["historia"] and lb["historia"][-1][0] == hoy:
