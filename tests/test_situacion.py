@@ -92,3 +92,9 @@ def test_del_agente_explica_el_cambio_y_no_mezcla_controles():
                if x.origen != "vigilancia")
     texto = si.redactar(AHORA, lineas, [], [])
     assert texto.index("Qué haría el agente") < texto.index("Posiciones abiertas") and "no** recomendaciones" in texto
+
+
+def test_pronostico_bloqueado_por_huecos_dice_esperar():
+    lineas, _ = si.evaluar(AHORA, {}, {}, [], P1, {}, set(), DIARIA, CORRIDA, ["IWM"], {"IWM"})
+    iwm = lineas[0]
+    assert iwm.estado == "ESPERA" and "bloqueado" in iwm.motivo

@@ -45,7 +45,8 @@ def _nivel(precio_ref: float, p05: float) -> float:
 
 def evaluar(ahora: datetime, posiciones: dict[str, dict], libros: dict, ops_horas: list[dict],
             pronos_1d: dict[str, dict], pronos_2h: dict[str, dict], pendientes: set[str],
-            proxima_diaria: datetime, proxima_corrida: datetime, vigilados: list[str]) -> tuple[list[Linea], list[str]]:
+            proxima_diaria: datetime, proxima_corrida: datetime, vigilados: list[str],
+            bloqueados: frozenset[str] | set[str] = frozenset()) -> tuple[list[Linea], list[str]]:
     """Devuelve (líneas, avisos). `posiciones`: {símbolo: {cantidad, precio}} de la cuenta paper.
     `pendientes`: símbolos con órdenes propias aún sin ejecutar."""
     avisos: list[str] = []
@@ -112,7 +113,10 @@ def evaluar(ahora: datetime, posiciones: dict[str, dict], libros: dict, ops_hora
         if s in con_posicion:
             continue
         p2 = pronos_2h.get(s)
-        if p2 is None:
+        if p2 is None and s in bloqueados:
+            lineas.append(Linea(s, "ESPERA", "faltan velas recientes: el pronóstico a 2 h quedó bloqueado",
+                                "no entrar hasta que los datos vuelvan a estar completos", "—", lima(proxima_corrida), "vigilancia"))
+        elif p2 is None:
             lineas.append(Linea(s, "BÚSQUEDA", "sin pronóstico a 2 h todavía", "esperar datos", "—", lima(proxima_corrida), "vigilancia"))
         elif p2.get("entrar") and not bloqueo:
             lineas.append(Linea(s, "ENTRADA", p2.get("porque", ""), "candidata (las estrategias de horas deciden)",
