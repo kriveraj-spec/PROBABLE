@@ -26,6 +26,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `probable.aprendizaje_tres_resultados` · Aprendizaje incremental de los resultados netos de largo, corto y efectivo.
 - MOD `probable.auditoria_lab1` · A1. Auditoría retrospectiva del catálogo congelado, sin elegir ganadores.
 - MOD `probable.bitacora` · Bitácora de decisiones: qué decidió el agente, con qué confianza, y qué pasó después. Cada pronóstico diario ya guarda el tamaño decidido, el freno, la escala a…
+- MOD `probable.calendario` · Calendario de eventos macro con hora conocida (sin datos de mercado). FOMC: segundo día de cada reunión programada 2016–2024; el comunicado sale a las 14:00 de …
 - MOD `probable.cerebro` · CMD `uv run python -m probable.cerebro` · Cerebro de PROBABLE, componentes C1 y C2 (coordinacion/Plan_maestro.md). C1, registro de hipótesis y evidencia: cada hipótesis avanza por fases en orden (prereg…
 - MOD `probable.comparador` · Comparación descriptiva de dos carteras simuladas con el mismo capital inicial.
 - MOD `probable.confianza` · Cuánta confianza merece cada pronóstico, y por qué (reglas fijas, sin ajustar a datos). Combina lo que se sabe de la validación histórica de cada mercado con su…
@@ -162,6 +163,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab40` · CMD `uv run python -m herramientas.lab40` · LAB-40: cuando el precio rompe el rango de 2 horas, ¿revierte o sigue? (protocolo en investigacion/LAB40.md).
 - MOD `herramientas.lab41` · CMD `uv run python -m herramientas.lab41` · LAB-41: dirección a 2 horas solo cuando el modelo está muy seguro (protocolo en investigacion/LAB41.md).
 - MOD `herramientas.lab43` · CMD `uv run python -m herramientas.lab43` · LAB-43: rincones de dirección a 2 horas por activo, hora y movimiento del día (protocolo en investigacion/LAB43.md). Elige y congela la tabla de `rincones-v1` p…
+- MOD `herramientas.lab44` · CMD `uv run python -m herramientas.lab44` · LAB-44: días de la Reserva Federal (FOMC) — rango a 2 horas y deriva previa al anuncio (protocolo en investigacion/LAB44.md).
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
@@ -191,6 +193,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.simular_alertas` · CMD `uv run python -m herramientas.simular_alertas` · Reproduce alertas horarias de riesgo con un parquet de descargar_barras.
 - MOD `herramientas.situacion` · CMD `uv run python -m herramientas.situacion` · Escribe la situación del momento (qué hacer, activo por activo) en coordinacion/Situacion.md y agrega las alertas nuevas a salidas/alertas.jsonl. Solo lee la cu…
 - MOD `herramientas.valor_esperado_2h` · Evalúa en el laboratorio el tamaño de los movimientos aprendidos por clase.
+- MOD `herramientas.verificar_fomc` · CMD `uv run python -m herramientas.verificar_fomc` · Comprueba cada fecha de `probable.calendario.FOMC` contra las páginas de la Reserva Federal. Escribe las confirmadas en salidas/fomc_verificadas.json.
 - MOD `herramientas.vigilar_lab14` · CMD `uv run python -m herramientas.vigilar_lab14` · Vigilancia en vivo (simulada) de LAB-14: mercado de EE. UU. + tendencia lenta, con ETF como sustitutos de los 65 mercados.
 - MOD `herramientas.vigilar_reportes` · CMD `uv run python -m herramientas.vigilar_reportes` · LAB-28: vigila en vivo la regla de LAB-27 con reportes publicados desde el inicio de la vigilancia. Guarda los eventos en salidas/reportes_vivo.jsonl (sin versi…
 - MOD `herramientas.vigilar_tom` · CMD `uv run python -m herramientas.vigilar_tom` · Vigilancia en vivo (simulada) del cambio de mes TOM_-4_+3 en 8 ETF de acciones.
@@ -236,3 +239,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-36` [volatilidad] Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo · p 0.183, no pasa · decisión descartar · `investigacion/LAB36_resultados.md`
 - HIP `LAB-42-CODEX-v1` [dirección prospectiva] Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42 · sin resultado · decisión seguir investigando · `investigacion/LAB42_Codex_v1.md`
 - HIP `LAB-43` [dirección prospectiva] Rincones de dirección a 2 horas por activo, hora y movimiento del día; la tabla congelada compite en vivo en LAB-42 como rincones-v1 · sin resultado · decisión seguir investigando · `investigacion/LAB43.md`
+- HIP `LAB-44` [eventos] Días FOMC: ensanchar el rango de 2 horas que cruza el anuncio de las 14:00 (H1) y deriva previa al anuncio (H2) · sin resultado · decisión seguir investigando · `investigacion/LAB44.md`

@@ -248,3 +248,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras SIP de 15 minutos de 16 activos, 2016–2024, con frecuencia intradía a dos horas.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB43.md`.
+
+### LAB-44: Días FOMC: ensanchar el rango de 2 horas que cruza el anuncio de las 14:00 (H1) y deriva previa al anuncio (H2)
+
+Usa Calendario de la Reserva Federal verificado y barras SIP de 15 minutos de 16 activos, 2016–2024, con frecuencia intradía a dos horas y 24 horas.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB44.md`.
