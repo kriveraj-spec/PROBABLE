@@ -71,3 +71,43 @@ def test_labt2_feriados_no_adelantan_la_entrada():
 def test_labt2_unidades():
     assert labt2.a_millones(pd.Series([2500.0])).iloc[0] == 2_500_000
     assert labt2.a_millones(pd.Series([7_000_000.0])).iloc[0] == 7_000_000
+
+
+def _fila(inicio: str, activo="SPY", r=0.001, ancho=0.004) -> dict:
+    return {"inicio": inicio, "activo": activo, "p05": -ancho, "p95": ancho, "costo": 0.00025, "resultado": {"r": r}}
+
+
+def test_integral_apuesta_solo_con_ventaja_validada_y_se_queda_quieto_lo_demas():
+    from herramientas import integral
+    # 2024-01-31 fue día de la Fed: a las 10:00 apuesta sube; el día anterior a las 10:00 se queda quieto.
+    d = [_fila("2024-01-31 09:45:00-05:00"), _fila("2024-01-30 09:45:00-05:00"), _fila("2024-01-30 13:45:00-05:00"),
+         _fila("2024-01-31 12:45:00-05:00")]
+    t = L.tabla(d)
+    x = integral.decidir(t, integral.activas(t, {date(2024, 1, 31)}), pd.Series(0.0, index=t.index))
+    por = dict(zip(t.inicio.astype(str), x.dir))
+    assert por["2024-01-31 09:45:00-05:00"] == 1.0          # día de la Fed, antes del anuncio
+    assert por["2024-01-30 09:45:00-05:00"] == 0.0          # día normal: la deriva no cubre el costo
+    assert por["2024-01-30 13:45:00-05:00"] == 1.0          # víspera desde las 14:00
+    assert por["2024-01-31 12:45:00-05:00"] == 0.0          # la ventana cruzaría el anuncio de las 14:00
+    assert (x.tamano[x.dir != 0] > 0).all() and (x.tamano <= 1).all()
+
+
+def test_integral_noticias_vetan_y_subastas_no_cubren_costo_a_2h():
+    from herramientas import integral
+    d = [_fila("2024-01-31 09:45:00-05:00"), _fila("2024-01-31 09:45:00-05:00", activo="TLT")]
+    t = L.tabla(d)
+    sub = pd.Series([0.0, -1.0], index=t.index) if t.activo.iloc[1] == "TLT" else pd.Series([-1.0, 0.0], index=t.index)
+    act = integral.activas(t, {date(2024, 1, 31)}, sub)
+    x = integral.decidir(t, act, pd.Series(-3.0, index=t.index))
+    assert (x.dir == 0).all()
+    assert set(x.razon) == {"noticias fuertes en contra: paso", "ventaja no cubre el costo: paso"}
+
+
+def test_integral_freno_tras_racha_de_perdidas():
+    from herramientas import integral
+    fechas = [str(f.date()) for f in pd.bdate_range("2024-03-04", periods=8)]
+    d = [_fila(f"{f} 09:45:00-05:00", r=-0.003 - 0.0001 * k) for k, f in enumerate(fechas)]
+    t = L.tabla(d)
+    x = integral.decidir(t, integral.activas(t, {pd.Timestamp(f).date() for f in fechas}), pd.Series(0.0, index=t.index))
+    assert (x.dir.iloc[:5] == 1).all()
+    assert x.razon.iloc[5:].str.startswith("freno").all()

@@ -1,0 +1,17 @@
+{
+  "nota": "Conciencia del decisor integral (LAB-T8): solo señales que pasaron su prueba pre-registrada, con la ventaja medida por ventana de 2 h. Para sumar una señal nueva, agregarla aquí tras pasar su laboratorio. Ventajas medidas en 2016–2024: se encogen a la mitad (maldición del ganador, L8/L40).",
+  "encogimiento": 0.5,
+  "fraccion_kelly": 0.25,
+  "veto_noticias": 2,
+  "freno": {"sesiones": 10, "min_sesiones": 5, "t": -2.0},
+  "senales": [
+    {"id": "deriva", "lab": "base (todas las pruebas)", "activos": ["SPY", "QQQ", "IWM", "DIA"], "signo": 1, "pb_2h": 1.7,
+     "cuando": "siempre", "por_que": "media normal de los índices, +5,6 pb por día ≈ 1,7 pb por 2 h"},
+    {"id": "fomc_previa", "lab": "LAB-44 H2", "activos": ["SPY", "QQQ", "IWM", "DIA"], "signo": 1, "pb_2h": 7.8,
+     "cuando": "víspera desde las 14:00 y el día de la Fed en ventanas que terminan a más tardar a las 14:00",
+     "por_que": "+24,5 pb de 14:00 de la víspera a 13:45 del día (unas 25 velas) ≈ 7,8 pb por 2 h"},
+    {"id": "subastas_previa", "lab": "LAB-50 H1", "activos": ["TLT"], "signo": -1, "pb_2h": 1.4,
+     "cuando": "las 5 sesiones que terminan en una subasta larga ya anunciada",
+     "por_que": "−4,7 pb por día ≈ −1,4 pb por 2 h; no cubre el costo a 2 h: sirve como posición de varios días"}
+  ]
+}
