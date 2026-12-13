@@ -12,6 +12,7 @@ from datetime import UTC, datetime, timedelta
 from herramientas import cuenta_paper as cp
 from herramientas import intradia_vivo, paper_intradia
 from herramientas import pronostico_diario as pdx
+from probable import calendario
 from probable import situacion as si
 
 SALIDA = cp.RAIZ / "coordinacion" / "Situacion.md"
@@ -78,6 +79,9 @@ def main() -> None:
     aviso = paper_intradia.aviso_latidos(ahora.astimezone(paper_intradia.NY).date().isoformat())
     if aviso:
         avisos.append(aviso)
+    fed = calendario.aviso_fomc(ahora)
+    if fed:
+        avisos.append(fed)
     previas: dict[str, str] = {}
     if ALERTAS.exists():
         for x in ALERTAS.read_text(encoding="utf-8").splitlines():

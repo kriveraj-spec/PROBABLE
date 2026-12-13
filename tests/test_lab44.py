@@ -59,3 +59,20 @@ def test_sin_verificacion_no_hay_fechas(tmp_path, monkeypatch):
 def test_calendario_sin_reuniones_extraordinarias_y_en_dias_habiles():
     assert date(2020, 3, 15) not in calendario.FOMC and date(2020, 3, 3) not in calendario.FOMC
     assert all(d.weekday() < 5 for d in calendario.FOMC) and len(set(calendario.FOMC)) == len(calendario.FOMC) == 71
+
+
+def test_lee_reuniones_del_calendario_vigente_de_la_fed():
+    t = ("2027 FOMC Meetings January 26-27 Minutes: Released February 17, 2027 March 16-17* April 27-28 June 15-16* "
+         "July 27-28 September 21-22* Oct/Nov 2-3 December 14-15* 2026 FOMC Meetings")
+    r = verificar_fomc.reuniones(verificar_fomc._bloque(t, 2027), 2027)
+    assert date(2027, 1, 27) in r and date(2027, 2, 17) not in r and date(2027, 11, 3) in r and len(r) == 8
+
+
+def test_aviso_fomc_el_dia_y_la_vispera():
+    from datetime import UTC, datetime
+    fechas = [date(2027, 1, 27)]
+    assert "Hoy anuncia" in calendario.aviso_fomc(datetime(2027, 1, 27, 15, tzinfo=UTC), fechas)
+    assert "Mañana anuncia" in calendario.aviso_fomc(datetime(2027, 1, 26, 15, tzinfo=UTC), fechas)
+    assert calendario.aviso_fomc(datetime(2027, 1, 20, 15, tzinfo=UTC), fechas) is None
+    assert "vencido" in calendario.aviso_fomc(datetime(2027, 2, 20, 15, tzinfo=UTC), fechas)
+    assert calendario.aviso_fomc(datetime(2027, 1, 27, 15, tzinfo=UTC), []) is None
