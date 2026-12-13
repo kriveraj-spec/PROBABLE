@@ -161,17 +161,25 @@ def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = N
         t = t.loc[t.franja.isin(FRANJAS) & (t.fecha >= ENTRADA)].reset_index(drop=True)
     if t.empty:
         return {}
-    res = {n: calificar(t, f(t)) for n, f in COMPETIDORES.items()}
+    votos = {n: f(t) for n, f in COMPETIDORES.items()}
     from herramientas.noticias import noticias_v1
-    res["noticias-v1 (LAB-47)"] = calificar(t, noticias_v1(t, rasgos or []))
+    votos["noticias-v1 (LAB-47)"] = noticias_v1(t, rasgos or [])
     from herramientas.subastas import subastas_v1
-    res["subastas-v1 (LAB-50)"] = calificar(t, subastas_v1(t, subastas or []))
+    votos["subastas-v1 (LAB-50)"] = subastas_v1(t, subastas or [])
     from herramientas import forzado
     pf = forzado.probabilidad(t, rasgos or [])
-    res["forzado-v1 (LAB-48)"] = calificar(t, forzado.votos(pf)) | forzado.brier(t, pf)
+    votos["forzado-v1 (LAB-48)"] = forzado.votos(pf)
+    extra: dict[str, dict] = {"forzado-v1 (LAB-48)": forzado.brier(t, pf)}
     for autor in sorted({x.get("autor") for x in apuestas if x.get("autor")}):
         d, tardias = externas(t, apuestas, autor)
-        res[f"{autor} (en vivo)"] = calificar(t, d) | {"tardias": tardias}
+        votos[f"{autor} (en vivo)"] = d
+        extra[f"{autor} (en vivo)"] = {"tardias": tardias}
+    # LAB-T1: copia al competidor con mejor neto de las 20 sesiones previas (solo si es claramente positivo).
+    from herramientas import mano_caliente
+    mc, copiado = mano_caliente.votos(t, votos)
+    votos["mano-caliente-v1 (LAB-T1)"] = mc
+    extra["mano-caliente-v1 (LAB-T1)"] = {"copio": copiado}
+    res = {n: calificar(t, d) | extra.get(n, {}) for n, d in votos.items()}
     return res
 
 
