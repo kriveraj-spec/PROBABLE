@@ -1,0 +1,97 @@
+import json
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from herramientas import cerebro_direccion as cli
+from probable import direccion, intradia
+
+
+def hora(h):
+    return pd.Timestamp("2026-12-14 " + h, tz=intradia.ZONA)
+
+
+def entradas(tmp_path):
+    barra = {"activo": "SPY", "p05": -0.01, "p95": 0.01}
+    velas = [barra | {"inicio": hora(t).isoformat(), "cierre": 100 + i}
+             for i, t in enumerate(["09:30", "09:45"])]
+    ruta = tmp_path / "diario.jsonl"
+    ruta.write_text("".join(json.dumps(x) + "\n" for x in velas), encoding="utf-8")
+    return ruta, tmp_path / "votos.jsonl"
+
+
+def test_abstenciones_persistentes_reinicio_y_otro_autor(tmp_path, monkeypatch):
+    entrada, votos = entradas(tmp_path)
+    original = entrada.read_bytes()
+    monkeypatch.setattr(cli, "_ahora", lambda: hora("10:22"))
+    assert cli.ejecutar(entrada, votos)["propuestas"][0]["dir"] == 0
+    assert not votos.exists()
+    ajeno = json.dumps({"autor": "claude", "activo": "SPY", "inicio": str(hora("09:45")),
+                        "hecho_en": str(hora("10:21")), "dir": -1})
+    votos.write_text(ajeno, encoding="utf-8")
+    assert cli.ejecutar(entrada, votos, True)["registradas"] == 1
+    guardado = votos.read_bytes()
+    assert guardado.startswith(ajeno.encode() + b"\n")
+    segunda = cli.ejecutar(entrada, votos, True)
+    assert segunda["registradas"] == 0 and segunda["propuestas"] == []
+    assert segunda["historial"]["SPY"]["sin_calificar"] == 1
+    assert guardado == votos.read_bytes() and original == entrada.read_bytes()
+    assert not list(tmp_path.glob("*.lock"))
+
+
+def test_no_retrofecha_si_vence_durante_el_calculo(tmp_path, monkeypatch):
+    entrada, votos = entradas(tmp_path)
+    reloj = iter([hora("10:29"), hora("10:31")])
+    monkeypatch.setattr(cli, "_ahora", lambda: next(reloj))
+    with pytest.raises(ValueError, match="plazo"):
+        cli.ejecutar(entrada, votos, True)
+    assert not votos.exists() and not list(tmp_path.glob("*.lock"))
+
+
+def test_no_toca_destinos_ajenos_ni_concurrentes(tmp_path):
+    entrada, votos = entradas(tmp_path)
+    with pytest.raises(ValueError, match="entrada"):
+        cli.ejecutar(entrada, entrada, True)
+    votos.write_bytes(b'{"otro": 1}')
+    with pytest.raises(ValueError, match="archivo"):
+        cli.ejecutar(entrada, votos, True)
+    lock = Path(str(votos) + ".lock")
+    lock.touch()
+    with pytest.raises(FileExistsError):
+        cli.ejecutar(entrada, votos, True)
+    assert lock.exists() and votos.read_bytes() == b'{"otro": 1}'
+
+
+def test_autocritica_puntua_todo_y_advierte_si_acertar_no_alcanza():
+    p = direccion.Modelo().predecir(1, 0.5, 0.001)
+    filas = [{"prediccion": p | {"dir": 1}, "retorno": r, "aprende": False}
+             for r in [0.002, 0.002, 0.002, -0.02]]
+    filas.append({"prediccion": p, "retorno": 0.02, "aprende": True})
+    filas.append({"prediccion": p, "retorno": None, "aprende": False})
+    e = cli.evaluar(filas, dos_horas=True)
+    assert e["acierto_votos"] == 0.75 and e["cobertura"] == 0.8
+    assert e["evaluadas"] == 5 and e["aprendidas"] == 1
+    assert e["brier"]["p_sube"] == 0.25 and len(e["controles_no_superados"]) == 3
+    c = e["contraste_descriptivo"]
+    assert c["neto_pb"] == pytest.approx(-45)
+    assert c["peor_voto_neto_pb"] == pytest.approx(-210)
+    assert c["sobre_deriva_pb"] == 0 and "mayoría" in c["avisos"][0]
+    assert "contraste_descriptivo" not in cli.evaluar(filas)
+
+
+def test_diaria_panel_verificado_desde_jsonl(tmp_path, monkeypatch, capsys):
+    datos = [{"fecha": f"2026-12-{dia}", "activo": "SPY", "h": h, "cierre": 100 + dia,
+              "tamano": 0.5, "p_sube": 0.51, "resultado": {"r": -1}}
+             for dia in range(14, 19) for h in [1, 2, 5]]
+    ruta = tmp_path / "pronosticos.jsonl"
+    ruta.write_text("".join(json.dumps(x) + "\n" for x in datos), encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["cerebro_direccion", "diaria", "--diario", str(ruta)])
+    cli.main()
+    r = json.loads(capsys.readouterr().out)
+    assert [s["evaluadas"] for s in r["series"]] == [3, 1, 0]
+    assert set(r["cuentas_spy"]) == {"2", "5"}
+    assert r["cuentas_spy"]["2"]["base"] == r["cuentas_spy"]["2"]["sombra"]
+    datos[0]["cierre"] = 200
+    with pytest.raises(ValueError, match="contradictorios"):
+        cli.diaria(datos)

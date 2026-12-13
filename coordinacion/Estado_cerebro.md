@@ -236,3 +236,9 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 Usa barras de 15 minutos SIP y VIX diario de 8 ETF de acciones, con frecuencia diaria (horizonte de 5 sesiones).
 En diseño no la superó: p = 0.183 (umbral 0.05), exceso medio +0.043 %, 1 variante(s). Con la escala aprendida en ambos: Winkler A 0,11750, B 0,11707 (−0,4 %), cobertura 89,7 % los dos. La corrección absorbe casi toda la ventaja de la mezcla (−1,9 % sin ella, LAB-32).
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB36_resultados.md`.
+
+### LAB-42-CODEX-v1: Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42
+
+Usa Diario prospectivo de 15 minutos de LAB-42 y predicciones externas selladas de codex-v1, con frecuencia intradía a dos horas.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB42_Codex_v1.md`.

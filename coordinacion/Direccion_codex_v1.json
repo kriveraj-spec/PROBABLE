@@ -1,0 +1,111 @@
+{
+  "version": "codex-v1",
+  "semilla": 42,
+  "trayectorias": 128,
+  "pasos": 240,
+  "costo": 0.0005,
+  "referencia": 0.5,
+  "escenarios": {
+    "moneda": {
+      "ventanas": 30720,
+      "decisiones": 1602,
+      "cobertura": 0.0521484375,
+      "brier": 0.25250864574611015,
+      "brier_frecuencia": 0.2540667712284372,
+      "brier_referencia": 0.25,
+      "acierto": 0.5031210986267166,
+      "neto_pb": -4.687890137328338,
+      "sobre_deriva_pb": 0.4993757802746567
+    },
+    "deriva": {
+      "ventanas": 30720,
+      "decisiones": 3726,
+      "cobertura": 0.1212890625,
+      "brier": 0.2436015263464146,
+      "brier_frecuencia": 0.24430345847755286,
+      "brier_referencia": 0.25,
+      "acierto": 0.5864197530864198,
+      "neto_pb": 3.641975308641808,
+      "sobre_deriva_pb": -0.34889962426194304
+    },
+    "continuacion": {
+      "ventanas": 30720,
+      "decisiones": 24598,
+      "cobertura": 0.8007161458333333,
+      "brier": 0.2068174197193043,
+      "brier_frecuencia": 0.25479869250737475,
+      "brier_referencia": 0.25,
+      "acierto": 0.748028294983332,
+      "neto_pb": 19.80282949833534,
+      "sobre_deriva_pb": 24.5385803723866
+    },
+    "inversion": {
+      "ventanas": 30720,
+      "decisiones": 18020,
+      "cobertura": 0.5865885416666666,
+      "brier": 0.22806726344588807,
+      "brier_frecuencia": 0.2547925205825098,
+      "brier_referencia": 0.25,
+      "acierto": 0.6955604883462819,
+      "neto_pb": 14.556048834628045,
+      "sobre_deriva_pb": 19.067702552720164
+    },
+    "cola": {
+      "ventanas": 30720,
+      "decisiones": 29,
+      "cobertura": 0.0009440104166666667,
+      "brier": 0.14380503029391592,
+      "brier_frecuencia": 0.1322139386532334,
+      "brier_referencia": 0.25,
+      "acierto": 0.8620689655172413,
+      "neto_pb": -23.965517241379313,
+      "sobre_deriva_pb": 0.0
+    },
+    "bajo_costo": {
+      "ventanas": 30720,
+      "decisiones": 0,
+      "cobertura": 0.0,
+      "brier": 0.2068174197193043,
+      "brier_frecuencia": 0.25479869250737475,
+      "brier_referencia": 0.25,
+      "acierto": null,
+      "neto_pb": null,
+      "sobre_deriva_pb": null
+    }
+  },
+  "tramos_inversion": {
+    "antes": {
+      "ventanas": 15360,
+      "decisiones": 9640,
+      "cobertura": 0.6276041666666666,
+      "brier": 0.2138985091266389,
+      "brier_frecuencia": 0.256813716893467,
+      "brier_referencia": 0.25,
+      "acierto": 0.750103734439834,
+      "neto_pb": 20.010373443984538,
+      "sobre_deriva_pb": 24.419087136930372
+    },
+    "despues": {
+      "ventanas": 15360,
+      "decisiones": 8380,
+      "cobertura": 0.5455729166666666,
+      "brier": 0.24223601776513645,
+      "brier_frecuencia": 0.25277132427155247,
+      "brier_referencia": 0.25,
+      "acierto": 0.6328162291169451,
+      "neto_pb": 8.281622911695694,
+      "sobre_deriva_pb": 12.911694510739634
+    },
+    "primeros_20": {
+      "ventanas": 2560,
+      "decisiones": 1651,
+      "cobertura": 0.644921875,
+      "brier": 0.3070771970583353,
+      "brier_frecuencia": 0.2531699901747143,
+      "brier_referencia": 0.25,
+      "acierto": 0.24106602059357965,
+      "neto_pb": -30.893397940641428,
+      "sobre_deriva_pb": -24.167171411265652
+    }
+  }
+}
