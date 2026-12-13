@@ -44,20 +44,28 @@ def liquidez(walcl: pd.Series, tga: pd.Series, rrp: pd.Series) -> pd.DataFrame:
     return pd.DataFrame({"walcl": w, "neta": neta}).dropna()
 
 
+def publicacion(miercoles: date) -> date:
+    """Día del H.4.1: el jueves, o el viernes si el jueves es feriado federal (Acción de Gracias, Navidad…).
+    Sale a las 16:30 ET, después del cierre: solo se puede usar desde la sesión siguiente."""
+    from pandas.tseries.holiday import USFederalHolidayCalendar
+    jue = miercoles + pd.Timedelta(days=1)
+    feriados = set(USFederalHolidayCalendar().holidays(str(jue - pd.Timedelta(days=7)), str(jue + pd.Timedelta(days=7))).date)
+    return jue + pd.Timedelta(days=1) if jue in feriados else jue
+
+
 def semanas(cierre: pd.Series, liq: pd.DataFrame) -> pd.DataFrame:
-    """Rendimiento del cierre de la última sesión ≤ viernes tras cada miércoles al de la semana siguiente,
-    con el signo del cambio semanal de cada medida de liquidez conocido antes de entrar."""
+    """Rendimiento de 5 sesiones desde el cierre de la primera sesión posterior al día de publicación de cada H.4.1,
+    con el signo del cambio semanal de cada medida de liquidez (ya publicado al entrar)."""
     dias = list(cierre.index)
     filas = []
-    for mie in liq.index[1:]:
-        vie = mie + pd.Timedelta(days=2)
-        sig = vie + pd.Timedelta(days=7)
-        a = [d for d in dias if d <= vie and d > mie]
-        b = [d for d in dias if d <= sig and d > vie]
-        if not a or not b:
+    for i, mie in enumerate(liq.index):
+        if i == 0:
             continue
-        i = liq.index.get_loc(mie)
-        filas.append({"entrada": a[-1], "r": cierre[b[-1]] / cierre[a[-1]] - 1,
+        pub = publicacion(mie)
+        k = next((j for j, d in enumerate(dias) if d > pub), None)
+        if k is None or k + 5 >= len(dias):
+            continue
+        filas.append({"entrada": dias[k], "r": cierre.iloc[k + 5] / cierre.iloc[k] - 1,
                       "walcl_sube": liq.walcl.iloc[i] > liq.walcl.iloc[i - 1],
                       "neta_sube": liq.neta.iloc[i] > liq.neta.iloc[i - 1]})
     return pd.DataFrame(filas).set_index("entrada")
@@ -65,7 +73,7 @@ def semanas(cierre: pd.Series, liq: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    liq = liquidez(serie_fred("WALCL"), serie_fred("WTREGEN"), serie_fred("RRPONTSYD"))
+    liq = liquidez(serie_fred("WALCL"), serie_fred("WDTGAL"), serie_fred("RRPONTSYD"))
     cc = {}
     for f in sorted(Path(sys.argv[1]).glob("*_15m_sip_*.parquet")):
         b = pd.read_parquet(f, columns=["symbol", "timestamp", "close"])
@@ -82,7 +90,7 @@ def main() -> None:
     pasa = holm({h: x["p"] for h, x in res.items()})
     texto = ["# LAB-T2 · resultados", "",
              "Generado por `herramientas/labt2.py` con el protocolo de `investigacion/LAB_T2.md` (fusionado antes de la corrida).",
-             f"Semanas viernes→viernes, 2016–2024, promedio de {', '.join(INDICES)}. FRED: WALCL, WTREGEN, RRPONTSYD. Holm sobre 2.", "",
+             f"Semanas de 5 sesiones desde la primera sesión tras cada H.4.1, 2016–2024, promedio de {', '.join(INDICES)}. FRED: WALCL, WDTGAL, RRPONTSYD. Holm sobre 2.", "",
              "| hipótesis | semanas tras subida | media tras subida (pb) | media tras bajada (pb) | diferencia (pb) | sube | p | ¿pasa? | 2016–19 | 2020–21 | 2022–24 |",
              "|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|"]
     bloques = (("2016-01-01", "2020-01-01"), ("2020-01-01", "2022-01-01"), ("2022-01-01", "2025-01-01"))

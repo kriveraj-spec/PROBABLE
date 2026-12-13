@@ -1,6 +1,6 @@
 # LAB-T2 · Liquidez de la Fed y la semana siguiente (protocolo)
 
-Autor: Claude. Fecha: 2026-12-13. Pre-registro: este archivo y `herramientas/labt2.py` se fusionan en `main` antes de descargar los datos. Corre en la nube (`laboratorio.yml`, opción `labt2`). Sale del [informe sobre traders](../coordinacion/Aprender_de_traders.md).
+Autor: Claude. Fecha: 2026-12-13. Pre-registro: este archivo (con la corrección de la revisión de Codex en el PR #157: fecha de publicación y serie WDTGAL, antes de ver datos) y `herramientas/labt2.py` se fusionan en `main` antes de descargar los datos. Corre en la nube (`laboratorio.yml`, opción `labt2`). Sale del [informe sobre traders](../coordinacion/Aprender_de_traders.md).
 
 ## Por qué
 
@@ -8,8 +8,8 @@ Stanley Druckenmiller (Duquesne, ~30 % anual sin años de pérdida según la pre
 
 ## Diseño fijo
 
-- **Datos:** FRED `WALCL` (activos totales, miércoles), `WTREGEN` (cuenta del Tesoro, miércoles), `RRPONTSYD` (repos inversos, diario, se toma el valor del miércoles). Cierres diarios SIP de SPY, QQQ, IWM, DIA y TLT, 2016–2024. 2025+ sellado.
-- **Momento:** el dato del miércoles se publica el jueves tras el cierre. Se entra al cierre del viernes siguiente y se sale al cierre del viernes de la semana después (si el viernes es feriado, la sesión anterior). Nunca se usa el dato antes de publicarse.
+- **Datos:** FRED `WALCL` (activos totales, miércoles), `WDTGAL` (cuenta del Tesoro, nivel del miércoles; no `WTREGEN`, que es promedio semanal), `RRPONTSYD` (repos inversos, diario, se toma el valor del miércoles). Cierres diarios SIP de SPY, QQQ, IWM, DIA y TLT, 2016–2024. 2025+ sellado.
+- **Momento:** el dato del miércoles se publica el jueves a las 16:30 ET (el viernes si el jueves es feriado federal), después del cierre. Se entra al cierre de la **primera sesión posterior al día de publicación** y se sale 5 sesiones después. Así ni Viernes Santo ni Acción de Gracias adelantan la entrada. Nunca se usa el dato antes de publicarse.
 - **H1:** las semanas que siguen a una **subida semanal de la liquidez neta** rinden más (promedio de los 4 índices) que las que siguen a una bajada.
 - **H2:** lo mismo con los **activos totales de la Fed** (WALCL).
 - **Prueba:** bootstrap de dos muestras de semanas (10.000 réplicas, semilla 20261213), unilateral, Holm sobre las 2.

@@ -323,6 +323,6 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 
 ### LAB-T2: Liquidez de la Fed (Druckenmiller): la semana tras subir la liquidez neta o los activos de la Fed rinde más
 
-Usa FRED WALCL, WTREGEN, RRPONTSYD y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia semanal.
+Usa FRED WALCL, WDTGAL, RRPONTSYD y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia semanal.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T2.md`.

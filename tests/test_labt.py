@@ -49,10 +49,23 @@ def test_labt2_semanas_usa_solo_liquidez_publicada():
     dias = pd.bdate_range("2020-01-02", "2020-01-31")
     cierre = pd.Series(range(100, 100 + len(dias)), index=[d.date() for d in dias], dtype=float)
     s = labt2.semanas(cierre, liq)
-    # Miércoles 8-ene → entra el viernes 10 (cierre 106) y sale el viernes 17 (cierre 111).
+    # Miércoles 8-ene, H.4.1 el jueves 9 tras el cierre → entra el viernes 10 (106) y sale 5 sesiones después (111).
     assert s.index[0] == date(2020, 1, 10)
     assert abs(s.r.iloc[0] - (111 / 106 - 1)) < 1e-12
     assert bool(s.walcl_sube.iloc[0]) and not bool(s.neta_sube.iloc[0])
+
+
+def test_labt2_feriados_no_adelantan_la_entrada():
+    # Acción de Gracias 2023: el H.4.1 del miércoles 22 salió el viernes 24 → no se puede entrar ese viernes.
+    assert labt2.publicacion(date(2023, 11, 22)) == date(2023, 11, 24)
+    liq = pd.DataFrame({"walcl": [1.0, 2.0], "neta": [1.0, 2.0]}, index=[date(2023, 11, 15), date(2023, 11, 22)])
+    dias = [d.date() for d in pd.bdate_range("2023-11-20", "2023-12-08") if d.date() != date(2023, 11, 23)]
+    s = labt2.semanas(pd.Series(1.0, index=dias), liq)
+    assert s.index[0] == date(2023, 11, 27)
+    # Viernes Santo 2020: el jueves 9 sale tras el cierre y el viernes no hay bolsa → entra el lunes 13.
+    liq = pd.DataFrame({"walcl": [1.0, 2.0], "neta": [1.0, 2.0]}, index=[date(2020, 4, 1), date(2020, 4, 8)])
+    dias = [d.date() for d in pd.bdate_range("2020-04-06", "2020-04-24") if d.date() != date(2020, 4, 10)]
+    assert labt2.semanas(pd.Series(1.0, index=dias), liq).index[0] == date(2020, 4, 13)
 
 
 def test_labt2_unidades():
