@@ -77,7 +77,7 @@ def redactar(ahora: datetime, sesiones: list[str], latidos: dict[str, list[str]]
         prev = [x for x in lb.get("historia", []) if fechas and x[0] < fechas[0]]
         base = prev[-1][1] if prev else (h[0][1] if h else None)
         return (h[-1][1] / base - 1) if h and base else None
-    filas = sorted(((k, cambio(v)) for k, v in libros.items()), key=lambda x: -(x[1] or -9))
+    filas = sorted(((k, cambio(v)) for k, v in libros.items()), key=lambda x: 9 if x[1] is None else -x[1])
     ref = {k: c for k, c in filas}
     for k, c in filas:
         if c is None:

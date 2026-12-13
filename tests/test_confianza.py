@@ -7,7 +7,7 @@ def _p(activo="SPY", dentro=True, **kw):
 
 def test_sin_historial_en_vivo_la_confianza_es_media():
     nivel, razones = confianza.evaluar({"activo": "SPY"}, [])
-    assert nivel == "media" and "0 pronósticos" in razones[0]
+    assert nivel == "media" and "ningún pronóstico calificado" in razones[0]
 
 
 def test_con_buen_historial_y_sin_debilidades_es_alta():
