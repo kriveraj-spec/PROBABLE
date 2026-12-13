@@ -7,10 +7,10 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from herramientas import cuenta_paper as cp
-from herramientas import intradia_vivo, paper_intradia
+from herramientas import intradia_vivo, paper_fomc, paper_intradia
 from herramientas import pronostico_diario as pdx
 from probable import calendario
 from probable import situacion as si
@@ -51,6 +51,13 @@ def linea_liga() -> str:
     return f"\n**Dirección (liga en vivo, LAB-42):** {estado}." + (f" {detalle}." if detalle else "") + "\n"
 
 
+def _fomc_como_horas() -> list[dict]:
+    """Las operaciones de la deriva previa a la Fed se muestran como posiciones de horas (vencen al día siguiente)."""
+    return [o | {"vence": datetime.combine(date.fromisoformat(o["salida_prevista"]), paper_fomc.SALIDA,
+                                           paper_fomc.NY).isoformat()} for o in paper_fomc.leer()
+            if o.get("entrada_id") and "salida_id" not in o]
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ahora = datetime.now(UTC)
@@ -68,7 +75,7 @@ def main() -> None:
     ultimos_2h = ultimos(diario_2h, "inicio")
     bloqueados = {a for a, p in ultimos_2h.items() if intradia_vivo._bloqueado(p, ahora) and a not in p2}
     libros = cp.leer_libros()
-    lineas, avisos = si.evaluar(ahora, posiciones, libros, paper_intradia.leer(), p1, p2, pendientes,
+    lineas, avisos = si.evaluar(ahora, posiciones, libros, paper_intradia.leer() + _fomc_como_horas(), p1, p2, pendientes,
                                 proxima_diaria(ahora), corrida, VIGILADOS, bloqueados)
     p5 = ultimos(pdx.leer_diario(), "fecha", lambda p: p["h"] == 5)
     precios = {s: d["cierre_previo"] or d["precio"] for s, d in posiciones.items() if d["cierre_previo"] or d["precio"]}
