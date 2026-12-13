@@ -86,6 +86,18 @@ def generar(pron: list[dict], hoy: dict[str, float], contexto: dict, ahora: date
     return filas
 
 
+def _posterior(sesion: str, creado_en: str | None) -> bool:
+    """El resultado cuenta solo si su sesión es posterior al día (NY) en que se guardó el escenario."""
+    if not creado_en:
+        return False
+    return sesion > str(pd.Timestamp(creado_en).tz_convert("America/New_York").date())
+
+
+def vigente(fecha: str | None, cierres: pd.DataFrame) -> bool:
+    """Solo se generan escenarios de un pronóstico de la última sesión cerrada (nunca de uno atrasado)."""
+    return bool(fecha) and not cierres.empty and fecha == str(cierres.index[-1].date())
+
+
 def pinball(q: list[float], r: float) -> float:
     return float(np.mean([max(a * (r - v), (a - 1) * (r - v)) for a, v in zip(Q, q)]))
 
@@ -97,7 +109,7 @@ def calificar(diario: list[dict], cierres: pd.DataFrame) -> list[dict]:
         if "real" in e or e["fecha"] not in sesiones or e["activo"] not in cierres:
             continue
         i = sesiones.index(e["fecha"]) + e["h"]
-        if i >= len(sesiones):
+        if i >= len(sesiones) or not _posterior(sesiones[i], e.get("creado_en")):
             continue
         fin = cierres[e["activo"]].iloc[i]
         if not np.isfinite(fin):
@@ -128,7 +140,10 @@ def resumen(diario: list[dict]) -> list[str]:
     lineas += ["", "## La mejor justificación por horizonte y por régimen", ""]
     for nombre, col in (("horizonte", "h"), ("VIX", "regimen")):
         if col == "regimen":
-            c["regimen"] = np.where(pd.to_numeric(c.vix, errors="coerce") >= 20, "VIX ≥ 20", "VIX < 20")
+            # TLT y GLD guardan su propia volatilidad en «vix»: el régimen usa el VIX de los índices de esa fecha.
+            ref = c.loc[c.activo.isin(INDICES)].groupby("fecha").vix.first()
+            vix = pd.to_numeric(c.fecha.map(ref), errors="coerce")
+            c["regimen"] = np.where(vix.isna(), "VIX sin dato", np.where(vix >= 20, "VIX ≥ 20", "VIX < 20"))
         for v, x in c.groupby(col):
             m = x.groupby("familia").perdida.mean().sort_values()
             lineas.append(f"- {nombre} {v}: gana «{m.index[0]}» ({1e4 * m.iloc[0]:.1f} pb), última «{m.index[-1]}» "
@@ -171,7 +186,9 @@ def main() -> None:
     hoy = {a: float(cierres[a].iloc[-1] / cierres[a].iloc[-2] - 1) for a in cierres if cierres[a].dropna().size >= 2}
     fecha = max((p["fecha"] for p in pron), default=None)
     nuevos = []
-    if fecha and not any(e["fecha"] == fecha for e in diario):
+    if not vigente(fecha, cierres):
+        print(f"Pronóstico más reciente {fecha} no es de la última sesión cerrada: no se generan escenarios nuevos.")
+    elif not any(e["fecha"] == fecha for e in diario):
         nuevos = generar(pron, hoy, contexto_hoy(fecha, ahora), ahora)
     diario = calificar(diario + nuevos, cierres)
     DIARIO.parent.mkdir(exist_ok=True)
