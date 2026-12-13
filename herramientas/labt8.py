@@ -63,13 +63,14 @@ def resumen(t: pd.DataFrame, x: pd.DataFrame, nombre: str, ponderar: bool) -> di
         return {"variante": nombre, "apuestas": 0}
     w = x.tamano[m] if ponderar else pd.Series(1.0, index=x.index[m])
     neto = (x.dir[m] * t.r[m] - t.costo[m]) * w
-    por_dia = neto.groupby(t.fecha[m]).sum()
+    # Sesiones sin apuestas cuentan con 0: si no, el Sharpe anualizado trataría unos pocos días como todo el año.
+    por_dia = neto.groupby(t.fecha[m]).sum().reindex(sorted(t.fecha.unique()), fill_value=0.0)
     eq = por_dia.cumsum()
     bloques = {}
     for nb, i, f in (("2016–19", "2016", "2020"), ("2020–21", "2020", "2022"), ("2022–24", "2022", "2025")):
         sel = (t.fecha[m] >= i) & (t.fecha[m] < f)
         bloques[nb] = round(1e4 * float(neto[sel].sum() / max(w[sel].sum(), 1e-12)), 2) if sel.any() else None
-    return {"variante": nombre, "apuestas": int(m.sum()), "sesiones": int(por_dia.size),
+    return {"variante": nombre, "apuestas": int(m.sum()), "sesiones": int(t.fecha[m].nunique()),
             "acierto_%": round(100 * float((x.dir[m] * t.r[m] > 0).mean()), 1),
             "neto_pb_por_unidad": round(1e4 * float(neto.sum() / w.sum()), 2),
             "sharpe_anual": round(float(por_dia.mean() / por_dia.std() * np.sqrt(252)), 2) if por_dia.std() > 0 else None,

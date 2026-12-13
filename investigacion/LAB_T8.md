@@ -12,7 +12,7 @@ Rivera pidió (13-dic) copiar e integrar lo principal de los mejores traders y q
 | Desconfiar de lo medido en el pasado (L8) | Encoge cada ventaja a la mitad |
 | Quedarse quieto sin ocasión clara (Druckenmiller, L42) | Si nada cubre el costo: «paso» |
 | Tamaño por ventaja (Thorp, Kelly, L40) | 1/4 de Kelly con la volatilidad del rango vigente, tope 1 (posición máxima de simulación) |
-| Cortar y revisar tras una mala racha (L43) | Si sus 10 últimas sesiones con apuestas pierden con t ≤ −2, pasa una sesión entera |
+| Cortar y revisar tras una mala racha (L43) | Si sus 10 últimas sesiones con apuestas pierden con t ≤ −2, pasa una sesión entera y luego vuelve a juntar historia desde cero |
 | Usar toda la información, pero no inventar ventaja | Las noticias (aún sin validar) no suman; vetan una apuesta si dicen fuerte lo contrario (puntaje ≥ 2) |
 
 ## Señales validadas (calibraciones/senales_validadas.json)

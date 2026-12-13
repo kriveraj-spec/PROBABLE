@@ -86,6 +86,8 @@ def decidir(t: pd.DataFrame, act: pd.DataFrame, noticias: pd.Series, cal: dict |
             if tt <= fr["t"]:
                 sel = (t.fecha == fecha) & (d != 0)
                 d[sel], tam[sel], razon[sel] = 0.0, 0.0, "freno: racha de pérdidas, paso y revisión"
+                neto_por_sesion.clear()  # para una sola sesión: después vuelve a juntar historia desde cero
+                continue
         sel = (t.fecha == fecha) & (d != 0) & t.r.notna()
         if sel.any():
             neto_por_sesion.append(float((d[sel] * t.r[sel] - costo[sel]).mean()))

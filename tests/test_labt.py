@@ -110,4 +110,6 @@ def test_integral_freno_tras_racha_de_perdidas():
     t = L.tabla(d)
     x = integral.decidir(t, integral.activas(t, {pd.Timestamp(f).date() for f in fechas}), pd.Series(0.0, index=t.index))
     assert (x.dir.iloc[:5] == 1).all()
-    assert x.razon.iloc[5:].str.startswith("freno").all()
+    # Para UNA sesión y después vuelve a apostar (la historia se reinicia).
+    assert x.razon.iloc[5].startswith("freno")
+    assert (x.dir.iloc[6:] == 1).all()
