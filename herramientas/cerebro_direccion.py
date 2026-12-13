@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -73,25 +74,77 @@ def evaluar(filas: list[dict], *, dos_horas: bool = False) -> dict:
 
 def diaria(diario: list[dict]) -> dict:
     """Reproduce el panel de cierres del diario sin usar los resultados guardados."""
-    panel = defaultdict(dict)
+    por_activo = defaultdict(list)
+    precios = defaultdict(dict)
     for p in diario:
         a, fecha = p["activo"], p["fecha"]
         if fecha < sombra_diaria.INICIO:
             continue
-        if panel[fecha].setdefault(a, p["cierre"]) != p["cierre"]:
+        if precios[a].setdefault(fecha, p["cierre"]) != p["cierre"]:
             raise ValueError("Cierres contradictorios entre horizontes")
-    cierres = pd.DataFrame.from_dict(panel, orient="index").sort_index()
-    cierres.index = pd.to_datetime(cierres.index)
-    filas = sombra_diaria.reproducir(diario, cierres)
+        por_activo[a].append(p)
+    # GLD y TLT comienzan más tarde por su volatilidad propia. Se conserva
+    # el inicio de cada serie y se siguen rechazando sus huecos interiores.
     series = defaultdict(list)
-    for f in filas:
-        series[f["activo"], f["h"]].append(f)
+    cuentas = {}
+    corte = max((max(dias) for dias in precios.values()), default=None)
+    for activo, pronosticos in por_activo.items():
+        cierres = pd.DataFrame({activo: precios[activo]}).sort_index()
+        cierres.index = pd.to_datetime(cierres.index)
+        filas = sombra_diaria.reproducir(pronosticos, cierres)
+        for f in filas:
+            series[activo, f["h"]].append(f)
+        if activo == "SPY":
+            cuentas = {str(h): sombra_diaria.comparar(cierres, filas, h) for h in (2, 5)}
     return {
-        "version": direccion.VERSION, "modo": "simulación con cierres de fecha supuesta",
-        "series": [{"activo": a, "h": h, "ultima": fs[-1], **evaluar(fs)}
+        "version": direccion.VERSION, "modo": "simulación con cierres de fecha supuesta", "corte": corte,
+        "series": [{"activo": a, "h": h, "ultima": fs[-1], "al_dia": fs[-1]["fecha"] == corte, **evaluar(fs)}
                    for (a, h), fs in sorted(series.items())],
-        "cuentas_spy": {str(h): sombra_diaria.comparar(cierres, filas, h) for h in (2, 5)},
+        "cuentas_spy": cuentas,
     }
+
+
+def nota_diaria(diario: list[dict], cierres: pd.DataFrame) -> str:
+    """Anexo de SPY con el mismo corte del informe. No alimenta la cuenta operativa."""
+    if cierres.empty or not diario:
+        return ""
+    titulo = "\n## Dirección de SPY en simulación paralela\n\n"
+    try:
+        corte = str(cierres.index[-1].date())
+        if corte < sombra_diaria.INICIO:
+            return ""
+        spy = [p for p in diario if p["activo"] == "SPY" and p["fecha"] >= sombra_diaria.INICIO]
+        if not spy or max(p["fecha"] for p in spy) != corte:
+            return titulo + "Sin pronóstico sincronizado con el último cierre.\n"
+        for p in spy:
+            if not math.isclose(p["cierre"], cierres.at[pd.Timestamp(p["fecha"]), "SPY"], rel_tol=1e-9):
+                raise ValueError("El precio archivado difiere del cierre de la simulación")
+        filas = sombra_diaria.reproducir(spy, cierres)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return titulo + "Evaluación suspendida por fechas o precios inconsistentes.\n"
+    lineas = [titulo + f"Corte {corte}. Se supone que cada pronóstico ya existía al cierre. "
+              "Los votos experimentales no cambian las posiciones del agente.", ""]
+    for h in (1, 2, 5):
+        serie = [f for f in filas if f["h"] == h]
+        if not serie or serie[-1]["fecha"] != corte:
+            continue
+        ultima = serie[-1]
+        p = ultima["prediccion"]
+        plazo = "una sesión" if h == 1 else f"{h} sesiones"
+        if p is None:
+            lineas.append(f"- A {plazo} aún faltan cierres para formar contexto.")
+            continue
+        voto = {-1: "Vota por una bajada", 0: "Se abstiene", 1: "Vota por una subida"}[p["dir"]]
+        t = (f"- A {plazo}, P(sube) {p['p_sube']:.1%} "
+             f"frente a {p['referencia']:.1%} de base. {voto}. {p['motivo']}. "
+             f"Tamaño simulado {ultima['tamano']:.1%} frente a {ultima['tamano_base']:.1%} de base.")
+        e = evaluar(serie)
+        if e["evaluadas"]:
+            b = e["brier"]
+            t += (f" Brier {b['p_sube']:.4f} frente a {b['referencia']:.4f} de base en "
+                  f"{e['evaluadas']} ventanas, incluidas abstenciones. Aprendió de {e['aprendidas']}.")
+        lineas.append(t)
+    return "\n".join(lineas) + "\n"
 
 
 def _ahora() -> pd.Timestamp:

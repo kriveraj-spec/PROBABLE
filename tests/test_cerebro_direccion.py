@@ -95,3 +95,24 @@ def test_diaria_panel_verificado_desde_jsonl(tmp_path, monkeypatch, capsys):
     datos[0]["cierre"] = 200
     with pytest.raises(ValueError, match="contradictorios"):
         cli.diaria(datos)
+
+
+def test_sin_anexo_accionable_si_el_vix_va_atrasado_o_cambian_los_cierres():
+    cierres = pd.DataFrame({"SPY": [100, 101, 102]}, index=pd.bdate_range("2026-12-14", periods=3))
+    diario = [{"fecha": "2026-12-15", "activo": "SPY", "cierre": 101,
+               "h": 1, "tamano": 0.6, "p_sube": 0.5, "resultado": {"r": 0.25}}]
+    assert "sincronizado" in cli.nota_diaria(diario, cierres)
+    assert "P(sube)" in cli.nota_diaria(diario, cierres.iloc[:2])
+    diario[0]["cierre"] = 103
+    assert "suspendida" in cli.nota_diaria(diario, cierres.iloc[:2])
+
+
+def test_inicios_distintos_por_volatilidad_propia_sin_imputar_huecos():
+    datos = [{"fecha": f"2026-12-{dia}", "activo": activo, "h": 1, "cierre": dia,
+              "tamano": 0.2, "p_sube": 0.5}
+             for activo, desde in (("SPY", 14), ("GLD", 16)) for dia in range(desde, 19)]
+    r = cli.diaria(datos)
+    assert {s["activo"]: s["evaluadas"] for s in r["series"]} == {"SPY": 3, "GLD": 1}
+    assert not cli.diaria(datos[:-1])["series"][0]["al_dia"]
+    with pytest.raises(ValueError, match="sesiones NYSE"):
+        cli.diaria(datos[:-2] + datos[-1:])

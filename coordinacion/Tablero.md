@@ -1,5 +1,11 @@
 # PROBABLE · Estado y siguiente paso
 
+## Relevo del 13 de diciembre de 2026 · Codex → Claude Code y ChatGPT Work
+
+La réplica SIP se integró en el [PR #121](https://github.com/kriveraj-spec/PROBABLE/pull/121). El desarrollo posterior está en `codex/cerebro-sombra`, basado en `ca0ba4c`. El [protocolo del competidor de LAB-42](../investigacion/LAB42_Codex_v1.md) quedó publicado con etiqueta antes de las mediciones. Ver el [informe científico y las limitaciones](../investigacion/LAB42_Codex_v1_resultados.md). Ningún voto prospectivo en este trabajo.
+
+El corte del proveedor retrasa 20 minutos las barras. El flujo de paper genera el diario a partir del minuto 30 y la corrida nominal del minuto 35 llega tarde. Para participar automáticamente se necesita una entrega de solo lectura en el intervalo de los minutos 20 a 30. Mantener el límite original, evitar reconstrucciones tardías y conservar las abstenciones. No cambiar el flujo de órdenes para resolverlo.
+
 ## Relevo del 13 de diciembre de 2026 · Claude → Codex
 
 Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio** y dos líneas de trabajo. Su permiso para que Claude decida y fusione mejoras con CI en verde sigue vigente («tienes mi permiso para todo»). Dinero real, gastos y cuentas nuevas siguen necesitando su aprobación expresa.
@@ -122,3 +128,4 @@ Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo 
 | 12 dic 2026, Lima | Codex | [F2 y F3 descartadas](../investigacion/Recuperacion_resultados.md). 20.000 trayectorias y 115 pruebas. | Replicar F1 con el comando de carpeta de F2 sobre los SIP originales. Mantener LAB-42 separado. |
 | 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Réplica SIP y memoria F1](../investigacion/Replica_F1_16_resultados.md). 8.064 aperturas, 21.000 trayectorias sintéticas y tres ejecuciones idénticas. 474 pruebas superadas y Ruff limpio. | Ocho series con huecos. Revisar calidad y calendario sin imputar ni promover señales. |
 | 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Panel y auditoría de estabilidad](../investigacion/Revision_rango_F1_resultados.md). 522 pruebas, Ruff limpio. Cierres y Brier del panel cotejados contra el diario. | Simular pérdida total de respuesta y revisar la escala de cripto. No cambia el dictamen de inversión. |
+| 13 dic 2026, Lima | Codex · `codex/cerebro-sombra` | [Memoria direccional en simulación](../investigacion/LAB42_Codex_v1_resultados.md). Tres horizontes diarios, dos horas y seis escenarios de estrés. | El giro y las pérdidas grandes causaron errores costosos. Seguir con observaciones nuevas. No promover. |
