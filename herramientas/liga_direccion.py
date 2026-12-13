@@ -24,6 +24,8 @@ DIARIO = RAIZ / "salidas" / "intradia.jsonl"
 APUESTAS = RAIZ / "salidas" / "apuestas_direccion.jsonl"
 # Votos de codex-v1 (LAB-42-CODEX-v1) emitidos por la propia corrida de la nube a la hora de la decisión.
 APUESTAS_NUBE = RAIZ / "salidas" / "apuestas_codex.jsonl"
+# Rasgos de noticias leídos por Claude (LAB-47), rama apuestas-direccion; los usa la regla congelada noticias-v1.
+RASGOS = RAIZ / "salidas" / "rasgos_noticias.jsonl"
 SALIDA = RAIZ / "salidas" / "liga_direccion.json"
 RESUMEN = RAIZ / "coordinacion" / "Liga_direccion.md"
 FRANJAS = (1, 5, 9, 13, 17)  # decisiones al cierre de las velas de 10:00, 11:00, 12:00, 13:00 y 14:00 (NY)
@@ -147,7 +149,7 @@ COMPETIDORES: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
     "rincones-v1 (LAB-43)": rincones_v1}
 
 
-def liga(diario: list[dict], apuestas: list[dict]) -> dict:
+def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = None) -> dict:
     t = tabla(diario)
     if not t.empty:
         # Cierre de la vela de 9:30 del mismo día (para rincones-v1); se calcula antes de quedarse con las franjas.
@@ -157,6 +159,11 @@ def liga(diario: list[dict], apuestas: list[dict]) -> dict:
     if t.empty:
         return {}
     res = {n: calificar(t, f(t)) for n, f in COMPETIDORES.items()}
+    from herramientas.noticias import noticias_v1
+    res["noticias-v1 (LAB-47)"] = calificar(t, noticias_v1(t, rasgos or []))
+    from herramientas import forzado
+    pf = forzado.probabilidad(t, rasgos or [])
+    res["forzado-v1 (LAB-48)"] = calificar(t, forzado.votos(pf)) | forzado.brier(t, pf)
     for autor in sorted({x.get("autor") for x in apuestas if x.get("autor")}):
         d, tardias = externas(t, apuestas, autor)
         res[f"{autor} (en vivo)"] = calificar(t, d) | {"tardias": tardias}
@@ -169,7 +176,7 @@ def _leer(ruta) -> list[dict]:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    res = liga(_leer(DIARIO), _leer(APUESTAS) + _leer(APUESTAS_NUBE))
+    res = liga(_leer(DIARIO), _leer(APUESTAS) + _leer(APUESTAS_NUBE), _leer(RASGOS))
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -190,7 +197,9 @@ def main() -> None:
         "(bootstrap por bloques de sesiones)."), "",
         (f"Candidato = al menos {MIN_SESIONES} sesiones y {MIN_APUESTAS} apuestas, neto > 0 y sobre la deriva > 0, ambos "
         f"con p < {ALFA}. Un candidato no opera solo: pasa a revisión y, si se aprueba, a un libro paper con control."), "",
-        *(filas if res else ["Sin apuestas calificadas todavía (la liga cuenta desde " + ENTRADA + ")."]), ""]),
+        *(filas if res else ["Sin apuestas calificadas todavía (la liga cuenta desde " + ENTRADA + ")."]), "",
+        *[f"- {n}: Brier {r['brier']:.4f} (moneda 0,25). " + "; ".join(f"confianza {k.split('_', 2)[2]}: {x}"
+          for k, x in r.items() if k.startswith("acierto_confianza")) for n, r in res.items() if "brier" in r], ""]),
         encoding="utf-8")
     print("\n".join(filas))
 
