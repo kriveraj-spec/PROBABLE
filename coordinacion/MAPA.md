@@ -201,6 +201,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.sesion_spy` · CMD `uv run python -m herramientas.sesion_spy` · Observación horaria SIP durante una sesión regular o auditoría de una fecha.
 - MOD `herramientas.simular_alertas` · CMD `uv run python -m herramientas.simular_alertas` · Reproduce alertas horarias de riesgo con un parquet de descargar_barras.
 - MOD `herramientas.situacion` · CMD `uv run python -m herramientas.situacion` · Escribe la situación del momento (qué hacer, activo por activo) en coordinacion/Situacion.md y agrega las alertas nuevas a salidas/alertas.jsonl. Solo lee la cu…
+- MOD `herramientas.subastas` · CMD `uv run python -m herramientas.subastas` · Subastas del Tesoro en vivo (LAB-50 → competidor `subastas-v1` de la liga). La nube guarda las subastas largas anunciadas (fiscaldata.treasury.gov, gratis) con …
 - MOD `herramientas.valor_esperado_2h` · Evalúa en el laboratorio el tamaño de los movimientos aprendidos por clase.
 - MOD `herramientas.verificar_fomc` · CMD `uv run python -m herramientas.verificar_fomc` · Comprueba cada fecha de `probable.calendario.FOMC` contra las páginas de la Reserva Federal y escribe las confirmadas en salidas/fomc_verificadas.json. Con --pr…
 - MOD `herramientas.verificar_macro` · CMD `uv run python -m herramientas.verificar_macro` · Comprueba las fechas de `probable.calendario.EMPLEO` e `IPC` contra el archivo de publicaciones de la BLS y escribe salidas/macro_verificadas.json.
@@ -258,3 +259,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-49` [direccion-en-vivo] Modo a presión como vida real: logístico en línea y mezclador de expertos sin memoria, siempre sube o baja, miles de simulaciones · sin resultado · decisión seguir investigando · `investigacion/LAB49.md`
 - HIP `LAB-50` [eventos] Subastas del Tesoro a 10/20/30 años: TLT baja antes y se recupera después · sin resultado · decisión seguir investigando · `investigacion/LAB50.md`
 - HIP `LAB-51` [eventos] Prima por anuncio de resultados: subida en los 5 días previos y en la ventana del anuncio · sin resultado · decisión seguir investigando · `investigacion/LAB51.md`
+- HIP `LAB-50b` [eventos] Competidor congelado subastas-v1: TLT baja en las 5 sesiones previas a subastas largas ya anunciadas · sin resultado · decisión seguir investigando · `investigacion/LAB50b.md`
