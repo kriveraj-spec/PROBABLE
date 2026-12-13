@@ -25,7 +25,9 @@ def test_abstenciones_persistentes_reinicio_y_otro_autor(tmp_path, monkeypatch):
     entrada, votos = entradas(tmp_path)
     original = entrada.read_bytes()
     monkeypatch.setattr(cli, "_ahora", lambda: hora("10:22"))
-    assert cli.ejecutar(entrada, votos)["propuestas"][0]["dir"] == 0
+    previo = cli.ejecutar(entrada, votos)
+    assert previo["propuestas"][0]["dir"] == 0
+    assert previo["entrega"]["abstenciones_propuestas"] == 1
     assert not votos.exists()
     ajeno = json.dumps({"autor": "claude", "activo": "SPY", "inicio": str(hora("09:45")),
                         "hecho_en": str(hora("10:21")), "dir": -1})
@@ -35,9 +37,25 @@ def test_abstenciones_persistentes_reinicio_y_otro_autor(tmp_path, monkeypatch):
     assert guardado.startswith(ajeno.encode() + b"\n")
     segunda = cli.ejecutar(entrada, votos, True)
     assert segunda["registradas"] == 0 and segunda["propuestas"] == []
+    assert segunda["entrega"]["con_voto_previo"] == ["SPY"]
     assert segunda["historial"]["SPY"]["sin_calificar"] == 1
     assert guardado == votos.read_bytes() and original == entrada.read_bytes()
     assert not list(tmp_path.glob("*.lock"))
+
+
+def test_distingue_falta_de_vela_de_abstencion_y_plazo_vencido(tmp_path, monkeypatch):
+    entrada, votos = entradas(tmp_path)
+    barras = cli._leer(entrada)
+    monkeypatch.setattr(cli, "_ahora", lambda: hora("10:23"))
+    assert cli._examinar(barras[:1], [])["entrega"]["estado"] == "sin vela de decisión"
+    assert cli._examinar(barras[1:], [])["entrega"]["sin_contexto_valido"] == ["SPY"]
+    monkeypatch.setattr(cli, "_ahora", lambda: hora("10:35"))
+    r = cli.ejecutar(entrada, votos, True)
+    assert not votos.exists() and not r["propuestas"]
+    assert r["entrega"]["estado"] == "pendiente de cierre"
+    assert pd.Timestamp(r["entrega"]["cierre"]) == hora("11:00")
+    monkeypatch.setattr(cli, "_ahora", lambda: hora("14:35"))
+    assert cli.ejecutar(entrada, votos)["entrega"]["estado"] == "plazos de hoy vencidos"
 
 
 def test_no_retrofecha_si_vence_durante_el_calculo(tmp_path, monkeypatch):

@@ -151,6 +151,35 @@ def _ahora() -> pd.Timestamp:
     return pd.Timestamp.now(tz="UTC")
 
 
+def _entrega(ahora: pd.Timestamp, diario: list[dict], previas: list[dict], nuevas: list[dict]) -> dict:
+    """Separa la falta de datos, un voto de abstención y una oportunidad vencida."""
+    hoy = ahora.tz_convert(intradia.ZONA).date()
+    ventanas = sombra_intradia._ventanas(hoy)
+    if not ventanas:
+        return {"estado": "sin sesión admisible"}
+    for inicio in ventanas:
+        cierre = inicio + intradia.VELA
+        limite = cierre + sombra_intradia.TOLERANCIA
+        if ahora > limite:
+            continue
+        estado = {"cierre": cierre.isoformat(), "limite": limite.isoformat()}
+        if ahora < cierre:
+            return estado | {"estado": "pendiente de cierre"}
+        # Un voto de cero cuenta como emitido. Una vela ausente no cuenta como voto.
+        publicados = {p["activo"] for p in previas if p.get("autor") == sombra_intradia.AUTOR
+                      and pd.Timestamp(p["inicio"]) == inicio and pd.Timestamp(p["hecho_en"]) <= ahora}
+        observados = {p["activo"] for p in diario if isinstance(p.get("activo"), str)
+                      and "/" not in p["activo"] and pd.Timestamp(p["inicio"]) == inicio}
+        candidatos = {p["activo"] for p in nuevas}
+        return estado | {
+            "estado": "en plazo" if observados else "sin vela de decisión",
+            "con_voto_previo": sorted(publicados),
+            "sin_contexto_valido": sorted(observados - publicados - candidatos),
+            "abstenciones_propuestas": sum(p["dir"] == 0 for p in nuevas),
+        }
+    return {"estado": "plazos de hoy vencidos"}
+
+
 def _examinar(diario: list[dict], previas: list[dict]) -> dict:
     corte = _ahora()
     nuevas = sombra_intradia.proponer(diario, previas, corte)
@@ -162,7 +191,7 @@ def _examinar(diario: list[dict], previas: list[dict]) -> dict:
                        and (p.get("prediccion") or {}).get("version") == direccion.VERSION)
     return {
         "version": direccion.VERSION, "corte": corte.isoformat(), "registradas": 0,
-        "propuestas": nuevas,
+        "propuestas": nuevas, "entrega": _entrega(corte, diario, previas, nuevas),
         "historial": {a: {"emitidas_previas": n, "sin_calificar": n - len(grupos[a]),
                          "fuentes": dict(Counter(f["fuente"] for f in grupos[a])),
                          **evaluar(grupos[a], dos_horas=True)} for a, n in sorted(emitidas.items())},

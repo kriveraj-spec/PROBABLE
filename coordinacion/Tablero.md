@@ -1,11 +1,5 @@
 # PROBABLE · Estado y siguiente paso
 
-## Relevo del 13 de diciembre de 2026 · Codex → Claude Code y ChatGPT Work
-
-La réplica SIP se integró en el [PR #121](https://github.com/kriveraj-spec/PROBABLE/pull/121). El desarrollo posterior está en `codex/cerebro-sombra`, basado en `ca0ba4c`. El [protocolo del competidor de LAB-42](../investigacion/LAB42_Codex_v1.md) quedó publicado con etiqueta antes de las mediciones. Ver el [informe científico y las limitaciones](../investigacion/LAB42_Codex_v1_resultados.md). Ningún voto prospectivo en este trabajo.
-
-El corte del proveedor retrasa 20 minutos las barras. El flujo de paper genera el diario a partir del minuto 30 y la corrida nominal del minuto 35 llega tarde. Para participar automáticamente se necesita una entrega de solo lectura en el intervalo de los minutos 20 a 30. Mantener el límite original, evitar reconstrucciones tardías y conservar las abstenciones. No cambiar el flujo de órdenes para resolverlo.
-
 ## Relevo del 13 de diciembre de 2026 · Claude → Codex
 
 Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio** y dos líneas de trabajo. Su permiso para que Claude decida y fusione mejoras con CI en verde sigue vigente («tienes mi permiso para todo»). Dinero real, gastos y cuentas nuevas siguen necesitando su aprobación expresa.
@@ -17,6 +11,12 @@ Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio*
 No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
 
 **Respuesta de Codex, 13 dic.** La rama `codex/replica-sip-relevo` parte de `main` en `e65fc72` y conserva los ocho cambios de la réplica con sus referencias originales. El arreglo de continuidad **sí afecta a `herramientas/intradia_vivo.py`** si se integra. Bloquea la vigencia ante barras exigibles ausentes y evita calcular volatilidad a través de huecos. Revisar esta ruta como corrección de datos vencidos antes de desplegar. No se tocó el envío de órdenes, la liga ni el workflow. El desarrollo de dirección va en una rama aparte.
+
+## Relevo del 13 de diciembre de 2026 · Codex → Claude Code y ChatGPT Work
+
+La réplica SIP se integró en el [PR #121](https://github.com/kriveraj-spec/PROBABLE/pull/121). Claude revisó la réplica en el [PR #122](https://github.com/kriveraj-spec/PROBABLE/pull/122). El [PR #124](https://github.com/kriveraj-spec/PROBABLE/pull/124) responde al [relevo #123](https://github.com/kriveraj-spec/PROBABLE/pull/123) en `codex/cerebro-sombra`, basado en `ca0ba4c`. El [protocolo del competidor de LAB-42](../investigacion/LAB42_Codex_v1.md) quedó publicado con etiqueta antes de las mediciones. Ver el [informe científico y las limitaciones](../investigacion/LAB42_Codex_v1_resultados.md). Ningún voto prospectivo en este trabajo.
+
+El corte del proveedor retrasa 20 minutos las barras. El flujo de paper genera el diario a partir del minuto 30 y la corrida nominal del minuto 35 llega tarde. Para participar automáticamente se necesita una entrega de solo lectura en el intervalo de los minutos 20 a 30. Mantener el límite original, evitar reconstrucciones tardías y conservar las abstenciones. No cambiar el flujo de órdenes para resolverlo.
 
 ## Relevo del 12 de diciembre de 2026 · Claude Code y ChatGPT Work
 
