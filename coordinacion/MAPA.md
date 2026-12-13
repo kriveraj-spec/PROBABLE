@@ -168,6 +168,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab44b` · CMD `uv run python -m herramientas.lab44b` · LAB-44b: rango de 2 horas en días de la Fed con cuantiles que aprenden reunión a reunión (protocolo en investigacion/LAB44b.md).
 - MOD `herramientas.lab45` · CMD `uv run python -m herramientas.lab45` · LAB-45: eventos del calendario del mercado (vencimiento de opciones y feriados) — protocolo en investigacion/LAB45.md.
 - MOD `herramientas.lab46` · CMD `uv run python -m herramientas.lab46` · LAB-46: datos de empleo e inflación de las 8:30 (protocolo en investigacion/LAB46.md).
+- MOD `herramientas.lab49` · CMD `uv run python -m herramientas.lab49` · LAB-49: modo a presión «como vida real» (protocolo en investigacion/LAB49.md). Un modelo empieza sin saber nada en una fecha al azar, decide sube o baja en cada…
 - MOD `herramientas.lab5` · CMD `uv run python -m herramientas.lab5` · LAB-5 (investigacion/LAB5.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
@@ -252,3 +253,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-46` [eventos] Prima por anuncio en los días del informe de empleo y del IPC (8:30) · sin resultado · decisión seguir investigando · `investigacion/LAB46.md`
 - HIP `LAB-47` [noticias] Noticias leídas por Claude como rasgos (activo, signo, intensidad) y regla congelada noticias-v1 en la liga · sin resultado · decisión seguir investigando · `investigacion/LAB47.md`
 - HIP `LAB-48` [direccion-en-vivo] Modo a presión: forzado-v1 siempre vota sube o baja con probabilidad congelada (deriva, Fed, noticias) · sin resultado · decisión seguir investigando · `investigacion/LAB48.md`
+- HIP `LAB-49` [direccion-en-vivo] Modo a presión como vida real: logístico en línea y mezclador de expertos sin memoria, siempre sube o baja, miles de simulaciones · sin resultado · decisión seguir investigando · `investigacion/LAB49.md`
