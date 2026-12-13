@@ -85,15 +85,22 @@ def test_claves_duplicadas_y_fases_desconocidas(tmp_path):
 
 
 def test_rutina_por_defecto_sin_descargas(tmp_path, monkeypatch):
-    from herramientas import rutina, vigilar_tom
+    from herramientas import decidir, informe_agente, revision_mensual, rutina, vigilar_tom
     from probable import panel
 
     def prohibida():
         pytest.fail("la rutina local no debe descargar datos")
 
     monkeypatch.setattr(vigilar_tom, "descargar", prohibida)
+    # Ninguna prueba de la rutina debe sobrescribir el relevo ni el diario local.
+    (tmp_path / "coordinacion").mkdir()
+    monkeypatch.setattr(revision_mensual, "RAIZ", tmp_path)
+    monkeypatch.setattr(informe_agente, "SALIDA", tmp_path / "informe.md")
+    monkeypatch.setattr(decidir, "main", lambda: None)
+    monkeypatch.setattr(rutina, "FALLOS", tmp_path / "fallos.log")
     monkeypatch.setattr(panel, "SALIDA", tmp_path / "panel.html")
-    rutina.ejecutar()
+    assert not rutina.ejecutar()
+    assert (tmp_path / "coordinacion" / "Revision_mensual.md").is_file()
     assert "PROBABLE" in panel.SALIDA.read_text(encoding="utf-8")
 
 

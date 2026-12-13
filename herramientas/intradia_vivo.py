@@ -14,6 +14,7 @@ import math
 import os
 import sys
 from datetime import UTC, datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -25,6 +26,7 @@ from herramientas import pronostico_diario as pdx
 from herramientas.lab4 import RAIZ
 from herramientas.lab25 import realizada
 from herramientas.lab30 import ETF, mezcla
+from herramientas.reparar_barras import calendario
 from probable import intradia, monitor, stooq
 from probable import pronostico as pn
 from probable.lab7 import fred
@@ -42,6 +44,34 @@ PERDIDA = pn.PERDIDA_MAX * (intradia.BARRAS / 26 / pn.H) ** 0.5  # presupuesto s
 
 ESCALA_SESION = "sesion"  # LAB-38: escala con la volatilidad de la sesión en curso (acciones y ETF; cripto no)
 CAL_REPO = RAIZ / "calibraciones" / "intradia_2h.npz"  # versión compacta (2.001 cuantiles de z, sin fechas)
+VELA = intradia.VELA
+HORIZONTE = intradia.HORIZONTE
+
+
+@lru_cache(maxsize=16)
+def _rejilla_nyse(anio: int) -> pd.DatetimeIndex:
+    """Aperturas de velas completas del calendario, independientes de los precios recibidos."""
+    return calendario(f"{anio}-01-01", f"{anio}-12-31")[1]
+
+
+def _sesion(barras: pd.DataFrame, activo: str) -> pd.DataFrame:
+    s = intradia.sesion(barras, cripto=activo in CRIPTO)
+    if activo not in CRIPTO and not s.empty:
+        rejillas = [_rejilla_nyse(int(a)) for a in s.fecha.dt.year.unique()]
+        s = s.loc[s.inicio.isin(rejillas[0].append(rejillas[1:]))]
+    return s.sort_values("inicio").reset_index(drop=True)
+
+
+def _cabe(inicio: pd.Timestamp, activo: str) -> bool:
+    """Ambas etiquetas son de apertura. La última vela debe cerrar dentro de la sesión."""
+    if inicio.tzinfo is None:
+        return False
+    inicio = inicio.tz_convert("UTC")
+    fin = inicio + HORIZONTE
+    if activo in CRIPTO:
+        return inicio.date() == fin.date()
+    rejilla = _rejilla_nyse(inicio.year)
+    return inicio in rejilla and fin in rejilla
 
 
 def _vigente(d: dict) -> bool:
@@ -65,7 +95,11 @@ def calibracion() -> dict[str, dict]:
     for a in SIMBOLOS:
         archivo = (descargar_cripto.ruta(a) if a in CRIPTO
                    else RAIZ / "datos" / f"{a.lower()}_15m_sip_20160101_20250101.parquet")
-        s = intradia.sesion(pd.read_parquet(archivo, columns=["timestamp", "close"]), cripto=a in CRIPTO)
+        barras = pd.read_parquet(
+            archivo, columns=["timestamp", "close"],
+            filters=[("timestamp", "<", pd.Timestamp("2025-01-01", tz="UTC"))],
+        )
+        s = _sesion(barras, a)
         prf = intradia.perfil(s)
         if a in VOL_PROPIA and a not in CRIPTO:  # LAB-25: volatilidad realizada con las barras de 15 minutos
             sig = realizada(s)[1] / 100
@@ -77,7 +111,9 @@ def calibracion() -> dict[str, dict]:
         t = intradia.tabla(s, sig, prf, en_curso=a not in CRIPTO)
         salida[a] = {"z": t["z"].to_numpy(), "perfil": prf, "escala": None if a in CRIPTO else ESCALA_SESION}
     CAL.parent.mkdir(exist_ok=True)
-    np.savez(CAL, cal=np.array(salida, dtype=object))
+    if not CAL.exists():
+        with CAL.open("xb") as archivo:
+            np.savez(archivo, cal=np.array(salida, dtype=object))
     return salida
 
 
@@ -109,10 +145,6 @@ def descargar() -> pd.DataFrame:
     return df.loc[pd.to_datetime(df["timestamp"], utc=True) + intradia.VELA <= fin]
 
 
-VELA = intradia.VELA
-HORIZONTE = intradia.HORIZONTE
-
-
 def valido(p: dict) -> bool:
     """Una predicción incompleta no aporta evidencia ni puede sugerir una entrada."""
     campos = ("s", "cierre", "p05", "p50", "p95", "p_caida", "ventaja", "ajuste", "tamano", "costo")
@@ -130,6 +162,11 @@ def valido(p: dict) -> bool:
         and p["p05"] <= p["p50"] <= p["p95"] and 0 <= p["p_caida"] <= 1
         and 0 < p["tamano"] <= 1 and p["costo"] >= 0 and "excluido" not in p
     )
+
+
+def _admisible(p: dict) -> bool:
+    """Excluir las ventanas antiguas fuera de horario sin reescribir su evidencia."""
+    return valido(p) and _cabe(pd.Timestamp(p["inicio"]), p["activo"])
 
 
 def normalizar(diario: list[dict]) -> None:
@@ -157,7 +194,7 @@ def vigentes(diario: list[dict], ahora: datetime) -> dict[str, dict]:
         if a not in ultimos or decision >= ultimos[a][0]:
             ultimos[a] = (decision, p)
     return {a: p for a, (t, p) in ultimos.items()
-            if ahora < t + HORIZONTE and "resultado" not in p and valido(p)}
+            if ahora < t + HORIZONTE and "resultado" not in p and _admisible(p)}
 
 
 def _calificar(p: dict, cierres: pd.Series) -> None:
@@ -183,11 +220,12 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
         b = barras.loc[barras["symbol"] == a] if "symbol" in barras else barras.iloc[0:0]
         if b.empty:
             continue
-        s = intradia.sesion(b, cripto=a in CRIPTO).sort_values("inicio").reset_index(drop=True)
+        s = _sesion(b, a)
+        if s.empty:
+            continue
         if s.inicio.duplicated().any():
             raise ValueError(f"Barras duplicadas de {a}")
         cierres = s.set_index("inicio")["close"]
-        ultima = 95 if a in CRIPTO else 25
         cierre_dia = s.groupby("fecha")["close"].last()
         if a in VOL_PROPIA and a not in CRIPTO:
             # LAB-25 (adoptado): varianza realizada. En vivo arranca con 5 días en vez de 20 para no esperar un mes;
@@ -207,23 +245,23 @@ def actualizar(diario: list[dict], barras: pd.DataFrame, vix: pd.Series, cal: di
         escala = cal[a].get("escala")
         # Ambas rutas (diario previo y lote nuevo) alimentan la misma cola cronológica.
         memoria = intradia.MemoriaEscala(z)
+        cuantiles = np.quantile(z, pn.CUANTILES)
+        perdidas = []
         for p in diario:
-            if p["activo"] != a or not valido(p):
+            if p["activo"] != a or not _admisible(p):
                 continue
             if "resultado" not in p:
                 _calificar(p, cierres)
             # La memoria solo aprende de pronósticos hechos con la misma escala que la calibración vigente.
             if "resultado" in p and p.get("escala") == escala:
                 memoria.registrar(pd.Timestamp(p["inicio"]), p["resultado"]["r"], p["s"])
-        cuantiles = np.quantile(z, pn.CUANTILES)
+                perdidas.append(_perdidas(p, cuantiles))
         media = float(np.mean(z))
         # Mezcla aprendida entre la escala fija y la memoria (réplica en 16 activos, Respuesta_Claude_04):
         # cada sesión vota con el Winkler de sus pronósticos ya calificados; el peso se fija antes de la sesión.
-        perdidas = [_perdidas(p, cuantiles) for p in diario
-                    if p["activo"] == a and valido(p) and "resultado" in p and p.get("escala") == escala]
         pesos = {}
         for _, x in s.iterrows():
-            if x["franja"] + intradia.BARRAS > ultima or (x.inicio, a) in hechos:
+            if (x.inicio, a) in hechos or not _cabe(x.inicio, a):
                 continue
             parte = partes.get(x["franja"], np.nan)
             vol = sigma.get(x["fecha"], np.nan)
@@ -266,9 +304,10 @@ def _perdidas(p: dict, cuantiles) -> tuple[str, float, float]:
 
 
 def agregados(diario: list[dict]) -> dict:
-    cal = [p for p in diario if valido(p) and "resultado" in p]
+    admitidos = [p for p in diario if _admisible(p)]
+    cal = [p for p in admitidos if "resultado" in p]
     conteos = {"pronosticos": len(diario), "calificados": len(cal),
-               "excluidos": sum(not valido(p) for p in diario)}
+               "excluidos": len(diario) - len(admitidos)}
     if not cal:
         return conteos
     return {**conteos,
