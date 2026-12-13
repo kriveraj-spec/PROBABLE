@@ -46,6 +46,7 @@ ESCALA_SESION = "sesion"  # LAB-38: escala con la volatilidad de la sesión en c
 CAL_REPO = RAIZ / "calibraciones" / "intradia_2h.npz"  # versión compacta (2.001 cuantiles de z, sin fechas)
 VELA = intradia.VELA
 HORIZONTE = intradia.HORIZONTE
+VIX_RELLENO = 1  # sesiones que se puede arrastrar el último VIX conocido (13-dic-2026, revisión de PR 121)
 
 
 @lru_cache(maxsize=16)
@@ -302,6 +303,9 @@ def _sigma_previa(s, activo, completas, vix):
     fechas = completas.index
     v = pd.to_numeric(vix.reindex(fechas), errors="coerce")
     v = v.where(np.isfinite(v) & (v > 0))
+    # Si Cboe falla, FRED publica con un día de retraso: sin este relleno de UNA sesión, un día entero se
+    # quedaría sin pronósticos a 2 h. Un VIX de más de una sesión de antigüedad sigue sin usarse.
+    v = v.ffill(limit=VIX_RELLENO)
     if activo in CRIPTO:
         cierres = s.groupby("fecha").close.last().reindex(fechas).where(completas)
         sigma = intradia.sigma_diaria(activo, cierres, v, VOL_PROPIA)

@@ -64,9 +64,11 @@ def main() -> None:
     diario_2h = ([json.loads(x) for x in intradia_vivo.DIARIO.read_text(encoding="utf-8").splitlines() if x.strip()]
                  if intradia_vivo.DIARIO.exists() else [])
     p2 = intradia_vivo.vigentes(diario_2h, ahora)
+    ultimos_2h = ultimos(diario_2h, "inicio")
+    bloqueados = {a for a, p in ultimos_2h.items() if intradia_vivo._bloqueado(p, ahora) and a not in p2}
     libros = cp.leer_libros()
     lineas, avisos = si.evaluar(ahora, posiciones, libros, paper_intradia.leer(), p1, p2, pendientes,
-                                proxima_diaria(ahora), corrida, VIGILADOS)
+                                proxima_diaria(ahora), corrida, VIGILADOS, bloqueados)
     p5 = ultimos(pdx.leer_diario(), "fecha", lambda p: p["h"] == 5)
     precios = {s: d["cierre_previo"] or d["precio"] for s, d in posiciones.items() if d["cierre_previo"] or d["precio"]}
     for s, p in p5.items():
@@ -88,7 +90,7 @@ def main() -> None:
         for x in nuevas:
             f.write(json.dumps({"hora_utc": ahora.isoformat(), "hora_lima": si.lima(ahora), "clave": x.clave(),
                                 **si.a_dict(x)}, ensure_ascii=False) + "\n")
-    texto = si.redactar(ahora, lineas, avisos, nuevas) + linea_liga()
+    texto = si.redactar(ahora, lineas, avisos, nuevas, si.marcador(diario_2h)) + linea_liga()
     SALIDA.write_text(texto, encoding="utf-8")
     print(texto)
 

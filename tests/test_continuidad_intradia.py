@@ -103,7 +103,10 @@ def test_rv_no_arrastra_un_salto_sobre_una_laguna():
 def test_vix_ausente_y_fecha_adulterada_no_entran_en_la_memoria():
     b, vix, cal = mercado("SPY")
     sin_vix = iv.actualizar([], b, vix.drop(vix.index[1]), cal)
-    assert {p["fecha"] for p in sin_vix} == {"2026-12-10", "2026-12-14"}
+    # Un VIX faltante se cubre con el de la sesión anterior (VIX_RELLENO = 1); dos seguidos apagan el día.
+    assert {p["fecha"] for p in sin_vix} == {"2026-12-10", "2026-12-11", "2026-12-14"}
+    sin_dos = iv.actualizar([], b, vix.drop(vix.index[1:3]), cal)
+    assert {p["fecha"] for p in sin_dos} == {"2026-12-10", "2026-12-11"}  # el 14 necesitaría el VIX del 11
     completo = iv.actualizar([], b, vix, cal)
     falsa = dict(completo[-1], fecha="2026-12-09", ajuste_memoria=500)
     assert iv.agregados([falsa])["excluidos"] == 1
@@ -153,3 +156,19 @@ def test_entrega_vacia_fechas_y_aislamiento():
     assert iv.vigentes(d, corte)
     iv.revisar_entrega(d, pd.DataFrame(), corte, corte)
     assert not iv.vigentes(d, corte)
+
+
+def test_vix_atrasado_una_sesion_no_apaga_el_dia():
+    """Si Cboe falla y FRED va un día atrás, se usa el VIX de la sesión anterior; dos sesiones, no."""
+    import numpy as np
+    import pandas as pd
+
+    from herramientas import intradia_vivo as iv
+    fechas = pd.to_datetime(["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"])
+    s = pd.DataFrame([{"fecha": f, "franja": k, "close": 700 * (1 + 0.001 * np.sin(k + f.day))}
+                      for f in fechas for k in range(26)])
+    completas = pd.Series(True, index=fechas)
+    uno = iv._sigma_previa(s, "SPY", completas, pd.Series([20.0, 21.0], index=fechas[:2]))
+    assert uno.loc["2026-12-14"] == 0.21  # VIX del 10 arrastrado una sesión al 11
+    dos = iv._sigma_previa(s, "SPY", completas, pd.Series([20.0], index=fechas[:1]))
+    assert np.isnan(dos.loc["2026-12-14"])  # dos sesiones de atraso: no se pronostica
