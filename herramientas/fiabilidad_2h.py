@@ -14,16 +14,25 @@ from probable import intradia
 from probable.diario_experimentos import registrar
 
 
-def fallos_diarios(b):
+def conteos_diarios(b):
+    """Errores al cierre de cada sesión completa, sobre barras auditadas por A1."""
     s = intradia.sesion(b).sort_values("inicio")
     perfil = intradia.perfil(s.loc[s.fecha < "2018-01-01"])
     t = intradia.tabla(s, realizada(s)[1] / 100, perfil, en_curso=True)
-    lo, hi = np.quantile(t.loc[t.fecha < "2018-01-01", "z"], [0.05, 0.95])
+    cal = t.loc[t.fecha < "2018-01-01", "z"]
+    if cal.empty or not np.isfinite(t.z).all() or t.inicio.duplicated().any():
+        raise ValueError("Calibración o ventanas inválidas")
+    lo, hi = np.quantile(cal, [0.05, 0.95])
     pr = t.loc[t.fecha >= "2018-01-01"]
-    y = (~pr.z.between(lo, hi)).groupby(pr.fecha).mean()
-    if len(y) != 1008 or len(pr) != 18036:
+    conteos = (~pr.z.between(lo, hi)).groupby(pr.fecha).agg(fallos="sum", ventanas="size")
+    if len(conteos) != 1008 or len(pr) != 18036:
         raise ValueError("Cobertura de ventanas distinta de A1")
-    return y
+    return conteos
+
+
+def fallos_diarios(b):
+    c = conteos_diarios(b)
+    return c.fallos / c.ventanas
 
 
 def calcular(b):
