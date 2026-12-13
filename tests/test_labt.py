@@ -73,6 +73,13 @@ def test_labt2_unidades():
     assert labt2.a_millones(pd.Series([7_000_000.0])).iloc[0] == 7_000_000
 
 
+CAL = {"encogimiento": 0.5, "fraccion_kelly": 0.25, "veto_noticias": 2,
+       "freno": {"sesiones": 10, "min_sesiones": 5, "t": -2.0},
+       "senales": [{"id": "deriva", "activos": ["SPY", "QQQ", "IWM", "DIA"], "signo": 1, "pb_2h": 1.7},
+                   {"id": "fomc_previa", "activos": ["SPY", "QQQ", "IWM", "DIA"], "signo": 1, "pb_2h": 7.8},
+                   {"id": "subastas_previa", "activos": ["TLT"], "signo": -1, "pb_2h": 1.4}]}
+
+
 def _fila(inicio: str, activo="SPY", r=0.001, ancho=0.004) -> dict:
     return {"inicio": inicio, "activo": activo, "p05": -ancho, "p95": ancho, "costo": 0.00025, "resultado": {"r": r}}
 
@@ -83,7 +90,7 @@ def test_integral_apuesta_solo_con_ventaja_validada_y_se_queda_quieto_lo_demas()
     d = [_fila("2024-01-31 09:45:00-05:00"), _fila("2024-01-30 09:45:00-05:00"), _fila("2024-01-30 13:45:00-05:00"),
          _fila("2024-01-31 12:45:00-05:00")]
     t = L.tabla(d)
-    x = integral.decidir(t, integral.activas(t, {date(2024, 1, 31)}), pd.Series(0.0, index=t.index))
+    x = integral.decidir(t, integral.activas(t, {date(2024, 1, 31)}), pd.Series(0.0, index=t.index), CAL)
     por = dict(zip(t.inicio.astype(str), x.dir))
     assert por["2024-01-31 09:45:00-05:00"] == 1.0          # día de la Fed, antes del anuncio
     assert por["2024-01-30 09:45:00-05:00"] == 0.0          # día normal: la deriva no cubre el costo
@@ -98,7 +105,7 @@ def test_integral_noticias_vetan_y_subastas_no_cubren_costo_a_2h():
     t = L.tabla(d)
     sub = pd.Series([0.0, -1.0], index=t.index) if t.activo.iloc[1] == "TLT" else pd.Series([-1.0, 0.0], index=t.index)
     act = integral.activas(t, {date(2024, 1, 31)}, sub)
-    x = integral.decidir(t, act, pd.Series(-3.0, index=t.index))
+    x = integral.decidir(t, act, pd.Series(-3.0, index=t.index), CAL)
     assert (x.dir == 0).all()
     assert set(x.razon) == {"noticias fuertes en contra: paso", "ventaja no cubre el costo: paso"}
 
@@ -108,8 +115,16 @@ def test_integral_freno_tras_racha_de_perdidas():
     fechas = [str(f.date()) for f in pd.bdate_range("2024-03-04", periods=8)]
     d = [_fila(f"{f} 09:45:00-05:00", r=-0.003 - 0.0001 * k) for k, f in enumerate(fechas)]
     t = L.tabla(d)
-    x = integral.decidir(t, integral.activas(t, {pd.Timestamp(f).date() for f in fechas}), pd.Series(0.0, index=t.index))
+    x = integral.decidir(t, integral.activas(t, {pd.Timestamp(f).date() for f in fechas}), pd.Series(0.0, index=t.index), CAL)
     assert (x.dir.iloc[:5] == 1).all()
     # Para UNA sesión y después vuelve a apostar (la historia se reinicia).
     assert x.razon.iloc[5].startswith("freno")
     assert (x.dir.iloc[6:] == 1).all()
+
+
+def test_calibracion_real_se_queda_quieta_a_2h():
+    # Con las ventajas medidas dentro de ventanas de 2 h (LAB-T8), ninguna señal cubre el costo: paso.
+    from herramientas import integral
+    t = L.tabla([_fila("2024-01-31 09:45:00-05:00")])
+    x = integral.decidir(t, integral.activas(t, {date(2024, 1, 31)}), pd.Series(0.0, index=t.index))
+    assert (x.dir == 0).all()
