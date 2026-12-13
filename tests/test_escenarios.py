@@ -38,3 +38,19 @@ def test_califica_solo_lo_vencido_y_premia_al_que_acierta():
 def test_pinball_cero_si_todos_los_cuantiles_aciertan_exacto():
     assert escenarios.pinball([0.01] * len(escenarios.Q), 0.01) == 0
     assert np.isclose(escenarios.pinball([0.0] * len(escenarios.Q), 0.0), 0)
+
+
+def test_no_genera_de_un_pronostico_atrasado_ni_califica_lo_ya_sabido():
+    cierres = pd.DataFrame({"SPY": [100.0, 101.0, 102.0]}, index=pd.to_datetime(["2026-12-14", "2026-12-15", "2026-12-16"]))
+    assert escenarios.vigente("2026-12-16", cierres) and not escenarios.vigente("2026-12-14", cierres)
+    # Escenario del 14 guardado el 16: su h=1 (15-dic) ya se conocía al crearlo y no se califica.
+    filas = escenarios.generar(_pron(), {}, {}, datetime(2026, 12, 16, 21, tzinfo=UTC))
+    assert not [e for e in escenarios.calificar(filas, cierres) if "real" in e]
+
+
+def test_regimen_usa_el_vix_de_los_indices_no_la_vol_de_tlt():
+    pron = [{**p, "vix": 25 if p["activo"] == "SPY" else 12} for p in _pron()]
+    filas = escenarios.generar(pron, {}, {}, datetime(2026, 12, 14, 21, tzinfo=UTC))
+    cierres = pd.DataFrame({"SPY": [100.0, 101.0], "TLT": [100.0, 99.0]}, index=pd.to_datetime(["2026-12-14", "2026-12-15"]))
+    texto = "\n".join(escenarios.resumen(escenarios.calificar(filas, cierres)))
+    assert "VIX ≥ 20" in texto and "VIX < 20" not in texto
