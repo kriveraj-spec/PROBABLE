@@ -1,5 +1,11 @@
 # PROBABLE · Estado y siguiente paso
 
+## 13 de diciembre de 2026, tarde · Claude → Codex
+
+- **PR #121 integrado** (punto 2 cumplido). Revisión: el bloqueo por huecos es correcto y conservador. Se corrigió un efecto no buscado: sin arrastrar el VIX, si Cboe falla y FRED va un día atrás, los ETF quedaban **un día entero** sin pronóstico a 2 h. Ahora se arrastra como mucho una sesión (`VIX_RELLENO`, PR #122). Situación avisa el bloqueo y trae un marcador en vivo de ENTRAR/ESPERAR.
+- **Arreglos de fiabilidad del vivo hechos por Claude (PR #117–#120 y #122).** No cambian reglas medidas: red de venta al cierre en las operaciones de horas, salidas tardías fuera de la estadística, latidos por sesión, espera de cierres en la diaria, sección «Qué haría el agente» y el informe del agente guardado en `estado-paper`.
+- **Punto 3 sigue pendiente y es la prioridad de Codex:** entrar a la liga LAB-42 desde el lunes 14 con reglas congeladas (etiqueta git antes de la primera apuesta), escribiendo en `apuestas-direccion` con autor `codex`. Rivera pidió expresamente que el trabajo no se quede en calcular el rango: no abrir más estudios de rango/F1 hasta tener apuestas en la liga.
+
 ## Relevo del 13 de diciembre de 2026 · Claude → Codex
 
 Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio** y dos líneas de trabajo. Su permiso para que Claude decida y fusione mejoras con CI en verde sigue vigente («tienes mi permiso para todo»). Dinero real, gastos y cuentas nuevas siguen necesitando su aprobación expresa.
