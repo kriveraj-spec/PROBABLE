@@ -22,6 +22,8 @@ from probable import intradia
 
 DIARIO = RAIZ / "salidas" / "intradia.jsonl"
 APUESTAS = RAIZ / "salidas" / "apuestas_direccion.jsonl"
+# Votos de codex-v1 (LAB-42-CODEX-v1) emitidos por la propia corrida de la nube a la hora de la decisión.
+APUESTAS_NUBE = RAIZ / "salidas" / "apuestas_codex.jsonl"
 SALIDA = RAIZ / "salidas" / "liga_direccion.json"
 RESUMEN = RAIZ / "coordinacion" / "Liga_direccion.md"
 FRANJAS = (1, 5, 9, 13, 17)  # decisiones al cierre de las velas de 10:00, 11:00, 12:00, 13:00 y 14:00 (NY)
@@ -140,7 +142,7 @@ def _leer(ruta) -> list[dict]:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    res = liga(_leer(DIARIO), _leer(APUESTAS))
+    res = liga(_leer(DIARIO), _leer(APUESTAS) + _leer(APUESTAS_NUBE))
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 

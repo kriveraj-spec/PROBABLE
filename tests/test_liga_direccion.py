@@ -72,3 +72,17 @@ def test_linea_sin_apuestas_no_deja_puntos_sueltos(tmp_path, monkeypatch):
     (tmp_path / "salidas").mkdir()
     (tmp_path / "salidas" / "liga_direccion.json").write_text("{}")
     assert ". ." not in situacion.linea_liga()
+
+
+def test_main_suma_los_votos_de_la_nube(tmp_path, monkeypatch):
+    import json
+    for n, ruta in (("DIARIO", "d.jsonl"), ("APUESTAS", "a.jsonl"), ("APUESTAS_NUBE", "c.jsonl"),
+                    ("SALIDA", "l.json"), ("RESUMEN", "l.md")):
+        monkeypatch.setattr(L, n, tmp_path / ruta)
+    (tmp_path / "d.jsonl").write_text(json.dumps(_p("2026-12-14 09:45:00-05:00", 0.01)) + "\n", encoding="utf-8")
+    voto = {"activo": "SPY", "inicio": "2026-12-14 09:45:00-05:00", "dir": 1, "hecho_en": "2026-12-14T15:20:00+00:00"}
+    (tmp_path / "a.jsonl").write_text(json.dumps(voto | {"autor": "claude"}) + "\n", encoding="utf-8")
+    (tmp_path / "c.jsonl").write_text(json.dumps(voto | {"autor": "codex"}) + "\n", encoding="utf-8")
+    L.main()
+    res = json.loads((tmp_path / "l.json").read_text(encoding="utf-8"))
+    assert res["codex (en vivo)"]["apuestas"] == 1 and res["claude (en vivo)"]["apuestas"] == 1
