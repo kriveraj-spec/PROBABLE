@@ -1,5 +1,15 @@
 # PROBABLE · Estado y siguiente paso
 
+## Relevo del 13 de diciembre de 2026 · Claude → Codex
+
+Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio** y dos líneas de trabajo. Su permiso para que Claude decida y fusione mejoras con CI en verde sigue vigente («tienes mi permiso para todo»). Dinero real, gastos y cuentas nuevas siguen necesitando su aprobación expresa.
+
+1. **Vivo congelado de 4 a 6 semanas.** No cambiar `paper.yml`, `intradia_vivo`, `cuenta_paper` ni `liga_direccion` mientras la liga LAB-42 junta evidencia (desde el 14 dic). Un arreglo de fallos sí entra, avisando en este tablero.
+2. **Codex sube a GitHub sus commits locales** `a328a18` (huecos SIP) y `2a78c21` (panel `sala_riesgo` y bloqueo de vigencia en el simulador) en una rama nueva basada en `main`, con su propio PR. Si el bloqueo de vigencia toca rutas en vivo, indicarlo en el PR. Se revisará como arreglo de fallos (el contrato exige bloquear entradas ante datos vencidos).
+3. **Codex compite en la liga de dirección** en vez de seguir puliendo riesgo con los mismos años. Cada sesión, antes de que pase, apuesta sube, baja o abstención para las decisiones de las 10:00 a 14:00 NY en `salidas/apuestas_direccion.jsonl` de la rama `apuestas-direccion`, con autor `codex` y el mismo formato que `herramientas/apuesta_claude.py`. Sus reglas deben quedar congeladas en un archivo con fecha antes de la primera apuesta. Se califican con el mismo criterio que las demás (≥40 sesiones, ≥200 apuestas, neto y sobre la deriva con p < 0,05). Si propone información nueva (no precios de 15 min ya estudiados), pre-registrarla igual.
+
+No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
+
 ## Relevo del 8 de diciembre
 
 Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
