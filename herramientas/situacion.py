@@ -10,7 +10,7 @@ import sys
 from datetime import UTC, date, datetime, timedelta
 
 from herramientas import cuenta_paper as cp
-from herramientas import intradia_vivo, paper_fomc, paper_intradia
+from herramientas import intradia_vivo, paper_fomc, paper_intradia, paper_subastas
 from herramientas import pronostico_diario as pdx
 from probable import calendario
 from probable import situacion as si
@@ -75,6 +75,12 @@ def main() -> None:
     ultimos_2h = ultimos(diario_2h, "inicio")
     bloqueados = {a for a, p in ultimos_2h.items() if intradia_vivo._bloqueado(p, ahora) and a not in p2}
     libros = cp.leer_libros()
+    # Cortos de evento (TLT antes de las subastas, LAB-50): no son de los libros diarios ni de horas; se apartan
+    # para que la conciliación no los tome por descuadre y se informan aparte.
+    cortos = paper_subastas.abiertas()
+    for s, q in cortos.items():
+        if s in posiciones:
+            posiciones[s] = posiciones[s] | {"cantidad": posiciones[s]["cantidad"] - q}
     lineas, avisos = si.evaluar(ahora, posiciones, libros, paper_intradia.leer() + _fomc_como_horas(), p1, p2, pendientes,
                                 proxima_diaria(ahora), corrida, VIGILADOS, bloqueados)
     p5 = ultimos(pdx.leer_diario(), "fecha", lambda p: p["h"] == 5)
@@ -86,6 +92,9 @@ def main() -> None:
     aviso = paper_intradia.aviso_latidos(ahora.astimezone(paper_intradia.NY).date().isoformat())
     if aviso:
         avisos.append(aviso)
+    for s, q in cortos.items():
+        avisos.append(f"Posición de evento abierta (simulación): {s} en corto {-q:g} acciones antes de la subasta del Tesoro "
+                      "(libro subastas_previa o su placebo); se recompra al cierre del día de la subasta.")
     fed = calendario.aviso_fomc(ahora)
     if fed:
         avisos.append(fed)

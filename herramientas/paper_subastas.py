@@ -63,6 +63,11 @@ def guardar(ops: list[dict]) -> None:
     DIARIO.write_text("".join(json.dumps(o) + "\n" for o in ops), encoding="utf-8")
 
 
+def sin_precio(o: dict) -> bool:
+    return bool((o.get("entrada_id") and o.get("precio_entrada") is None)
+                or (o.get("salida_id") and o.get("precio_salida") is None))
+
+
 def abiertas(ops: list[dict] | None = None) -> dict[str, float]:
     """Acciones en corto aún abiertas (negativas) para que la cuenta diaria no las tome por descuadre."""
     total: dict[str, float] = {}
@@ -90,9 +95,10 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precio: float |
             continue
         prevista = date.fromisoformat(o["salida_prevista"])
         if (hoy == prevista and t >= CIERRE) or hoy > prevista:
+            o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista
             if enviar:
                 o["salida_id"] = _orden(cli, o["cantidad"], compra=True)
-            o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista
+                guardar(ops)  # la orden aceptada se guarda antes de cualquier otra llamada que pueda fallar
             hecho.append(f"recompra {o['cantidad']} {SIMBOLO} ({o['estrategia']})")
     for p in planes:  # ventas en corto
         if hoy != p["entrada"] or not CIERRE <= t < CIERRE_FIN or not precio:
@@ -103,14 +109,19 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precio: float |
         o = {"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "subasta": p["subasta"].isoformat(),
              "simbolo": SIMBOLO, "cantidad": q, "senal_precio": precio, "entrada_hora": ny.isoformat(),
              "salida_prevista": p["salida"].isoformat()}
+        ops.append(o)
         if enviar and q > 0:
             o["entrada_id"] = _orden(cli, q, compra=False)
-        ops.append(o)
+            guardar(ops)
         hecho.append(f"vende en corto {q} {SIMBOLO} ({p['estrategia']})")
     for o in ops:
         for clave, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):
             if o.get(pid) and o.get(clave) is None:
-                r = cli.get_order_by_id(o[pid])
+                try:
+                    r = cli.get_order_by_id(o[pid])
+                except Exception as e:  # noqa: BLE001 — se reintenta en la próxima corrida
+                    hecho.append(f"precio de {o[pid]} aún no disponible ({e})")
+                    continue
                 o[clave] = float(r.filled_avg_price) if r.filled_avg_price else None
     if enviar:
         guardar(ops)
@@ -157,7 +168,7 @@ def main(argv: list[str] | None = None) -> None:
         return
     fechas = [date.fromisoformat(x["fecha"]) for x in proximas]
     planes = plan(proximas, sesiones(min(fechas) - timedelta(days=40), max(fechas)), ahora)
-    pendiente = any(o.get("entrada_id") and "salida_id" not in o for o in leer())
+    pendiente = any((o.get("entrada_id") and "salida_id" not in o) or sin_precio(o) for o in leer())
     if not pendiente and not any(p["entrada"] == ahora.date() for p in planes):
         print("Hoy no toca nada.")
         return
