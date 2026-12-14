@@ -63,7 +63,7 @@ Conclusión para PROBABLE: los 40+ laboratorios fallidos son lo normal, no un er
 |---|---|---|---|---|
 | 13F (SEC EDGAR) | Sí | hasta 45 días | No; horizonte trimestral | Idea en reserva (LAB-T4) |
 | Form 4, compras de directivos (EDGAR) | Sí | 2 días | Semanas | Idea en reserva (LAB-T5), ya en el plan de dirección |
-| COT de la CFTC | Sí | 3 días | Semanas | El servidor de la CFTC rechaza este contenedor; probar desde la nube de GitHub (LAB-T3) |
+| COT de la CFTC | Sí | 3 días | Semanas | **Probada: LAB-T3, no pasa** (la nube de GitHub sí descarga la CFTC) |
 | Flujos de ETF | Parcial, de pago casi siempre | 1 día | Días | Sin fuente gratuita fiable |
 | Campeonatos (USIC, World Cup) | Solo rankings | — | No hay operaciones detalladas | Solo como advertencia de supervivencia |
 | Liquidez de la Fed (FRED, H.4.1) | Sí | publicada el jueves 16:30 ET | Semana | **Probada ahora: LAB-T2** |
@@ -72,7 +72,8 @@ Conclusión para PROBABLE: los 40+ laboratorios fallidos son lo normal, no un er
 
 - **LAB-T1 «mano caliente» (en la liga desde el 14-dic).** Copia al competidor con mejor neto de las 20 sesiones previas solo si su t ≥ 1,645; si no, pasa. Sale de la persistencia de los mejores. Protocolo en [LAB_T1](../investigacion/LAB_T1.md). Puede votar desde finales de diciembre.
 - **LAB-T2 liquidez de la Fed (prueba histórica en la nube).** Idea de Druckenmiller: la semana tras una subida de la liquidez neta de la Fed rinde más. Protocolo en [LAB_T2](../investigacion/LAB_T2.md). **No pasó** ([resultados](../investigacion/LAB_T2_resultados.md)): la liquidez semanal no anticipa la semana siguiente (L46).
-- **En reserva:** LAB-T3 extremos del COT (Larry Williams, Briese) si la nube de GitHub puede descargarlo; LAB-T6 tamaño por Kelly fraccionado en los libros `fomc_previa` y `subastas-v1` cuando acabe la congelación; LAB-T7 freno por racha de pérdidas, medido sobre el diario de la cuenta paper.
+- **LAB-T3 extremos del COT** (Larry Williams, Briese). Protocolo en [LAB_T3](../investigacion/LAB_T3.md). **No pasó** ([resultados](../investigacion/LAB_T3_resultados.md)): ni en SPY, TLT ni oro la semana tras un extremo de los especuladores se distingue (p 0,31–0,71; L47).
+- **En reserva:** LAB-T6 tamaño por Kelly fraccionado en los libros `fomc_previa` y `subastas-v1` cuando acabe la congelación; LAB-T7 freno por racha de pérdidas, medido sobre el diario de la cuenta paper.
 
 ## 6. Qué cambia en el cerebro
 
