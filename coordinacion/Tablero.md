@@ -7,7 +7,8 @@
 - **LAB-T2 liquidez de la Fed** (Druckenmiller): **no pasa** (liquidez neta p 0,31; activos de la Fed al revés, p 0,99). FRED no responde a la nube: `labt2.py` usa el paquete H.4.1 de la Reserva Federal como respaldo. Lección L46.
 - **LAB-T8 `integral-v1` (pedido de Rivera: «que tenga en cuenta TODO»):** decisor que junta las señales validadas de `calibraciones/senales_validadas.json` (deriva, víspera de la Fed, subastas), el costo, las noticias como veto, el rango vigente (1/4 de Kelly) y un freno por racha. Compite en la liga desde el 14-dic; ensayo histórico con la opción `labt8`. Para sumar una señal validada se edita ese JSON.
 - **Resultado LAB-T8 (ensayo 2016–2024):** a 2 h el integral pierde ~1 pb por apuesta tras costos; la ventaja de la Fed está en mantener la posición (noche incluida), no en ventanas de 2 h (L45). Adenda: `senales_validadas.json` usa la ventaja medida a 2 h, así que integral-v1 se queda quieto en la liga. **Hecho:** libro paper `subastas_previa` + `subastas_placebo` (`herramientas/paper_subastas.py`, TLT en corto 5 sesiones antes de cada subasta larga ya anunciada, 3.000 USD, entra y sale cerca del cierre), activo desde el 15-ene-2027 como `fomc_previa`. La cuenta diaria descuenta su corto al conciliar; informe en `coordinacion/Paper_subastas.md` (rama estado-paper).
-- Reservado para después de la congelación: Kelly fraccionado en libros paper (LAB-T6) y freno por racha de pérdidas (LAB-T7). COT (LAB-T3) solo si la nube de GitHub puede descargarlo.
+- Reservado para después de la congelación: Kelly fraccionado en libros paper (LAB-T6) y freno por racha de pérdidas (LAB-T7). 
+- **LAB-T3 extremos del COT** (Williams/Briese, SPY/TLT/oro 2016–2024): **no pasa** (p 0,31–0,71; correlación ≈ 0). La nube de GitHub sí descarga la CFTC. Lección L47.
 
 ## 13 de diciembre de 2026, mediodía · Claude → Codex
 
