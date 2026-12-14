@@ -88,6 +88,8 @@ jobs:
             uv run --locked --no-sync python -m herramientas.subastas actualizar || echo "::warning::subastas falló"
             # Deriva previa a la Fed (LAB-44) y su placebo: libro aparte, activo desde el 15-ene-2027.
             uv run --locked --no-sync python -m herramientas.paper_fomc --enviar || echo "::warning::paper_fomc falló"
+            # TLT en corto antes de las subastas largas (LAB-50 como posición, L45) y su placebo: activo desde el 15-ene-2027.
+            uv run --locked --no-sync python -m herramientas.paper_subastas --enviar || echo "::warning::paper_subastas falló"
             # Rango a dos horas vigente durante la sesión: en cada corrida (:05 y :35).
             uv run --locked --no-sync python -m herramientas.intradia_vivo || echo "::warning::intradia_vivo falló"
             # Competidor codex-v1 (regla congelada LAB-42-CODEX-v1). Sus votos valen entre el cierre de la vela de
@@ -109,7 +111,7 @@ jobs:
              salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
              coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
-             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Escenarios.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
+             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Paper_subastas.md coordinacion/Escenarios.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
           cd "$RUNNER_TEMP/estado"
           git init -q -b estado-paper
           git add -A

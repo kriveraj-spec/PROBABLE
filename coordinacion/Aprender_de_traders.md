@@ -71,7 +71,7 @@ Conclusión para PROBABLE: los 40+ laboratorios fallidos son lo normal, no un er
 ## 5. Hipótesis nuevas
 
 - **LAB-T1 «mano caliente» (en la liga desde el 14-dic).** Copia al competidor con mejor neto de las 20 sesiones previas solo si su t ≥ 1,645; si no, pasa. Sale de la persistencia de los mejores. Protocolo en [LAB_T1](../investigacion/LAB_T1.md). Puede votar desde finales de diciembre.
-- **LAB-T2 liquidez de la Fed (prueba histórica en la nube).** Idea de Druckenmiller: la semana tras una subida de la liquidez neta de la Fed rinde más. Protocolo en [LAB_T2](../investigacion/LAB_T2.md); resultados en `investigacion/LAB_T2_resultados.md` al correr.
+- **LAB-T2 liquidez de la Fed (prueba histórica en la nube).** Idea de Druckenmiller: la semana tras una subida de la liquidez neta de la Fed rinde más. Protocolo en [LAB_T2](../investigacion/LAB_T2.md). **No pasó** ([resultados](../investigacion/LAB_T2_resultados.md)): la liquidez semanal no anticipa la semana siguiente (L46).
 - **En reserva:** LAB-T3 extremos del COT (Larry Williams, Briese) si la nube de GitHub puede descargarlo; LAB-T6 tamaño por Kelly fraccionado en los libros `fomc_previa` y `subastas-v1` cuando acabe la congelación; LAB-T7 freno por racha de pérdidas, medido sobre el diario de la cuenta paper.
 
 ## 6. Qué cambia en el cerebro
