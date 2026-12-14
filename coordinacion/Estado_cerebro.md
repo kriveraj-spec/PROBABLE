@@ -338,3 +338,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Señales validadas (LAB-44, LAB-50), rango vigente, noticias LAB-47 y diario de la liga; ensayo con SIP 2016–2024, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T8.md`.
+
+### LAB-T3: Índice COT (Williams/Briese): tras especuladores muy cortos la semana rinde más que tras muy largos (SPY, TLT, GLD)
+
+Usa Informes COT de la CFTC 2012–2024 y cierres diarios SIP 2016–2024, con frecuencia semanal.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T3.md`.

@@ -144,3 +144,24 @@ def test_labt2_lee_el_paquete_h41_de_la_fed():
     series = labt2.series_ddp(b.getvalue())
     nombre, _, s = labt2.elegir(series, "WALCL")
     assert nombre == "TA.WW" and s.iloc[-1] == 4_100_000
+
+
+def test_labt3_indice_cot_y_entrada_tras_la_publicacion():
+    from herramientas import labt3
+    n = pd.Series([0.0, 10.0, 5.0, 10.0], index=[date(2020, 1, d) for d in (7, 14, 21, 28)])
+    idx = labt3.indice_cot(n, semanas=3)
+    assert pd.isna(idx.iloc[1]) and idx.iloc[2] == 50.0 and idx.iloc[3] == 100.0
+    dias = [d.date() for d in pd.bdate_range("2020-01-02", "2020-02-14")]
+    cierre = pd.Series(range(100, 100 + len(dias)), index=dias, dtype=float)
+    s = labt3.semanas(cierre, idx)
+    # Martes 21-ene → publicado el viernes 24 a las 15:30 → entra el lunes 27, sale 5 sesiones después.
+    assert s.index[0] == date(2020, 1, 27)
+
+
+def test_labt3_neto_por_codigo():
+    from herramientas import labt3
+    t = pd.DataFrame({"Report_Date_as_YYYY-MM-DD": ["2020-01-07", "2020-01-07"],
+                      "CFTC_Contract_Market_Code": ["13874A", "999999"],
+                      "Lev_Money_Positions_Long_All": [100, 5], "Lev_Money_Positions_Short_All": [40, 1]})
+    s = labt3.neto(t, "13874A", "Lev_Money_Positions_Long_All", "Lev_Money_Positions_Short_All")
+    assert s.to_dict() == {date(2020, 1, 7): 60.0}
