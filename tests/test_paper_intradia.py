@@ -156,3 +156,28 @@ def test_latidos(tmp_path, monkeypatch):
     for h in range(13):
         pi.latido(datetime(2026, 12, 14, 9, 35, tzinfo=pi.NY) + pi.timedelta(minutes=30 * h))
     assert pi.aviso_latidos("2026-12-15") is None
+
+
+class Lavado(Falso):
+    """Como Alpaca el 14-dic: rechaza una compra de mercado si ya hay una venta al cierre del mismo símbolo."""
+
+    def submit_order(self, req):
+        from alpaca.common.exceptions import APIError
+        if "buy" in str(req.side).lower() and any(o[0] == req.symbol and "sell" in o[1].lower() and "CLS" in o[3]
+                                                  for o in self.ordenes):
+            raise APIError('{"code":40310000,"message":"potential wash trade detected. use complex orders"}')
+        return super().submit_order(req)
+
+
+def test_orden_rechazada_no_tumba_la_corrida(tmp_path, monkeypatch):
+    monkeypatch.setattr(pi, "DIARIO", tmp_path / "d.jsonl")
+    monkeypatch.setattr(pi, "RESUMEN", tmp_path / "r.md")
+    cli = Lavado()
+    pi.paso(cli, datetime(2026, 12, 10, 10, 5, tzinfo=pi.NY), True, barras={"SPY": barras([700.0, 700.5])}, prev={"SPY": 699.0})
+    n = len(cli.ordenes)
+    hechos = pi.paso(cli, datetime(2026, 12, 10, 14, 5, tzinfo=pi.NY), True,
+                     barras={"SPY": barras([700.0, 696.0])}, prev={"SPY": 699.0})
+    assert any(h.startswith("rechazada buy rebote_15m SPY") for h in hechos)
+    assert len(cli.ordenes) == n
+    assert all(o["estrategia"] != "rebote_15m" for o in pi.leer())  # sin operación fantasma
+    assert (tmp_path / "d.jsonl").exists()  # la corrida guardó su estado

@@ -237,12 +237,19 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
     def mandar(simbolo, lado, cantidad, etiqueta, al_cierre=False):
         if not enviar:
             return f"plan-{uuid.uuid4().hex[:6]}"
+        from alpaca.common.exceptions import APIError
         from alpaca.trading.enums import OrderSide, TimeInForce
         from alpaca.trading.requests import MarketOrderRequest
         tif = TimeInForce.CLS if al_cierre else TimeInForce.DAY
-        r = cli.submit_order(MarketOrderRequest(symbol=simbolo, qty=cantidad, time_in_force=tif,
-                                                side=OrderSide.BUY if lado == "buy" else OrderSide.SELL,
-                                                client_order_id=f"probable-h-{etiqueta[:20]}-{uuid.uuid4().hex[:8]}"))
+        try:
+            r = cli.submit_order(MarketOrderRequest(symbol=simbolo, qty=cantidad, time_in_force=tif,
+                                                    side=OrderSide.BUY if lado == "buy" else OrderSide.SELL,
+                                                    client_order_id=f"probable-h-{etiqueta[:20]}-{uuid.uuid4().hex[:8]}"))
+        except APIError as e:
+            # Alpaca rechaza, p. ej., una compra si otro libro ya tiene una venta al cierre del mismo símbolo
+            # («potential wash trade»). Se anota y se sigue: una orden rechazada no debe tumbar la corrida.
+            hechos.append(f"rechazada {lado} {etiqueta} {simbolo}: {str(e)[:120]}")
+            return None
         return str(r.id)
 
     def red_es_salida(o, tipo="al_cierre"):
@@ -265,18 +272,25 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                     hechos.append(f"sale con la red al cierre {o['estrategia']} {o['simbolo']}")
                     continue
                 o["red_cancelada"] = o.pop("red_id")
-            o["salida_id"], o["salida_hora"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"]), ahora.isoformat()
+            sid = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"])
+            if sid is None:  # rechazada: la próxima corrida vuelve a intentar la salida
+                continue
+            o["salida_id"], o["salida_hora"] = sid, ahora.isoformat()
             hechos.append(f"cierra {o['estrategia']} {o['simbolo']}" + (" (tarde)" if tardia(o) else ""))
         elif _al_cierre(vence, ahora):
             if o.get("red_id"):  # la red ya es una orden al cierre: no hace falta otra
                 red_es_salida(o)
             else:
-                o["salida_id"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
-                o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
+                sid = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
+                if sid is None:
+                    continue
+                o["salida_id"], o["salida_hora"], o["salida_tipo"] = sid, ahora.isoformat(), "al_cierre"
             hechos.append(f"cierra al cierre {o['estrategia']} {o['simbolo']}")
         elif not o.get("red_id") and _ejecutada(cli, o["entrada_id"], enviar, intentos=1):
-            o["red_id"] = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
-            hechos.append(f"red al cierre {o['estrategia']} {o['simbolo']}")
+            red = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
+            if red is not None:
+                o["red_id"] = red
+                hechos.append(f"red al cierre {o['estrategia']} {o['simbolo']}")
     hechas = {o["estrategia"] for o in ops if o["fecha"] == hoy}
     pendientes = {n: e for n, e in ESTRATEGIAS.items() if n not in hechas and _h(e[2]) <= ahora.time() <= _h(e[3])}
     if pendientes and ahora.time() < CIERRE_FORZADO:
@@ -292,18 +306,23 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
             if s not in cp.PERMITIDOS or cantidad * precio > cp.TOPE_ORDEN or cantidad <= 0:
                 continue
             vence = min(ahora + timedelta(minutes=minutos), datetime.combine(ahora.date(), CIERRE_FORZADO, NY))
+            eid = mandar(s, "buy", cantidad, n)
+            if eid is None:  # rechazada: no hay operación que seguir
+                continue
             ops.append({"fecha": hoy, "estrategia": n, "simbolo": s, "cantidad": cantidad, "senal_precio": precio,
                         "entrada_hora": ahora.isoformat(), "vence": vence.isoformat(),
-                        "entrada_id": mandar(s, "buy", cantidad, n), "precio_entrada": None, "precio_salida": None})
+                        "entrada_id": eid, "precio_entrada": None, "precio_salida": None})
             hechos.append(f"abre {n} {s} {cantidad}")
             if _ejecutada(cli, ops[-1]["entrada_id"], enviar):
                 o = ops[-1]
-                if _al_cierre(vence, ahora):  # no habrá otra corrida fiable antes del cierre: sale ya al cierre
-                    o["salida_id"] = mandar(s, "sell", cantidad, n, al_cierre=True)
-                    o["salida_hora"], o["salida_tipo"] = ahora.isoformat(), "al_cierre"
+                sid = mandar(s, "sell", cantidad, n, al_cierre=True)
+                if sid is None:  # rechazada: la próxima corrida pone la red o la salida
+                    pass
+                elif _al_cierre(vence, ahora):  # no habrá otra corrida fiable antes del cierre: sale ya al cierre
+                    o["salida_id"], o["salida_hora"], o["salida_tipo"] = sid, ahora.isoformat(), "al_cierre"
                     hechos.append(f"cierra al cierre {n} {s}")
                 else:  # red de seguridad: si no llega la corrida del vencimiento, sale igual al cierre
-                    o["red_id"] = mandar(s, "sell", cantidad, n, al_cierre=True)
+                    o["red_id"] = sid
                     hechos.append(f"red al cierre {n} {s}")
     if enviar:
         guardar(ops)
