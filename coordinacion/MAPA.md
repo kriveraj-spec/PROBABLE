@@ -178,6 +178,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab51` · CMD `uv run python -m herramientas.lab51` · LAB-51: prima por anuncio de resultados y subida previa (protocolo en investigacion/LAB51.md).
 - MOD `herramientas.lab52` · CMD `uv run python -m herramientas.lab52` · LAB-52: la cripto de la noche anticipa la primera parte de la sesión de acciones (protocolo en investigacion/LAB52.md).
 - MOD `herramientas.lab54` · CMD `uv run python -m herramientas.lab54` · LAB-54: el autoaprendiz (siempre da dirección y aprende de cada error) en 2016–2024 (protocolo en investigacion/LAB54.md). Recorre una sola vez en orden de relo…
+- MOD `herramientas.lab55` · CMD `uv run python -m herramientas.lab55` · LAB-55: autoaprendiz v2 (un paso por hora de vencimiento, paso menor) en 2016–2024 (protocolo en investigacion/LAB55.md). Mismo recorrido y mismas hipótesis que…
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
@@ -278,3 +279,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-T8` [traders] Decisor integral: todas las señales validadas + costo + noticias como veto + 1/4 de Kelly + freno por racha · sin resultado · decisión seguir investigando · `investigacion/LAB_T8.md`
 - HIP `LAB-T3` [traders] Índice COT (Williams/Briese): tras especuladores muy cortos la semana rinde más que tras muy largos (SPY, TLT, GLD) · sin resultado · decisión seguir investigando · `investigacion/LAB_T3.md`
 - HIP `LAB-54` [direccion-en-vivo] Autoaprendiz: siempre dice sube o baja a 2 h con rasgos de velas y volumen, y corrige sus pesos con cada ventana vencida · sin resultado · decisión seguir investigando · `investigacion/LAB54.md`
+- HIP `LAB-55` [direccion-en-vivo] Autoaprendiz v2: un paso por hora de vencimiento, paso menor y tasa base lenta (tras el fallo de v1) · sin resultado · decisión seguir investigando · `investigacion/LAB55.md`

@@ -25,10 +25,13 @@ from probable import autoaprendiz as aa
 from probable import calendario, intradia, velas
 
 AUTOR = aa.VERSION
+# Cada versión vota con su propio nombre y arranca con los pesos de su laboratorio. v1 queda como se pre-registró
+# (LAB-54, falló: perseguía el ruido); v2 (LAB-55) aprende de forma más lenta y por lotes.
+PESOS_VERSION = {"autoaprendiz-v1": RAIZ / "calibraciones" / "lab54_autoaprendiz.json",
+                 "autoaprendiz-v2": RAIZ / "calibraciones" / "lab55_autoaprendiz.json"}
 VOTOS = RAIZ / "salidas" / "apuestas_autoaprendiz.jsonl"
 ESTADO = RAIZ / "salidas" / "autoaprendiz_estado.json"
 RESUMEN = RAIZ / "coordinacion" / "Autoaprendiz.md"
-PESOS = RAIZ / "calibraciones" / "lab54_autoaprendiz.json"
 RASGOS_NOTICIAS = RAIZ / "salidas" / "rasgos_noticias.jsonl"
 ENTRADA = "2026-12-17"  # primera sesión con votos que cuentan (tras el pre-registro)
 TOLERANCIA = pd.Timedelta(minutes=30)  # igual que la liga (LAB-42)
@@ -38,12 +41,13 @@ def _leer(ruta) -> list[dict]:
     return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()] if ruta.exists() else []
 
 
-def modelo_inicial() -> tuple[aa.Autoaprendiz, str]:
-    if PESOS.exists():
-        d = json.loads(PESOS.read_text(encoding="utf-8"))
-        if d.get("nombres") == velas.TODOS:
-            return aa.Autoaprendiz.de_dict(d), "pesos de LAB-54 (aprendidos en 2016–2024)"
-    return aa.Autoaprendiz(velas.TODOS), "sin pesos previos (empieza desde cero)"
+def modelo_inicial(version: str = AUTOR) -> tuple[aa.Autoaprendiz, str]:
+    ruta = PESOS_VERSION[version]
+    if ruta.exists():
+        d = json.loads(ruta.read_text(encoding="utf-8"))
+        if d.get("nombres") == velas.TODOS and d.get("version", aa.VERSION) == version:
+            return aa.Autoaprendiz.de_dict(d), f"pesos aprendidos en 2016–2024 ({ruta.name})"
+    return aa.Autoaprendiz(velas.TODOS, version), "sin pesos previos (empieza desde cero)"
 
 
 def rasgos(barras: pd.DataFrame, noticias: list[dict], fed: set | None = None) -> pd.DataFrame:
@@ -68,13 +72,14 @@ def correr(x: pd.DataFrame, modelo: aa.Autoaprendiz, previas: list[dict], ahora:
         return x, []
     x = x.assign(p=aa.recorrer(x, modelo))
     x["dir"] = np.where(x.p >= 0.5, 1, -1)
-    hechos = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas if v.get("autor") == AUTOR}
+    autor = modelo.version
+    hechos = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas if v.get("autor") == autor}
     plazo = (x.decision <= ahora) & (ahora <= x.decision + TOLERANCIA) & (x.fecha >= ENTRADA)
     nuevas = []
     for _, f in x.loc[plazo].iterrows():
         if (f.activo, f.inicio.value) in hechos:
             continue
-        nuevas.append({"autor": AUTOR, "version": aa.VERSION, "inicio": f.inicio.isoformat(), "activo": f.activo,
+        nuevas.append({"autor": autor, "version": autor, "inicio": f.inicio.isoformat(), "activo": f.activo,
                        "dir": int(f.dir), "p": round(float(f.p), 4), "hecho_en": ahora.isoformat(),
                        "rasgos": {k: round(float(f[k]), 3) for k in velas.TODOS if not k.startswith("f")}})
     return x, nuevas
@@ -91,11 +96,11 @@ def anotar(votos: list[dict]) -> None:
         os.fsync(f.fileno())
 
 
-def calificados(votos: list[dict], x: pd.DataFrame) -> pd.DataFrame:
+def calificados(votos: list[dict], x: pd.DataFrame, autor: str = AUTOR) -> pd.DataFrame:
     """Votos guardados a tiempo, unidos a su resultado (rendimiento a 2 h de las velas) y a sus rasgos."""
     if not votos or x.empty:
         return pd.DataFrame()
-    v = pd.DataFrame([w for w in votos if w.get("autor") == AUTOR])
+    v = pd.DataFrame([w for w in votos if w.get("autor") == autor])
     if v.empty:
         return v
     v["inicio"] = pd.to_datetime(v.inicio, utc=True).dt.tz_convert(intradia.ZONA)
@@ -131,30 +136,36 @@ def tipos_de_error(v: pd.DataFrame) -> dict[str, pd.Series]:
     }
 
 
+CABECERA = ["# Autoaprendiz: el modelo propio que siempre da dirección y aprende de sus errores", "",
+            ("Generado por `herramientas/autoaprendiz_vivo.py` (protocolos `investigacion/LAB54.md` y `LAB55.md`). En cada "
+             "decisión (10:15, 10:45, …, 13:45 de Nueva York) dice si cree que el activo **sube o baja** en las 2 horas "
+             "siguientes. Cuando la ventana vence, compara lo que dijo con lo que pasó y corrige sus pesos. Son apuestas de "
+             "aprendizaje: **no operan la cuenta paper** (simulación)."), ""]
+
+
 def informe(x: pd.DataFrame, v: pd.DataFrame, modelo: aa.Autoaprendiz, inicio: aa.Autoaprendiz, origen: str,
             ahora: pd.Timestamp) -> str:
-    lineas = ["# Autoaprendiz: el modelo propio que siempre da dirección y aprende de sus errores", "",
-              ("Generado por `herramientas/autoaprendiz_vivo.py` (protocolo `investigacion/LAB54.md`). En cada decisión "
-               "(10:15, 10:45, …, 13:45 de Nueva York) dice si cree que el activo **sube o baja** en las 2 horas siguientes. "
-               "Cuando la ventana vence, compara lo que dijo con lo que pasó y corrige sus pesos. Son apuestas de "
-               "aprendizaje: **no operan la cuenta paper** (simulación)."), "",
+    aviso = ([("- Ojo: en 2016–2024 (LAB-54) esta versión acertó menos que una moneda (AUC 0,48): perseguía el ruido. "
+               "Sigue en vivo tal como se pre-registró; su espejo («contrario») se mide aparte en la liga.")]
+             if modelo.version == "autoaprendiz-v1" else [])
+    lineas = [f"## {modelo.version}", "", *aviso,
               f"- Arrancó con {origen}. Ventanas de las que ya aprendió en total: {modelo.n:,} ({modelo.n - inicio.n:,} en vivo).",
               f"- Actualizado: {ahora.tz_convert(intradia.ZONA):%Y-%m-%d %H:%M} NY ({ahora.tz_convert('America/Lima'):%H:%M} Lima).", ""]
     if not x.empty:
         ult = x.loc[x.decision <= ahora]
         if not ult.empty:
             u = ult.loc[ult.decision == ult.decision.max()]
-            lineas += [f"## Lo último que dijo (decisión de las {_hora(u.franja.iloc[0])} NY del {u.fecha.iloc[0]:%Y-%m-%d})", "",
+            lineas += [f"### Lo último que dijo (decisión de las {_hora(u.franja.iloc[0])} NY del {u.fecha.iloc[0]:%Y-%m-%d})", "",
                        "| Activo | Dice | P(sube) |", "|---|---|---|",
                        *[f"| {f.activo} | {'sube' if f.dir > 0 else 'baja'} | {100 * f.p:.1f} % |" for f in u.itertuples()], ""]
-    lineas += ["## Cómo va (votos guardados a tiempo desde " + ENTRADA + ")", ""]
+    lineas += ["### Cómo va (votos guardados a tiempo desde " + ENTRADA + ")", ""]
     if v.empty:
         lineas += ["Todavía no hay votos vencidos que calificar.", ""]
     else:
         lineas += [(f"- {len(v)} votos en {v.fecha.nunique()} sesiones: acertó {100 * v.bien.mean():.1f} %; "
                     f"frente a «siempre sube» {1e4 * v.extra.mean():+.1f} pb por voto; neto de costos {1e4 * v.neto.mean():+.1f} pb."),
                    f"- Brier {float(((v.p - (v.r > 0)) ** 2).mean()):.4f} (moneda 0,25).", "",
-                   "## Dónde se equivoca (por tipo de situación)", "",
+                   "### Dónde se equivoca (por tipo de situación)", "",
                    "Con pocas sesiones, estas diferencias pueden ser azar; sirven para ver patrones, no para cambiar reglas.", ""]
         for nombre, grupo in tipos_de_error(v).items():
             g = v.groupby(grupo)
@@ -164,10 +175,10 @@ def informe(x: pd.DataFrame, v: pd.DataFrame, modelo: aa.Autoaprendiz, inicio: a
     p0, p1 = inicio.pesos(), modelo.pesos()
     fuerza = p1.reindex(p1.abs().sort_values(ascending=False).index)[:8]
     cambio = (p1 - p0).reindex((p1 - p0).abs().sort_values(ascending=False).index)[:6]
-    lineas += ["## Lo que cree hoy (los 8 rasgos que más pesan)", "",
+    lineas += ["### Lo que cree hoy (los 8 rasgos que más pesan)", "",
                "Positivo: cuando ese rasgo sube, cree más en «sube». Negativo: cree más en «baja».", "",
                *[f"- {velas.NOMBRES.get(k, k)}: {w:+.3f}" for k, w in fuerza.items()], "",
-               "## Lo que más cambió por sus errores en vivo", "",
+               "### Lo que más cambió por sus errores en vivo", "",
                *([f"- {velas.NOMBRES.get(k, k)}: {d:+.4f}" for k, d in cambio.items()] if modelo.n > inicio.n
                  else ["- Aún no aprendió nada en vivo."]), ""]
     return "\n".join(lineas)
@@ -184,18 +195,22 @@ def main() -> None:
         barras = pd.DataFrame()
     if not barras.empty:
         barras = barras.loc[barras.symbol.isin(ACCIONES)]
-    x = rasgos(barras, _leer(RASGOS_NOTICIAS))
-    modelo, origen = modelo_inicial()
-    inicio, _ = modelo_inicial()
+    base = rasgos(barras, _leer(RASGOS_NOTICIAS))
     previas = _leer(VOTOS)
-    x, nuevas = correr(x, modelo, previas, ahora)
-    if registrar:
-        anotar(nuevas)
-        previas += nuevas
+    partes, estados = list(CABECERA), {}
+    for version in reversed(list(PESOS_VERSION)):  # v2 primero en el informe
+        modelo, origen = modelo_inicial(version)
+        inicio, _ = modelo_inicial(version)
+        x, nuevas = correr(base, modelo, previas, ahora)
+        if registrar:
+            anotar(nuevas)
+            previas += nuevas
+        estados[version] = modelo.a_dict()
+        partes.append(informe(x, calificados(previas, x, version), modelo, inicio, origen, ahora))
+        print(f"{version}: {len(nuevas)} votos {'guardados' if registrar else 'propuestos'}; aprendió de {modelo.n} ventanas")
     ESTADO.parent.mkdir(exist_ok=True)
-    ESTADO.write_text(json.dumps(modelo.a_dict() | {"actualizado": ahora.isoformat()}, ensure_ascii=False), encoding="utf-8")
-    RESUMEN.write_text(informe(x, calificados(previas, x), modelo, inicio, origen, ahora), encoding="utf-8")
-    print(f"autoaprendiz: {len(nuevas)} votos {'guardados' if registrar else 'propuestos'}; aprendió de {modelo.n} ventanas")
+    ESTADO.write_text(json.dumps(estados | {"actualizado": ahora.isoformat()}, ensure_ascii=False), encoding="utf-8")
+    RESUMEN.write_text("\n".join(partes), encoding="utf-8")
 
 
 if __name__ == "__main__":
