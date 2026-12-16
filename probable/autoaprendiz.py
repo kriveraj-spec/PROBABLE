@@ -26,7 +26,9 @@ BASE = 0.52  # prior: la deriva de las ventanas de 2 h (LAB-41)
 # v2 da un solo paso por hora de vencimiento (gradiente promedio de los activos), con paso 5 veces menor, más L2, y una
 # tasa base que se mueve 10 veces más despacio. Valores fijados por ese razonamiento, sin buscarlos en los datos.
 CONFIG = {"autoaprendiz-v1": {"eta": ETA, "l2": L2, "eta_b": ETA, "por_lote": False},
-          "autoaprendiz-v2": {"eta": 0.002, "l2": 1e-3, "eta_b": 0.0002, "por_lote": True}}
+          "autoaprendiz-v2": {"eta": 0.002, "l2": 1e-3, "eta_b": 0.0002, "por_lote": True},
+          # v3 (LAB-56): igual que v2, más los rasgos de análisis técnico de `probable.graficos`.
+          "autoaprendiz-v3": {"eta": 0.002, "l2": 1e-3, "eta_b": 0.0002, "por_lote": True}}
 
 
 class Autoaprendiz:
