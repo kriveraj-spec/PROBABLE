@@ -78,7 +78,8 @@ def main() -> None:
     pb = aa.recorrer(x, aa.Autoaprendiz([], "autoaprendiz-v2"))
     ev = lab54.evaluar(x, p3, p2, pb)  # en este informe, «solo precios» = v2 sin gráficos
     PESOS.parent.mkdir(exist_ok=True)
-    PESOS.write_text(json.dumps(v3.a_dict() | {"protocolo": "investigacion/LAB56.md", "hasta": "2024-12-31"},
+    PESOS.write_text(json.dumps(v3.a_dict() | {"protocolo": "investigacion/LAB56.md", "hasta": "2024-12-31",
+                                               "sensato": bool(ev["brier"] <= ev["brier_base"])},
                                 ensure_ascii=False, indent=1), encoding="utf-8")
     pasa_b = ev["H3"]["p"] < 0.05
     m = x.r.notna() & (x.r != 0) & (x.fecha >= lab54.PRUEBA)

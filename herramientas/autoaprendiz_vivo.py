@@ -36,6 +36,19 @@ NOMBRES_VERSION = {"autoaprendiz-v1": velas.TODOS, "autoaprendiz-v2": velas.TODO
 # Regla de figuras del manual (LAB-56): vota solo cuando aparece una figura; si no, pasa.
 CHARTISTA = "chartista-v1"
 AUTORES = [*PESOS_VERSION, CHARTISTA]
+
+
+def vivos() -> list[str]:
+    """Versiones que votan: v1 por pre-registro; v2 y v3 solo si su laboratorio dio un Brier no peor que la tasa base
+    (requisito de LAB-55/56, marcado como «sensato» en sus pesos). Sin pesos, no votan."""
+    out = []
+    for v, ruta in PESOS_VERSION.items():
+        if not ruta.exists():
+            continue
+        d = json.loads(ruta.read_text(encoding="utf-8"))
+        if d.get("sensato", True) and d.get("nombres") == NOMBRES_VERSION[v]:
+            out.append(v)
+    return out
 VOTOS = RAIZ / "salidas" / "apuestas_autoaprendiz.jsonl"
 ESTADO = RAIZ / "salidas" / "autoaprendiz_estado.json"
 RESUMEN = RAIZ / "coordinacion" / "Autoaprendiz.md"
@@ -259,7 +272,7 @@ def main() -> None:
     base = rasgos(barras, _leer(RASGOS_NOTICIAS))
     previas = _leer(VOTOS)
     partes, estados = list(CABECERA), {}
-    for version in reversed(list(PESOS_VERSION)):  # v2 primero en el informe
+    for version in reversed(vivos()):  # la más nueva primero en el informe
         modelo, origen = modelo_inicial(version)
         inicio, _ = modelo_inicial(version)
         x, nuevas = correr(base, modelo, previas, ahora)

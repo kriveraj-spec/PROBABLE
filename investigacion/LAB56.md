@@ -27,7 +27,7 @@ Fijadas antes de ver datos (`graficos.REGLAS`). Las de continuación siguen la d
 
 ## Adopción
 
-- `chartista-v1` y `autoaprendiz-v3` **entran a la liga en vivo desde el 17-dic pase lo que pase**, porque Rivera pidió que el modelo participe y aprenda. v3 arranca con los pesos aprendidos hasta 2024 (`calibraciones/lab56_autoaprendiz.json`). El informe `coordinacion/Autoaprendiz.md` muestra qué figura ve el chartista y cómo le va a cada figura.
+- `chartista-v1` **entra a la liga en vivo desde el 17-dic pase lo que pase**, porque Rivera pidió que el modelo participe y aprenda. `autoaprendiz-v3` entra solo si cumple el requisito mínimo de LAB-55: un Brier en 2022–2024 no peor que el de la tasa base. v2 no lo cumplió (0,25005 frente a 0,24959) y quedó fuera del vivo. Si entra, v3 arranca con los pesos aprendidos hasta 2024 (`calibraciones/lab56_autoaprendiz.json`). El informe `coordinacion/Autoaprendiz.md` muestra qué figura ve el chartista y cómo le va a cada figura.
 - Nada de esto toca la cuenta paper. Para llegar a un libro paper se necesita el criterio de la liga (≥ 40 sesiones, neto > 0 y por encima de la deriva con p < 0,05) y una revisión pre-registrada.
 
 ## Adenda C7
