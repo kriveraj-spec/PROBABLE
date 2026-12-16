@@ -23,6 +23,7 @@ import pandas as pd
 from herramientas.lab4 import RAIZ
 from probable import autoaprendiz as aa
 from probable import calendario, graficos, intradia, velas
+from probable import explorador as ex
 
 AUTOR = aa.VERSION
 # Cada versión vota con su propio nombre y arranca con los pesos de su laboratorio. v1 queda como se pre-registró
@@ -35,7 +36,9 @@ NOMBRES_VERSION = {"autoaprendiz-v1": velas.TODOS, "autoaprendiz-v2": velas.TODO
                    "autoaprendiz-v3": velas.TODOS + graficos.RASGOS}
 # Regla de figuras del manual (LAB-56): vota solo cuando aparece una figura; si no, pasa.
 CHARTISTA = "chartista-v1"
-AUTORES = [*PESOS_VERSION, CHARTISTA]
+EXPLORADOR = ex.VERSION  # LAB-57: arriesga con ideas nuevas (Thompson) y aprende de todas
+ESTADO_EXPLORADOR = RAIZ / "calibraciones" / "lab57_explorador.json"
+AUTORES = [*PESOS_VERSION, CHARTISTA, EXPLORADOR]
 
 
 def vivos() -> list[str]:
@@ -125,6 +128,32 @@ def correr_chartista(x: pd.DataFrame, previas: list[dict], ahora: pd.Timestamp) 
         nuevas.append({"autor": CHARTISTA, "version": CHARTISTA, "inicio": f.inicio.isoformat(), "activo": f.activo,
                        "dir": int(f.dir), "porque": porque, "hecho_en": ahora.isoformat()})
     return nuevas
+
+
+def explorador_inicial() -> tuple[ex.Explorador, str]:
+    if ESTADO_EXPLORADOR.exists():
+        d = json.loads(ESTADO_EXPLORADOR.read_text(encoding="utf-8"))
+        if d.get("nombres") == ex.BASE and d.get("version") == EXPLORADOR:
+            return ex.Explorador.de_dict(d), f"lo aprendido en 2016–2024 ({ESTADO_EXPLORADOR.name})"
+    return ex.Explorador(), "sin experiencia previa (empieza desde cero)"
+
+
+def correr_explorador(x: pd.DataFrame, e: ex.Explorador, previas: list[dict], ahora: pd.Timestamp
+                      ) -> tuple[pd.DataFrame, list[dict]]:
+    """Votos de explorador-v1 dentro de plazo. Guarda la idea elegida y P(sube) para el Brier de la liga."""
+    if x.empty:
+        return x, []
+    x = pd.concat([x, ex.recorrer(x, e)], axis=1)
+    hechos = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas if v.get("autor") == EXPLORADOR}
+    plazo = (x.decision <= ahora) & (ahora <= x.decision + TOLERANCIA) & (x.fecha >= ENTRADA) & (x.dir != 0)
+    nuevas = []
+    for _, f in x.loc[plazo].iterrows():
+        if (f.activo, f.inicio.value) in hechos:
+            continue
+        p_sube = f.p if f.dir > 0 else 1 - f.p
+        nuevas.append({"autor": EXPLORADOR, "version": EXPLORADOR, "inicio": f.inicio.isoformat(), "activo": f.activo,
+                       "dir": int(f.dir), "p": round(float(p_sube), 4), "idea": f.idea, "hecho_en": ahora.isoformat()})
+    return x, nuevas
 
 
 def anotar(votos: list[dict]) -> None:
@@ -258,6 +287,23 @@ def informe_chartista(x: pd.DataFrame, v: pd.DataFrame, ahora: pd.Timestamp) -> 
     return "\n".join(lineas)
 
 
+def informe_explorador(v: pd.DataFrame, e: ex.Explorador, origen: str, ahora: pd.Timestamp) -> str:
+    lineas = ["", f"## {EXPLORADOR} (LAB-57: arriesga con ideas nuevas y aprende de todas)", "",
+              (f"Punto de partida: {origen}. Lleva {len(e.ideas)} ideas vivas ({e.creadas} mezclas creadas en total) y "
+              f"aprendió de {e.n} ventanas. Cada decisión sortea qué idea usar (muestreo de Thompson): las poco "
+              "probadas salen a menudo y las que aciertan, más. No toca la cuenta paper."), "",
+              "Ideas que mejor van (acierto esperado con olvido):", "", "| Idea | Acierto | Datos |", "|---|---|---|",
+              *[f"| {f.idea} | {100 * f.acierto:.1f} % | {f.datos:.0f} |" for f in e.ranking(10).itertuples()], ""]
+    if v.empty:
+        return "\n".join([*lineas, f"Sin votos calificados aún ({ahora.tz_convert(intradia.ZONA):%Y-%m-%d %H:%M} NY)."])
+    g = v.groupby("idea")
+    lineas += [(f"Votos en vivo: {len(v)}; acertó {100 * v.bien.mean():.1f} %; frente a «siempre sube» "
+               f"{1e4 * v.extra.mean():+.1f} pb; neto {1e4 * v.neto.mean():+.1f} pb."), "",
+               "| Idea usada | Votos | Acierto |", "|---|---|---|",
+               *[f"| {k} | {len(s)} | {100 * s.bien.mean():.0f} % |" for k, s in sorted(g, key=lambda q: -len(q[1]))[:15]], ""]
+    return "\n".join(lineas)
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     registrar = "--registrar" in sys.argv
@@ -288,6 +334,17 @@ def main() -> None:
         previas += nuevas
     partes.append(informe_chartista(base, calificados(previas, x, CHARTISTA), ahora))
     print(f"{CHARTISTA}: {len(nuevas)} votos")
+    e, origen = explorador_inicial()
+    xe, nuevas = correr_explorador(base, e, previas, ahora)
+    if registrar:
+        anotar(nuevas)
+        previas += nuevas
+    ve = calificados(previas, xe if not xe.empty else x, EXPLORADOR)
+    if not ve.empty and "idea" not in ve:
+        ve["idea"] = ""
+    partes.append(informe_explorador(ve, e, origen, ahora))
+    estados[EXPLORADOR] = e.a_dict()
+    print(f"{EXPLORADOR}: {len(nuevas)} votos; {len(e.ideas)} ideas")
     ESTADO.parent.mkdir(exist_ok=True)
     ESTADO.write_text(json.dumps(estados | {"actualizado": ahora.isoformat()}, ensure_ascii=False), encoding="utf-8")
     RESUMEN.write_text("\n".join(partes), encoding="utf-8")

@@ -180,7 +180,7 @@ def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
         m = p.notna() & t.r.notna() & (d != 0)
         if m.any():
             res["brier"] = float(((p[m] - (t.r[m] > 0)) ** 2).mean())
-        out[f"{autor} (LAB-54/55/56, velas :15/:45)"] = res
+        out[f"{autor} (LAB-54 a 57, velas :15/:45)"] = res
         if autor == "autoaprendiz-v1":
             out["contrario de autoaprendiz-v1 (post-hoc, solo vivo)"] = calificar(t, -d)
         alguno = alguno.where(alguno != 0, d)
