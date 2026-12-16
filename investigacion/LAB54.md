@@ -33,6 +33,8 @@ Una versión v2 (otros rasgos u otro paso) solo puede salir de un protocolo nuev
 
 ## Adenda C7
 
+Objeción: «LAB-49 ya probó aprendices en línea (logístico, Hedge) y solo aprendieron la deriva». Respuesta: se acepta. LAB-49 usó 12 rasgos de precio y calendario, sin volumen ni velas. H3 aísla justo lo nuevo. Si H3 falla, la lección se suma a L-LAB49: el aprendizaje en línea con datos públicos de 15 min no encuentra dirección.
+
 Objeción: «LAB-41 ya dio AUC 0,503 con 18 rasgos; otro modelo con los mismos precios es buscar en el mismo pozo». Respuesta: se acepta el riesgo. Lo nuevo son el volumen, la forma de las velas y el aprendizaje continuo. H3 mide si aportan algo por encima de los precios. Se espera un fallo de H1 (el costo de votar siempre es ~2–3 pb por ventana). El valor principal es el aprendiz en vivo y su diagnóstico de errores.
 
 Objeción: «Votar siempre garantiza pagar costos en ventanas sin señal». Respuesta: se acepta. Es un pedido explícito de Rivera para entrenar, y las apuestas no tocan la cuenta paper. Por eso H1 exige superar a la deriva y al costo a la vez.
