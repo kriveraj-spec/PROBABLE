@@ -157,8 +157,8 @@ def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
     """LAB-54/55: cada versión se califica en sus propias ventanas (franjas de :15 y :45), con «siempre sube» en esas
     mismas ventanas como referencia, y el Brier de sus probabilidades. «Contrario de v1» (post-hoc, tras ver LAB-54:
     AUC 0,48) solo se mide en vivo como evidencia prospectiva; no tiene votos propios."""
+    from herramientas.autoaprendiz_vivo import AUTORES
     from herramientas.autoaprendiz_vivo import ENTRADA as ENTRADA_AUTO
-    from herramientas.autoaprendiz_vivo import PESOS_VERSION
     from probable import velas
     t = tabla(diario)
     if t.empty:
@@ -168,7 +168,7 @@ def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
         return {}
     idx = {(a, i.value): k for k, (a, i) in enumerate(zip(t.activo, t.inicio))}
     out, alguno = {}, pd.Series(0.0, index=t.index)
-    for autor in PESOS_VERSION:
+    for autor in AUTORES:
         d, tardias = externas(t, apuestas, autor)
         res = calificar(t, d) | {"tardias": tardias}
         p = pd.Series(np.nan, index=t.index)
@@ -180,7 +180,7 @@ def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
         m = p.notna() & t.r.notna() & (d != 0)
         if m.any():
             res["brier"] = float(((p[m] - (t.r[m] > 0)) ** 2).mean())
-        out[f"{autor} (LAB-54/55, velas :15/:45)"] = res
+        out[f"{autor} (LAB-54/55/56, velas :15/:45)"] = res
         if autor == "autoaprendiz-v1":
             out["contrario de autoaprendiz-v1 (post-hoc, solo vivo)"] = calificar(t, -d)
         alguno = alguno.where(alguno != 0, d)

@@ -22,13 +22,20 @@ import pandas as pd
 
 from herramientas.lab4 import RAIZ
 from probable import autoaprendiz as aa
-from probable import calendario, intradia, velas
+from probable import calendario, graficos, intradia, velas
 
 AUTOR = aa.VERSION
 # Cada versión vota con su propio nombre y arranca con los pesos de su laboratorio. v1 queda como se pre-registró
 # (LAB-54, falló: perseguía el ruido); v2 (LAB-55) aprende de forma más lenta y por lotes.
 PESOS_VERSION = {"autoaprendiz-v1": RAIZ / "calibraciones" / "lab54_autoaprendiz.json",
-                 "autoaprendiz-v2": RAIZ / "calibraciones" / "lab55_autoaprendiz.json"}
+                 "autoaprendiz-v2": RAIZ / "calibraciones" / "lab55_autoaprendiz.json",
+                 "autoaprendiz-v3": RAIZ / "calibraciones" / "lab56_autoaprendiz.json"}
+# v3 ve además el análisis técnico de gráficos (LAB-56).
+NOMBRES_VERSION = {"autoaprendiz-v1": velas.TODOS, "autoaprendiz-v2": velas.TODOS,
+                   "autoaprendiz-v3": velas.TODOS + graficos.RASGOS}
+# Regla de figuras del manual (LAB-56): vota solo cuando aparece una figura; si no, pasa.
+CHARTISTA = "chartista-v1"
+AUTORES = [*PESOS_VERSION, CHARTISTA]
 VOTOS = RAIZ / "salidas" / "apuestas_autoaprendiz.jsonl"
 ESTADO = RAIZ / "salidas" / "autoaprendiz_estado.json"
 RESUMEN = RAIZ / "coordinacion" / "Autoaprendiz.md"
@@ -45,20 +52,23 @@ def modelo_inicial(version: str = AUTOR) -> tuple[aa.Autoaprendiz, str]:
     ruta = PESOS_VERSION[version]
     if ruta.exists():
         d = json.loads(ruta.read_text(encoding="utf-8"))
-        if d.get("nombres") == velas.TODOS and d.get("version", aa.VERSION) == version:
+        if d.get("nombres") == NOMBRES_VERSION[version] and d.get("version", aa.VERSION) == version:
             return aa.Autoaprendiz.de_dict(d), f"pesos aprendidos en 2016–2024 ({ruta.name})"
-    return aa.Autoaprendiz(velas.TODOS, version), "sin pesos previos (empieza desde cero)"
+    return aa.Autoaprendiz(NOMBRES_VERSION[version], version), "sin pesos previos (empieza desde cero)"
 
 
 def rasgos(barras: pd.DataFrame, noticias: list[dict], fed: set | None = None) -> pd.DataFrame:
     """Rasgos de todas las acciones/ETF del vivo, con el puntaje de noticias leídas antes de cada decisión."""
     if barras.empty:
         return pd.DataFrame()
-    partes = [velas.rasgos_activo(b, str(a)) for a, b in barras.groupby("symbol") if "/" not in str(a)]
-    if not partes:
+    grupos = [(str(a), b) for a, b in barras.groupby("symbol") if "/" not in str(a)]
+    if not grupos:
         return pd.DataFrame()
     fed = fed if fed is not None else set(calendario.FOMC) | set(calendario.proximas())
-    x = velas.con_mercado(pd.concat(partes, ignore_index=True), fed=fed)
+    x = velas.con_mercado(pd.concat([velas.rasgos_activo(b, a) for a, b in grupos], ignore_index=True), fed=fed)
+    g = pd.concat([graficos.rasgos(b, a) for a, b in grupos], ignore_index=True)
+    x = x.merge(g, on=["activo", "inicio"], how="left")
+    x[graficos.RASGOS] = x[graficos.RASGOS].fillna(0.0)
     x = x.sort_values(["decision", "activo"]).reset_index(drop=True)
     if noticias:
         from herramientas.forzado import puntaje_noticias
@@ -81,8 +91,27 @@ def correr(x: pd.DataFrame, modelo: aa.Autoaprendiz, previas: list[dict], ahora:
             continue
         nuevas.append({"autor": autor, "version": autor, "inicio": f.inicio.isoformat(), "activo": f.activo,
                        "dir": int(f.dir), "p": round(float(f.p), 4), "hecho_en": ahora.isoformat(),
-                       "rasgos": {k: round(float(f[k]), 3) for k in velas.TODOS if not k.startswith("f")}})
+                       "rasgos": {k: round(float(f[k]), 3) for k in modelo.nombres if not k.startswith("f")}})
     return x, nuevas
+
+
+def correr_chartista(x: pd.DataFrame, previas: list[dict], ahora: pd.Timestamp) -> list[dict]:
+    """Votos de chartista-v1 dentro de plazo (solo cuando aparece una figura del manual)."""
+    if x.empty:
+        return []
+    x = x.assign(dir=graficos.chartista(x))
+    hechos = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas if v.get("autor") == CHARTISTA}
+    plazo = (x.decision <= ahora) & (ahora <= x.decision + TOLERANCIA) & (x.fecha >= ENTRADA) & (x.dir != 0)
+    figuras = {n: np.asarray(f(x), float) for n, f in graficos.REGLAS.items()}
+    nuevas = []
+    for k in np.flatnonzero(plazo.to_numpy()):
+        f = x.iloc[k]
+        if (f.activo, f.inicio.value) in hechos:
+            continue
+        porque = next((n for n, v in figuras.items() if v[k] != 0 and np.sign(v[k]) == f.dir), "")
+        nuevas.append({"autor": CHARTISTA, "version": CHARTISTA, "inicio": f.inicio.isoformat(), "activo": f.activo,
+                       "dir": int(f.dir), "porque": porque, "hecho_en": ahora.isoformat()})
+    return nuevas
 
 
 def anotar(votos: list[dict]) -> None:
@@ -108,6 +137,11 @@ def calificados(votos: list[dict], x: pd.DataFrame, autor: str = AUTOR) -> pd.Da
     r = x.set_index(["activo", "inicio"])[["r", "franja", "fecha"]]
     v = v.join(r, on=["activo", "inicio"]).dropna(subset=["r"])
     v = v.loc[v.r != 0]
+    if "p" not in v:
+        v["p"] = np.nan
+    if "rasgos" not in v:
+        v["rasgos"] = [{}] * len(v)
+    v["rasgos"] = [d if isinstance(d, dict) else {} for d in v.rasgos]
     for k in ("vrel", "cuerpo", "ap", "noticias"):
         v[k] = [float(d.get(k, 0.0)) for d in v.rasgos]
     v["bien"] = (v.dir * v.r) > 0
@@ -184,6 +218,33 @@ def informe(x: pd.DataFrame, v: pd.DataFrame, modelo: aa.Autoaprendiz, inicio: a
     return "\n".join(lineas)
 
 
+def informe_chartista(x: pd.DataFrame, v: pd.DataFrame, ahora: pd.Timestamp) -> str:
+    lineas = [f"## {CHARTISTA}: figuras del manual (LAB-56)", "",
+              ("Vota solo cuando aparece una figura: hombro-cabeza-hombro, doble techo o suelo, ruptura, bandera, "
+               "triángulo, Fibonacci, soporte o resistencia, RSI, Bollinger, Gann o línea de tendencia. Cada una "
+               "apuesta la dirección que dice el manual."), ""]
+    if not x.empty:
+        u = x.loc[x.decision <= ahora]
+        if not u.empty:
+            u = u.loc[u.decision == u.decision.max()].assign(dir=lambda z: graficos.chartista(z))
+            fig = {n: np.asarray(f(u), float) for n, f in graficos.REGLAS.items()}
+            filas = []
+            for k, f in enumerate(u.itertuples()):
+                if f.dir != 0:
+                    n = next((n for n, val in fig.items() if val[k] != 0 and np.sign(val[k]) == f.dir), "")
+                    filas.append(f"| {f.activo} | {'sube' if f.dir > 0 else 'baja'} | {n} |")
+            lineas += [f"### Lo que ve ahora (decisión de las {_hora(u.franja.iloc[0])} NY)", ""]
+            lineas += (["| Activo | Dice | Figura |", "|---|---|---|", *filas] if filas else ["Ninguna figura a la vista."]) + [""]
+    if v.empty:
+        lineas += ["Todavía no hay votos vencidos que calificar.", ""]
+    else:
+        g = v.groupby([w.get("porque", "") for w in v.to_dict("records")])
+        lineas += [f"- {len(v)} votos: acertó {100 * v.bien.mean():.1f} %; frente a «siempre sube» {1e4 * v.extra.mean():+.1f} pb.",
+                   "", "| Figura | Votos | Acierto | Frente a «siempre sube» (pb) |", "|---|---|---|---|",
+                   *[f"| {k} | {len(s)} | {100 * s.bien.mean():.0f} % | {1e4 * s.extra.mean():+.1f} |" for k, s in g], ""]
+    return "\n".join(lineas)
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     registrar = "--registrar" in sys.argv
@@ -208,6 +269,12 @@ def main() -> None:
         estados[version] = modelo.a_dict()
         partes.append(informe(x, calificados(previas, x, version), modelo, inicio, origen, ahora))
         print(f"{version}: {len(nuevas)} votos {'guardados' if registrar else 'propuestos'}; aprendió de {modelo.n} ventanas")
+    nuevas = correr_chartista(base, previas, ahora)
+    if registrar:
+        anotar(nuevas)
+        previas += nuevas
+    partes.append(informe_chartista(base, calificados(previas, x, CHARTISTA), ahora))
+    print(f"{CHARTISTA}: {len(nuevas)} votos")
     ESTADO.parent.mkdir(exist_ok=True)
     ESTADO.write_text(json.dumps(estados | {"actualizado": ahora.isoformat()}, ensure_ascii=False), encoding="utf-8")
     RESUMEN.write_text("\n".join(partes), encoding="utf-8")

@@ -104,3 +104,24 @@ def test_v2_da_un_paso_por_hora_y_v1_no_cambia():
         if np.isfinite(uno.r[i]) and uno.r[i] != 0:
             b.aprender(m[i], uno.r[i] > 0)
     assert np.allclose(a.w, b.w)
+
+
+def test_graficos_sin_mirar_adelante_y_chartista_en_vivo(monkeypatch):
+    from herramientas import autoaprendiz_vivo as av
+    from probable import graficos
+    b = barras(15, 4)
+    g = graficos.rasgos(b, "SPY").set_index("inicio")
+    corte = g.index[len(g) // 2]
+    b2 = b.copy()
+    b2.loc[pd.to_datetime(b2.timestamp, utc=True) > corte, ["close", "high", "low", "open"]] *= 1.3
+    g2 = graficos.rasgos(b2, "SPY").set_index("inicio")
+    assert np.allclose(g.loc[corte, graficos.RASGOS].to_numpy(float), g2.loc[corte, graficos.RASGOS].to_numpy(float))
+    monkeypatch.setattr(av, "ENTRADA", "2023-01-01")
+    x = av.rasgos(pd.concat([b, barras(15, 5, "QQQ")], ignore_index=True), [], fed=set())
+    assert set(graficos.RASGOS) <= set(x.columns)
+    ahora = x.decision.iloc[-3] + pd.Timedelta(minutes=21)
+    votos = av.correr_chartista(x, [], ahora)
+    assert all(v["dir"] in (1, -1) and v["porque"] for v in votos)
+    assert av.correr_chartista(x, votos, ahora) == []
+    from herramientas import liga_direccion as liga
+    assert "chartista-v1" in av.AUTORES and callable(liga.autoaprendiz)
