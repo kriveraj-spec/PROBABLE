@@ -28,6 +28,8 @@ APUESTAS_NUBE = RAIZ / "salidas" / "apuestas_codex.jsonl"
 RASGOS = RAIZ / "salidas" / "rasgos_noticias.jsonl"
 # Subastas largas del Tesoro anunciadas, con la hora en que la nube las vio (LAB-50, competidor subastas-v1).
 SUBASTAS = RAIZ / "salidas" / "subastas_proximas.jsonl"
+# Votos del autoaprendiz (LAB-54): siempre sube o baja, en velas que cierran a :15 y :45 (las que la nube ya tiene).
+APUESTAS_AUTO = RAIZ / "salidas" / "apuestas_autoaprendiz.jsonl"
 SALIDA = RAIZ / "salidas" / "liga_direccion.json"
 RESUMEN = RAIZ / "coordinacion" / "Liga_direccion.md"
 FRANJAS = (1, 5, 9, 13, 17)  # decisiones al cierre de las velas de 10:00, 11:00, 12:00, 13:00 y 14:00 (NY)
@@ -151,8 +153,37 @@ COMPETIDORES: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
     "rincones-v1 (LAB-43)": rincones_v1}
 
 
+def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
+    """LAB-54: se califica en sus propias ventanas (franjas de :15 y :45), con «siempre sube» en esas mismas ventanas
+    como referencia, y el Brier de sus probabilidades."""
+    from herramientas.autoaprendiz_vivo import AUTOR
+    from herramientas.autoaprendiz_vivo import ENTRADA as ENTRADA_AUTO
+    from probable import velas
+    t = tabla(diario)
+    if t.empty:
+        return {}
+    t = t.loc[t.franja.isin(velas.FRANJAS) & (t.fecha >= ENTRADA_AUTO)].reset_index(drop=True)
+    if t.empty:
+        return {}
+    d, tardias = externas(t, apuestas, AUTOR)
+    res = calificar(t, d) | {"tardias": tardias}
+    p = pd.Series(np.nan, index=t.index)
+    idx = {(a, i.value): k for k, (a, i) in enumerate(zip(t.activo, t.inicio))}
+    for x in apuestas:
+        if x.get("autor") == AUTOR and "p" in x:
+            k = idx.get((x["activo"], pd.Timestamp(x["inicio"]).value))
+            if k is not None:
+                p.iloc[k] = float(x["p"])
+    m = p.notna() & t.r.notna() & (d != 0)
+    if m.any():
+        res["brier"] = float(((p[m] - (t.r[m] > 0)) ** 2).mean())
+    return {f"{AUTOR} (LAB-54, velas :15/:45)": res,
+            "siempre sube en esas ventanas (referencia LAB-54)": calificar(t, deriva(t).where(d != 0, 0.0))}
+
+
 def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = None,
-         subastas: list[dict] | None = None) -> dict:
+         subastas: list[dict] | None = None, auto: list[dict] | None = None) -> dict:
+    res_auto = autoaprendiz(diario, auto or [])
     t = tabla(diario)
     if not t.empty:
         # Cierre de la vela de 9:30 del mismo día (para rincones-v1); se calcula antes de quedarse con las franjas.
@@ -160,7 +191,7 @@ def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = N
         t["c0"] = [c0.get((a, f), np.nan) for a, f in zip(t.activo, t.fecha)]
         t = t.loc[t.franja.isin(FRANJAS) & (t.fecha >= ENTRADA)].reset_index(drop=True)
     if t.empty:
-        return {}
+        return res_auto
     votos = {n: f(t) for n, f in COMPETIDORES.items()}
     from herramientas.noticias import noticias_v1
     votos["noticias-v1 (LAB-47)"] = noticias_v1(t, rasgos or [])
@@ -183,7 +214,7 @@ def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = N
     votos["mano-caliente-v1 (LAB-T1)"] = mc
     extra["mano-caliente-v1 (LAB-T1)"] = {"copio": copiado}
     res = {n: calificar(t, d) | extra.get(n, {}) for n, d in votos.items()}
-    return res
+    return res | res_auto
 
 
 def _leer(ruta) -> list[dict]:
@@ -192,7 +223,7 @@ def _leer(ruta) -> list[dict]:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    res = liga(_leer(DIARIO), _leer(APUESTAS) + _leer(APUESTAS_NUBE), _leer(RASGOS), _leer(SUBASTAS))
+    res = liga(_leer(DIARIO), _leer(APUESTAS) + _leer(APUESTAS_NUBE), _leer(RASGOS), _leer(SUBASTAS), _leer(APUESTAS_AUTO))
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 

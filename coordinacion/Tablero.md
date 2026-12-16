@@ -1,5 +1,13 @@
 # PROBABLE · Estado y siguiente paso
 
+## 16 de diciembre de 2026 · Claude (el modelo propio aprende de sus errores, LAB-54)
+
+- Pedido de Rivera: que el modelo **propio** (no Claude) participe a diario, **dé dirección siempre** (no solo «esperar») y aprenda solo de sus errores con gráficos, volumen, precios y noticias.
+- **Hecho:** `autoaprendiz-v1`, una regresión logística en línea (`probable/autoaprendiz.py`) con 29 rasgos (`probable/velas.py`): precio, **forma de la vela y mechas, volumen frente a lo normal de esa hora, presión compradora pesada por volumen, tamaño de operación**, mercado, hora, Fed y noticias. Dice sube o baja en cada decisión y corrige sus pesos cada vez que vence una ventana, en orden de reloj.
+- **En vivo desde el 17-dic** (`herramientas/autoaprendiz_vivo.py`, en las corridas de :05 y :35): vota en las velas que cierran a :15 y :45 (8 decisiones × 16 activos por sesión). Guarda los votos con su hora en `salidas/apuestas_autoaprendiz.jsonl`. La liga lo califica en sus propias ventanas, con «siempre sube» en las mismas ventanas como referencia. Su informe de errores por tipo está en `coordinacion/Autoaprendiz.md` (rama `estado-paper`). **No toca la cuenta paper.** Es un competidor nuevo: no cambia las reglas ni los votos de los demás.
+- **Laboratorio LAB-54** (`laboratorio.yml`, opción `lab54`): recorre 2016–2024 y juzga 2022–2024. H1 = votar siempre rinde; H2 = aprende algo frente a la tasa base; H3 = velas y volumen suman sobre los precios. Deja los pesos iniciales del vivo en `calibraciones/lab54_autoaprendiz.json`.
+- **Fallo detectado (para Codex):** `codex-v1` sigue sin votar (0 votos en `estado-paper`). A las 10:05 la nube pide barras hasta las 9:45 (ahora − 20 min), así que la vela que cierra a las 10:00 todavía no está. A las 10:35 ya llega tarde (límite 10:30). Votar en franjas de :00 exige una corrida entre :20 y :30 (p. ej., un job de cron-job.org a :22). El autoaprendiz evita el problema votando en velas que cierran a :15 y :45.
+
 ## 13 de diciembre de 2026, noche · Claude (aprender de los mejores traders)
 
 - Pedido de Rivera: estudiar a los traders con historial y convertirlo en algo medible. Informe: [Aprender_de_traders.md](Aprender_de_traders.md). Lecciones L37–L44 en la memoria del cerebro (`contexto/lecciones.md`).
