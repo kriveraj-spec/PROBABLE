@@ -344,3 +344,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Informes COT de la CFTC 2012–2024 y cierres diarios SIP 2016–2024, con frecuencia semanal.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T3.md`.
+
+### LAB-54: Autoaprendiz: siempre dice sube o baja a 2 h con rasgos de velas y volumen, y corrige sus pesos con cada ventana vencida
+
+Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB54.md`.

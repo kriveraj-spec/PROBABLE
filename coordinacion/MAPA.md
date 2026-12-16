@@ -25,6 +25,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `probable.adaptador_comparador` · Convierte operaciones del laboratorio en jornadas para probable.comparador (de Codex). Cada estrategia es una cartera con el mismo capital por ETF. Cada operaci…
 - MOD `probable.aprendizaje_tres_resultados` · Aprendizaje incremental de los resultados netos de largo, corto y efectivo.
 - MOD `probable.auditoria_lab1` · A1. Auditoría retrospectiva del catálogo congelado, sin elegir ganadores.
+- MOD `probable.autoaprendiz` · Autoaprendiz: el modelo propio de PROBABLE que dice SIEMPRE «sube» o «baja» y aprende solo de cada error (LAB-54, protocolo en investigacion/LAB54.md). Es una r…
 - MOD `probable.bitacora` · Bitácora de decisiones: qué decidió el agente, con qué confianza, y qué pasó después. Cada pronóstico diario ya guarda el tamaño decidido, el freno, la escala a…
 - MOD `probable.calendario` · Calendario de eventos macro con hora conocida (sin datos de mercado). FOMC: segundo día de cada reunión programada 2016–2024; el comunicado sale a las 14:00 de …
 - MOD `probable.cerebro` · CMD `uv run python -m probable.cerebro` · Cerebro de PROBABLE, componentes C1 y C2 (coordinacion/Plan_maestro.md). C1, registro de hipótesis y evidencia: cada hipótesis avanza por fases en orden (prereg…
@@ -83,6 +84,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `probable.sombra_intradia` · Competidor de LAB-42 sin órdenes ni E/S. El aprendizaje se congela por sesión.
 - MOD `probable.stooq` · Lectura de los CSV diarios de Stooq que Rivera descargó a mano en datos/stooq/. Precios ajustados por dividendos y divisiones según Stooq. Se descarta todo lo p…
 - MOD `probable.umbrales` · Sensibilidad retrospectiva de F1–F3 al redondeo de empates. Solo simulación.
+- MOD `probable.velas` · Rasgos de gráfico y volumen para el autoaprendiz (LAB-54, protocolo en investigacion/LAB54.md). Funciones puras sobre barras de 15 minutos de UN activo (columna…
 - MOD `herramientas.activos` · CMD `uv run python -m herramientas.activos` · Lista de seguimiento de activos concretos (materias primas, empresas y cripto) y su validación. Cada activo usa su propia calibración: barras diarias de Alpaca …
 - MOD `herramientas.analizar` · CMD `uv run python -m herramientas.analizar` · Ficha de un activo para decidir a corto plazo: uv run python -m herramientas.analizar SPY Muestra solo datos en vivo (desde el 2026-12-09); la historia hasta 20…
 - MOD `herramientas.aprender_senales` · CMD `uv run python -m herramientas.aprender_senales` · Reproduce el aprendizaje de cada señal del selector y mide errores y oportunidades omitidas.
@@ -90,6 +92,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.auditar_lab1` · CMD `uv run python -m herramientas.auditar_lab1` · Repite A1 sin red y sin acceso al periodo reservado.
 - MOD `herramientas.auditar_registro` · CMD `uv run python -m herramientas.auditar_registro` · Comprueba el registro, su historia en Git y el informe generado. Sin datos de mercado.
 - MOD `herramientas.auditar_stooq` · CMD `uv run python -m herramientas.auditar_stooq` · Compara los diarios de Stooq con los de Alpaca SIP (ajustados) en 2016–2024.
+- MOD `herramientas.autoaprendiz_vivo` · CMD `uv run python -m herramientas.autoaprendiz_vivo` · Autoaprendiz en vivo (LAB-54): el modelo propio de PROBABLE dice «sube» o «baja» en cada decisión del día y aprende solo de cada ventana que vence. Protocolo en…
 - MOD `herramientas.autocritica_2h` · CMD `uv run python -m herramientas.autocritica_2h` · Prueba el aprendizaje por episodios, las pausas y la salida temprana en simulación.
 - MOD `herramientas.buscar_reglas_2h` · CMD `uv run python -m herramientas.buscar_reglas_2h` · Ensaya 2160 reglas por activo y congela anualmente la elegida para el siguiente año.
 - MOD `herramientas.cerebro_direccion` · CMD `uv run python -m herramientas.cerebro_direccion` · Ejecuta el cerebro en sombra con diarios locales. No descarga datos ni transmite votos.
@@ -174,6 +177,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab50` · CMD `uv run python -m herramientas.lab50` · LAB-50: subastas del Tesoro y precio de los bonos largos (protocolo en investigacion/LAB50.md).
 - MOD `herramientas.lab51` · CMD `uv run python -m herramientas.lab51` · LAB-51: prima por anuncio de resultados y subida previa (protocolo en investigacion/LAB51.md).
 - MOD `herramientas.lab52` · CMD `uv run python -m herramientas.lab52` · LAB-52: la cripto de la noche anticipa la primera parte de la sesión de acciones (protocolo en investigacion/LAB52.md).
+- MOD `herramientas.lab54` · CMD `uv run python -m herramientas.lab54` · LAB-54: el autoaprendiz (siempre da dirección y aprende de cada error) en 2016–2024 (protocolo en investigacion/LAB54.md). Recorre una sola vez en orden de relo…
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
@@ -273,3 +277,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-53` [direccion-en-vivo] Miles de escenarios diarios con justificación (10 familias × 10 activos × 3 horizontes × 1.000 caminos) calificados solos contra lo real · sin resultado · decisión seguir investigando · `investigacion/LAB53.md`
 - HIP `LAB-T8` [traders] Decisor integral: todas las señales validadas + costo + noticias como veto + 1/4 de Kelly + freno por racha · sin resultado · decisión seguir investigando · `investigacion/LAB_T8.md`
 - HIP `LAB-T3` [traders] Índice COT (Williams/Briese): tras especuladores muy cortos la semana rinde más que tras muy largos (SPY, TLT, GLD) · sin resultado · decisión seguir investigando · `investigacion/LAB_T3.md`
+- HIP `LAB-54` [direccion-en-vivo] Autoaprendiz: siempre dice sube o baja a 2 h con rasgos de velas y volumen, y corrige sus pesos con cada ventana vencida · sin resultado · decisión seguir investigando · `investigacion/LAB54.md`
