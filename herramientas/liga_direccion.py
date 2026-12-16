@@ -154,10 +154,11 @@ COMPETIDORES: dict[str, Callable[[pd.DataFrame], pd.Series]] = {
 
 
 def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
-    """LAB-54: se califica en sus propias ventanas (franjas de :15 y :45), con «siempre sube» en esas mismas ventanas
-    como referencia, y el Brier de sus probabilidades."""
-    from herramientas.autoaprendiz_vivo import AUTOR
+    """LAB-54/55: cada versión se califica en sus propias ventanas (franjas de :15 y :45), con «siempre sube» en esas
+    mismas ventanas como referencia, y el Brier de sus probabilidades. «Contrario de v1» (post-hoc, tras ver LAB-54:
+    AUC 0,48) solo se mide en vivo como evidencia prospectiva; no tiene votos propios."""
     from herramientas.autoaprendiz_vivo import ENTRADA as ENTRADA_AUTO
+    from herramientas.autoaprendiz_vivo import PESOS_VERSION
     from probable import velas
     t = tabla(diario)
     if t.empty:
@@ -165,20 +166,26 @@ def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
     t = t.loc[t.franja.isin(velas.FRANJAS) & (t.fecha >= ENTRADA_AUTO)].reset_index(drop=True)
     if t.empty:
         return {}
-    d, tardias = externas(t, apuestas, AUTOR)
-    res = calificar(t, d) | {"tardias": tardias}
-    p = pd.Series(np.nan, index=t.index)
     idx = {(a, i.value): k for k, (a, i) in enumerate(zip(t.activo, t.inicio))}
-    for x in apuestas:
-        if x.get("autor") == AUTOR and "p" in x:
-            k = idx.get((x["activo"], pd.Timestamp(x["inicio"]).value))
-            if k is not None:
-                p.iloc[k] = float(x["p"])
-    m = p.notna() & t.r.notna() & (d != 0)
-    if m.any():
-        res["brier"] = float(((p[m] - (t.r[m] > 0)) ** 2).mean())
-    return {f"{AUTOR} (LAB-54, velas :15/:45)": res,
-            "siempre sube en esas ventanas (referencia LAB-54)": calificar(t, deriva(t).where(d != 0, 0.0))}
+    out, alguno = {}, pd.Series(0.0, index=t.index)
+    for autor in PESOS_VERSION:
+        d, tardias = externas(t, apuestas, autor)
+        res = calificar(t, d) | {"tardias": tardias}
+        p = pd.Series(np.nan, index=t.index)
+        for x in apuestas:
+            if x.get("autor") == autor and "p" in x:
+                k = idx.get((x["activo"], pd.Timestamp(x["inicio"]).value))
+                if k is not None:
+                    p.iloc[k] = float(x["p"])
+        m = p.notna() & t.r.notna() & (d != 0)
+        if m.any():
+            res["brier"] = float(((p[m] - (t.r[m] > 0)) ** 2).mean())
+        out[f"{autor} (LAB-54/55, velas :15/:45)"] = res
+        if autor == "autoaprendiz-v1":
+            out["contrario de autoaprendiz-v1 (post-hoc, solo vivo)"] = calificar(t, -d)
+        alguno = alguno.where(alguno != 0, d)
+    out["siempre sube en esas ventanas (referencia)"] = calificar(t, deriva(t).where(alguno != 0, 0.0))
+    return out
 
 
 def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = None,

@@ -350,3 +350,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB54.md`.
+
+### LAB-55: Autoaprendiz v2: un paso por hora de vencimiento, paso menor y tasa base lenta (tras el fallo de v1)
+
+Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga, ya vista con v1); en vivo desde 2026-12-17, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB55.md`.

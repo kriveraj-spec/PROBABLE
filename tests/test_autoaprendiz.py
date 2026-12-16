@@ -85,4 +85,22 @@ def test_vivo_vota_solo_en_plazo_y_una_vez(monkeypatch):
     xx, _ = av.correr(x, aa.Autoaprendiz(velas.TODOS), [], ahora)
     v = av.calificados(votos, xx)
     texto = av.informe(xx, v, aa.Autoaprendiz(velas.TODOS), aa.Autoaprendiz(velas.TODOS), "prueba", ahora)
-    assert "sube o baja" in texto
+    assert "## autoaprendiz-v1" in texto and "sube o baja" in "".join(av.CABECERA)
+
+
+def test_v2_da_un_paso_por_hora_y_v1_no_cambia():
+    x = velas.con_mercado(pd.concat([velas.rasgos_activo(barras(40, s, n), n) for s, n in enumerate(["SPY", "QQQ"])],
+                                    ignore_index=True)).sort_values(["decision", "activo"]).reset_index(drop=True)
+    v2 = aa.Autoaprendiz(velas.TODOS, "autoaprendiz-v2")
+    aa.recorrer(x, v2)
+    assert v2.n == int((x.r.notna() & (x.r != 0)).sum())
+    assert aa.Autoaprendiz.de_dict(v2.a_dict()).version == "autoaprendiz-v2"
+    # Con un solo activo, un lote de v1 equivale a pasos sueltos.
+    uno = x.loc[x.activo == "SPY"].reset_index(drop=True)
+    a, b = aa.Autoaprendiz(velas.TODOS), aa.Autoaprendiz(velas.TODOS)
+    aa.recorrer(uno, a)
+    m = uno[velas.TODOS].to_numpy(float)
+    for i in np.argsort(uno.fin.to_numpy(), kind="stable"):
+        if np.isfinite(uno.r[i]) and uno.r[i] != 0:
+            b.aprender(m[i], uno.r[i] > 0)
+    assert np.allclose(a.w, b.w)
