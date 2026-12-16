@@ -1,8 +1,11 @@
 # Pruebas y estilo en cada push y PR. Sin credenciales ni red de mercado: las pruebas son sintéticas.
 name: Pruebas
 
+# Solo en PR y en main: correr también en cada push de rama duplicaba los minutos
+# (el 16-dic-2026 se agotaron los 2.000 minutos gratis del mes; 1.670 eran de Pruebas).
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
