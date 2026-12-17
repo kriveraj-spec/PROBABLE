@@ -374,3 +374,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB58.md`.
+
+### LAB-59: cerebro-v1: un solo cerebro con 69 observaciones (gráfico de 15 min, velas y volumen, gráfico diario, otros mercados, eventos) que decide esperar o sube/baja a 2 h, al cierre, a mañana o a 5 días, y aprende de cada resultado
+
+Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía y días.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB59.md`.

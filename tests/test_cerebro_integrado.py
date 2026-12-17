@@ -1,0 +1,50 @@
+"""cerebro-v1 (LAB-59): no mira adelante, espera sin evidencia, encuentra una señal plantada y la explica."""
+
+import numpy as np
+import pandas as pd
+
+from probable import cerebro_integrado as cb
+from probable import graficos, velas
+from tests.test_autoaprendiz import barras
+
+
+def tabla(dias: int = 80) -> pd.DataFrame:
+    bs = pd.concat([barras(dias, i, s) for i, s in enumerate(["SPY", "QQQ", "TLT", "GLD"])], ignore_index=True)
+    x = velas.con_mercado(pd.concat([velas.rasgos_activo(b, a) for a, b in bs.groupby("symbol")], ignore_index=True), fed=set())
+    g = pd.concat([graficos.rasgos(b, a) for a, b in bs.groupby("symbol")], ignore_index=True)
+    x = x.merge(g, on=["activo", "inicio"], how="left")
+    x[graficos.RASGOS] = x[graficos.RASGOS].fillna(0.0)
+    return cb.preparar(x, cb.diario(bs)), bs
+
+
+def test_rasgos_diarios_son_de_ayer():
+    _, bs = tabla()
+    d = cb.diario(bs)
+    r = cb.rasgos_diarios(d)
+    corte = d.fecha.sort_values().unique()[60]
+    d2 = d.copy()
+    d2.loc[d2.fecha >= corte, ["close", "high", "low"]] *= 1.3
+    r2 = cb.rasgos_diarios(d2)
+    a = r.loc[r.fecha <= corte].set_index(["fecha", "activo"])[cb.RASGOS_DIARIOS].sort_index()
+    b = r2.loc[r2.fecha <= corte].set_index(["fecha", "activo"])[cb.RASGOS_DIARIOS].sort_index()
+    pd.testing.assert_frame_equal(a, b)  # lo del día de corte solo cambia los rasgos del día siguiente
+
+
+def test_encuentra_y_explica_una_senal_y_no_mira_adelante():
+    x, _ = tabla()
+    s = np.sign(x.d_tendencia50).replace(0, 1)
+    x["R_al cierre de mañana"] = s * 0.02
+    out = cb.recorrer(x, cb.Cerebro())
+    v = out.loc[(out.dir != 0) & ~out.explora].iloc[-200:]
+    assert (v.plazo == "al cierre de mañana").mean() > 0.6
+    assert v.porque.str.contains("tendencia de 50 días").mean() > 0.5
+    # Cambiar resultados que aún no vencieron no cambia decisiones pasadas.
+    k = len(x) // 2
+    y = x.copy()
+    for p in cb.PLAZOS:
+        y.loc[pd.to_datetime(y[f"fin_{p}"], utc=True) > pd.to_datetime(y.decision.iloc[k], utc=True), f"R_{p}"] *= -1
+    out2 = cb.recorrer(y, cb.Cerebro())
+    assert (out2.iloc[:k].dir == out.iloc[:k].dir).all()
+    c = cb.Cerebro()
+    cb.recorrer(x, c)
+    assert np.allclose(cb.Cerebro.de_dict(c.a_dict()).pesos("2 h"), c.pesos("2 h"))
