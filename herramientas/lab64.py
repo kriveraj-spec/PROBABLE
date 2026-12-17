@@ -47,13 +47,12 @@ def resumen(v: pd.DataFrame) -> dict:
 
 
 def main(lab: str = "LAB-64", objetivo: str = "neto", estado: Path = ESTADO, resultados: Path = RESULTADOS,
-         protocolo: str = "investigacion/LAB64.md") -> None:
+         protocolo: str = "investigacion/LAB64.md", preparar=None) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     minutos = float(os.environ.get("GIMNASIO_MINUTOS", "30"))
-    x = cargar(Path(sys.argv[1]))
-    d = gm.matrices(x)
+    d = preparar(Path(sys.argv[1])) if preparar else gm.matrices(cargar(Path(sys.argv[1])))
     previo = json.loads(estado.read_text(encoding="utf-8")) if estado.exists() else None
-    g = gm.Gimnasio.de_dict(previo["gimnasio"]) if previo else gm.Gimnasio(d.nombres, SEMILLA, objetivo)
+    g = gm.Gimnasio.de_dict(previo["gimnasio"]) if previo else gm.Gimnasio(d.nombres, SEMILLA, objetivo, list(d.conjuntos), len(d.plazos))
     primera = previo is None
     corridas_antes = g.corridas
     rng = np.random.default_rng([SEMILLA, corridas_antes])
@@ -108,7 +107,7 @@ def main(lab: str = "LAB-64", objetivo: str = "neto", estado: Path = ESTADO, res
            "gimnasio; se usa solo para verificar. " + validez, "",
            (f"**Elegida:** {nombre(elegida)} (nota en el gimnasio {f(nota(elegida)[0])} pb por oportunidad en "
            f"{nota(elegida)[1]} vidas)."), "",
-           "## Hipótesis (2022–2024, orden de reloj, 16 activos)", "",
+           f"## Hipótesis (2022–2024, orden de reloj, {len(d.activos)} activos)", "",
            (f"- **H1 (cuando entra, gana tras costos y a «siempre sube»):** {re['apuestas']} apuestas; neto {f(re['neto_pb'])} pb "
             f"(p {p_(re.get('H_neto'))}); sobre la deriva {f(re['extra_pb'])} pb (p {p_(re.get('H_deriva'))}). "
             f"**{'PASA' if pasa1 else 'No pasa'}.**"),
@@ -148,8 +147,8 @@ def main(lab: str = "LAB-64", objetivo: str = "neto", estado: Path = ESTADO, res
             f"plazos ({g.mundos} mundos). Robustos: "
             + (", ".join(g.robustos) if g.robustos else "todavía no se fijan (hacen falta "
                f"{gm.MIN_ROBUSTOS} mundos)") + "."]
-    cons = pd.DataFrame(g.consistencia(), index=g.nombres, columns=gm.PLAZOS)
-    lin += ["", "| Rasgo | " + " | ".join(gm.PLAZOS) + " |", "|---|" + "---|" * len(gm.PLAZOS)]
+    cons = pd.DataFrame(g.consistencia(), index=g.nombres, columns=d.plazos)
+    lin += ["", "| Rasgo | " + " | ".join(d.plazos) + " |", "|---|" + "---|" * len(d.plazos)]
     for n, fila in cons.loc[cons.mean(1).sort_values(ascending=False).index[:12]].iterrows():
         lin.append(f"| {n} | " + " | ".join(f"{100 * v:.0f} %" for v in fila) + " |")
     resultados.write_text("\n".join(lin) + "\n", encoding="utf-8")

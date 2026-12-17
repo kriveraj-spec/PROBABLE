@@ -72,3 +72,32 @@ def test_rasgo_constante_no_es_robusto_y_la_nota_sobre_deriva_no_premia_comprar_
     filas = np.arange(len(d.F))
     v = gm.decidir(d, filas, np.full((len(filas), 4), 10.0), 0.0)
     assert (v.dir == 1).all() and np.allclose(v.extra, 0)
+
+
+def test_dias_sin_mirar_adelante_y_gimnasio_en_muchos_activos():
+    from probable import dias
+    rng = np.random.default_rng(7)
+    fechas = pd.bdate_range("2019-01-02", "2022-06-30")
+    filas = []
+    for s in ["SPY", "AAA", "BBB", "CCC"]:
+        p = 100 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, len(fechas))))
+        filas.append(pd.DataFrame({"symbol": s, "timestamp": fechas.tz_localize("America/New_York") + pd.Timedelta(hours=4),
+                                   "open": p * (1 + rng.normal(0, 0.002, len(p))), "high": p * 1.01, "low": p * 0.99,
+                                   "close": p, "volume": rng.integers(1e5, 1e6, len(p)).astype(float)}))
+    b = pd.concat(filas, ignore_index=True)
+    x = dias.tabla(b)
+    # Cambiar el futuro no cambia los rasgos de hoy.
+    corte = fechas[400]
+    b2 = b.copy()
+    tarde = pd.to_datetime(b2.timestamp).dt.tz_localize(None) > corte + pd.Timedelta(days=1)
+    b2.loc[tarde, ["open", "high", "low", "close"]] *= 3
+    x2 = dias.tabla(b2)
+    a = x.loc[x.fecha == corte, dias.RASGOS].to_numpy()
+    assert np.allclose(a, x2.loc[x2.fecha == corte, dias.RASGOS].to_numpy())
+    d = dias.datos(x)
+    assert d.plazos == list(dias.PLAZOS) and list(d.retraso) == [1, 5, 10, 20]
+    g = gm.Gimnasio(d.nombres, objetivo="sobre_deriva", conjuntos=list(d.conjuntos), n_plazos=len(d.plazos))
+    gm.corrida(g, d, np.random.default_rng(0))
+    assert g.corridas == 1 and g.signo.shape == (len(dias.RASGOS), 4)
+    v = gm.verificar(d, gm.DEFECTO, None)
+    assert len(v) > 0

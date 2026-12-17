@@ -58,6 +58,14 @@ class Datos:
     activos: list[str]
     nombres: list[str]
     filas: list[np.ndarray]  # filas de cada sesión
+    plazos: list[str] = None  # nombres de los plazos (columnas de Y, R, E)
+    retraso: np.ndarray = None  # sesiones hasta conocer el resultado de cada plazo
+    conjuntos: dict = None  # formas de mirar: nombre → lista de rasgos
+
+    def __post_init__(self):
+        self.plazos = list(self.plazos or PLAZOS)
+        self.retraso = np.asarray(RETRASO if self.retraso is None else self.retraso)
+        self.conjuntos = dict(self.conjuntos or CONJUNTOS)
 
 
 def matrices(x: pd.DataFrame, nombres: list[str] | None = None) -> Datos:
@@ -86,7 +94,7 @@ def matrices(x: pd.DataFrame, nombres: list[str] | None = None) -> Datos:
 
 
 def columnas(d: Datos, conjunto: str, robustos: list[str] | None = None) -> np.ndarray:
-    lista = robustos if conjunto == "robustos" else CONJUNTOS[conjunto]
+    lista = robustos if conjunto == "robustos" else d.conjuntos[conjunto]
     return np.array([d.nombres.index(n) for n in lista if n in d.nombres], int)
 
 
@@ -96,13 +104,14 @@ def vivir(d: Datos, sesiones: np.ndarray, cols: np.ndarray, olvido: float, previ
     resultado ya se conocería. Devuelve (filas, predicciones n × 4 en desvíos del plazo)."""
     p = len(cols) + 1
     P = previa * np.eye(p)
-    A = [P.copy() for _ in PLAZOS]
-    b = [np.zeros(p) for _ in PLAZOS]
-    W = np.zeros((p, len(PLAZOS)))
-    pend = [deque() for _ in PLAZOS]
+    q = len(d.plazos)
+    A = [P.copy() for _ in range(q)]
+    b = [np.zeros(p) for _ in range(q)]
+    W = np.zeros((p, q))
+    pend = [deque() for _ in range(q)]
     todas, preds = [], []
     for paso, s in enumerate(sesiones):
-        for k in range(len(PLAZOS)):
+        for k in range(q):
             cambio = False
             while pend[k] and pend[k][0][0] <= paso:
                 _, X, y = pend[k].popleft()
@@ -122,13 +131,13 @@ def vivir(d: Datos, sesiones: np.ndarray, cols: np.ndarray, olvido: float, previ
         X[:, 1:] = d.F[idx][:, cols]
         todas.append(idx)
         preds.append(X @ W)
-        for k in range(len(PLAZOS)):
+        for k in range(q):
             y = d.Y[idx, k]
             ok = np.isfinite(y)
             if ok.any():
-                pend[k].append((paso + RETRASO[k] + 1, X[ok], y[ok]))
+                pend[k].append((paso + d.retraso[k] + 1, X[ok], y[ok]))
     if not todas:
-        return np.zeros(0, int), np.zeros((0, len(PLAZOS)))
+        return np.zeros(0, int), np.zeros((0, q))
     return np.concatenate(todas), np.vstack(preds)
 
 
@@ -150,7 +159,8 @@ class Gimnasio:
     """Aprende entre corridas qué configuración del cerebro rinde (muestreo de Thompson) y qué rasgos tienen un signo
     estable entre mundos. El estado se guarda y la siguiente corrida sigue desde ahí («aprende con cada corrida»)."""
 
-    def __init__(self, nombres: list[str], semilla: int = 64, objetivo: str = "neto"):
+    def __init__(self, nombres: list[str], semilla: int = 64, objetivo: str = "neto",
+                 conjuntos: list[str] | None = None, n_plazos: int = len(PLAZOS)):
         if objetivo not in ("neto", "sobre_deriva"):
             raise ValueError(objetivo)
         self.nombres = list(nombres)
@@ -158,10 +168,11 @@ class Gimnasio:
         # neto (LAB-64): pb netos por oportunidad. sobre_deriva (LAB-64b): pb por oportunidad por encima de
         # «siempre sube» en el mismo plazo; comprar siempre vale 0, solo puntúa la dirección.
         self.objetivo = objetivo
+        self.conjuntos = list(conjuntos or CONJUNTOS)
         self.corridas = 0
         self.stats: dict[str, list[float]] = {}  # config → [n, Σ nota, Σ nota²]
         q = len(nombres)
-        self.signo = np.zeros((q, len(PLAZOS)))  # mundos en que el rasgo apuntó hacia arriba
+        self.signo = np.zeros((q, n_plazos))  # mundos en que el rasgo apuntó hacia arriba
         self.mundos = 0
         self.robustos: list[str] | None = None
         self.historia: list[dict] = []  # una línea por corrida: config, nota, mejor hasta ese momento
@@ -176,7 +187,7 @@ class Gimnasio:
         return a, float(b), float(c), float(e)
 
     def configuraciones(self) -> list[tuple]:
-        conj = [*CONJUNTOS, *(["robustos"] if self.robustos else [])]
+        conj = [*self.conjuntos, *(["robustos"] if self.robustos else [])]
         return [(c, o, p, u) for c in conj for o in OLVIDOS for p in PREVIAS for u in UMBRALES]
 
     def _dispersion(self) -> float:
@@ -226,14 +237,15 @@ class Gimnasio:
         return [n for n, v in zip(self.nombres, ok) if v] or [self.nombres[int(np.argmax(self.consistencia().mean(1)))]]
 
     def a_dict(self) -> dict:
-        return {"nombres": self.nombres, "semilla": self.semilla, "objetivo": self.objetivo, "corridas": self.corridas, "stats": self.stats,
+        return {"nombres": self.nombres, "semilla": self.semilla, "objetivo": self.objetivo, "conjuntos": self.conjuntos, "corridas": self.corridas, "stats": self.stats,
                 "signo": self.signo.tolist(), "mundos": self.mundos, "robustos": self.robustos, "historia": self.historia}
 
     @classmethod
     def de_dict(cls, e: dict) -> Gimnasio:
-        g = cls(e["nombres"], e.get("semilla", 64), e.get("objetivo", "neto"))
+        signo = np.array(e["signo"])
+        g = cls(e["nombres"], e.get("semilla", 64), e.get("objetivo", "neto"), e.get("conjuntos"), signo.shape[1])
         g.corridas, g.stats, g.mundos = e["corridas"], {k: list(v) for k, v in e["stats"].items()}, e["mundos"]
-        g.signo, g.robustos, g.historia = np.array(e["signo"]), e.get("robustos"), list(e.get("historia", []))
+        g.signo, g.robustos, g.historia = signo, e.get("robustos"), list(e.get("historia", []))
         return g
 
 
@@ -254,8 +266,8 @@ def mundo(d: Datos, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
 def signos(d: Datos, filas: np.ndarray) -> np.ndarray:
     """Para cada rasgo y plazo, 1 si en este mundo se movió con el resultado (correlación > 0)."""
     F = d.F[filas].astype(float)
-    out = np.zeros((F.shape[1], len(PLAZOS)))
-    for k in range(len(PLAZOS)):
+    out = np.zeros((F.shape[1], len(d.plazos)))
+    for k in range(len(d.plazos)):
         y = d.Y[filas, k]
         ok = np.isfinite(y)
         z, y = F[ok] - F[ok].mean(0), y[ok] - y[ok].mean()
