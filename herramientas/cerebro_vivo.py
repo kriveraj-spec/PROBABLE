@@ -261,6 +261,12 @@ def main() -> None:
         partes.append(informe(calificar(mias + nuevas, x, corte=corte), c, origen, corte))
         print(f"{version}: {len(nuevas)} decisiones {'guardadas' if registrar else 'propuestas'} "
               f"({sum(n['dir'] != 0 for n in nuevas)} apuestas)")
+    try:  # pieza de eventos (LAB-62): víspera de la Fed y subastas del Tesoro con la fuerza que decide el cerebro
+        from herramientas import eventos_vivo
+        partes.append(eventos_vivo.seccion(registrar))
+    except Exception as e:  # noqa: BLE001 - un fallo de la pieza de eventos no debe tumbar el informe del cerebro
+        partes.append(f"## Eventos con ventaja (LAB-62)\n\nNo se pudo calcular: {type(e).__name__}.\n")
+        print(f"::warning::pieza de eventos falló: {e}")
     RESUMEN.write_text("\n".join(partes), encoding="utf-8")
 
 

@@ -44,3 +44,17 @@ def test_aprende_cuando_poner_fuerza_sin_mirar_adelante():
     v2, _ = ce.recorrer(ev2, {"TLT": 0.0002})
     assert np.allclose(v.fuerza.to_numpy(), v2.fuerza.to_numpy())
     assert ce.Meta.de_dict(m.a_dict()).predecir(v.iloc[-1].to_dict()) == m.predecir(v.iloc[-1].to_dict())
+
+
+def test_vivo_muestra_proximos_eventos_con_fuerza():
+    from herramientas import eventos_vivo as evv
+    ses = _ses(400)
+    hoy = ses[350]
+    ev = evv.proximos(hoy, ses, [ses[355], ses[356]], [ses[352]])
+    assert set(ev.tipo) == {"subasta", "fed"} and ev.r.isna().all()
+    rng = np.random.default_rng(3)
+    p = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, len(ses)))), index=ses)
+    d = evv.decidir(ev, {"TLT": p, "SPY": p}, ce.Meta())
+    assert ((d.fuerza >= 0) & (d.fuerza <= 1)).all()
+    texto = evv.informe(d, hoy)
+    assert "víspera de la Fed" in texto and "subasta del Tesoro" in texto
