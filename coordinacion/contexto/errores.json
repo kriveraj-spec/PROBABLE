@@ -603,6 +603,18 @@
    "porque": "Entra en el 98 % de los momentos porque cree que espera +15 a +126 pb y obtiene ~0: confunde ruido con ventaja. Su convicción alta acierta 48,8 %. Prefiere 5 días (más deriva) y dice sube 68 %. Los gráficos suman +1,4 pb por oportunidad, p 0,18: nada.",
    "rasgos": [],
    "referencia": "L52"
+  },
+  {
+   "id": "LAB-60",
+   "que": "cerebro-v2: el cerebro integrado mide cuánto de su predicción se cumple (β por plazo) y solo entra si lo demostró",
+   "resultado": "falla",
+   "causas": [
+    "ruido",
+    "sobreajuste"
+   ],
+   "porque": "Nunca entró en 2022–2024: en los 4 plazos β salió negativo (−0,22 a −0,54), o sea que lo que predecía con los 63 rasgos se cumplía al revés de lo esperado (persigue el pasado y el mercado lo corrige). Solo se animó en 2016 y una vez en 2018. Esperar le ahorra +5,8 pb por oportunidad frente a v1, pero no es significativo (p 0,31). Su inclinación calibrada a 2 h no mejora a la tasa fija.",
+   "rasgos": [],
+   "referencia": "L53"
   }
  ]
 }
