@@ -104,8 +104,8 @@ def seccion(registrar: bool = False, ahora: datetime | None = None) -> str:
     hoy = pd.Timestamp(ahora).tz_convert(intradia.ZONA).date()
     m = ce.Meta.de_dict(json.loads(ESTADO.read_text(encoding="utf-8"))) if ESTADO.exists() else ce.Meta()
     ses = sesiones(hoy - timedelta(days=30), hoy + timedelta(days=40))
-    sub = [date.fromisoformat(x["fecha"]) for x in map(json.loads, SUBASTAS.read_text(encoding="utf-8").splitlines())
-           if x.strip()] if SUBASTAS.exists() else []
+    lineas = SUBASTAS.read_text(encoding="utf-8").splitlines() if SUBASTAS.exists() else []
+    sub = [date.fromisoformat(json.loads(x)["fecha"][:10]) for x in lineas if x.strip()]
     ev = proximos(hoy, ses, sorted(set(sub)), calendario.proximas())
     d = decidir(ev, cierres_diarios(), m) if not ev.empty else ev
     if registrar and not d.empty:

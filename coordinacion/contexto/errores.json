@@ -662,6 +662,18 @@
    "porque": "La nota de cada vida eran pb netos, y en 2016–2021 comprar siempre a 5 días ya rinde ~+40 pb: el gimnasio aprendió a comprar siempre. La elegida entra 100 %, gana +27 pb netos en 2022–2024 (p 0,08) pero 0,00 pb sobre «siempre sube». Además `noticias` (siempre 0 en la historia) salió «robusta» por error. La curva de aprendizaje salta de −11 a +27 pb según la forma elegida: lo que aprende entre vidas es ruido salvo la deriva.",
    "rasgos": [],
    "referencia": "L57"
+  },
+  {
+   "id": "LAB-64b",
+   "que": "gimnasio a ciegas que solo premia acertar la dirección (nota sobre «siempre sube»), 5.000 vidas",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sobreajuste"
+   ],
+   "porque": "Ninguna de las 216 formas de aprender gana a «siempre sube» en los mundos de 2016–2021: la mejor queda en −0,7 pb por oportunidad (la que más espera) y las que miran todo pierden −15 pb. En 2022–2024 la elegida entra 39 %, acierta 48,9 % y pierde −2,7 pb por oportunidad (p 0,62). La curva de aprendizaje salta sin tendencia (de −2,7 a +23,7 pb según la vida), señal de que lo que cambia entre vidas es ruido. Con estos rasgos de precio, la mejor forma de aprender la dirección es no apostar.",
+   "rasgos": [],
+   "referencia": "L58"
   }
  ]
 }

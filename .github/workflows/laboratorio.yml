@@ -4,6 +4,10 @@
 name: Laboratorio
 
 on:
+  # Cada noche el gimnasio a ciegas (LAB-64b) sigue aprendiendo desde su estado anterior («infinitamente», pedido de
+  # Rivera 17-dic). Corridas descriptivas: el veredicto pre-registrado fue la primera.
+  schedule:
+    - cron: "17 7 * * *"
   workflow_dispatch:
     inputs:
       lab:
@@ -22,6 +26,7 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       PYTHONIOENCODING: utf-8
+      LAB: ${{ inputs.lab || 'lab64b' }}
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
@@ -30,38 +35,38 @@ jobs:
       - name: Dependencias (sin torch)
         run: uv sync --locked --no-install-package torch
       - name: Próximas reuniones de la Fed (opción calendario)
-        if: inputs.lab == 'calendario'
+        if: env.LAB == 'calendario'
         run: uv run --locked --no-sync python -m herramientas.verificar_fomc --proximas
       - name: Barras SIP 2016–2024
-        if: inputs.lab != 'calendario'
+        if: env.LAB != 'calendario'
         run: |
           uv run --locked --no-sync python -m herramientas.descargar_barras --feeds sip --simbolos \
             SPY QQQ IWM DIA XLE XLF XLK XLV TLT GLD CPER FCX SCCO NVDA AAPL MSFT
       - name: Calendario FOMC verificado en federalreserve.gov
-        if: startsWith(inputs.lab, 'lab44')
+        if: startsWith(env.LAB, 'lab44')
         run: uv run --locked --no-sync python -m herramientas.verificar_fomc
       - name: Barras de cripto 2021–2024 (opción lab52)
-        if: inputs.lab == 'lab52'
+        if: env.LAB == 'lab52'
         run: uv run --locked --no-sync python -m herramientas.descargar_cripto BTC/USD ETH/USD
       - name: Fechas de empleo e IPC verificadas en bls.gov
-        if: inputs.lab == 'lab46'
+        if: env.LAB == 'lab46'
         run: uv run --locked --no-sync python -m herramientas.verificar_macro || true
       - name: Estado previo del gimnasio (opciones lab64*, sigue aprendiendo)
-        if: startsWith(inputs.lab, 'lab64')
+        if: startsWith(env.LAB, 'lab64')
         run: |
-          git fetch --depth 1 origin "laboratorio-${{ inputs.lab }}" && git checkout FETCH_HEAD -- "calibraciones/${{ inputs.lab }}_gimnasio.json" || echo "Primera corrida del gimnasio"
+          git fetch --depth 1 origin "laboratorio-${{ env.LAB }}" && git checkout FETCH_HEAD -- "calibraciones/${{ env.LAB }}_gimnasio.json" || echo "Primera corrida del gimnasio"
       - name: Estudio
-        if: inputs.lab != 'calendario'
+        if: env.LAB != 'calendario'
         env:
           GIMNASIO_MINUTOS: "25"
-        run: uv run --locked --no-sync python -m herramientas.${{ inputs.lab }} datos
+        run: uv run --locked --no-sync python -m herramientas.${{ env.LAB }} datos
       - name: Subir resultados agregados
         run: |
           git config user.name probable-laboratorio
           git config user.email probable-laboratorio@users.noreply.github.com
-          git checkout -b "laboratorio-${{ inputs.lab }}"
+          git checkout -b "laboratorio-${{ env.LAB }}"
           git add investigacion/ calibraciones/
           git add -f salidas/fomc_verificadas.json 2>/dev/null || true
           git add -f salidas/macro_verificadas.json 2>/dev/null || true
-          git commit -qm "Resultados de ${{ inputs.lab }} (corrida ${{ github.run_id }})"
-          git push -f origin "laboratorio-${{ inputs.lab }}"
+          git commit -qm "Resultados de ${{ env.LAB }} (corrida ${{ github.run_id }})"
+          git push -f origin "laboratorio-${{ env.LAB }}"
