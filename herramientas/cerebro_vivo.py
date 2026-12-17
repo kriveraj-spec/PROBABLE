@@ -20,7 +20,9 @@ from probable import errores, intradia
 
 PESOS = RAIZ / "calibraciones" / "lab59_cerebro.json"
 PESOS2 = RAIZ / "calibraciones" / "lab60_cerebro.json"
-VERSIONES = {cb.VERSION: PESOS, cb.VERSION2: PESOS2}
+PESOS3 = RAIZ / "calibraciones" / "lab61_cerebro.json"
+VERSIONES = {cb.VERSION: PESOS, cb.VERSION2: PESOS2, cb.VERSION3: PESOS3}
+LABS = {cb.VERSION: "LAB-59", cb.VERSION2: "LAB-60", cb.VERSION3: "LAB-61"}
 DECISIONES = RAIZ / "salidas" / "cerebro_decisiones.jsonl"
 RESUMEN = RAIZ / "coordinacion" / "Cerebro.md"
 ENTRADA = "2026-12-17"
@@ -80,7 +82,11 @@ def informe(v: pd.DataFrame, c: cb.Cerebro, origen: str, ahora: pd.Timestamp) ->
                  "predicción que se cumple de verdad; límite bajo > 0)."), "",
                  "| Plazo | β | Límite bajo |", "|---|---|---|",
                  *[f"| {k} | {c.calibracion(k)[1]:+.3f} | {c.calibracion(k)[2]:+.3f} |" for k in cb.PLAZOS], ""]
-    lin = [f"## {c.version} ({'LAB-60' if c.autocalibra else 'LAB-59'})", "",
+    if c.jurado:
+        extra += ["Jurado de rasgos: solo votan los que ya demostraron acertar en ese plazo.", "",
+                  *[f"- {k}: " + ("; ".join(cb.nombre(c.nombres[j]) for j in np.flatnonzero(c.veredicto(k)[1] > 0)) or "nadie")
+                    for k in cb.PLAZOS], ""]
+    lin = [f"## {c.version} ({LABS[c.version]})", "",
            (f"Generado {hora:%Y-%m-%d %H:%M} NY por `herramientas/cerebro_vivo.py`. Mira {len(cb.RASGOS)} cosas a la vez "
             "(gráfico de 15 min, velas y volumen, gráfico diario, otros mercados, eventos y noticias) y decide esperar o "
             "sube/baja a 2 h, al cierre de hoy, al de mañana o a 5 días. Arranca con " + origen + " y sigue aprendiendo "

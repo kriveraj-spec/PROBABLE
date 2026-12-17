@@ -91,3 +91,32 @@ def test_vivo_v2_firma_con_su_version_y_muestra_calibracion(monkeypatch):
     assert nuevas and {n["autor"] for n in nuevas} == {cb.VERSION2}
     texto = cv.informe(cv.calificar(nuevas, xx), c, "prueba", ahora)
     assert "Límite bajo" in texto and "cerebro-v2" in texto
+
+
+def test_v3_jurado_solo_deja_votar_al_rasgo_que_acierta():
+    x, _ = tabla(120)
+    rng = np.random.default_rng(2)
+    for p in cb.PLAZOS:
+        x[f"R_{p}"] = rng.normal(0, 0.01, len(x))
+    assert (cb.recorrer(x, cb.Cerebro(version=cb.VERSION3)).dir != 0).mean() < 0.05
+    x["R_al cierre de mañana"] = np.sign(x.d_tendencia50).replace(0, 1) * 0.02
+    c = cb.Cerebro(version=cb.VERSION3)
+    out = cb.recorrer(x, c)
+    _beta, bajo = c.veredicto("al cierre de mañana")
+    assert bajo[c.nombres.index("d_tendencia50")] > 0 and (bajo > 0).sum() < 10
+    v = out.iloc[-300:]
+    assert (v.plazo == "al cierre de mañana").mean() > 0.5
+    assert v.loc[v.dir != 0].porque.str.contains("tendencia de 50 días").mean() > 0.8
+    c2 = cb.Cerebro.de_dict(c.a_dict())
+    assert c2.jurado and np.allclose(c2.veredicto("2 h")[0], c.veredicto("2 h")[0])
+
+
+def test_vivo_v3_muestra_jurado(monkeypatch):
+    from herramientas import cerebro_vivo as cv
+    monkeypatch.setattr(cv, "ENTRADA", "2000-01-01")
+    x, _ = tabla()
+    ahora = pd.to_datetime(x.decision.iloc[-3]) + pd.Timedelta(minutes=21)
+    c = cb.Cerebro(version=cb.VERSION3)
+    xx, nuevas = cv.correr(x, c, [], ahora)
+    assert {n["autor"] for n in nuevas} == {cb.VERSION3}
+    assert "Jurado de rasgos" in cv.informe(cv.calificar(nuevas, xx), c, "prueba", ahora)

@@ -49,6 +49,10 @@ SEMILLA = 59
 VERSION2 = "cerebro-v2"
 PREVIA_CAL = 10.0  # previa escéptica sobre β: empieza en 0 (no confía en sí mismo)
 Z_CAL = 1.645  # límite bajo unilateral del 95 %
+# cerebro-v3 (LAB-61): jurado de rasgos. Cada rasgo se califica solo, por plazo, con lo que predijo antes del
+# resultado; solo votan los que ya demostraron acertar (límite bajo de su β > 0), y sobre su voto común vuelve a
+# aplicar la autocalibración de v2.
+VERSION3 = "cerebro-v3"
 # Datos que no son independientes: decisiones solapadas y 16 activos que se mueven juntos (≈4 independientes).
 SOLAPE = {"2 h": 4 * 4.0, "al cierre de hoy": 4 * 4.0, "al cierre de mañana": 8 * 4.0, "a 5 días": 38 * 4.0}
 
@@ -147,7 +151,11 @@ class Cerebro:
                  autocalibra: bool | None = None):
         self.nombres = list(nombres or RASGOS)
         self.version, self.semilla = version, semilla
-        self.autocalibra = version == VERSION2 if autocalibra is None else autocalibra
+        self.autocalibra = version in (VERSION2, VERSION3) if autocalibra is None else autocalibra
+        self.jurado = version == VERSION3
+        q = len(self.nombres)
+        # Estadísticas por rasgo y plazo (con olvido): n, Σz, Σy, Σz², Σzy, Σy².
+        self.J = {k: np.zeros((6, q)) for k in PLAZOS}
         self.M = {k: np.diag([1e-3, PREVIA_CAL]) for k in PLAZOS}  # calibración y = a + β·s (ecuaciones normales)
         self.v = {k: np.zeros(2) for k in PLAZOS}
         self.ruido_cal = {k: 1.0 for k in PLAZOS}
@@ -195,6 +203,36 @@ class Cerebro:
         self.ruido[plazo] = 0.99 * self.ruido[plazo] + 0.01 * float(np.mean(resid ** 2))
         self.n[plazo] += len(y)
 
+    def juzgar(self, z: np.ndarray, y: np.ndarray, plazo: str) -> None:
+        """Cada rasgo aprende, por separado, cuánto explica el resultado (regresión simple con olvido)."""
+        ok = np.isfinite(y)
+        z, y = z[ok, 1:], np.clip(y[ok], -TOPE, TOPE)
+        if not len(y):
+            return
+        f = OLVIDO ** len(y)
+        nuevo = np.vstack([np.full(z.shape[1], len(y)), z.sum(0), np.full(z.shape[1], y.sum()), (z * z).sum(0),
+                           (z * y[:, None]).sum(0), np.full(z.shape[1], (y * y).sum())])
+        self.J[plazo] = f * self.J[plazo] + nuevo
+
+    def veredicto(self, plazo: str) -> tuple[np.ndarray, np.ndarray]:
+        """(β de cada rasgo, límite bajo con datos no independientes). Sin datos: β 0 y límite −inf."""
+        n, sz, sy, szz, szy, syy = self.J[plazo]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            vz = szz - sz * sz / n
+            beta = (szy - sz * sy / n) / (vz + PREVIA_CAL)
+            resid = (syy - sy * sy / n) - beta * (szy - sz * sy / n)
+            se = np.sqrt(np.maximum(resid, 0) / np.maximum(n - 2, 1) / (vz + PREVIA_CAL) * SOLAPE[plazo])
+        beta = np.where(n > 30, np.nan_to_num(beta), 0.0)
+        return beta, np.where(n > 30, np.nan_to_num(beta - Z_CAL * se, nan=-np.inf), -np.inf)
+
+    def voto_jurado(self, z: np.ndarray, plazo: str) -> tuple[np.ndarray, np.ndarray]:
+        """Predicción = promedio de lo que dicen los rasgos que ya demostraron acertar; y cuáles votaron."""
+        beta, bajo = self.veredicto(plazo)
+        sel = bajo > 0
+        if not sel.any():
+            return np.zeros(len(z)), sel
+        return (z[:, 1:][:, sel] * beta[sel]).mean(1), sel
+
     def calibrar(self, s: np.ndarray, y: np.ndarray, plazo: str) -> None:
         """Aprende cuánto vale su predicción s (hecha antes del resultado) para explicar el resultado y."""
         ok = np.isfinite(s) & np.isfinite(y)
@@ -220,7 +258,7 @@ class Cerebro:
                 "b": {k: v.round(6).tolist() for k, v in self.b.items()}, "ruido": self.ruido, "media": self.media.tolist(),
                 "var": self.var.tolist(), "vistos": self.vistos, "n": self.n, "autocalibra": self.autocalibra,
                 "M": {k: v.tolist() for k, v in self.M.items()}, "v": {k: v.tolist() for k, v in self.v.items()},
-                "ruido_cal": self.ruido_cal}
+                "ruido_cal": self.ruido_cal, "J": {k: v.tolist() for k, v in self.J.items()}}
 
     @classmethod
     def de_dict(cls, d: dict) -> Cerebro:
@@ -229,6 +267,8 @@ class Cerebro:
             c.M = {k: np.array(v) for k, v in d["M"].items()}
             c.v = {k: np.array(v) for k, v in d["v"].items()}
             c.ruido_cal = dict(d["ruido_cal"])
+        if "J" in d:
+            c.J = {k: np.array(v) for k, v in d["J"].items()}
         c.A = {k: np.array(v) for k, v in d["A"].items()}
         c.b = {k: np.array(v) for k, v in d["b"].items()}
         c.ruido, c.media, c.var = dict(d["ruido"]), np.array(d["media"]), np.array(d["var"])
@@ -262,7 +302,7 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
         dirv[mejor <= 0] = 0
         return mejor, plazo, dirv
 
-    pred = {f"s_{k}": z @ c.pesos(k) for k in PLAZOS}  # lo que predice ahora, para calibrarse cuando venza
+    pred = {f"s_{k}": (c.voto_jurado(z, k)[0] if c.jurado else z @ c.pesos(k)) for k in PLAZOS}  # lo que predice ahora, para calibrarse cuando venza
     if c.autocalibra:
         return _decidir_calibrado(c, x, z, sigma, costo, pred)
     # Con evidencia: los pesos medios. Si dicen esperar, a veces (EXPLORA) prueba lo que sorteó su creencia.
@@ -290,7 +330,11 @@ def _porque(c: Cerebro, z: np.ndarray, plazo: np.ndarray, dirv: np.ndarray) -> l
         if dirv[i] == 0:
             porque.append("")
             continue
-        aporte = z[i, 1:] * c.pesos(plazo[i])[1:] * dirv[i]
+        if c.jurado:
+            beta, bajo = c.veredicto(plazo[i])
+            aporte = np.where(bajo > 0, z[i, 1:] * beta, 0.0) * dirv[i]
+        else:
+            aporte = z[i, 1:] * c.pesos(plazo[i])[1:] * dirv[i]
         top = np.argsort(-aporte)[:3]
         porque.append("; ".join(nombre(c.nombres[j]) for j in top if aporte[j] > 0))
     return porque
@@ -335,6 +379,8 @@ def recorrer(x: pd.DataFrame, c: Cerebro) -> pd.DataFrame:
         if tipo == 0:
             y = x[f"R_{plazo}"].to_numpy(float)[filas] / escala(plazo, sigma[filas])
             c.calibrar(hecha[plazo][filas], y, plazo)  # primero: ¿cuánto valió lo que predije?
+            if c.jurado:
+                c.juzgar(c._z(m[filas]), y, plazo)
             c.aprender(m[filas], y, plazo)
         else:
             d = decidir(c, x.iloc[filas], t, costo[filas])
