@@ -60,14 +60,14 @@ def diario(barras15: pd.DataFrame) -> pd.DataFrame:
     return d.loc[d.n >= 20].drop(columns="n")
 
 
-def rasgos_diarios(d: pd.DataFrame) -> pd.DataFrame:
+def rasgos_diarios(d: pd.DataFrame, min_vol: int = 15) -> pd.DataFrame:
     """Rasgos del gráfico diario al cierre de cada día, ya desplazados al día SIGUIENTE (lo que se sabe esa mañana).
     Devuelve activo, fecha (día en que se usan), sigma (volatilidad diaria) y RASGOS_DIARIOS."""
     c = d.pivot(index="fecha", columns="activo", values="close")
     h = d.pivot(index="fecha", columns="activo", values="high")
     lo = d.pivot(index="fecha", columns="activo", values="low")
     r1, r5 = c.pct_change(fill_method=None), c.pct_change(5, fill_method=None)
-    vol = r1.rolling(20, min_periods=15).std()
+    vol = r1.rolling(20, min_periods=min_vol).std()
     rango = (h - lo).replace(0, np.nan)
     comp = rango.rolling(5).mean() / rango.rolling(20).mean()
     pmax, pmin = h.shift(1).rolling(5).max(), lo.shift(1).rolling(5).min()
@@ -118,9 +118,10 @@ def objetivos(x: pd.DataFrame, d: pd.DataFrame) -> pd.DataFrame:
     return x
 
 
-def preparar(x: pd.DataFrame, d: pd.DataFrame) -> pd.DataFrame:
-    """Une rasgos intradía (velas + gráficos, ya con mercado) con los diarios y los objetivos de cada plazo."""
-    x = x.merge(rasgos_diarios(d), on=["activo", "fecha"], how="inner")
+def preparar(x: pd.DataFrame, d: pd.DataFrame, min_vol: int = 15) -> pd.DataFrame:
+    """Une rasgos intradía (velas + gráficos, ya con mercado) con los diarios y los objetivos de cada plazo.
+    En vivo `min_vol` es menor porque la vigilancia solo tiene unas semanas de historia (2025+ sellado)."""
+    x = x.merge(rasgos_diarios(d, min_vol), on=["activo", "fecha"], how="inner")
     x = objetivos(x, d)
     return x.sort_values(["decision", "activo"]).reset_index(drop=True)
 

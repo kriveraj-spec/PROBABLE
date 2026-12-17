@@ -48,3 +48,16 @@ def test_encuentra_y_explica_una_senal_y_no_mira_adelante():
     c = cb.Cerebro()
     cb.recorrer(x, c)
     assert np.allclose(cb.Cerebro.de_dict(c.a_dict()).pesos("2 h"), c.pesos("2 h"))
+
+
+def test_vivo_decide_en_plazo_una_vez_y_escribe_informe(monkeypatch):
+    from herramientas import cerebro_vivo as cv
+    monkeypatch.setattr(cv, "ENTRADA", "2000-01-01")
+    x, _ = tabla()
+    ahora = pd.to_datetime(x.decision.iloc[-3]) + pd.Timedelta(minutes=21)
+    xx, nuevas = cv.correr(x, cb.Cerebro(), [], ahora)
+    assert nuevas and all(n["plazo"] in (*cb.PLAZOS, "esperar") and 0 <= n["p_sube_2h"] <= 1 for n in nuevas)
+    _, otra = cv.correr(x, cb.Cerebro(), nuevas, ahora)
+    assert otra == []
+    texto = cv.informe(cv.calificar(nuevas, xx), cb.Cerebro(), "prueba", ahora)
+    assert "Últimas decisiones" in texto
