@@ -44,6 +44,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `probable.direccion_adaptativa` · Memoria direccional de investigación. Una actualización por sesión cerrada y activo.
 - MOD `probable.entradas_dos_horas` · Selección experimental de una posición larga o efectivo por turno NYSE.
 - MOD `probable.episodios_2h` · Memoria de jornadas comparables y revisión al cierre de la tercera vela de la posición.
+- MOD `probable.errores` · Memoria de errores de PROBABLE: por qué falló cada cosa que se probó, en un formato que el modelo lee solo. - `coordinacion/contexto/errores.json` guarda cada f…
 - MOD `probable.escenario` · Escenario ficticio del paso 3 (lunes 7-dic-2026; Lima = UTC-5). Sin datos reales.
 - MOD `probable.escenarios` · Simulador de escenarios del cerebro (B2 de coordinacion/Plan_cerebro.md). Miles de escenarios del exceso del mercado por bootstrap, con la **anchura** ajustada …
 - MOD `probable.evaluador` · Evaluación progresiva y descriptiva sobre operaciones de diseño de memoria_v1.
@@ -183,6 +184,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab55` · CMD `uv run python -m herramientas.lab55` · LAB-55: autoaprendiz v2 (un paso por hora de vencimiento, paso menor) en 2016–2024 (protocolo en investigacion/LAB55.md). Mismo recorrido y mismas hipótesis que…
 - MOD `herramientas.lab56` · CMD `uv run python -m herramientas.lab56` · LAB-56: análisis técnico de gráficos (soportes, líneas, figuras, Fibonacci, Gann, RSI, MACD, Bollinger) en 2016–2024 (protocolo en investigacion/LAB56.md). Part…
 - MOD `herramientas.lab57` · CMD `uv run python -m herramientas.lab57` · LAB-57: explorador-v1, PROBABLE arriesga probando ideas nuevas (muestreo de Thompson) y aprende de todas, en 2016–2024 (protocolo en investigacion/LAB57.md).
+- MOD `herramientas.lab58` · CMD `uv run python -m herramientas.lab58` · LAB-58: diagnóstico de por qué perdió explorador-v1 y explorador-v2, que aprende de ese diagnóstico (protocolo en investigacion/LAB58.md).
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
@@ -286,3 +288,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-55` [direccion-en-vivo] Autoaprendiz v2: un paso por hora de vencimiento, paso menor y tasa base lenta (tras el fallo de v1) · sin resultado · decisión seguir investigando · `investigacion/LAB55.md`
 - HIP `LAB-56` [velas] Análisis técnico de gráficos (soportes, líneas, figuras, Fibonacci, Gann, RSI/MACD/Bollinger): reglas del manual y rasgos del autoaprendiz v3 · sin resultado · decisión seguir investigando · `investigacion/LAB56.md`
 - HIP `LAB-57` [velas] explorador-v1: muestreo de Thompson sobre ideas simples (rasgos de velas, volumen, noticias y gráficos, y mezclas nuevas al azar) que aprende de todas · sin resultado · decisión seguir investigando · `investigacion/LAB57.md`
+- HIP `LAB-58` [velas] Diagnóstico de por qué pierde explorador-v1 y explorador-v2 (acierto neto de costos, previa contra rachas de suerte, creencias por condición del mercado, memoria de errores) · sin resultado · decisión seguir investigando · `investigacion/LAB58.md`

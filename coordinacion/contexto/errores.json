@@ -1,0 +1,582 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-17",
+ "causas": {
+  "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
+  "ruido": "No hay señal: acierta como una moneda.",
+  "deriva": "Solo aprendió que el mercado suele subir; no sabe cuándo baja.",
+  "sesgo_alcista": "Dice sube mucho más seguido de lo que el mercado sube.",
+  "sesgo_bajista": "Dice baja mucho más seguido de lo que el mercado baja.",
+  "sin_replica": "Funcionó en una época y no en otra.",
+  "sobreajuste": "Se probaron tantas cosas que lo bueno salió por suerte.",
+  "regimen": "Solo funciona en ciertos momentos del mercado (crisis, euforia).",
+  "confianza_invertida": "Cuando está más seguro, acierta menos: se fía de rachas cortas.",
+  "persigue_ultimo": "Aprende tan rápido que copia el último movimiento.",
+  "no_adapta_en_el_dia": "Sigue apostando lo mismo aunque el día va al revés.",
+  "falla_en_condicion": "Pierde sobre todo en una condición del mercado concreta.",
+  "muestra_pequena": "Todavía hay pocos datos para saber.",
+  "retraso_datos": "La información llega tarde para decidir a horas.",
+  "horizonte": "La ventaja existe pero a otro plazo.",
+  "informacion_repetida": "La información nueva ya estaba en otra que se usaba.",
+  "sirve_riesgo_no_direccion": "Sirve para medir el riesgo, no para saber si sube.",
+  "operacion": "Fallo de ingeniería u operación, no del mercado."
+ },
+ "errores": [
+  {
+   "id": "G01",
+   "que": "Rechazo de nivel en velas de 15 min (SPY y 10 ETF)",
+   "resultado": "falla",
+   "causas": [
+    "sin_replica",
+    "sobreajuste"
+   ],
+   "porque": "Funcionó en 2020–22 y no se repitió en 2023–24: era un patrón de esa época.",
+   "rasgos": [
+    [
+     "res",
+     "contra"
+    ],
+    [
+     "sop",
+     "contra"
+    ]
+   ],
+   "referencia": "G01_v1_resultados.md"
+  },
+  {
+   "id": "LAB-1",
+   "que": "24 compra-caídas diarias",
+   "resultado": "falla",
+   "causas": [
+    "costos"
+   ],
+   "porque": "La ventaja (0,018 %) era menor que el costo de ida y vuelta (0,025 %).",
+   "rasgos": [
+    [
+     "r1",
+     "contra"
+    ],
+    [
+     "r4",
+     "contra"
+    ]
+   ],
+   "referencia": "L1"
+  },
+  {
+   "id": "LAB-2/3",
+   "que": "36 variantes de impulso y rupturas intradía (Codex)",
+   "resultado": "falla",
+   "causas": [
+    "costos",
+    "ruido"
+   ],
+   "porque": "Tras costos ninguna gana; el impulso de minutos es casi ruido.",
+   "rasgos": [
+    [
+     "r4",
+     "sigue"
+    ],
+    [
+     "ruptura",
+     "sigue"
+    ]
+   ],
+   "referencia": "L1"
+  },
+  {
+   "id": "LAB-4",
+   "que": "Rotación, tendencia y calendario mensual",
+   "resultado": "falla",
+   "causas": [
+    "muestra_pequena"
+   ],
+   "porque": "Solo 58 meses: no alcanza para distinguir algo real de la suerte.",
+   "rasgos": [],
+   "referencia": "L1"
+  },
+  {
+   "id": "LAB-5/6",
+   "que": "Cambio de mes",
+   "resultado": "parcial",
+   "causas": [
+    "sin_replica"
+   ],
+   "porque": "El efecto clásico murió después del año 2000; la ventana ancha quedó al borde (p 0,046–0,059).",
+   "rasgos": [],
+   "referencia": "L8"
+  },
+  {
+   "id": "LAB-7",
+   "que": "VIX, prima de varianza, tasas y crédito para el mes",
+   "resultado": "falla",
+   "causas": [
+    "regimen"
+   ],
+   "porque": "Solo predice en crisis; fuera de ellas no dice nada.",
+   "rasgos": [],
+   "referencia": "L6"
+  },
+  {
+   "id": "LAB-8/13/14",
+   "que": "Seguir la tendencia en 16 a 65 mercados",
+   "resultado": "falla",
+   "causas": [
+    "sin_replica",
+    "regimen"
+   ],
+   "porque": "Ganaba hasta 2009 y dejó de ganar en 2010–24.",
+   "rasgos": [
+    [
+     "media50",
+     "sigue"
+    ],
+    [
+     "pendiente",
+     "sigue"
+    ]
+   ],
+   "referencia": "L4, L7"
+  },
+  {
+   "id": "LAB-9/11/12",
+   "que": "Aprendizaje automático y redes que leen el gráfico",
+   "resultado": "falla",
+   "causas": [
+    "sin_replica",
+    "deriva"
+   ],
+   "porque": "Fuera de su época solo aprendió que el mercado suele subir.",
+   "rasgos": [],
+   "referencia": "L3"
+  },
+  {
+   "id": "LAB-10",
+   "que": "Cartera de primas de riesgo",
+   "resultado": "falla",
+   "causas": [
+    "regimen"
+   ],
+   "porque": "2010–24 fue excepcional para las acciones; diversificar rindió menos.",
+   "rasgos": [],
+   "referencia": "L7"
+  },
+  {
+   "id": "LAB-15",
+   "que": "108 reglas de reversión de corto plazo",
+   "resultado": "falla",
+   "causas": [
+    "costos"
+   ],
+   "porque": "Revertir a días pierde tras costos; a semanas domina la persistencia.",
+   "rasgos": [
+    [
+     "r1",
+     "contra"
+    ],
+    [
+     "r4",
+     "contra"
+    ],
+    [
+     "pos",
+     "contra"
+    ]
+   ],
+   "referencia": "L10"
+  },
+  {
+   "id": "LAB-16/17/18/19",
+   "que": "Bajo riesgo, volatilidad y estructura del VIX para ganar",
+   "resultado": "falla",
+   "causas": [
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "Bajan las caídas pero no ganan más a igual riesgo.",
+   "rasgos": [],
+   "referencia": "L11–L14"
+  },
+  {
+   "id": "LAB-21/22/23",
+   "que": "Mejoras del riesgo a un mes",
+   "resultado": "falla",
+   "causas": [
+    "informacion_repetida"
+   ],
+   "porque": "La información nueva ya estaba dentro de la volatilidad.",
+   "rasgos": [],
+   "referencia": "L16–L18"
+  },
+  {
+   "id": "LAB-26",
+   "que": "Impulso de la primera media hora a la última",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Acierto 50,0 %: el inicio del día no dice cómo termina.",
+   "rasgos": [
+    [
+     "ap",
+     "sigue"
+    ],
+    [
+     "gap",
+     "sigue"
+    ]
+   ],
+   "referencia": "L21"
+  },
+  {
+   "id": "LAB-27",
+   "que": "Deriva tras reportes de resultados",
+   "resultado": "falla",
+   "causas": [
+    "ruido",
+    "muestra_pequena"
+   ],
+   "porque": "+0,43 % en 20 días pero sin significancia (p 0,10).",
+   "rasgos": [],
+   "referencia": "L22"
+  },
+  {
+   "id": "LAB-34",
+   "que": "Búsqueda de 9.254 reglas intradía",
+   "resultado": "falla",
+   "causas": [
+    "sobreajuste"
+   ],
+   "porque": "Con tantas reglas siempre aparece alguna buena por suerte; en la prueba 0 de 10 aguantaron.",
+   "rasgos": [],
+   "referencia": "L28"
+  },
+  {
+   "id": "LAB-39",
+   "que": "Noche frente a día",
+   "resultado": "falla",
+   "causas": [
+    "sin_replica"
+   ],
+   "porque": "La noche dominó 2016–21 y se apagó en 2022–24.",
+   "rasgos": [
+    [
+     "gap",
+     "sigue"
+    ],
+    [
+     "gap",
+     "contra"
+    ]
+   ],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-40",
+   "que": "Tras romper el rango de 2 h: ¿sigue o revierte?",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Ni sigue ni revierte (48 %).",
+   "rasgos": [
+    [
+     "ruptura",
+     "sigue"
+    ],
+    [
+     "ruptura",
+     "contra"
+    ]
+   ],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-41",
+   "que": "Árbol de gradiente con 18 rasgos de 15 activos",
+   "resultado": "falla",
+   "causas": [
+    "deriva",
+    "confianza_invertida"
+   ],
+   "porque": "AUC 0,503; cuando estaba seguro solo decía comprar.",
+   "rasgos": [],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-43",
+   "que": "Rincones activo × hora × movimiento del día",
+   "resultado": "falla",
+   "causas": [
+    "sobreajuste",
+    "sin_replica"
+   ],
+   "porque": "0 de 240 rincones; el signo se repite solo 46 % de las veces.",
+   "rasgos": [
+    [
+     "spy_ap",
+     "sigue"
+    ],
+    [
+     "spy_ap",
+     "contra"
+    ]
+   ],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-44",
+   "que": "Víspera de la Fed",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "Los índices suben de la víspera al anuncio (+24,5 pb); manteniendo la posición toda la noche.",
+   "rasgos": [],
+   "referencia": "L45"
+  },
+  {
+   "id": "LAB-45",
+   "que": "Vencimiento de opciones y feriados",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "p 0,23–0,94.",
+   "rasgos": [],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-46",
+   "que": "Días de empleo e IPC",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "p 0,19–0,58.",
+   "rasgos": [],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-49",
+   "que": "Aprendices en línea sin memoria",
+   "resultado": "falla",
+   "causas": [
+    "deriva"
+   ],
+   "porque": "Solo aprendieron que el mercado suele subir.",
+   "rasgos": [],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-50",
+   "que": "TLT antes de subastas del Tesoro",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "TLT baja los 5 días previos a una subasta larga (p 0,010).",
+   "rasgos": [],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-51",
+   "que": "Prima por resultados de 60 empresas",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "p 0,13–0,57.",
+   "rasgos": [],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-52",
+   "que": "Cripto de la noche → apertura",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "p 0,56–0,95.",
+   "rasgos": [],
+   "referencia": "direccion"
+  },
+  {
+   "id": "LAB-T2",
+   "que": "Liquidez de la Fed",
+   "resultado": "falla",
+   "causas": [
+    "ruido",
+    "retraso_datos"
+   ],
+   "porque": "El signo cambia por época (p 0,31/0,99).",
+   "rasgos": [],
+   "referencia": "L46"
+  },
+  {
+   "id": "LAB-T3",
+   "que": "Extremos del COT",
+   "resultado": "falla",
+   "causas": [
+    "ruido",
+    "retraso_datos"
+   ],
+   "porque": "Correlación ≈ 0; llega con días de retraso.",
+   "rasgos": [],
+   "referencia": "L47"
+  },
+  {
+   "id": "LAB-T8",
+   "que": "Decisor integral a 2 h",
+   "resultado": "falla",
+   "causas": [
+    "costos",
+    "horizonte"
+   ],
+   "porque": "La ventaja de la Fed solo paga manteniendo la noche; cortada a 2 h pierde ~1 pb.",
+   "rasgos": [],
+   "referencia": "L45"
+  },
+  {
+   "id": "LAB-54",
+   "que": "Autoaprendiz v1",
+   "resultado": "falla",
+   "causas": [
+    "persigue_ultimo"
+   ],
+   "porque": "Aprendía tan rápido que copiaba el último movimiento del mercado (AUC 0,48).",
+   "rasgos": [],
+   "referencia": "L48"
+  },
+  {
+   "id": "LAB-55",
+   "que": "Autoaprendiz v2",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Aprendiendo despacio llegó a AUC 0,51: casi una moneda.",
+   "rasgos": [],
+   "referencia": "L48"
+  },
+  {
+   "id": "LAB-56",
+   "que": "13 figuras del manual (HCH, doble techo, Fibonacci, Gann, RSI, Bollinger…)",
+   "resultado": "falla",
+   "causas": [
+    "costos",
+    "ruido"
+   ],
+   "porque": "Ninguna supera a comprar siempre tras costos (p ≥ 0,94).",
+   "rasgos": [
+    [
+     "rsi",
+     "contra"
+    ],
+    [
+     "bollinger",
+     "contra"
+    ],
+    [
+     "doble",
+     "contra"
+    ],
+    [
+     "hch",
+     "contra"
+    ],
+    [
+     "fib_dorada",
+     "contra"
+    ],
+    [
+     "linea_sop",
+     "contra"
+    ],
+    [
+     "linea_res",
+     "contra"
+    ],
+    [
+     "sop",
+     "contra"
+    ],
+    [
+     "res",
+     "contra"
+    ],
+    [
+     "ruptura",
+     "sigue"
+    ],
+    [
+     "bandera",
+     "sigue"
+    ],
+    [
+     "triangulo",
+     "sigue"
+    ],
+    [
+     "gann_cruce",
+     "sigue"
+    ]
+   ],
+   "referencia": "L49"
+  },
+  {
+   "id": "LAB-57",
+   "que": "explorador-v1 (Thompson sobre 130 ideas)",
+   "resultado": "falla",
+   "causas": [
+    "costos",
+    "confianza_invertida",
+    "sesgo_alcista"
+   ],
+   "porque": "Acertaba la dirección (50 %) pero contaba como acierto ganar menos que el costo; ideas con rachas cortas subían al tope; decía sube 60 %.",
+   "rasgos": [],
+   "referencia": "L50"
+  },
+  {
+   "id": "LIGA-claude-dic14-16",
+   "que": "Apuestas de dirección de Claude en la liga (14–16 dic)",
+   "resultado": "falla",
+   "causas": [
+    "sesgo_alcista",
+    "no_adapta_en_el_dia",
+    "muestra_pequena"
+   ],
+   "porque": "Dijo sube 84 % cuando el mercado bajó en 2 de 3 días; acertó 42 % cuando dijo sube y 54 % cuando dijo baja; la vela de las 13:45 (última del día) acertó 15 %.",
+   "rasgos": [],
+   "referencia": "liga"
+  },
+  {
+   "id": "PAPER-intradia",
+   "que": "Libros de horas en la cuenta paper",
+   "resultado": "pendiente",
+   "causas": [
+    "muestra_pequena"
+   ],
+   "porque": "Pocas sesiones; sin ventaja de dirección demostrada, el rango sí cubre ~89 %.",
+   "rasgos": [],
+   "referencia": "cuenta-paper"
+  },
+  {
+   "id": "OPS-actions",
+   "que": "GitHub Actions detenido el 16-dic",
+   "resultado": "falla",
+   "causas": [
+    "operacion"
+   ],
+   "porque": "Se agotaron los minutos gratis; se arregló con repo público y pruebas solo en PR.",
+   "rasgos": [],
+   "referencia": "tablero"
+  },
+  {
+   "id": "OPS-codex-v1",
+   "que": "codex-v1 nunca votó",
+   "resultado": "falla",
+   "causas": [
+    "operacion"
+   ],
+   "porque": "Votaba a :05, cuando la vela de :00 aún no llega por el retraso de 20 min de los datos.",
+   "rasgos": [],
+   "referencia": "tablero"
+  }
+ ]
+}

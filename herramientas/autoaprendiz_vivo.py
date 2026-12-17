@@ -22,7 +22,7 @@ import pandas as pd
 
 from herramientas.lab4 import RAIZ
 from probable import autoaprendiz as aa
-from probable import calendario, graficos, intradia, velas
+from probable import calendario, errores, graficos, intradia, velas
 from probable import explorador as ex
 
 AUTOR = aa.VERSION
@@ -37,8 +37,10 @@ NOMBRES_VERSION = {"autoaprendiz-v1": velas.TODOS, "autoaprendiz-v2": velas.TODO
 # Regla de figuras del manual (LAB-56): vota solo cuando aparece una figura; si no, pasa.
 CHARTISTA = "chartista-v1"
 EXPLORADOR = ex.VERSION  # LAB-57: arriesga con ideas nuevas (Thompson) y aprende de todas
+EXPLORADOR2 = "explorador-v2"  # LAB-58: aprende del diagnóstico (costos, rachas de suerte, condición) y de la memoria de errores
 ESTADO_EXPLORADOR = RAIZ / "calibraciones" / "lab57_explorador.json"
-AUTORES = [*PESOS_VERSION, CHARTISTA, EXPLORADOR]
+ESTADOS_EXPLORADOR = {EXPLORADOR: ESTADO_EXPLORADOR, EXPLORADOR2: RAIZ / "calibraciones" / "lab58_explorador.json"}
+AUTORES = [*PESOS_VERSION, CHARTISTA, EXPLORADOR, EXPLORADOR2]
 
 
 def vivos() -> list[str]:
@@ -130,12 +132,28 @@ def correr_chartista(x: pd.DataFrame, previas: list[dict], ahora: pd.Timestamp) 
     return nuevas
 
 
-def explorador_inicial() -> tuple[ex.Explorador, str]:
-    if ESTADO_EXPLORADOR.exists():
-        d = json.loads(ESTADO_EXPLORADOR.read_text(encoding="utf-8"))
-        if d.get("nombres") == ex.BASE and d.get("version") == EXPLORADOR:
-            return ex.Explorador.de_dict(d), f"lo aprendido en 2016–2024 ({ESTADO_EXPLORADOR.name})"
-    return ex.Explorador(), "sin experiencia previa (empieza desde cero)"
+def diagnostico(v: pd.DataFrame, titulo: str) -> str:
+    """Por qué pierde (probable/errores.py), con la condición del mercado de cada voto si se conoce."""
+    if v.empty:
+        return errores.texto({}, titulo)
+    v = v.assign(costo=v.activo.map(intradia.costo_ida_vuelta))
+    if "spy_ap" in v:
+        v["contexto"] = np.where(v.spy_ap > 0, "SPY sube en el día", "SPY baja en el día")
+    return "\n" + errores.texto(errores.diagnosticar(v), titulo) + "\n"
+
+
+def explorador_inicial(version: str = EXPLORADOR) -> tuple[ex.Explorador, str]:
+    """v2 arranca además con la memoria de errores vigente (lo que ya falló empieza con desconfianza)."""
+    cic = errores.cicatrices() if version != EXPLORADOR else None
+    ruta = ESTADOS_EXPLORADOR[version]
+    if ruta.exists():
+        d = json.loads(ruta.read_text(encoding="utf-8"))
+        if d.get("nombres") == ex.BASE and d.get("version") == version:
+            e = ex.Explorador.de_dict(d)
+            if cic is not None:
+                e.cicatriz = cic
+            return e, f"lo aprendido en 2016–2024 ({ruta.name})"
+    return ex.Explorador(version=version, cicatriz=cic), "sin experiencia previa (empieza desde cero)"
 
 
 def correr_explorador(x: pd.DataFrame, e: ex.Explorador, previas: list[dict], ahora: pd.Timestamp
@@ -144,14 +162,15 @@ def correr_explorador(x: pd.DataFrame, e: ex.Explorador, previas: list[dict], ah
     if x.empty:
         return x, []
     x = pd.concat([x, ex.recorrer(x, e)], axis=1)
-    hechos = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas if v.get("autor") == EXPLORADOR}
+    autor = e.version
+    hechos = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas if v.get("autor") == autor}
     plazo = (x.decision <= ahora) & (ahora <= x.decision + TOLERANCIA) & (x.fecha >= ENTRADA) & (x.dir != 0)
     nuevas = []
     for _, f in x.loc[plazo].iterrows():
         if (f.activo, f.inicio.value) in hechos:
             continue
         p_sube = f.p if f.dir > 0 else 1 - f.p
-        nuevas.append({"autor": EXPLORADOR, "version": EXPLORADOR, "inicio": f.inicio.isoformat(), "activo": f.activo,
+        nuevas.append({"autor": autor, "version": autor, "inicio": f.inicio.isoformat(), "activo": f.activo,
                        "dir": int(f.dir), "p": round(float(p_sube), 4), "idea": f.idea, "hecho_en": ahora.isoformat()})
     return x, nuevas
 
@@ -176,7 +195,7 @@ def calificados(votos: list[dict], x: pd.DataFrame, autor: str = AUTOR) -> pd.Da
         return v
     v["inicio"] = pd.to_datetime(v.inicio, utc=True).dt.tz_convert(intradia.ZONA)
     v = v.loc[pd.to_datetime(v.hecho_en, utc=True) <= v.inicio + intradia.VELA + TOLERANCIA]
-    r = x.set_index(["activo", "inicio"])[["r", "franja", "fecha"]]
+    r = x.set_index(["activo", "inicio"])[[c for c in ("r", "franja", "fecha", "spy_ap") if c in x]]
     v = v.join(r, on=["activo", "inicio"]).dropna(subset=["r"])
     v = v.loc[v.r != 0]
     if "p" not in v:
@@ -288,12 +307,16 @@ def informe_chartista(x: pd.DataFrame, v: pd.DataFrame, ahora: pd.Timestamp) -> 
 
 
 def informe_explorador(v: pd.DataFrame, e: ex.Explorador, origen: str, ahora: pd.Timestamp) -> str:
-    lineas = ["", f"## {EXPLORADOR} (LAB-57: arriesga con ideas nuevas y aprende de todas)", "",
+    que = ("LAB-58: aprende del diagnóstico y de la memoria de errores" if e.version == EXPLORADOR2
+           else "LAB-57: arriesga con ideas nuevas y aprende de todas")
+    lineas = ["", f"## {e.version} ({que})", "",
               (f"Punto de partida: {origen}. Lleva {len(e.ideas)} ideas vivas ({e.creadas} mezclas creadas en total) y "
               f"aprendió de {e.n} ventanas. Cada decisión sortea qué idea usar (muestreo de Thompson): las poco "
               "probadas salen a menudo y las que aciertan, más. No toca la cuenta paper."), "",
               "Ideas que mejor van (acierto esperado con olvido):", "", "| Idea | Acierto | Datos |", "|---|---|---|",
               *[f"| {f.idea} | {100 * f.acierto:.1f} % | {f.datos:.0f} |" for f in e.ranking(10).itertuples()], ""]
+    if not v.empty:
+        lineas += [diagnostico(v, "Diagnóstico de sus votos en vivo")]
     if v.empty:
         return "\n".join([*lineas, f"Sin votos calificados aún ({ahora.tz_convert(intradia.ZONA):%Y-%m-%d %H:%M} NY)."])
     g = v.groupby("idea")
@@ -327,24 +350,27 @@ def main() -> None:
             previas += nuevas
         estados[version] = modelo.a_dict()
         partes.append(informe(x, calificados(previas, x, version), modelo, inicio, origen, ahora))
+        partes.append(diagnostico(calificados(previas, x, version), f"Diagnóstico de {version}"))
         print(f"{version}: {len(nuevas)} votos {'guardados' if registrar else 'propuestos'}; aprendió de {modelo.n} ventanas")
     nuevas = correr_chartista(base, previas, ahora)
     if registrar:
         anotar(nuevas)
         previas += nuevas
     partes.append(informe_chartista(base, calificados(previas, x, CHARTISTA), ahora))
+    partes.append(diagnostico(calificados(previas, x, CHARTISTA), f"Diagnóstico de {CHARTISTA}"))
     print(f"{CHARTISTA}: {len(nuevas)} votos")
-    e, origen = explorador_inicial()
-    xe, nuevas = correr_explorador(base, e, previas, ahora)
-    if registrar:
-        anotar(nuevas)
-        previas += nuevas
-    ve = calificados(previas, xe if not xe.empty else x, EXPLORADOR)
-    if not ve.empty and "idea" not in ve:
-        ve["idea"] = ""
-    partes.append(informe_explorador(ve, e, origen, ahora))
-    estados[EXPLORADOR] = e.a_dict()
-    print(f"{EXPLORADOR}: {len(nuevas)} votos; {len(e.ideas)} ideas")
+    for version in (EXPLORADOR2, EXPLORADOR):
+        e, origen = explorador_inicial(version)
+        xe, nuevas = correr_explorador(base, e, previas, ahora)
+        if registrar:
+            anotar(nuevas)
+            previas += nuevas
+        ve = calificados(previas, xe if not xe.empty else x, version)
+        if not ve.empty and "idea" not in ve:
+            ve["idea"] = ""
+        partes.append(informe_explorador(ve, e, origen, ahora))
+        estados[version] = e.a_dict()
+        print(f"{version}: {len(nuevas)} votos; {len(e.ideas)} ideas")
     ESTADO.parent.mkdir(exist_ok=True)
     ESTADO.write_text(json.dumps(estados | {"actualizado": ahora.isoformat()}, ensure_ascii=False), encoding="utf-8")
     RESUMEN.write_text("\n".join(partes), encoding="utf-8")
