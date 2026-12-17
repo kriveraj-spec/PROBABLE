@@ -13,7 +13,7 @@ import pandas as pd
 from herramientas import lab54, lab56
 from herramientas.lab4 import RAIZ
 from herramientas.lab39 import bootstrap
-from probable import cerebro as cb
+from probable import cerebro_integrado as cb
 from probable import errores, intradia
 
 ESTADO = RAIZ / "calibraciones" / "lab59_cerebro.json"

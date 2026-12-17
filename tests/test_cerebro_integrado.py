@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from probable import cerebro as cb
+from probable import cerebro_integrado as cb
 from probable import graficos, velas
 from tests.test_autoaprendiz import barras
 

@@ -1,6 +1,6 @@
 # LAB-59 · cerebro-v1: un solo cerebro que mira el gráfico y todo lo demás y decide qué hacer (protocolo)
 
-Autor: Claude. Fecha: 2026-12-17. Pedido de Rivera (16-dic, noche): «no tanto ideas por separado, sino todo junto y que pueda tomar decisiones respecto a lo observado… respecto a los gráficos y todo ello». Pre-registro: este archivo, `probable/cerebro.py` y `herramientas/lab59.py` se fusionan antes de la corrida (`laboratorio.yml`, opción `lab59`).
+Autor: Claude. Fecha: 2026-12-17. Pedido de Rivera (16-dic, noche): «no tanto ideas por separado, sino todo junto y que pueda tomar decisiones respecto a lo observado… respecto a los gráficos y todo ello». Pre-registro: este archivo, `probable/cerebro_integrado.py` y `herramientas/lab59.py` se fusionan antes de la corrida (`laboratorio.yml`, opción `lab59`).
 
 ## Qué observa (en cada vela que cierra a :15 y :45, sin mirar el futuro)
 
