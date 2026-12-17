@@ -56,7 +56,7 @@ def leer(ruta: Path) -> pd.DataFrame:
 
 
 def leer_cerebro(ruta: Path, fin: str) -> pd.DataFrame:
-    """LAB-54 a LAB-59. Aplicar el corte exclusivo en Parquet antes de construir rasgos."""
+    """LAB-54 a LAB-60. Aplicar el corte exclusivo en Parquet antes de construir rasgos."""
     inicio, limite = _intervalo(INICIO, fin, FIN_HISTORICO)
     activo = ruta.name.split("_", 1)[0].upper()
     if activo not in UNIVERSO:

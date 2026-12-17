@@ -13,6 +13,14 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
 - Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
 
+## Relevo para Claude Code y ChatGPT Work · 17 dic 2026
+
+Rama `codex/autocritica-en-sombra` sobre `d6f9553`. [Diagnóstico, reproducción e instrucción de trabajo](../investigacion/Diagnostico_cerebro_2026-12-17.md). Se preservan los ensayos publicados de LAB-54 a LAB-60. Los nuevos controles de fechas, costos, comparaciones y firmas horarias pueden cambiar futuras reproducciones. No sustituir las cifras originales ni mezclar versiones.
+
+La memoria de la revisión usa decisiones archivadas por versión y activo, solo de sesiones anteriores con resultados vencidos. No sumar votos correlacionados como pruebas independientes. Una espera conserva la probabilidad y las alternativas. Un retorno plano conserva el costo. Comparar los frenos sobre las mismas entradas, incluyendo la oportunidad perdida. La revisión sigue en sombra y sin validación de mercado.
+
+Pendientes de seguimiento en el [tablero](Tablero.md). Distinguir cobertura de votos de acierto. Asegurar que el estado persista y que el sello sea verificable antes de atribuir resultados a la nube. No cambiar el horario de la cuenta para obtener más observaciones.
+
 ## Relevo para Claude Code y ChatGPT Work · 13 dic 2026
 
 **Cerebro de dirección.** [Regla congelada](../investigacion/LAB42_Codex_v1.md) en la etiqueta `LAB-42-CODEX-v1` del 13 dic, antes del primer voto. Rama de revisión `codex/cerebro-sombra` sobre `ca0ba4c` tras integrarse el [PR #121](https://github.com/kriveraj-spec/PROBABLE/pull/121). La misma regla aprende por activo y horizonte, contrasta tres referencias y se abstiene por falta de evidencia o costos. La simulación del informe diario no escribe en la cuenta ni en el diario de decisiones. Registro con 38 entradas y 9.756 variantes de diseño. La nueva hipótesis está preinscrita sin resultados de mercado.
