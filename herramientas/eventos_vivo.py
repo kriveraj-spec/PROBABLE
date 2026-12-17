@@ -72,7 +72,9 @@ def informe(d: pd.DataFrame, hoy: date) -> str:
     lin = ["## Eventos con ventaja (LAB-62)", "",
            ("La víspera de la Fed (comprar índices de 14:00 de la víspera a 13:45 del anuncio) y las subastas largas del "
             "Tesoro (vender TLT las 5 sesiones que terminan en la subasta) proponen; el cerebro decide la fuerza (0 = no "
-            "entra, 1 = completa) según la tendencia, la volatilidad y el tipo de evento."), ""]
+            "entra, 1 = completa) según la tendencia, la volatilidad y el tipo de evento. Prueba 2022–2024 (LAB-62): la señal "
+            "sola ganó +61 pb por evento (p 0,01); el filtro de fuerza no mejoró a tomarlas todas (p 0,78), así que la "
+            "fuerza es informativa y el tamaño de referencia es el completo."), ""]
     if d.empty:
         return "\n".join([*lin, f"Sin eventos en las próximas {HORIZONTE} sesiones."]) + "\n"
     lin += ["| Evento | Activo | Dirección | Entra | Sale | Fuerza | Por qué |", "|---|---|---|---|---|---|---|"]
