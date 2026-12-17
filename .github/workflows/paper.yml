@@ -114,7 +114,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl salidas/apuestas_autoaprendiz.jsonl salidas/autoaprendiz_estado.json salidas/cerebro_decisiones.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl salidas/apuestas_autoaprendiz.jsonl salidas/autoaprendiz_estado.json salidas/cerebro_decisiones.jsonl salidas/cerebro_eventos.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
              coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
              coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Paper_subastas.md coordinacion/Escenarios.md coordinacion/Autoaprendiz.md coordinacion/Cerebro.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true

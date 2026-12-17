@@ -132,6 +132,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.estudio_g01_v2` · CMD `uv run python -m herramientas.estudio_g01_v2` · Evaluación de G01 v2, etapa 1 (investigacion/G01_v2.md).
 - MOD `herramientas.etiquetar` · CMD `uv run python -m herramientas.etiquetar` · Pre-registro con control del revisor C7 (Debilidades n.º 15).
 - MOD `herramientas.evaluar_memoria_2h` · CMD `uv run python -m herramientas.evaluar_memoria_2h` · Compara el rango fijo y el ajustado por errores vencidos en la misma muestra SIP.
+- MOD `herramientas.eventos_vivo` · CMD `uv run python -m herramientas.eventos_vivo` · Pieza de eventos del cerebro en vivo (LAB-62): antes de cada víspera de la Fed y de cada ventana de subasta larga del Tesoro dice si el cerebro la toma, con qué…
 - MOD `herramientas.fiabilidad_2h` · CMD `uv run python -m herramientas.fiabilidad_2h` · Diagnóstico de diseño sin red. Usar el parquet original de SPY.
 - MOD `herramientas.forzado` · Competidor «forzado-v1» de la liga (LAB-48, protocolo en investigacion/LAB48.md): dice sube o baja en TODAS las decisiones, sin opción de esperar, con una proba…
 - MOD `herramientas.fuente_spy` · Ingesta incremental de barras SIP cerradas para el observador horario.
