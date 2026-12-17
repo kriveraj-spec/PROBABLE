@@ -386,3 +386,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía y días.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB60.md`.
+
+### LAB-61: cerebro-v3: jurado de rasgos. Cada rasgo (gráficos, velas, volumen, diario, otros mercados, Fed) se califica solo por plazo y solo votan los que ya demostraron acertar; el voto común pasa por la autocalibración de v2
+
+Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía y días.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB61.md`.
