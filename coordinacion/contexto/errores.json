@@ -577,6 +577,18 @@
    "porque": "Votaba a :05, cuando la vela de :00 aún no llega por el retraso de 20 min de los datos.",
    "rasgos": [],
    "referencia": "tablero"
+  },
+  {
+   "id": "LAB-58",
+   "que": "explorador-v2: acierto neto de costos, previa contra rachas, creencias por condición del mercado",
+   "resultado": "falla",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "Arreglar cómo aprende no crea señal: en las 4 condiciones del mercado acierta 49–51 %. Con un costo de ~4 pb y movimientos de ~25 pb, una moneda pierde ~4 pb por apuesta; haría falta acertar ~56 % para cubrir costos.",
+   "rasgos": [],
+   "referencia": "L51"
   }
  ]
 }
