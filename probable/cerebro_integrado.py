@@ -20,9 +20,11 @@ y las tres cosas del gráfico o del contexto que más empujaron la decisión.
 from __future__ import annotations
 
 import hashlib
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
+import pandas_market_calendars as mcal
 
 from probable import graficos, intradia, velas
 
@@ -61,22 +63,49 @@ def nombre(k: str) -> str:
     return velas.NOMBRES.get(k) or graficos.NOMBRES.get(k) or NOMBRES_DIARIOS.get(k, k)
 
 
+@lru_cache(maxsize=8)
+def _horario(inicio: int, fin: int) -> pd.DataFrame:
+    """Calendario NYSE con margen para los vencimientos al cruzar el año."""
+    return mcal.get_calendar("NYSE").schedule(f"{inicio}-01-01", f"{fin + 1}-01-31", tz=intradia.ZONA)
+
+
+def _sesiones(fechas: pd.Series) -> pd.DataFrame:
+    if fechas.dropna().empty:
+        return _horario(2024, 2024).iloc[:0]
+    return _horario(fechas.min().year, fechas.max().year)
+
+
 def diario(barras15: pd.DataFrame) -> pd.DataFrame:
-    """Velas diarias de la sesión regular desde las de 15 min (columnas symbol/timestamp/open/high/low/close)."""
+    """Agrega solo sesiones NYSE completas, con una vela por intervalo regular de 15 min."""
     t = pd.to_datetime(barras15["timestamp"], utc=True).dt.tz_convert(intradia.ZONA)
-    m = t.dt.hour * 60 + t.dt.minute
-    b = barras15.loc[(m >= 570) & (m < 960)].assign(fecha=t.dt.normalize().dt.tz_localize(None), activo=barras15["symbol"])
-    d = b.groupby(["activo", "fecha"]).agg(high=("high", "max"), low=("low", "min"), close=("close", "last"),
-                                           n=("close", "size")).reset_index()
-    return d.loc[d.n >= 20].drop(columns="n")
+    fecha = t.dt.tz_localize(None).dt.normalize()
+    cal = _sesiones(fecha)
+    apertura, cierre = fecha.map(cal.market_open), fecha.map(cal.market_close)
+    precios = barras15[["high", "low", "close"]]
+    ok = np.isfinite(precios).all(axis=1) & (precios > 0).all(axis=1)
+    ok &= (t - apertura) % intradia.VELA == pd.Timedelta(0)
+    b = precios.assign(fecha=fecha, activo=barras15["symbol"], inicio=t, ok=ok)
+    b = b.loc[(t >= apertura) & (t < cierre)].sort_values("inicio")
+    d = b.groupby(["activo", "fecha"]).agg(
+        high=("high", "max"), low=("low", "min"), close=("close", "last"),
+        n=("inicio", "size"), unicos=("inicio", "nunique"), valido=("ok", "all"),
+    ).reset_index()
+    esperadas = (cal.market_close - cal.market_open) // intradia.VELA
+    completa = d.valido & (d.n == d.unicos) & (d.n == d.fecha.map(esperadas))
+    return d.loc[completa, ["activo", "fecha", "high", "low", "close"]].reset_index(drop=True)
 
 
 def rasgos_diarios(d: pd.DataFrame, min_vol: int = 15) -> pd.DataFrame:
     """Rasgos del gráfico diario al cierre de cada día, ya desplazados al día SIGUIENTE (lo que se sabe esa mañana).
     Devuelve activo, fecha (día en que se usan), sigma (volatilidad diaria) y RASGOS_DIARIOS."""
-    c = d.pivot(index="fecha", columns="activo", values="close")
-    h = d.pivot(index="fecha", columns="activo", values="high")
-    lo = d.pivot(index="fecha", columns="activo", values="low")
+    if d.empty:
+        return d[["fecha", "activo"]].reindex(columns=["fecha", "activo", *RASGOS_DIARIOS, "sigma"])
+    # La sesión siguiente existe aunque hoy aún no haya cerrado ningún activo.
+    sesiones = _sesiones(d.fecha).index
+    dias = sesiones[sesiones.searchsorted(d.fecha.min()):sesiones.searchsorted(d.fecha.max(), side="right") + 1]
+    c = d.pivot(index="fecha", columns="activo", values="close").reindex(dias)
+    h = d.pivot(index="fecha", columns="activo", values="high").reindex(dias)
+    lo = d.pivot(index="fecha", columns="activo", values="low").reindex(dias)
     r1, r5 = c.pct_change(fill_method=None), c.pct_change(5, fill_method=None)
     vol = r1.rolling(20, min_periods=min_vol).std()
     rango = (h - lo).replace(0, np.nan)
@@ -98,7 +127,7 @@ def rasgos_diarios(d: pd.DataFrame, min_vol: int = 15) -> pd.DataFrame:
         "d_vol_regimen": np.log(vol.rolling(250, min_periods=60).median() / vol),
         "d_tlt5": mercado("TLT", r5), "d_gld5": mercado("GLD", r5), "d_cper5": mercado("CPER", r5),
         "d_amplitud": pd.DataFrame({k: amplitud for k in c.columns}, index=c.index),
-        "sigma": vol,
+        "sigma": vol.where(c.notna()),
     }
     largo = pd.concat({k: v.shift(1) for k, v in f.items()}, axis=1).stack(future_stack=True)  # al día siguiente
     largo.index.names = ["fecha", "activo"]
@@ -108,31 +137,32 @@ def rasgos_diarios(d: pd.DataFrame, min_vol: int = 15) -> pd.DataFrame:
 
 
 def objetivos(x: pd.DataFrame, d: pd.DataFrame) -> pd.DataFrame:
-    """Rendimiento y hora de vencimiento de cada plazo desde el cierre de la vela de decisión."""
+    """Busca cada cierre por activo y sesión NYSE exacta, sin desplazar etiquetas sobre huecos."""
     x = x.copy()
+    cal = _sesiones(x.fecha)
+    cierres = d.set_index(["activo", "fecha"]).close
     x["R_2 h"], x["fin_2 h"] = x["r"], x["fin"]
-    for a, g in d.groupby("activo"):
-        g = g.sort_values("fecha").reset_index(drop=True)
-        pos = {f: i for i, f in enumerate(g.fecha)}
-        m = x.activo == a
-        i = x.loc[m, "fecha"].map(pos)
-        for plazo, k in PLAZOS.items():
-            if k is None:
-                continue
-            j = i + k
-            ok = j.notna() & (j < len(g))
-            jj = j.where(ok, 0).astype(int).to_numpy()
-            cierre = np.where(ok, g.close.to_numpy()[jj], np.nan)
-            fecha_fin = pd.to_datetime(np.where(ok, g.fecha.to_numpy()[jj], np.datetime64("NaT", "ns")))
-            x.loc[m, f"R_{plazo}"] = cierre / x.loc[m, "close"].to_numpy() - 1
-            x.loc[m, f"fin_{plazo}"] = (pd.DatetimeIndex(fecha_fin).tz_localize(intradia.ZONA) + pd.Timedelta(hours=16)).to_numpy()
+    for plazo, k in PLAZOS.items():
+        if k is None:
+            continue
+        fecha = x.fecha.map(cal.index.to_series().shift(-k))
+        clave = pd.MultiIndex.from_arrays([x.activo, fecha])
+        cierre = cierres.reindex(clave).to_numpy(float)
+        valido = np.isfinite(cierre) & (cierre > 0)
+        x[f"R_{plazo}"] = np.where(valido, cierre / x.close.to_numpy() - 1, np.nan)
+        x[f"fin_{plazo}"] = fecha.map(cal.market_close).where(valido)
     return x
 
 
 def preparar(x: pd.DataFrame, d: pd.DataFrame, min_vol: int = 15) -> pd.DataFrame:
     """Une rasgos intradía (velas + gráficos, ya con mercado) con los diarios y los objetivos de cada plazo.
     En vivo `min_vol` es menor porque la vigilancia solo tiene unas semanas de historia (2025+ sellado)."""
-    x = x.merge(rasgos_diarios(d, min_vol), on=["activo", "fecha"], how="inner")
+    x = x.merge(rasgos_diarios(d, min_vol), on=["activo", "fecha"], how="inner", validate="many_to_one")
+    # El cerebro puede escoger 2 h en cualquier decisión. Deben caber en la sesión de hoy (Codex).
+    cal = _sesiones(x.fecha)
+    t = pd.to_datetime(x.decision, utc=True)
+    x = x.loc[(t >= x.fecha.map(cal.market_open) + intradia.VELA)
+              & (t + intradia.HORIZONTE <= x.fecha.map(cal.market_close))]
     x = objetivos(x, d)
     return x.sort_values(["decision", "activo"]).reset_index(drop=True)
 
@@ -254,15 +284,16 @@ class Cerebro:
         return float(a), float(beta), float(beta - Z_CAL * se)
 
     def a_dict(self) -> dict:
-        return {"version": self.version, "nombres": self.nombres, "A": {k: v.round(6).tolist() for k, v in self.A.items()},
-                "b": {k: v.round(6).tolist() for k, v in self.b.items()}, "ruido": self.ruido, "media": self.media.tolist(),
-                "var": self.var.tolist(), "vistos": self.vistos, "n": self.n, "autocalibra": self.autocalibra,
+        return {"version": self.version, "semilla": self.semilla, "nombres": list(self.nombres),
+                "A": {k: v.tolist() for k, v in self.A.items()}, "b": {k: v.tolist() for k, v in self.b.items()},
+                "ruido": dict(self.ruido), "media": self.media.tolist(), "var": self.var.tolist(),
+                "vistos": self.vistos, "n": dict(self.n), "autocalibra": self.autocalibra,
                 "M": {k: v.tolist() for k, v in self.M.items()}, "v": {k: v.tolist() for k, v in self.v.items()},
-                "ruido_cal": self.ruido_cal, "J": {k: v.tolist() for k, v in self.J.items()}}
+                "ruido_cal": dict(self.ruido_cal), "J": {k: v.tolist() for k, v in self.J.items()}}
 
     @classmethod
     def de_dict(cls, d: dict) -> Cerebro:
-        c = cls(d["nombres"], d.get("version", VERSION), autocalibra=d.get("autocalibra"))
+        c = cls(d["nombres"], d.get("version", VERSION), d.get("semilla", SEMILLA), autocalibra=d.get("autocalibra"))
         if "M" in d:
             c.M = {k: np.array(v) for k, v in d["M"].items()}
             c.v = {k: np.array(v) for k, v in d["v"].items()}
@@ -285,9 +316,16 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
     """Decisiones para las filas de un mismo instante: plazo, dirección (0 = esperar), ganancia esperada (pb),
     inclinación P(sube a 2 h) y por qué (los tres rasgos que más empujaron)."""
     rng = _rng(c, t)
-    z = c._z(x[c.nombres].to_numpy(float))
+    rasgos = x[c.nombres].to_numpy(float)
+    z = c._z(rasgos)
     sigma = x["sigma"].to_numpy(float)
     n = len(x)
+    costo = np.asarray(costo, float)
+    if (costo.shape != (n,) or not np.isfinite(costo).all() or (costo < 0).any()
+            or not np.isfinite(rasgos).all() or not np.isfinite(sigma).all() or (sigma <= 0).any()):
+        raise ValueError("Costo, escala o rasgos inválidos")
+    medias = {k: c.pesos(k) for k in PLAZOS}
+    alternativas = {}
 
     def elegir(pesos: dict, exigir: bool) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         mejor, plazo, dirv = np.full(n, -np.inf), np.array([""] * n, dtype=object), np.zeros(n, int)
@@ -296,7 +334,8 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
             neto = np.abs(mu_pb) - costo
             if exigir:  # convicción: la ventaja tiene que superar también su incertidumbre
                 sd = np.sqrt(np.einsum("ij,jk,ik->i", z, np.linalg.inv(c.A[k]), z) * c.ruido[k]) * escala(k, sigma)
-                neto = np.where(np.abs(mu_pb) >= CONVICCION * sd, neto, -np.inf)
+                alternativas[k] = (mu_pb, sd, neto)
+                neto = np.where(neto > CONVICCION * sd, neto, -np.inf)
             sel = neto > mejor
             mejor[sel], plazo[sel], dirv[sel] = neto[sel], k, np.sign(mu_pb[sel]).astype(int)
         dirv[mejor <= 0] = 0
@@ -306,22 +345,25 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
     if c.autocalibra:
         return _decidir_calibrado(c, x, z, sigma, costo, pred)
     # Con evidencia: los pesos medios. Si dicen esperar, a veces (EXPLORA) prueba lo que sorteó su creencia.
-    _mejor, plazo, dirv = elegir({k: c.pesos(k) for k in PLAZOS}, True)
+    _mejor, plazo, dirv = elegir(medias, True)
     _, plazo_s, dir_s = elegir({k: c.muestra(k, rng) for k in PLAZOS}, False)
     explora = (dirv == 0) & (dir_s != 0) & (rng.random(n) < EXPLORA)
     plazo, dirv = np.where(explora, plazo_s, plazo), np.where(explora, dir_s, dirv)
     esperado = np.zeros(n)
     for k in PLAZOS:
-        sel = plazo == k
-        esperado[sel] = ((z[sel] @ c.pesos(k)) * escala(k, sigma[sel]) * dirv[sel]) - costo[sel]
-    w2 = c.pesos("2 h")
+        sel = (plazo == k) & (dirv != 0)
+        esperado[sel] = alternativas[k][0][sel] * dirv[sel] - costo[sel]
+    w2 = medias["2 h"]
     media2 = z @ w2
     sd2 = np.sqrt(np.maximum(c.ruido["2 h"], 1e-6))
     from math import erf
     p_sube = np.array([0.5 * (1 + erf(v / (sd2 * np.sqrt(2)))) for v in media2])
-    return pd.DataFrame({"dir": dirv, "plazo": np.where(dirv != 0, plazo, "esperar"), "explora": explora,
-                         "esperado_pb": 1e4 * esperado,
-                         "p_sube_2h": p_sube, "porque": _porque(c, z, plazo, dirv), **pred}, index=x.index)
+    out = pd.DataFrame({"dir": dirv, "plazo": np.where(dirv != 0, plazo, "esperar"), "explora": explora,
+                        "esperado_pb": 1e4 * esperado,
+                        "p_sube_2h": p_sube, "porque": _porque(c, z, plazo, dirv), **pred}, index=x.index)
+    for k, (media, sd, neto) in alternativas.items():  # alternativas por plazo, para auditar (Codex)
+        out[f"media_{k}"], out[f"sd_{k}"], out[f"neto_{k}"] = media, sd, neto
+    return out
 
 
 def _porque(c: Cerebro, z: np.ndarray, plazo: np.ndarray, dirv: np.ndarray) -> list[str]:
@@ -360,16 +402,22 @@ def _decidir_calibrado(c: Cerebro, x: pd.DataFrame, z: np.ndarray, sigma: np.nda
 
 def recorrer(x: pd.DataFrame, c: Cerebro) -> pd.DataFrame:
     """Decide en orden de reloj y aprende de cada plazo cuando vence (aprende antes de decidir en empates)."""
+    if x.empty:
+        return pd.DataFrame(index=x.index)
+    dec = pd.to_datetime(x["decision"], utc=True)
+    if dec.isna().any() or not x.index.is_unique or x.assign(decision=dec).duplicated(["activo", "decision"]).any():
+        raise ValueError("Decisiones sin fecha o duplicadas")
     costo = x["activo"].map(intradia.costo_ida_vuelta).to_numpy(float)
     m = x[c.nombres].to_numpy(float)
     sigma = x["sigma"].to_numpy(float)
     eventos = []
     for k in PLAZOS:
         R = x[f"R_{k}"].to_numpy(float)
-        ok = np.isfinite(R) & (R != 0) & np.isfinite(sigma) & (sigma > 0)
         fin = pd.to_datetime(x[f"fin_{k}"], utc=True)
+        ok = np.isfinite(R) & fin.notna().to_numpy() & np.isfinite(sigma) & (sigma > 0)
+        if (ok & ((fin <= dec).to_numpy() | (R <= -1))).any():
+            raise ValueError(f"Vencimiento o retorno inválido en {k}")
         eventos.append(pd.DataFrame({"t": fin[ok].to_numpy(), "tipo": 0, "plazo": k, "fila": np.flatnonzero(ok)}))
-    dec = pd.to_datetime(x["decision"], utc=True)
     eventos.append(pd.DataFrame({"t": dec.to_numpy(), "tipo": 1, "plazo": "", "fila": np.arange(len(x))}))
     ev = pd.concat(eventos, ignore_index=True).sort_values(["t", "tipo", "plazo", "fila"], kind="mergesort")
     partes = []

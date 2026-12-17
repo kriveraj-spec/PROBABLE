@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from herramientas import lab54, lab56
+from herramientas.integridad_sip import leer_cerebro
 from herramientas.lab4 import RAIZ
 from herramientas.lab39 import bootstrap
 from probable import cerebro_integrado as cb
@@ -23,9 +24,10 @@ SEMILLA = 59
 
 def cargar(carpeta: Path) -> pd.DataFrame:
     x = lab56.preparar(carpeta)
-    barras = pd.concat([pd.read_parquet(f).assign(symbol=lambda b, f=f: b["symbol"] if "symbol" in b else f.name.split("_")[0])
-                        for f in sorted(carpeta.glob("*_15m_sip_*.parquet"))], ignore_index=True)
-    barras = barras.loc[pd.to_datetime(barras["timestamp"], utc=True) < pd.Timestamp(lab54.FIN, tz="UTC")]
+    barras = pd.concat(
+        [leer_cerebro(f, lab54.FIN) for f in sorted(carpeta.glob("*_15m_sip_*.parquet"))],
+        ignore_index=True,
+    )
     return cb.preparar(x, cb.diario(barras))
 
 
@@ -64,6 +66,16 @@ def resumen(v: pd.DataFrame) -> dict:
     return out
 
 
+def diferencia_pareada(con_graficos: pd.DataFrame, sin_graficos: pd.DataFrame) -> pd.Series:
+    """La fila original identifica la misma oportunidad en ambas ramas de la ablación."""
+    par = con_graficos.join(sin_graficos[["activo", "fecha", "neto"]], how="inner",
+                            rsuffix="_sin", validate="one_to_one")
+    if not (par.activo.eq(par.activo_sin) & par.fecha.eq(par.fecha_sin)).all():
+        raise ValueError("Las oportunidades de los dos modelos no coinciden")
+    par = par.loc[par.fecha >= lab54.PRUEBA]
+    return (par.neto - par.neto_sin).groupby(par.fecha).mean().dropna()
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     x = cargar(Path(sys.argv[1]))
@@ -78,9 +90,8 @@ def main() -> None:
     pasa1 = bool(r.get("H_neto", {}).get("p", 1) < 0.05 and r.get("H_deriva", {}).get("p", 1) < 0.05
                  and r["neto_pb"] > 0 and r["extra_pb"] > 0)
     # H2: ganancia por oportunidad (esperar = 0) con gráficos frente a sin gráficos, por sesión.
-    g1 = vs["cerebro-v1 (todo)"].loc[lambda q: q.fecha >= lab54.PRUEBA].groupby("fecha").neto.mean()
-    g0 = vs["mismo cerebro sin análisis de gráficos"].loc[lambda q: q.fecha >= lab54.PRUEBA].groupby("fecha").neto.mean()
-    h2 = bootstrap((g1 - g0).dropna().to_numpy(), semilla=SEMILLA)
+    diferencia = diferencia_pareada(vs["cerebro-v1 (todo)"], vs["mismo cerebro sin análisis de gráficos"])
+    h2 = bootstrap(diferencia.to_numpy(), semilla=SEMILLA)
     v = vs["cerebro-v1 (todo)"]
     prueba = v.loc[(v.fecha >= lab54.PRUEBA) & (v.dir != 0)]
     dg = errores.diagnosticar(prueba.assign(r=prueba.R, p=None).drop(columns="p"), minimo=300)

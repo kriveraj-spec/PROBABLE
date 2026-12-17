@@ -51,7 +51,8 @@ def vivos() -> list[str]:
         if not ruta.exists():
             continue
         d = json.loads(ruta.read_text(encoding="utf-8"))
-        if d.get("sensato", True) and d.get("nombres") == NOMBRES_VERSION[v]:
+        if (d.get("sensato", v == AUTOR) is True and d.get("version", AUTOR) == v
+                and d.get("nombres") == NOMBRES_VERSION[v]):
             out.append(v)
     return out
 VOTOS = RAIZ / "salidas" / "apuestas_autoaprendiz.jsonl"
@@ -175,15 +176,24 @@ def correr_explorador(x: pd.DataFrame, e: ex.Explorador, previas: list[dict], ah
     return x, nuevas
 
 
-def anotar(votos: list[dict]) -> None:
+def anotar(votos: list[dict]) -> list[dict]:
+    """Sella la emisión al guardar, tras descargar y calcular. No anticipa ni rescata votos."""
     if not votos:
-        return
+        return []
     VOTOS.parent.mkdir(exist_ok=True)
+    escritos = []
     with VOTOS.open("a", encoding="utf-8") as f:
         for v in votos:
-            f.write(json.dumps(v, ensure_ascii=False, allow_nan=False) + "\n")
+            cierre = pd.Timestamp(v["inicio"]) + intradia.VELA
+            sello = pd.Timestamp.now(tz="UTC")
+            if not max(cierre, pd.Timestamp(v["hecho_en"])) <= sello <= cierre + TOLERANCIA:
+                continue
+            registro = v | {"hecho_en": sello.isoformat()}
+            f.write(json.dumps(registro, ensure_ascii=False, allow_nan=False) + "\n")
+            escritos.append(registro)
         f.flush()
         os.fsync(f.fileno())
+    return escritos
 
 
 def calificados(votos: list[dict], x: pd.DataFrame, autor: str = AUTOR) -> pd.DataFrame:
@@ -193,11 +203,12 @@ def calificados(votos: list[dict], x: pd.DataFrame, autor: str = AUTOR) -> pd.Da
     v = pd.DataFrame([w for w in votos if w.get("autor") == autor])
     if v.empty:
         return v
-    v["inicio"] = pd.to_datetime(v.inicio, utc=True).dt.tz_convert(intradia.ZONA)
-    v = v.loc[pd.to_datetime(v.hecho_en, utc=True) <= v.inicio + intradia.VELA + TOLERANCIA]
+    v["inicio"] = pd.to_datetime(v.inicio, utc=True, format="ISO8601").dt.tz_convert(intradia.ZONA)
+    sello = pd.to_datetime(v.hecho_en, utc=True, format="ISO8601")
+    cierre = v.inicio + intradia.VELA
+    v = v.loc[sello.between(cierre, cierre + TOLERANCIA)].drop_duplicates(["activo", "inicio"])
     r = x.set_index(["activo", "inicio"])[[c for c in ("r", "franja", "fecha", "spy_ap") if c in x]]
     v = v.join(r, on=["activo", "inicio"]).dropna(subset=["r"])
-    v = v.loc[v.r != 0]
     if "p" not in v:
         v["p"] = np.nan
     if "rasgos" not in v:
@@ -331,7 +342,6 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     registrar = "--registrar" in sys.argv
     from herramientas.intradia_vivo import ACCIONES, descargar
-    ahora = pd.Timestamp.now(tz="UTC")
     try:
         barras = descargar()
     except ValueError:
@@ -339,6 +349,7 @@ def main() -> None:
     if not barras.empty:
         barras = barras.loc[barras.symbol.isin(ACCIONES)]
     base = rasgos(barras, _leer(RASGOS_NOTICIAS))
+    ahora = pd.Timestamp.now(tz="UTC")
     previas = _leer(VOTOS)
     partes, estados = list(CABECERA), {}
     for version in reversed(vivos()):  # la más nueva primero en el informe
@@ -346,7 +357,7 @@ def main() -> None:
         inicio, _ = modelo_inicial(version)
         x, nuevas = correr(base, modelo, previas, ahora)
         if registrar:
-            anotar(nuevas)
+            nuevas = anotar(nuevas)
             previas += nuevas
         estados[version] = modelo.a_dict()
         partes.append(informe(x, calificados(previas, x, version), modelo, inicio, origen, ahora))
@@ -354,18 +365,19 @@ def main() -> None:
         print(f"{version}: {len(nuevas)} votos {'guardados' if registrar else 'propuestos'}; aprendió de {modelo.n} ventanas")
     nuevas = correr_chartista(base, previas, ahora)
     if registrar:
-        anotar(nuevas)
+        nuevas = anotar(nuevas)
         previas += nuevas
-    partes.append(informe_chartista(base, calificados(previas, x, CHARTISTA), ahora))
-    partes.append(diagnostico(calificados(previas, x, CHARTISTA), f"Diagnóstico de {CHARTISTA}"))
+    vc = calificados(previas, base, CHARTISTA)
+    partes.append(informe_chartista(base, vc, ahora))
+    partes.append(diagnostico(vc, f"Diagnóstico de {CHARTISTA}"))
     print(f"{CHARTISTA}: {len(nuevas)} votos")
     for version in (EXPLORADOR2, EXPLORADOR):
         e, origen = explorador_inicial(version)
         xe, nuevas = correr_explorador(base, e, previas, ahora)
         if registrar:
-            anotar(nuevas)
+            nuevas = anotar(nuevas)
             previas += nuevas
-        ve = calificados(previas, xe if not xe.empty else x, version)
+        ve = calificados(previas, xe if not xe.empty else base, version)
         if not ve.empty and "idea" not in ve:
             ve["idea"] = ""
         partes.append(informe_explorador(ve, e, origen, ahora))
