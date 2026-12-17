@@ -1,231 +1,275 @@
-"""Cerebro de PROBABLE, componentes C1 y C2 (coordinacion/Plan_maestro.md).
+"""cerebro-v1 (LAB-59): un solo cerebro que mira el gráfico y todo lo demás y decide qué hacer en cada momento.
 
-C1, registro de hipótesis y evidencia: cada hipótesis avanza por fases en orden
-(preregistro → diseño → validación → prueba final) y no puede saltarse ninguna. Una fase
-fallida la descarta para siempre: reintentar con otros parámetros es una hipótesis nueva.
+Observa en cada decisión (velas que cierran a :15 y :45, sin mirar el futuro):
+- el gráfico de 15 min: soportes y resistencias, líneas, figuras, Fibonacci, Gann, RSI, MACD, Bollinger (graficos.py);
+- las velas y el volumen: cuerpo, mechas, volumen frente a la misma hora, flujo, VWAP (velas.py);
+- el gráfico diario hasta el cierre de ayer: impulso, reversión, tendencia de 50 días, fuerza frente a SPY, cierre en el
+  extremo, compresión y ruptura, volatilidad y su régimen (RASGOS_DIARIOS);
+- otros mercados: bonos (TLT), oro (GLD), cobre (CPER), amplitud del mercado y SPY en el día;
+- eventos y noticias: día de la Fed, puntaje de titulares (solo en vivo).
 
-C2, motor de decisión "sin ventaja por defecto": parte de una previa escéptica y la actualiza
-con cada fase. Una fase fuera de muestra superada aporta como máximo el límite de Sellke,
-Bayarri y Berger (2001), 1 / (−e·p·ln p), que sobreestima la evidencia y por eso es prudente.
-Superar el diseño no suma nada: es la muestra con la que se eligió la hipótesis y está
-contaminada por la búsqueda. Una fase fallida, en cualquier periodo, aporta
-(1 − potencia) / (1 − α). El veredicto global es "sin ventaja demostrada" mientras
-ninguna hipótesis haya superado la prueba final.
-
-C3, presupuesto de hipótesis: la prueba final (desde 2025) es un único conjunto de datos que
-comparten todas las hipótesis que lleguen a ella. La k-ésima que la abra debe superar
-α_k = α·6/(π²·k²), una secuencia de gasto de α cuya suma total es α. Así el riesgo de
-declarar por azar alguna ventaja en toda la historia del proyecto queda acotado en el 5 %."""
+Decide entre ESPERAR o apostar SUBE/BAJA a uno de cuatro plazos: 2 h, al cierre de hoy, al cierre de mañana o a 5 días.
+Para cada plazo lleva una regresión bayesiana que predice el movimiento (en unidades de volatilidad del activo).
+Con sus pesos medios calcula la ganancia esperada después de costos en cada plazo y elige la mejor; si ninguna supera
+el costo, o si no supera su propia incertidumbre (convicción), espera. Para arriesgar y aprender, un 10 % de las veces que iba a esperar prueba lo que sortea su creencia
+(muestreo de Thompson) y lo marca como exploración. Cuando vence cada plazo, aprende
+del resultado (con olvido: lo reciente pesa más). Siempre deja además su inclinación (probabilidad de que suba a 2 h)
+y las tres cosas del gráfico o del contexto que más empujaron la decisión.
+"""
 
 from __future__ import annotations
 
-import json
-import math
-import numbers
-from dataclasses import asdict, dataclass, field, replace
-from pathlib import Path
+import hashlib
 
-FASES = ("diseno", "validacion", "prueba_final")
-ALFA = 0.05
-PREVIA = 0.05
-REGISTRO = Path(__file__).resolve().parents[1] / "coordinacion" / "registro_hipotesis.json"
+import numpy as np
+import pandas as pd
 
+from probable import graficos, intradia, velas
 
-@dataclass
-class Evidencia:
-    p: float  # p ajustado por comparaciones múltiples (diseño) o p de la variante (después)
-    exceso: float  # exceso medio neto, en fracción (0,001 = 0,1 %)
-    variantes: int = 1
-    potencia: float = 0.5  # probabilidad declarada de detectar el efecto si existiera
-    nota: str = ""
-    umbral: float = ALFA  # lo fija el registro; en la prueba final depende del orden
-    t: list[float] = field(default_factory=list)  # t de cada variante evaluada en la fase
-    ncp: float = 0.0  # t esperado si el efecto previsto fuera real: efecto / (σ/√n)
-
-    def __post_init__(self) -> None:
-        if not isinstance(self.t, list):
-            raise TypeError("se espera una lista de estadísticos")
-
-        def real(x):
-            # Acepta números de numpy (lo que entregan pandas y los bootstraps) y los guarda como
-            # float de Python; rechaza booleanos, textos, NaN e infinitos.
-            if isinstance(x, bool) or not isinstance(x, numbers.Real) or not math.isfinite(x):
-                raise ValueError("evidencia numérica no válida")
-            return float(x)
-
-        for campo in ("p", "exceso", "potencia", "umbral", "ncp"):
-            setattr(self, campo, real(getattr(self, campo)))
-        self.t = [real(x) for x in self.t]
-        if isinstance(self.variantes, numbers.Integral) and not isinstance(self.variantes, bool):
-            self.variantes = int(self.variantes)
-        if not 0 <= self.p <= 1 or not 0 <= self.potencia <= 1 or not 0 < self.umbral < 1:
-            raise ValueError("p, potencia o umbral fuera de rango")
-        if type(self.variantes) is not int or self.variantes < 1 or self.ncp < 0:
-            raise ValueError("variantes o ncp fuera de rango")
-
-    def supera(self) -> bool:
-        return self.p < self.umbral and self.exceso > 0
+VERSION = "cerebro-v1"
+PLAZOS = {"2 h": None, "al cierre de hoy": 0, "al cierre de mañana": 1, "a 5 días": 5}
+HORAS_SESION = 6.5
+RASGOS_DIARIOS = ["d_impulso5", "d_dia", "d_fuerza_spy", "d_cierre_extremo", "d_tendencia50", "d_ruptura",
+                  "d_vol_regimen", "d_tlt5", "d_gld5", "d_cper5", "d_amplitud"]
+NOMBRES_DIARIOS = {"d_impulso5": "impulso de 5 días", "d_dia": "lo que hizo ayer", "d_fuerza_spy": "fuerza frente a SPY (5 días)",
+                   "d_cierre_extremo": "ayer cerró en el máximo o mínimo", "d_tendencia50": "tendencia de 50 días",
+                   "d_ruptura": "compresión y ruptura diaria", "d_vol_regimen": "volatilidad baja frente a su año",
+                   "d_tlt5": "bonos (TLT) 5 días", "d_gld5": "oro (GLD) 5 días", "d_cper5": "cobre (CPER) 5 días",
+                   "d_amplitud": "cuántos activos subieron ayer"}
+RASGOS = [*velas.TODOS, *graficos.RASGOS, *RASGOS_DIARIOS]
+SIN_GRAFICOS = [*velas.TODOS, *RASGOS_DIARIOS]  # ablación: el mismo cerebro sin el análisis técnico
+EXPLORA = 0.10  # parte de las veces que, si la evidencia dice esperar, igual prueba lo que su creencia sorteó
+OLVIDO = 0.99995  # por dato aprendido en cada plazo (memoria de ~20.000 datos, unos 6 meses de 16 activos)
+PREVIA = 2000.0  # precisión de la previa: los pesos parten de cero y solo crecen con evidencia repetida
+CONVICCION = 1.0  # solo entra si la ventaja esperada supera el costo Y su propia incertidumbre (1 desvío)
+TOPE = 5.0
+SEMILLA = 59
 
 
-def umbral_final(k: int) -> float:
-    """Umbral de la k-ésima hipótesis (k ≥ 1) que abre la prueba final."""
-    return ALFA * 6 / (math.pi ** 2 * k ** 2)
+def nombre(k: str) -> str:
+    return velas.NOMBRES.get(k) or graficos.NOMBRES.get(k) or NOMBRES_DIARIOS.get(k, k)
 
 
-@dataclass
-class Hipotesis:
-    id: str
-    descripcion: str
-    familia: str
-    informacion: str  # qué información usa: precio propio, fuerza relativa, calendario...
-    frecuencia: str
-    etiqueta: str = ""  # etiqueta git del pre-registro
-    documento: str = ""
-    fases: dict[str, Evidencia] = field(default_factory=dict)
-
-    @property
-    def estado(self) -> str:
-        if not self.etiqueta:
-            return "propuesta"
-        for f in FASES:
-            if f not in self.fases:
-                return "preregistrada" if f == "diseno" else f"pendiente_{f}"
-            if not self.fases[f].supera():
-                return f"descartada_{f}"
-        return "validada"
+def diario(barras15: pd.DataFrame) -> pd.DataFrame:
+    """Velas diarias de la sesión regular desde las de 15 min (columnas symbol/timestamp/open/high/low/close)."""
+    t = pd.to_datetime(barras15["timestamp"], utc=True).dt.tz_convert(intradia.ZONA)
+    m = t.dt.hour * 60 + t.dt.minute
+    b = barras15.loc[(m >= 570) & (m < 960)].assign(fecha=t.dt.normalize().dt.tz_localize(None), activo=barras15["symbol"])
+    d = b.groupby(["activo", "fecha"]).agg(high=("high", "max"), low=("low", "min"), close=("close", "last"),
+                                           n=("close", "size")).reset_index()
+    return d.loc[d.n >= 20].drop(columns="n")
 
 
-def factor_bayes(e: Evidencia, fase: str) -> float:
-    if e.supera() and fase == "diseno":
-        return 1.0
-    if fase != "diseno" and e.t and e.ncp > 0:
-        # Fuera de muestra con t conocidos: razón de verosimilitud normal entre "efecto previsto"
-        # y "sin efecto", promediada entre las variantes evaluadas (cada una igual de probable a
-        # priori). Usa toda la información del t, no solo si cruzó el umbral, y no premia elegir
-        # la mejor variante después de mirar.
-        return sum(math.exp(t * e.ncp - e.ncp ** 2 / 2) for t in e.t) / len(e.t)
-    if e.supera():
-        p = min(max(e.p, 1e-12), 1 / math.e)
-        return 1 / (-math.e * p * math.log(p))
-    return (1 - e.potencia) / (1 - ALFA)
+def rasgos_diarios(d: pd.DataFrame) -> pd.DataFrame:
+    """Rasgos del gráfico diario al cierre de cada día, ya desplazados al día SIGUIENTE (lo que se sabe esa mañana).
+    Devuelve activo, fecha (día en que se usan), sigma (volatilidad diaria) y RASGOS_DIARIOS."""
+    c = d.pivot(index="fecha", columns="activo", values="close")
+    h = d.pivot(index="fecha", columns="activo", values="high")
+    lo = d.pivot(index="fecha", columns="activo", values="low")
+    r1, r5 = c.pct_change(fill_method=None), c.pct_change(5, fill_method=None)
+    vol = r1.rolling(20, min_periods=15).std()
+    rango = (h - lo).replace(0, np.nan)
+    comp = rango.rolling(5).mean() / rango.rolling(20).mean()
+    pmax, pmin = h.shift(1).rolling(5).max(), lo.shift(1).rolling(5).min()
+
+    def mercado(a: str, cual: pd.DataFrame) -> pd.DataFrame:
+        s = (cual[a] / vol[a]) if a in c else pd.Series(0.0, index=c.index)
+        return pd.DataFrame({k: s for k in c.columns}, index=c.index)
+
+    amplitud = (r1.gt(0).sum(axis=1) - r1.notna().sum(axis=1) / 2) / (r1.notna().sum(axis=1) / 2).replace(0, np.nan)
+    f = {
+        "d_impulso5": r5 / vol, "d_dia": r1 / vol,
+        "d_fuerza_spy": (r5.sub(r5["SPY"], axis=0) / vol) if "SPY" in c else r5 * 0,
+        "d_cierre_extremo": ((c - lo) / rango - 0.5) * 2,
+        "d_tendencia50": (c / c.rolling(50, min_periods=40).mean() - 1) / vol,
+        "d_ruptura": pd.DataFrame(np.where(c > pmax, 1.0, np.where(c < pmin, -1.0, 0.0)), index=c.index,
+                                  columns=c.columns).where(comp < 0.7, 0.0),
+        "d_vol_regimen": np.log(vol.rolling(250, min_periods=60).median() / vol),
+        "d_tlt5": mercado("TLT", r5), "d_gld5": mercado("GLD", r5), "d_cper5": mercado("CPER", r5),
+        "d_amplitud": pd.DataFrame({k: amplitud for k in c.columns}, index=c.index),
+        "sigma": vol,
+    }
+    largo = pd.concat({k: v.shift(1) for k, v in f.items()}, axis=1).stack(future_stack=True)  # al día siguiente
+    largo.index.names = ["fecha", "activo"]
+    out = largo.reset_index()
+    out[RASGOS_DIARIOS] = out[RASGOS_DIARIOS].astype(float).clip(-TOPE, TOPE).fillna(0.0)
+    return out.dropna(subset=["sigma"])
 
 
-def probabilidad(h: Hipotesis, previa: float = PREVIA) -> float:
-    """Probabilidad prudente de que la hipótesis tenga ventaja real tras costos."""
-    momios = previa / (1 - previa)
-    for f in FASES:
-        if f in h.fases:
-            momios *= factor_bayes(h.fases[f], f)
-    return momios / (1 + momios)
+def objetivos(x: pd.DataFrame, d: pd.DataFrame) -> pd.DataFrame:
+    """Rendimiento y hora de vencimiento de cada plazo desde el cierre de la vela de decisión."""
+    x = x.copy()
+    x["R_2 h"], x["fin_2 h"] = x["r"], x["fin"]
+    for a, g in d.groupby("activo"):
+        g = g.sort_values("fecha").reset_index(drop=True)
+        pos = {f: i for i, f in enumerate(g.fecha)}
+        m = x.activo == a
+        i = x.loc[m, "fecha"].map(pos)
+        for plazo, k in PLAZOS.items():
+            if k is None:
+                continue
+            j = i + k
+            ok = j.notna() & (j < len(g))
+            jj = j.where(ok, 0).astype(int).to_numpy()
+            cierre = np.where(ok, g.close.to_numpy()[jj], np.nan)
+            fecha_fin = pd.to_datetime(np.where(ok, g.fecha.to_numpy()[jj], np.datetime64("NaT", "ns")))
+            x.loc[m, f"R_{plazo}"] = cierre / x.loc[m, "close"].to_numpy() - 1
+            x.loc[m, f"fin_{plazo}"] = (pd.DatetimeIndex(fecha_fin).tz_localize(intradia.ZONA) + pd.Timedelta(hours=16)).to_numpy()
+    return x
 
 
-def decision(h: Hipotesis) -> str:
-    estado = h.estado
-    if estado.startswith("descartada"):
-        return "descartar"
-    if estado == "validada" and probabilidad(h) >= 0.5:
-        return "vigilar en simulación"
-    if estado in ("pendiente_validacion", "pendiente_prueba_final"):
-        return "candidata: siguiente fase pre-registrada"
-    return "seguir investigando"
+def preparar(x: pd.DataFrame, d: pd.DataFrame) -> pd.DataFrame:
+    """Une rasgos intradía (velas + gráficos, ya con mercado) con los diarios y los objetivos de cada plazo."""
+    x = x.merge(rasgos_diarios(d), on=["activo", "fecha"], how="inner")
+    x = objetivos(x, d)
+    return x.sort_values(["decision", "activo"]).reset_index(drop=True)
 
 
-class Registro:
-    def __init__(self, hipotesis: list[Hipotesis] | None = None):
-        self.hipotesis = {h.id: h for h in (hipotesis or [])}
+def escala(plazo: str, sigma: np.ndarray) -> np.ndarray:
+    """Volatilidad esperada del plazo a partir de la diaria (2 h ≈ 2/6,5 de sesión)."""
+    k = PLAZOS[plazo]
+    dias = 2 / HORAS_SESION if k is None else max(k, 0.5)
+    return sigma * np.sqrt(dias)
 
-    def agregar(self, h: Hipotesis) -> None:
-        if h.id in self.hipotesis:
-            raise ValueError(f"{h.id} ya existe: una variación es una hipótesis nueva con otro id")
-        if h.fases:
-            raise ValueError("una hipótesis nueva entra sin resultados")
-        self.hipotesis[h.id] = h
 
-    def registrar(self, id_: str, fase: str, e: Evidencia) -> None:
-        h = self.hipotesis[id_]
-        if fase not in FASES:
-            raise ValueError(f"fase desconocida: {fase}")
-        if not h.etiqueta:
-            raise ValueError(f"{id_}: sin etiqueta de pre-registro no se registran resultados")
-        if fase in h.fases:
-            raise ValueError(f"{id_}: la fase {fase} ya tiene resultado y no se reescribe")
-        previas = FASES[: FASES.index(fase)]
-        if any(f not in h.fases or not h.fases[f].supera() for f in previas):
-            raise ValueError(f"{id_}: no se puede abrir {fase} sin superar {', '.join(previas)}")
-        umbral = umbral_final(self.abiertas_en_final() + 1) if fase == "prueba_final" else ALFA
-        h.fases[fase] = replace(e, umbral=umbral)
+class Cerebro:
+    """Una regresión bayesiana por plazo con previa N(0, 1/PREVIA) y olvido; rasgos estandarizados en línea."""
 
-    def abiertas_en_final(self) -> int:
-        return sum("prueba_final" in h.fases for h in self.hipotesis.values())
+    def __init__(self, nombres: list[str] | None = None, version: str = VERSION, semilla: int = SEMILLA):
+        self.nombres = list(nombres or RASGOS)
+        self.version, self.semilla = version, semilla
+        p = len(self.nombres) + 1
+        self.A = {k: PREVIA * np.eye(p) for k in PLAZOS}
+        self.b = {k: np.zeros(p) for k in PLAZOS}
+        self.ruido = {k: 1.0 for k in PLAZOS}
+        self.media = np.zeros(p - 1)
+        self.var = np.ones(p - 1)
+        self.vistos = 0.0
+        self.n = {k: 0 for k in PLAZOS}
 
-    def umbral_siguiente_final(self) -> float:
-        return umbral_final(self.abiertas_en_final() + 1)
+    def _z(self, m: np.ndarray) -> np.ndarray:
+        z = (np.nan_to_num(m) - self.media) / np.sqrt(self.var + 1e-12)
+        return np.column_stack([np.ones(len(z)), np.clip(z, -TOPE, TOPE)])
 
-    def variantes_totales(self) -> int:
-        return sum(e.variantes for h in self.hipotesis.values() for f, e in h.fases.items() if f == "diseno")
+    def _estandarizar(self, m: np.ndarray) -> None:
+        m = np.nan_to_num(m)
+        for fila in m:  # media y varianza con olvido lento
+            self.vistos = min(self.vistos + 1, 20000)
+            a = 1 / self.vistos
+            d = fila - self.media
+            self.media += a * d
+            self.var = (1 - a) * self.var + a * d * d
 
-    def veredicto(self) -> str:
-        if any(decision(h) == "vigilar en simulación" for h in self.hipotesis.values()):
-            return "hay al menos una señal validada para vigilar en simulación"
-        return "sin ventaja demostrada"
+    def pesos(self, plazo: str) -> np.ndarray:
+        return np.linalg.solve(self.A[plazo], self.b[plazo])
 
-    def informe(self) -> str:
-        filas = ["| Hipótesis | Información | Estado | Prob. de ventaja | Decisión |", "|---|---|---|---|---|"]
-        for h in self.hipotesis.values():
-            filas.append(f"| {h.id} | {h.informacion} | {h.estado} | {100 * probabilidad(h):.1f} % | {decision(h)} |")
-        return "\n".join([
-            f"**Veredicto global: {self.veredicto()}.**", "",
-            (f"Hipótesis registradas: {len(self.hipotesis)}. Variantes probadas en diseño: "
-            f"{self.variantes_totales()}."), "", *filas])
+    def muestra(self, plazo: str, rng: np.random.Generator) -> np.ndarray:
+        mu = self.pesos(plazo)
+        L = np.linalg.cholesky(np.linalg.inv(self.A[plazo]) * self.ruido[plazo])
+        return mu + L @ rng.standard_normal(len(mu))
 
-    def guardar(self, ruta: Path = REGISTRO) -> None:
-        datos = [asdict(h) for h in self.hipotesis.values()]
-        ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    def aprender(self, m: np.ndarray, y: np.ndarray, plazo: str) -> None:
+        if not len(m):
+            return
+        self._estandarizar(m)
+        z = self._z(m)
+        y = np.clip(y, -TOPE, TOPE)
+        f = OLVIDO ** len(y)
+        p = z.shape[1]
+        self.A[plazo] = f * (self.A[plazo] - PREVIA * np.eye(p)) + PREVIA * np.eye(p) + z.T @ z
+        self.b[plazo] = f * self.b[plazo] + z.T @ y
+        resid = y - z @ self.pesos(plazo)
+        self.ruido[plazo] = 0.99 * self.ruido[plazo] + 0.01 * float(np.mean(resid ** 2))
+        self.n[plazo] += len(y)
+
+    def a_dict(self) -> dict:
+        return {"version": self.version, "nombres": self.nombres, "A": {k: v.round(6).tolist() for k, v in self.A.items()},
+                "b": {k: v.round(6).tolist() for k, v in self.b.items()}, "ruido": self.ruido, "media": self.media.tolist(),
+                "var": self.var.tolist(), "vistos": self.vistos, "n": self.n}
 
     @classmethod
-    def cargar(cls, ruta: Path = REGISTRO) -> Registro:
-        return cls.desde_json(ruta.read_text(encoding="utf-8"))
-
-    @classmethod
-    def desde_json(cls, texto: str) -> Registro:
-        def unico(pares):
-            objeto = {}
-            for k, v in pares:
-                if k in objeto:
-                    raise ValueError(f"clave JSON duplicada: {k}")
-                objeto[k] = v
-            return objeto
-
-        datos = json.loads(texto, object_pairs_hook=unico)
-        if not isinstance(datos, list):
-            raise TypeError("el registro debe ser una lista")
-        r = cls()
-        finales = []
-        for d in datos:
-            fases = d.pop("fases")
-            h = Hipotesis(**d)
-            if not h.id.strip() or (fases and not h.etiqueta.strip()):
-                raise ValueError("identificador o etiqueta vacíos")
-            if not isinstance(fases, dict) or set(fases).difference(FASES):
-                raise ValueError(f"{h.id}: fase desconocida")
-            r.agregar(h)
-            for f in FASES:
-                if f not in fases:
-                    continue
-                e = Evidencia(**fases[f])
-                if f == "prueba_final":
-                    finales.append((h.id, e))
-                else:
-                    if e.umbral != ALFA:
-                        raise ValueError(f"{h.id}: umbral alterado en {f}")
-                    r.registrar(h.id, f, e)
-        # El orden de apertura de la prueba final puede diferir del de las propuestas.
-        for clave, e in sorted(finales, key=lambda par: -par[1].umbral):
-            if e.umbral != r.umbral_siguiente_final():
-                raise ValueError(f"{clave}: umbral final incoherente")
-            r.registrar(clave, "prueba_final", e)
-        return r
+    def de_dict(cls, d: dict) -> Cerebro:
+        c = cls(d["nombres"], d.get("version", VERSION))
+        c.A = {k: np.array(v) for k, v in d["A"].items()}
+        c.b = {k: np.array(v) for k, v in d["b"].items()}
+        c.ruido, c.media, c.var = dict(d["ruido"]), np.array(d["media"]), np.array(d["var"])
+        c.vistos, c.n = d["vistos"], dict(d["n"])
+        return c
 
 
-if __name__ == "__main__":
-    print(Registro.cargar().informe())
+def _rng(c: Cerebro, t) -> np.random.Generator:
+    return np.random.default_rng(int.from_bytes(hashlib.blake2b(f"{c.semilla}|{c.version}|{t}".encode(),
+                                                                 digest_size=8).digest(), "little"))
+
+
+def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
+    """Decisiones para las filas de un mismo instante: plazo, dirección (0 = esperar), ganancia esperada (pb),
+    inclinación P(sube a 2 h) y por qué (los tres rasgos que más empujaron)."""
+    rng = _rng(c, t)
+    z = c._z(x[c.nombres].to_numpy(float))
+    sigma = x["sigma"].to_numpy(float)
+    n = len(x)
+
+    def elegir(pesos: dict, exigir: bool) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        mejor, plazo, dirv = np.full(n, -np.inf), np.array([""] * n, dtype=object), np.zeros(n, int)
+        for k, w in pesos.items():
+            mu_pb = (z @ w) * escala(k, sigma)
+            neto = np.abs(mu_pb) - costo
+            if exigir:  # convicción: la ventaja tiene que superar también su incertidumbre
+                sd = np.sqrt(np.einsum("ij,jk,ik->i", z, np.linalg.inv(c.A[k]), z) * c.ruido[k]) * escala(k, sigma)
+                neto = np.where(np.abs(mu_pb) >= CONVICCION * sd, neto, -np.inf)
+            sel = neto > mejor
+            mejor[sel], plazo[sel], dirv[sel] = neto[sel], k, np.sign(mu_pb[sel]).astype(int)
+        dirv[mejor <= 0] = 0
+        return mejor, plazo, dirv
+
+    # Con evidencia: los pesos medios. Si dicen esperar, a veces (EXPLORA) prueba lo que sorteó su creencia.
+    _mejor, plazo, dirv = elegir({k: c.pesos(k) for k in PLAZOS}, True)
+    _, plazo_s, dir_s = elegir({k: c.muestra(k, rng) for k in PLAZOS}, False)
+    explora = (dirv == 0) & (dir_s != 0) & (rng.random(n) < EXPLORA)
+    plazo, dirv = np.where(explora, plazo_s, plazo), np.where(explora, dir_s, dirv)
+    esperado = np.zeros(n)
+    for k in PLAZOS:
+        sel = plazo == k
+        esperado[sel] = ((z[sel] @ c.pesos(k)) * escala(k, sigma[sel]) * dirv[sel]) - costo[sel]
+    w2 = c.pesos("2 h")
+    media2 = z @ w2
+    sd2 = np.sqrt(np.maximum(c.ruido["2 h"], 1e-6))
+    from math import erf
+    p_sube = np.array([0.5 * (1 + erf(v / (sd2 * np.sqrt(2)))) for v in media2])
+    porque = []
+    for i in range(len(x)):
+        if dirv[i] == 0:
+            porque.append("")
+            continue
+        aporte = z[i, 1:] * c.pesos(plazo[i])[1:] * dirv[i]
+        top = np.argsort(-aporte)[:3]
+        porque.append("; ".join(nombre(c.nombres[j]) for j in top if aporte[j] > 0))
+    return pd.DataFrame({"dir": dirv, "plazo": np.where(dirv != 0, plazo, "esperar"), "explora": explora,
+                         "esperado_pb": 1e4 * esperado,
+                         "p_sube_2h": p_sube, "porque": porque}, index=x.index)
+
+
+def recorrer(x: pd.DataFrame, c: Cerebro) -> pd.DataFrame:
+    """Decide en orden de reloj y aprende de cada plazo cuando vence (aprende antes de decidir en empates)."""
+    costo = x["activo"].map(intradia.costo_ida_vuelta).to_numpy(float)
+    m = x[c.nombres].to_numpy(float)
+    sigma = x["sigma"].to_numpy(float)
+    eventos = []
+    for k in PLAZOS:
+        R = x[f"R_{k}"].to_numpy(float)
+        ok = np.isfinite(R) & (R != 0) & np.isfinite(sigma) & (sigma > 0)
+        fin = pd.to_datetime(x[f"fin_{k}"], utc=True)
+        eventos.append(pd.DataFrame({"t": fin[ok].to_numpy(), "tipo": 0, "plazo": k, "fila": np.flatnonzero(ok)}))
+    dec = pd.to_datetime(x["decision"], utc=True)
+    eventos.append(pd.DataFrame({"t": dec.to_numpy(), "tipo": 1, "plazo": "", "fila": np.arange(len(x))}))
+    ev = pd.concat(eventos, ignore_index=True).sort_values(["t", "tipo", "plazo", "fila"], kind="mergesort")
+    partes = []
+    for (t, tipo, plazo), g in ev.groupby(["t", "tipo", "plazo"], sort=False):
+        filas = g.fila.to_numpy()
+        if tipo == 0:
+            y = x[f"R_{plazo}"].to_numpy(float)[filas] / escala(plazo, sigma[filas])
+            c.aprender(m[filas], y, plazo)
+        else:
+            partes.append(decidir(c, x.iloc[filas], t, costo[filas]))
+    return pd.concat(partes).reindex(x.index)
