@@ -392,3 +392,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía y días.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB61.md`.
+
+### LAB-62: Metaetiquetado dentro del cerebro: la víspera de la Fed y las subastas del Tesoro proponen; el cerebro decide si entra y con cuánta fuerza según el contexto (tendencia, volatilidad, último evento)
+
+Usa SIP 15 min 2016–2024 (TLT y 4 índices), fechas FOMC y subastas; 2022–2024 se juzga, con frecuencia eventos (1–5 días).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB62.md`.
