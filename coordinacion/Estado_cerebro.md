@@ -410,3 +410,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga, con frecuencia 2 h a 5 días.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB64.md`.
+
+### LAB-64b: Gimnasio a ciegas que solo premia la dirección: nota de cada vida = pb por oportunidad sobre «siempre sube» en el mismo plazo; rasgos que no varían no pueden ser robustos
+
+Usa SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga, con frecuencia 2 h a 5 días.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB64b.md`.

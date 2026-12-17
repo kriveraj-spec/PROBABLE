@@ -150,9 +150,14 @@ class Gimnasio:
     """Aprende entre corridas qué configuración del cerebro rinde (muestreo de Thompson) y qué rasgos tienen un signo
     estable entre mundos. El estado se guarda y la siguiente corrida sigue desde ahí («aprende con cada corrida»)."""
 
-    def __init__(self, nombres: list[str], semilla: int = 64):
+    def __init__(self, nombres: list[str], semilla: int = 64, objetivo: str = "neto"):
+        if objetivo not in ("neto", "sobre_deriva"):
+            raise ValueError(objetivo)
         self.nombres = list(nombres)
         self.semilla = semilla
+        # neto (LAB-64): pb netos por oportunidad. sobre_deriva (LAB-64b): pb por oportunidad por encima de
+        # «siempre sube» en el mismo plazo; comprar siempre vale 0, solo puntúa la dirección.
+        self.objetivo = objetivo
         self.corridas = 0
         self.stats: dict[str, list[float]] = {}  # config → [n, Σ nota, Σ nota²]
         q = len(nombres)
@@ -221,12 +226,12 @@ class Gimnasio:
         return [n for n, v in zip(self.nombres, ok) if v] or [self.nombres[int(np.argmax(self.consistencia().mean(1)))]]
 
     def a_dict(self) -> dict:
-        return {"nombres": self.nombres, "semilla": self.semilla, "corridas": self.corridas, "stats": self.stats,
+        return {"nombres": self.nombres, "semilla": self.semilla, "objetivo": self.objetivo, "corridas": self.corridas, "stats": self.stats,
                 "signo": self.signo.tolist(), "mundos": self.mundos, "robustos": self.robustos, "historia": self.historia}
 
     @classmethod
     def de_dict(cls, e: dict) -> Gimnasio:
-        g = cls(e["nombres"], e.get("semilla", 64))
+        g = cls(e["nombres"], e.get("semilla", 64), e.get("objetivo", "neto"))
         g.corridas, g.stats, g.mundos = e["corridas"], {k: list(v) for k, v in e["stats"].items()}, e["mundos"]
         g.signo, g.robustos, g.historia = np.array(e["signo"]), e.get("robustos"), list(e.get("historia", []))
         return g
@@ -254,7 +259,10 @@ def signos(d: Datos, filas: np.ndarray) -> np.ndarray:
         y = d.Y[filas, k]
         ok = np.isfinite(y)
         z, y = F[ok] - F[ok].mean(0), y[ok] - y[ok].mean()
-        out[:, k] = (z.T @ y) > 0
+        c = z.T @ y
+        # Un rasgo que no varía en este mundo (p. ej. noticias, que en la historia es 0) no apunta a ningún lado:
+        # cuenta como medio mundo arriba y medio abajo, así nunca parece «robusto» (error de LAB-64).
+        out[:, k] = np.where(z.std(0) > 1e-9, (c > 0).astype(float), 0.5)
     return out
 
 
@@ -266,7 +274,8 @@ def corrida(g: Gimnasio, d: Datos, rng: np.random.Generator) -> dict:
     v = decidir(d, filas, pred, c[3])
     pasos = np.repeat(np.arange(len(sesiones)), [int(activos[d.activo[d.filas[s]]].sum()) for s in sesiones])
     cuenta = v.loc[pasos >= CALENTAR]
-    nota = 1e4 * float(cuenta.neto.mean()) if len(cuenta) else 0.0  # pb por oportunidad (esperar = 0)
+    col = "neto" if g.objetivo == "neto" else "extra"
+    nota = 1e4 * float(cuenta[col].mean()) if len(cuenta) else 0.0  # pb por oportunidad (esperar = 0)
     g.anotar(c, nota)
     g.sumar_signos(signos(d, filas))
     g.corridas += 1

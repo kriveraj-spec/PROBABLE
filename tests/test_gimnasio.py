@@ -58,3 +58,17 @@ def test_el_gimnasio_continua_desde_su_estado():
     assert g2.corridas == 5 and g2.stats == g.stats and g2.mundos == 5
     gm.corrida(g2, d, rng)
     assert g2.corridas == 6 and len(g2.historia) == 6
+
+
+def test_rasgo_constante_no_es_robusto_y_la_nota_sobre_deriva_no_premia_comprar_siempre():
+    x = sintetico(sesiones=700)
+    x["noticias"] = 0.0
+    d = gm.matrices(x)
+    s = gm.signos(d, np.arange(len(d.F)))
+    assert (s[d.nombres.index("noticias")] == 0.5).all()
+    g = gm.Gimnasio(d.nombres, objetivo="sobre_deriva")
+    assert gm.Gimnasio.de_dict(g.a_dict()).objetivo == "sobre_deriva"
+    # Comprar siempre: neto puede ser > 0 con deriva, pero sobre la deriva vale exactamente 0.
+    filas = np.arange(len(d.F))
+    v = gm.decidir(d, filas, np.full((len(filas), 4), 10.0), 0.0)
+    assert (v.dir == 1).all() and np.allclose(v.extra, 0)

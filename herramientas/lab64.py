@@ -33,6 +33,8 @@ def resumen(v: pd.DataFrame) -> dict:
     out = {"oportunidades": len(v), "apuestas": len(a), "entra_%": 100 * len(a) / max(len(v), 1),
            "por_oportunidad_pb": 1e4 * float(v.neto.mean()),
            "acierto_%": 100 * float((a.dir * a.R > 0).mean()) if len(a) else float("nan"),
+           "sube_%": 100 * float((a.dir > 0).mean()) if len(a) else float("nan"),
+           "sobre_deriva_oportunidad_pb": 1e4 * float(v.extra.mean()),
            "neto_pb": 1e4 * float(a.neto.mean()) if len(a) else float("nan"),
            "extra_pb": 1e4 * float(a.extra.mean()) if len(a) else float("nan"),
            "dias": int(a.fecha.nunique())}
@@ -44,13 +46,14 @@ def resumen(v: pd.DataFrame) -> dict:
     return out
 
 
-def main() -> None:
+def main(lab: str = "LAB-64", objetivo: str = "neto", estado: Path = ESTADO, resultados: Path = RESULTADOS,
+         protocolo: str = "investigacion/LAB64.md") -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     minutos = float(os.environ.get("GIMNASIO_MINUTOS", "30"))
     x = cargar(Path(sys.argv[1]))
     d = gm.matrices(x)
-    previo = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else None
-    g = gm.Gimnasio.de_dict(previo["gimnasio"]) if previo else gm.Gimnasio(d.nombres, SEMILLA)
+    previo = json.loads(estado.read_text(encoding="utf-8")) if estado.exists() else None
+    g = gm.Gimnasio.de_dict(previo["gimnasio"]) if previo else gm.Gimnasio(d.nombres, SEMILLA, objetivo)
     primera = previo is None
     corridas_antes = g.corridas
     rng = np.random.default_rng([SEMILLA, corridas_antes])
@@ -95,8 +98,10 @@ def main() -> None:
     validez = ("Esta es la **primera corrida**: su veredicto es el pre-registrado." if primera else
                f"Corrida de continuación (ya llevaba {corridas_antes} vidas). El veredicto pre-registrado es el de la "
                "primera corrida; esta verificación es descriptiva porque 2022–2024 ya se miró.")
-    lin = ["# LAB-64 · resultados (gimnasio a ciegas: el cerebro revive la historia miles de veces)", "",
-           "Generado por `herramientas/lab64.py` con el protocolo `investigacion/LAB64.md`.", "",
+    meta = "pb netos por oportunidad" if g.objetivo == "neto" else "pb por oportunidad sobre «siempre sube»"
+    lin = [f"# {lab} · resultados (gimnasio a ciegas: el cerebro revive la historia miles de veces)", "",
+           (f"Generado por `herramientas/{lab.lower().replace('-', '')}.py` con el protocolo `{protocolo}`. "
+           f"Nota de cada vida: {meta}."), "",
            f"En esta corrida el cerebro vivió **{hechas} vidas a ciegas** (total acumulado: {g.corridas}), cada una de "
            f"~{gm.BLOQUES * gm.BLOQUE} sesiones remuestreadas de 2016–2021 con {gm.ACTIVOS_POR_MUNDO} activos al azar. "
            f"Entre vidas aprendió cuál de {len(g.configuraciones())} formas de aprender rinde. 2022–2024 no entró al "
@@ -111,19 +116,21 @@ def main() -> None:
             f"oportunidad y sesión (p {h2['p']:.3f}). **{'PASA' if pasa2 else 'No pasa'}.**"),
            (f"- **H3 (gana a esperar siempre):** {f(re['por_oportunidad_pb'], '{:+.3f}')} pb por oportunidad "
             f"(p {p_(re['H_oportunidad'])}). **{'PASA' if pasa3 else 'No pasa'}.**"), "",
-           "| Cerebro | Oportunidades | Entra | Acierto | Neto por apuesta (pb) | Sobre deriva (pb) | Por oportunidad (pb) |",
-           "|---|---|---|---|---|---|---|"]
+           "| Cerebro | Oportunidades | Entra | Dice sube | Acierto | Neto por apuesta (pb) | Sobre deriva (pb) | Por oportunidad (pb) |",
+           "|---|---|---|---|---|---|---|---|"]
     for n, r in (("elegido por el gimnasio", re), ("por defecto (cerebro-v1 sin explorar)", rd)):
-        lin.append(f"| {n} | {r['oportunidades']} | {r['entra_%']:.0f} % | {f(r['acierto_%'], '{:.1f}')} % | "
+        lin.append(f"| {n} | {r['oportunidades']} | {r['entra_%']:.0f} % | {f(r['sube_%'], '{:.0f}')} % | "
+                   f"{f(r['acierto_%'], '{:.1f}')} % | "
                    f"{f(r['neto_pb'])} | {f(r['extra_pb'])} | {f(r['por_oportunidad_pb'], '{:+.3f}')} |")
     lin += ["", "## Curva de aprendizaje: ¿lo que aprende en el gimnasio sirve fuera?", "",
             "Si la nota del gimnasio sube pero la verificación no, aprendió el pasado de memoria (sobreajuste).", "",
-            "| Vidas | Configuración elegida | Nota en el gimnasio (pb) | Verificación 2022–2024 (pb por oportunidad) | Entra |",
-            "|---|---|---|---|---|"]
+            "| Vidas | Configuración elegida | Nota en el gimnasio (pb) | Verificación 2022–2024 (pb netos por oportunidad) | Sobre deriva por oportunidad (pb) | Entra |",
+            "|---|---|---|---|---|---|"]
     for k in sorted(controles):
         c = controles[k]
         r = resumen(ver(c))
-        lin.append(f"| {k} | {nombre(c)} | {f(nota(c)[0])} | {f(r['por_oportunidad_pb'], '{:+.3f}')} | {r['entra_%']:.0f} % |")
+        lin.append(f"| {k} | {nombre(c)} | {f(nota(c)[0])} | {f(r['por_oportunidad_pb'], '{:+.3f}')} | "
+                   f"{f(r['sobre_deriva_oportunidad_pb'], '{:+.3f}')} | {r['entra_%']:.0f} % |")
     top = sorted(((s[1] / (s[0] + 2), k, s[0]) for k, s in g.stats.items() if s[0] >= 10), reverse=True)
     lin += ["", "## Lo que aprendió sobre cómo aprender (mejores y peores, ≥ 10 vidas)", "",
             "| Configuración | Vidas | Nota media (pb por oportunidad) |", "|---|---|---|"]
@@ -145,10 +152,10 @@ def main() -> None:
     lin += ["", "| Rasgo | " + " | ".join(gm.PLAZOS) + " |", "|---|" + "---|" * len(gm.PLAZOS)]
     for n, fila in cons.loc[cons.mean(1).sort_values(ascending=False).index[:12]].iterrows():
         lin.append(f"| {n} | " + " | ".join(f"{100 * v:.0f} %" for v in fila) + " |")
-    RESULTADOS.write_text("\n".join(lin) + "\n", encoding="utf-8")
-    ESTADO.write_text(json.dumps({"protocolo": "investigacion/LAB64.md", "elegida": list(elegida),
+    resultados.write_text("\n".join(lin) + "\n", encoding="utf-8")
+    estado.write_text(json.dumps({"protocolo": protocolo, "elegida": list(elegida),
                                   "gimnasio": g.a_dict()}, ensure_ascii=False), encoding="utf-8")
-    print(RESULTADOS.read_text(encoding="utf-8"))
+    print(resultados.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

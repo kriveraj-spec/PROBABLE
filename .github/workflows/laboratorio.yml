@@ -9,7 +9,7 @@ on:
       lab:
         description: "Estudio a correr"
         type: choice
-        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, calendario]
+        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, lab64b, calendario]
 
 permissions:
   contents: write
@@ -46,10 +46,10 @@ jobs:
       - name: Fechas de empleo e IPC verificadas en bls.gov
         if: inputs.lab == 'lab46'
         run: uv run --locked --no-sync python -m herramientas.verificar_macro || true
-      - name: Estado previo del gimnasio (opción lab64, sigue aprendiendo)
-        if: inputs.lab == 'lab64'
+      - name: Estado previo del gimnasio (opciones lab64*, sigue aprendiendo)
+        if: startsWith(inputs.lab, 'lab64')
         run: |
-          git fetch --depth 1 origin laboratorio-lab64 && git checkout FETCH_HEAD -- calibraciones/lab64_gimnasio.json || echo "Primera corrida del gimnasio"
+          git fetch --depth 1 origin "laboratorio-${{ inputs.lab }}" && git checkout FETCH_HEAD -- "calibraciones/${{ inputs.lab }}_gimnasio.json" || echo "Primera corrida del gimnasio"
       - name: Estudio
         if: inputs.lab != 'calendario'
         env:
