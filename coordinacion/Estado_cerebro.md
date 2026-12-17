@@ -398,3 +398,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa SIP 15 min 2016–2024 (TLT y 4 índices), fechas FOMC y subastas; 2022–2024 se juzga, con frecuencia eventos (1–5 días).
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB62.md`.
+
+### LAB-63: Venta en corto del día (FINRA, sorpresa del cociente corto/total frente a 60 sesiones) anticipa 1 y 5 sesiones en 16 activos
+
+Usa FINRA CNMSshvol ago-2018–2024 + SIP 2016–2024; 2022–2024 se juzga, con frecuencia días.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB63.md`.
