@@ -58,3 +58,18 @@ def test_vivo_muestra_proximos_eventos_con_fuerza():
     assert ((d.fuerza >= 0) & (d.fuerza <= 1)).all()
     texto = evv.informe(d, hoy)
     assert "víspera de la Fed" in texto and "subasta del Tesoro" in texto
+
+
+def test_seccion_lee_el_archivo_de_subastas(tmp_path, monkeypatch):
+    """En vivo falló con AttributeError: filtraba líneas vacías después de leerlas como JSON."""
+    from datetime import UTC, datetime
+
+    from herramientas import eventos_vivo as evv
+    archivo = tmp_path / "subastas.jsonl"
+    archivo.write_text('{"fecha": "2026-12-22", "visto_en": "2026-12-17T16:00:00+00:00"}\n\n', encoding="utf-8")
+    monkeypatch.setattr(evv, "SUBASTAS", archivo)
+    ses = evv.sesiones(datetime(2025, 9, 1).date(), datetime(2026, 12, 31).date())
+    p = pd.Series(100 * np.exp(np.cumsum(np.random.default_rng(5).normal(0, 0.01, len(ses)))), index=ses)
+    monkeypatch.setattr(evv, "cierres_diarios", lambda *a, **k: {"TLT": p, "SPY": p})
+    texto = evv.seccion(False, datetime(2026, 12, 17, 16, 0, tzinfo=UTC))
+    assert "subasta del Tesoro" in texto
