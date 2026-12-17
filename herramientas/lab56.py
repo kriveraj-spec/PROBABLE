@@ -13,6 +13,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from herramientas import lab54
+from herramientas.integridad_sip import leer_cerebro
 from herramientas.lab4 import RAIZ
 from herramientas.lab39 import bootstrap, costo
 from probable import autoaprendiz as aa
@@ -27,9 +28,8 @@ V3 = velas.TODOS + graficos.RASGOS
 def preparar(carpeta: Path) -> pd.DataFrame:
     partes, graf = [], []
     for f in sorted(carpeta.glob("*_15m_sip_*.parquet")):
-        b = pd.read_parquet(f)
-        activo = str(b["symbol"].iloc[0]) if "symbol" in b and len(b) else f.name.split("_")[0]
-        b = b.loc[pd.to_datetime(b["timestamp"], utc=True) < pd.Timestamp(lab54.FIN, tz="UTC")]
+        b = leer_cerebro(f, lab54.FIN)
+        activo = b["symbol"].iloc[0]
         partes.append(velas.rasgos_activo(b, activo))
         graf.append(graficos.rasgos(b, activo))
     x = velas.con_mercado(pd.concat(partes, ignore_index=True), fed=set(calendario.FOMC))

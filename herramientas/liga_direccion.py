@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import sys
 from collections.abc import Callable
 
 import numpy as np
 import pandas as pd
 
+from herramientas import intradia_vivo
 from herramientas.lab4 import RAIZ
 from herramientas.lab39 import bootstrap
 from probable import intradia
@@ -38,25 +40,54 @@ MIN_SESIONES, MIN_APUESTAS, ALFA = 40, 200, 0.05
 ENTRADA = "2026-12-14"  # primera sesión tras el pre-registro: lo anterior ya se había visto y no cuenta
 
 
-def _r(p: dict) -> float | None:
-    res = p.get("resultado") or p.get("resultado_original")
-    return None if res is None else float(res["r"])
+def _hora(valor) -> pd.Timestamp | None:
+    """Nunca interpretar una hora sin zona como si fuera la de Nueva York."""
+    try:
+        t = pd.Timestamp(valor)
+        return t.tz_convert(intradia.ZONA) if t.tzinfo is not None else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _numero(x) -> bool:
+    return type(x) in (int, float) and math.isfinite(x)
+
+
+def _r(p: dict, inicio: pd.Timestamp) -> float:
+    """Un hueco antes del objetivo invalida la etiqueta, sin rescatar resultado_original."""
+    res = p.get("resultado")
+    r = res.get("r") if isinstance(res, dict) else None
+    if "bloqueado_desde" in p:
+        bloqueo = _hora(p["bloqueado_desde"])
+        if bloqueo is None or bloqueo <= inicio + intradia.VELA + intradia.HORIZONTE:
+            return np.nan
+    return float(r) if _numero(r) and r > -1 else np.nan
 
 
 def tabla(diario: list[dict]) -> pd.DataFrame:
-    """Una fila por (activo, vela) de acciones y ETF con franja, cierre, banda vigente y rendimiento a 2 h."""
+    """Aísla claves ambiguas y datos inadmisibles sin modificar el diario original."""
     filas = []
     for p in diario:
-        if "/" in p["activo"]:  # cripto: fuera de la liga v1 (otro horario y otros costos)
+        a = p.get("activo") if isinstance(p, dict) else None
+        if not isinstance(a, str) or not a.strip() or "/" in a:
             continue
-        t = pd.Timestamp(p["inicio"]).tz_convert(intradia.ZONA)
+        t = _hora(p.get("inicio"))
+        if t is None or not intradia_vivo._cabe(t, a):
+            continue
+        fecha = str(t.date())
+        costo = p.get("costo", intradia.costo_ida_vuelta(a))
+        lo, hi = p.get("p05"), p.get("p95")
+        valido = ("excluido" not in p and not p.get("sintetica") and p.get("fecha", fecha) == fecha
+                  and _numero(costo) and 0 < costo < 1
+                  and ("cierre" not in p or (_numero(p["cierre"]) and p["cierre"] > 0))
+                  and (("p05" not in p and "p95" not in p) or (_numero(lo) and _numero(hi) and lo <= hi)))
         franja = (t.hour * 60 + t.minute - (9 * 60 + 30)) // 15
-        filas.append({"inicio": t, "fecha": str(t.date()), "activo": p["activo"], "franja": franja, "cierre": p.get("cierre"),
-                      "p05": p.get("p05"), "p95": p.get("p95"), "valido": "excluido" not in p, "r": _r(p),
-                      "costo": float(p.get("costo") or intradia.costo_ida_vuelta(p["activo"]))})
+        filas.append({"inicio": t, "fecha": fecha, "activo": a, "franja": franja, "cierre": p.get("cierre"),
+                      "p05": lo, "p95": hi, "valido": valido, "r": _r(p, t) if valido else np.nan, "costo": costo})
     if not filas:
         return pd.DataFrame(columns=["inicio", "fecha", "activo", "franja", "cierre", "p05", "p95", "valido", "r", "costo"])
-    return pd.DataFrame(filas).sort_values(["activo", "inicio"]).reset_index(drop=True)
+    t = pd.DataFrame(filas).drop_duplicates(["activo", "inicio"], keep=False)
+    return t.loc[t.valido].sort_values(["activo", "inicio"]).reset_index(drop=True)
 
 
 def deriva(t: pd.DataFrame) -> pd.Series:
@@ -89,26 +120,48 @@ def ruptura_sigue(t: pd.DataFrame) -> pd.Series:
     return out
 
 
-def externas(t: pd.DataFrame, apuestas: list[dict], autor: str) -> tuple[pd.Series, int]:
-    """Apuestas de un autor externo. Solo cuentan las hechas antes de TOLERANCIA tras el cierre de la vela."""
-    out, tardias = pd.Series(0.0, index=t.index), 0
-    idx = {(a, i): k for k, (a, i) in enumerate(zip(t.activo, t.inicio))}
+def _votos(t: pd.DataFrame, apuestas: list[dict], autor: str, automatico: bool) -> tuple[pd.Series, pd.Series, int]:
+    """Dirección y probabilidad del primer registro admisible por clave, incluidos los pasos.
+
+    La hora declarada limita la admisión. La auditoría del sello externo sigue aparte (LAB-42).
+    """
+    d, p = pd.Series(0.0, index=t.index), pd.Series(np.nan, index=t.index)
+    idx = {(a, i): k for k, a, i in zip(t.index, t.activo, t.inicio)}
+    tardias = 0
     for x in apuestas:
-        if x.get("autor") != autor:
+        if not isinstance(x, dict) or x.get("autor") != autor:
             continue
-        i = pd.Timestamp(x["inicio"]).tz_convert(intradia.ZONA)
-        if pd.Timestamp(x["hecho_en"]) > i + intradia.VELA + TOLERANCIA:
+        i, hora = _hora(x.get("inicio")), _hora(x.get("hecho_en"))
+        if i is None or hora is None or not isinstance(x.get("activo"), str):
+            continue
+        if hora > i + intradia.VELA + TOLERANCIA:
             tardias += 1
             continue
-        k = idx.get((x["activo"], i))
-        if k is not None and x.get("dir") in (1, -1, 0):
-            out.iloc[k] = float(x["dir"])
-    return out, tardias
+        if automatico and hora < i + intradia.VELA:
+            continue
+        clave = (x["activo"], i)
+        voto = x.get("dir")
+        if clave not in idx or not _numero(voto) or voto not in (-1, 0, 1):
+            continue
+        if "franja" in x and x["franja"] != t.at[idx[clave], "franja"]:
+            continue
+        if "p" in x and not (_numero(x["p"]) and 0 <= x["p"] <= 1):
+            continue
+        k = idx.pop(clave)
+        d.at[k], p.at[k] = voto, x.get("p", np.nan)
+    return d, p, tardias
+
+
+def externas(t: pd.DataFrame, apuestas: list[dict], autor: str) -> tuple[pd.Series, int]:
+    """Claude puede votar anticipadamente. El modelo codex exige que haya cerrado su vela."""
+    d, _, tardias = _votos(t, apuestas, autor, automatico=autor == "codex")
+    return d, tardias
 
 
 def calificar(t: pd.DataFrame, d: pd.Series) -> dict:
     """Acierto, rendimiento firmado bruto y neto, y ventaja sobre «siempre sube» en las mismas ventanas."""
-    m = (d != 0) & t.r.notna()
+    m = (d.isin((-1, 1)) & t.get("valido", True) & np.isfinite(t.r) & (t.r > -1)
+         & (t.costo > 0) & (t.costo < 1))
     x = t.loc[m].assign(dir=d[m])
     if x.empty:
         return {"apuestas": 0, "sesiones": 0}
@@ -120,7 +173,10 @@ def calificar(t: pd.DataFrame, d: pd.Series) -> dict:
     if len(por_dia) >= 20:  # con menos sesiones que un bloque del bootstrap, p no significa nada
         res["p_neto"] = bootstrap(por_dia.neto.to_numpy(), semilla=42)["p"]
         res["p_sobre_deriva"] = bootstrap(por_dia.extra.to_numpy(), semilla=42)["p"]
+    res["neto_diario_pb"] = 1e4 * float(por_dia.neto.mean())
+    res["sobre_deriva_diario_pb"] = 1e4 * float(por_dia.extra.mean())
     res["candidato"] = bool(res["sesiones"] >= MIN_SESIONES and res["apuestas"] >= MIN_APUESTAS
+                            and res["neto_diario_pb"] > 0 and res["sobre_deriva_diario_pb"] > 0
                             and res.get("p_neto", 1) < ALFA and res.get("p_sobre_deriva", 1) < ALFA)
     return res
 
@@ -166,17 +222,10 @@ def autoaprendiz(diario: list[dict], apuestas: list[dict]) -> dict:
     t = t.loc[t.franja.isin(velas.FRANJAS) & (t.fecha >= ENTRADA_AUTO)].reset_index(drop=True)
     if t.empty:
         return {}
-    idx = {(a, i.value): k for k, (a, i) in enumerate(zip(t.activo, t.inicio))}
     out, alguno = {}, pd.Series(0.0, index=t.index)
     for autor in AUTORES:
-        d, tardias = externas(t, apuestas, autor)
+        d, p, tardias = _votos(t, apuestas, autor, automatico=True)
         res = calificar(t, d) | {"tardias": tardias}
-        p = pd.Series(np.nan, index=t.index)
-        for x in apuestas:
-            if x.get("autor") == autor and "p" in x:
-                k = idx.get((x["activo"], pd.Timestamp(x["inicio"]).value))
-                if k is not None:
-                    p.iloc[k] = float(x["p"])
         m = p.notna() & t.r.notna() & (d != 0)
         if m.any():
             res["brier"] = float(((p[m] - (t.r[m] > 0)) ** 2).mean())
@@ -211,7 +260,8 @@ def liga(diario: list[dict], apuestas: list[dict], rasgos: list[dict] | None = N
     pf = forzado.probabilidad(t, rasgos or [])
     votos["forzado-v1 (LAB-48)"] = forzado.votos(pf)
     extra: dict[str, dict] = {"forzado-v1 (LAB-48)": forzado.brier(t, pf), "integral-v1 (LAB-T8)": extra_integral}
-    for autor in sorted({x.get("autor") for x in apuestas if x.get("autor")}):
+    for autor in sorted({x["autor"] for x in apuestas if isinstance(x, dict)
+                         and isinstance(x.get("autor"), str) and x["autor"].strip()}):
         d, tardias = externas(t, apuestas, autor)
         votos[f"{autor} (en vivo)"] = d
         extra[f"{autor} (en vivo)"] = {"tardias": tardias}

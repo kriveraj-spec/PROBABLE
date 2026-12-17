@@ -55,6 +55,30 @@ def leer(ruta: Path) -> pd.DataFrame:
     return _leer(ruta, FIN, CAMPOS, ["sintetica"])
 
 
+def leer_cerebro(ruta: Path, fin: str) -> pd.DataFrame:
+    """LAB-54 a LAB-59. Aplicar el corte exclusivo en Parquet antes de construir rasgos."""
+    inicio, limite = _intervalo(INICIO, fin, FIN_HISTORICO)
+    activo = ruta.name.split("_", 1)[0].upper()
+    if activo not in UNIVERSO:
+        raise ValueError("Activo fuera del universo SIP")
+    b = _leer(
+        ruta,
+        limite,
+        ["timestamp", *PRECIOS, "volume"],
+        ["symbol", "trade_count", "vwap", "sintetica"],
+    )
+    if b.empty:
+        raise ValueError("Sin barras en el intervalo de investigación")
+    if "symbol" in b and (b.symbol.isna().any() or not b.symbol.eq(activo).all()):
+        raise ValueError("Símbolo mezclado o distinto del archivo SIP")
+    if not isinstance(b.timestamp.dtype, pd.DatetimeTZDtype) or b.timestamp.isna().any():
+        raise ValueError("Se requieren timestamps con zona y sin nulos")
+    t = b.timestamp.dt.tz_convert("UTC")
+    if t.min() < inicio.tz_localize("UTC") or t.max() >= limite.tz_localize("UTC"):
+        raise ValueError("Barras fuera del intervalo de investigación")
+    return b if "symbol" in b else b.assign(symbol=activo)
+
+
 def auditar(b, simbolo, inicio=INICIO, fin=FIN):
     inicio, fin = _intervalo(inicio, fin, FIN)
     if b.empty or b.symbol.isna().any() or not b.symbol.eq(simbolo).all():

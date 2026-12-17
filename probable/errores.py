@@ -45,7 +45,8 @@ def _tasa(s: pd.Series) -> float:
 def diagnosticar(v: pd.DataFrame, minimo: int = 30) -> dict:
     """Por qué pierde un conjunto de apuestas. Columnas: dir (±1), r (rendimiento), costo; opcionales: fecha, activo,
     franja, p (confianza), contexto (texto de la condición del mercado)."""
-    v = v.loc[(v.dir != 0) & v.r.notna() & (v.r != 0)].copy()
+    # Un precio plano sigue pagando el costo de ida y vuelta.
+    v = v.loc[v.dir.isin([-1, 1]) & np.isfinite(v.r) & np.isfinite(v.costo)].copy()
     if v.empty:
         return {"n": 0, "causas": []}
     v["bien"] = v.dir * v.r > 0

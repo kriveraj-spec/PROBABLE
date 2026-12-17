@@ -69,8 +69,12 @@ def decidir(t: pd.DataFrame, act: pd.DataFrame, noticias: pd.Series, cal: dict |
     v = ventaja(t, act, cal)
     costo = t.costo.astype(float)
     sigma = ((t.p95.astype(float) - t.p05.astype(float)) / Z90).where(lambda s: s > 0)
-    d = pd.Series(np.where(v.abs() > costo, np.sign(v), 0.0), index=t.index)
+    apta = np.isfinite(sigma) & np.isfinite(costo) & costo.ge(0) & np.isfinite(v)
+    if "valido" in t:
+        apta &= t.valido.eq(True).fillna(False)
+    d = pd.Series(np.where(apta & (v.abs() > costo), np.sign(v), 0.0), index=t.index)
     razon = pd.Series(np.where(d != 0, "ventaja supera el costo", "ventaja no cubre el costo: paso"), index=t.index)
+    razon[~apta] = "ventana, rango o costo inválido"
     veto = (d != 0) & (np.sign(noticias) == -d) & (noticias.abs() >= cal["veto_noticias"])
     d[veto], razon[veto] = 0.0, "noticias fuertes en contra: paso"
     kelly = ((v.abs() - costo) / sigma**2).fillna(0.0)
