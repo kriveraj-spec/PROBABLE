@@ -1,4 +1,4 @@
-"""cerebro-v1 en vivo (LAB-59): en cada corrida intradía vuelve a recorrer las velas vigiladas desde lo aprendido en
+"""cerebro-v1 (LAB-59) y cerebro-v2 autocalibrado (LAB-60) en vivo: en cada corrida intradía vuelve a recorrer las velas vigiladas desde lo aprendido en
 2016–2024, aprende de cada plazo vencido y anota las decisiones nuevas (esperar o sube/baja con plazo, ventaja
 esperada, inclinación y porqué). No manda órdenes ni toca la cuenta paper.
 
@@ -19,6 +19,8 @@ from probable import cerebro_integrado as cb
 from probable import errores, intradia
 
 PESOS = RAIZ / "calibraciones" / "lab59_cerebro.json"
+PESOS2 = RAIZ / "calibraciones" / "lab60_cerebro.json"
+VERSIONES = {cb.VERSION: PESOS, cb.VERSION2: PESOS2}
 DECISIONES = RAIZ / "salidas" / "cerebro_decisiones.jsonl"
 RESUMEN = RAIZ / "coordinacion" / "Cerebro.md"
 ENTRADA = "2026-12-17"
@@ -26,12 +28,13 @@ TOLERANCIA = pd.Timedelta(minutes=30)
 MIN_VOL = 3
 
 
-def inicial() -> tuple[cb.Cerebro, str]:
-    if PESOS.exists():
-        d = json.loads(PESOS.read_text(encoding="utf-8"))
+def inicial(version: str = cb.VERSION) -> tuple[cb.Cerebro, str]:
+    ruta = VERSIONES[version]
+    if ruta.exists():
+        d = json.loads(ruta.read_text(encoding="utf-8"))
         if d.get("nombres") == cb.RASGOS:
             return cb.Cerebro.de_dict(d), "lo aprendido en 2016–2024"
-    return cb.Cerebro(), "sin experiencia previa"
+    return cb.Cerebro(version=version), "sin experiencia previa"
 
 
 def correr(x: pd.DataFrame, c: cb.Cerebro, previas: list[dict], ahora: pd.Timestamp) -> tuple[pd.DataFrame, list[dict]]:
@@ -45,7 +48,7 @@ def correr(x: pd.DataFrame, c: cb.Cerebro, previas: list[dict], ahora: pd.Timest
     for _, f in x.loc[plazo].iterrows():
         if (f.activo, f.inicio.value) in hechas:
             continue
-        nuevas.append({"autor": cb.VERSION, "activo": f.activo, "inicio": f.inicio.isoformat(), "plazo": f.plazo,
+        nuevas.append({"autor": c.version, "activo": f.activo, "inicio": f.inicio.isoformat(), "plazo": f.plazo,
                        "dir": int(f.dir), "explora": bool(f.explora), "esperado_pb": round(float(f.esperado_pb), 2),
                        "p_sube_2h": round(float(f.p_sube_2h), 4), "porque": f.porque, "hecho_en": ahora.isoformat()})
     return x, nuevas
@@ -70,22 +73,29 @@ def calificar(decisiones: list[dict], x: pd.DataFrame) -> pd.DataFrame:
 
 def informe(v: pd.DataFrame, c: cb.Cerebro, origen: str, ahora: pd.Timestamp) -> str:
     hora = ahora.tz_convert(intradia.ZONA)
-    lin = ["# Cerebro integrado (cerebro-v1, LAB-59)", "",
+    v = v.loc[v.autor == c.version] if "autor" in v else v
+    extra = []
+    if c.autocalibra:
+        extra = [("Se autocalibra: solo entra en un plazo cuando ya demostró que su predicción se cumple (β, parte de la "
+                 "predicción que se cumple de verdad; límite bajo > 0)."), "",
+                 "| Plazo | β | Límite bajo |", "|---|---|---|",
+                 *[f"| {k} | {c.calibracion(k)[1]:+.3f} | {c.calibracion(k)[2]:+.3f} |" for k in cb.PLAZOS], ""]
+    lin = [f"## {c.version} ({'LAB-60' if c.autocalibra else 'LAB-59'})", "",
            (f"Generado {hora:%Y-%m-%d %H:%M} NY por `herramientas/cerebro_vivo.py`. Mira {len(cb.RASGOS)} cosas a la vez "
             "(gráfico de 15 min, velas y volumen, gráfico diario, otros mercados, eventos y noticias) y decide esperar o "
             "sube/baja a 2 h, al cierre de hoy, al de mañana o a 5 días. Arranca con " + origen + " y sigue aprendiendo "
-            "de cada plazo que vence. Solo simulación: no opera."), ""]
+            "de cada plazo que vence. Solo simulación: no opera."), "", *extra]
     if v.empty:
         return "\n".join([*lin, "Sin decisiones todavía."])
     hoy = v.loc[v.inicio.dt.date == hora.date()].sort_values("inicio").tail(40)
-    lin += ["## Últimas decisiones", "", "| Hora NY | Activo | Decide | Plazo | Ventaja esperada (pb) | P(sube 2 h) | Por qué |",
+    lin += ["### Últimas decisiones", "", "| Hora NY | Activo | Decide | Plazo | Ventaja esperada (pb) | P(sube 2 h) | Por qué |",
             "|---|---|---|---|---|---|---|"]
     for f in hoy.itertuples():
         que = "esperar" if f.dir == 0 else ("SUBE" if f.dir > 0 else "BAJA") + (" (explora)" if f.explora else "")
         lin.append(f"| {(f.inicio + intradia.VELA):%H:%M} | {f.activo} | {que} | {f.plazo} | {f.esperado_pb:+.1f} | "
                    f"{100 * f.p_sube_2h:.0f} % | {f.porque} |")
     a = v.loc[(v.dir != 0) & v.R.notna()]
-    lin += ["", f"## Resultado de lo que ya venció ({len(v)} decisiones; esperó el {100 * (v.dir == 0).mean():.0f} %)", ""]
+    lin += ["", f"### Resultado de lo que ya venció ({len(v)} decisiones; esperó el {100 * (v.dir == 0).mean():.0f} %)", ""]
     if a.empty:
         lin.append("Todavía no vence ninguna apuesta.")
     else:
@@ -111,25 +121,29 @@ def main() -> None:
     except ValueError:
         barras = pd.DataFrame()
     previas = _leer(DECISIONES)
-    c, origen = inicial()
-    x = pd.DataFrame()
+    base = pd.DataFrame()
     if not barras.empty:
         barras = barras.loc[barras.symbol.isin(ACCIONES)]
-        base = rasgos(barras, _leer(RASGOS_NOTICIAS))
-        if not base.empty:
-            x = cb.preparar(base, cb.diario(barras), MIN_VOL)
-    x, nuevas = correr(x, c, previas, ahora)
-    if registrar and nuevas:
-        DECISIONES.parent.mkdir(exist_ok=True)
-        with DECISIONES.open("a", encoding="utf-8") as h:
-            for n in nuevas:
-                h.write(json.dumps(n, ensure_ascii=False, allow_nan=False) + "\n")
-            h.flush()
-            os.fsync(h.fileno())
-        previas += nuevas
-    RESUMEN.write_text(informe(calificar(previas, x), c, origen, ahora), encoding="utf-8")
-    print(f"{cb.VERSION}: {len(nuevas)} decisiones {'guardadas' if registrar else 'propuestas'} "
-          f"({sum(n['dir'] != 0 for n in nuevas)} apuestas)")
+        r = rasgos(barras, _leer(RASGOS_NOTICIAS))
+        if not r.empty:
+            base = cb.preparar(r, cb.diario(barras), MIN_VOL)
+    partes = ["# Cerebro integrado", "", ("Un solo cerebro que junta el gráfico y todo lo demás y decide esperar o entrar "
+              "con plazo. Dos versiones compiten: v1 (LAB-59) y v2, que se autocalibra (LAB-60)."), ""]
+    for version in VERSIONES:
+        c, origen = inicial(version)
+        mias = [p for p in previas if p.get("autor", cb.VERSION) == version]
+        x, nuevas = correr(base, c, mias, ahora)
+        if registrar and nuevas:
+            DECISIONES.parent.mkdir(exist_ok=True)
+            with DECISIONES.open("a", encoding="utf-8") as h:
+                for n in nuevas:
+                    h.write(json.dumps(n, ensure_ascii=False, allow_nan=False) + "\n")
+                h.flush()
+                os.fsync(h.fileno())
+        partes.append(informe(calificar(mias + nuevas, x), c, origen, ahora))
+        print(f"{version}: {len(nuevas)} decisiones {'guardadas' if registrar else 'propuestas'} "
+              f"({sum(n['dir'] != 0 for n in nuevas)} apuestas)")
+    RESUMEN.write_text("\n".join(partes), encoding="utf-8")
 
 
 if __name__ == "__main__":
