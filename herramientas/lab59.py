@@ -68,8 +68,8 @@ def resumen(v: pd.DataFrame) -> dict:
 
 def diferencia_pareada(con_graficos: pd.DataFrame, sin_graficos: pd.DataFrame) -> pd.Series:
     """La fila original identifica la misma oportunidad en ambas ramas de la ablación."""
-    par = con_graficos.join(sin_graficos[["activo", "fecha", "neto"]], how="inner",
-                            rsuffix="_sin", validate="one_to_one")
+    control = sin_graficos[["activo", "fecha", "neto"]].add_suffix("_sin")
+    par = con_graficos.join(control, how="inner", validate="one_to_one")
     if not (par.activo.eq(par.activo_sin) & par.fecha.eq(par.fecha_sin)).all():
         raise ValueError("Las oportunidades de los dos modelos no coinciden")
     par = par.loc[par.fecha >= lab54.PRUEBA]

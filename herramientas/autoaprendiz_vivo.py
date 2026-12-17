@@ -176,16 +176,21 @@ def correr_explorador(x: pd.DataFrame, e: ex.Explorador, previas: list[dict], ah
     return x, nuevas
 
 
-def anotar(votos: list[dict]) -> list[dict]:
+def _ahora() -> pd.Timestamp:
+    return pd.Timestamp.now(tz="UTC")
+
+
+def anotar(votos: list[dict], ruta=None) -> list[dict]:
     """Sella la emisión al guardar, tras descargar y calcular. No anticipa ni rescata votos."""
     if not votos:
         return []
-    VOTOS.parent.mkdir(exist_ok=True)
+    destino = ruta if ruta is not None else VOTOS
+    destino.parent.mkdir(exist_ok=True)
     escritos = []
-    with VOTOS.open("a", encoding="utf-8") as f:
+    with destino.open("a", encoding="utf-8") as f:
         for v in votos:
             cierre = pd.Timestamp(v["inicio"]) + intradia.VELA
-            sello = pd.Timestamp.now(tz="UTC")
+            sello = _ahora()
             if not max(cierre, pd.Timestamp(v["hecho_en"])) <= sello <= cierre + TOLERANCIA:
                 continue
             registro = v | {"hecho_en": sello.isoformat()}

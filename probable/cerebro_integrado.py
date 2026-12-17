@@ -133,7 +133,7 @@ def rasgos_diarios(d: pd.DataFrame, min_vol: int = 15) -> pd.DataFrame:
     largo.index.names = ["fecha", "activo"]
     out = largo.reset_index()
     out[RASGOS_DIARIOS] = out[RASGOS_DIARIOS].astype(float).clip(-TOPE, TOPE).fillna(0.0)
-    return out.dropna(subset=["sigma"])
+    return out.loc[np.isfinite(out.sigma) & (out.sigma > 0)]
 
 
 def objetivos(x: pd.DataFrame, d: pd.DataFrame) -> pd.DataFrame:
@@ -324,7 +324,7 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
     if (costo.shape != (n,) or not np.isfinite(costo).all() or (costo < 0).any()
             or not np.isfinite(rasgos).all() or not np.isfinite(sigma).all() or (sigma <= 0).any()):
         raise ValueError("Costo, escala o rasgos inválidos")
-    medias = {k: c.pesos(k) for k in PLAZOS}
+    medias = {} if c.jurado else {k: c.pesos(k) for k in PLAZOS}
     alternativas = {}
 
     def elegir(pesos: dict, exigir: bool) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -341,7 +341,7 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
         dirv[mejor <= 0] = 0
         return mejor, plazo, dirv
 
-    pred = {f"s_{k}": (c.voto_jurado(z, k)[0] if c.jurado else z @ c.pesos(k)) for k in PLAZOS}  # lo que predice ahora, para calibrarse cuando venza
+    pred = {f"s_{k}": (c.voto_jurado(z, k)[0] if c.jurado else z @ medias[k]) for k in PLAZOS}  # lo que predice ahora, para calibrarse cuando venza
     if c.autocalibra:
         return _decidir_calibrado(c, x, z, sigma, costo, pred)
     # Con evidencia: los pesos medios. Si dicen esperar, a veces (EXPLORA) prueba lo que sorteó su creencia.
@@ -389,15 +389,23 @@ def _decidir_calibrado(c: Cerebro, x: pd.DataFrame, z: np.ndarray, sigma: np.nda
     n = len(x)
     mejor, plazo, dirv = np.zeros(n), np.array(["esperar"] * n, dtype=object), np.zeros(n, int)
     for k in PLAZOS:
-        _, _, bajo = c.calibracion(k)
+        _, beta, bajo = c.calibracion(k)
         s = pred[f"s_{k}"]
         neto = max(bajo, 0.0) * np.abs(s) * escala(k, sigma) - costo
+        # Guardar la evidencia en el momento de la decisión, antes de recalibrarse.
+        pred[f"beta_{k}"], pred[f"limite_{k}"] = beta, bajo
+        pred[f"neto_pb_{k}"] = neto * 1e4
         sel = neto > mejor
         mejor[sel], plazo[sel], dirv[sel] = neto[sel], k, np.sign(s[sel]).astype(int)
     a, beta, _ = c.calibracion("2 h")
     p_sube = norm.cdf((a + beta * pred["s_2 h"]) / np.sqrt(max(c.ruido_cal["2 h"], 1e-6)))
+    porque = _porque(c, z, plazo, dirv)
+    calibrado = any(pred[f"limite_{k}"] > 0 for k in PLAZOS)
+    for i in np.flatnonzero(dirv == 0):
+        porque[i] = ("El margen calibrado no cubre el costo" if calibrado
+                     else "Ningún plazo tiene un límite inferior de calibración positivo")
     return pd.DataFrame({"dir": dirv, "plazo": plazo, "explora": np.zeros(n, bool), "esperado_pb": 1e4 * mejor,
-                         "p_sube_2h": p_sube, "porque": _porque(c, z, plazo, dirv), **pred}, index=x.index)
+                         "p_sube_2h": p_sube, "porque": porque, **pred}, index=x.index)
 
 
 def recorrer(x: pd.DataFrame, c: Cerebro) -> pd.DataFrame:

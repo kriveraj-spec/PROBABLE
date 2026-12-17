@@ -1,4 +1,4 @@
-"""cerebro-v1 (LAB-59) y cerebro-v2 autocalibrado (LAB-60) en vivo: en cada corrida intradía vuelve a recorrer las velas vigiladas desde lo aprendido en
+"""Cerebros LAB-59, LAB-60 y LAB-61 en vivo. En cada corrida intradía vuelve a recorrer las velas vigiladas desde lo aprendido en
 2016–2024, aprende de cada plazo vencido y anota las decisiones nuevas (esperar o sube/baja con plazo, ventaja
 esperada, inclinación y porqué). No manda órdenes ni toca la cuenta paper.
 
@@ -7,16 +7,24 @@ esperada, inclinación y porqué). No manda órdenes ni toca la cuenta paper.
 from __future__ import annotations
 
 import json
-import os
 import sys
 
 import numpy as np
 import pandas as pd
 
-from herramientas.autoaprendiz_vivo import RASGOS_NOTICIAS, _leer, rasgos
+from herramientas import integral, intradia_vivo
+from herramientas.autoaprendiz_vivo import (
+    AUTORES,
+    RASGOS_NOTICIAS,
+    VOTOS,
+    _ahora,
+    _leer,
+    anotar,
+    rasgos,
+)
 from herramientas.lab4 import RAIZ
 from probable import cerebro_integrado as cb
-from probable import errores, intradia
+from probable import errores, intradia, revision_decision
 
 PESOS = RAIZ / "calibraciones" / "lab59_cerebro.json"
 PESOS2 = RAIZ / "calibraciones" / "lab60_cerebro.json"
@@ -34,17 +42,37 @@ def inicial(version: str = cb.VERSION) -> tuple[cb.Cerebro, str]:
     ruta = VERSIONES[version]
     if ruta.exists():
         d = json.loads(ruta.read_text(encoding="utf-8"))
-        if d.get("nombres") == cb.RASGOS:
-            return cb.Cerebro.de_dict(d), "lo aprendido en 2016–2024"
-    return cb.Cerebro(version=version), "sin experiencia previa"
+        if (d.get("nombres") != cb.RASGOS or d.get("version") != version
+                or d.get("autocalibra", False) != (version in (cb.VERSION2, cb.VERSION3))
+                or (version == cb.VERSION3 and "J" not in d)
+                or d.get("hasta") != "2024-12-31"):
+            raise ValueError(f"Calibración incompatible para {version}")
+        return cb.Cerebro.de_dict(d), "lo aprendido en 2016–2024"
+    raise FileNotFoundError(f"Sin calibración de {version}. No se publican decisiones sin sus pesos.")
+
+
+def hasta(x: pd.DataFrame, corte: pd.Timestamp) -> pd.DataFrame:
+    """Sella resultados futuros aun si el llamador entregó un panel completo."""
+    if corte.tzinfo is None:
+        raise ValueError("El corte requiere zona horaria")
+    if x.empty:
+        return x.copy()
+    y = x.loc[x.decision <= corte].copy()
+    for k in cb.PLAZOS:
+        fin = pd.to_datetime(y[f"fin_{k}"], utc=True)
+        y.loc[fin.isna() | (fin > corte), f"R_{k}"] = np.nan
+    y["r"] = y["R_2 h"]
+    return y
 
 
 def correr(x: pd.DataFrame, c: cb.Cerebro, previas: list[dict], ahora: pd.Timestamp) -> tuple[pd.DataFrame, list[dict]]:
+    x = hasta(x, ahora)
     if x.empty:
         return x, []
     d = cb.recorrer(x, c)
     x = pd.concat([x, d], axis=1)
-    hechas = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas}
+    hechas = {(v["activo"], pd.Timestamp(v["inicio"]).value) for v in previas
+              if v.get("autor", cb.VERSION) == c.version}
     plazo = (x.decision <= ahora) & (ahora <= x.decision + TOLERANCIA) & (x.fecha.astype(str) >= ENTRADA)
     nuevas = []
     for _, f in x.loc[plazo].iterrows():
@@ -52,16 +80,39 @@ def correr(x: pd.DataFrame, c: cb.Cerebro, previas: list[dict], ahora: pd.Timest
             continue
         nuevas.append({"autor": c.version, "activo": f.activo, "inicio": f.inicio.isoformat(), "plazo": f.plazo,
                        "dir": int(f.dir), "explora": bool(f.explora), "esperado_pb": round(float(f.esperado_pb), 2),
-                       "p_sube_2h": round(float(f.p_sube_2h), 4), "porque": f.porque, "hecho_en": ahora.isoformat()})
+                       "p_sube_2h": float(f.p_sube_2h), "porque": f.porque, "hecho_en": ahora.isoformat(),
+                       "costo": intradia.costo_ida_vuelta(f.activo)})
+        if c.autocalibra:
+            nuevas[-1]["alternativas"] = {
+                k: {"senal": float(f[f"s_{k}"]), "beta": float(f[f"beta_{k}"]),
+                    "limite": float(f[f"limite_{k}"]), "neto_pb": float(f[f"neto_pb_{k}"])}
+                for k in cb.PLAZOS
+            }
     return x, nuevas
 
 
-def calificar(decisiones: list[dict], x: pd.DataFrame) -> pd.DataFrame:
+def calificar(decisiones: list[dict], x: pd.DataFrame, corte: pd.Timestamp | None = None) -> pd.DataFrame:
     if not decisiones or x.empty:
         return pd.DataFrame()
+    if corte is not None:
+        x = hasta(x, corte)
     v = pd.DataFrame(decisiones)
-    v["inicio"] = pd.to_datetime(v.inicio, utc=True).dt.tz_convert(intradia.ZONA)
-    v = v.loc[pd.to_datetime(v.hecho_en, utc=True) <= v.inicio + intradia.VELA + TOLERANCIA]
+    if "autor" not in v:
+        v["autor"] = cb.VERSION
+    for campo in ("inicio", "hecho_en"):
+        # utc=True sin este filtro trataría un sello local ambiguo como UTC.
+        serie = v[campo].astype(str)
+        zona = serie.str.contains(r"(?:Z|[+-]\d{2}:?\d{2})$")
+        v[campo] = pd.to_datetime(serie.where(zona), utc=True, format="ISO8601", errors="coerce")
+    v["inicio"] = v.inicio.dt.tz_convert(intradia.ZONA)
+    sello = v.hecho_en
+    cierre = v.inicio + intradia.VELA
+    ok = sello.between(cierre, cierre + TOLERANCIA)
+    if corte is not None:
+        ok &= sello <= corte
+    ok &= v.autor.isin(VERSIONES) & v.dir.isin([-1, 0, 1]) & v.p_sube_2h.between(0, 1)
+    ok &= (v.dir.eq(0) & v.plazo.eq("esperar")) | (v.dir.ne(0) & v.plazo.isin(cb.PLAZOS))
+    v = v.loc[ok].copy()
     cols = ["fecha", "spy_ap"] + [f"R_{k}" for k in cb.PLAZOS]
     v = v.join(x.set_index(["activo", "inicio"])[cols], on=["activo", "inicio"])
     v["R"] = np.nan
@@ -69,8 +120,35 @@ def calificar(decisiones: list[dict], x: pd.DataFrame) -> pd.DataFrame:
         m = v.plazo == k
         v.loc[m, "R"] = v.loc[m, f"R_{k}"]
     v["R2"] = v["R_2 h"]
-    v["costo"] = v.activo.map(intradia.costo_ida_vuelta)
-    return v
+    original = v.activo.map(intradia.costo_ida_vuelta)
+    v["costo"] = v.costo.fillna(original) if "costo" in v else original
+    v = v.loc[v.costo.between(0, 1, inclusive="left")]
+    return v.drop_duplicates(["autor", "activo", "inicio"])
+
+
+def revisar_nuevas(nuevas: list[dict], x: pd.DataFrame, previas: list[dict], pares: list[dict],
+                   rangos: dict, ahora: pd.Timestamp) -> None:
+    """Anexa un diagnóstico a cada versión calibrada con su propia memoria."""
+    if not nuevas:
+        return
+    claves = {(v["activo"], pd.Timestamp(v["inicio"])): [] for v in nuevas}
+    for p in pares:
+        if p.get("autor") not in AUTORES or p.get("version", p["autor"]) != p["autor"]:
+            continue
+        clave = p.get("activo"), pd.Timestamp(p.get("inicio"))
+        if clave in claves:
+            claves[clave].append(p)
+    anteriores = {(p["activo"], pd.Timestamp(p["inicio"])): p for p in previas if p.get("autor") == cb.VERSION}
+    version = nuevas[0]["autor"]
+    historial = calificar([p for p in previas if p.get("autor") == version], x, corte=ahora)
+    noticias = x.set_index(["activo", "inicio"]).noticias
+    umbral = integral.cargar()["veto_noticias"]
+    for v in nuevas:
+        a, t = v["activo"], pd.Timestamp(v["inicio"])
+        fecha = str(t.tz_convert(intradia.ZONA).date())
+        memoria = revision_decision.memoria(historial, a, fecha, v["autor"])
+        v["revision"] = revision_decision.revisar(
+            v, anteriores.get((a, t)), claves[(a, t)], rangos.get(a), float(noticias.at[(a, t)]), umbral, memoria)
 
 
 def informe(v: pd.DataFrame, c: cb.Cerebro, origen: str, ahora: pd.Timestamp) -> str:
@@ -78,8 +156,8 @@ def informe(v: pd.DataFrame, c: cb.Cerebro, origen: str, ahora: pd.Timestamp) ->
     v = v.loc[v.autor == c.version] if "autor" in v else v
     extra = []
     if c.autocalibra:
-        extra = [("Se autocalibra: solo entra en un plazo cuando ya demostró que su predicción se cumple (β, parte de la "
-                 "predicción que se cumple de verdad; límite bajo > 0)."), "",
+        extra = [("β estima cuánto se cumple de la señal. Para entrar, su límite bajo debe ser positivo y la ventaja "
+                  "debe cubrir los costos. Esa condición por sí sola no demuestra rentabilidad."), "",
                  "| Plazo | β | Límite bajo |", "|---|---|---|",
                  *[f"| {k} | {c.calibracion(k)[1]:+.3f} | {c.calibracion(k)[2]:+.3f} |" for k in cb.PLAZOS], ""]
     if c.jurado:
@@ -103,7 +181,7 @@ def informe(v: pd.DataFrame, c: cb.Cerebro, origen: str, ahora: pd.Timestamp) ->
     a = v.loc[(v.dir != 0) & v.R.notna()]
     lin += ["", f"### Resultado de lo que ya venció ({len(v)} decisiones; esperó el {100 * (v.dir == 0).mean():.0f} %)", ""]
     if a.empty:
-        lin.append("Todavía no vence ninguna apuesta.")
+        lin.append("Esperó en todas las oportunidades." if v.dir.eq(0).all() else "Aún no venció ninguna entrada.")
     else:
         a = a.assign(neto=a.dir * a.R - a.costo, bien=a.dir * a.R > 0)
         lin += ["| Plazo | Apuestas | Acierto | Neto (pb) |", "|---|---|---|---|",
@@ -112,8 +190,38 @@ def informe(v: pd.DataFrame, c: cb.Cerebro, origen: str, ahora: pd.Timestamp) ->
         lin.append(errores.texto(errores.diagnosticar(q), "Diagnóstico automático"))
     i = v.loc[v.R2.notna()]
     if len(i):
-        lin += ["", (f"Inclinación a 2 h (siempre la da, aunque espere): acierta {100 * ((i.p_sube_2h > 0.5) == (i.R2 > 0)).mean():.0f} % "
-                     f"en {len(i)} casos.")]
+        brier = ((i.p_sube_2h - (i.R2 > 0)) ** 2).groupby(i.fecha).mean()
+        lin += ["", (f"Probabilidad de subida a 2 h, incluidas las esperas. Brier medio por sesión {brier.mean():.5f} "
+                     f"frente a 0.25000 al pronosticar 50 %. Menor es mejor. {len(i)} casos en {len(brier)} sesiones, "
+                     f"{int(i.dir.eq(0).sum())} esperas y {int(i.R2.eq(0).sum())} retornos planos.")]
+    if c.autocalibra and "revision" in v:
+        senales = revision_decision.senales_vencidas(v)
+        if senales:
+            lin += ["", "### Señales archivadas por plazo", "",
+                    ("Simulación diagnóstica de seguir cada señal bruta distinta de cero, incluso al esperar. "
+                     "Se descuenta el costo y se promedia por sesión. Los plazos pueden tener muestras diferentes."), "",
+                    "| Plazo | Vencidas | Esperas incluidas | Sesiones | Neto hipotético (pb) |", "|---|---|---|---|---|"]
+            for k, s in senales.items():
+                lin.append(f"| {k} | {s['n']} | {s['esperas']} | {s['sesiones']} | {s['neto_pb']:+.2f} |")
+        lin += ["", "### Revisión en sombra", "",
+                "Solo puede frenar la propuesta original. Las opiniones y la memoria de 2 h solo afectan ese plazo.", ""]
+        for f in hoy.itertuples():
+            if not isinstance(f.revision, dict):
+                continue
+            rev = f.revision
+            m = rev["memoria_2h"]
+            memoria = f"Brier {m['brier']:.4f} en {m['sesiones']} sesiones previas" if m else "sin sesiones previas"
+            razon = ", ".join(rev["frenos"]) or "conserva la propuesta"
+            lin.append(f"- {(f.inicio + intradia.VELA):%H:%M} {f.activo} · {razon}. "
+                       f"{len(rev['opiniones_2h'])} opiniones comparables, {memoria}.")
+        b = revision_decision.balance(v)
+        if b:
+            lin += ["", (f"De {b['comparables']} entradas originales vencidas, habría frenado {b['frenadas']}. "
+                         f"Pérdidas evitadas {b['perdidas_evitadas']}, ganancias omitidas {b['ganancias_omitidas']}. "
+                         f"Neto medio original {b['original_pb']:+.2f} pb y revisado {b['revisado_pb']:+.2f} pb "
+                         "sobre las mismas entradas, contando cada freno como cero.")]
+        else:
+            lin += ["", "Sin entradas revisadas vencidas para medir el efecto de los frenos."]
     return "\n".join(lin) + "\n"
 
 
@@ -121,7 +229,6 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     registrar = "--registrar" in sys.argv
     from herramientas.intradia_vivo import ACCIONES, descargar
-    ahora = pd.Timestamp.now(tz="UTC")
     try:
         barras = descargar()
     except ValueError:
@@ -133,20 +240,25 @@ def main() -> None:
         r = rasgos(barras, _leer(RASGOS_NOTICIAS))
         if not r.empty:
             base = cb.preparar(r, cb.diario(barras), MIN_VOL)
-    partes = ["# Cerebro integrado", "", ("Un solo cerebro que junta el gráfico y todo lo demás y decide esperar o entrar "
-              "con plazo. Dos versiones compiten: v1 (LAB-59) y v2, que se autocalibra (LAB-60)."), ""]
-    for version in VERSIONES:
+    partes = ["# Cerebro integrado", "", ("Se compara la regresión de v1, la autocalibración de v2 y el jurado de v3. "
+              "La revisión en sombra conserva las decisiones originales y no manda órdenes."), ""]
+    for version, ruta in VERSIONES.items():
+        if not ruta.exists():
+            partes.extend([f"## {version} ({LABS[version]})", "", "Pendiente de calibración. Sin emisión.", ""])
+            print(f"{version} sin calibración, se omite.")
+            continue
         c, origen = inicial(version)
         mias = [p for p in previas if p.get("autor", cb.VERSION) == version]
+        ahora = _ahora()
         x, nuevas = correr(base, c, mias, ahora)
+        if nuevas and c.autocalibra:
+            rangos = intradia_vivo.vigentes(_leer(intradia_vivo.DIARIO), ahora.to_pydatetime())
+            revisar_nuevas(nuevas, x, previas, _leer(VOTOS), rangos, ahora)
         if registrar and nuevas:
-            DECISIONES.parent.mkdir(exist_ok=True)
-            with DECISIONES.open("a", encoding="utf-8") as h:
-                for n in nuevas:
-                    h.write(json.dumps(n, ensure_ascii=False, allow_nan=False) + "\n")
-                h.flush()
-                os.fsync(h.fileno())
-        partes.append(informe(calificar(mias + nuevas, x), c, origen, ahora))
+            nuevas = anotar(nuevas, DECISIONES)
+        previas.extend(nuevas)
+        corte = _ahora()
+        partes.append(informe(calificar(mias + nuevas, x, corte=corte), c, origen, corte))
         print(f"{version}: {len(nuevas)} decisiones {'guardadas' if registrar else 'propuestas'} "
               f"({sum(n['dir'] != 0 for n in nuevas)} apuestas)")
     RESUMEN.write_text("\n".join(partes), encoding="utf-8")

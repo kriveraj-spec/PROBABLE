@@ -1,5 +1,11 @@
 # PROBABLE · Estado y siguiente paso
 
+## 17 de diciembre de 2026 · Codex · Decisiones y autocrítica
+
+- [Diagnóstico y pruebas](../investigacion/Diagnostico_cerebro_2026-12-17.md) sobre el PR #180. La revisión en sombra conserva las decisiones de cada cerebro y contrasta las esperas, las pérdidas evitadas y las ganancias omitidas. Ningún cambio de cuenta ni de reglas de promoción automática.
+- LAB-59 perdió 6,33 pb por entrada y LAB-60 se abstuvo en toda la validación. Siguen sin demostrar ventaja. El informe incluye las probabilidades maduras al esperar. LAB-61 requiere sus propios pesos.
+- La ventana nominal de codex-v1 sigue sin cubrirse. Verificar con `python -m herramientas.liga_puntual --fecha 2026-12-17`. Quedan pendientes la entrega dentro del plazo y la evaluación prospectiva, sin cambiar el cron ni los límites de gasto.
+
 ## 16 de diciembre de 2026 · Claude (el modelo propio aprende de sus errores, LAB-54)
 
 - Pedido de Rivera: que el modelo **propio** (no Claude) participe a diario, **dé dirección siempre** (no solo «esperar») y aprenda solo de sus errores con gráficos, volumen, precios y noticias.
