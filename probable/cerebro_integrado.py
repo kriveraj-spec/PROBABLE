@@ -44,6 +44,13 @@ PREVIA = 2000.0  # precisión de la previa: los pesos parten de cero y solo crec
 CONVICCION = 1.0  # solo entra si la ventaja esperada supera el costo Y su propia incertidumbre (1 desvío)
 TOPE = 5.0
 SEMILLA = 59
+# cerebro-v2 (LAB-60): se autocalibra. Por plazo aprende cuánto vale su propia predicción (y = a + β·s, con s la
+# predicción hecha ANTES de ver el resultado) y solo entra si el límite bajo de β ya demostró que acierta.
+VERSION2 = "cerebro-v2"
+PREVIA_CAL = 10.0  # previa escéptica sobre β: empieza en 0 (no confía en sí mismo)
+Z_CAL = 1.645  # límite bajo unilateral del 95 %
+# Datos que no son independientes: decisiones solapadas y 16 activos que se mueven juntos (≈4 independientes).
+SOLAPE = {"2 h": 4 * 4.0, "al cierre de hoy": 4 * 4.0, "al cierre de mañana": 8 * 4.0, "a 5 días": 38 * 4.0}
 
 
 def nombre(k: str) -> str:
@@ -136,9 +143,14 @@ def escala(plazo: str, sigma: np.ndarray) -> np.ndarray:
 class Cerebro:
     """Una regresión bayesiana por plazo con previa N(0, 1/PREVIA) y olvido; rasgos estandarizados en línea."""
 
-    def __init__(self, nombres: list[str] | None = None, version: str = VERSION, semilla: int = SEMILLA):
+    def __init__(self, nombres: list[str] | None = None, version: str = VERSION, semilla: int = SEMILLA,
+                 autocalibra: bool | None = None):
         self.nombres = list(nombres or RASGOS)
         self.version, self.semilla = version, semilla
+        self.autocalibra = version == VERSION2 if autocalibra is None else autocalibra
+        self.M = {k: np.diag([1e-3, PREVIA_CAL]) for k in PLAZOS}  # calibración y = a + β·s (ecuaciones normales)
+        self.v = {k: np.zeros(2) for k in PLAZOS}
+        self.ruido_cal = {k: 1.0 for k in PLAZOS}
         p = len(self.nombres) + 1
         self.A = {k: PREVIA * np.eye(p) for k in PLAZOS}
         self.b = {k: np.zeros(p) for k in PLAZOS}
@@ -183,14 +195,40 @@ class Cerebro:
         self.ruido[plazo] = 0.99 * self.ruido[plazo] + 0.01 * float(np.mean(resid ** 2))
         self.n[plazo] += len(y)
 
+    def calibrar(self, s: np.ndarray, y: np.ndarray, plazo: str) -> None:
+        """Aprende cuánto vale su predicción s (hecha antes del resultado) para explicar el resultado y."""
+        ok = np.isfinite(s) & np.isfinite(y)
+        s, y = s[ok], np.clip(y[ok], -TOPE, TOPE)
+        if not len(s):
+            return
+        u = np.column_stack([np.ones(len(s)), s])
+        f = OLVIDO ** len(s)
+        previa = np.diag([1e-3, PREVIA_CAL])
+        self.M[plazo] = f * (self.M[plazo] - previa) + previa + u.T @ u
+        self.v[plazo] = f * self.v[plazo] + u.T @ y
+        resid = y - u @ np.linalg.solve(self.M[plazo], self.v[plazo])
+        self.ruido_cal[plazo] = 0.99 * self.ruido_cal[plazo] + 0.01 * float(np.mean(resid ** 2))
+
+    def calibracion(self, plazo: str) -> tuple[float, float, float]:
+        """(a, β, límite bajo de β): cuánto de su predicción se cumple de verdad, con datos no independientes."""
+        a, beta = np.linalg.solve(self.M[plazo], self.v[plazo])
+        se = np.sqrt(np.linalg.inv(self.M[plazo])[1, 1] * self.ruido_cal[plazo] * SOLAPE[plazo])
+        return float(a), float(beta), float(beta - Z_CAL * se)
+
     def a_dict(self) -> dict:
         return {"version": self.version, "nombres": self.nombres, "A": {k: v.round(6).tolist() for k, v in self.A.items()},
                 "b": {k: v.round(6).tolist() for k, v in self.b.items()}, "ruido": self.ruido, "media": self.media.tolist(),
-                "var": self.var.tolist(), "vistos": self.vistos, "n": self.n}
+                "var": self.var.tolist(), "vistos": self.vistos, "n": self.n, "autocalibra": self.autocalibra,
+                "M": {k: v.tolist() for k, v in self.M.items()}, "v": {k: v.tolist() for k, v in self.v.items()},
+                "ruido_cal": self.ruido_cal}
 
     @classmethod
     def de_dict(cls, d: dict) -> Cerebro:
-        c = cls(d["nombres"], d.get("version", VERSION))
+        c = cls(d["nombres"], d.get("version", VERSION), autocalibra=d.get("autocalibra"))
+        if "M" in d:
+            c.M = {k: np.array(v) for k, v in d["M"].items()}
+            c.v = {k: np.array(v) for k, v in d["v"].items()}
+            c.ruido_cal = dict(d["ruido_cal"])
         c.A = {k: np.array(v) for k, v in d["A"].items()}
         c.b = {k: np.array(v) for k, v in d["b"].items()}
         c.ruido, c.media, c.var = dict(d["ruido"]), np.array(d["media"]), np.array(d["var"])
@@ -224,6 +262,9 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
         dirv[mejor <= 0] = 0
         return mejor, plazo, dirv
 
+    pred = {f"s_{k}": z @ c.pesos(k) for k in PLAZOS}  # lo que predice ahora, para calibrarse cuando venza
+    if c.autocalibra:
+        return _decidir_calibrado(c, x, z, sigma, costo, pred)
     # Con evidencia: los pesos medios. Si dicen esperar, a veces (EXPLORA) prueba lo que sorteó su creencia.
     _mejor, plazo, dirv = elegir({k: c.pesos(k) for k in PLAZOS}, True)
     _, plazo_s, dir_s = elegir({k: c.muestra(k, rng) for k in PLAZOS}, False)
@@ -238,17 +279,39 @@ def decidir(c: Cerebro, x: pd.DataFrame, t, costo: np.ndarray) -> pd.DataFrame:
     sd2 = np.sqrt(np.maximum(c.ruido["2 h"], 1e-6))
     from math import erf
     p_sube = np.array([0.5 * (1 + erf(v / (sd2 * np.sqrt(2)))) for v in media2])
+    return pd.DataFrame({"dir": dirv, "plazo": np.where(dirv != 0, plazo, "esperar"), "explora": explora,
+                         "esperado_pb": 1e4 * esperado,
+                         "p_sube_2h": p_sube, "porque": _porque(c, z, plazo, dirv), **pred}, index=x.index)
+
+
+def _porque(c: Cerebro, z: np.ndarray, plazo: np.ndarray, dirv: np.ndarray) -> list[str]:
     porque = []
-    for i in range(len(x)):
+    for i in range(len(z)):
         if dirv[i] == 0:
             porque.append("")
             continue
         aporte = z[i, 1:] * c.pesos(plazo[i])[1:] * dirv[i]
         top = np.argsort(-aporte)[:3]
         porque.append("; ".join(nombre(c.nombres[j]) for j in top if aporte[j] > 0))
-    return pd.DataFrame({"dir": dirv, "plazo": np.where(dirv != 0, plazo, "esperar"), "explora": explora,
-                         "esperado_pb": 1e4 * esperado,
-                         "p_sube_2h": p_sube, "porque": porque}, index=x.index)
+    return porque
+
+
+def _decidir_calibrado(c: Cerebro, x: pd.DataFrame, z: np.ndarray, sigma: np.ndarray, costo: np.ndarray,
+                       pred: dict) -> pd.DataFrame:
+    """cerebro-v2: solo cuenta la parte de su predicción que ya demostró cumplirse (límite bajo de β); sin exploración."""
+    from scipy.stats import norm
+    n = len(x)
+    mejor, plazo, dirv = np.zeros(n), np.array(["esperar"] * n, dtype=object), np.zeros(n, int)
+    for k in PLAZOS:
+        _, _, bajo = c.calibracion(k)
+        s = pred[f"s_{k}"]
+        neto = max(bajo, 0.0) * np.abs(s) * escala(k, sigma) - costo
+        sel = neto > mejor
+        mejor[sel], plazo[sel], dirv[sel] = neto[sel], k, np.sign(s[sel]).astype(int)
+    a, beta, _ = c.calibracion("2 h")
+    p_sube = norm.cdf((a + beta * pred["s_2 h"]) / np.sqrt(max(c.ruido_cal["2 h"], 1e-6)))
+    return pd.DataFrame({"dir": dirv, "plazo": plazo, "explora": np.zeros(n, bool), "esperado_pb": 1e4 * mejor,
+                         "p_sube_2h": p_sube, "porque": _porque(c, z, plazo, dirv), **pred}, index=x.index)
 
 
 def recorrer(x: pd.DataFrame, c: Cerebro) -> pd.DataFrame:
@@ -266,11 +329,16 @@ def recorrer(x: pd.DataFrame, c: Cerebro) -> pd.DataFrame:
     eventos.append(pd.DataFrame({"t": dec.to_numpy(), "tipo": 1, "plazo": "", "fila": np.arange(len(x))}))
     ev = pd.concat(eventos, ignore_index=True).sort_values(["t", "tipo", "plazo", "fila"], kind="mergesort")
     partes = []
+    hecha = {k: np.full(len(x), np.nan) for k in PLAZOS}  # predicción guardada al decidir
     for (t, tipo, plazo), g in ev.groupby(["t", "tipo", "plazo"], sort=False):
         filas = g.fila.to_numpy()
         if tipo == 0:
             y = x[f"R_{plazo}"].to_numpy(float)[filas] / escala(plazo, sigma[filas])
+            c.calibrar(hecha[plazo][filas], y, plazo)  # primero: ¿cuánto valió lo que predije?
             c.aprender(m[filas], y, plazo)
         else:
-            partes.append(decidir(c, x.iloc[filas], t, costo[filas]))
+            d = decidir(c, x.iloc[filas], t, costo[filas])
+            for k in PLAZOS:
+                hecha[k][filas] = d[f"s_{k}"].to_numpy()
+            partes.append(d)
     return pd.concat(partes).reindex(x.index)

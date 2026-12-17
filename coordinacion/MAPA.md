@@ -100,6 +100,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.autocritica_2h` · CMD `uv run python -m herramientas.autocritica_2h` · Prueba el aprendizaje por episodios, las pausas y la salida temprana en simulación.
 - MOD `herramientas.buscar_reglas_2h` · CMD `uv run python -m herramientas.buscar_reglas_2h` · Ensaya 2160 reglas por activo y congela anualmente la elegida para el siguiente año.
 - MOD `herramientas.cerebro_direccion` · CMD `uv run python -m herramientas.cerebro_direccion` · Ejecuta el cerebro en sombra con diarios locales. No descarga datos ni transmite votos.
+- MOD `herramientas.cerebro_vivo` · CMD `uv run python -m herramientas.cerebro_vivo` · cerebro-v1 (LAB-59) y cerebro-v2 autocalibrado (LAB-60) en vivo: en cada corrida intradía vuelve a recorrer las velas vigiladas desde lo aprendido en 2016–2024,…
 - MOD `herramientas.cobertura_alpaca` · CMD `uv run python -m herramientas.cobertura_alpaca` · Paso 4: cobertura de barras diarias de SPY en IEX y SIP (Alpaca) y razón de volumen. Solo lectura de datos de mercado. No opera, no consulta la cuenta y no guar…
 - MOD `herramientas.comparar_laboratorio` · CMD `uv run python -m herramientas.comparar_laboratorio` · Pasa la tanda 1 del laboratorio por el comparador de carteras de Codex.
 - MOD `herramientas.compartir_replica` · CMD `uv run python -m herramientas.compartir_replica` · Publicación opcional de un informe de laboratorio en una rama aislada de PROBABLE.
@@ -188,6 +189,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab58` · CMD `uv run python -m herramientas.lab58` · LAB-58: diagnóstico de por qué perdió explorador-v1 y explorador-v2, que aprende de ese diagnóstico (protocolo en investigacion/LAB58.md).
 - MOD `herramientas.lab59` · CMD `uv run python -m herramientas.lab59` · LAB-59: cerebro-v1, un solo cerebro que mira el gráfico y todo lo demás y decide esperar o subir/bajar a 2 h, al cierre, a mañana o a 5 días (protocolo en inves…
 - MOD `herramientas.lab6` · CMD `uv run python -m herramientas.lab6` · LAB-6 (investigacion/LAB6.md): TOM_-4_+3 en mercados internacionales y en ETF reales.
+- MOD `herramientas.lab60` · CMD `uv run python -m herramientas.lab60` · LAB-60: cerebro-v2, el cerebro integrado que se autocalibra: aprende cuánto vale su propia predicción y solo entra cuando ya demostró que se cumple (protocolo e…
 - MOD `herramientas.lab7` · CMD `uv run python -m herramientas.lab7` · LAB-7 (investigacion/LAB7.md): predicción mensual del mercado con volatilidad implícita y tasas.
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
 - MOD `herramientas.lab9` · CMD `uv run python -m herramientas.lab9` · LAB-9 (investigacion/LAB9.md): aprendizaje automático walk-forward en 16 mercados.
@@ -292,3 +294,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-57` [velas] explorador-v1: muestreo de Thompson sobre ideas simples (rasgos de velas, volumen, noticias y gráficos, y mezclas nuevas al azar) que aprende de todas · sin resultado · decisión seguir investigando · `investigacion/LAB57.md`
 - HIP `LAB-58` [velas] Diagnóstico de por qué pierde explorador-v1 y explorador-v2 (acierto neto de costos, previa contra rachas de suerte, creencias por condición del mercado, memoria de errores) · sin resultado · decisión seguir investigando · `investigacion/LAB58.md`
 - HIP `LAB-59` [velas] cerebro-v1: un solo cerebro con 69 observaciones (gráfico de 15 min, velas y volumen, gráfico diario, otros mercados, eventos) que decide esperar o sube/baja a 2 h, al cierre, a mañana o a 5 días, y aprende de cada resultado · sin resultado · decisión seguir investigando · `investigacion/LAB59.md`
+- HIP `LAB-60` [velas] cerebro-v2: el cerebro integrado se autocalibra (aprende cuánto de su predicción se cumple, β por plazo) y solo entra cuando el límite bajo de β es > 0; inclinación a 2 h calibrada · sin resultado · decisión seguir investigando · `investigacion/LAB60.md`

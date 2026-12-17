@@ -589,6 +589,20 @@
    "porque": "Arreglar cómo aprende no crea señal: en las 4 condiciones del mercado acierta 49–51 %. Con un costo de ~4 pb y movimientos de ~25 pb, una moneda pierde ~4 pb por apuesta; haría falta acertar ~56 % para cubrir costos.",
    "rasgos": [],
    "referencia": "L51"
+  },
+  {
+   "id": "LAB-59",
+   "que": "cerebro-v1: un solo cerebro con 63 observaciones (velas, volumen, gráficos, contexto diario, Fed) que decide esperar o entrar con plazo (2 h a 5 días)",
+   "resultado": "falla",
+   "causas": [
+    "ruido",
+    "sobreajuste",
+    "confianza_invertida",
+    "sesgo_alcista"
+   ],
+   "porque": "Entra en el 98 % de los momentos porque cree que espera +15 a +126 pb y obtiene ~0: confunde ruido con ventaja. Su convicción alta acierta 48,8 %. Prefiere 5 días (más deriva) y dice sube 68 %. Los gráficos suman +1,4 pb por oportunidad, p 0,18: nada.",
+   "rasgos": [],
+   "referencia": "L52"
   }
  ]
 }

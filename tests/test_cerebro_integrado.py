@@ -61,3 +61,33 @@ def test_vivo_decide_en_plazo_una_vez_y_escribe_informe(monkeypatch):
     assert otra == []
     texto = cv.informe(cv.calificar(nuevas, xx), cb.Cerebro(), "prueba", ahora)
     assert "Últimas decisiones" in texto
+
+
+def test_v2_espera_sin_senal_y_entra_cuando_demostro_que_acierta():
+    x, _ = tabla(120)
+    rng = np.random.default_rng(1)
+    for p in cb.PLAZOS:
+        x[f"R_{p}"] = rng.normal(0, 0.01, len(x))
+    ruido = cb.recorrer(x, cb.Cerebro(version=cb.VERSION2))
+    assert (ruido.dir != 0).mean() < 0.05  # sin señal no se convence: espera
+    s = np.sign(x.d_tendencia50).replace(0, 1)
+    x["R_al cierre de mañana"] = s * 0.02
+    c = cb.Cerebro(version=cb.VERSION2)
+    out = cb.recorrer(x, c)
+    assert c.calibracion("al cierre de mañana")[2] > 0  # ya demostró que su predicción se cumple
+    v = out.iloc[-300:]
+    assert (v.plazo == "al cierre de mañana").mean() > 0.5 and not out.explora.any()
+    c2 = cb.Cerebro.de_dict(c.a_dict())
+    assert c2.autocalibra and np.isclose(c2.calibracion("2 h")[1], c.calibracion("2 h")[1])
+
+
+def test_vivo_v2_firma_con_su_version_y_muestra_calibracion(monkeypatch):
+    from herramientas import cerebro_vivo as cv
+    monkeypatch.setattr(cv, "ENTRADA", "2000-01-01")
+    x, _ = tabla()
+    ahora = pd.to_datetime(x.decision.iloc[-3]) + pd.Timedelta(minutes=21)
+    c = cb.Cerebro(version=cb.VERSION2)
+    xx, nuevas = cv.correr(x, c, [], ahora)
+    assert nuevas and {n["autor"] for n in nuevas} == {cb.VERSION2}
+    texto = cv.informe(cv.calificar(nuevas, xx), c, "prueba", ahora)
+    assert "Límite bajo" in texto and "cerebro-v2" in texto
