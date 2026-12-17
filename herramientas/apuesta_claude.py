@@ -1,7 +1,7 @@
 """Apuestas de dirección de Claude para la liga en vivo (LAB-42). Claude decide; este módulo solo muestra los datos
 ya publicados y registra las apuestas con su hora, rechazando las que lleguen tarde.
 
-  uv run python -m herramientas.apuesta_claude contexto DIARIO.jsonl
+  uv run python -m herramientas.apuesta_claude contexto DIARIO.jsonl [APUESTAS.jsonl]
   uv run python -m herramientas.apuesta_claude registrar APUESTAS.json SALIDA.jsonl
 
 APUESTAS.json: lista de {"activo": "SPY", "franja": 5, "dir": 1 | -1 | 0, "nota": "por qué, corto"}."""
@@ -15,8 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from herramientas.liga_direccion import FRANJAS, TOLERANCIA, _leer, tabla
-from probable import intradia
+from herramientas.liga_direccion import FRANJAS, TOLERANCIA, _leer, externas, tabla
+from probable import errores, intradia
 
 AUTOR = "claude"
 
@@ -30,7 +30,38 @@ def abiertas(ahora: pd.Timestamp, fecha: str) -> list[int]:
     return [f for f in FRANJAS if ahora <= inicio_de(fecha, f) + intradia.VELA + TOLERANCIA]
 
 
-def contexto(diario: list[dict], ahora: pd.Timestamp) -> str:
+APUESTAS = Path(__file__).resolve().parents[1] / "salidas" / "apuestas_direccion.jsonl"
+
+
+def previas() -> list[dict]:
+    """Apuestas anteriores: el archivo local o, si no está (la tarea diaria corre en un clon limpio), la rama
+    `apuestas-direccion` del repositorio (solo lectura)."""
+    if APUESTAS.exists():
+        return _leer(APUESTAS)
+    import subprocess
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "apuestas-direccion"], cwd=APUESTAS.parents[1], timeout=60,
+                       check=True, capture_output=True)
+        txt = subprocess.run(["git", "show", "FETCH_HEAD:salidas/apuestas_direccion.jsonl"], cwd=APUESTAS.parents[1],
+                             timeout=60, check=True, capture_output=True, text=True).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return [json.loads(x) for x in txt.splitlines() if x.strip()]
+
+
+def aprendido(t: pd.DataFrame, apuestas: list[dict]) -> list[str]:
+    """Diagnóstico de las apuestas previas de Claude y las reglas que salen de él (memoria de errores)."""
+    d, _ = externas(t, apuestas, AUTOR)
+    if not (d != 0).any():
+        return []
+    dg = errores.diagnosticar(t.assign(dir=d, contexto=errores.contexto_dia(t)))
+    reglas = errores.reglas_para_claude(dg)
+    return ["", "== Lo que tus apuestas anteriores enseñan (léelo antes de apostar) ==", errores.texto(dg, "Tus apuestas"),
+            *(["Reglas para hoy:", *[f"- {r}" for r in reglas]] if reglas else []),
+            "Anota en «nota» qué regla seguiste o por qué la rompes.", ""]
+
+
+def contexto(diario: list[dict], ahora: pd.Timestamp, apuestas: list[dict] | None = None) -> str:
     t = tabla(diario)
     if t.empty:
         return "Diario vacío: no apostar."
@@ -39,6 +70,12 @@ def contexto(diario: list[dict], ahora: pd.Timestamp) -> str:
               f"cierra): {', '.join(f'{f} → {inicio_de(hoy, f) + intradia.VELA:%H:%M}' for f in abiertas(ahora, hoy)) or 'ninguna'}.")]
     if hoy not in set(t.fecha):
         lineas.append("Hoy no hay velas en el diario (mercado cerrado o aún sin datos): no apostar.")
+    lineas += aprendido(t, apuestas if apuestas is not None else previas())
+    if hoy in set(t.fecha):
+        spy = t.loc[(t.activo == "SPY") & (t.fecha == hoy)].sort_values("inicio")
+        if len(spy) > 1:
+            mov = spy.cierre.iloc[-1] / spy.cierre.iloc[0] - 1
+            lineas.append(f"Hoy SPY va {100 * mov:+.2f} % desde la primera vela: {'en BAJA' if mov <= 0 else 'en alza'}.")
     fechas = sorted(set(t.fecha))[-4:]
     for a, x in t.loc[t.fecha.isin(fechas)].groupby("activo"):
         partes = []
@@ -77,7 +114,8 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ahora = pd.Timestamp(datetime.now(UTC))
     if sys.argv[1] == "contexto":
-        print(contexto(_leer(Path(sys.argv[2])), ahora))
+        apuestas = _leer(Path(sys.argv[3])) if len(sys.argv) > 3 else None
+        print(contexto(_leer(Path(sys.argv[2])), ahora, apuestas))
     else:
         n, rech = registrar(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")), Path(sys.argv[3]), ahora)
         print(f"Registradas {n} apuestas." + ("".join(f"\n  rechazada: {r}" for r in rech)))
