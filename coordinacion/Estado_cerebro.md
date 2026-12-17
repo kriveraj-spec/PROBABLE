@@ -404,3 +404,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa FINRA CNMSshvol ago-2018–2024 + SIP 2016–2024; 2022–2024 se juzga, con frecuencia días.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB63.md`.
+
+### LAB-64: Gimnasio a ciegas: el cerebro integrado vive miles de vidas en mundos remuestreados de 2016–2021, aprende entre vidas qué forma de aprender rinde (Thompson sobre 216 configuraciones) y qué rasgos tienen signo estable; se verifica una vez en 2022–2024 en orden de reloj
+
+Usa SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga, con frecuencia 2 h a 5 días.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB64.md`.
