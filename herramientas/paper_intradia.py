@@ -14,6 +14,7 @@ Uso: uv run python -m herramientas.paper_intradia [--bucle] [--enviar]"""
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 import time
@@ -150,9 +151,26 @@ def _al_cierre(vence: datetime, ahora: datetime) -> bool:
     return USAR_CLS and ahora.time() < CIERRE_FORZADO and (vence.time() >= LIMITE_FIABLE or ahora.time() >= DESDE_CIERRE)
 
 
-def _limite() -> hora:
-    """Desde esta hora se cierra todo con orden normal y no se abre nada (sin CLS, la de las 15:35 es la última)."""
-    return CIERRE_FORZADO if USAR_CLS else CIERRE_SEGURO
+@functools.lru_cache(maxsize=64)
+def _cierre_mercado(dia) -> hora:
+    """Hora de cierre NYSE de ese día (13:00 en los cierres anticipados); 16:00 si el calendario no responde."""
+    try:
+        import pandas_market_calendars as mcal
+
+        s = mcal.get_calendar("NYSE").schedule(start_date=dia, end_date=dia)
+        if len(s):
+            return s["market_close"].iloc[0].tz_convert(NY).time()
+    except Exception as e:  # noqa: BLE001 - sin calendario se usa el cierre normal
+        print(f"Calendario NYSE no disponible: {e}", flush=True)
+    return hora(16, 0)
+
+
+def _limite(ahora: datetime) -> hora:
+    """Desde esta hora se cierra todo con orden normal y no se abre nada (sin CLS, la de las 15:35 es la última).
+    En días de cierre anticipado se adelanta lo mismo que el cierre."""
+    fin = datetime.combine(ahora.date(), _cierre_mercado(ahora.date()))
+    base = CIERRE_FORZADO if USAR_CLS else CIERRE_SEGURO
+    return (fin - (datetime.combine(ahora.date(), hora(16, 0)) - datetime.combine(ahora.date(), base))).time()
 
 
 def _ejecutada(cli, orden_id: str, enviar: bool, intentos: int = 10) -> bool:
@@ -274,7 +292,7 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
             # Ya no se puede cancelar la red (o no hubo corrida a tiempo): la salida es la red.
             red_es_salida(o, "red" if ahora >= vence + TOLERANCIA_SALIDA else "al_cierre")
             hechos.append(f"sale con la red al cierre {o['estrategia']} {o['simbolo']}")
-        elif ahora >= vence or ahora.time() >= _limite() or o["fecha"] != hoy:
+        elif ahora >= vence or ahora.time() >= _limite(ahora) or o["fecha"] != hoy:
             if o.get("red_id"):
                 quitar = _quitar_red(cli, o["red_id"], enviar)
                 if quitar != "cancelada":  # ya se ejecutó o sigue retenida: esa es la salida
@@ -303,7 +321,7 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                 hechos.append(f"red al cierre {o['estrategia']} {o['simbolo']}")
     hechas = {o["estrategia"] for o in ops if o["fecha"] == hoy}
     pendientes = {n: e for n, e in ESTRATEGIAS.items() if n not in hechas and _h(e[2]) <= ahora.time() <= _h(e[3])}
-    if pendientes and ahora.time() < _limite():
+    if pendientes and ahora.time() < _limite(ahora):
         simbolos = sorted({e[0] for e in pendientes.values()})
         barras = barras if barras is not None else barras_hoy(simbolos, ahora)
         prev = prev if prev is not None else cierre_previo(simbolos, ahora.date())

@@ -205,3 +205,18 @@ def test_sin_cls_cierra_con_orden_normal_a_las_1535(tmp_path, monkeypatch):
     op = pi.leer()[0]
     assert not pi.tardia(op) and pi.abiertas() == {}
     assert not any("CLS" in o[3] for o in cli.ordenes)
+
+
+def test_sin_cls_cierre_anticipado(tmp_path, monkeypatch):
+    """24-dic cierra a las 13:00: la salida tiene que ir en la corrida de las 12:35, no a las 15:35."""
+    monkeypatch.setattr(pi, "DIARIO", tmp_path / "d.jsonl")
+    monkeypatch.setattr(pi, "RESUMEN", tmp_path / "r.md")
+    assert pi._limite(datetime(2026, 12, 24, 10, 0, tzinfo=pi.NY)) == pi.hora(12, 30)
+    assert pi._limite(datetime(2026, 12, 23, 10, 0, tzinfo=pi.NY)) == pi.hora(15, 30)
+    cli = Falso()
+    pi.paso(cli, datetime(2026, 12, 24, 10, 5, tzinfo=pi.NY), True, barras={"SPY": barras([700.0, 700.5])}, prev={"SPY": 699.0})
+    hechos = pi.paso(cli, datetime(2026, 12, 24, 12, 5, tzinfo=pi.NY), True, barras={}, prev={})
+    assert not any("dia_completo" in h for h in hechos)
+    hechos = pi.paso(cli, datetime(2026, 12, 24, 12, 35, tzinfo=pi.NY), True, barras={}, prev={})
+    assert "cierra dia_completo SPY" in hechos and not any("CLS" in o[3] for o in cli.ordenes)
+    assert pi.abiertas() == {}
