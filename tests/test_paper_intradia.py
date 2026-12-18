@@ -2,8 +2,16 @@ from datetime import datetime
 from types import SimpleNamespace
 
 import pandas as pd
+import pytest
 
 from herramientas import paper_intradia as pi
+
+
+@pytest.fixture(autouse=True)
+def con_cls(request, monkeypatch):
+    """Las pruebas de la red al cierre (CLS) siguen valiendo si un día se reactiva; las de sin CLS lo apagan."""
+    if "sin_cls" not in request.node.name:
+        monkeypatch.setattr(pi, "USAR_CLS", True)
 
 
 class Falso:
@@ -181,3 +189,19 @@ def test_orden_rechazada_no_tumba_la_corrida(tmp_path, monkeypatch):
     assert len(cli.ordenes) == n
     assert all(o["estrategia"] != "rebote_15m" for o in pi.leer())  # sin operación fantasma
     assert (tmp_path / "d.jsonl").exists()  # la corrida guardó su estado
+
+
+def test_sin_cls_cierra_con_orden_normal_a_las_1535(tmp_path, monkeypatch):
+    """Lo que pasó del 14 al 18-dic: la orden al cierre caducaba y la posición quedaba de noche."""
+    monkeypatch.setattr(pi, "DIARIO", tmp_path / "d.jsonl")
+    monkeypatch.setattr(pi, "RESUMEN", tmp_path / "r.md")
+    cli = Falso()
+    pi.paso(cli, datetime(2026, 12, 10, 10, 5, tzinfo=pi.NY), True, barras={"SPY": barras([700.0, 700.5])}, prev={"SPY": 699.0})
+    assert len(cli.ordenes) == 1 and "DAY" in cli.ordenes[0][3]  # solo la compra: ninguna CLS
+    assert not pi.paso(cli, datetime(2026, 12, 10, 15, 5, tzinfo=pi.NY), True, barras={}, prev={})
+    hechos = pi.paso(cli, datetime(2026, 12, 10, 15, 35, tzinfo=pi.NY), True,
+                     barras={"SPY": barras([700.0, 696.0])}, prev={"SPY": 699.0})
+    assert hechos == ["cierra dia_completo SPY"] and "DAY" in cli.ordenes[-1][3]  # y no abre nada nuevo
+    op = pi.leer()[0]
+    assert not pi.tardia(op) and pi.abiertas() == {}
+    assert not any("CLS" in o[3] for o in cli.ordenes)

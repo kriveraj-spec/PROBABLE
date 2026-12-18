@@ -38,6 +38,11 @@ CIERRE_FORZADO = hora(15, 50)
 # partir de las 15:40, o que sigue abierta desde las 15:00, se cierra con una orden «al cierre» (MOC,
 # TimeInForce.CLS) para que no quede abierta de noche. Alpaca acepta esas órdenes hasta las 15:50.
 LIMITE_FIABLE = hora(15, 40)
+# En la cuenta PAPER de Alpaca las órdenes al cierre (CLS) caducan sin llenarse: el 14 y 15-dic «expired»; del 16 al
+# 18-dic la salida se reenvió después del cierre y se vendió al día siguiente. Por eso, sin CLS: toda posición de horas
+# se cierra con orden de mercado normal en la última corrida fiable (15:35), y no se abren nuevas desde las 15:30.
+USAR_CLS = False
+CIERRE_SEGURO = hora(15, 30)
 MUERTAS = {"canceled", "expired", "rejected"}  # órdenes que ya no se van a ejecutar
 DESDE_CIERRE = hora(15, 0)
 PAUSA = 120  # segundos entre revisiones en bucle
@@ -142,7 +147,12 @@ def cierre_previo(simbolos: list[str], hoy) -> dict[str, float]:
 
 def _al_cierre(vence: datetime, ahora: datetime) -> bool:
     """¿Conviene dejar ya una orden al cierre? Solo antes de las 15:50 (luego Alpaca la rechaza)."""
-    return ahora.time() < CIERRE_FORZADO and (vence.time() >= LIMITE_FIABLE or ahora.time() >= DESDE_CIERRE)
+    return USAR_CLS and ahora.time() < CIERRE_FORZADO and (vence.time() >= LIMITE_FIABLE or ahora.time() >= DESDE_CIERRE)
+
+
+def _limite() -> hora:
+    """Desde esta hora se cierra todo con orden normal y no se abre nada (sin CLS, la de las 15:35 es la última)."""
+    return CIERRE_FORZADO if USAR_CLS else CIERRE_SEGURO
 
 
 def _ejecutada(cli, orden_id: str, enviar: bool, intentos: int = 10) -> bool:
@@ -264,7 +274,7 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
             # Ya no se puede cancelar la red (o no hubo corrida a tiempo): la salida es la red.
             red_es_salida(o, "red" if ahora >= vence + TOLERANCIA_SALIDA else "al_cierre")
             hechos.append(f"sale con la red al cierre {o['estrategia']} {o['simbolo']}")
-        elif ahora >= vence or ahora.time() >= CIERRE_FORZADO or o["fecha"] != hoy:
+        elif ahora >= vence or ahora.time() >= _limite() or o["fecha"] != hoy:
             if o.get("red_id"):
                 quitar = _quitar_red(cli, o["red_id"], enviar)
                 if quitar != "cancelada":  # ya se ejecutó o sigue retenida: esa es la salida
@@ -286,14 +296,14 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                     continue
                 o["salida_id"], o["salida_hora"], o["salida_tipo"] = sid, ahora.isoformat(), "al_cierre"
             hechos.append(f"cierra al cierre {o['estrategia']} {o['simbolo']}")
-        elif not o.get("red_id") and _ejecutada(cli, o["entrada_id"], enviar, intentos=1):
+        elif USAR_CLS and not o.get("red_id") and _ejecutada(cli, o["entrada_id"], enviar, intentos=1):
             red = mandar(o["simbolo"], "sell", o["cantidad"], o["estrategia"], al_cierre=True)
             if red is not None:
                 o["red_id"] = red
                 hechos.append(f"red al cierre {o['estrategia']} {o['simbolo']}")
     hechas = {o["estrategia"] for o in ops if o["fecha"] == hoy}
     pendientes = {n: e for n, e in ESTRATEGIAS.items() if n not in hechas and _h(e[2]) <= ahora.time() <= _h(e[3])}
-    if pendientes and ahora.time() < CIERRE_FORZADO:
+    if pendientes and ahora.time() < _limite():
         simbolos = sorted({e[0] for e in pendientes.values()})
         barras = barras if barras is not None else barras_hoy(simbolos, ahora)
         prev = prev if prev is not None else cierre_previo(simbolos, ahora.date())
@@ -313,7 +323,7 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
                         "entrada_hora": ahora.isoformat(), "vence": vence.isoformat(),
                         "entrada_id": eid, "precio_entrada": None, "precio_salida": None})
             hechos.append(f"abre {n} {s} {cantidad}")
-            if _ejecutada(cli, ops[-1]["entrada_id"], enviar):
+            if USAR_CLS and _ejecutada(cli, ops[-1]["entrada_id"], enviar):
                 o = ops[-1]
                 sid = mandar(s, "sell", cantidad, n, al_cierre=True)
                 if sid is None:  # rechazada: la próxima corrida pone la red o la salida
