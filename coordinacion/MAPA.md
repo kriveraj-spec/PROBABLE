@@ -74,6 +74,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `probable.lab8` · LAB-8: seguimiento de tendencia (time-series momentum) en muchos mercados líquidos, sin nicho fijo (investigacion/LAB8.md). Moskowitz, Ooi y Pedersen (2012); Hu…
 - MOD `probable.lab9` · LAB-9: aprendizaje automático con validación walk-forward estricta sobre el universo de 16 mercados de LAB-8 (investigacion/LAB9.md). Gu, Kelly y Xiu (2020) par…
 - MOD `probable.laboratorio` · Laboratorio de simulaciones: muchas estrategias simples sobre los mismos datos y costos. Reglas en investigacion/Laboratorio.md. Funciones puras: reciben barras…
+- MOD `probable.lineas` · «Hasta dónde toca» (LAB-73): figuras de gráfico con entrada, objetivo y stop, como se dibujan a mano. Cada figura da una operación con dirección, objetivo y sto…
 - MOD `probable.memoria_f1` · Diario causal de F1 a dos horas, solo para reproducir el diseño 2018–2021.
 - MOD `probable.memoria_lab` · Memoria local de investigación LAB-1. Solo aprende de operaciones cerradas de diseño.
 - MOD `probable.memoria_senales` · Memoria cronológica de propuestas simuladas. Los resultados en sombra también enseñan.
@@ -216,6 +217,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab70` · CMD `uv run python -m herramientas.lab70` · LAB-70: evolución de estrategias (protocolo en investigacion/LAB70.md). Población de 200 estrategias hechas de piezas de gráficos, impulso, reversión, calendari…
 - MOD `herramientas.lab71` · CMD `uv run python -m herramientas.lab71` · LAB-71: más eventos con fecha conocida (protocolo en investigacion/LAB71.md). H1 IEF baja los 5 días que terminan en subastas de notas cortas (2, 3, 5 y 7 años)…
 - MOD `herramientas.lab72` · CMD `uv run python -m herramientas.lab72` · LAB-72: gráficos a 1 minuto, operaciones de 1 a 15 minutos (protocolo en investigacion/LAB72.md).
+- MOD `herramientas.lab73` · CMD `uv run python -m herramientas.lab73` · LAB-73: «hasta dónde toca»: figuras de gráfico con objetivo y stop (protocolo en investigacion/LAB73.md).
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
 - MOD `herramientas.lab9` · CMD `uv run python -m herramientas.lab9` · LAB-9 (investigacion/LAB9.md): aprendizaje automático walk-forward en 16 mercados.
 - MOD `herramientas.laboratorio` · CMD `uv run python -m herramientas.laboratorio` · Laboratorio de simulaciones, tanda 1 (investigacion/Laboratorio.md).
@@ -335,3 +337,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-70` [cerebro] Evolución de estrategias: población de 200 combinaciones de 27 piezas (gráficos, impulso, puestos, reversión, calendario) y 5 filtros; compiten en mundos barajados de 2016–2021, se cruzan y mutan; decide el grupo de las 20 mejores; nota sobre «siempre comprado» · sin resultado · decisión seguir investigando · `investigacion/LAB70.md`
 - HIP `LAB-71` [direccion] Más eventos con fecha conocida: IEF antes de subastas de notas a 2/3/5/7 años, TLT los 3 últimos días del mes, SPY en semanas pares del ciclo de la Fed · sin resultado · decisión seguir investigando · `investigacion/LAB71.md`
 - HIP `LAB-72` [direccion] Gráficos a 1 minuto: 10 reglas clásicas × 1/5/15 min y modelo de gradiente con 17 rasgos de gráfico/volumen; entrada en la vela siguiente, netos de spread · sin resultado · decisión seguir investigando · `investigacion/LAB72.md`
+- HIP `LAB-73` [direccion] «Hasta dónde toca»: 7 figuras de gráfico (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop, contra placebo con el mismo objetivo y stop · sin resultado · decisión seguir investigando · `investigacion/LAB73.md`
