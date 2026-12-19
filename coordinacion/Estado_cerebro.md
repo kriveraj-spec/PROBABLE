@@ -464,3 +464,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Velas de 1 minuto SIP 2016–2024 de SPY, QQQ, IWM, NVDA, AAPL, MSFT, TSLA, AMD; 2022–2024 juzga, con frecuencia 1–15 minutos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB72.md`.
+
+### LAB-73: «Hasta dónde toca»: 7 figuras de gráfico (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop, contra placebo con el mismo objetivo y stop
+
+Usa Velas de 1 y 5 minutos SIP 2016–2024 de 8 activos líquidos y diarias de 79 activos; 2022–2024 juzga, con frecuencia 1 minuto a 20 días.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB73.md`.
