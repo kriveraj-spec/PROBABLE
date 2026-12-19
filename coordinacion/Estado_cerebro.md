@@ -446,3 +446,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2015–2024 de 79 activos; elige en 2016–2021; 2022–2024 se juzga, con frecuencia días a semanas.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB69.md`.
+
+### LAB-70: Evolución de estrategias: población de 200 combinaciones de 27 piezas (gráficos, impulso, puestos, reversión, calendario) y 5 filtros; compiten en mundos barajados de 2016–2021, se cruzan y mutan; decide el grupo de las 20 mejores; nota sobre «siempre comprado»
+
+Usa Barras diarias SIP 2015–2024 de 79 activos; 2016–2021 aprende; 2022–2024 se juzga (primera corrida), con frecuencia 1 día.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB70.md`.

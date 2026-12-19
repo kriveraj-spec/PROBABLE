@@ -13,7 +13,7 @@ on:
       lab:
         description: "Estudio a correr"
         type: choice
-        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, lab64b, lab65, lab66, lab67, lab67b, lab68, lab69, calendario]
+        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, lab64b, lab65, lab66, lab67, lab67b, lab68, lab69, lab70, calendario]
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       PYTHONIOENCODING: utf-8
-      LAB: ${{ inputs.lab || 'lab64b' }}
+      LAB: ${{ inputs.lab || 'lab70' }}
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
@@ -38,7 +38,7 @@ jobs:
         if: env.LAB == 'calendario'
         run: uv run --locked --no-sync python -m herramientas.verificar_fomc --proximas
       - name: Barras SIP 2016–2024
-        if: env.LAB != 'calendario' && env.LAB != 'lab65' && env.LAB != 'lab66' && env.LAB != 'lab69'
+        if: env.LAB != 'calendario' && env.LAB != 'lab65' && env.LAB != 'lab66' && env.LAB != 'lab69' && env.LAB != 'lab70'
         run: |
           uv run --locked --no-sync python -m herramientas.descargar_barras --feeds sip --simbolos \
             SPY QQQ IWM DIA XLE XLF XLK XLV TLT GLD CPER FCX SCCO NVDA AAPL MSFT
@@ -52,7 +52,7 @@ jobs:
         if: env.LAB == 'lab46'
         run: uv run --locked --no-sync python -m herramientas.verificar_macro || true
       - name: Estado previo del gimnasio (opciones lab64*, sigue aprendiendo)
-        if: startsWith(env.LAB, 'lab64') || env.LAB == 'lab65'
+        if: startsWith(env.LAB, 'lab64') || env.LAB == 'lab65' || env.LAB == 'lab70'
         run: |
           git fetch --depth 1 origin "laboratorio-${{ env.LAB }}" && git checkout FETCH_HEAD -- "calibraciones/${{ env.LAB }}_gimnasio.json" || echo "Primera corrida del gimnasio"
       - name: Estudio
