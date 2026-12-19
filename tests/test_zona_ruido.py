@@ -46,3 +46,11 @@ def test_ruido_puro_pierde_los_costos():
     sin, _ = zr.operar(m, 0.0)
     assert n > 0
     assert con.sum() < sin.sum()
+
+
+def test_retraso_cero_es_igual_a_lab67():
+    from herramientas import lab67b
+    m = zr.matrices(_velas(80, np.where(np.arange(80) % 2 == 0, 0.02, -0.02)))
+    s0 = lab67b.con_retraso(m, 0.0002, 0)
+    s, _ = zr.operar(m, 0.0002)
+    pd.testing.assert_series_equal(s0, s)
