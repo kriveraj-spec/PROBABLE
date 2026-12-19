@@ -769,6 +769,46 @@
     "ciclo de la Fed"
    ],
    "referencia": "L65"
+  },
+  {
+   "id": "LAB-72",
+   "que": "gráficos a 1 minuto: 10 reglas clásicas (ruptura, VWAP, impulso, RSI, Bollinger, EMA, volumen, envolvente, martillo) × 1/5/15 min y un modelo de gradiente con 17 rasgos, 8 activos líquidos",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo",
+    "ruido"
+   ],
+   "porque": "Antes de costos casi nada: las 30 reglas quedan entre −0,9 y +0,5 pb por operación en 2022–24; el costo de ida y vuelta es ~2,5–3 pb. El modelo que junta todo sí ve algo fuera de muestra (+1,2 pb brutos a 5 min, +1,1 a 15 min) pero no alcanza a pagar el costo (−1,7 pb netos). Nota: el costo de medio tick usa precios ajustados por splits y exagera el costo de NVDA/TSLA/AAPL en años viejos; no cambia la conclusión porque el bruto ya es ~0.",
+   "rasgos": [
+    "impulso 5 min",
+    "ruptura 30 min",
+    "VWAP",
+    "RSI",
+    "Bollinger",
+    "volumen relativo"
+   ],
+   "referencia": "L66"
+  },
+  {
+   "id": "LAB-73",
+   "que": "«hasta dónde toca»: 7 figuras (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop en 1 min, 5 min y diario, contra placebo con el mismo objetivo y stop",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo",
+    "ruido",
+    "regimen"
+   ],
+   "porque": "El objetivo se alcanza casi exactamente tantas veces como hace falta para empatar (p. ej. línea rota a 1 min: llega 39,4 % y necesita 40,6 %): el dibujo no sabe adónde va. A 1 y 5 min el bruto es ~0 y el costo lo vuelve −2 a −4 pb. En diario la línea de tendencia rota ganó +19 pb netos en 2022–24 (p 0,07; vs placebo p 0,05) pero perdía en 2016–21 (−2,6): depende de la época.",
+   "rasgos": [
+    "línea de tendencia",
+    "soporte/resistencia",
+    "canal",
+    "Fibonacci",
+    "doble suelo/techo",
+    "bandera",
+    "VWAP"
+   ],
+   "referencia": "L67"
   }
  ]
 }
