@@ -45,13 +45,16 @@ def resumen_ops(ops: pd.DataFrame, desde: str, hasta: str) -> dict:
             "perdida_media_pb": 1e4 * float(o.neto[o.neto <= 0].mean()), "sesiones_medias": float(dur.mean())}
 
 
-def main(carpeta: Path) -> None:
+def main(carpeta: Path, variantes: list | None = None, resultados: Path | None = None,
+         titulo: str = "LAB-66 · seguidor de tendencia con salida móvil") -> None:
+    variantes = variantes or tm.VARIANTES
+    resultados = resultados or RESULTADOS
     b = lab65.barras(carpeta)
     b = b.loc[pd.to_datetime(b.timestamp, utc=True) < pd.Timestamp(FIN, tz="UTC")]
     p = tm.paneles(b)
     print(f"{p['close'].shape[1]} activos, {len(p['close'])} sesiones", flush=True)
     filas, corridas = [], {}
-    for r in tm.VARIANTES:
+    for r in variantes:
         res = tm.cartera(p, r)
         corridas[r] = res
         d, v = tramo(res.diario, INICIO, CORTE), tramo(res.diario, CORTE, FIN)
@@ -69,7 +72,7 @@ def main(carpeta: Path) -> None:
     # Solo largos con la misma regla (descriptivo: ¿la parte corta resta?)
     solo_largos = tm.cartera(p, tm.Regla(elegida.canal, elegida.k, elegida.escalas, "largos")).diario
 
-    L = ["# LAB-66 · seguidor de tendencia con salida móvil (resultados)", "",
+    L = [f"# {titulo} (resultados)", "",
          (f"Datos: {p['close'].shape[1]} activos, barras diarias SIP; elige en 2016–2021, juzga en 2022–2024 (2025+ sellado). "
          f"Retornos diarios de la cartera con igual riesgo por posición, netos de costos. Placebo: {PLACEBOS} sorteos de "
          "entradas al azar con la misma tasa y la misma parte de largos por activo, y las mismas salidas."), "",
@@ -79,7 +82,7 @@ def main(carpeta: Path) -> None:
          f"- **H2** (gana al placebo): {pb(h2['media'])} pb/día, p {h2['p']:.3f} → {'pasa' if pasa2 else 'no pasa'}.",
          (f"- Sharpe 2022–24: seguidor {tm.sharpe(ver):.2f}, placebo {tm.sharpe(ref):.2f}, "
          f"comprar y mantener {tm.sharpe(tramo(cym, CORTE, FIN)):.2f}."), "",
-         "## Las 8 variantes", "", "| variante | Sharpe 16–21 | pb/día 16–21 | Sharpe 22–24 | pb/día 22–24 |", "|---|---|---|---|---|"]
+         f"## Las {len(variantes)} variantes", "", "| variante | Sharpe 16–21 | pb/día 16–21 | Sharpe 22–24 | pb/día 22–24 |", "|---|---|---|---|---|"]
     L += [f"| {r.nombre} | {s1:.2f} | {pb(m1)} | {s2:.2f} | {pb(m2)} |" for r, s1, m1, s2, m2 in filas]
     L += ["", "## Por año (elegida)", "", "| año | seguidor pb/día | placebo pb/día | comprar y mantener pb/día | solo largos pb/día |",
           "|---|---|---|---|---|"]
@@ -98,7 +101,7 @@ def main(carpeta: Path) -> None:
     L += ["", f"Correlación diaria con comprar y mantener (2022–24): {corr:+.2f}.", "",
           ("Lectura: si H1 pasa y H2 no, lo que gana es la forma de salir o la deriva, no la lectura de la tendencia. "
           "Si ninguna pasa, la tendencia de gráficos diaria tampoco deja ventaja tras costos en estos activos.")]
-    RESULTADOS.write_text("\n".join(L) + "\n", encoding="utf-8")
+    resultados.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L[:12]), flush=True)
 
 
