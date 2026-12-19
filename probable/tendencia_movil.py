@@ -30,14 +30,49 @@ class Regla:
     k: float  # ATR del stop móvil
     escalas: bool  # exige tendencia en 20, 60 y 120 sesiones
     lados: str = "ambos"  # ambos | largos
+    filtro: str = ""  # LAB-69: "", eficiencia, r2, calma o combinaciones con «+»
 
     @property
     def nombre(self) -> str:
         return f"canal {self.canal}, stop {self.k:g} ATR{', 3 escalas' if self.escalas else ''}" + (
-            ", solo largos" if self.lados == "largos" else "")
+            ", solo largos" if self.lados == "largos" else "") + (f", filtro {self.filtro}" if self.filtro else "")
 
 
 VARIANTES = [Regla(c, k, e) for c in (20, 55) for k in (2.0, 3.0) for e in (False, True)]
+# LAB-69: la misma ruptura, pero solo si la tendencia es «limpia» o el mercado está en calma
+UMBRAL_EFICIENCIA = 0.3  # Kaufman: desplazamiento neto / camino recorrido en el canal
+UMBRAL_R2 = 0.5  # ajuste del logaritmo del precio a una recta en 60 sesiones
+VENTANA_R2 = 60
+FILTROS = ("eficiencia", "r2", "calma", "eficiencia+calma")
+VARIANTES_69 = [Regla(c, 3.0, False, filtro=f) for c in (20, 55) for f in FILTROS]
+
+
+def filtros(c: pd.DataFrame, atr: pd.DataFrame, r: Regla) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Máscaras (deja largos, deja cortos) de los filtros de LAB-69, con lo sabido al cierre."""
+    arriba = pd.DataFrame(True, index=c.index, columns=c.columns)
+    abajo = arriba.copy()
+    for f in [x for x in r.filtro.split("+") if x]:
+        if f == "eficiencia":
+            neto = (c - c.shift(r.canal)).abs()
+            camino = c.diff().abs().rolling(r.canal, min_periods=r.canal).sum()
+            ok = (neto / camino.replace(0, np.nan)) >= UMBRAL_EFICIENCIA
+            arriba &= ok
+            abajo &= ok
+        elif f == "r2":
+            lc = np.log(c)
+            t = pd.DataFrame(np.arange(len(c), dtype=float)[:, None].repeat(c.shape[1], axis=1), index=c.index,
+                             columns=c.columns)
+            rho = lc.rolling(VENTANA_R2, min_periods=VENTANA_R2).corr(t)
+            arriba &= (rho**2 >= UMBRAL_R2) & (rho > 0)
+            abajo &= (rho**2 >= UMBRAL_R2) & (rho < 0)
+        elif f == "calma":
+            tr_largo = atr.rolling(100, min_periods=60).mean()
+            ok = atr <= tr_largo
+            arriba &= ok
+            abajo &= ok
+        else:
+            raise ValueError(f"filtro desconocido: {f}")
+    return arriba.fillna(False).astype(bool), abajo.fillna(False).astype(bool)
 
 
 def paneles(barras: pd.DataFrame) -> dict[str, pd.DataFrame]:
@@ -59,6 +94,10 @@ def senales(p: dict[str, pd.DataFrame], r: Regla) -> tuple[pd.DataFrame, pd.Data
         medias = [c.rolling(n, min_periods=n).mean() for n in (20, 60, 120)]
         arriba &= np.logical_and.reduce([c > m for m in medias])
         abajo &= np.logical_and.reduce([c < m for m in medias])
+    if r.filtro:
+        fa, fb = filtros(c, atr, r)
+        arriba &= fa
+        abajo &= fb
     s = arriba.astype(int) - abajo.astype(int)
     if r.lados == "largos":
         s = s.clip(lower=0)

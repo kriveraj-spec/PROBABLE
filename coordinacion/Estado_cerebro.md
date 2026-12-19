@@ -440,3 +440,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga, con frecuencia intradía (horas).
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB68.md`.
+
+### LAB-69: Ruptura de canal 20/55 con stop 3 ATR (LAB-66) filtrada por tendencia limpia (eficiencia de Kaufman ≥ 0,3; R² 60 sesiones ≥ 0,5) o calma (ATR20 ≤ promedio de 100); contra cero y contra placebo
+
+Usa Barras diarias SIP 2015–2024 de 79 activos; elige en 2016–2021; 2022–2024 se juzga, con frecuencia días a semanas.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB69.md`.

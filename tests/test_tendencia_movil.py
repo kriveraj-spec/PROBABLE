@@ -61,3 +61,28 @@ def test_tendencia_limpia_gana():
     res = tm.cartera(tm.paneles(_barras(c)), tm.VARIANTES[0])
     assert res.diario.sum() > 0
     assert (res.ops.dir > 0).mean() > 0.7
+
+
+def test_filtros_limpia_vs_zigzag():
+    n = 300
+    rng = np.random.default_rng(5)
+    limpia = 100 * np.exp(np.linspace(0, 0.5, n) + rng.normal(0, 0.002, n))
+    zigzag = 100 * np.exp(np.linspace(0, 0.5, n) + 0.08 * np.sin(np.arange(n)) + rng.normal(0, 0.002, n))
+    p = tm.paneles(_barras({"LIM": limpia, "ZIG": zigzag}))
+    for f in ("eficiencia", "r2"):
+        s, _ = tm.senales(p, tm.Regla(20, 3.0, False, filtro=f))
+        assert (s["LIM"] > 0).sum() > (s["ZIG"] > 0).sum()
+        assert (s < 0).sum().sum() == 0
+    base, _ = tm.senales(p, tm.Regla(20, 3.0, False))
+    calma, _ = tm.senales(p, tm.Regla(20, 3.0, False, filtro="eficiencia+calma"))
+    assert ((calma != 0) <= (base != 0)).all().all()  # un filtro solo quita señales
+
+
+def test_filtros_sin_mirar_el_futuro():
+    rng = np.random.default_rng(6)
+    c = {a: 100 * np.exp(np.cumsum(rng.normal(0, 0.01, 400))) for a in ("AAA", "BBB")}
+    r = tm.Regla(20, 3.0, False, filtro="r2+calma")
+    s1, _ = tm.senales(tm.paneles(_barras(c)), r)
+    c2 = {a: np.r_[v[:300], v[300:] * 1.4] for a, v in c.items()}
+    s2, _ = tm.senales(tm.paneles(_barras(c2)), r)
+    pd.testing.assert_frame_equal(s1.iloc[:300], s2.iloc[:300])
