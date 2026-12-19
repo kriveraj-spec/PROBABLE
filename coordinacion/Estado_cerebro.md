@@ -428,3 +428,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2015–2024 de 78 activos; elige en 2016–2021; 2022–2024 se juzga, con frecuencia días a semanas.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB66.md`.
+
+### LAB-67: Impulso intradía con zona de ruido (Zarattini, Aziz y Barbon 2024): ruptura de la zona por hora del día (14 sesiones), stop con borde o VWAP, cierre a las 16:00; parámetros del artículo
+
+Usa Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga, con frecuencia intradía (horas).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB67.md`.
