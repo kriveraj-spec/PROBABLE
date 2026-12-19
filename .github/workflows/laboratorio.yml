@@ -13,7 +13,7 @@ on:
       lab:
         description: "Estudio a correr"
         type: choice
-        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, lab64b, lab65, calendario]
+        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, lab64b, lab65, lab66, calendario]
 
 permissions:
   contents: write
@@ -38,7 +38,7 @@ jobs:
         if: env.LAB == 'calendario'
         run: uv run --locked --no-sync python -m herramientas.verificar_fomc --proximas
       - name: Barras SIP 2016–2024
-        if: env.LAB != 'calendario' && env.LAB != 'lab65'
+        if: env.LAB != 'calendario' && env.LAB != 'lab65' && env.LAB != 'lab66'
         run: |
           uv run --locked --no-sync python -m herramientas.descargar_barras --feeds sip --simbolos \
             SPY QQQ IWM DIA XLE XLF XLK XLV TLT GLD CPER FCX SCCO NVDA AAPL MSFT

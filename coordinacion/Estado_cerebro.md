@@ -422,3 +422,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 de 78 activos; gimnasio solo 2016–2021; 2022–2024 se juzga, con frecuencia 1 a 20 días.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB65.md`.
+
+### LAB-66: Seguidor de tendencia con salida móvil (ruptura de canal 20/55 + stop candelabro 2/3 ATR, opción 3 escalas) en 78 activos diarios; contra cero y contra placebo con entradas al azar y mismas salidas
+
+Usa Barras diarias SIP 2015–2024 de 78 activos; elige en 2016–2021; 2022–2024 se juzga, con frecuencia días a semanas.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB66.md`.
