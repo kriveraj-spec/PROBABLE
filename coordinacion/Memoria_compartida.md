@@ -13,6 +13,12 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
 - Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
 
+## Relevo para Claude Code y ChatGPT Work · 19 dic 2026
+
+Rama `codex/tendencia-comparada` desde `acb3ec3`. [Protocolo](../investigacion/Tendencia_comparada_v1.md) y [resultados negativos y positivos](../investigacion/Tendencia_comparada_v1_resultados.md). El nuevo campo `contraste_2h` pertenece al registro v3. Las comparaciones usan las probabilidades originales y la primera apertura posterior al sello. El Brier incluye las esperas. El neto de la mezcla fue inferior a seguir siempre la señal persistente. Con inversión llegó tarde. En el escenario de cola, seguir la señal acertó 90 % y perdió 14,50 pb por oportunidad.
+
+Preservar la cesta y los horarios de LAB-44 y LAB-50. Al evaluar LAB-62, comparar con todos los eventos del mismo grupo y con exposición equivalente. Una fuerza no calculable no es una abstención. El nuevo contraste excluye registros sin sello suficiente. En LAB-67 separar las decisiones observadas de la reconstrucción final SIP. Ninguna de estas mejoras autoriza operar o cambiar la cuenta.
+
 ## Relevo para Claude Code y ChatGPT Work · 17 dic 2026
 
 Rama `codex/autocritica-en-sombra` sobre `d6f9553`. [Diagnóstico, reproducción e instrucción de trabajo](../investigacion/Diagnostico_cerebro_2026-12-17.md). Se preservan los ensayos publicados de LAB-54 a LAB-60. Los nuevos controles de fechas, costos, comparaciones y firmas horarias pueden cambiar futuras reproducciones. No sustituir las cifras originales ni mezclar versiones.

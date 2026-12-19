@@ -12,7 +12,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from herramientas import integral, intradia_vivo
+from herramientas import contraste_cerebro, integral, intradia_vivo
 from herramientas.autoaprendiz_vivo import (
     AUTORES,
     RASGOS_NOTICIAS,
@@ -254,16 +254,22 @@ def main() -> None:
         if nuevas and c.autocalibra:
             rangos = intradia_vivo.vigentes(_leer(intradia_vivo.DIARIO), ahora.to_pydatetime())
             revisar_nuevas(nuevas, x, previas, _leer(VOTOS), rangos, ahora)
+        if version == cb.VERSION3:
+            historia = contraste_cerebro.vencidas(mias, barras, ahora)
+            contraste_cerebro.agregar(nuevas, previas, x, historia, integral.cargar()["veto_noticias"])
         if registrar and nuevas:
             nuevas = anotar(nuevas, DECISIONES)
         previas.extend(nuevas)
         corte = _ahora()
         partes.append(informe(calificar(mias + nuevas, x, corte=corte), c, origen, corte))
+        if version == cb.VERSION3:
+            partes.insert(4, contraste_cerebro.informe(mias + nuevas, historia, corte))
         print(f"{version}: {len(nuevas)} decisiones {'guardadas' if registrar else 'propuestas'} "
               f"({sum(n['dir'] != 0 for n in nuevas)} apuestas)")
     try:  # pieza de eventos (LAB-62): víspera de la Fed y subastas del Tesoro con la fuerza que decide el cerebro
-        from herramientas import eventos_vivo
+        from herramientas import contraste_eventos, eventos_vivo
         partes.append(eventos_vivo.seccion(registrar))
+        partes.append(contraste_eventos.informe(_leer(eventos_vivo.DECISIONES), barras, _ahora()))
     except Exception as e:  # noqa: BLE001 - un fallo de la pieza de eventos no debe tumbar el informe del cerebro
         partes.append(f"## Eventos con ventaja (LAB-62)\n\nNo se pudo calcular: {type(e).__name__}.\n")
         print(f"::warning::pieza de eventos falló: {e}")
