@@ -737,6 +737,23 @@
    "porque": "Los filtros quitan rupturas falsas y suben un poco el Sharpe de 2016–2021 (0,33–0,63), pero la elegida (canal 55, eficiencia) en 2022–2024 queda en +0,00 pb/día (p 0,46) e igual que entrar al azar (p 0,66). Acierta 38 %; el filtro R² empeora (−0,05 pb/día). Que la tendencia se vea limpia en el gráfico no dice que vaya a seguir.",
    "rasgos": [],
    "referencia": "L63"
+  },
+  {
+   "id": "LAB-70",
+   "que": "evolución de 200 estrategias (27 piezas de gráficos, impulso, puestos, reversión, calendario y 5 filtros) en 1.814 generaciones y 15.884 combinaciones; decide el grupo de las 20 mejores",
+   "resultado": "no_pasa",
+   "causas": [
+    "deriva",
+    "ruido",
+    "regimen"
+   ],
+   "porque": "Ni dentro de los mundos de 2016–2021 aparece una combinación que gane a «siempre comprado»: la mejor queda en −2,6 pb/día por debajo y la curva no mejora tras la generación 10. La evolución converge a «casi siempre comprado, salir cuando la tendencia larga se rompe» (cruce 50/200, impulso de 250 sesiones, cambio de mes, solo largos): gana en años bajistas (2018 +0,3, 2022 +1,3 pb/día) y pierde en los demás. 2022–2024: −0,9 pb/día sobre «siempre comprado» (p 0,75), +1,0 neto (p 0,22).",
+   "rasgos": [
+    "cruce de medias 50/200",
+    "impulso 250 sesiones",
+    "cambio de mes"
+   ],
+   "referencia": "L64"
   }
  ]
 }
