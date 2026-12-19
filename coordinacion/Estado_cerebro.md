@@ -452,3 +452,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2015–2024 de 79 activos; 2016–2021 aprende; 2022–2024 se juzga (primera corrida), con frecuencia 1 día.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB70.md`.
+
+### LAB-71: Más eventos con fecha conocida: IEF antes de subastas de notas a 2/3/5/7 años, TLT los 3 últimos días del mes, SPY en semanas pares del ciclo de la Fed
+
+Usa Barras diarias SIP 2016–2024 (IEF, TLT, SPY) + fechas de subastas de fiscaldata; 2022–2024 juzga con Holm, 2016–2021 misma dirección, con frecuencia 1 día.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB71.md`.
