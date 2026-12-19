@@ -5,7 +5,8 @@ evidencias en vivo, sin mandar órdenes.
 En cada corrida de la sesión anota, la primera vez que la ve, cada decisión (entra/sale al cierre de una vela de
 :00 o :30) con la hora en que se vio. Tras el cierre califica cada día dos veces:
 - «ideal»: ejecutando en la apertura de la vela siguiente (como el laboratorio);
-- «real»: ejecutando en la primera vela que empieza después de haberla visto (con el retraso de los datos SIP).
+- «real»: ejecutando en la primera vela que empieza después de haberla visto (hoy se decide con velas IEX en tiempo
+  real; la historia y la nota «ideal» usan SIP).
 
   uv run python -m herramientas.tendencia_vivo"""
 
@@ -29,7 +30,7 @@ ACTIVOS = ("SPY", "QQQ", "XLK")
 ARCHIVO = RAIZ / "salidas" / "tendencia_vivo.jsonl"
 INFORME = RAIZ / "coordinacion" / "Tendencia.md"
 INICIO = "2026-12-21"  # primera sesión que cuenta (tras fusionar este código)
-RETRASO = timedelta(minutes=20)  # SIP gratis: lo último disponible
+RETRASO = timedelta(minutes=20)  # SIP gratis: lo último disponible (hoy se completa con IEX en tiempo real)
 
 
 def _leer() -> list[dict]:
@@ -52,8 +53,32 @@ def descargar(ahora: datetime) -> pd.DataFrame:
     pedido = StockBarsRequest(symbol_or_symbols=list(ACTIVOS), timeframe=TimeFrame(15, TimeFrameUnit.Minute),
                               start=fin - timedelta(days=40), end=fin, feed=DataFeed.SIP, adjustment=Adjustment.ALL)
     b = reintentar(lambda: cliente.get_stock_bars(pedido)).df.reset_index()
-    cerrada = pd.to_datetime(b.timestamp, utc=True) + timedelta(minutes=15) <= pd.Timestamp(fin)
-    return b.loc[cerrada]
+    b = b.loc[pd.to_datetime(b.timestamp, utc=True) + timedelta(minutes=15) <= pd.Timestamp(fin)]
+    # Hoy con IEX (gratis y en tiempo real): sin esto cada decisión se vería ~45 min tarde y, según LAB-67b, con
+    # 45 min de retraso la ventaja de SPY desaparece. La historia (zona de ruido) sigue saliendo de SIP.
+    hoy = pd.Timestamp(ahora).tz_convert(intradia.ZONA).normalize()
+    try:
+        iex = StockBarsRequest(symbol_or_symbols=list(ACTIVOS), timeframe=TimeFrame(15, TimeFrameUnit.Minute),
+                               start=hoy.tz_convert(UTC).to_pydatetime(), end=ahora, feed=DataFeed.IEX,
+                               adjustment=Adjustment.ALL)
+        h = reintentar(lambda: cliente.get_stock_bars(iex)).df.reset_index()
+        h = h.loc[pd.to_datetime(h.timestamp, utc=True) + timedelta(minutes=15) <= pd.Timestamp(ahora)]
+    except Exception as e:  # noqa: BLE001 — sin IEX se queda con SIP retrasado (la nota «real» lo refleja)
+        print(f"tendencia_vivo: IEX no disponible ({e})", flush=True)
+        return b
+    return combinar(b, h, hoy)
+
+
+def combinar(sip: pd.DataFrame, iex: pd.DataFrame, hoy: pd.Timestamp) -> pd.DataFrame:
+    """Días previos de SIP; el día de hoy de IEX si trae más velas que SIP."""
+    if iex.empty:
+        return sip
+    de_hoy = pd.to_datetime(sip.timestamp, utc=True) >= hoy.tz_convert(UTC)
+    partes = []
+    for a in ACTIVOS:
+        s, i = sip.loc[(sip.symbol == a) & de_hoy], iex.loc[iex.symbol == a]
+        partes.append(i if len(i) > len(s) else s)
+    return pd.concat([sip.loc[~de_hoy], *partes], ignore_index=True)
 
 
 def hora_vela(fecha, k: int) -> pd.Timestamp:
