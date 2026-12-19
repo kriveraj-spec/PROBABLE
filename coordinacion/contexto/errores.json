@@ -712,6 +712,19 @@
    "porque": "En SPY 2022–2024 gana +2,2 pb/día neto (p 0,042, Sharpe 0,81), pero en 2016–2021 SPY quedaba en −0,2 pb/día y la cartera de 16 activos pierde −3,1 pb/día (p 0,999). En bruto solo los índices amplios y tecnología (SPY, QQQ, XLK, NVDA) ganan; en acciones sueltas, sectores y mineras (FCX, SCCO −12 pb/día) los costos y los falsos rompimientos se comen todo. El impulso dentro del día vive en el índice, no en cualquier activo, y ni ahí es estable entre épocas.",
    "rasgos": [],
    "referencia": "L61"
+  },
+  {
+   "id": "LAB-68",
+   "que": "ruptura del rango de apertura (primera vela de 15 min, stop en su extremo, 10R o cierre) en QQQ y en activos «en juego» por volumen relativo",
+   "resultado": "no_pasa",
+   "causas": [
+    "costos",
+    "ruido",
+    "muestra_pequena"
+   ],
+   "porque": "QQQ +2,6 pb/día neto en 2022–2024 pero p 0,18 (y −2,1 pb/op en 2016–2021); «en juego» con RVOL ≥ 1,5: −0,6 pb/día (p 0,52). Con volumen muy alto (RVOL ≥ 2–3) sube a +6 a +13 pb/día pero con pocos días, p 0,10 y negativo en 2016–2021. Acierta 24–39 %: con 15 min el stop queda lejos y el 10R casi nunca llega. Igual que LAB-67, solo QQQ, NVDA y XLK ganan en bruto.",
+   "rasgos": [],
+   "referencia": "L62"
   }
  ]
 }
