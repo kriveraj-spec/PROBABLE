@@ -434,3 +434,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga, con frecuencia intradía (horas).
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB67.md`.
+
+### LAB-68: Ruptura del rango de apertura (primera vela de 15 min, stop en su extremo, objetivo 10R o cierre) en QQQ y en «acciones en juego» con volumen relativo ≥ 1,5
+
+Usa Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga, con frecuencia intradía (horas).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB68.md`.

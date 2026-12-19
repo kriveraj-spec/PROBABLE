@@ -699,6 +699,19 @@
    "porque": "En 2016–2021 las 8 variantes ganaban poco (Sharpe 0,18–0,61) y casi lo mismo que entrar al azar con las mismas salidas. La elegida (canal 55, stop 3 ATR, 3 escalas) en 2022–2024: −0,07 pb/día (p 0,72), por debajo del placebo (p 0,86), Sharpe −0,30 frente a 0,49 de comprar y mantener. Acierta 35 % de las operaciones; las ganadoras ya no compensan a las perdedoras en mercados que giran (2022). La forma de salir no crea ventaja por sí sola.",
    "rasgos": [],
    "referencia": "L60"
+  },
+  {
+   "id": "LAB-67",
+   "que": "impulso intradía con zona de ruido (Zarattini, Aziz y Barbon 2024): sale de la zona normal de esa hora → sigue, stop con VWAP, cierra a las 16:00; 16 activos de 15 min",
+   "resultado": "no_pasa",
+   "causas": [
+    "costos",
+    "sin_replica",
+    "falla_en_condicion"
+   ],
+   "porque": "En SPY 2022–2024 gana +2,2 pb/día neto (p 0,042, Sharpe 0,81), pero en 2016–2021 SPY quedaba en −0,2 pb/día y la cartera de 16 activos pierde −3,1 pb/día (p 0,999). En bruto solo los índices amplios y tecnología (SPY, QQQ, XLK, NVDA) ganan; en acciones sueltas, sectores y mineras (FCX, SCCO −12 pb/día) los costos y los falsos rompimientos se comen todo. El impulso dentro del día vive en el índice, no en cualquier activo, y ni ahí es estable entre épocas.",
+   "rasgos": [],
+   "referencia": "L61"
   }
  ]
 }
