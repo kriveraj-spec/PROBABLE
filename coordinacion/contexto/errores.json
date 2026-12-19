@@ -725,6 +725,18 @@
    "porque": "QQQ +2,6 pb/día neto en 2022–2024 pero p 0,18 (y −2,1 pb/op en 2016–2021); «en juego» con RVOL ≥ 1,5: −0,6 pb/día (p 0,52). Con volumen muy alto (RVOL ≥ 2–3) sube a +6 a +13 pb/día pero con pocos días, p 0,10 y negativo en 2016–2021. Acierta 24–39 %: con 15 min el stop queda lejos y el 10R casi nunca llega. Igual que LAB-67, solo QQQ, NVDA y XLK ganan en bruto.",
    "rasgos": [],
    "referencia": "L62"
+  },
+  {
+   "id": "LAB-69",
+   "que": "ruptura de canal con stop móvil (LAB-66) solo con tendencia limpia (eficiencia de Kaufman, R² a una recta) o en calma (ATR bajo lo normal), 79 activos diarios",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sin_replica"
+   ],
+   "porque": "Los filtros quitan rupturas falsas y suben un poco el Sharpe de 2016–2021 (0,33–0,63), pero la elegida (canal 55, eficiencia) en 2022–2024 queda en +0,00 pb/día (p 0,46) e igual que entrar al azar (p 0,66). Acierta 38 %; el filtro R² empeora (−0,05 pb/día). Que la tendencia se vea limpia en el gráfico no dice que vaya a seguir.",
+   "rasgos": [],
+   "referencia": "L63"
   }
  ]
 }
