@@ -458,3 +458,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (IEF, TLT, SPY) + fechas de subastas de fiscaldata; 2022–2024 juzga con Holm, 2016–2021 misma dirección, con frecuencia 1 día.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB71.md`.
+
+### LAB-72: Gráficos a 1 minuto: 10 reglas clásicas × 1/5/15 min y modelo de gradiente con 17 rasgos de gráfico/volumen; entrada en la vela siguiente, netos de spread
+
+Usa Velas de 1 minuto SIP 2016–2024 de SPY, QQQ, IWM, NVDA, AAPL, MSFT, TSLA, AMD; 2022–2024 juzga, con frecuencia 1–15 minutos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB72.md`.

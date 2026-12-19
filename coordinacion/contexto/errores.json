@@ -754,6 +754,21 @@
     "cambio de mes"
    ],
    "referencia": "L64"
+  },
+  {
+   "id": "LAB-71",
+   "que": "tres eventos con fecha conocida nuevos: IEF antes de subastas de notas a 2/3/5/7 años, TLT los 3 últimos días del mes, SPY en semanas pares del ciclo de la Fed",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Fin de mes en bonos casi pasa: TLT +13 pb/día sobre el resto en 2016–21 y +17 en 2022–24 (p 0,046; IEF +12, p 0,011), pero con Holm sobre 3 hacía falta p < 0,017. Subastas cortas: IEF −2,9 pb en la dirección esperada pero p 0,25. Ciclo de la Fed: en 2016–21 iba al revés (−6,3) y sin la víspera no queda nada (−0,07).",
+   "rasgos": [
+    "fin de mes",
+    "subastas cortas",
+    "ciclo de la Fed"
+   ],
+   "referencia": "L65"
   }
  ]
 }
