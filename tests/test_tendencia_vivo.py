@@ -46,3 +46,15 @@ def test_dia_a_medias_solo_usa_velas_cerradas():
     m["c"][hoy, 10:] = np.nan
     arriba, abajo = zr.bordes(m)
     assert all(k < 10 for k, _, _ in zr.eventos(m, hoy, arriba, abajo))
+
+
+def test_combinar_usa_iex_hoy_si_trae_mas():
+    b = _barras(3)
+    hoy = pd.Timestamp(pd.to_datetime(b.timestamp).max()).tz_convert("America/New_York").normalize()
+    de_hoy = pd.to_datetime(b.timestamp, utc=True) >= hoy.tz_convert("UTC")
+    sip = b.loc[~de_hoy | (pd.to_datetime(b.timestamp, utc=True) < hoy.tz_convert("UTC") + pd.Timedelta(hours=15))]
+    iex = b.loc[de_hoy].assign(close=lambda x: x.close * 1.001)
+    c = tv.combinar(sip, iex, hoy)
+    assert len(c) == len(b)
+    assert (c.loc[pd.to_datetime(c.timestamp, utc=True) >= hoy.tz_convert("UTC"), "close"].values
+            == iex.close.values).all()
