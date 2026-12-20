@@ -51,6 +51,20 @@
       "por_que": "−4,7 pb por día ≈ −1,4 pb por 2 h; no cubre el costo a 2 h: sirve como posición de varios días",
       "pb_posicion": 23.5,
       "posicion": "vender TLT al cierre 6 sesiones antes de la subasta y recomprar al cierre del día de la subasta (5 días × −4,7 pb, un solo costo)"
+    },
+    {
+      "id": "rebalanceo_fin_mes",
+      "lab": "LAB-74 H1",
+      "activos": [
+        "SPY",
+        "TLT"
+      ],
+      "signo": -1,
+      "pb_2h": 0.0,
+      "cuando": "las 5 sesiones finales de cada mes; dirección contraria a SPY − TLT del mes hasta 6 sesiones antes del fin",
+      "por_que": "Rebalanceo de fondos con pesos fijos (Harvey-Mazzoleni-Melone 2025). 2022–24 +83 pb/mes netos (p 0,014), 2016–21 +58 (p 0,053); no aplica a ventanas de 2 h (pb_2h 0): es posición de varios días. signo −1 = contra la diferencia del mes",
+      "pb_posicion": 83.2,
+      "posicion": "al cierre 6 sesiones antes del fin de mes: si SPY le ganó a TLT en el mes, largo TLT / corto SPY (igual dinero) hasta el cierre del último día; al revés si perdió"
     }
   ]
 }
