@@ -476,3 +476,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (SPY, TLT); calendario de fin de mes; 2022–2024 juzga, con frecuencia 5 días al mes.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB74.md`.
+
+### LAB-75: Flujos obligados: corto USO/UNG en el roll del S&P GSCI (días 5–9 de bolsa) y rebalanceo de fin de mes en 4 pares acciones−bonos; más cuenta simulada en US$ (12.000 con margen, 100 sin margen)
+
+Usa Barras diarias SIP 2016–2024 (SPY, TLT, IEF, QQQ, IWM, EFA, USO, UNG); 2022–2024 juzga, Holm sobre 3, con frecuencia 5 días al mes.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB75.md`.

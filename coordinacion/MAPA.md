@@ -220,6 +220,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab72` · CMD `uv run python -m herramientas.lab72` · LAB-72: gráficos a 1 minuto, operaciones de 1 a 15 minutos (protocolo en investigacion/LAB72.md).
 - MOD `herramientas.lab73` · CMD `uv run python -m herramientas.lab73` · LAB-73: «hasta dónde toca»: figuras de gráfico con objetivo y stop (protocolo en investigacion/LAB73.md).
 - MOD `herramientas.lab74` · CMD `uv run python -m herramientas.lab74` · LAB-74: rebalanceo de fin de mes de los fondos de pensiones (protocolo en investigacion/LAB74.md). Si en el mes las acciones le ganaron mucho a los bonos, los f…
+- MOD `herramientas.lab75` · CMD `uv run python -m herramientas.lab75` · LAB-75: más flujos obligados (protocolo en investigacion/LAB75.md). T1/T2: corto USO / UNG en el «roll» del S&P GSCI (del cierre del 4.º al del 9.º día de bolsa…
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
 - MOD `herramientas.lab9` · CMD `uv run python -m herramientas.lab9` · LAB-9 (investigacion/LAB9.md): aprendizaje automático walk-forward en 16 mercados.
 - MOD `herramientas.laboratorio` · CMD `uv run python -m herramientas.laboratorio` · Laboratorio de simulaciones, tanda 1 (investigacion/Laboratorio.md).
@@ -345,3 +346,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-72` [direccion] Gráficos a 1 minuto: 10 reglas clásicas × 1/5/15 min y modelo de gradiente con 17 rasgos de gráfico/volumen; entrada en la vela siguiente, netos de spread · sin resultado · decisión seguir investigando · `investigacion/LAB72.md`
 - HIP `LAB-73` [direccion] «Hasta dónde toca»: 7 figuras de gráfico (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop, contra placebo con el mismo objetivo y stop · sin resultado · decisión seguir investigando · `investigacion/LAB73.md`
 - HIP `LAB-74` [direccion] Rebalanceo de fin de mes: si en el mes SPY le ganó a TLT, en las 5 sesiones finales SPY rinde menos que TLT (y al revés) · sin resultado · decisión seguir investigando · `investigacion/LAB74.md`
+- HIP `LAB-75` [direccion] Flujos obligados: corto USO/UNG en el roll del S&P GSCI (días 5–9 de bolsa) y rebalanceo de fin de mes en 4 pares acciones−bonos; más cuenta simulada en US$ (12.000 con margen, 100 sin margen) · sin resultado · decisión seguir investigando · `investigacion/LAB75.md`
