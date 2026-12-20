@@ -8,12 +8,30 @@ from herramientas import labsub1 as ls
 def test_extrae_fechas_con_plazo_en_varios_formatos():
     texto = ("Security Announcement Auction Settlement\n"
              "10-Year Note 01/06/2022 01/12/2022 01/18/2022\n"
-             "30-Year Bond Thursday, January 13, 2022\n"
+             "30-Year Bond Jan 7, 2022 Thursday, January 13, 2022 Jan 18, 2022\n"
              "3-Year Note 01/05/2022 01/11/2022 01/18/2022\n"
-             "20-YEAR BOND Jan 19 Jan 25\n")
+             "20-YEAR BOND Jan 19 Jan 25 Jan 31\n")
     con, todas = ls.extraer(texto, date(2021, 11, 3))
-    assert {date(2022, 1, 12), date(2022, 1, 13), date(2022, 1, 25)} <= con
+    assert con == {date(2022, 1, 12), date(2022, 1, 13), date(2022, 1, 25)}  # solo la columna de subasta
+    assert date(2022, 1, 6) not in con and date(2022, 1, 18) not in con  # anuncio y liquidación no prueban
     assert date(2022, 1, 11) not in con and date(2022, 1, 11) in todas  # la de 3 años no cuenta como larga
+
+
+def test_sin_encabezado_y_dos_fechas_no_adivina():
+    con, _ = ls.extraer("10-Year Note 01/06/2022 01/12/2022\n30-Year 01/05/2022 01/13/2022 01/18/2022\n", date(2021, 11, 3))
+    assert con == {date(2022, 1, 13)}
+
+
+def test_se_queda_con_la_captura_mas_temprana_de_cada_contenido():
+    caps = [{"original": "a.pdf", "digest": "X", "timestamp": "20220110000000"},
+            {"original": "b.pdf", "digest": "X", "timestamp": "20220101000000"},
+            {"original": "c.pdf", "digest": "Y", "timestamp": "20220105000000"}]
+    out = ls.primeras_por_contenido(caps)
+    assert [(c["digest"], c["timestamp"]) for c in out] == [("X", "20220101000000"), ("Y", "20220105000000")]
+
+
+def test_una_sola_fecha_sin_encabezado_es_la_subasta():
+    assert ls.extraer("30-Year Bond Thursday, January 13, 2022", date(2021, 11, 3))[0] == {date(2022, 1, 13)}
 
 
 def test_fecha_sin_anio_cruza_de_anio():

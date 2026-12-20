@@ -5,8 +5,8 @@ Autor: Claude. Fecha: 2026-12-20. Motivo: la auditoría de Codex (`coordinacion/
 ## Fuente y prueba de fecha
 
 - Documentos: los PDF «Tentative Auction Schedule» del Tesoro. Se buscan con el índice CDX de la Wayback Machine (archive.org) por dirección (`TentativeAuctionSchedule` en home.treasury.gov y treasury.gov) y se descargan tal como se archivaron.
-- **Fecha en que se conocía** = la **primera captura** de la Wayback Machine de ese PDF. Es una prueba externa y conservadora: el documento pudo publicarse antes, nunca después. La fecha de modificación que declare el servidor del Tesoro se anota, pero no cuenta como prueba.
-- Una subasta (10, 20 o 30 años, notas y bonos, reaperturas incluidas; lista de fiscaldata como en LAB-50) es **conocida a T−5** si algún PDF capturado a más tardar a las 16:00 NY de la sesión T−5 tiene una línea con su plazo y su fecha. Si la fecha solo aparece suelta en el documento, sin el plazo en la misma línea, se cuenta aparte y no sirve como prueba.
+- **Fecha en que se conocía** = la **primera captura** de la Wayback Machine de ese PDF, la más temprana entre todas las direcciones donde aparezca el mismo contenido. Es una prueba externa y conservadora: el documento pudo publicarse antes, nunca después. La fecha de modificación que declare el servidor del Tesoro se anota, pero no cuenta como prueba.
+- Una subasta (10, 20 o 30 años, notas y bonos, reaperturas incluidas; lista de fiscaldata como en LAB-50) es **conocida a T−5** si algún PDF capturado a más tardar a las 16:00 NY de la sesión T−5 tiene una línea con su plazo y su fecha. Si la fecha solo aparece suelta en el documento, sin el plazo en la misma línea, se cuenta aparte y no sirve como prueba. En la fila solo vale la **columna de subasta** (no la de anuncio ni la de liquidación): se ubica por el encabezado; sin encabezado, con tres fechas se toma la del medio y con una sola, esa; cualquier otro caso no se adivina y no cuenta.
 
 ## Prueba
 

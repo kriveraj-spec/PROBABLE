@@ -103,14 +103,41 @@ def fechas_linea(linea: str, ref: date) -> list[date]:
     return [x for x in out if x is not None]
 
 
+COLUMNAS = (("auction", re.compile(r"\bauction", re.IGNORECASE)), ("anuncio", re.compile(r"\bannounce", re.IGNORECASE)),
+            ("liquida", re.compile(r"\b(?:settle|issue)", re.IGNORECASE)))
+
+
+def _encabezado(linea: str) -> list[str] | None:
+    """Orden de las columnas de fecha si la línea es un encabezado (anuncio/subasta/liquidación)."""
+    pos = [(m.start(), k) for k, rx in COLUMNAS if (m := rx.search(linea))]
+    return [k for _, k in sorted(pos)] if len(pos) >= 2 and any(k == "auction" for _, k in pos) else None
+
+
+def fecha_subasta(fechas: list[date], columnas: list[str] | None) -> date | None:
+    """La fecha de SUBASTA de una fila; None si no se puede saber sin adivinar (conservador)."""
+    if columnas and len(fechas) == len(columnas):
+        return fechas[columnas.index("auction")]
+    if len(fechas) == 3 and not columnas:  # formato estándar del Tesoro: anuncio, subasta, liquidación
+        return sorted(fechas)[1]
+    if len(fechas) == 1 and (not columnas or columnas == ["auction"]):
+        return fechas[0]
+    return None
+
+
 def extraer(texto: str, ref: date) -> tuple[set[date], set[date]]:
-    """(fechas en una línea con plazo de 10/20/30 años, todas las fechas del documento)."""
+    """(fechas de SUBASTA en filas con plazo de 10/20/30 años, todas las fechas del documento).
+
+    Solo cuenta la columna de subasta: una fecha de anuncio o liquidación en la misma fila no prueba nada."""
     con_plazo, todas = set(), set()
+    columnas = None
     for linea in texto.splitlines():
+        cab = _encabezado(linea)
+        if cab:
+            columnas = cab
         f = fechas_linea(linea, ref)
         todas.update(f)
-        if PLAZO.search(linea):
-            con_plazo.update(f)
+        if f and PLAZO.search(linea) and (d := fecha_subasta(f, columnas)) is not None:
+            con_plazo.add(d)
     return con_plazo, todas
 
 
@@ -120,8 +147,17 @@ def conocida(subasta: date, t5_cierre: datetime, docs: list[dict]) -> tuple[bool
     return (any(subasta in d["con_plazo"] for d in previos), any(subasta in d["todas"] for d in previos))
 
 
+def primeras_por_contenido(caps: list[dict]) -> list[dict]:
+    """Una entrada por contenido (digest) con su captura MÁS TEMPRANA entre todas las direcciones y prefijos."""
+    mejor: dict[str, dict] = {}
+    for c in caps:
+        if c["digest"] not in mejor or c["timestamp"] < mejor[c["digest"]]["timestamp"]:
+            mejor[c["digest"]] = c
+    return sorted(mejor.values(), key=lambda c: c["timestamp"])
+
+
 def recolectar() -> list[dict]:
-    docs, vistos = [], set()
+    todas = []
     for pref in PREFIJOS:
         try:
             caps = capturas(pref)
@@ -129,19 +165,18 @@ def recolectar() -> list[dict]:
             print(f"CDX {pref}: {e}", flush=True)
             continue
         print(f"CDX {pref}: {len(caps)} versiones", flush=True)
-        for c in caps:
-            if c["digest"] in vistos:
-                continue
-            vistos.add(c["digest"])
-            try:
-                txt = texto_pdf(_get(f"https://web.archive.org/web/{c['timestamp']}id_/{c['original']}"))
-            except Exception as e:  # noqa: BLE001 - un PDF roto no detiene el estudio; se registra
-                print(f"PDF {c['original']} {c['timestamp']}: {e}", flush=True)
-                continue
-            cap = datetime.strptime(c["timestamp"], "%Y%m%d%H%M%S").replace(tzinfo=UTC)
-            cp, td = extraer(txt, cap.date())
-            docs.append({**c, "capturado": cap, "con_plazo": cp, "todas": td})
-            time.sleep(1)
+        todas.extend(caps)
+    docs = []
+    for c in primeras_por_contenido(todas):
+        try:
+            txt = texto_pdf(_get(f"https://web.archive.org/web/{c['timestamp']}id_/{c['original']}"))
+        except Exception as e:  # noqa: BLE001 - un PDF roto no detiene el estudio; se registra
+            print(f"PDF {c['original']} {c['timestamp']}: {e}", flush=True)
+            continue
+        cap = datetime.strptime(c["timestamp"], "%Y%m%d%H%M%S").replace(tzinfo=UTC)
+        cp, td = extraer(txt, cap.date())
+        docs.append({**c, "capturado": cap, "con_plazo": cp, "todas": td})
+        time.sleep(1)
     return docs
 
 
