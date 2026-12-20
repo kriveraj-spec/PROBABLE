@@ -52,8 +52,8 @@ def test_corto_y_recompra_cerca_del_cierre_y_abiertas_en_negativo():
     cli = Falso()
     assert ps.paso(cli, datetime(2027, 2, 3, 14, 0, tzinfo=NY), True, planes, 95.0) == []  # antes de las 15:30
     h = ps.paso(cli, datetime(2027, 2, 3, 15, 35, tzinfo=NY), True, planes, 95.0)
-    assert h == ["vende en corto 31 TLT (subastas_previa)"]
-    assert ps.abiertas() == {"TLT": -31}
+    assert h == ["vende en corto 15 TLT (subastas_previa)"]
+    assert ps.abiertas() == {"TLT": -15}
     ps.paso(cli, datetime(2027, 2, 10, 15, 35, tzinfo=NY), True, planes, 95.0)
     assert ps.abiertas() == {}
     assert "+100.0 pb" in ps.informe(ps.leer())

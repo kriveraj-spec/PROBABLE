@@ -28,7 +28,10 @@ from herramientas.lab4 import RAIZ
 from herramientas.paper_fomc import ACTIVO_DESDE, sesiones
 
 NY = ZoneInfo("America/New_York")
-CAPITAL = 3_000.0
+# 20-dic-2026: bajado de 3.000 a 1.500 USD. La auditoría de Codex (Respuesta_Codex_01) halló que a T−5 solo
+# 33 de 350 subastas estaban anunciadas formalmente; exigiendo el aviso la ventaja baja a +36 pb (p 0,064) y se
+# vuelve negativa sin el 10 % mejor. Se mantiene chico hasta comprobar con los calendarios tentativos del Tesoro.
+CAPITAL = 1_500.0
 SIMBOLO = "TLT"
 DIARIO = RAIZ / "salidas" / "paper_subastas.jsonl"
 RESUMEN = RAIZ / "coordinacion" / "Paper_subastas.md"
