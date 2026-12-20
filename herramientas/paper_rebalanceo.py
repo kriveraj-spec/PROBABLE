@@ -1,10 +1,11 @@
 """Cuenta paper: rebalanceo de fin de mes (LAB-74 pasó, L68) con su placebo. Dinero simulado.
 
+`rebalanceo_pares` (LAB-75 T3 pasó): la misma regla en QQQ−TLT, IWM−TLT, EFA−TLT y SPY−IEF, US$ 1.500 por pata.
 `rebalanceo_fin_mes`: a las 15:30–16:00 NY de la sesión que está 6 antes del último día de bolsa del mes, mira
 SPY − TLT del mes (desde el cierre del mes anterior hasta el último precio) y toma la posición contraria con
 CAPITAL por pata: si las acciones iban ganando, compra TLT y vende SPY en corto; si iban perdiendo, al revés.
 Cierra todo a las 15:30 del último día del mes. `rebalanceo_placebo` aplica la misma regla 10 sesiones antes (mitad
-de mes): si gana lo mismo, el fin de mes no aporta nada. Mismas garantías que `cuenta_paper` (clave PK, PARAR_PAPER).
+de mes; `rebalanceo_pares_placebo` igual para los pares): si gana lo mismo, el fin de mes no aporta nada. Mismas garantías que `cuenta_paper` (clave PK, PARAR_PAPER).
 
 Uso: uv run python -m herramientas.paper_rebalanceo [--enviar]"""
 
@@ -32,6 +33,15 @@ RESUMEN = RAIZ / "coordinacion" / "Paper_rebalanceo.md"
 ACTIVO_DESDE = date(2026, 12, 21)
 CIERRE, CIERRE_FIN = hora(15, 30), hora(16, 0)
 DIAS, PLACEBO = 5, 10
+# (acciones, bonos, US$ por pata) por estrategia
+PARES = {"rebalanceo_fin_mes": [("SPY", "TLT", CAPITAL)],
+         "rebalanceo_pares": [("QQQ", "TLT", 1_500.0), ("IWM", "TLT", 1_500.0), ("EFA", "TLT", 1_500.0), ("SPY", "IEF", 1_500.0)]}
+SIMBOLOS = sorted({x for v in PARES.values() for a, b, _ in v for x in (a, b)})
+
+
+def libro(estrategia: str) -> str:
+    """Estrategia real a la que pertenece una ventana (la del placebo usa los mismos pares)."""
+    return {"rebalanceo_placebo": "rebalanceo_fin_mes", "rebalanceo_pares_placebo": "rebalanceo_pares"}.get(estrategia, estrategia)
 
 
 def plan(hoy: date) -> list[dict]:
@@ -39,9 +49,11 @@ def plan(hoy: date) -> list[dict]:
     ini = date(hoy.year, hoy.month, 1)
     fin = (pd.Timestamp(ini) + pd.offsets.MonthEnd(0)).date()
     s = sesiones(ini, fin)
-    out = [{"estrategia": "rebalanceo_fin_mes", "entrada": s[-DIAS - 1], "salida": s[-1]}]
-    if len(s) > DIAS + 1 + PLACEBO:
-        out.append({"estrategia": "rebalanceo_placebo", "entrada": s[-DIAS - 1 - PLACEBO], "salida": s[-1 - PLACEBO]})
+    out = []
+    for real, placebo in (("rebalanceo_fin_mes", "rebalanceo_placebo"), ("rebalanceo_pares", "rebalanceo_pares_placebo")):
+        out.append({"estrategia": real, "entrada": s[-DIAS - 1], "salida": s[-1]})
+        if len(s) > DIAS + 1 + PLACEBO:
+            out.append({"estrategia": placebo, "entrada": s[-DIAS - 1 - PLACEBO], "salida": s[-1 - PLACEBO]})
     return [p for p in out if p["entrada"] >= ACTIVO_DESDE]
 
 
@@ -63,9 +75,9 @@ def abiertas(ops: list[dict] | None = None) -> dict[str, float]:
     return total
 
 
-def direccion(mtd: float) -> dict[str, int]:
-    """+1 compra, −1 corto. Si SPY le ganó a TLT en el mes (mtd > 0): largo TLT, corto SPY."""
-    return {"TLT": 1, "SPY": -1} if mtd > 0 else {"TLT": -1, "SPY": 1}
+def direccion(mtd: float, acciones: str = "SPY", bonos: str = "TLT") -> dict[str, int]:
+    """+1 compra, −1 corto. Si las acciones le ganaron a los bonos en el mes (mtd > 0): largo bonos, corto acciones."""
+    return {bonos: 1, acciones: -1} if mtd > 0 else {bonos: -1, acciones: 1}
 
 
 def _orden(cli, simbolo: str, cantidad: float, compra: bool) -> str:
@@ -98,24 +110,25 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precios: dict[s
             continue
         if any(o["estrategia"] == p["estrategia"] and o["fecha"] == hoy.isoformat() for o in ops):
             continue
-        if not all(precios.get(s) and base.get(s) for s in ("SPY", "TLT")):
-            hecho.append("faltan precios: no entra")
-            continue
-        mtd = (precios["SPY"] / base["SPY"] - 1) - (precios["TLT"] / base["TLT"] - 1)
-        for s, lado in direccion(mtd).items():
-            q = int(CAPITAL // precios[s])  # enteras: el corto no admite fracciones
-            o = {"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "simbolo": s, "lado": lado, "cantidad": q,
-                 "mtd_pb": round(1e4 * mtd, 1), "senal_precio": precios[s], "entrada_hora": ny.isoformat(),
-                 "salida_prevista": p["salida"].isoformat()}
-            ops.append(o)
-            if enviar and q > 0:
-                try:
-                    o["entrada_id"] = _orden(cli, s, q, compra=lado > 0)
-                except Exception as e:  # noqa: BLE001 — Alpaca puede rechazar (p. ej. corto sin acciones prestables)
-                    o["error"] = str(e)[:200]
-                    hecho.append(f"orden rechazada {s}: {o['error']}")
-                guardar(ops)
-            hecho.append(f"{'compra' if lado > 0 else 'vende en corto'} {q} {s} ({p['estrategia']}, mes {1e4 * mtd:+.0f} pb)")
+        for a, b, cap in PARES[libro(p["estrategia"])]:
+            if not all(precios.get(x) and base.get(x) for x in (a, b)):
+                hecho.append(f"faltan precios de {a}/{b}: no entra")
+                continue
+            mtd = (precios[a] / base[a] - 1) - (precios[b] / base[b] - 1)
+            for s, lado in direccion(mtd, a, b).items():
+                q = int(cap // precios[s])  # enteras: el corto no admite fracciones
+                o = {"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "par": f"{a}−{b}", "simbolo": s, "lado": lado, "cantidad": q,
+                     "mtd_pb": round(1e4 * mtd, 1), "senal_precio": precios[s], "entrada_hora": ny.isoformat(),
+                     "salida_prevista": p["salida"].isoformat()}
+                ops.append(o)
+                if enviar and q > 0:
+                    try:
+                        o["entrada_id"] = _orden(cli, s, q, compra=lado > 0)
+                    except Exception as e:  # noqa: BLE001 — Alpaca puede rechazar (p. ej. corto sin acciones prestables)
+                        o["error"] = str(e)[:200]
+                        hecho.append(f"orden rechazada {s}: {o['error']}")
+                    guardar(ops)
+                hecho.append(f"{'compra' if lado > 0 else 'vende en corto'} {q} {s} ({p['estrategia']}, mes {1e4 * mtd:+.0f} pb)")
     for o in ops:
         for clave, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):
             if o.get(pid) and o.get(clave) is None:
@@ -142,7 +155,8 @@ def resultados(ops: list[dict]) -> pd.DataFrame:
 def informe(ops: list[dict]) -> str:
     r = resultados(ops)
     lineas = ["# Cuenta paper: rebalanceo de fin de mes (LAB-74)", "",
-              f"Generado por `herramientas/paper_rebalanceo.py`. Dinero simulado, desde {ACTIVO_DESDE}. US$ {CAPITAL:,.0f} por pata.", ""]
+              (f"Generado por `herramientas/paper_rebalanceo.py`. Dinero simulado, desde {ACTIVO_DESDE}. SPY−TLT US$ {CAPITAL:,.0f} por pata; "
+              "4 pares más (LAB-75) US$ 1.500 por pata."), ""]
     abiertas_ = [o for o in ops if o.get("entrada_id") and "salida_id" not in o]
     for o in abiertas_:
         lineas.append(f"- Abierta: {'largo' if o['lado'] > 0 else 'corto'} {o['cantidad']} {o['simbolo']} ({o['estrategia']}) "
@@ -180,10 +194,10 @@ def main(argv: list[str] | None = None) -> None:
     from alpaca.data.requests import StockBarsRequest, StockLatestTradeRequest
     from alpaca.data.timeframe import TimeFrame
     datos = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
-    ult = datos.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols=["SPY", "TLT"], feed="iex"))
-    precios = {s: float(ult[s].price) for s in ("SPY", "TLT")}
+    ult = datos.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols=SIMBOLOS, feed="iex"))
+    precios = {s: float(ult[s].price) for s in SIMBOLOS if s in ult}
     ini = date(ahora.year, ahora.month, 1)
-    b = datos.get_stock_bars(StockBarsRequest(symbol_or_symbols=["SPY", "TLT"], timeframe=TimeFrame.Day,
+    b = datos.get_stock_bars(StockBarsRequest(symbol_or_symbols=SIMBOLOS, timeframe=TimeFrame.Day,
                                               start=datetime.combine(ini - timedelta(days=10), hora(0), NY),
                                               end=datetime.combine(ini, hora(0), NY), feed=DataFeed.SIP,
                                               adjustment=Adjustment.ALL)).df.reset_index()

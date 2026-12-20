@@ -809,6 +809,22 @@
     "VWAP"
    ],
    "referencia": "L67"
+  },
+  {
+   "id": "LAB-75",
+   "que": "corto USO y UNG en el roll del S&P GSCI (cierre del 4.º al 9.º día de bolsa del mes)",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "ruido"
+   ],
+   "porque": "El «Goldman roll» ya no deja huella en los ETF: USO +30 pb en 2016–21 (p 0,34) y −136 pb en 2022–24; UNG pierde en los dos tramos (−76 y −207 pb). USO cambió su forma de renovar contratos en 2020 y el roll es público y anticipado; la volatilidad de petróleo y gas (cientos de pb en 5 días) tapa cualquier efecto. En cambio la parte T3 (rebalanceo de fin de mes en 4 pares acciones−bonos) sí pasó.",
+   "rasgos": [
+    "roll de futuros",
+    "USO",
+    "UNG"
+   ],
+   "referencia": "L69"
   }
  ]
 }

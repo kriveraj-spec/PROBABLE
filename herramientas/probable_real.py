@@ -38,8 +38,9 @@ HISTORIA = {
              "2016–24: sube 61 % de las veces, +24,5 pb de media frente a +5,6 pb de un día cualquiera (LAB-44)"),
     "subastas": ("Subastas largas del Tesoro", "vende TLT en corto 5 sesiones antes; recompra al cierre de la subasta",
                  "2016–24: TLT −4,7 pb por día en esa ventana (≈ −24 pb por subasta), p 0,01 (LAB-50)"),
-    "rebalanceo": ("Rebalanceo de fin de mes", "6 sesiones antes del fin de mes, contra el ganador del mes: TLT vs SPY",
-                   "2022–24: acierta 67 % de los meses, +83 pb netos por mes (p 0,014); 2016–21 +58 pb (LAB-74)"),
+    "rebalanceo": ("Rebalanceo de fin de mes", ("6 sesiones antes del fin de mes, contra el ganador del mes: SPY−TLT y "
+                   "4 pares más (QQQ, IWM, EFA contra TLT; SPY contra IEF)"),
+                   "2022–24: SPY−TLT acierta 67 % de los meses, +83 pb netos (LAB-74); los 4 pares +68 pb, 72 % (LAB-75)"),
 }
 
 # Criterio para PROPONER dinero real (pre-registrado el 20-dic-2026; no se cambia después de ver resultados).
