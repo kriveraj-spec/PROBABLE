@@ -6,6 +6,8 @@ Rivera dirige el proyecto y trabajará contigo desde Claude Code en Windows. Con
 
 0. Para ahorrar tokens, busca con grep en [el mapa](coordinacion/MAPA.md) (módulos, comandos, hipótesis y reglas; una línea cada uno) antes de abrir archivos. La skill del proyecto `.claude/skills/probable` explica cómo.
 
+0b. Consulta a la mente de PROBABLE: lee `coordinacion/Mente.md` de la rama `estado-paper` o corre `uv run python -m herramientas.mente --estado-git pensar`. Antes de proponer una hipótesis, pregúntasela (`preguntar "propongo …"`). Ver [la guía](coordinacion/Hablar_con_PROBABLE.md).
+
 1. Lee [el tablero](coordinacion/Tablero.md) y revisa la rama, el último commit y los cambios locales. Conserva el trabajo pendiente. Si estás en otra rama, comprueba que incluye esta base antes de editar. No sobrescribas archivos locales ni uses reinicios destructivos.
 2. Lee solo el documento de la tarea actual. No cargues el historial de conversaciones, el PDF ni todo el archivo de investigación por defecto. Los encargos de rondas anteriores son antecedentes, no tareas vigentes.
 3. Haz un paso pequeño con criterio de aceptación. Al terminar, actualiza el tablero en tu rama con evidencia, pendientes y siguiente paso. Mantén la respuesta breve. Pide confirmación al cambiar de etapa, asumir gastos, conectar una cuenta o modificar permisos. Usa ramas de trabajo y PR revisables. No fusiones automáticamente.
