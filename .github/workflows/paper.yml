@@ -81,6 +81,8 @@ jobs:
             uv run --locked --no-sync python -m herramientas.tendencia_vivo || echo "::warning::tendencia_vivo falló"
             # Fin de mes en bonos (LAB-71 H2 casi pasa, L65): vigilancia en vivo, solo cuenta. No manda órdenes.
             uv run --locked --no-sync python -m herramientas.fin_mes_vivo || echo "::warning::fin_mes_vivo falló"
+            # Rebalanceo de fin de mes (LAB-74 pasó, L68): anota la señal 6 sesiones antes del fin y la califica. Sin órdenes.
+            uv run --locked --no-sync python -m herramientas.rebalanceo_vivo || echo "::warning::rebalanceo_vivo falló"
             uv run --locked --no-sync python -m herramientas.liga_direccion || echo "::warning::liga_direccion falló"
             uv run --locked --no-sync python -m herramientas.cuenta_simulada || echo "::warning::cuenta_simulada falló"
             uv run --locked --no-sync python -m herramientas.cuenta_paper --enviar
@@ -120,10 +122,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl salidas/apuestas_autoaprendiz.jsonl salidas/autoaprendiz_estado.json salidas/cerebro_decisiones.jsonl salidas/cerebro_eventos.jsonl salidas/tendencia_vivo.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl salidas/apuestas_autoaprendiz.jsonl salidas/autoaprendiz_estado.json salidas/cerebro_decisiones.jsonl salidas/cerebro_eventos.jsonl salidas/tendencia_vivo.jsonl salidas/rebalanceo_vivo.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
              coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
-             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Paper_subastas.md coordinacion/Escenarios.md coordinacion/Autoaprendiz.md coordinacion/Cerebro.md coordinacion/Tendencia.md coordinacion/Fin_de_mes.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
+             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Paper_subastas.md coordinacion/Escenarios.md coordinacion/Autoaprendiz.md coordinacion/Cerebro.md coordinacion/Tendencia.md coordinacion/Fin_de_mes.md coordinacion/Rebalanceo.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
           cd "$RUNNER_TEMP/estado"
           git init -q -b estado-paper
           git add -A
