@@ -470,3 +470,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Velas de 1 y 5 minutos SIP 2016–2024 de 8 activos líquidos y diarias de 79 activos; 2022–2024 juzga, con frecuencia 1 minuto a 20 días.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB73.md`.
+
+### LAB-74: Rebalanceo de fin de mes: si en el mes SPY le ganó a TLT, en las 5 sesiones finales SPY rinde menos que TLT (y al revés)
+
+Usa Barras diarias SIP 2016–2024 (SPY, TLT); calendario de fin de mes; 2022–2024 juzga, con frecuencia 5 días al mes.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB74.md`.

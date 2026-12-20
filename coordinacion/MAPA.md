@@ -219,6 +219,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab71` · CMD `uv run python -m herramientas.lab71` · LAB-71: más eventos con fecha conocida (protocolo en investigacion/LAB71.md). H1 IEF baja los 5 días que terminan en subastas de notas cortas (2, 3, 5 y 7 años)…
 - MOD `herramientas.lab72` · CMD `uv run python -m herramientas.lab72` · LAB-72: gráficos a 1 minuto, operaciones de 1 a 15 minutos (protocolo en investigacion/LAB72.md).
 - MOD `herramientas.lab73` · CMD `uv run python -m herramientas.lab73` · LAB-73: «hasta dónde toca»: figuras de gráfico con objetivo y stop (protocolo en investigacion/LAB73.md).
+- MOD `herramientas.lab74` · CMD `uv run python -m herramientas.lab74` · LAB-74: rebalanceo de fin de mes de los fondos de pensiones (protocolo en investigacion/LAB74.md). Si en el mes las acciones le ganaron mucho a los bonos, los f…
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
 - MOD `herramientas.lab9` · CMD `uv run python -m herramientas.lab9` · LAB-9 (investigacion/LAB9.md): aprendizaje automático walk-forward en 16 mercados.
 - MOD `herramientas.laboratorio` · CMD `uv run python -m herramientas.laboratorio` · Laboratorio de simulaciones, tanda 1 (investigacion/Laboratorio.md).
@@ -339,3 +340,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-71` [direccion] Más eventos con fecha conocida: IEF antes de subastas de notas a 2/3/5/7 años, TLT los 3 últimos días del mes, SPY en semanas pares del ciclo de la Fed · sin resultado · decisión seguir investigando · `investigacion/LAB71.md`
 - HIP `LAB-72` [direccion] Gráficos a 1 minuto: 10 reglas clásicas × 1/5/15 min y modelo de gradiente con 17 rasgos de gráfico/volumen; entrada en la vela siguiente, netos de spread · sin resultado · decisión seguir investigando · `investigacion/LAB72.md`
 - HIP `LAB-73` [direccion] «Hasta dónde toca»: 7 figuras de gráfico (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop, contra placebo con el mismo objetivo y stop · sin resultado · decisión seguir investigando · `investigacion/LAB73.md`
+- HIP `LAB-74` [direccion] Rebalanceo de fin de mes: si en el mes SPY le ganó a TLT, en las 5 sesiones finales SPY rinde menos que TLT (y al revés) · sin resultado · decisión seguir investigando · `investigacion/LAB74.md`
