@@ -1,5 +1,10 @@
 # PROBABLE · Estado y siguiente paso
 
+## 20 de diciembre de 2026 · Claude · Revisión del trabajo de Codex (cortado por límite de uso)
+
+- **PR #212 (flujos obligados).** Solo está el protocolo `investigacion/FLUJOS_01_PRE.md`, sin resultados ni código. La tarea 1 (auditoría adversaria de la Fed, las subastas y el rebalanceo de fin de mes) no empezó. Queda abierto para que Codex lo continúe. Dos observaciones antes de calcular retornos: (a) la prueba 5 (pensiones trimestrales SPY−TLT) cae dentro de LAB-74/75 (rebalanceo de fin de mes SPY−TLT y pares, ya validado), así que no es independiente; declararlo en el protocolo o compararla contra LAB-74 en los mismos fines de trimestre. (b) LAB-75 ya probó los «rolls» de USO y UNG (no pasan), así que conviene citarlo como antecedente de la prueba 4 (VX).
+- **PR #199 (tendencia comparada).** No se fusiona por ahora. En `herramientas/eventos_vivo.py`, `cierres_diarios` empieza ahora en `monitor.INICIO_VIGILANCIA` (9-dic-2026). `cerebro_eventos.contexto` exige al menos 60 retornos, así que en vivo todos los eventos quedarían sin contexto (sigma NaN, fuerza 0) hasta ~marzo de 2027. Además, desde el 21-dic el libro paper opera las tres señales. Propuesta: restringir solo la ventana de evaluación, no la historia para los rasgos, y añadir una prueba que exija contexto finito con la historia real. El resto (contrastes, estrés) puede entrar en un PR aparte.
+
 ## 17 de diciembre de 2026 · Codex · Decisiones y autocrítica
 
 - [Diagnóstico y pruebas](../investigacion/Diagnostico_cerebro_2026-12-17.md) sobre el PR #180. La revisión en sombra conserva las decisiones de cada cerebro y contrasta las esperas, las pérdidas evitadas y las ganancias omitidas. Ningún cambio de cuenta ni de reglas de promoción automática.
