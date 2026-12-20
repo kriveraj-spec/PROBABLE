@@ -1,0 +1,42 @@
+from datetime import date
+
+import pandas as pd
+
+from herramientas import probable_real as prl
+
+
+def _d(filas):
+    d = pd.DataFrame(filas, columns=["libro", "estrategia", "clave", "usd", "tardia", "salida"])
+    d["placebo"] = d.estrategia.str.endswith("placebo")
+    return d
+
+
+def test_accion_entrar_mantener_salir_y_solo_base():
+    planes = [{"estrategia": "x", "entrada": date(2027, 1, 5), "salida": date(2027, 1, 8)},
+              {"estrategia": "x_placebo", "entrada": date(2027, 1, 2), "salida": date(2027, 1, 3)}]
+    assert prl._accion(planes, date(2027, 1, 4), False, "a", "b")[0] == "SOLO BASE"
+    assert prl._accion(planes, date(2027, 1, 5), False, "a", "b")[0] == "ENTRAR"
+    assert prl._accion(planes, date(2027, 1, 6), True, "a", "b")[0] == "MANTENER"
+    assert prl._accion(planes, date(2027, 1, 8), True, "a", "b")[0] == "SALIR"
+
+
+def test_caida_maxima():
+    assert prl.caida_maxima(pd.Series([10.0, -30.0, 5.0])) == 30.0
+    assert prl.caida_maxima(pd.Series([], dtype=float)) == 0.0
+
+
+def test_veredicto_pide_todo_lo_pre_registrado():
+    buenas = _d([("rebalanceo", "rebalanceo_fin_mes", f"k{i}", 40.0, False, f"2027-01-0{i}") for i in range(1, 6)]
+                + [("rebalanceo", "rebalanceo_placebo", "p", -5.0, False, "2027-01-01")])
+    assert prl.veredicto(buenas, date(2027, 2, 2), 100.0, 150.0)[0]
+    assert not prl.veredicto(buenas, date(2027, 1, 20), 100.0, 150.0)[0]  # aún sin 6 semanas
+    assert not prl.veredicto(buenas, date(2027, 2, 2), 100.0, 400.0)[0]   # peor que SPY mantenido
+    assert not prl.veredicto(buenas, date(2027, 2, 2), 100.0, None)[0]
+
+
+def test_informe_siempre_dice_que_tener_puesto():
+    acc = [("fomc", "SOLO BASE", "próxima", "h"), ("subastas", "SOLO BASE", "x", "h"),
+           ("rebalanceo", "ENTRAR", "hoy", "h")]
+    t = prl.informe(date(2026, 12, 23), acc, _d([]), (600.0, 606.0), [])
+    assert "Hoy: tener SPY por US$ 12,000" in t and "Rebalanceo de fin de mes → ENTRAR" in t
+    assert "ESPERAR" not in t

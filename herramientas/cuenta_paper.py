@@ -319,12 +319,15 @@ def main(argv: list[str] | None = None) -> None:
     cuenta = cli.get_account()
     # Posiciones de otros símbolos (si Rivera opera a mano en la cuenta paper) no se tocan.
     from herramientas import (
+        paper_base,  # la base de PROBABLE real (SPY siempre invertido)
         paper_fomc,  # la deriva previa a la Fed tampoco (LAB-44)
         paper_intradia,  # lo intradía aún abierto no es de los libros diarios
+        paper_rebalanceo,  # ni el par SPY–TLT de fin de mes (LAB-74, con signo)
         paper_subastas,  # ni el corto de TLT antes de las subastas (LAB-50, en negativo)
     )
     intradia = paper_intradia.abiertas()
-    for s, q in (*paper_fomc.abiertas().items(), *paper_subastas.abiertas().items()):
+    for s, q in (*paper_fomc.abiertas().items(), *paper_subastas.abiertas().items(),
+                 *paper_rebalanceo.abiertas().items(), *paper_base.abiertas().items()):
         intradia[s] = intradia.get(s, 0.0) + q
     actual = {p.symbol: fraccion(float(p.qty) - intradia.get(p.symbol, 0.0))
               for p in cli.get_all_positions() if p.symbol in PERMITIDOS}
