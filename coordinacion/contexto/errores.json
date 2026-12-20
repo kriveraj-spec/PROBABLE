@@ -825,6 +825,25 @@
     "UNG"
    ],
    "referencia": "L69"
+  },
+  {
+   "id": "LAB-76",
+   "que": "FLUJOS-01 (protocolo de Codex): continuación SPY al cierre con ETF apalancados activos, SPY−IWM el día del rebalanceo trimestral del S&P, IWM−SPY en la reconstitución de Russell, traspaso de futuros VX, reversión SPY−TLT a fin de trimestre, corto TLT antes del reembolso del Tesoro",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo",
+    "ruido"
+   ],
+   "porque": "Ninguna de las 6 pasa Holm. Al cierre los flujos de ETF apalancados, S&P y Russell son conocidos y ya están arbitrados: bruto entre −11 y +16 pb y el costo de las dos patas se lo come. VX gana en bruto (+83/+32 pb) pero el costo de 4 ejecuciones lo vuelve −25 en 2022–24. Fin de trimestre SPY−TLT entrando un día después que LAB-74 pierde (−34 pb): el rebalanceo mensual ya captura el efecto y el trimestral no suma. El reembolso del Tesoro no se pudo evaluar (fechas no leídas del archivo, cobertura 0 %).",
+   "rasgos": [
+    "ETF apalancados",
+    "rebalanceo S&P",
+    "Russell",
+    "VX",
+    "fin de trimestre",
+    "reembolso Tesoro"
+   ],
+   "referencia": "L70"
   }
  ]
 }
