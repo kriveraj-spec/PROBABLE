@@ -482,3 +482,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (SPY, TLT, IEF, QQQ, IWM, EFA, USO, UNG); 2022–2024 juzga, Holm sobre 3, con frecuencia 5 días al mes.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB75.md`.
+
+### LAB-76: FLUJOS-01 (protocolo de Codex): 6 flujos obligados — ETF apalancados, S&P trimestral, Russell de junio, traspaso VX, pensiones trimestrales, reembolso del Tesoro — y auditoría adversaria de las 3 señales que pasaron
+
+Usa Barras SIP 15 min y diarias 2016–2024, UPRO/SPXU sin ajustar, liquidaciones VX de Cboe, fechas de reembolso del Tesoro; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/FLUJOS_01_PRE.md`.
