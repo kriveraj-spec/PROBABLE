@@ -9,7 +9,7 @@ import pytest
 
 from herramientas import autoaprendiz_vivo as av
 from herramientas import cerebro_vivo as cv
-from herramientas import integral, lab59, lab60
+from herramientas import eventos_vivo, integral, lab59, lab60
 from probable import cerebro_integrado as cb
 from probable import errores
 from probable import revision_decision as rd
@@ -153,6 +153,8 @@ def test_ciclo_completo_sin_red_y_sin_duplicados(tmp_path, monkeypatch, con_jura
                       for d in dias for i in range(26)]
     b = b.loc[b.timestamp <= T]
     monkeypatch.setattr(cv.intradia_vivo, "descargar", lambda: b)
+    monkeypatch.setattr(eventos_vivo, "seccion", lambda *_: "Eventos de prueba")
+    monkeypatch.setattr(eventos_vivo, "DECISIONES", tmp_path / "eventos.jsonl")
     monkeypatch.setattr(av.calendario, "proximas", set)
     monkeypatch.setattr(cv, "_ahora", lambda: AHORA)
     monkeypatch.setattr(av, "_ahora", lambda: AHORA)
@@ -169,6 +171,11 @@ def test_ciclo_completo_sin_red_y_sin_duplicados(tmp_path, monkeypatch, con_jura
     assert all(v["revision"]["version"] == rd.VERSION for v in votos[1:])
     resumen = cv.RESUMEN.read_text(encoding="utf-8")
     assert "Revisión en sombra" in resumen
+    assert "Eventos de prueba" in resumen
+    if con_jurado:
+        assert "Tendencia comparada a dos horas" in resumen
+        assert votos[2]["contraste_2h"]["sesiones"] == 0
+        assert votos[2]["contraste_2h"]["dir"] == 0
     assert ("Jurado de rasgos" if con_jurado else "Pendiente de calibración") in resumen
     c, origen = cv.inicial(cb.VERSION2)
     x = panel()

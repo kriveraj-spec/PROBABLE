@@ -1,5 +1,11 @@
 # PROBABLE · Estado y siguiente paso
 
+## 19 de diciembre de 2026 · Codex · Tendencia y referencias
+
+- [Ensayo y diagnóstico](../investigacion/Tendencia_comparada_v1_resultados.md) sobre el PR #197. La nueva predicción compara los tres cerebros con una lectura conjunta de tendencia, media de 50 velas, sesión, VWAP, impulso diario y volumen. Conserva la probabilidad y el motivo si espera. No cambia los votos originales.
+- En 640 sesiones sintéticas el gráfico ayudó en persistencia, pero la combinación perdió 1,77 pb por oportunidad al invertirse el patrón. No se ajustó después. La comparación de eventos mantiene la referencia simple de LAB-62. Las señales observadas de LAB-67 se califican con el sentido archivado.
+- Pendiente medir cobertura y calibración en sesiones nuevas y diseñar otro ensayo para cambios de régimen. No usar los cuatro escenarios para elegir parámetros ni trasladar las señales de varios días al plazo de dos horas.
+
 ## 17 de diciembre de 2026 · Codex · Decisiones y autocrítica
 
 - [Diagnóstico y pruebas](../investigacion/Diagnostico_cerebro_2026-12-17.md) sobre el PR #180. La revisión en sombra conserva las decisiones de cada cerebro y contrasta las esperas, las pérdidas evitadas y las ganancias omitidas. Ningún cambio de cuenta ni de reglas de promoción automática.
