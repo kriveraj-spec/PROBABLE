@@ -65,6 +65,24 @@
       "por_que": "Rebalanceo de fondos con pesos fijos (Harvey-Mazzoleni-Melone 2025). 2022–24 +83 pb/mes netos (p 0,014), 2016–21 +58 (p 0,053); no aplica a ventanas de 2 h (pb_2h 0): es posición de varios días. signo −1 = contra la diferencia del mes",
       "pb_posicion": 83.2,
       "posicion": "al cierre 6 sesiones antes del fin de mes: si SPY le ganó a TLT en el mes, largo TLT / corto SPY (igual dinero) hasta el cierre del último día; al revés si perdió"
+    },
+    {
+      "id": "rebalanceo_pares",
+      "lab": "LAB-75 T3",
+      "activos": [
+        "QQQ",
+        "IWM",
+        "EFA",
+        "SPY",
+        "TLT",
+        "IEF"
+      ],
+      "signo": -1,
+      "pb_2h": 0.0,
+      "cuando": "las 5 sesiones finales de cada mes, misma regla que rebalanceo_fin_mes en QQQ−TLT, IWM−TLT, EFA−TLT y SPY−IEF",
+      "por_que": "Misma causa que LAB-74 (no es señal independiente). 2022–24 +67,9 pb/mes netos media de 4 pares (p 0,004, Holm sobre 3), 2016–21 +49,5 (p 0,03). EFA−TLT +100, IWM−TLT +96, QQQ−TLT +55, SPY−IEF +21",
+      "pb_posicion": 67.9,
+      "posicion": "igual que rebalanceo_fin_mes, US$ 1.500 por pata en cada par"
     }
   ]
 }
