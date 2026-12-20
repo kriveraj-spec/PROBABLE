@@ -4,7 +4,7 @@
 reunión de la Fed y vende a partir de las 13:30 del día del anuncio (antes del comunicado de las 14:00).
 `fomc_placebo` hace lo mismo una semana antes (5 sesiones), en días sin anuncio: si gana lo mismo, la deriva
 previa no aporta nada. Solo dinero simulado; mismas garantías que `cuenta_paper` (clave PK, PARAR_PAPER).
-Empieza el ACTIVO_DESDE, cuando termina la congelación del sistema en vivo.
+Empieza el ACTIVO_DESDE (21-dic-2026, adelantado a pedido de Rivera).
 
 Uso: uv run python -m herramientas.paper_fomc [--enviar]"""
 
@@ -30,7 +30,7 @@ CAPITAL = 6_000.0
 SIMBOLOS = ("SPY", "QQQ", "IWM", "DIA")
 DIARIO = RAIZ / "salidas" / "paper_fomc.jsonl"
 RESUMEN = RAIZ / "coordinacion" / "Paper_fomc.md"
-ACTIVO_DESDE = date(2027, 1, 15)  # fin de la congelación del vivo (4–6 semanas desde el 12-dic-2026)
+ACTIVO_DESDE = date(2026, 12, 21)  # Rivera 20-dic: «que ya funcione» → libro «PROBABLE real» con las 3 señales que pasaron
 ENTRADA, ENTRADA_FIN, SALIDA = hora(14, 0), hora(15, 30), hora(13, 30)
 PLACEBO_SESIONES = 5
 

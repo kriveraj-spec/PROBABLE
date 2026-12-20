@@ -5,7 +5,7 @@ una vez. `subastas_previa` vende TLT en corto (CAPITAL) al cierre de la sesión 
 10, 20 o 30 años ya anunciada y la recompra al cierre del día de la subasta (los 5 rendimientos que en 2016–2024
 dieron −4,7 pb por día frente a +4,7 pb). `subastas_placebo` hace lo mismo 10 sesiones antes, solo si esa ventana
 no toca otra subasta: si gana lo mismo, la subasta no aporta nada. Solo dinero simulado; mismas garantías que
-`cuenta_paper` (clave PK, PARAR_PAPER). Empieza el ACTIVO_DESDE, cuando termina la congelación del vivo.
+`cuenta_paper` (clave PK, PARAR_PAPER). Empieza el ACTIVO_DESDE (21-dic-2026).
 
 Uso: uv run python -m herramientas.paper_subastas [--enviar]"""
 

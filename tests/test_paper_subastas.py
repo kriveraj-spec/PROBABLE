@@ -59,10 +59,12 @@ def test_corto_y_recompra_cerca_del_cierre_y_abiertas_en_negativo():
     assert "+100.0 pb" in ps.informe(ps.leer())
 
 
-def test_nada_antes_del_fin_de_la_congelacion():
-    prox = [{"fecha": "2027-01-12", "visto_en": "2026-12-20T00:00:00+00:00"}]
-    assert ps.plan(prox, [d.date() for d in pd.bdate_range("2026-12-01", "2027-01-31")],
-                   datetime(2027, 1, 2, tzinfo=NY)) == []
+def test_nada_antes_del_inicio_del_libro():
+    prox = [{"fecha": "2026-12-24", "visto_en": "2026-12-01T00:00:00+00:00"},
+            {"fecha": "2027-01-12", "visto_en": "2026-12-20T00:00:00+00:00"}]
+    p = ps.plan(prox, [d.date() for d in pd.bdate_range("2026-12-01", "2027-01-31")], datetime(2027, 1, 2, tzinfo=NY))
+    assert all(x["entrada"] >= ps.ACTIVO_DESDE for x in p)  # la del 24-dic entraría el 17-dic, antes del inicio
+    assert {x["subasta"] for x in p if x["estrategia"] == "subastas_previa"} == {date(2027, 1, 12)}
 
 
 class FallaPrecio(Falso):
