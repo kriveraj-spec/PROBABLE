@@ -488,3 +488,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras SIP 15 min y diarias 2016–2024, UPRO/SPXU sin ajustar, liquidaciones VX de Cboe, fechas de reembolso del Tesoro; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/FLUJOS_01_PRE.md`.
+
+### LAB-77: Gráficos activo por activo: figura elegida por activo con 2016–21 (7 figuras de lineas), juzgada en 2022–24 contra placebo
+
+Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga, con frecuencia varias por mes.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB77.md`.
