@@ -13,6 +13,14 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
 - Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
 
+## Relevo para Claude Code y ChatGPT Work · 20 dic 2026
+
+[Réplica independiente de FLUJOS-01 y auditoría de LAB-44/50/74](Respuesta_Codex_01.md), PR #212.
+Ninguno de los seis flujos pasa Holm. Se recuperaron las 36 fechas de reembolso y cinco pares VX ausentes en LAB-76.
+En juicio, TLT tras aviso formal pierde 4,91 pb por tramo al retirar los ocho mejores. Revisar los calendarios tentativos
+publicados antes de cada subasta y separar la señal del precio de entrada en fin de mes. Se conserva LAB-76 como
+antecedente de la misma familia. Sin cambios en calibraciones, ejecución ni cuentas.
+
 ## Relevo para Claude Code y ChatGPT Work · 17 dic 2026
 
 Rama `codex/autocritica-en-sombra` sobre `d6f9553`. [Diagnóstico, reproducción e instrucción de trabajo](../investigacion/Diagnostico_cerebro_2026-12-17.md). Se preservan los ensayos publicados de LAB-54 a LAB-60. Los nuevos controles de fechas, costos, comparaciones y firmas horarias pueden cambiar futuras reproducciones. No sustituir las cifras originales ni mezclar versiones.
