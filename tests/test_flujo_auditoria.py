@@ -5,8 +5,9 @@ import pandas as pd
 import pytest
 
 from investigacion.flujos01.auditoria import fed, marcas, tramos
+from investigacion.flujos01.contrastes import lotes, trimestral
 from investigacion.flujos01.datos import INV, alinear, coste, horarios, leer, validar
-from investigacion.flujos01.eventos import actividad, cierre, par, reembolso, terceros
+from investigacion.flujos01.eventos import actividad, cierre, eventos, par, reembolso, terceros
 from investigacion.flujos01.inferencia import familia, holm, mensual
 
 
@@ -152,3 +153,50 @@ def test_holm_mantiene_seis_y_exige_diseno_y_cobertura():
     del casos[3]
     with pytest.raises(ValueError):
         familia(casos)
+
+
+def test_bruto_mismo_dia_salida_entrada_dos_convenciones():
+    idx = pd.bdate_range("2021-01-04", periods=13)
+    avisos = pd.DataFrame({"anuncio": idx[[0, 5]]}, index=idx[[6, 11]])
+    c = pd.Series(100.0, index=idx)
+    c.iloc[6] = 110.0
+    lab76 = lotes(c, avisos.index)
+    unido = tramos(c, marcas(idx, avisos), "TLT")
+    assert len(lab76) == 2 and len(unido) == 1
+    assert lab76.bruto.sum() < 0 and unido.bruto.iloc[0] == 0
+    assert lab76.coste.sum() == pytest.approx(5.64)
+
+
+def test_trimestre_contra_mes_con_misma_ejecucion(h):
+    precios = pd.DataFrame({"close": 100.0, "open": 100.0}, index=h.index)
+    d = {"SPY": precios.copy(), "TLT": precios}
+    d["SPY"].loc["2022-02-28", "close"] = 120.0
+    t = h.loc[:"2022-03"].index
+    d["SPY"].loc[t[-7], "close"] = 110.0
+    d["SPY"].loc[t[-1], "close"] = 105.0
+    r = trimestral(d, par(d, trimestre=True, anticipo=1))
+    # Marzo invierte el lado. En junio sólo la trimestral conserva como base
+    # el cierre de marzo, por lo que abre y paga aun cuando el precio no varía.
+    coste_junio = 5.18 + 100 * 7 / 365
+    assert r["trimestre_menos_mes"]["juicio"]["neto"] == pytest.approx((-1000 - coste_junio) / 12)
+    assert r["coinciden_juicio"] == 10
+
+
+def test_familia_completa_desde_relojes_sinteticos(h):
+    x = pd.DataFrame(
+        {
+            "close": 100.0,
+            "open": 100.0,
+            "c1515": 101.0,
+            "o1530": 100.0,
+            "completa": h.market_close.dt.hour == 16,
+        },
+        index=h.index,
+    )
+    e = pd.DataFrame({"close_raw": 100.0, "volume": np.arange(len(x)) + 1}, index=h.index)
+    sin_vx = pd.DataFrame(index=pd.DatetimeIndex([]), columns=["bruto", "coste"], dtype=float)
+    casos = eventos({"SPY": x, "IWM": x, "TLT": x}, {"UPRO": e, "SPXU": e}, sin_vx)
+    r = familia(casos)
+    assert [r[k]["juicio"]["n"] for k in casos] == [747, 12, 3, 0, 12, 12]
+    assert r[4]["p"] == 1 and not r[4]["cobertura"]
+    assert not any(v["pasa"] for v in r.values())

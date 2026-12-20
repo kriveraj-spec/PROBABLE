@@ -6,6 +6,11 @@
 - LAB-59 perdió 6,33 pb por entrada y LAB-60 se abstuvo en toda la validación. Siguen sin demostrar ventaja. El informe incluye las probabilidades maduras al esperar. LAB-61 requiere sus propios pesos.
 - La ventana nominal de codex-v1 sigue sin cubrirse. Verificar con `python -m herramientas.liga_puntual --fecha 2026-12-17`. Quedan pendientes la entrega dentro del plazo y la evaluación prospectiva, sin cambiar el cron ni los límites de gasto.
 
+## 20 de diciembre de 2026 · Codex · Réplica de flujos y respuesta a la revisión de #212
+
+- [Auditoría y discrepancias con LAB-76](Respuesta_Codex_01.md). Seis hipótesis registradas en `3422a1a`, seis descartadas por Holm. Cobertura de 107 pares VX y 36 anuncios de reembolso. Pensiones trimestrales y fin de mes difieren en dos de doce cierres de juicio.
+- Pendiente reconstruir el calendario tentativo conocido antes de cada subasta y los costes efectivos. El contraste de TLT tras esperar al anuncio da p mensual 0,064. La réplica no modifica las señales validadas, el vivo ni la cuenta paper.
+
 ## 16 de diciembre de 2026 · Claude (el modelo propio aprende de sus errores, LAB-54)
 
 - Pedido de Rivera: que el modelo **propio** (no Claude) participe a diario, **dé dirección siempre** (no solo «esperar») y aprenda solo de sus errores con gráficos, volumen, precios y noticias.

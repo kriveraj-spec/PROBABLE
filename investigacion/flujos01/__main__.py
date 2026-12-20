@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from .auditoria import diferencial, estadisticas, marcas, pruebas_fed, pruebas_mes, pruebas_subastas
+from .contrastes import reconciliar
 from .datos import INDICES, INV, LOCAL, MEDIO, cotizaciones, externo, horarios, sip
 from .eventos import eventos, reembolso
 from .inferencia import familia
@@ -93,6 +94,7 @@ def correr(carpeta):
     return serializar(
         {
             "familia": resultados,
+            "contrastes": reconciliar(b, avisos.index, casos),
             "fed": fed,
             "subastas": sub,
             "mes": mes,
@@ -106,10 +108,40 @@ def correr(carpeta):
     )
 
 
+def tabla(r):
+    """Tabla compartible, sin precios, cotizaciones individuales ni órdenes."""
+    filas = []
+
+    def agregar(grupo, nombre, prueba):
+        for bloque in ("diseño", "juicio", "total"):
+            if bloque not in prueba:
+                continue
+            m = prueba[bloque]
+            fila = {"grupo": grupo, "variante": nombre, "bloque": bloque}
+            fila.update({k: v for k, v in m.items() if k not in ("anual", "sin_un_anio")})
+            if grupo == "familia" and bloque == "juicio":
+                fila.update({k: prueba[k] for k in ("p", "holm", "pasa")})
+            fila.update({f"anio_{a}": v for a, v in m["anual"].items()})
+            fila.update({f"sin_{a}": v for a, v in m["sin_un_anio"].items()})
+            filas.append(fila)
+
+    for grupo in ("familia", "fed", "subastas", "mes", "contrastes"):
+        for nombre, d in r[grupo].items():
+            if isinstance(d, dict):
+                agregar(grupo, nombre, d.get("tramos", d))
+    for nombre in ("mes", "trimestre_menos_mes"):
+        agregar("base_mensual", nombre, r["contrastes"]["base_mensual"][nombre])
+    agregar("reembolso", "IEF", r["reembolso_IEF"])
+    return pd.DataFrame(filas)
+
+
 if __name__ == "__main__":
     resultado = correr(Path(sys.argv[1]))
     LOCAL.mkdir(parents=True, exist_ok=True)
     destino = LOCAL / "resultados.json"
+    tabla(resultado).to_csv(
+        LOCAL / "flujo_resultados.csv", index=False, float_format="%.6f", lineterminator="\n"
+    )
     destino.write_text(
         json.dumps(resultado, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf8"
     )

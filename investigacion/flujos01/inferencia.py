@@ -48,6 +48,7 @@ def resumen(m):
         "doble": (neto - x.coste).mean(),
         "acierto": (neto > 0).mean() * 100,
         "sin_mejor": neto.sort_values().iloc[:-1].mean(),
+        "sin_decil_superior": neto.sort_values().iloc[: int(len(neto) * 0.90)].mean(),
         "peor": neto.min(),
         "anual": anual.mean().to_dict(),
         "sin_un_anio": {a: neto[neto.index.year != a].mean() for a in anual.groups},
