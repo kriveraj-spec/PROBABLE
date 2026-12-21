@@ -22,6 +22,7 @@ local, ver `herramientas/mente.py`) solo puede redactar con lo que esta mente le
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import math
@@ -219,43 +220,59 @@ def familias(s: Saber) -> dict[str, dict]:
     return out
 
 
+def sesiones(desde: date, hasta: date) -> list[date]:
+    """Sesiones reales del NYSE (mismo calendario que los libros paper); si falta la librería, lunes a viernes."""
+    try:
+        import pandas_market_calendars as mcal
+        return [d.date() for d in mcal.get_calendar("XNYS").schedule(desde.isoformat(), hasta.isoformat()).index]
+    except Exception:  # noqa: BLE001 - sin calendario, aproximación prudente
+        n = (hasta - desde).days
+        return [desde + timedelta(days=i) for i in range(n + 1) if (desde + timedelta(days=i)).weekday() < 5]
+
+
 def sesiones_sin_latido(s: Saber, ahora: datetime) -> tuple[int, str | None]:
-    """Días hábiles (lun–vie) desde el último latido de la cuenta paper hasta ayer. Aproximado: no descuenta
-    feriados de la bolsa."""
+    """Sesiones del NYSE desde el último latido de la cuenta paper hasta ayer, sin corrida."""
     if not s.latidos:
         return -1, None
     ultimo = max(date.fromisoformat(d) for d in s.latidos)
     hoy = ahora.astimezone(NY).date()
-    dia, n = ultimo + timedelta(days=1), 0
-    while dia < hoy:
-        n += dia.weekday() < 5
-        dia += timedelta(days=1)
-    return n, ultimo.isoformat()
+    if hoy - ultimo <= timedelta(days=1):
+        return 0, ultimo.isoformat()
+    return len(sesiones(ultimo + timedelta(days=1), hoy - timedelta(days=1))), ultimo.isoformat()
 
 
 def fin_de_mes_habil(d: date) -> date:
     siguiente = (d.replace(day=28) + timedelta(days=4)).replace(day=1)
-    x = siguiente - timedelta(days=1)
-    while x.weekday() >= 5:
-        x -= timedelta(days=1)
-    return x
+    return sesiones(d.replace(day=1), siguiente - timedelta(days=1))[-1]
 
 
 def proximos_eventos(s: Saber, hoy: date, dias: int = 14) -> list[tuple[date, str, str]]:
+    """Inicio de cada ventana con evidencia en los próximos `dias`, con sesiones reales del NYSE: víspera de la Fed
+    (sesión anterior al anuncio), subastas largas (5 sesiones antes) y rebalanceo de fin de mes (la señal se fija
+    6 sesiones antes del fin, igual que `herramientas.rebalanceo_vivo.dia_senal`)."""
     hasta = hoy + timedelta(days=dias)
-    out = [(d - timedelta(days=1), "víspera de la Fed (anuncio el " + d.isoformat() + ")", "LAB-44")
-           for d in s.fomc if hoy <= d - timedelta(days=1) <= hasta]
-    out += [(d - timedelta(days=7), "ventana de 5 sesiones antes de la subasta larga del " + d.isoformat(), "LAB-50")
-            for d in s.subastas if hoy <= d <= hasta + timedelta(days=7)]
-    fin = fin_de_mes_habil(hoy)
-    if fin < hoy:
-        fin = fin_de_mes_habil(fin + timedelta(days=5))
-    inicio, x = fin, 0
-    while x < 5:  # la señal se fija 6 sesiones antes del fin y la posición vive las 5 finales
-        inicio -= timedelta(days=1)
-        x += inicio.weekday() < 5
-    if inicio <= hasta:
-        out.append((inicio, f"rebalanceo de fin de mes (últimas 5 sesiones hasta el {fin.isoformat()})", "LAB-74"))
+    ses = sesiones(hoy - timedelta(days=10), hasta + timedelta(days=45))
+    out = []
+
+    def antes(d: date, n: int) -> date | None:
+        previas = [x for x in ses if x < d]
+        return previas[-n] if len(previas) >= n else None
+
+    for d in s.fomc:
+        v = antes(d, 1)
+        if v and hoy <= v <= hasta:
+            out.append((v, f"víspera de la Fed (anuncio el {d.isoformat()})", "LAB-44"))
+    for d in s.subastas:
+        v = antes(d, 5)
+        if v and hoy <= v <= hasta:
+            out.append((v, f"ventana de 5 sesiones antes de la subasta larga del {d.isoformat()}", "LAB-50"))
+    for mes in (hoy.replace(day=1), (hoy.replace(day=28) + timedelta(days=4)).replace(day=1)):
+        del_mes = [x for x in ses if (x.year, x.month) == (mes.year, mes.month)]
+        if len(del_mes) >= 6 and del_mes[-1].day >= 25:  # mes completo dentro de la ventana
+            senal, fin = del_mes[-6], del_mes[-1]
+            if hoy <= senal <= hasta:
+                out.append((senal, f"rebalanceo de fin de mes (señal al cierre; posición hasta el {fin.isoformat()})",
+                            "LAB-74"))
     return sorted(out)
 
 
@@ -563,11 +580,14 @@ def intencion(pregunta: str) -> str:
     return "buscar"
 
 
-def responder(s: Saber, pregunta: str, ahora: datetime) -> dict:
-    """Respuesta con evidencia citada. Nunca inventa: si no encuentra nada en su memoria, lo dice."""
+def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None = None,
+              calificaciones: list[dict] | None = None) -> dict:
+    """Respuesta con evidencia citada. Nunca inventa: si no encuentra nada en su memoria, lo dice.
+    Con `historial` y `calificaciones` aplica lo aprendido a sus propuestas (sin contar la pregunta como reflexión)."""
     tipo = intencion(pregunta)
     pens = pensar(s, ahora)
-    props = sorted(proponer(s, pens, ahora), key=lambda x: -x.prioridad)
+    props = seguir(proponer(s, pens, ahora), copy.deepcopy(historial or {}), calificaciones or [],
+                   ahora.astimezone(LIMA).strftime("%Y-%m-%d %H:%M"))
     yo = quien_soy(s)
     lineas: list[str] = []
     evidencia: list[str] = []

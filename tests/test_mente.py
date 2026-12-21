@@ -170,3 +170,20 @@ def test_cli_pensar_y_preguntar(tmp_path, monkeypatch, capsys):
     pid = next(iter(historial))
     cli.main(["--estado", str(raiz), "calificar", pid, "sirvio", "--de", "claude"])
     assert m.conocer(raiz).dialogo  # recuerda la conversación
+
+
+def test_calendario_nyse_como_los_libros():
+    # Navidad no es sesión: la señal de diciembre 2026 es el 23, igual que herramientas.rebalanceo_vivo.dia_senal.
+    ev = m.proximos_eventos(m.Saber(), date(2026, 12, 21))
+    assert (date(2026, 12, 23), "LAB-74") in [(d, b) for d, _, b in ev]
+
+
+def test_conversacion_usa_lo_aprendido(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    props = m.proponer(s, m.pensar(s, AHORA), AHORA)
+    historial: dict = {}
+    m.seguir(props, historial, [], "2026-12-21 10:00")
+    podar = next(p for p in props if p.tipo == "podar")
+    r = m.responder(s, "qué propones", AHORA, historial, [{"id": podar.id, "tipo": "podar", "nota": "descartada"}])
+    assert podar.titulo not in r["respuesta"]
+    assert historial[podar.id]["veces"] == 1  # preguntar no cuenta como reflexión

@@ -147,7 +147,8 @@ def main(argv: list[str] | None = None) -> None:
                         encoding="utf-8")
         print(f"Borrador escrito: {ruta.relative_to(RAIZ)}")
     elif a.que == "preguntar":
-        r = mente.responder(s, a.pregunta, ahora)
+        r = mente.responder(s, a.pregunta, ahora, mente._leer_json(estado / "salidas" / "mente_propuestas.json", {}),
+                            _jsonl(CALIFICACIONES))
         if a.voz:
             v = voz(r, s)
             r["voz"] = v or "(sin voz local disponible o la voz citó algo fuera de la evidencia; respuesta mecánica)"
