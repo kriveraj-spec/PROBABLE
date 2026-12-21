@@ -69,7 +69,9 @@ def _bajar(url: str) -> bytes:
     from herramientas.red import reintentar
 
     def leer() -> bytes:
-        with urllib.request.urlopen(url, timeout=30) as f:
+        # FRED responde 403 al agente por defecto de urllib (desde el 18-dic-2026): se identifica como navegador.
+        pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (investigacion PROBABLE)"})
+        with urllib.request.urlopen(pedido, timeout=30) as f:
             return f.read()
     return reintentar(leer)
 
@@ -88,12 +90,18 @@ def vix_vivo() -> pd.Series:
     la misma tarde, así que se agregan de Cboe solo los días que FRED aún no tiene (si Cboe falla, se sigue
     solo con FRED). Con eso el pronóstico de hoy usa el VIX de hoy y el de 1 día cubre la sesión siguiente."""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
-    df = pd.read_csv(io.StringIO(_bajar(url).decode()), parse_dates=["observation_date"], index_col="observation_date")
-    s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
+    try:
+        df = pd.read_csv(io.StringIO(_bajar(url).decode()), parse_dates=["observation_date"], index_col="observation_date")
+        s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
+    except (OSError, ValueError, KeyError) as exc:  # sin FRED se sigue con Cboe, que publica la misma serie
+        print(f"VIX de FRED no disponible ({type(exc).__name__}); se usa solo Cboe.")
+        s = pd.Series(dtype=float)
     try:
         c = vix_cboe(_bajar(CBOE_VIX).decode())
         s = pd.concat([s, c.loc[c.index > s.index.max()]]) if len(s) else c
     except (OSError, ValueError, KeyError) as exc:
+        if not len(s):
+            raise RuntimeError("VIX no disponible ni en FRED ni en Cboe") from exc
         print(f"VIX de Cboe no disponible ({type(exc).__name__}); se usa solo FRED.")
     return s.loc[s.index >= pd.Timestamp(monitor.INICIO_VIGILANCIA)]
 
