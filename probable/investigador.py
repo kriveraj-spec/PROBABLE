@@ -33,6 +33,7 @@ from probable import mente
 
 ARXIV = "https://export.arxiv.org/api/query"
 ATOM = "{http://www.w3.org/2005/Atom}"
+VERSION = 2  # sube cuando cambia cómo se evalúa: el estado viejo se descarta
 PESOS = {"novedad": 1.0, "informacion": 1.0, "relevancia": 1.5, "costo": 0.3}
 
 # Las memorias están en español y los artículos en inglés: un glosario de mecanismos permite que `ya_probado` los cruce.
@@ -192,8 +193,11 @@ def evaluar(d: Documento, t: Tema, s: mente.Saber, vistos: set[str], cuando: str
         return None
     es = traducir(d.titulo + " " + d.resumen)
     ya = mente.ya_probado(s, es) if len(mente.fichas(es)) >= 2 else None  # con una sola palabra no basta
-    mecanismo = bool(FECHA_CONOCIDA.search(d.titulo + " " + d.resumen))
-    serio = bool(FUERA_DE_MUESTRA.search(d.resumen))
+    texto = (d.titulo + " " + d.resumen).lower()
+    claves = [w.lower() for w in re.findall(r"[A-Za-z0-9\-]+", t.consulta) if w.lower() not in VACIAS_EN]
+    pertinencia = sum(w in texto for w in claves) / max(len(claves), 1)
+    mecanismo = bool(FECHA_CONOCIDA.search(texto)) and pertinencia >= 0.5  # que hable del tema, no solo de fechas
+    serio = bool(FUERA_DE_MUESTRA.search(d.resumen)) and pertinencia >= 0.5
     if ya:
         veredicto, util, relacion = "ya probado", False, ya
     elif t.id.startswith("mecanismo:") and mecanismo:

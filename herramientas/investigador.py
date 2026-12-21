@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> None:
     cuando = datetime.now(UTC).astimezone(mente.LIMA).strftime("%Y-%m-%d %H:%M Lima")
     s = mente.conocer(RAIZ, RAIZ)
     estado = mente._leer_json(ESTADO, {})
+    if estado.get("version") != investigador.VERSION:  # cambió cómo se evalúa: empezar de nuevo
+        estado = {"version": investigador.VERSION}
+        HALLAZGOS.unlink(missing_ok=True)
     nuevos = [] if a.solo_informe else investigador.ciclo(s, estado, cuando=cuando, presupuesto=a.presupuesto)
     ESTADO.parent.mkdir(exist_ok=True)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
