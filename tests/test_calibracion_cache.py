@@ -43,3 +43,22 @@ def test_vix_de_cboe_completa_lo_que_fred_no_tiene(monkeypatch):
         return fred.encode()
     monkeypatch.setattr(pdx, "_bajar", falla)
     assert list(pdx.vix_vivo().index) == [pd.Timestamp("2026-12-09")]
+
+
+def test_sin_fred_el_vix_sale_entero_de_cboe(monkeypatch):
+    """18-dic-2026: FRED empezó a responder 403 y el pronóstico a 2 h se detuvo. Cboe basta."""
+    cboe = "DATE,OPEN,HIGH,LOW,CLOSE\n12/09/2026,20,22,19,20.5\n12/10/2026,21,24,20,23.4\n"
+
+    def falla_fred(url):
+        if "cboe" in url:
+            return cboe.encode()
+        raise OSError("HTTP Error 403: Forbidden")
+    monkeypatch.setattr(pdx, "_bajar", falla_fred)
+    v = pdx.vix_vivo()
+    assert v[pd.Timestamp("2026-12-10")] == 23.4
+
+    def falla_todo(url):
+        raise OSError("sin red")
+    monkeypatch.setattr(pdx, "_bajar", falla_todo)
+    with pytest.raises(RuntimeError):
+        pdx.vix_vivo()
