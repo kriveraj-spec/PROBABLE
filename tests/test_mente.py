@@ -1,0 +1,189 @@
+import io
+import json
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+from herramientas import mente as cli
+from probable import mente as m
+
+AHORA = datetime(2026, 12, 21, 15, 0, tzinfo=UTC)  # lunes 10:00 NY
+
+
+def _raiz(tmp: Path, latidos: dict | None = None) -> Path:
+    (tmp / "coordinacion" / "contexto").mkdir(parents=True)
+    (tmp / "salidas").mkdir()
+    (tmp / "calibraciones").mkdir()
+    registro = [
+        {"id": "LAB-56", "descripcion": "Figuras del manual: Fibonacci, RSI, soportes y resistencias", "familia": "velas",
+         "fases": {}},
+        {"id": "LAB-57", "descripcion": "Explorador de velas con Thompson", "familia": "velas", "fases": {}},
+        {"id": "LAB-58", "descripcion": "Velas diagnóstico", "familia": "velas", "fases": {}},
+        {"id": "LAB-59", "descripcion": "Velas cerebro", "familia": "velas", "fases": {}},
+        {"id": "LAB-44", "descripcion": "Víspera de la Fed", "familia": "eventos", "fases": {}},
+        {"id": "LAB-90", "descripcion": "Algo sin resultado", "familia": "otra", "fases": {}},
+    ]
+    errores = {"causas": {"ruido": "No hay señal.", "costos": "El costo se come la ganancia."}, "errores": [
+        {"id": "LAB-56", "que": "13 figuras del manual (Fibonacci, RSI, soportes y resistencias)", "resultado": "falla",
+         "causas": ["costos", "ruido"], "porque": "Ninguna gana tras costos."},
+        {"id": "LAB-57", "que": "explorador de velas", "resultado": "no_pasa", "causas": ["ruido"], "porque": "moneda"},
+        {"id": "LAB-58", "que": "diagnóstico de velas", "resultado": "no_pasa", "causas": ["ruido"], "porque": "moneda"},
+        {"id": "LAB-59", "que": "cerebro de velas", "resultado": "no_pasa", "causas": ["ruido"], "porque": "moneda"},
+        {"id": "LAB-44", "que": "Víspera de la Fed", "resultado": "pasa", "causas": [], "porque": "+24,5 pb"},
+    ]}
+    (tmp / "coordinacion" / "registro_hipotesis.json").write_text(json.dumps(registro), encoding="utf-8")
+    (tmp / "coordinacion" / "contexto" / "errores.json").write_text(json.dumps(errores), encoding="utf-8")
+    (tmp / "coordinacion" / "contexto" / "lecciones.md").write_text(
+        "| # | Regla | Evidencia |\n|---|---|---|\n| L49 | Las figuras del manual no anticipan nada | [LAB-56](x.md) |\n",
+        encoding="utf-8")
+    (tmp / "calibraciones" / "fomc_proximas.json").write_text(json.dumps({"fechas": ["2027-01-27"]}), encoding="utf-8")
+    (tmp / "salidas" / "paper_latidos.json").write_text(json.dumps(latidos or {"2026-12-18": ["15:35"]}),
+                                                        encoding="utf-8")
+    (tmp / "salidas" / "liga_direccion.json").write_text(json.dumps({
+        "siempre sube (deriva)": {"apuestas": 280, "sesiones": 5, "acierto_%": 61.8, "neto_pb": 12.6,
+                                  "sobre_deriva_pb": 0.0},
+        "explorador": {"apuestas": 40, "sesiones": 5, "acierto_%": 48.0, "neto_pb": -3.0, "sobre_deriva_pb": -9.0}}),
+        encoding="utf-8")
+    return tmp
+
+
+def test_conoce_y_se_conoce(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    assert not s.faltan
+    yo = m.quien_soy(s)
+    assert yo["memoria"]["errores"] == 5 and yo["memoria"]["lecciones"] == 1
+    assert any("LAB-44" in x for x in yo["se_hacer"])
+    assert "No mando órdenes" in yo["limites"]
+    assert "ni tengo conciencia" in yo["soy"]
+
+
+def test_piensa_solo_y_detecta_contradicciones(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    pens = m.pensar(s, AHORA)
+    textos = " ".join(p.texto for p in pens)
+    assert "registro de hipótesis no tiene resultados" in textos  # errores cerró LAB-56 pero el registro no
+    assert "LAB-74" in textos  # pasó según las lecciones pero no está en errores
+    assert "agotadas" in textos and "velas (0 de 4)" in textos
+    assert any(p.tipo == "observo" and "datos al día" in p.texto for p in pens)  # viernes→lunes: nada vencido
+    assert "rebalanceo de fin de mes" in textos
+
+
+def test_alerta_si_la_nube_no_corre(tmp_path):
+    s = m.conocer(_raiz(tmp_path, {"2026-12-14": ["15:35"]}))
+    pens = m.pensar(s, AHORA)
+    assert any(p.tipo == "alerta" for p in pens)
+    props = m.proponer(s, pens, AHORA)
+    assert max(props, key=lambda p: p.prioridad).tipo == "alerta"
+
+
+def test_objeta_lo_que_ya_fallo_y_acepta_lo_nuevo(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    r = m.responder(s, "probemos Fibonacci y RSI", AHORA)
+    assert r["tipo"] == "objetar" and r["respuesta"].startswith("No estoy de acuerdo") and "LAB-56" in r["evidencia"]
+    r = m.responder(s, "y si probamos la repatriación japonesa de marzo", AHORA)
+    assert "terreno nuevo" in r["respuesta"]
+
+
+def test_no_inventa(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    r = m.responder(s, "xyzzy plugh", AHORA)
+    assert r["confianza"] == "ninguna" and not r["evidencia"]
+
+
+def test_no_repite_candidatos_ya_probados(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    assert m.ya_probado(s, "soportes y resistencias con Fibonacci") == "LAB-56"
+    assert m.ya_probado(s, "repatriación por cierre del año fiscal japonés") is None
+
+
+def test_aprende_de_sus_propuestas(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    props = m.proponer(s, m.pensar(s, AHORA), AHORA)
+    historial: dict = {}
+    m.seguir(props, historial, [], "2026-12-21 10:00")
+    podar = next(p for p in props if p.tipo == "podar")
+    base = next(p.prioridad for p in m.proponer(s, m.pensar(s, AHORA), AHORA) if p.tipo == "podar")
+    # Dos veces «no sirvió» en propuestas de podar → ese tipo pesa menos.
+    cal = [{"id": "x1", "tipo": "podar", "nota": "no_sirvio"}, {"id": "x2", "tipo": "podar", "nota": "no_sirvio"}]
+    nuevas = m.seguir(m.proponer(s, m.pensar(s, AHORA), AHORA), historial, cal, "2026-12-22 10:00")
+    assert next(p.prioridad for p in nuevas if p.tipo == "podar") < base
+    assert historial[podar.id]["veces"] == 2
+    # Una propuesta que deja de aparecer se resuelve sola; una calificada deja de proponerse.
+    m.seguir([], historial, [], "2026-12-23 10:00")
+    assert historial[podar.id]["estado"] == "resuelta sola"
+    otra = m.proponer(s, m.pensar(s, AHORA), AHORA)[0]
+    vig = m.seguir([otra], {}, [{"id": otra.id, "tipo": otra.tipo, "nota": "sirvio"}], "2026-12-24 10:00")
+    assert vig == []
+
+
+def test_meta_vencida_sube_de_prioridad(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    p = next(x for x in m.proponer(s, m.pensar(s, AHORA), AHORA) if x.tipo == "memoria")
+    historial = {p.id: {"titulo": p.titulo, "tipo": p.tipo, "desde": "2026-12-01", "veces": 3, "estado": "abierta",
+                        "plazo": "2026-12-08"}}
+    antes = p.prioridad
+    [q] = m.seguir([p], historial, [], "2026-12-21 10:00")
+    assert q.prioridad > antes * 0.5 and "Meta vencida" in q.porque
+    assert m.agenda(historial)[0]["id"] == p.id
+
+
+def test_fin_de_mes_y_eventos():
+    assert m.fin_de_mes_habil(date(2027, 1, 10)) == date(2027, 1, 29)  # 31 cae domingo
+    s = m.Saber(fomc=[date(2026, 12, 23)])
+    ev = m.proximos_eventos(s, date(2026, 12, 21))
+    assert [b for _, _, b in ev] == ["LAB-44", "LAB-74"]
+
+
+def test_voz_descarta_citas_inventadas(tmp_path, monkeypatch):
+    s = m.conocer(_raiz(tmp_path))
+    r = m.responder(s, "probemos Fibonacci", AHORA)
+
+    def falsa(texto):
+        class R(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+        return lambda *a, **k: R(json.dumps({"response": texto}).encode())
+
+    monkeypatch.setattr(cli.urllib.request, "urlopen", falsa("Ya falló [LAB-56]."))
+    assert cli.voz(r, s) == "Ya falló [LAB-56]."
+    monkeypatch.setattr(cli.urllib.request, "urlopen", falsa("Según [LAB-999] sube seguro."))
+    assert cli.voz(r, s) is None
+
+
+def test_cli_pensar_y_preguntar(tmp_path, monkeypatch, capsys):
+    raiz = _raiz(tmp_path)
+    monkeypatch.setattr(cli, "RAIZ", raiz)
+    monkeypatch.setattr(m, "RAIZ", raiz)
+    monkeypatch.setattr(cli, "INFORME", raiz / "coordinacion" / "Mente.md")
+    monkeypatch.setattr(cli, "DIALOGO", raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
+    monkeypatch.setattr(cli, "CALIFICACIONES", raiz / "coordinacion" / "contexto" / "calificaciones_mente.jsonl")
+    cli.main(["--estado", str(raiz), "pensar"])
+    assert "## Qué propongo" in (raiz / "coordinacion" / "Mente.md").read_text(encoding="utf-8")
+    historial = json.loads((raiz / "salidas" / "mente_propuestas.json").read_text(encoding="utf-8"))
+    assert historial
+    cli.main(["--estado", str(raiz), "preguntar", "--de", "codex", "¿quién eres?"])
+    assert "No soy una persona" in capsys.readouterr().out
+    dialogo = (raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl").read_text(encoding="utf-8")
+    assert '"de": "codex"' in dialogo
+    pid = next(iter(historial))
+    cli.main(["--estado", str(raiz), "calificar", pid, "sirvio", "--de", "claude"])
+    assert m.conocer(raiz).dialogo  # recuerda la conversación
+
+
+def test_calendario_nyse_como_los_libros():
+    # Navidad no es sesión: la señal de diciembre 2026 es el 23, igual que herramientas.rebalanceo_vivo.dia_senal.
+    ev = m.proximos_eventos(m.Saber(), date(2026, 12, 21))
+    assert (date(2026, 12, 23), "LAB-74") in [(d, b) for d, _, b in ev]
+
+
+def test_conversacion_usa_lo_aprendido(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    props = m.proponer(s, m.pensar(s, AHORA), AHORA)
+    historial: dict = {}
+    m.seguir(props, historial, [], "2026-12-21 10:00")
+    podar = next(p for p in props if p.tipo == "podar")
+    r = m.responder(s, "qué propones", AHORA, historial, [{"id": podar.id, "tipo": "podar", "nota": "descartada"}])
+    assert podar.titulo not in r["respuesta"]
+    assert historial[podar.id]["veces"] == 1  # preguntar no cuenta como reflexión

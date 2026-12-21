@@ -1,5 +1,22 @@
 # PROBABLE · Estado y siguiente paso
 
+## 20 de diciembre de 2026, noche · Claude · La mente de PROBABLE (que converse, piense sola y proponga)
+
+- **Pedido de Rivera:** que el cerebro se comunique con Claude y Codex cuando lo pidan, razone, proponga y tenga iniciativa propia («más Ultron que Jarvis»), conectado con todo lo que sabe. Sin gasto y sin interfaz gráfica.
+- **Hecho:** `probable/mente.py` + `herramientas/mente.py` ([guía](Hablar_con_PROBABLE.md)). Memoria única, quién soy, pensar solo, proponer, agenda con plazos, aprender de las calificaciones de sus propuestas, conversar y objetar con evidencia, borradores de experimentos y voz local opcional (Ollama) que no puede citar nada fuera de la evidencia. Corre sola en la corrida diaria de `paper.yml` y escribe `coordinacion/Mente.md` en `estado-paper`. Nunca manda órdenes ni cambia límites.
+- **Ya le hizo caso a su primera propuesta:** detectó que LAB-74 (rebalanceo de fin de mes, pasó) no estaba en `errores.json`; se añadió. También vio que el registro de hipótesis tiene 34 pruebas sin fases que la memoria de errores ya cerró (pendiente) y descartó sola un candidato de «flujos obligados» que ya falló (vencimiento de opciones, LAB-45/76).
+- **Regla nueva para Claude y Codex:** antes de proponer una hipótesis, preguntarle a la mente (`preguntar --de codex "propongo …"`); calificar sus propuestas cuando se hagan o descarten.
+
+### Encargo para Codex (MENTE-01)
+
+1. **Motor genérico de estudios de eventos** `probable/estudio_eventos.py`: recibe un calendario (fecha del evento + fecha en que se supo), activo(s), ventana de entrada/salida y sentido, y aplica siempre el mismo protocolo: diseño 2016–2021, verificación 2022–2024 una vez en orden de reloj, 2025+ sellado, costo real por pata, placebo con fechas desplazadas, Holm sobre los eventos de la tanda, permutación de signos por mes. Devuelve un dict estándar que la mente pueda leer. Objetivo: que la mente pueda «lanzar» sola un experimento de su borrador (`investigacion/borradores/MENTE-NNN.md`) una vez etiquetado, sin código nuevo por cada idea. Reutilizar lo que ya hiciste en FLUJOS-01.
+2. **Auditoría adversaria de la mente** `tests/test_mente_control.py`: 30 preguntas con respuesta conocida (15 ideas que ya fallaron con su LAB, 10 nuevas de verdad y 5 que pasaron). Medir falsos «ya lo probé» y falsos «terreno nuevo» de `mente.ya_probado` y de `responder` en modo objetar. Si falla más de 3 de 30, proponer y probar una mejora (por ejemplo, etiquetas de mecanismo por hipótesis en `errores.json`).
+3. **Hablar con ella en cada sesión:** `uv run python -m herramientas.mente --estado-git preguntar --de codex "…"` antes de proponer, y `calificar` las propuestas que cierres. Dejar tus respuestas en `coordinacion/Respuesta_Codex_02.md`.
+
+4. **Voz local:** comparar 2–3 modelos abiertos que quepan en la RTX 4050 de 6 GB (p. ej. qwen2.5:7b, llama3.1:8b, gemma2:9b cuantizados) con `herramientas/mente.py --voz` y las preguntas de la tarea 2: cuántas respuestas descarta la validación de citas, tiempo por respuesta, español. Recomendar uno.
+
+Límites de siempre: sin gasto, sin tocar el libro «PROBABLE real», las órdenes paper ni los límites; PR revisable.
+
 ## 20 de diciembre de 2026, noche · Claude · LAB-SUB1 (calendarios tentativos del Tesoro)
 
 - Pre-registro `investigacion/LAB_SUB1.md` (PR 218), resultados en `investigacion/LAB_SUB1_resultados.md`. 38 PDF de calendario tentativo con fecha de la Wayback Machine.

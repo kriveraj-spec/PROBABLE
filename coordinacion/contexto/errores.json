@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-20",
  "causas": {
   "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
   "ruido": "No hay señal: acierta como una moneda.",
@@ -809,6 +809,15 @@
     "VWAP"
    ],
    "referencia": "L67"
+  },
+  {
+   "id": "LAB-74",
+   "que": "rebalanceo de fin de mes: 6 sesiones antes del cierre, contra el ganador del mes (SPY−TLT)",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "Si en el mes las acciones le ganaron a los bonos, en las 5 sesiones finales SPY rinde menos que TLT (y al revés): +83 pb/mes netos en 2022–24 (2 de 3 meses), +58 en 2016–21. Causa mecánica: fondos con pesos fijos que rebalancean. Aguanta la auditoría adversaria de LAB-76 (L70).",
+   "rasgos": [],
+   "referencia": "L68"
   },
   {
    "id": "LAB-75",

@@ -89,6 +89,8 @@ jobs:
             uv run --locked --no-sync python -m herramientas.cuenta_paper --enviar
             # La semana en una página (solo lee lo guardado): ¿funcionó y acertó?
             uv run --locked --no-sync python -m herramientas.informe_semanal || echo "::warning::informe_semanal falló"
+            # Mente de PROBABLE: reflexiona sola con toda su memoria, se revisa, propone y lleva su agenda. No decide ni opera.
+            uv run --locked --no-sync python -m herramientas.mente pensar > /dev/null || echo "::warning::mente falló"
           else
             uv run --locked --no-sync python -m herramientas.paper_intradia --enviar
             # Titulares gratuitos (Alpaca y Fed) para la lectura de Claude (LAB-47). No decide nada.
@@ -129,10 +131,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
-             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl salidas/apuestas_autoaprendiz.jsonl salidas/autoaprendiz_estado.json salidas/cerebro_decisiones.jsonl salidas/cerebro_eventos.jsonl salidas/tendencia_vivo.jsonl salidas/rebalanceo_vivo.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
+             salidas/intradia.jsonl salidas/intradia_calibracion.npz salidas/alertas.jsonl salidas/liga_direccion.json salidas/informe_agente.md salidas/apuestas_codex.jsonl salidas/titulares.jsonl salidas/subastas_proximas.jsonl salidas/escenarios.jsonl salidas/apuestas_autoaprendiz.jsonl salidas/autoaprendiz_estado.json salidas/cerebro_decisiones.jsonl salidas/cerebro_eventos.jsonl salidas/tendencia_vivo.jsonl salidas/rebalanceo_vivo.jsonl salidas/mente_estado.json salidas/mente_propuestas.json salidas/mente_pensamientos.jsonl "$RUNNER_TEMP/estado/salidas/" 2>/dev/null || true
           cp coordinacion/Cuenta_paper.md coordinacion/Paper_intradia.md coordinacion/Pronostico_diario.md \
              coordinacion/Pronostico_intradia.md coordinacion/Cuenta_simulada.md coordinacion/Situacion.md \
-             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Paper_subastas.md coordinacion/Escenarios.md coordinacion/Autoaprendiz.md coordinacion/Cerebro.md coordinacion/Tendencia.md coordinacion/Fin_de_mes.md coordinacion/Rebalanceo.md coordinacion/Paper_rebalanceo.md coordinacion/Probable_real.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
+             coordinacion/Liga_direccion.md coordinacion/Semana.md coordinacion/Paper_fomc.md coordinacion/Paper_subastas.md coordinacion/Escenarios.md coordinacion/Autoaprendiz.md coordinacion/Cerebro.md coordinacion/Tendencia.md coordinacion/Fin_de_mes.md coordinacion/Rebalanceo.md coordinacion/Paper_rebalanceo.md coordinacion/Probable_real.md coordinacion/Mente.md "$RUNNER_TEMP/estado/coordinacion/" 2>/dev/null || true
           cd "$RUNNER_TEMP/estado"
           git init -q -b estado-paper
           git add -A

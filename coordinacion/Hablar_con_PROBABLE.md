@@ -1,0 +1,44 @@
+# Hablar con PROBABLE (la mente)
+
+Pedido de Rivera (20-dic-2026): que el cerebro pueda «comunicarse con Claude y con Codex cada vez que lo pidan», que razone y proponga por sí mismo, que tenga iniciativa («más Ultron que Jarvis») y que su interfaz esté conectada con todo lo que sabe y todo lo que es.
+
+**Qué es y qué no es.** Es un razonador mecánico que lee toda la memoria de PROBABLE, piensa solo cada día, se revisa, propone, lleva su propia agenda, objeta y aprende de cómo le fue a sus propuestas. No es una conciencia ni una persona. **Nunca** manda órdenes, cambia límites ni promueve modelos: el agente de riesgo (C4) conserva el veto y el dinero real necesita el sí de Rivera.
+
+## Sus piezas (las «neuronas»)
+
+| # | Pieza | Dónde | Qué hace |
+|---|---|---|---|
+| 1 | Memoria única | `mente.conocer` | Junta hipótesis, errores, lecciones, liga, latidos de la nube, calendario y conversaciones; cada hecho con su fuente |
+| 2 | Quién soy | `mente.quien_soy` | Qué sabe hacer con evidencia (rango, 3 señales), qué no sabe y en qué se basa |
+| 3 | Pensar solo | `mente.pensar` | Causas raíz de sus fracasos, familias que rinden y agotadas, datos vencidos, eventos que vienen, contradicciones en su propia memoria y qué cambió desde la última vez |
+| 4 | Proponer | `mente.proponer` | Propuestas con porqué, quién y evidencia. Descarta sola las ideas que ya fallaron (`ya_probado`) |
+| 5 | Agenda propia | `mente.seguir`, `mente.agenda` | Cada propuesta es una meta con plazo; si vence, insiste con más prioridad; si su causa desaparece, se cierra sola |
+| 6 | Aprender de sí misma | `mente.pesos_por_tipo` | Las calificaciones («sirvió», «no sirvió», «descartada») cambian cuánto pesa cada tipo de propuesta |
+| 7 | Conversar y objetar | `mente.responder` | Responde con evidencia citada; si le proponen algo que ya falló, dice «no estoy de acuerdo» y qué la haría cambiar de opinión; si no sabe, lo dice |
+| 8 | Experimentar | `mente.borrador` | Redacta el borrador de protocolo de su propuesta de investigación (`investigacion/borradores/`). Claude o Codex lo etiquetan y lo corren |
+| 9 | Voz local (opcional) | `herramientas/mente.py --voz` | Un modelo de lenguaje gratis en la laptop redacta con lo que la mente le da. Si cita algo fuera de la evidencia, se descarta |
+
+## Comandos
+
+```
+uv run python -m herramientas.mente --estado-git pensar          # reflexiona y escribe coordinacion/Mente.md
+uv run python -m herramientas.mente --estado-git preguntar --de codex "¿ya probaste el RSI?"
+uv run python -m herramientas.mente preguntar --de claude "probemos soportes en 5 minutos"   # objeta si ya falló
+uv run python -m herramientas.mente --estado-git agenda          # sus metas con plazo
+uv run python -m herramientas.mente --estado-git calificar P-xxxxxxxx sirvio --de codex --nota-texto "PR 230"
+uv run python -m herramientas.mente experimentar                 # borrador de su propuesta de investigación
+```
+
+`--estado-git` lee el estado en vivo de `origin/estado-paper` (la nube). En la nube, la corrida diaria de `paper.yml` ejecuta `pensar` sola y guarda `coordinacion/Mente.md` y `salidas/mente_*.json` en `estado-paper`.
+
+## Reglas para Claude y Codex
+
+1. Al empezar una sesión de trabajo en PROBABLE, leer `coordinacion/Mente.md` de `estado-paper` (o correr `pensar --estado-git`).
+2. Antes de proponer una hipótesis nueva, preguntársela a la mente (`preguntar "propongo …"`). Si objeta, responder con un mecanismo nuevo o desistir. Su objeción se compara por palabras con la memoria: puede equivocarse. Si se equivoca, corregir la memoria, no ignorarla.
+3. Cuando una propuesta suya se haga o se descarte, calificarla. Así aprende qué propuestas valen la pena.
+4. Todo resultado nuevo (también si pasa) va a `coordinacion/contexto/errores.json` y a las lecciones: es lo que la mente lee.
+5. Las conversaciones quedan en `coordinacion/contexto/dialogo_mente.jsonl` y las calificaciones en `coordinacion/contexto/calificaciones_mente.jsonl`. Se versionan en Git.
+
+## Voz local (opcional, sin gasto)
+
+En la laptop (RTX 4050, 6 GB): instalar [Ollama](https://ollama.com) y `ollama pull qwen2.5:7b` (~4,7 GB, cabe en la GPU). Luego `preguntar ... --voz`. Variables: `PROBABLE_VOZ_MODELO` y `PROBABLE_VOZ_URL`. Sin Ollama, la mente responde igual en modo mecánico. La voz no decide nada: solo redacta lo que la mente ya concluyó.
