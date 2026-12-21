@@ -33,7 +33,7 @@ from probable import mente
 
 ARXIV = "https://export.arxiv.org/api/query"
 ATOM = "{http://www.w3.org/2005/Atom}"
-VERSION = 2  # sube cuando cambia cómo se evalúa: el estado viejo se descarta
+VERSION = 3  # sube cuando cambia cómo se evalúa: el estado viejo se descarta
 PESOS = {"novedad": 1.0, "informacion": 1.0, "relevancia": 1.5, "costo": 0.3}
 
 # Las memorias están en español y los artículos en inglés: un glosario de mecanismos permite que `ya_probado` los cruce.
@@ -61,6 +61,7 @@ class Tema:
     porque: str
     relevancia: float  # 0–1
     evidencia: list[str] = field(default_factory=list)
+    requerido: str = ""  # expresión que el artículo tiene que contener para hablar de este tema
 
 
 @dataclass
@@ -85,9 +86,12 @@ class Hallazgo:
 
 # ---------------------------------------------------------------- qué investigar
 MECANISMOS = {
-    "LAB-44": ("FOMC pre-announcement drift stock returns", "Entender por qué sube la víspera de la Fed y cuándo dejaría de pasar"),
-    "LAB-50": ("Treasury auction cycle yields supply", "Entender por qué TLT baja antes de las subastas y si es estable"),
-    "LAB-74": ("month-end rebalancing pension funds equity bond returns", "Entender el rebalanceo de fin de mes y sus riesgos"),
+    "LAB-44": ("FOMC pre-announcement drift stock returns", "Entender por qué sube la víspera de la Fed y cuándo dejaría de pasar",
+               r"fomc|federal reserve|monetary policy announcement"),
+    "LAB-50": ("Treasury auction cycle yields supply", "Entender por qué TLT baja antes de las subastas y si es estable",
+               r"auction"),
+    "LAB-74": ("month-end rebalancing pension funds equity bond returns", "Entender el rebalanceo de fin de mes y sus riesgos",
+               r"rebalanc"),
 }
 CONSULTAS_FLUJO = {
     "reinversión de cupones e intereses del Tesoro a mitad y fin de mes": "Treasury coupon payment reinvestment bond returns",
@@ -104,8 +108,8 @@ def temas(s: mente.Saber) -> list[Tema]:
     out = []
     for k in mente.pasaron(s):
         if k in MECANISMOS:
-            q, p = MECANISMOS[k]
-            out.append(Tema(f"mecanismo:{k}", q, p, 1.0, [k]))
+            q, p, req = MECANISMOS[k]
+            out.append(Tema(f"mecanismo:{k}", q, p, 1.0, [k], req))
     for idea, q in CONSULTAS_FLUJO.items():
         ya = mente.ya_probado(s, idea)
         out.append(Tema(f"flujo:{idea[:40]}", q, f"Flujo obligado aún no probado: {idea}" if not ya else
@@ -196,8 +200,10 @@ def evaluar(d: Documento, t: Tema, s: mente.Saber, vistos: set[str], cuando: str
     texto = (d.titulo + " " + d.resumen).lower()
     claves = [w.lower() for w in re.findall(r"[A-Za-z0-9\-]+", t.consulta) if w.lower() not in VACIAS_EN]
     pertinencia = sum(w in texto for w in claves) / max(len(claves), 1)
-    mecanismo = bool(FECHA_CONOCIDA.search(texto)) and pertinencia >= 0.5  # que hable del tema, no solo de fechas
-    serio = bool(FUERA_DE_MUESTRA.search(d.resumen)) and pertinencia >= 0.5
+    requerido = t.requerido or (claves[0] if claves else "")
+    del_tema = pertinencia >= 0.5 and bool(re.search(requerido, texto))  # que hable del tema, no solo de fechas
+    mecanismo = bool(FECHA_CONOCIDA.search(texto)) and del_tema
+    serio = bool(FUERA_DE_MUESTRA.search(d.resumen)) and del_tema
     if ya:
         veredicto, util, relacion = "ya probado", False, ya
     elif t.id.startswith("mecanismo:") and mecanismo:
