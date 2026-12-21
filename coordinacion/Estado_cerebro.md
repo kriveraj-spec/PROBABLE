@@ -488,3 +488,15 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras SIP 15 min y diarias 2016–2024, UPRO/SPXU sin ajustar, liquidaciones VX de Cboe, fechas de reembolso del Tesoro; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/FLUJOS_01_PRE.md`.
+
+### LAB-77: Gráficos activo por activo: figura elegida por activo con 2016–21 (7 figuras de lineas), juzgada en 2022–24 contra placebo
+
+Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga, con frecuencia varias por mes.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB77.md`.
+
+### LAB-SUB1: ¿La subasta larga del Tesoro figuraba en un calendario tentativo público (primera captura de la Wayback Machine) a T−5? Repite LAB-50 H1 marcando solo las subastas conocidas
+
+Usa PDF Tentative Auction Schedule del Tesoro vía Wayback CDX, subastas de fiscaldata, barras SIP de TLT 2016–2024; juicio 2022–2024, cobertura mínima 80 %, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SUB1.md`.
