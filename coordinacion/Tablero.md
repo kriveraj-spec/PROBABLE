@@ -1,5 +1,12 @@
 # PROBABLE · Estado y siguiente paso
 
+## 20 de diciembre de 2026, noche · Claude · LAB-SUB1 (calendarios tentativos del Tesoro)
+
+- Pre-registro `investigacion/LAB_SUB1.md` (PR 218), resultados en `investigacion/LAB_SUB1_resultados.md`. 38 PDF de calendario tentativo con fecha de la Wayback Machine.
+- Cobertura 2022–24: 100 % de las 132 subastas largas ya figuraban en un calendario público a T−5, así que la entrada a T−5 era posible en tiempo real. 2016–21 solo 25 % (los PDF viejos se archivaron tarde).
+- Prueba: **NO PASA**. 2022–24 diferencia +8,9 pb/día, p 0,142 (umbral 0,05); 2016–21 +14,6 pb/día, p 0,022 con solo 25 % de cobertura. Secundario: corto T−5→T neto +75 pb por tramo en 2022–24, gana 58 %.
+- Decisión fijada de antemano: el libro `subastas_previa` sigue en 1.500 USD y se propone retirarlo en la revisión de enero. Fed y fin de mes no cambian.
+
 ## 20 de diciembre de 2026 · Claude · Revisión del trabajo de Codex (cortado por límite de uso)
 
 - **PR #212 (flujos obligados).** Solo está el protocolo `investigacion/FLUJOS_01_PRE.md`, sin resultados ni código. La tarea 1 (auditoría adversaria de la Fed, las subastas y el rebalanceo de fin de mes) no empezó. Queda abierto para que Codex lo continúe. Dos observaciones antes de calcular retornos: (a) la prueba 5 (pensiones trimestrales SPY−TLT) cae dentro de LAB-74/75 (rebalanceo de fin de mes SPY−TLT y pares, ya validado), así que no es independiente; declararlo en el protocolo o compararla contra LAB-74 en los mismos fines de trimestre. (b) LAB-75 ya probó los «rolls» de USO y UNG (no pasan), así que conviene citarlo como antecedente de la prueba 4 (VX).

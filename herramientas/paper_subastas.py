@@ -30,7 +30,8 @@ from herramientas.paper_fomc import ACTIVO_DESDE, sesiones
 NY = ZoneInfo("America/New_York")
 # 20-dic-2026: bajado de 3.000 a 1.500 USD. La auditoría de Codex (Respuesta_Codex_01) halló que a T−5 solo
 # 33 de 350 subastas estaban anunciadas formalmente; exigiendo el aviso la ventaja baja a +36 pb (p 0,064) y se
-# vuelve negativa sin el 10 % mejor. Se mantiene chico hasta comprobar con los calendarios tentativos del Tesoro.
+# vuelve negativa sin el 10 % mejor. LAB-SUB1 (calendarios tentativos): la fecha sí se conocía a T−5 en 2022–24,
+# pero la prueba NO PASA (p 0,142). Queda en 1.500 USD; propuesta de retirarlo en la revisión de enero.
 CAPITAL = 1_500.0
 SIMBOLO = "TLT"
 DIARIO = RAIZ / "salidas" / "paper_subastas.jsonl"
