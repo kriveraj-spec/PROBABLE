@@ -16,6 +16,7 @@ Pedido de Rivera (20-dic-2026): que el cerebro pueda «comunicarse con Claude y 
 | 6 | Aprender de sí misma | `mente.pesos_por_tipo` | Las calificaciones («sirvió», «no sirvió», «descartada») cambian cuánto pesa cada tipo de propuesta |
 | 7 | Conversar y objetar | `mente.responder` | Responde con evidencia citada; si le proponen algo que ya falló, dice «no estoy de acuerdo» y qué la haría cambiar de opinión; si no sabe, lo dice |
 | 8 | Experimentar | `mente.borrador` | Redacta el borrador de protocolo de su propuesta de investigación (`investigacion/borradores/`). Claude o Codex lo etiquetan y lo corren |
+| 10 | Investigador autónomo | `probable/investigador.py`, `herramientas/investigador.py`, `investigador.yml` | Cada noche elige por curiosidad (novedad + ganancia de información + relevancia − costo) qué leer en fuentes abiertas que permiten acceso automático (API de arXiv), cruza cada documento con su memoria («ya probado», «nuevo con mecanismo de fecha conocida», «explica una señal que pasó») y guarda los hallazgos con fuente y fecha en la rama `investigador` (`coordinacion/Investigador.md`). La mente los lee al pensar y propone leer a fondo los mejores. Nunca entra donde no hay permiso |
 | 9 | Voz local (opcional) | `herramientas/mente.py --voz` | Un modelo de lenguaje gratis en la laptop redacta con lo que la mente le da. Si cita algo fuera de la evidencia, se descarta |
 
 ## Comandos

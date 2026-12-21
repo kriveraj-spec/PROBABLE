@@ -67,6 +67,7 @@ class Saber:
     fomc: list[date] = field(default_factory=list)
     subastas: list[date] = field(default_factory=list)
     dialogo: list[dict] = field(default_factory=list)
+    hallazgos: list[dict] = field(default_factory=list)  # del investigador autónomo (probable/investigador.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -113,6 +114,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.latidos = _leer_json(estado / "salidas" / "paper_latidos.json", {})
     s.previo = _leer_json(estado / "salidas" / "mente_estado.json", {})
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
+    s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
     fomc = _leer_json(raiz / "calibraciones" / "fomc_proximas.json", {}).get("fechas", [])
     s.fomc = sorted(date.fromisoformat(d) for d in fomc)
     s.subastas = sorted({date.fromisoformat(x["fecha"]) for x in _leer_jsonl(estado / "salidas" / "subastas_proximas.jsonl")
@@ -145,6 +147,10 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
                                   f"acierta {v.get('acierto_%', float('nan')):.0f} %, {v.get('neto_pb', 0):+.1f} pb netos, "
                                   f"{v.get('sobre_deriva_pb', 0):+.1f} pb sobre «siempre sube»",
                                   "salidas/liga_direccion.json", resultado="candidato" if v.get("candidato") else ""))
+    for h in s.hallazgos[-300:]:
+        d = h.get("doc", {})
+        s.hechos.append(Hecho(f"arxiv:{d.get('id', '?')}", "hallazgo", f"{d.get('titulo', '')}. {d.get('resumen', '')[:600]}",
+                              d.get("enlace", ""), resultado=h.get("veredicto", ""), fecha=h.get("visto", "")))
     for i, d in enumerate(s.dialogo[-200:]):
         s.hechos.append(Hecho(f"dialogo:{i}", "dialogo", f"{d.get('de', '?')} preguntó: {d.get('pregunta', '')}",
                               "coordinacion/contexto/dialogo_mente.jsonl", fecha=d.get("cuando", "")))
@@ -340,6 +346,11 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
     for cuando, que, base in proximos_eventos(s, hoy):
         p.append(Pensamiento("observo", f"Se acerca {que}: empieza el {cuando.isoformat()}. Es una de mis señales "
                              f"con evidencia ({base}).", [base]))
+    utiles = [h for h in s.hallazgos if h.get("util")]
+    if s.hallazgos:
+        p.append(Pensamiento("observo", f"Mi investigador leyó {len(s.hallazgos)} documentos abiertos; {len(utiles)} me "
+                             "parecen útiles (nuevos con mecanismo de fecha conocida, o que explican una señal que pasó).",
+                             [f"arxiv:{h['doc']['id']}" for h in utiles[-5:]]))
     p += contradicciones(s)
     if s.faltan:
         p.append(Pensamiento("dudo", "No pude leer: " + ", ".join(s.faltan) + ". Lo que diga de eso es incompleto.", []))
@@ -432,6 +443,12 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
             + (f" Descarté {len(viejos)} porque ya fallaron: " + "; ".join(viejos) + "." if viejos else ""),
             "Claude (protocolo) + Codex (auditoría adversaria)", 0.7, [i for f in buenas for i in fam[f]["ids"]],
             "investigar"))
+    for h in [h for h in s.hallazgos if h.get("veredicto", "").startswith("nuevo con mecanismo")][-2:]:
+        d = h["doc"]
+        out.append(Propuesta(f"Leer a fondo: {d['titulo'][:90]}",
+                             f"Mi investigador lo encontró el {h.get('visto', '?')} ({d['enlace']}): trae un mecanismo "
+                             "con fecha conocida que mi memoria no tiene como probado. Ver si se puede convertir en una "
+                             "hipótesis pre-registrada.", "Claude o Codex", 0.55, [f"arxiv:{d['id']}"], "investigar"))
     malas = [f for f, d in fam.items() if d["probadas"] >= 4 and not d["pasaron"]]
     if malas:
         out.append(Propuesta("No gastar más pruebas en " + ", ".join(malas[:4]),
