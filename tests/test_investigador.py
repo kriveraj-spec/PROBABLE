@@ -78,3 +78,10 @@ def test_la_mente_lee_los_hallazgos(tmp_path):
     assert any("investigador leyó 3" in p.texto for p in m.pensar(s, AHORA))
     texto = inv.informe([inv.a_dict(h) for h in hs], {}, s, "2026-12-21")
     assert "Payday flows" in texto and "Solo fuentes abiertas" in texto
+
+
+def test_consultas_de_estricta_a_amplia():
+    qs = inv.consultas_arxiv("FOMC pre-announcement drift stock returns")
+    assert qs[0].startswith("(abs:FOMC AND abs:pre-announcement AND abs:drift)")
+    assert all("cat:q-fin.TR" in q and "*" not in q for q in qs)
+    assert " OR ti:" in qs[-1]

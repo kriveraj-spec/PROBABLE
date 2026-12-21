@@ -131,16 +131,38 @@ def curiosidad(t: Tema, estado: dict, pesos: dict = PESOS) -> float:
 
 
 # ---------------------------------------------------------------- leer
+CATEGORIAS = "(" + " OR ".join(f"cat:q-fin.{c}" for c in ("CP", "EC", "GN", "MF", "PM", "PR", "RM", "ST", "TR")) + \
+    " OR cat:econ.GN OR cat:econ.EM)"
+VACIAS_EN = {"and", "or", "the", "of", "in", "on", "for", "to", "a", "an", "with", "stock", "returns", "return"}
+
+
+def consultas_arxiv(consulta: str) -> list[str]:
+    """De la más estricta a la más amplia: todas las palabras, las 3 y las 2 primeras, y cualquiera en el título;
+    siempre dentro de finanzas y economía (arXiv no acepta comodines en las categorías)."""
+    w = [x for x in re.findall(r"[A-Za-z0-9\-]+", consulta) if x.lower() not in VACIAS_EN][:6]
+    if not w:
+        return []
+
+    def y(ps: list[str]) -> str:
+        return "(" + " AND ".join(f"abs:{x}" for x in ps) + ")"
+    out = [y(w), y(w[:3]) if len(w) > 3 else None, y(w[:2]) if len(w) > 2 else None,
+           "(" + " OR ".join(f"ti:{x}" for x in w) + ")"]
+    return [f"{q} AND {CATEGORIAS}" for q in dict.fromkeys(x for x in out if x)]
+
+
 def leer_arxiv(consulta: str, n: int = 8, pausa: float = 3.0) -> list[Documento]:
-    """API pública de arXiv (Atom). Respeta la pausa de 3 s que pide arXiv entre consultas."""
-    terminos = " AND ".join(f"all:{w}" for w in re.findall(r"[A-Za-z0-9\-]+", consulta)[:6])
-    url = ARXIV + "?" + urllib.parse.urlencode({"search_query": f"({terminos}) AND (cat:q-fin.* OR cat:econ.*)",
-                                                "max_results": n, "sortBy": "relevance"})
-    req = urllib.request.Request(url, headers={"User-Agent": "PROBABLE-investigador/1.0 (proyecto de investigación)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        xml = r.read()
-    time.sleep(pausa)
-    return parsear_atom(xml)
+    """API pública de arXiv (Atom). Respeta la pausa de 3 s que pide arXiv entre consultas y va ampliando la
+    búsqueda hasta encontrar algo."""
+    for q in consultas_arxiv(consulta):
+        url = ARXIV + "?" + urllib.parse.urlencode({"search_query": q, "max_results": n, "sortBy": "relevance"})
+        req = urllib.request.Request(url, headers={"User-Agent": "PROBABLE-investigador/1.0 (proyecto de investigación)"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            xml = r.read()
+        time.sleep(pausa)
+        docs = parsear_atom(xml)
+        if docs:
+            return docs
+    return []
 
 
 def parsear_atom(xml: bytes) -> list[Documento]:
@@ -202,6 +224,7 @@ def ciclo(s: mente.Saber, estado: dict, lector=leer_arxiv, cuando: str = "", pre
         e["curiosidad"] = curiosidad(t, estado)
         try:
             docs = lector(t.consulta, por_tema)
+            e["encontrados"] = len(docs)
         except (OSError, ET.ParseError) as err:
             e["error"] = str(err)[:200]
             continue
