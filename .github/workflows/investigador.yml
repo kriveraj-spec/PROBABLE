@@ -1,0 +1,52 @@
+# Investigador autónomo de PROBABLE (pedido de Rivera, 21-dic-2026): cada noche elige por curiosidad qué leer en
+# fuentes abiertas que permiten acceso automático (API pública de arXiv), lo cruza con su memoria y guarda los
+# hallazgos con fuente y fecha en la rama `investigador`. No usa claves, no decide ni opera. ~1 minuto por noche.
+name: Investigador
+
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+    inputs:
+      presupuesto:
+        description: "Temas por tanda"
+        default: "3"
+
+permissions:
+  contents: write
+
+jobs:
+  investigar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch)
+        run: uv sync --locked --no-install-package torch
+      - name: Lo que ya investigó y el estado en vivo
+        run: |
+          mkdir -p salidas
+          if git fetch -q origin investigador; then
+            git show FETCH_HEAD:salidas/investigador_estado.json > salidas/investigador_estado.json || true
+            git show FETCH_HEAD:salidas/investigador_hallazgos.jsonl > salidas/investigador_hallazgos.jsonl || true
+          fi
+          if git fetch -q origin estado-paper; then
+            git show FETCH_HEAD:salidas/liga_direccion.json > salidas/liga_direccion.json || true
+          fi
+      - name: Una tanda de investigación
+        run: uv run --locked --no-sync python -m herramientas.investigador --presupuesto "${{ inputs.presupuesto || '3' }}"
+      - name: Guardar en la rama investigador
+        run: |
+          mkdir -p "$RUNNER_TEMP/inv/salidas" "$RUNNER_TEMP/inv/coordinacion"
+          cp salidas/investigador_estado.json salidas/investigador_hallazgos.jsonl "$RUNNER_TEMP/inv/salidas/"
+          cp coordinacion/Investigador.md "$RUNNER_TEMP/inv/coordinacion/"
+          cd "$RUNNER_TEMP/inv"
+          git init -q -b investigador
+          git add -A
+          git -c user.name=probable-investigador -c user.email=probable-investigador@users.noreply.github.com commit -q -m "Tanda del investigador"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" investigador

@@ -7,6 +7,8 @@
 - **Ya le hizo caso a su primera propuesta:** detectó que LAB-74 (rebalanceo de fin de mes, pasó) no estaba en `errores.json`; se añadió. También vio que el registro de hipótesis tiene 34 pruebas sin fases que la memoria de errores ya cerró (pendiente) y descartó sola un candidato de «flujos obligados» que ya falló (vencimiento de opciones, LAB-45/76).
 - **Regla nueva para Claude y Codex:** antes de proponer una hipótesis, preguntarle a la mente (`preguntar --de codex "propongo …"`); calificar sus propuestas cuando se hagan o descarten.
 
+- **21-dic, investigador autónomo (Rivera: «que navegue solo por todo lado», sin nada ilegal):** `probable/investigador.py` + `.github/workflows/investigador.yml` (06:41 UTC, ~1 min, sin claves). Curiosidad C = novedad + ganancia de información (incertidumbre Beta de «este tema da hallazgos útiles») + 1,5·relevancia − costo; temas sacados de su memoria (mecanismos de LAB-44/50/74, flujos obligados no probados, causas de fallo). Lee la API pública de arXiv con pausa de 3 s, traduce los mecanismos con un glosario y los cruza con `ya_probado`. Estado y hallazgos en la rama `investigador`; la corrida de paper.yml los trae para que la mente los lea y proponga «Leer a fondo: …».
+
 ### Encargo para Codex (MENTE-01)
 
 1. **Motor genérico de estudios de eventos** `probable/estudio_eventos.py`: recibe un calendario (fecha del evento + fecha en que se supo), activo(s), ventana de entrada/salida y sentido, y aplica siempre el mismo protocolo: diseño 2016–2021, verificación 2022–2024 una vez en orden de reloj, 2025+ sellado, costo real por pata, placebo con fechas desplazadas, Holm sobre los eventos de la tanda, permutación de signos por mes. Devuelve un dict estándar que la mente pueda leer. Objetivo: que la mente pueda «lanzar» sola un experimento de su borrador (`investigacion/borradores/MENTE-NNN.md`) una vez etiquetado, sin código nuevo por cada idea. Reutilizar lo que ya hiciste en FLUJOS-01.
@@ -14,6 +16,8 @@
 3. **Hablar con ella en cada sesión:** `uv run python -m herramientas.mente --estado-git preguntar --de codex "…"` antes de proponer, y `calificar` las propuestas que cierres. Dejar tus respuestas en `coordinacion/Respuesta_Codex_02.md`.
 
 4. **Voz local:** comparar 2–3 modelos abiertos que quepan en la RTX 4050 de 6 GB (p. ej. qwen2.5:7b, llama3.1:8b, gemma2:9b cuantizados) con `herramientas/mente.py --voz` y las preguntas de la tarea 2: cuántas respuestas descarta la validación de citas, tiempo por respuesta, español. Recomendar uno.
+
+5. **Más ojos para el investigador:** lectores nuevos en `probable/investigador.py` con la misma firma que `leer_arxiv(consulta, n) -> list[Documento]`, solo de fuentes que permiten acceso automático y respetando sus reglas: FRED/ALFRED (series y fechas de publicación), Treasury Fiscal Data API (calendarios de subastas y pagos de cupón), SEC EDGAR full-text search (con User-Agent y ≤10 consultas/s), NBER/SSRN solo vía sus feeds públicos. Una prueba con respuesta grabada por lector.
 
 Límites de siempre: sin gasto, sin tocar el libro «PROBABLE real», las órdenes paper ni los límites; PR revisable.
 

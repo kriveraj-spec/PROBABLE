@@ -54,6 +54,10 @@ jobs:
           if git fetch -q origin estado-paper; then
             git archive FETCH_HEAD | tar -x -C .
           fi
+          # Hallazgos del investigador autónomo (rama propia, solo lectura): la mente los lee al pensar.
+          if git fetch -q origin investigador; then
+            git show FETCH_HEAD:salidas/investigador_hallazgos.jsonl > salidas/investigador_hallazgos.jsonl || true
+          fi
           # Apuestas externas de dirección (liga LAB-42): rama propia, solo lectura aquí.
           if git fetch -q origin apuestas-direccion; then
             git show FETCH_HEAD:salidas/apuestas_direccion.jsonl > salidas/apuestas_direccion.jsonl || true
