@@ -17,6 +17,16 @@ ATOM = b"""<?xml version="1.0" encoding="UTF-8"?>
 </feed>"""
 
 
+def lector(q, n):
+    """Como arXiv: cada consulta trae lo suyo."""
+    docs = inv.parsear_atom(ATOM)
+    if "retirement" in q:
+        return [docs[1]]
+    if "FOMC" in q:
+        return [docs[0], docs[2]]
+    return []
+
+
 def test_parsea_atom():
     docs = inv.parsear_atom(ATOM)
     assert [d.id for d in docs] == ["2401.00001v1", "2402.00002v1", "2403.00003v1"]
@@ -34,19 +44,19 @@ def test_curiosidad_baja_al_leer_y_premia_lo_relevante():
 def test_ciclo_cruza_con_la_memoria(tmp_path):
     s = m.conocer(_raiz(tmp_path))
     estado: dict = {}
-    hs = inv.ciclo(s, estado, lector=lambda q, n: inv.parsear_atom(ATOM), cuando="2026-12-21 02:00", presupuesto=2)
+    hs = inv.ciclo(s, estado, lector=lector, cuando="2026-12-21 02:00", presupuesto=20)
     por_id = {}
     for h in hs:
         por_id.setdefault(h.doc.id, h)
     # Mismo documento no se lee dos veces aunque salga en dos temas.
     assert len(hs) == len(por_id) == 3
     fib = por_id["2401.00001v1"]
-    assert fib.veredicto in ("ya probado", "explica o contradice una señal que pasó")
-    assert por_id["2402.00002v1"].util
-    assert not por_id["2403.00003v1"].util or por_id["2403.00003v1"].veredicto.startswith("explica")
+    assert fib.veredicto == "ya probado" and fib.relacion == "LAB-56"
+    assert por_id["2402.00002v1"].util and por_id["2402.00002v1"].veredicto.startswith("nuevo")
+    assert not por_id["2403.00003v1"].util  # habla de otra cosa
     assert sum(e["lecturas"] for e in estado["temas"].values()) == 3
     # Una segunda tanda no repite lo ya visto.
-    assert inv.ciclo(s, estado, lector=lambda q, n: inv.parsear_atom(ATOM), cuando="x", presupuesto=2) == []
+    assert inv.ciclo(s, estado, lector=lector, cuando="x", presupuesto=20) == []
 
 
 def test_ya_probado_en_ingles(tmp_path):
@@ -69,7 +79,7 @@ def test_fallo_de_red_no_rompe_la_tanda(tmp_path):
 def test_la_mente_lee_los_hallazgos(tmp_path):
     raiz = _raiz(tmp_path)
     s = m.conocer(raiz)
-    hs = inv.ciclo(s, {}, lector=lambda q, n: inv.parsear_atom(ATOM), cuando="2026-12-21 02:00", presupuesto=3)
+    hs = inv.ciclo(s, {}, lector=lector, cuando="2026-12-21 02:00", presupuesto=20)
     with (raiz / "salidas" / "investigador_hallazgos.jsonl").open("w", encoding="utf-8") as f:
         for h in hs:
             f.write(json.dumps(inv.a_dict(h)) + "\n")
@@ -78,3 +88,10 @@ def test_la_mente_lee_los_hallazgos(tmp_path):
     assert any("investigador leyó 3" in p.texto for p in m.pensar(s, AHORA))
     texto = inv.informe([inv.a_dict(h) for h in hs], {}, s, "2026-12-21")
     assert "Payday flows" in texto and "Solo fuentes abiertas" in texto
+
+
+def test_consultas_de_estricta_a_amplia():
+    qs = inv.consultas_arxiv("FOMC pre-announcement drift stock returns")
+    assert qs[0].startswith("(abs:FOMC AND abs:pre-announcement AND abs:drift)")
+    assert all("cat:q-fin.TR" in q and "*" not in q for q in qs)
+    assert " OR ti:" in qs[-1]

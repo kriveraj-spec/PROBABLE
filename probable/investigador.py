@@ -33,6 +33,7 @@ from probable import mente
 
 ARXIV = "https://export.arxiv.org/api/query"
 ATOM = "{http://www.w3.org/2005/Atom}"
+VERSION = 3  # sube cuando cambia cómo se evalúa: el estado viejo se descarta
 PESOS = {"novedad": 1.0, "informacion": 1.0, "relevancia": 1.5, "costo": 0.3}
 
 # Las memorias están en español y los artículos en inglés: un glosario de mecanismos permite que `ya_probado` los cruce.
@@ -60,6 +61,7 @@ class Tema:
     porque: str
     relevancia: float  # 0–1
     evidencia: list[str] = field(default_factory=list)
+    requerido: str = ""  # expresión que el artículo tiene que contener para hablar de este tema
 
 
 @dataclass
@@ -84,9 +86,12 @@ class Hallazgo:
 
 # ---------------------------------------------------------------- qué investigar
 MECANISMOS = {
-    "LAB-44": ("FOMC pre-announcement drift stock returns", "Entender por qué sube la víspera de la Fed y cuándo dejaría de pasar"),
-    "LAB-50": ("Treasury auction cycle yields supply", "Entender por qué TLT baja antes de las subastas y si es estable"),
-    "LAB-74": ("month-end rebalancing pension funds equity bond returns", "Entender el rebalanceo de fin de mes y sus riesgos"),
+    "LAB-44": ("FOMC pre-announcement drift stock returns", "Entender por qué sube la víspera de la Fed y cuándo dejaría de pasar",
+               r"fomc|federal reserve|monetary policy announcement"),
+    "LAB-50": ("Treasury auction cycle yields supply", "Entender por qué TLT baja antes de las subastas y si es estable",
+               r"auction"),
+    "LAB-74": ("month-end rebalancing pension funds equity bond returns", "Entender el rebalanceo de fin de mes y sus riesgos",
+               r"rebalanc"),
 }
 CONSULTAS_FLUJO = {
     "reinversión de cupones e intereses del Tesoro a mitad y fin de mes": "Treasury coupon payment reinvestment bond returns",
@@ -103,8 +108,8 @@ def temas(s: mente.Saber) -> list[Tema]:
     out = []
     for k in mente.pasaron(s):
         if k in MECANISMOS:
-            q, p = MECANISMOS[k]
-            out.append(Tema(f"mecanismo:{k}", q, p, 1.0, [k]))
+            q, p, req = MECANISMOS[k]
+            out.append(Tema(f"mecanismo:{k}", q, p, 1.0, [k], req))
     for idea, q in CONSULTAS_FLUJO.items():
         ya = mente.ya_probado(s, idea)
         out.append(Tema(f"flujo:{idea[:40]}", q, f"Flujo obligado aún no probado: {idea}" if not ya else
@@ -131,16 +136,38 @@ def curiosidad(t: Tema, estado: dict, pesos: dict = PESOS) -> float:
 
 
 # ---------------------------------------------------------------- leer
+CATEGORIAS = "(" + " OR ".join(f"cat:q-fin.{c}" for c in ("CP", "EC", "GN", "MF", "PM", "PR", "RM", "ST", "TR")) + \
+    " OR cat:econ.GN OR cat:econ.EM)"
+VACIAS_EN = {"and", "or", "the", "of", "in", "on", "for", "to", "a", "an", "with", "stock", "returns", "return"}
+
+
+def consultas_arxiv(consulta: str) -> list[str]:
+    """De la más estricta a la más amplia: todas las palabras, las 3 y las 2 primeras, y cualquiera en el título;
+    siempre dentro de finanzas y economía (arXiv no acepta comodines en las categorías)."""
+    w = [x for x in re.findall(r"[A-Za-z0-9\-]+", consulta) if x.lower() not in VACIAS_EN][:6]
+    if not w:
+        return []
+
+    def y(ps: list[str]) -> str:
+        return "(" + " AND ".join(f"abs:{x}" for x in ps) + ")"
+    out = [y(w), y(w[:3]) if len(w) > 3 else None, y(w[:2]) if len(w) > 2 else None,
+           "(" + " OR ".join(f"ti:{x}" for x in w) + ")"]
+    return [f"{q} AND {CATEGORIAS}" for q in dict.fromkeys(x for x in out if x)]
+
+
 def leer_arxiv(consulta: str, n: int = 8, pausa: float = 3.0) -> list[Documento]:
-    """API pública de arXiv (Atom). Respeta la pausa de 3 s que pide arXiv entre consultas."""
-    terminos = " AND ".join(f"all:{w}" for w in re.findall(r"[A-Za-z0-9\-]+", consulta)[:6])
-    url = ARXIV + "?" + urllib.parse.urlencode({"search_query": f"({terminos}) AND (cat:q-fin.* OR cat:econ.*)",
-                                                "max_results": n, "sortBy": "relevance"})
-    req = urllib.request.Request(url, headers={"User-Agent": "PROBABLE-investigador/1.0 (proyecto de investigación)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        xml = r.read()
-    time.sleep(pausa)
-    return parsear_atom(xml)
+    """API pública de arXiv (Atom). Respeta la pausa de 3 s que pide arXiv entre consultas y va ampliando la
+    búsqueda hasta encontrar algo."""
+    for q in consultas_arxiv(consulta):
+        url = ARXIV + "?" + urllib.parse.urlencode({"search_query": q, "max_results": n, "sortBy": "relevance"})
+        req = urllib.request.Request(url, headers={"User-Agent": "PROBABLE-investigador/1.0 (proyecto de investigación)"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            xml = r.read()
+        time.sleep(pausa)
+        docs = parsear_atom(xml)
+        if docs:
+            return docs
+    return []
 
 
 def parsear_atom(xml: bytes) -> list[Documento]:
@@ -170,8 +197,13 @@ def evaluar(d: Documento, t: Tema, s: mente.Saber, vistos: set[str], cuando: str
         return None
     es = traducir(d.titulo + " " + d.resumen)
     ya = mente.ya_probado(s, es) if len(mente.fichas(es)) >= 2 else None  # con una sola palabra no basta
-    mecanismo = bool(FECHA_CONOCIDA.search(d.titulo + " " + d.resumen))
-    serio = bool(FUERA_DE_MUESTRA.search(d.resumen))
+    texto = (d.titulo + " " + d.resumen).lower()
+    claves = [w.lower() for w in re.findall(r"[A-Za-z0-9\-]+", t.consulta) if w.lower() not in VACIAS_EN]
+    pertinencia = sum(w in texto for w in claves) / max(len(claves), 1)
+    requerido = t.requerido or (claves[0] if claves else "")
+    del_tema = pertinencia >= 0.5 and bool(re.search(requerido, texto))  # que hable del tema, no solo de fechas
+    mecanismo = bool(FECHA_CONOCIDA.search(texto)) and del_tema
+    serio = bool(FUERA_DE_MUESTRA.search(d.resumen)) and del_tema
     if ya:
         veredicto, util, relacion = "ya probado", False, ya
     elif t.id.startswith("mecanismo:") and mecanismo:
@@ -202,6 +234,7 @@ def ciclo(s: mente.Saber, estado: dict, lector=leer_arxiv, cuando: str = "", pre
         e["curiosidad"] = curiosidad(t, estado)
         try:
             docs = lector(t.consulta, por_tema)
+            e["encontrados"] = len(docs)
         except (OSError, ET.ParseError) as err:
             e["error"] = str(err)[:200]
             continue
