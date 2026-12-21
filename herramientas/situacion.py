@@ -10,7 +10,14 @@ import sys
 from datetime import UTC, date, datetime, timedelta
 
 from herramientas import cuenta_paper as cp
-from herramientas import intradia_vivo, paper_fomc, paper_intradia, paper_subastas
+from herramientas import (
+    intradia_vivo,
+    paper_base,
+    paper_fomc,
+    paper_intradia,
+    paper_rebalanceo,
+    paper_subastas,
+)
 from herramientas import pronostico_diario as pdx
 from probable import calendario
 from probable import situacion as si
@@ -78,9 +85,12 @@ def main() -> None:
     # Cortos de evento (TLT antes de las subastas, LAB-50): no son de los libros diarios ni de horas; se apartan
     # para que la conciliación no los tome por descuadre y se informan aparte.
     cortos = paper_subastas.abiertas()
-    for s, q in cortos.items():
-        if s in posiciones:
-            posiciones[s] = posiciones[s] | {"cantidad": posiciones[s]["cantidad"] - q}
+    # La base de PROBABLE real (SPY siempre invertido) y los pares de fin de mes tampoco son de los libros diarios.
+    apartadas = [cortos, paper_base.abiertas(), paper_rebalanceo.abiertas()]
+    for grupo in apartadas:
+        for s, q in grupo.items():
+            if s in posiciones:
+                posiciones[s] = posiciones[s] | {"cantidad": posiciones[s]["cantidad"] - q}
     lineas, avisos = si.evaluar(ahora, posiciones, libros, paper_intradia.leer() + _fomc_como_horas(), p1, p2, pendientes,
                                 proxima_diaria(ahora), corrida, VIGILADOS, bloqueados)
     p5 = ultimos(pdx.leer_diario(), "fecha", lambda p: p["h"] == 5)
