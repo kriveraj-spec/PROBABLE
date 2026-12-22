@@ -78,7 +78,7 @@ def rebalanceo(hoy: date, cc: dict[str, pd.Series]) -> pd.DataFrame:
     for k in (0, 1):
         m = pd.Timestamp(hoy.year, hoy.month, 1) + pd.offsets.MonthBegin(k)
         senal, fin = dia_senal(m.year, m.month)
-        if fin < hoy or len(sesiones(hoy, senal)) > HORIZONTE + 1:
+        if fin < hoy or (senal > hoy and len(sesiones(hoy, senal)) > HORIZONTE + 1):
             continue
         spy, tlt = cc.get("SPY"), cc.get("TLT")
         direc, porque = 0, f"se decide con el cierre del {senal:%d-%m}: va contra quien haya ganado en el mes"

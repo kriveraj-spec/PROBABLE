@@ -90,3 +90,5 @@ def test_rebalanceo_aparece_y_solo_decide_con_el_cierre_de_la_senal():
     texto = evv.informe(d, date(2026, 12, 23))
     assert "largo TLT / corto SPY" in texto
     assert evv.rebalanceo(date(2026, 12, 2), {"SPY": spy, "TLT": tlt}).empty  # señal a más de 10 sesiones
+    d = evv.rebalanceo(date(2026, 12, 28), {"SPY": spy, "TLT": tlt})  # ya abierta: no pide un rango al revés
+    assert len(d) == 1 and d.iloc[0].dir == 1
