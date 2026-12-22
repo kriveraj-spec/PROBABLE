@@ -211,3 +211,22 @@ def test_experimentos_propios_entran_a_la_mente(tmp_path):
     assert any(p.tipo == "experimento" and "TLT" in p.titulo for p in props)
     assert m.ya_probado(s, "vender GLD en el vencimiento mensual de opciones") == "X-malo"
     assert "Mi objetivo: subir el acierto" in m.redactar(s, AHORA)
+
+
+def test_cuenta_sus_experimentos_en_conversacion(tmp_path):
+    raiz = _raiz(tmp_path)
+    filas = [{"id": "X-1", "preregistrado": "2026-12-23T09:03:00+00:00", "espec": {"evento": "fomc"},
+              "descripcion": "Vender MS 1 sesión(es) después del evento", "porque": "curiosidad 0.80",
+              "diseno": {"n": 70, "p": 0.002, "media_pb": 90.0},
+              "verificacion": {"acierto": 0.38, "acierto_base": 0.45, "media_pb": -19.7, "p": 0.5},
+              "veredicto": "pasó el diseño, no la verificación"},
+             {"id": "X-2", "preregistrado": "2026-12-23T09:03:00+00:00", "espec": {"evento": "opex"},
+              "descripcion": "Comprar SPY el mismo día", "porque": "sigo la pista de X-9",
+              "diseno": {"n": 100, "p": 0.03, "media_pb": 4.0}, "verificacion": None,
+              "veredicto": "descartada en el diseño"}]
+    (raiz / "salidas" / "experimentos_mente.jsonl").write_text("\n".join(json.dumps(f) for f in filas), encoding="utf-8")
+    s = m.conocer(raiz)
+    r = m.responder(s, "¿qué experimentos probaste anoche y qué aprendiste?", AHORA)
+    assert r["tipo"] == "experimentos"
+    assert "Llevo 2 experimentos" in r["respuesta"] and "Pistas que sigo" in r["respuesta"]
+    assert "Nada ha pasado las dos pruebas" in r["respuesta"]
