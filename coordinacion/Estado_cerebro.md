@@ -524,3 +524,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Conjuntos trimestrales de la SEC 2016–2024 (dato que no sale del precio) y barras diarias SIP; plazo 5 o 21 sesiones elegido en 2016–21, 2022–24 juzga, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB81.md`.
+
+### LAB-82: Cómo salió cada subasta del Tesoro (cobertura y parte de operadores primarios): contra el bono si salió floja, a favor si salió fuerte, desde las 13:15 hasta el cierre del mismo día o del siguiente
+
+Usa API fiscaldata del Tesoro 2015–2024 (dato fuera del precio) y velas de 15 min SIP de TLT e IEF; 2016–21 elige la salida, 2022–24 juzga, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB82.md`.

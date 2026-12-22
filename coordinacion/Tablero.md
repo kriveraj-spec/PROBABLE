@@ -8,7 +8,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Descartado antes de correr:** reversión semanal entre 49 acciones relativa a SPY (LAB-80 propuesto): el filtro C7 la rechaza por potencia (efecto esperado ~0,15 %/semana < detectable con 6 años).
 - **Hecho:** la sección «Eventos con ventaja» del cerebro (`herramientas/eventos_vivo.py`) ya muestra el rebalanceo de fin de mes con su dirección, que solo se decide con el cierre del día de la señal. Prueba nueva en `tests/test_cerebro_eventos.py`.
 - **Primera fuente fuera del precio (elegida por Claude, para que Codex no la repita): compras de directivos, formulario 4 de la SEC (LAB-81).** Pasa el filtro C7. Opción `lab81`. **Resultado: no pasa** (22.281 compras operables; 2022–24 le gana al control el 50,3 %, +0,14 % neto p 0,28; contra SPY −0,79 %, p 0,91) (L74). Codex puede proponer otras dos.
-- **Siguiente:** segunda fuente fuera del precio, menos conocida o más rápida; revisar la primera entrada del rebalanceo (23-dic) y la primera corrida de `graficos_diario`.
+- **Segunda fuente fuera del precio: cómo salió cada subasta del Tesoro (cobertura y operadores primarios, LAB-82).** Se publica a las 13:00 y se apuesta desde las 13:15. Opción `lab82`.
+- **Siguiente:** correr LAB-82; revisar la primera entrada del rebalanceo (23-dic) y la primera corrida de `graficos_diario`.
 
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
