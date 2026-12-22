@@ -86,23 +86,19 @@ def vix_cboe(texto: str) -> pd.Series:
 
 
 def vix_vivo() -> pd.Series:
-    """VIX de FRED desde el inicio de la vigilancia. FRED publica el cierre al día siguiente; Cboe lo publica
-    la misma tarde, así que se agregan de Cboe solo los días que FRED aún no tiene (si Cboe falla, se sigue
-    solo con FRED). Con eso el pronóstico de hoy usa el VIX de hoy y el de 1 día cubre la sesión siguiente."""
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
+    """VIX desde el inicio de la vigilancia: Cboe, que es quien lo calcula y lo publica antes que nadie. FRED copia
+    la misma serie un día después y solo se consulta si Cboe falla: desde el 18-dic-2026 rechaza o deja colgadas
+    las consultas de la nube, y esperarla retrasaba cada publicación casi dos minutos."""
     try:
-        df = pd.read_csv(io.StringIO(_bajar(url).decode()), parse_dates=["observation_date"], index_col="observation_date")
-        s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
-    except (OSError, ValueError, KeyError) as exc:  # sin FRED se sigue con Cboe, que publica la misma serie
-        print(f"VIX de FRED no disponible ({type(exc).__name__}); se usa solo Cboe.")
-        s = pd.Series(dtype=float)
-    try:
-        c = vix_cboe(_bajar(CBOE_VIX).decode())
-        s = pd.concat([s, c.loc[c.index > s.index.max()]]) if len(s) else c
+        s = vix_cboe(_bajar(CBOE_VIX).decode())
     except (OSError, ValueError, KeyError) as exc:
-        if not len(s):
-            raise RuntimeError("VIX no disponible ni en FRED ni en Cboe") from exc
-        print(f"VIX de Cboe no disponible ({type(exc).__name__}); se usa solo FRED.")
+        print(f"VIX de Cboe no disponible ({type(exc).__name__}); se usa FRED.")
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd={monitor.INICIO_VIGILANCIA}"
+        try:
+            df = pd.read_csv(io.StringIO(_bajar(url).decode()), parse_dates=["observation_date"], index_col="observation_date")
+        except (OSError, ValueError, KeyError) as exc2:
+            raise RuntimeError("VIX no disponible ni en Cboe ni en FRED") from exc2
+        s = pd.to_numeric(df.iloc[:, 0], errors="coerce").dropna()
     return s.loc[s.index >= pd.Timestamp(monitor.INICIO_VIGILANCIA)]
 
 

@@ -29,19 +29,24 @@ def test_la_nube_usa_la_distribucion_guardada(tmp_path, monkeypatch):
         pdx.calibracion(5, tmp_path / "no_hay.npz")
 
 
-def test_vix_de_cboe_completa_lo_que_fred_no_tiene(monkeypatch):
-    fred = "observation_date,VIXCLS\n2026-12-09,20.7\n2026-12-10,\n"
-    cboe = "DATE,OPEN,HIGH,LOW,CLOSE\n12/08/2026,19,21,18,19.5\n12/09/2026,20,22,19,99.0\n12/10/2026,21,24,20,23.4\n"
-    monkeypatch.setattr(pdx, "_bajar", lambda url: (cboe if "cboe" in url else fred).encode())
-    v = pdx.vix_vivo()
-    assert v[pd.Timestamp("2026-12-09")] == 20.7  # lo que FRED ya tiene no se toca
-    assert v[pd.Timestamp("2026-12-10")] == 23.4  # el día que FRED aún no publica sale de Cboe
+def test_vix_sale_de_cboe_sin_esperar_a_fred(monkeypatch):
+    """22-dic-2026: FRED dejaba colgada cada corrida ~108 s antes de publicar; con Cboe sano no se consulta."""
+    cboe = "DATE,OPEN,HIGH,LOW,CLOSE\n12/08/2026,19,21,18,19.5\n12/09/2026,20,22,19,20.7\n12/10/2026,21,24,20,23.4\n"
+    pedidas = []
 
-    def falla(url):
+    def baja(url):
+        pedidas.append(url)
+        return cboe.encode()
+    monkeypatch.setattr(pdx, "_bajar", baja)
+    v = pdx.vix_vivo()
+    assert list(v) == [20.7, 23.4]  # desde el inicio de la vigilancia
+    assert pedidas == [pdx.CBOE_VIX]
+
+    def falla_cboe(url):
         if "cboe" in url:
             raise OSError("sin red")
-        return fred.encode()
-    monkeypatch.setattr(pdx, "_bajar", falla)
+        return b"observation_date,VIXCLS\n2026-12-09,20.7\n2026-12-10,\n"
+    monkeypatch.setattr(pdx, "_bajar", falla_cboe)
     assert list(pdx.vix_vivo().index) == [pd.Timestamp("2026-12-09")]
 
 
