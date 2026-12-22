@@ -77,7 +77,7 @@ def test_marcador_y_seccion():
     regs = a + sm.calificar(a, set(), _mercado(ses))
     mk = sm.marcador(regs)
     assert mk["prometedora"]["calificadas"] == 1 and mk["prometedora"]["aciertos"] == 1
-    assert "Seguimiento en sombra" in sm.seccion(regs) and "| prometedora | 1 | 1 | 1 (100 %)" in sm.seccion(regs)
+    assert "Seguimiento en sombra" in sm.seccion(regs) and "| prometedora | 1 | 1 | 1 (100 %) | 0 | 0 |" in sm.seccion(regs)
 
 
 def test_candidatos_por_nivel():
@@ -99,3 +99,15 @@ def test_las_pistas_se_prueban_tambien_en_activos_hermanos():
     assert ("SPY", "vs_TLT") in v and ("QQQ", "vs_TLT") in v and ("IWM", "vs_TLT") in v
     assert all(not (x.modo == "vs_SPY" and x.activo == "SPY") for x in ex.vecinos_de(
         ex.Espec("fomc", "DIA", 0, 1, "vs_SPY")))
+
+
+def test_una_corrida_por_la_tarde_no_anota_la_entrada_de_ese_dia_y_lo_tardio_se_anula():
+    ses = _ses()
+    ev = sm.calendarios_futuros(ses)
+    tarde = datetime(2027, 1, 7, 23, 5, tzinfo=UTC)  # 18:05 NY, después del cierre de entrada
+    assert sm.agendar([(DIA_TLT, "prometedora")], ses, ev, date(2027, 1, 7), tarde, set()) == []
+    ses2 = sm.sesiones_nyse(date(2026, 6, 1), date(2027, 1, 20))
+    a = _anotada(ses2)
+    a[0]["registrada"] = tarde.isoformat()
+    c = sm.calificar(a, set(), _mercado(ses2))
+    assert c[0]["resultado"].startswith("anulada")

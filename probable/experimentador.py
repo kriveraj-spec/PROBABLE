@@ -499,6 +499,32 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
     return out, estado
 
 
+def por_anio(m: Mercado, e: Espec) -> dict:
+    """Acierto y neto por año calendario 2016–2024 (la salida dentro del mismo año; 2025+ sellado)."""
+    g = ganancias(m, e)
+    out = {}
+    for y in range(DISENO[0].year, VERIFICACION[1].year):
+        x = _tramo(g, (date(y, 1, 1), date(y + 1, 1, 1)), m, e)
+        if len(x):
+            out[str(y)] = {"n": len(x), "acierto": round(100 * float((x > 0).mean()), 1),
+                           "media_pb": round(1e4 * float(x.mean()), 1)}
+    return out
+
+
+def robustez(m: Mercado, estado: dict, libro: list[dict]) -> dict:
+    """Año por año de las candidatas y prometedoras (descriptivo: no cambia ningún veredicto)."""
+    out = {}
+    for r in libro:
+        v = str(r.get("veredicto", ""))
+        if "espec" in r and (v.startswith(("PASA", "prometedora"))):
+            e = Espec(**r["espec"])
+            anios = por_anio(m, e)
+            out[e.id] = {"descripcion": r["descripcion"], "anios": anios,
+                         "a_favor": sum(1 for x in anios.values() if x["media_pb"] > 0)}
+    estado["robustez"] = out
+    return out
+
+
 def noche(m: Mercado, estado: dict, presupuesto: int, ahora: datetime, semilla: int,
           objetar=None) -> tuple[list[dict], dict]:
     """Los dos pasos seguidos (pruebas y uso local)."""
@@ -674,6 +700,14 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
                   if v else "—")
             t.append(f"| {x['descripcion']} | {d.get('z_medio', float('nan')):+.2f} | "
                      f"{100 * d.get('activos_a_favor', 0):.0f} % | {d.get('p', 1):.3f} | {vs} | {x['veredicto']} |")
+    rob = estado.get("robustez", {})
+    if rob:
+        t += ["", "## Año por año de lo más prometedor (2016–2024, salida dentro del año)", "",
+              "Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.", "",
+              "| experimento | años a favor | por año (acierto %, eventos) |", "|---|---:|---|"]
+        for x in rob.values():
+            celdas = ", ".join(f"{a}: {v['acierto']:.0f} % ({v['n']})" for a, v in sorted(x["anios"].items()))
+            t.append(f"| {x['descripcion']} | {x['a_favor']}/{len(x['anios'])} | {celdas} |")
     fam = sorted(estado["familias"].items(), key=lambda kv: -(1 + kv[1]["pasa"]) / (2 + kv[1]["pasa"] + kv[1]["falla"]))
     t += ["", "## Qué familias le están dando más (pasan el diseño / probadas)", ""]
     t += [f"- {k}: {f['pasa']}/{f['pasa'] + f['falla']}" for k, f in fam[:12]]

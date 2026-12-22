@@ -88,6 +88,7 @@ def probar(carpeta: Path, ahora: datetime) -> None:
     nuevos, estado = ex.probar(m, estado, p["tanda"], p["semilla"])
     nuevos += ex.metaanalisis(m, estado, ahora, p["semilla"])
     libro = _libro() + nuevos
+    ex.robustez(m, estado, libro)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")
     with LIBRO.open("a", encoding="utf-8") as f:
         for r in nuevos:

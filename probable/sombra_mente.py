@@ -21,8 +21,9 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
-from datetime import date, datetime
+from datetime import date, datetime, time
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -30,6 +31,7 @@ import pandas as pd
 from probable import experimentador as ex
 
 RAIZ = Path(__file__).resolve().parents[1]
+NY = ZoneInfo("America/New_York")
 HORIZONTE = 5  # sesiones hacia adelante en las que se anota una entrada
 NIVELES = ("candidata", "prometedora", "pasó el diseño", "pista")
 # Eventos sin fecha futura publicada en una fuente que la nube lea a diario: no se anotan (sin adivinar fechas).
@@ -93,10 +95,17 @@ def clave(e: ex.Espec, evento: date) -> str:
     return f"{e.id}@{evento.isoformat()}"
 
 
+def antes_de_entrar(registrada: datetime, entrada: date) -> bool:
+    """¿Se anotó antes del cierre de la sesión de entrada (con 30 min de margen)?"""
+    limite = datetime.combine(entrada, time(15, 30), NY)
+    return registrada < limite
+
+
 def agendar(cands: list[tuple[ex.Espec, str]], ses: list[date], eventos: dict[str, list[date]], hoy: date,
             ahora: datetime, ya: set[str], horizonte: int = HORIZONTE) -> list[dict]:
-    """Anota las señales cuya ENTRADA (cierre) cae entre hoy y `horizonte` sesiones después. `ses` debe llegar al
-    menos dos meses más allá de hoy, así el último mes de la lista no corta el fin de mes."""
+    """Anota las señales cuya ENTRADA (cierre) cae entre hoy y `horizonte` sesiones después, solo si `ahora` es
+    antes de ese cierre (una corrida a mano por la tarde no anota la entrada de ese mismo día). `ses` debe llegar
+    al menos dos meses más allá de hoy, así el último mes de la lista no corta el fin de mes."""
     pos = pd.Index(ses)
     h = int(pos.searchsorted(hoy))
     if h >= len(ses):
@@ -107,7 +116,7 @@ def agendar(cands: list[tuple[ex.Espec, str]], ses: list[date], eventos: dict[st
         for ev in eventos.get(e.evento, []):
             i = pos.get_loc(ev)
             ent, sal = i + e.desfase - 1, i + e.desfase - 1 + e.dias
-            if ent < 0 or sal >= len(ses) or not (hoy <= ses[ent] <= limite):
+            if ent < 0 or sal >= len(ses) or not (hoy <= ses[ent] <= limite) or not antes_de_entrar(ahora, ses[ent]):
                 continue
             k = clave(e, ev)
             if k in ya:
@@ -131,6 +140,9 @@ def calificar(anotadas: list[dict], calificadas: set[str], m: ex.Mercado) -> lis
         e = ex.Espec(**a["espec"])
         ev, ent_f, sal_f = (date.fromisoformat(a[k]) for k in ("evento_fecha", "entrada", "salida"))
         base = {"tipo": "calificada", "clave": a["clave"], "id": a["id"], "nivel": a["nivel"]}
+        if not antes_de_entrar(datetime.fromisoformat(a["registrada"]), ent_f):
+            out.append({**base, "resultado": "anulada (se anotó después del cierre de entrada)"})
+            continue
         if ev not in pos or ent_f not in pos or sal_f not in pos or e.activo not in m.cierres:
             out.append({**base, "resultado": "sin datos"})
             continue
@@ -167,6 +179,7 @@ def marcador(registros: list[dict]) -> dict:
         out[nivel] = {"anotadas": sum(1 for a in anot.values() if a["nivel"] == nivel),
                       "calificadas": len(res), "aciertos": sum(c["resultado"] == "acierto" for c in res),
                       "no_aplica": sum(c["resultado"].startswith("no aplica") for c in cs),
+                      "anuladas": sum(c["resultado"].startswith("anulada") for c in cs),
                       "media_pb": round(float(np.mean([c["neto_pb"] for c in res])), 1) if res else None}
     out["pendientes"] = sorted((a for k, a in anot.items() if k not in cal), key=lambda a: a["entrada"])
     return out
@@ -177,12 +190,13 @@ def seccion(registros: list[dict]) -> str:
     t = ["## Seguimiento en sombra (hacia adelante, sin órdenes)", "",
          ("Cada señal se anota de madrugada, antes de su entrada, con la regla congelada; se califica cuando cierra "
          "la sesión de salida. Hacen falta muchas señales antes de sacar conclusiones."), "",
-         "| nivel | anotadas | calificadas | aciertos | no aplica | neto medio |", "|---|---:|---:|---:|---:|---:|"]
+         "| nivel | anotadas | calificadas | aciertos | no aplica | anuladas | neto medio |",
+         "|---|---:|---:|---:|---:|---:|---:|"]
     for nivel in NIVELES:
         x = mk[nivel]
         ac = f"{x['aciertos']} ({100 * x['aciertos'] / x['calificadas']:.0f} %)" if x["calificadas"] else "—"
         media = "—" if x["media_pb"] is None else f"{x['media_pb']:+.1f} pb"
-        t.append(f"| {nivel} | {x['anotadas']} | {x['calificadas']} | {ac} | {x['no_aplica']} | {media} |")
+        t.append(f"| {nivel} | {x['anotadas']} | {x['calificadas']} | {ac} | {x['no_aplica']} | {x['anuladas']} | {media} |")
     pend = [p for p in mk["pendientes"] if p["nivel"] != "pista"][:10]
     if pend:
         t += ["", "Próximas señales (sin las pistas):", ""]

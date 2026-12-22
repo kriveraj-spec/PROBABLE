@@ -9,6 +9,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Primera señal de DIA/TLT:** entrada al cierre del 7-ene, salida al cierre del 8-ene (informe de empleo), si DIA sigue sobre su media de 50.
 - **Más seguimiento de pistas:** 35 % de cada tanda (antes 25 %) y los vecinos ahora incluyen activos hermanos (p. ej., SPY, QQQ, IWM contra TLT): si el efecto es real debería repetirse.
 - **Arreglo menor:** fechas de calendario anteriores a la primera sesión ya no se pegan a ella (no cambiaba resultados: caía en 2015).
+- **Corrida de prueba en la nube con este código (22-dic 23:05 UTC, sin fusionar):** 1.088 experimentos, 13 pasan el diseño, 0 la verificación, 6 prometedoras. Los activos hermanos repiten la pista: SPY contra TLT (65 % vs 52 %, p 0,013) e IWM contra TLT (82 % vs 50 %, p 0,016) el día del empleo con tendencia alcista, y DIA/TLT a 2 sesiones (p 0,015). Son la misma idea en activos muy correlacionados: cuenta como un indicio, no como tres. Ninguna llega al nivel de LORD++ (~0,0001).
+- **Arreglo tras esa corrida:** la corrida fue a las 18:05 NY y anotó 2 pistas con entrada al cierre de ese mismo día. Ahora no se anota nada después de las 15:30 NY del día de entrada, y lo anotado tarde se califica «anulada» (el archivo sigue siendo de solo agregar). Nueva tabla «año por año» de las prometedoras en `Experimentos.md` (2016–24, descriptiva).
 - **Pendiente:** hacen falta muchas señales para concluir algo (DIA/TLT da ~12 al año). Fuentes nuevas del PR 239 (formulario 4 y resultados de subastas) quedan como posibles eventos o filtros.
 
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude

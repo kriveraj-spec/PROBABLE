@@ -160,3 +160,21 @@ def test_amplitud_ignora_activos_sin_datos():
     m.cierres["VACIO"] = np.nan
     a = ex.amplitud(m, np.arange(100, 1500, 21), 1, ex.DISENO, np.random.default_rng(0))
     assert a["activos"] == 4
+
+
+def test_robustez_anio_por_anio_sin_2025():
+    ses = [d.date() for d in pd.bdate_range("2015-01-02", "2025-06-30")]
+    rng = np.random.default_rng(2)
+    r = pd.DataFrame(rng.normal(0.0002, 0.01, (len(ses), 2)), index=ses, columns=["SPY", "TLT"])
+    m = ex.Mercado((1 + r).cumprod() * 100, {"SPY": 1e-4, "TLT": 1e-4})
+    e = ex.Espec("inicio_mes", "SPY", 0, 1, "largo")
+    libro = [{"id": e.id, "espec": {"evento": "inicio_mes", "activo": "SPY", "desfase": 0, "dias": 1, "modo": "largo"},
+              "descripcion": e.describir(), "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+              "diseno": {"n": 72, "p": 0.005, "media_pb": 10.0, "acierto": 0.6, "acierto_base": 0.5},
+              "verificacion": {"n": 36, "p": 0.03, "media_pb": 9.0, "acierto": 0.6, "acierto_base": 0.5,
+                               "nivel_lord": 0.001, "prueba": 1}}]
+    est = ex.estado_vacio()
+    rob = ex.robustez(m, est, libro)
+    anios = rob[e.id]["anios"]
+    assert sorted(anios) == [str(y) for y in range(2016, 2025)] and all(v["n"] == 12 for v in anios.values())
+    assert "Año por año" in ex.informe(libro, est, [], datetime(2026, 12, 23, tzinfo=UTC))
