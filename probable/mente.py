@@ -159,6 +159,12 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
             continue
         ver = str(x.get("veredicto", ""))
         r = "pasa" if ver.startswith("PASA") else "prometedora" if ver.startswith("prometedora") else "no_pasa"
+        if x.get("tipo") == "amplio":
+            s.hechos.append(Hecho(x["id"], "experimento",
+                                  f"Metaanálisis propio: {x.get('descripcion', '')}. 2022–24: {v.get('sentido', '?')} en el "
+                                  f"{100 * v.get('activos_a_favor', 0):.0f} % de los activos, p {v.get('p_direccion', 1):.4f}",
+                                  "salidas/experimentos_mente.jsonl", resultado=r, fecha=x.get("preregistrado", "")))
+            continue
         s.hechos.append(Hecho(x["id"], "experimento",
                               f"Experimento propio: {x.get('descripcion', '')}. 2022–24: acierta "
                               f"{100 * v.get('acierto', 0):.0f} % vs {100 * v.get('acierto_base', 0):.0f} % en días "
@@ -515,6 +521,14 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
             continue
         v = x["verificacion"]
         fuerte = ver.startswith("PASA")
+        if x.get("tipo") == "amplio":
+            out.append(Propuesta(
+                f"Vigilar en sombra el evento amplio: {x['descripcion']}",
+                (f"Mi metaanálisis ({x['id']}) ve que en 2022–24 el {100 * v.get('activos_a_favor', 0):.0f} % de los "
+                 f"activos va hacia «{v.get('sentido', '?')}» ese día (p {v.get('p_direccion', 1):.4f}). Primero hay que "
+                 "ver qué activo y qué jugada lo aprovechan neto de costos."),
+                "Claude", 0.7 if fuerte else 0.4, [x["id"]], "experimento"))
+            continue
         out.append(Propuesta(
             f"Vigilar en sombra: {x['descripcion']}",
             (f"Lo encontré yo sola ({x['id']}, pre-registrado {x.get('preregistrado', '?')[:10]}): en 2022–24 acierta "

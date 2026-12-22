@@ -26,6 +26,7 @@ def test_calendarios_basicos():
     assert date(2016, 1, 15) in ev["opex"]  # tercer viernes
     assert date(2019, 7, 3) in ev["vispera_feriado"] and date(2019, 7, 5) in ev["post_feriado"]
     assert len(ev["fomc"]) >= 60  # 8 reuniones por año 2016–2024
+    assert len(ev["ipc"]) >= 100 and len(ev["empleo"]) >= 100  # mensuales 2016–2024
 
 
 def test_ganancias_no_mira_despues_de_la_salida():
@@ -119,3 +120,23 @@ def test_sigue_pistas_antes_que_terreno_nuevo():
     seg = [e for e, _, por in elegidos if por.startswith("sigo la pista")]
     assert len(seg) == 5 and all(e in ex.vecinos_de(base) for e in seg)
     assert len(elegidos) == 20 and len({e.id for e, _, _ in elegidos}) == 20
+
+
+def test_metaanalisis_ve_un_efecto_amplio_y_no_repite():
+    rng = np.random.default_rng(1)
+    ses = [d.date() for d in pd.bdate_range("2015-01-02", "2024-12-31")]
+    cols = [f"A{i}" for i in range(12)] + ["SPY", "TLT"]
+    comun = rng.normal(0, 0.008, (len(ses), 1))
+    r = pd.DataFrame(comun + rng.normal(0.0003, 0.006, (len(ses), len(cols))), index=ses, columns=cols)
+    ini = pd.Series(ses, index=ses).groupby([d.year * 100 + d.month for d in ses]).min()
+    r.loc[list(ini)] += 0.004  # todos suben un poco el primer día hábil del mes
+    m = ex.Mercado((1 + r).cumprod() * 100, {a: 2e-4 for a in cols})
+    est = ex.estado_vacio()
+    out = ex.metaanalisis(m, est, datetime(2026, 12, 22, tzinfo=UTC), 3)
+    hit = next(x for x in out if x["espec"] == {"evento": "inicio_mes", "desfase": 0, "dias": 1})
+    assert hit["diseno"]["sentido"] == "sube" and hit["diseno"]["p"] < 0.01
+    assert hit["veredicto"].startswith(("PASA", "prometedora"))
+    assert "inicio_mes" in est["eventos_amplios"]
+    assert ex.metaanalisis(m, est, datetime(2026, 12, 23, tzinfo=UTC), 4) == []
+    txt = ex.informe(out, est, out, datetime(2026, 12, 22, tzinfo=UTC))
+    assert "Metaanálisis por evento" in txt
