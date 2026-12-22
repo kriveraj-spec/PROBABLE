@@ -89,3 +89,24 @@ def test_pagos_pesan_por_rendimiento_y_capital():
 def test_fechas_wasde_completas():
     f = [date.fromisoformat(d) for d in json.loads(fd.WASDE.read_text(encoding="utf-8"))["fechas"]]
     assert len(f) == 107 and f == sorted(set(f)) and all(d.weekday() < 5 and d < fd.SELLO for d in f)
+
+
+def test_varias_sesiones_se_componen_por_pata():
+    ses = _ses()
+    r = np.zeros((len(ses), 2))
+    r[101], r[102] = [0.10, 0], [-1 / 11, 0]  # sube 10 % y vuelve al mismo precio
+    ev = [fd.evento(ses, 100, 102, 1, 0.0, 0.0)]
+    assert np.isclose(fd.medir(ev, r, ses).neto[0], 0)
+    assert np.isclose(fd.medir(ev, r[:, 1], ses, r[:, 0]).neto[0], 0)
+
+
+def test_precio_faltante_en_eventos_quita_la_cobertura():
+    ses = _ses()
+    r = np.random.default_rng(4).normal(0, 0.01, len(ses))
+    evs = fd.f3_gas(ses)
+    assert fd.cobertura_eventos(fd.medir(evs, r, ses))
+    for e in [e for e in evs if e["fecha"].year == 2023][:20]:
+        r[e["sale"]] = np.nan  # menos del 1 % de las sesiones, más del 10 % de los eventos del juicio
+    ev = fd.medir(evs, r, ses)
+    assert np.isfinite(r).mean() > 0.99 and not fd.cobertura_eventos(ev)
+    assert fd.juzgar({"gas": (ev, False)})[0]["gas"]["juicio"]["n"] == len(fd.bloque(ev, fd.JUICIO)) - 20

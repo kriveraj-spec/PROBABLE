@@ -42,3 +42,7 @@ Objeción: «F2 tiene poca potencia». Respuesta: cierto. Se esperan unos 6 pb p
 Objeción: «F5 se parece a LAB-75 y F4 a LAB-5». Respuesta: LAB-75 fue acciones contra bonos; aquí son acciones contra acciones. LAB-5 compraba siempre; aquí la dirección depende de la presión previa y la fecha se mueve con la regla de liquidación. Aun así cuentan como pruebas nuevas.
 
 Objeción: «Son efectos ya publicados y pueden haberse agotado». Respuesta: es justo lo que mide 2022–2024. Los propios autores de F3 señalan que el efecto venía bajando.
+
+## Fe de errata (22-dic-2026, después de la primera corrida)
+
+La revisión de Codex en el PR 230 encontró dos diferencias entre el código y este protocolo. Los rendimientos de varias sesiones se sumaban en vez de componerse (afecta a F1, F4 y F5). La cobertura del 90 % se medía por sesiones y no por eventos. Se corrige el código y se repite la corrida. Las reglas, los tramos y la forma de juzgar no cambian. Primera corrida, en exceso y p de 2022–2024: F1 −2,0 (0,60); F2 −6,0 (0,75); F3 +13,7 (0,34); F4 +28,9 (0,18); F5 +6,3 (0,39); F6 −32,0 (0,90).

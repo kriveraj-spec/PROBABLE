@@ -139,22 +139,39 @@ def f6_wasde(ses: list[date], fechas: list[date]) -> list[dict]:
 
 # ---------------- medida ----------------
 
-def medir(evs: list[dict], r: np.ndarray, ses: list[date]) -> pd.DataFrame:
-    """Neto (`neto`) y exceso (`x`): el exceso resta la media diaria de los días sin evento del mismo tramo."""
+def compuesto(r: np.ndarray, a: int, z: int) -> float:
+    """Rendimiento del cierre `a` al cierre `z`: cada activo se compone por separado y la canasta pesa igual al entrar."""
+    return float((np.prod(1 + r[a + 1: z + 1], axis=0) - 1).mean())
+
+
+def medir(evs: list[dict], r: np.ndarray, ses: list[date], contra: np.ndarray | None = None) -> pd.DataFrame:
+    """Neto (`neto`) y exceso (`x`): el exceso resta la media diaria de los días sin evento del mismo tramo.
+    `r` es sesiones × activos de la canasta; `contra`, la pata contraria de un par. Un evento al que le falte un precio
+    queda con x vacío: se descarta al resumir, pero cuenta como esperado en la cobertura."""
+    r = np.asarray(r, float).reshape(len(ses), -1)
+    diario = r.mean(axis=1) - (0 if contra is None else contra)
     ev = pd.DataFrame(evs)
     ev = ev.loc[(ev.fecha >= DISENO[0]) & (ev.fecha < JUICIO[1])].reset_index(drop=True)
     en_evento = np.zeros(len(ses), bool)
     for a, z in zip(ev.entra, ev.sale, strict=True):
         en_evento[a + 1: z + 1] = True
     f = np.array(ses)
-    bruto = np.array([r[a + 1: z + 1].sum() for a, z in zip(ev.entra, ev.sale, strict=True)])
+    bruto = np.array([compuesto(r, a, z) - (0 if contra is None else compuesto(contra[:, None], a, z))
+                      for a, z in zip(ev.entra, ev.sale, strict=True)])
     media = np.zeros(len(ev))
     for a, z in (DISENO, JUICIO):
-        resto = r[(f >= a) & (f < z) & ~en_evento]
+        resto = diario[(f >= a) & (f < z) & ~en_evento]
         media[((ev.fecha >= a) & (ev.fecha < z)).to_numpy()] = np.nanmean(resto) if len(resto) else 0.0
     ev["neto"] = ev.s * bruto - ev.costo
     ev["x"] = ev.s * (bruto - media * (ev.sale - ev.entra)) - ev.costo
-    return ev.loc[np.isfinite(ev.x)].reset_index(drop=True)
+    return ev
+
+
+def cobertura_eventos(ev: pd.DataFrame, esperados: list[date] | None = None) -> bool:
+    """Al menos 90 % de los eventos esperados con todos sus precios, en cada tramo por separado."""
+    validos = ev.loc[np.isfinite(ev.x)]
+    todos = pd.DataFrame({"fecha": esperados if esperados is not None else list(ev.fecha)})
+    return all(len(bloque(validos, t)) >= 0.9 * max(1, len(bloque(todos, t))) for t in (DISENO, JUICIO))
 
 
 def resumir(ev: pd.DataFrame) -> dict:
@@ -170,6 +187,7 @@ def resumir(ev: pd.DataFrame) -> dict:
 def juzgar(pruebas: dict[str, tuple[pd.DataFrame, bool]]) -> tuple[dict, dict[str, bool]]:
     res, ps = {}, {}
     for h, (ev, suficiente) in pruebas.items():
+        ev = ev.loc[np.isfinite(ev.x.astype(float))]
         d, j = resumir(bloque(ev, DISENO)), resumir(bloque(ev, JUICIO))
         ok = suficiente and d["x"] > 0 and j["x"] > 0 and j["neto"] > 0
         res[h] = {"datos": suficiente, "diseno": d, "juicio": j,
@@ -268,20 +286,20 @@ def main(carpeta: str) -> None:
     spy = c.SPY.to_numpy()
     cobertura = r.loc[[d >= DISENO[0] for d in ses]].notna().mean()
     notas = ["Sesiones con precio, 2016–24: " + ", ".join(f"{a} {100 * v:.1f} %" for a, v in cobertura.items())]
-    datos = {a: bool(cobertura[a] >= 0.9) for a in ACTIVOS}
 
-    pares = {a: medir(f5_paises(ses, spy, c[a].to_numpy(), a), (r.SPY - r[a]).to_numpy(), ses) for a in PAISES}
-    f5 = pd.concat(pares.values()).groupby("fecha", as_index=False)[["x", "neto", "costo"]].mean()
+    pares = {a: medir(f5_paises(ses, spy, c[a].to_numpy(), a), r.SPY.to_numpy(), ses, r[a].to_numpy()) for a in PAISES}
+    f5 = pares["EFA"][["fecha"]].assign(**{k: (pares["EFA"][k] + pares["EEM"][k]) / 2 for k in ("x", "neto", "costo")})
+    f1 = medir(f1_divisas(ses, spy), r[DIVISAS].to_numpy(), ses)
+    f3, f4 = medir(f3_gas(ses), r.UNG.to_numpy(), ses), medir(f4_efectivo(ses, spy), r.SPY.to_numpy(), ses)
     wasde = [date.fromisoformat(d) for d in json.loads(WASDE.read_text(encoding="utf-8"))["fechas"]]
-    f6 = medir(f6_wasde(ses, wasde), r[GRANOS].mean(axis=1).to_numpy(), ses)
+    f6 = medir(f6_wasde(ses, wasde), r[GRANOS].to_numpy(), ses)
     pruebas = {
-        "F1 cobertura de divisas": (medir(f1_divisas(ses, spy), r[DIVISAS].mean(axis=1).to_numpy(), ses),
-                                    all(datos[a] for a in DIVISAS)),
+        "F1 cobertura de divisas": (f1, cobertura_eventos(f1)),
         "F2 pago de dividendos": (pd.DataFrame(columns=["fecha", "x", "neto", "costo"]), False),
-        "F3 inventario de gas": (medir(f3_gas(ses), r.UNG.to_numpy(), ses), datos["UNG"]),
-        "F4 efectivo de fin de mes": (medir(f4_efectivo(ses, spy), r.SPY.to_numpy(), ses), datos["SPY"]),
-        "F5 rebalanceo entre países": (f5, all(datos[a] for a in PAISES)),
-        "F6 informe WASDE": (f6, all(datos[a] for a in GRANOS) and len(f6) >= 0.9 * len(wasde)),
+        "F3 inventario de gas": (f3, cobertura_eventos(f3)),
+        "F4 efectivo de fin de mes": (f4, cobertura_eventos(f4)),
+        "F5 rebalanceo entre países": (f5, cobertura_eventos(f5)),
+        "F6 informe WASDE": (f6, cobertura_eventos(f6, wasde)),
     }
     try:
         div = dividendos()
