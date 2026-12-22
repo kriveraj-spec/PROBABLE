@@ -140,3 +140,23 @@ def test_metaanalisis_ve_un_efecto_amplio_y_no_repite():
     assert ex.metaanalisis(m, est, datetime(2026, 12, 23, tzinfo=UTC), 4) == []
     txt = ex.informe(out, est, out, datetime(2026, 12, 22, tzinfo=UTC))
     assert "Metaanálisis por evento" in txt
+
+
+def test_diseno_no_lee_precios_de_la_verificacion():
+    m1 = _mercado()
+    m2 = _mercado()
+    m2.cierres.loc[m2.cierres.index >= date(2022, 1, 1)] *= 3  # cambiar 2022+ no puede mover el diseño
+    rng1, rng2 = np.random.default_rng(0), np.random.default_rng(0)
+    e = ex.Espec("fin_mes", "AAA", -1, 5, "largo")
+    d1, d2 = ex.medir(m1, e, ex.DISENO, rng1), ex.medir(m2, e, ex.DISENO, rng2)
+    assert d1["n"] == d2["n"] and d1["media_pb"] == d2["media_pb"] and d1["p"] == d2["p"]
+    a1 = ex.amplitud(m1, np.arange(100, 1500, 21), 5, ex.DISENO, np.random.default_rng(0))
+    a2 = ex.amplitud(m2, np.arange(100, 1500, 21), 5, ex.DISENO, np.random.default_rng(0))
+    assert a1 == a2
+
+
+def test_amplitud_ignora_activos_sin_datos():
+    m = _mercado()
+    m.cierres["VACIO"] = np.nan
+    a = ex.amplitud(m, np.arange(100, 1500, 21), 1, ex.DISENO, np.random.default_rng(0))
+    assert a["activos"] == 4

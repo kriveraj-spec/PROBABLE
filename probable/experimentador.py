@@ -264,15 +264,22 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Seri
     return g[np.isfinite(g.to_numpy())]
 
 
-def _tramo(g: pd.Series, r: tuple[date, date]) -> pd.Series:
-    return g[(g.index >= r[0]) & (g.index < r[1])]
+def _tramo(g: pd.Series, r: tuple[date, date], m: Mercado | None = None, e: Espec | None = None) -> pd.Series:
+    """Eventos del tramo. Con `m` y `e` exige además que la SALIDA caiga dentro del tramo: así ningún precio de
+    2022–24 entra al diseño (ni de 2025+ a la verificación)."""
+    ok = (g.index >= r[0]) & (g.index < r[1])
+    if m is not None and e is not None and len(g):
+        i = pd.Index(m.ses).get_indexer(list(g.index)) + e.desfase - 1 + e.dias
+        salida = np.array([m.ses[k] if 0 <= k < len(m.ses) else date.max for k in i])
+        ok &= salida < r[1]
+    return g[ok]
 
 
 def placebo(m: Mercado, e: Espec, g: pd.Series, rango: tuple[date, date], rng: np.random.Generator,
             sorteos: int = SORTEOS_PLACEBO) -> dict:
     """La misma regla en días cualquiera del tramo: acierto de base y p de que la media del evento salga por azar."""
     todos = [d for d in m.ses if rango[0] <= d < rango[1]]
-    base = _tramo(ganancias(m, e, anclas=todos), rango).to_numpy()
+    base = _tramo(ganancias(m, e, anclas=todos), rango, m, e).to_numpy()
     n = len(g)
     if n == 0 or len(base) < 2 * n:
         return {"acierto_base": float("nan"), "p": 1.0}
@@ -283,7 +290,7 @@ def placebo(m: Mercado, e: Espec, g: pd.Series, rango: tuple[date, date], rng: n
 
 def medir(m: Mercado, e: Espec, rango: tuple[date, date], rng: np.random.Generator,
           sorteos: int = SORTEOS_PLACEBO) -> dict:
-    g = _tramo(ganancias(m, e), rango)
+    g = _tramo(ganancias(m, e), rango, m, e)
     if len(g) == 0:
         return {"n": 0}
     pl = placebo(m, e, g, rango, rng, sorteos)
@@ -512,6 +519,9 @@ def amplitud(m: Mercado, entradas: np.ndarray, dias: int, rango: tuple[date, dat
     n_ses = len(m.ses)
     k_ok = np.array([rango[0] <= d < rango[1] for d in m.ses])
     k_ok[max(n_ses - dias, 0):] = False
+    salida_ok = np.zeros(n_ses, dtype=bool)  # la salida (k + dias) también dentro del tramo
+    salida_ok[:max(n_ses - dias, 0)] = np.array([d < rango[1] for d in m.ses[dias:]])
+    k_ok &= salida_ok
     k_ok[:5] = False
     base_idx = np.flatnonzero(k_ok)
     entradas = entradas[np.isin(entradas, base_idx)]
@@ -531,9 +541,15 @@ def amplitud(m: Mercado, entradas: np.ndarray, dias: int, rango: tuple[date, dat
     nul = estad(rng.integers(0, len(base_idx), (sorteos, n)))
     p_val = (1 + np.sum(np.abs(nul) >= abs(obs))) / (sorteos + 1)
     p_dir = (1 + np.sum(nul * np.sign(obs) >= abs(obs))) / (sorteos + 1)
-    sube = float(np.nanmean(np.nanmean(r[[pos[k] for k in entradas]], 0) > mu))
+    with np.errstate(all="ignore"):
+        ev_mu = np.nanmean(r[[pos[k] for k in entradas]], 0)
+    validos = np.isfinite(ev_mu) & np.isfinite(mu)  # activos sin datos no cuentan ni a favor ni en contra
+    if not validos.any():
+        return {"n": int(n)}
+    a_favor = (ev_mu[validos] > mu[validos]) if obs > 0 else (ev_mu[validos] < mu[validos])
     return {"n": int(n), "z_medio": round(obs, 3), "p": round(float(p_val), 4), "p_direccion": round(float(p_dir), 4),
-            "activos_a_favor": round(sube if obs > 0 else 1 - sube, 3), "sentido": "sube" if obs > 0 else "baja"}
+            "activos_a_favor": round(float(a_favor.mean()), 3), "activos": int(validos.sum()),
+            "sentido": "sube" if obs > 0 else "baja"}
 
 
 def metaanalisis(m: Mercado, estado: dict, ahora: datetime, semilla: int) -> list[dict]:
