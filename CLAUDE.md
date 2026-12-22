@@ -4,13 +4,13 @@ Rivera dirige el proyecto y trabajará contigo desde Claude Code en Windows. Con
 
 ## Al comenzar una sesión
 
-0. Para ahorrar tokens, busca con grep en [el mapa](coordinacion/MAPA.md) (módulos, comandos, hipótesis y reglas; una línea cada uno) antes de abrir archivos. La skill del proyecto `.claude/skills/probable` explica cómo.
+0. Consulta a la mente de PROBABLE: lee `coordinacion/Mente.md` de la rama `estado-paper` o corre `uv run python -m herramientas.mente --estado-git pensar`. Antes de proponer una hipótesis, pregúntasela (`preguntar "propongo …"`). Ver [la guía](coordinacion/Hablar_con_PROBABLE.md).
 
-0b. Consulta a la mente de PROBABLE: lee `coordinacion/Mente.md` de la rama `estado-paper` o corre `uv run python -m herramientas.mente --estado-git pensar`. Antes de proponer una hipótesis, pregúntasela (`preguntar "propongo …"`). Ver [la guía](coordinacion/Hablar_con_PROBABLE.md).
-
-1. Lee [el tablero](coordinacion/Tablero.md) y revisa la rama, el último commit y los cambios locales. Conserva el trabajo pendiente. Si estás en otra rama, comprueba que incluye esta base antes de editar. No sobrescribas archivos locales ni uses reinicios destructivos.
+1. Lee la primera entrada del [tablero](coordinacion/Tablero.md) y revisa la rama, el último commit y los cambios locales. Conserva el trabajo pendiente: hay varios hilos y también Codex en el mismo repositorio. Si estás en otra rama, comprueba que incluye esta base antes de editar. No sobrescribas archivos locales ni uses reinicios destructivos. Para lo demás busca antes de abrir: [el mapa](coordinacion/MAPA.md) tiene una línea por módulo, comando, hipótesis y regla, y la skill `.claude/skills/probable` explica el flujo de una hipótesis.
 2. Lee solo el documento de la tarea actual. No cargues el historial de conversaciones, el PDF ni todo el archivo de investigación por defecto. Los encargos de rondas anteriores son antecedentes, no tareas vigentes.
 3. Haz un paso pequeño con criterio de aceptación. Al terminar, actualiza el tablero en tu rama con evidencia, pendientes y siguiente paso. Mantén la respuesta breve. Pide confirmación al cambiar de etapa, asumir gastos, conectar una cuenta o modificar permisos. Usa ramas de trabajo y PR revisables. No fusiones automáticamente.
+
+4. En la nube, prepara el entorno con `bash herramientas/entorno_nube.sh` (segundos; `uv sync` baja más de 4 GB de CUDA que solo usa la laptop) y corre las pruebas con `bash herramientas/pruebas_rapidas.sh`. Toda cifra que des sale de un cálculo hecho con código, no de cabeza.
 
 ## Qué quiere Rivera
 
@@ -21,7 +21,7 @@ La visión es multimercado. Empezar por SPY y BTC/USD por separado como candidat
 ## Alcance vigente
 
 - Entorno, documentación, pruebas y preparación de simulación. No se ha autorizado operar, recibir dinero, conectar cuentas, automatizar órdenes reales ni contratar servicios. No abrir cuentas ni solicitar claves en el chat. Sin gasto adicional. S/20–50 fue un presupuesto posible, no una autorización.
-- Estado a diciembre de 2026: hay datos de Alpaca (SIP) y FRED en `datos/`, pronósticos de rango validados, vigilancia en vivo desde el 2026-12-09 y una rutina diaria programada. No hay ventaja de dirección demostrada. Ver [el mapa](coordinacion/MAPA.md) y la [memoria](coordinacion/Memoria_compartida.md).
+- Estado a diciembre de 2026: hay datos de Alpaca (SIP) y FRED en `datos/`, pronósticos de rango validados, vigilancia en vivo desde el 2026-12-09 y una rutina diaria programada. No hay ventaja demostrada para adivinar la dirección en general; solo tienen evidencia algunas señales con fecha conocida (víspera de la Fed y rebalanceo de fin de mes; la de subastas está en revisión). Ver [el mapa](coordinacion/MAPA.md) y la [memoria](coordinacion/Memoria_compartida.md).
 - Una laptop Windows 11, i5-13420H, 16 GB RAM y RTX 4050 Laptop de 6 GB. Al diagnóstico quedaban 98 GB libres. No hay segundo servidor. CPU primero. Si el equipo duerme o pierde conexión, la vigilancia se interrumpe. Una revisión de repositorio no equivale a monitoreo financiero.
 - Proyecto local en C:\dev\PROBABLE con Python 3.12 gestionado por uv. No tocar el Python global. No instalar CUDA, Docker o modelos pesados por anticipado. Ver [entorno](coordinacion/Entorno_Local.md). Mantener secretos, datos sujetos a licencia y bitácoras personales fuera de Git. No mostrar el contenido de .env. El CSV versionado es una plantilla, no una cuenta real.
 

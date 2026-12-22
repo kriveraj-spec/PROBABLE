@@ -8,7 +8,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - REGLA Bloque sellado 2025-01-02 a 2026-12-08: nunca se abre. El vivo empieza el 2026-12-09 (`monitor.INICIO_VIGILANCIA`).
 - REGLA Toda hipótesis nueva: protocolo `investigacion/LABN.md` con adenda C7 → `herramientas.etiquetar` → registro → correr → registrar evidencia → `probable.explicador` → memoria y lecciones.
 - REGLA `datos/` y `salidas/` no se versionan: en Git solo agregados.
-- REGLA Pruebas: `uv run --locked pytest -o addopts='' -q`; estilo: `uv run --locked ruff check .`.
+- REGLA Pruebas: `bash herramientas/pruebas_rapidas.sh` (en paralelo) o `uv run --locked pytest -o addopts='' -q`; estilo: `uv run --locked ruff check .`.
 
 ## Documentos clave
 

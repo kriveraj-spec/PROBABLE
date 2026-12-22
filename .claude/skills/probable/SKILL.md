@@ -22,3 +22,4 @@ description: Cómo trabajar en PROBABLE con pocos tokens. Úsala al empezar cual
    6. Corre `probable.explicador` otra vez. También regenera el mapa.
    7. Actualiza la memoria y las lecciones, y abre el PR.
 5. Si cambias módulos, corre `uv run python -m herramientas.mapa` para que el mapa siga al día.
+6. En la nube: entorno con `bash herramientas/entorno_nube.sh` y pruebas con `bash herramientas/pruebas_rapidas.sh` (acepta archivos sueltos para repetir solo lo que falló).
