@@ -73,6 +73,14 @@ MODOS = {
     "revierte5": "ir contra lo que se movió en las 5 sesiones previas",
     "sigue5": "seguir lo que se movió en las 5 sesiones previas",
 }
+FILTROS = {
+    "ninguno": "",
+    "tend_arriba": "el activo está sobre su media de 50 sesiones",
+    "tend_abajo": "el activo está bajo su media de 50 sesiones",
+    "vol_alta": "su volatilidad de 20 sesiones está sobre su mediana histórica",
+    "vol_baja": "su volatilidad de 20 sesiones está bajo su mediana histórica",
+}
+SEGUIMIENTO = 0.25  # parte de cada tanda para explorar alrededor de lo que casi pasó
 NUCLEO = ("SPY", "QQQ", "IWM", "DIA", "TLT", "IEF", "GLD", "XLF", "XLK", "XLE", "HYG", "SMH")
 # Eventos vecinos de las tres señales que sí pasaron (víspera Fed, subastas, rebalanceo de fin de mes).
 CERCA_DE_LO_QUE_PASO = {"fomc": "LAB-44", "subasta_larga": "LAB-50", "fin_mes": "LAB-74"}
@@ -147,16 +155,24 @@ class Espec:
     desfase: int
     dias: int
     modo: str
+    filtro: str = "ninguno"
 
     @property
     def id(self) -> str:
-        return "X-" + hashlib.sha1(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()[:10]
+        d = asdict(self)
+        if d["filtro"] == "ninguno":  # mismo id que la versión sin filtros (no repetir lo ya probado)
+            del d["filtro"]
+        return "X-" + hashlib.sha1(json.dumps(d, sort_keys=True).encode()).hexdigest()[:10]
 
     def describir(self) -> str:
         cuando = ("el mismo día del evento" if self.desfase == 0 else
                   f"{abs(self.desfase)} sesión(es) {'antes' if self.desfase < 0 else 'después'} del evento")
-        return (f"{MODOS[self.modo].capitalize()} {self.activo} {cuando} ({EVENTOS[self.evento]}) y mantener "
-                f"{self.dias} sesión(es)")
+        a = self.activo
+        que = {"largo": f"Comprar {a}", "corto": f"Vender {a}", "vs_SPY": f"Comprar {a} contra SPY",
+               "vs_TLT": f"Comprar {a} contra TLT", "revierte5": f"Ir contra el movimiento de 5 sesiones de {a}",
+               "sigue5": f"Seguir el movimiento de 5 sesiones de {a}"}[self.modo]
+        si = f", solo si {FILTROS[self.filtro]}" if self.filtro != "ninguno" else ""
+        return f"{que} {cuando} ({EVENTOS[self.evento]}){si}, y mantener {self.dias} sesión(es)"
 
 
 def gramatica(activos: list[str]) -> list[Espec]:
@@ -168,7 +184,8 @@ def gramatica(activos: list[str]) -> list[Espec]:
                     for m in MODOS:
                         if (m == "vs_SPY" and a == "SPY") or (m == "vs_TLT" and a == "TLT"):
                             continue
-                        out.append(Espec(ev, a, o, h, m))
+                        for f in FILTROS:
+                            out.append(Espec(ev, a, o, h, m, f))
     return out
 
 
@@ -184,6 +201,26 @@ class Mercado:
         self.cierres = self.cierres.sort_index()
         self.ses = list(self.cierres.index)
         self.eventos = calendarios(self.ses)
+        self._cond: dict[tuple[str, str], np.ndarray] = {}
+
+    def condicion(self, activo: str, filtro: str) -> np.ndarray:
+        """Por sesión k: ¿se cumple el filtro con precios hasta el cierre de k? (nada posterior)."""
+        if filtro == "ninguno":
+            return np.ones(len(self.ses), dtype=bool)
+        clave = (activo, filtro)
+        if clave not in self._cond:
+            p = self.cierres[activo]
+            if filtro.startswith("tend"):
+                ma = p.rolling(50).mean()
+                c = (p > ma) if filtro == "tend_arriba" else (p < ma)
+                c = c & ma.notna()
+            else:
+                v = p.pct_change().rolling(20).std()
+                med = v.expanding(min_periods=250).median()
+                c = (v > med) if filtro == "vol_alta" else (v < med)
+                c = c & med.notna()
+            self._cond[clave] = c.to_numpy(dtype=bool)
+        return self._cond[clave]
 
 
 def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Series:
@@ -202,6 +239,7 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Seri
     ent = i + e.desfase - 1
     sal = ent + e.dias
     val = (ent >= 5) & (sal < len(p))
+    val[val] &= m.condicion(e.activo, e.filtro)[ent[val]]
     ent, sal = ent[val], sal[val]
     fechas = [f for f, v in zip(fechas, val, strict=False) if v]
     r = p[sal] / p[ent] - 1
@@ -298,27 +336,62 @@ def _beta(estado: dict, clave: str, rng: np.random.Generator) -> float:
     return float(rng.beta(1 + f["pasa"], 1 + f["falla"]))
 
 
+def vecinos_de(e: Espec) -> list[Espec]:
+    """Variantes que cambian una sola cosa: el día de entrada (al lado), cuántos días mantener o el filtro."""
+    out = []
+    i = DESFASES.index(e.desfase) if e.desfase in DESFASES else 0
+    for j in (i - 1, i + 1):
+        if 0 <= j < len(DESFASES):
+            out.append(Espec(e.evento, e.activo, DESFASES[j], e.dias, e.modo, e.filtro))
+    out += [Espec(e.evento, e.activo, e.desfase, h, e.modo, e.filtro) for h in DIAS if h != e.dias]
+    out += [Espec(e.evento, e.activo, e.desfase, e.dias, e.modo, f) for f in FILTROS if f != e.filtro]
+    return out
+
+
+def seguir_pistas(estado: dict, k: int, hechos: set[str]) -> list[tuple[Espec, float, str]]:
+    """Como una científica: antes de ir a terreno nuevo, mira alrededor de lo que casi pasó (o pasó el diseño).
+    Las pistas más fuertes (p más bajo) primero."""
+    out, vistos = [], set(hechos)
+    for pista in sorted(estado.get("pistas", []), key=lambda x: x["p"]):
+        base = Espec(**pista["espec"])
+        for v in vecinos_de(base):
+            if v.id in vistos:
+                continue
+            vistos.add(v.id)
+            porque = (f"sigo la pista de {pista['id']} (p {pista['p']:.3f} en 2016–21): "
+                      "cambio una sola cosa para ver si el efecto es real o casualidad")
+            out.append((v, 1.0 - pista["p"], porque))
+            if len(out) >= k:
+                return out
+    return out
+
+
 def elegir(candidatos: list[Espec], estado: dict, k: int, rng: np.random.Generator,
            objetar=None, muestra: int = 4000) -> list[tuple[Espec, float, str]]:
-    """Thompson sobre familias (evento, modo, activo) + relevancia + novedad. `objetar(texto)` devuelve el id de un
-    intento fallido que ya cubre la idea (la memoria de la mente) o None."""
+    """Una parte sigue pistas (vecinos de lo que casi pasó); el resto, Thompson sobre familias (evento, modo,
+    activo, filtro) + relevancia + novedad. `objetar(texto)` devuelve el id de un intento fallido que ya cubre la
+    idea (la memoria de la mente) o None."""
     hechos = set(estado["probados"])
+    pistas = seguir_pistas(estado, int(SEGUIMIENTO * k), hechos)
+    hechos |= {c.id for c, _, _ in pistas}
+    k -= len(pistas)
     vecinos: dict[tuple[str, str], int] = {}
     for x in estado.get("vistos", []):
         vecinos[(x[0], x[1])] = vecinos.get((x[0], x[1]), 0) + 1
     libres = [c for c in candidatos if c.id not in hechos]
-    if not libres:
-        return []
+    if not libres or k <= 0:
+        return pistas
     pool = [libres[i] for i in rng.choice(len(libres), size=min(muestra, len(libres)), replace=False)]
     puntaje = []
     for c in pool:
         th = (_beta(estado, "evento:" + c.evento, rng) + _beta(estado, "modo:" + c.modo, rng)
-              + _beta(estado, "activo:" + c.activo, rng)) / 3
+              + _beta(estado, "activo:" + c.activo, rng) + _beta(estado, "filtro:" + c.filtro, rng)) / 4
         rel = 0.15 * (c.activo in NUCLEO) + 0.10 * (c.evento in CERCA_DE_LO_QUE_PASO)
         nov = -0.03 * min(vecinos.get((c.evento, c.activo), 0), 10)
         puntaje.append(th + rel + nov)
     orden = np.argsort(puntaje)[::-1]
-    out, usados = [], set()
+    out, usados = list(pistas), set()
+    k += len(pistas)
     for j in orden:
         c = pool[j]
         if (c.evento, c.activo, c.modo) in usados:  # diversidad dentro de la tanda
@@ -337,7 +410,7 @@ def elegir(candidatos: list[Espec], estado: dict, k: int, rng: np.random.Generat
 
 
 def _aprender(estado: dict, e: Espec, paso: bool) -> None:
-    for clave in ("evento:" + e.evento, "modo:" + e.modo, "activo:" + e.activo):
+    for clave in ("evento:" + e.evento, "modo:" + e.modo, "activo:" + e.activo, "filtro:" + e.filtro):
         f = estado["familias"].setdefault(clave, {"pasa": 0, "falla": 0})
         f["pasa" if paso else "falla"] += 1
 
@@ -374,6 +447,10 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
         reg = dict(reg)
         d = medir(m, e, DISENO, rng)
         ok, motivo = pasa_diseno(d)
+        if d.get("n", 0) >= N_MIN and d["media_pb"] > 0 and d["p"] < 0.05:  # pista para seguir otra noche
+            pistas = [x for x in estado.setdefault("pistas", []) if x["id"] != e.id]
+            pistas.append({"id": e.id, "espec": asdict(e), "p": d["p"]})
+            estado["pistas"] = sorted(pistas, key=lambda x: x["p"])[:60]
         reg["diseno"], reg["motivo"], reg["verificacion"] = _limpio(d), motivo, None
         if ok:
             lord["pruebas"] += 1
@@ -439,6 +516,8 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
          f"- Experimentos probados en total: **{r['probados']}** en {estado.get('noches', 0)} noche(s).",
          (f"- Pasaron el diseño: {r['pasan_diseno']}. Pasaron también la verificación: **{r['pasan_verificacion']}**. "
          f"Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): {len(r['prometedoras'])}."),
+         (f"- Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): {len(estado.get('pistas', []))}. "
+         f"Experimentos de seguimiento esta noche: {sum(str(x.get('porque', '')).startswith('sigo') for x in nuevos)}."),
          (f"- Pruebas de verificación gastadas: {estado['lord']['pruebas']} (nivel de la próxima: "
          f"{nivel_lord(estado['lord']['pruebas'] + 1, estado['lord']['rechazos']):.4f}).")]
     if r["mejor"]:
