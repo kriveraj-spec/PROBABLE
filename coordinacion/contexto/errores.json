@@ -900,6 +900,24 @@
     "jurado por acierto"
    ],
    "referencia": "L72"
+  },
+  {
+   "id": "LAB-79",
+   "que": "aprender cuándo apostar: árboles reentrenados cada año solo con el pasado estiman P(sube mañana) en 79 activos con 42 rasgos y solo apuestan si se alejan de 50 %",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sobreajuste"
+   ],
+   "porque": "Elegir los días tampoco sube el acierto: con el umbral elegido en 2018–21 (52,2 % frente a 51,4 % esperado) acertó 50,2 % en 2022–24 frente a 50,7 % que daba apostar lo mismo sin elegir (−0,5 puntos, p 0,60; 8.710 apuestas, 81 % «sube»). El modelo se vuelve más seguro en días que no son más predecibles.",
+   "rasgos": [
+    "abstención",
+    "confianza",
+    "árboles",
+    "24 estrategias",
+    "rasgos de precio y volumen"
+   ],
+   "referencia": "L73"
   }
  ]
 }
