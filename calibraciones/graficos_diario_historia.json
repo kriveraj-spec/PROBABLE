@@ -1,0 +1,431 @@
+{
+ "elegida": {
+  "vida": 250,
+  "margen": 0.02,
+  "alcance": "global"
+ },
+ "aprender": {
+  "apuestas": 17940,
+  "acierto_%": 50.61315496098104,
+  "neto_pb": -0.5434515113057609,
+  "sobre_deriva_pb": -6.970913588419641
+ },
+ "verificar": {
+  "apuestas": 1651,
+  "acierto_%": 46.1538,
+  "siempre_sube_%": 49.1823,
+  "neto_pb": -17.96,
+  "deriva_pb": -0.0952,
+  "sobre_deriva_pb": -17.8648,
+  "p_neto": 0.9004,
+  "p_sobre_deriva": 0.8276
+ },
+ "por_anio": {
+  "2022": {
+   "acierto_%": 46.67,
+   "siempre_sube_%": 48.52,
+   "neto_pb": -17.52,
+   "deriva_pb": -0.82,
+   "sobre_deriva_pb": -16.7,
+   "p_neto": 0.89,
+   "p_sobre_deriva": 0.81
+  },
+  "2023": {
+   "acierto_%": 14.81,
+   "siempre_sube_%": 88.89,
+   "neto_pb": -44.45,
+   "deriva_pb": 43.4,
+   "sobre_deriva_pb": -87.86,
+   "p_neto": 1.0,
+   "p_sobre_deriva": 1.0
+  },
+  "2024": {}
+ },
+ "pasa": false,
+ "estrategias": [
+  {
+   "estrategia": "medias_50_200",
+   "tramo": "2016–21",
+   "senales": 103569,
+   "acierto_%": 51.25,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": 1.61
+  },
+  {
+   "estrategia": "medias_50_200",
+   "tramo": "2022–24",
+   "senales": 59408,
+   "acierto_%": 50.95,
+   "siempre_sube_%": 51.14,
+   "bruto_pb": 0.45
+  },
+  {
+   "estrategia": "precio_media_200",
+   "tramo": "2016–21",
+   "senales": 103568,
+   "acierto_%": 51.18,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": 1.75
+  },
+  {
+   "estrategia": "precio_media_200",
+   "tramo": "2022–24",
+   "senales": 59408,
+   "acierto_%": 50.95,
+   "siempre_sube_%": 51.14,
+   "bruto_pb": 0.36
+  },
+  {
+   "estrategia": "medias_10_30",
+   "tramo": "2016–21",
+   "senales": 103565,
+   "acierto_%": 50.26,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": 0.8
+  },
+  {
+   "estrategia": "medias_10_30",
+   "tramo": "2022–24",
+   "senales": 59405,
+   "acierto_%": 49.98,
+   "siempre_sube_%": 51.14,
+   "bruto_pb": -0.4
+  },
+  {
+   "estrategia": "macd",
+   "tramo": "2016–21",
+   "senales": 103569,
+   "acierto_%": 49.06,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": 1.18
+  },
+  {
+   "estrategia": "macd",
+   "tramo": "2022–24",
+   "senales": 59408,
+   "acierto_%": 50.03,
+   "siempre_sube_%": 51.14,
+   "bruto_pb": 2.03
+  },
+  {
+   "estrategia": "rsi_reversion",
+   "tramo": "2016–21",
+   "senales": 12082,
+   "acierto_%": 48.61,
+   "siempre_sube_%": 52.36,
+   "bruto_pb": 0.7
+  },
+  {
+   "estrategia": "rsi_reversion",
+   "tramo": "2022–24",
+   "senales": 6320,
+   "acierto_%": 50.11,
+   "siempre_sube_%": 53.16,
+   "bruto_pb": 6.4
+  },
+  {
+   "estrategia": "rsi_tendencia",
+   "tramo": "2016–21",
+   "senales": 73100,
+   "acierto_%": 49.96,
+   "siempre_sube_%": 52.9,
+   "bruto_pb": 0.51
+  },
+  {
+   "estrategia": "rsi_tendencia",
+   "tramo": "2022–24",
+   "senales": 42702,
+   "acierto_%": 50.6,
+   "siempre_sube_%": 51.26,
+   "bruto_pb": 1.67
+  },
+  {
+   "estrategia": "bollinger_reversion",
+   "tramo": "2016–21",
+   "senales": 11282,
+   "acierto_%": 51.44,
+   "siempre_sube_%": 53.23,
+   "bruto_pb": 10.1
+  },
+  {
+   "estrategia": "bollinger_reversion",
+   "tramo": "2022–24",
+   "senales": 6339,
+   "acierto_%": 48.23,
+   "siempre_sube_%": 51.08,
+   "bruto_pb": -5.53
+  },
+  {
+   "estrategia": "bollinger_ruptura",
+   "tramo": "2016–21",
+   "senales": 11282,
+   "acierto_%": 47.7,
+   "siempre_sube_%": 53.23,
+   "bruto_pb": -10.1
+  },
+  {
+   "estrategia": "bollinger_ruptura",
+   "tramo": "2022–24",
+   "senales": 6339,
+   "acierto_%": 51.24,
+   "siempre_sube_%": 51.08,
+   "bruto_pb": 5.53
+  },
+  {
+   "estrategia": "donchian_20",
+   "tramo": "2016–21",
+   "senales": 27196,
+   "acierto_%": 49.4,
+   "siempre_sube_%": 52.96,
+   "bruto_pb": -1.37
+  },
+  {
+   "estrategia": "donchian_20",
+   "tramo": "2022–24",
+   "senales": 15992,
+   "acierto_%": 50.58,
+   "siempre_sube_%": 50.54,
+   "bruto_pb": 1.77
+  },
+  {
+   "estrategia": "ichimoku_nube",
+   "tramo": "2016–21",
+   "senales": 90784,
+   "acierto_%": 50.7,
+   "siempre_sube_%": 52.76,
+   "bruto_pb": 0.7
+  },
+  {
+   "estrategia": "ichimoku_nube",
+   "tramo": "2022–24",
+   "senales": 51611,
+   "acierto_%": 50.38,
+   "siempre_sube_%": 51.08,
+   "bruto_pb": 0.0
+  },
+  {
+   "estrategia": "ichimoku_tenkan_kijun",
+   "tramo": "2016–21",
+   "senales": 99430,
+   "acierto_%": 50.12,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": 0.79
+  },
+  {
+   "estrategia": "ichimoku_tenkan_kijun",
+   "tramo": "2022–24",
+   "senales": 57415,
+   "acierto_%": 49.94,
+   "siempre_sube_%": 51.12,
+   "bruto_pb": -0.24
+  },
+  {
+   "estrategia": "heikin_ashi",
+   "tramo": "2016–21",
+   "senales": 75503,
+   "acierto_%": 49.48,
+   "siempre_sube_%": 52.78,
+   "bruto_pb": 1.77
+  },
+  {
+   "estrategia": "heikin_ashi",
+   "tramo": "2022–24",
+   "senales": 43713,
+   "acierto_%": 49.93,
+   "siempre_sube_%": 51.34,
+   "bruto_pb": -0.22
+  },
+  {
+   "estrategia": "supertrend",
+   "tramo": "2016–21",
+   "senales": 103569,
+   "acierto_%": 49.71,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": -0.53
+  },
+  {
+   "estrategia": "supertrend",
+   "tramo": "2022–24",
+   "senales": 59408,
+   "acierto_%": 50.1,
+   "siempre_sube_%": 51.14,
+   "bruto_pb": 0.34
+  },
+  {
+   "estrategia": "adx_dmi",
+   "tramo": "2016–21",
+   "senales": 37540,
+   "acierto_%": 49.72,
+   "siempre_sube_%": 52.46,
+   "bruto_pb": -0.31
+  },
+  {
+   "estrategia": "adx_dmi",
+   "tramo": "2022–24",
+   "senales": 22450,
+   "acierto_%": 50.36,
+   "siempre_sube_%": 52.24,
+   "bruto_pb": -1.87
+  },
+  {
+   "estrategia": "estocastico",
+   "tramo": "2016–21",
+   "senales": 45066,
+   "acierto_%": 48.97,
+   "siempre_sube_%": 52.31,
+   "bruto_pb": -1.24
+  },
+  {
+   "estrategia": "estocastico",
+   "tramo": "2022–24",
+   "senales": 27662,
+   "acierto_%": 49.12,
+   "siempre_sube_%": 51.34,
+   "bruto_pb": -1.31
+  },
+  {
+   "estrategia": "soporte_resistencia",
+   "tramo": "2016–21",
+   "senales": 33913,
+   "acierto_%": 48.35,
+   "siempre_sube_%": 52.91,
+   "bruto_pb": -2.81
+  },
+  {
+   "estrategia": "soporte_resistencia",
+   "tramo": "2022–24",
+   "senales": 16965,
+   "acierto_%": 48.68,
+   "siempre_sube_%": 51.44,
+   "bruto_pb": -0.41
+  },
+  {
+   "estrategia": "fibonacci",
+   "tramo": "2016–21",
+   "senales": 8466,
+   "acierto_%": 51.15,
+   "siempre_sube_%": 53.58,
+   "bruto_pb": -0.92
+  },
+  {
+   "estrategia": "fibonacci",
+   "tramo": "2022–24",
+   "senales": 4841,
+   "acierto_%": 50.38,
+   "siempre_sube_%": 50.4,
+   "bruto_pb": -1.59
+  },
+  {
+   "estrategia": "gann_cuadrado9",
+   "tramo": "2016–21",
+   "senales": 18522,
+   "acierto_%": 47.18,
+   "siempre_sube_%": 52.71,
+   "bruto_pb": -17.22
+  },
+  {
+   "estrategia": "gann_cuadrado9",
+   "tramo": "2022–24",
+   "senales": 14082,
+   "acierto_%": 50.67,
+   "siempre_sube_%": 50.26,
+   "bruto_pb": 3.48
+  },
+  {
+   "estrategia": "velas_envolvente",
+   "tramo": "2016–21",
+   "senales": 7548,
+   "acierto_%": 48.05,
+   "siempre_sube_%": 52.52,
+   "bruto_pb": -2.68
+  },
+  {
+   "estrategia": "velas_envolvente",
+   "tramo": "2022–24",
+   "senales": 4337,
+   "acierto_%": 47.13,
+   "siempre_sube_%": 52.11,
+   "bruto_pb": -7.74
+  },
+  {
+   "estrategia": "hueco",
+   "tramo": "2016–21",
+   "senales": 20676,
+   "acierto_%": 46.81,
+   "siempre_sube_%": 51.91,
+   "bruto_pb": -13.11
+  },
+  {
+   "estrategia": "hueco",
+   "tramo": "2022–24",
+   "senales": 13537,
+   "acierto_%": 52.33,
+   "siempre_sube_%": 49.58,
+   "bruto_pb": 9.88
+  },
+  {
+   "estrategia": "impulso_20",
+   "tramo": "2016–21",
+   "senales": 103400,
+   "acierto_%": 49.81,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": 0.36
+  },
+  {
+   "estrategia": "impulso_20",
+   "tramo": "2022–24",
+   "senales": 59337,
+   "acierto_%": 50.25,
+   "siempre_sube_%": 51.12,
+   "bruto_pb": 1.11
+  },
+  {
+   "estrategia": "reversion_5",
+   "tramo": "2016–21",
+   "senales": 103119,
+   "acierto_%": 49.86,
+   "siempre_sube_%": 52.81,
+   "bruto_pb": 0.22
+  },
+  {
+   "estrategia": "reversion_5",
+   "tramo": "2022–24",
+   "senales": 59276,
+   "acierto_%": 49.24,
+   "siempre_sube_%": 51.16,
+   "bruto_pb": -2.16
+  },
+  {
+   "estrategia": "volumen_ruptura",
+   "tramo": "2016–21",
+   "senales": 10982,
+   "acierto_%": 47.84,
+   "siempre_sube_%": 51.8,
+   "bruto_pb": -10.32
+  },
+  {
+   "estrategia": "volumen_ruptura",
+   "tramo": "2022–24",
+   "senales": 5368,
+   "acierto_%": 48.44,
+   "siempre_sube_%": 50.61,
+   "bruto_pb": -10.14
+  },
+  {
+   "estrategia": "sar_parabolico",
+   "tramo": "2016–21",
+   "senales": 103569,
+   "acierto_%": 49.52,
+   "siempre_sube_%": 52.8,
+   "bruto_pb": 1.47
+  },
+  {
+   "estrategia": "sar_parabolico",
+   "tramo": "2022–24",
+   "senales": 59408,
+   "acierto_%": 50.22,
+   "siempre_sube_%": 51.14,
+   "bruto_pb": 1.78
+  }
+ ]
+}

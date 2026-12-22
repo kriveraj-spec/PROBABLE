@@ -873,6 +873,33 @@
     "soporte/resistencia"
    ],
    "referencia": "L71"
+  },
+  {
+   "id": "LAB-78",
+   "que": "replay ciego diario: 24 estrategias de gráficos (Ichimoku, Heikin-Ashi, Supertrend, SAR, ADX, MACD, RSI, Bollinger, Fibonacci, Gann, velas…) en 79 activos, 2,2 millones de opiniones, y un jurado que pesa a cada una por su acierto ya visto",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sobreajuste"
+   ],
+   "porque": "Ninguna estrategia acierta más que «siempre sube» en los mismos días: las mejores rondan 51 % frente a 51–53 %. El jurado elegido con 2016–21 (50,6 %) acertó 46,2 % en 2022–24 (1.651 apuestas, −18 pb netas, p 0,90). Lo que una estrategia gana en un tramo lo pierde en el otro (Bollinger, hueco, Gann cambian de signo). Juntar estrategias que no tienen ventaja no crea ventaja.",
+   "rasgos": [
+    "Ichimoku",
+    "Heikin-Ashi",
+    "Supertrend",
+    "SAR parabólico",
+    "ADX",
+    "MACD",
+    "RSI",
+    "Bollinger",
+    "Donchian",
+    "Fibonacci",
+    "Gann",
+    "vela envolvente",
+    "hueco",
+    "jurado por acierto"
+   ],
+   "referencia": "L72"
   }
  ]
 }
