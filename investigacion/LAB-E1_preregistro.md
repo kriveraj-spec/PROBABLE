@@ -40,3 +40,22 @@ muy correlacionados: es UNA idea, no tres. 2016–2024 ya está gastado; 2025+ s
 Si H1 y H2 pasan, la pista sube a «candidata fuerte» para la sombra y para que Rivera decida (no entra sola al libro
 paper ni cambia nada en vivo). Si no pasan, se registra como lección y la sombra sigue solo como seguimiento.
 Nada de esto opera.
+
+## Adenda 1 (2026-12-22, antes de ver ningún precio)
+
+La primera corrida no obtuvo datos: Stooq ya no entrega CSV a programas (devuelve una página con desafío de
+JavaScript) y no se intenta esquivarlo. Ningún precio llegó a leerse. Se cambia la fuente por otras dos oficiales y
+gratuitas, y el resto del criterio queda igual:
+
+- **Acciones:** mercado total de EE. UU. de la biblioteca de Kenneth French (Dartmouth), diario (Mkt−RF + RF),
+  como índice acumulado. Reemplaza a la cesta SPY/DIA/QQQ/IWM.
+- **Bonos:** bono a la par a 10 años reconstruido con la curva diaria del Tesoro (home.treasury.gov, «10 Yr»):
+  retorno diario = precio del bono de cupón y(t−1) a la tasa y(t) − 1 + y(t−1)/252. Equivale a IEF, no a TLT (la
+  serie a 20 años tiene huecos antes de 1993 y la de 30 entre 2002 y 2006).
+- **Tramo:** eventos de 1994-02 a 2015-12 (fechas BLS en `calibraciones/empleo_1994_2015.json`, 262 fechas). Más
+  años fuera de muestra que la versión con Stooq.
+- **Costos:** SPY en la pata de acciones e IEF en la de bonos (`lab39.costo`).
+- **H1 y H2:** iguales (filtro: el índice del mercado sobre su media de 50 sesiones al cierre de entrada).
+- **H3 (SCCO) se cae:** no hay precios gratis de SCCO antes de 2016 que un programa pueda leer. Las pistas
+  independientes se buscan en otra prueba.
+- **Descriptivo:** sin filtro, tendencia bajista, mantener 2 sesiones, 1994–2003 contra 2004–2015 y año por año.
