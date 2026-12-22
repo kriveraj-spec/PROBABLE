@@ -530,3 +530,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa API fiscaldata del Tesoro 2015–2024 (dato fuera del precio) y velas de 15 min SIP de TLT e IEF; 2016–21 elige la salida, 2022–24 juzga, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB82.md`.
+
+### LAB-83: Picos de visitas a Wikipedia (el triple de lo normal) por empresa del S&P 500: ¿la acción le gana o pierde frente a otras del índice en las 1–4 semanas siguientes?
+
+Usa API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras diarias SIP; plazo y dirección elegidos en 2016–21, 2022–24 juzga, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB83.md`.
