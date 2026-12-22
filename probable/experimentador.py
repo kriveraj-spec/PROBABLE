@@ -1,0 +1,461 @@
+"""Neurona 11 · experimentador autónomo de la mente de PROBABLE (pedido de Rivera, 22-dic-2026: «que haga sus propias
+cosas y persiga subir la probabilidad»).
+
+Cada noche la mente ELIGE sola qué experimentos correr, los PRE-REGISTRA (especificación y hora, antes de mirar
+resultados), los prueba A CIEGAS con un protocolo fijo y aprende de lo que salió para elegir mejor la noche siguiente.
+Nada de esto opera ni cambia el libro paper: lo que pase la verificación queda como «candidata» para que Claude o
+Rivera decidan vigilarla en sombra (CLAUDE.md: no promover modelos de forma autónoma).
+
+Gramática de experimentos (todo con fechas conocidas de antemano, sin mirar el precio del futuro):
+    evento × activo × desfase × días × modo
+    - evento: Fed, fin/inicio de mes, fin de trimestre, vencimiento de opciones, subastas largas del Tesoro,
+      reembolso trimestral del Tesoro, reconstitución Russell, víspera y día siguiente a un feriado.
+    - desfase: sesión de entrada relativa al evento (−5 … +1); se entra al cierre de la sesión anterior.
+    - días: cuántas sesiones se mantiene (1, 2, 3, 5).
+    - modo: largo, corto, contra SPY, contra TLT, revertir o seguir lo que se movió en las 5 sesiones previas.
+
+Protocolo (igual para todos, fijado en este archivo):
+    1. Diseño 2016–2021: n ≥ 18 eventos, media neta de costos > 0 en ambas mitades, acierto ≥ 3 puntos sobre el de la
+       misma regla en días cualquiera (placebo) y p de placebo < 0,05. La comparación con el placebo descuenta la
+       deriva («comprar siempre» no cuenta como acierto: lección L57).
+    2. Verificación 2022–2024, una sola vez por experimento y solo si pasó el diseño. El nivel de cada prueba lo fija
+       LORD++ (Ramdas et al., 2017), un control de falsos descubrimientos EN LÍNEA: la mente puede probar sin fin y la
+       proporción esperada de «hallazgos» falsos sigue acotada al 5 %.
+    3. 2025+ sellado: los datos que recibe terminan el 31-dic-2024.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import itertools
+import json
+import math
+from dataclasses import asdict, dataclass, field
+from datetime import date, datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+RAIZ = Path(__file__).resolve().parents[1]
+VERSION = 1
+
+DISENO = (date(2016, 1, 1), date(2022, 1, 1))
+MITAD = date(2019, 1, 1)
+VERIFICACION = (date(2022, 1, 1), date(2025, 1, 1))
+N_MIN = 18
+MARGEN_ACIERTO = 0.03
+P_DISENO = 0.01  # estricto: cada sobreviviente gasta nivel de verificación
+SORTEOS_PLACEBO = 2000
+SORTEOS_VERIFICACION = 40000  # resolución de p por debajo del nivel de LORD++ (~6e-4 al inicio)
+P_PROMETEDORA = 0.05
+ALFA, W0 = 0.05, 0.025  # LORD++: FDR objetivo y riqueza inicial
+
+EVENTOS = {
+    "fomc": "día de anuncio de la Fed",
+    "fin_mes": "último día hábil del mes",
+    "inicio_mes": "primer día hábil del mes",
+    "fin_trimestre": "último día hábil del trimestre",
+    "opex": "vencimiento mensual de opciones (tercer viernes)",
+    "subasta_larga": "subasta del Tesoro a 10, 20 o 30 años",
+    "reembolso": "anuncio del reembolso trimestral del Tesoro",
+    "russell": "reconstitución anual del Russell",
+    "vispera_feriado": "sesión antes de un feriado bursátil",
+    "post_feriado": "sesión después de un feriado bursátil",
+}
+DESFASES = (-5, -3, -2, -1, 0, 1)
+DIAS = (1, 2, 3, 5)
+MODOS = {
+    "largo": "comprar",
+    "corto": "vender",
+    "vs_SPY": "comprar contra SPY",
+    "vs_TLT": "comprar contra TLT",
+    "revierte5": "ir contra lo que se movió en las 5 sesiones previas",
+    "sigue5": "seguir lo que se movió en las 5 sesiones previas",
+}
+NUCLEO = ("SPY", "QQQ", "IWM", "DIA", "TLT", "IEF", "GLD", "XLF", "XLK", "XLE", "HYG", "SMH")
+# Eventos vecinos de las tres señales que sí pasaron (víspera Fed, subastas, rebalanceo de fin de mes).
+CERCA_DE_LO_QUE_PASO = {"fomc": "LAB-44", "subasta_larga": "LAB-50", "fin_mes": "LAB-74"}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Calendarios de eventos (anclas = sesiones bursátiles conocidas de antemano)
+# ---------------------------------------------------------------------------------------------------------------
+
+def _en_sesion(fechas, ses: list[date], hacia_atras: bool = False) -> list[date]:
+    """Lleva cada fecha a una sesión: la misma si existe, si no la siguiente (o la anterior con `hacia_atras`)."""
+    idx = pd.Index(ses)
+    out = set()
+    for f in fechas:
+        i = idx.searchsorted(f, side="right" if hacia_atras else "left") - (1 if hacia_atras else 0)
+        if 0 <= i < len(ses):
+            out.add(ses[i])
+    return sorted(out)
+
+
+def calendarios(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[date]]:
+    """Un calendario por evento sobre las sesiones dadas."""
+    s = pd.Series(ses, index=ses)
+    mes = s.groupby([d.year * 100 + d.month for d in ses])
+    out: dict[str, list[date]] = {
+        "fin_mes": sorted(mes.max()),
+        "inicio_mes": sorted(mes.min()),
+    }
+    out["fin_trimestre"] = [d for d in out["fin_mes"] if d.month in (3, 6, 9, 12)]
+    viernes3 = []
+    for k in sorted({d.year * 100 + d.month for d in ses}):
+        y, m = divmod(k, 100)
+        primero = date(y, m, 1)
+        v = primero + pd.Timedelta(days=(4 - primero.weekday()) % 7 + 14)
+        viernes3.append(v.date() if hasattr(v, "date") else v)
+    out["opex"] = _en_sesion(viernes3, ses, hacia_atras=True)
+    try:
+        from probable.calendario import FOMC
+        out["fomc"] = _en_sesion(sorted(FOMC), ses)
+    except Exception:  # noqa: BLE001 - sin calendario de la Fed, el evento queda vacío
+        out["fomc"] = []
+    try:
+        d = json.loads((raiz / "calibraciones" / "subastas_tesoro.json").read_text(encoding="utf-8"))
+        out["subasta_larga"] = _en_sesion(sorted(date.fromisoformat(x) for x in d["fechas"]), ses)
+    except (OSError, KeyError, ValueError):
+        out["subasta_larga"] = []
+    out["reembolso"], out["russell"] = [], []
+    try:
+        t = pd.read_csv(raiz / "investigacion" / "flujo_fechas_publicas.csv")
+        for tipo in ("reembolso", "russell"):
+            out[tipo] = _en_sesion(sorted(pd.to_datetime(t.loc[t.tipo == tipo, "fecha"]).dt.date), ses)
+    except (OSError, KeyError, ValueError):
+        pass
+    vis, post = [], []
+    for a, b in itertools.pairwise(ses):
+        habiles = np.busday_count(a, b)  # días de semana entre a (incl.) y b (excl.)
+        if habiles > 1:
+            vis.append(a)
+            post.append(b)
+    out["vispera_feriado"], out["post_feriado"] = vis, post
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Experimentos
+# ---------------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Espec:
+    evento: str
+    activo: str
+    desfase: int
+    dias: int
+    modo: str
+
+    @property
+    def id(self) -> str:
+        return "X-" + hashlib.sha1(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()[:10]
+
+    def describir(self) -> str:
+        cuando = ("el mismo día del evento" if self.desfase == 0 else
+                  f"{abs(self.desfase)} sesión(es) {'antes' if self.desfase < 0 else 'después'} del evento")
+        return (f"{MODOS[self.modo].capitalize()} {self.activo} {cuando} ({EVENTOS[self.evento]}) y mantener "
+                f"{self.dias} sesión(es)")
+
+
+def gramatica(activos: list[str]) -> list[Espec]:
+    out = []
+    for ev in EVENTOS:
+        for a in activos:
+            for o in DESFASES:
+                for h in DIAS:
+                    for m in MODOS:
+                        if (m == "vs_SPY" and a == "SPY") or (m == "vs_TLT" and a == "TLT"):
+                            continue
+                        out.append(Espec(ev, a, o, h, m))
+    return out
+
+
+@dataclass
+class Mercado:
+    """Cierres ajustados y costos ida y vuelta por activo (fracción)."""
+    cierres: pd.DataFrame
+    costos: dict[str, float]
+    ses: list[date] = field(init=False)
+    eventos: dict[str, list[date]] = field(init=False)
+
+    def __post_init__(self):
+        self.cierres = self.cierres.sort_index()
+        self.ses = list(self.cierres.index)
+        self.eventos = calendarios(self.ses)
+
+
+def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Series:
+    """Ganancia neta de costos por ancla (índice = fecha del evento). Entrada al cierre de la sesión anterior a la de
+    entrada (desfase), salida al cierre `dias` sesiones después. Solo usa precios hasta la salida."""
+    c = m.cierres
+    if e.activo not in c:
+        return pd.Series(dtype=float)
+    p = c[e.activo].to_numpy(dtype=float)
+    pos = pd.Index(m.ses)
+    anclas = m.eventos.get(e.evento, []) if anclas is None else anclas
+    i = pos.get_indexer(anclas)
+    ok = i >= 0
+    i = i[ok]
+    fechas = [a for a, b in zip(anclas, ok, strict=False) if b]
+    ent = i + e.desfase - 1
+    sal = ent + e.dias
+    val = (ent >= 5) & (sal < len(p))
+    ent, sal = ent[val], sal[val]
+    fechas = [f for f, v in zip(fechas, val, strict=False) if v]
+    r = p[sal] / p[ent] - 1
+    cst = m.costos.get(e.activo, 4e-4)
+    if e.modo in ("vs_SPY", "vs_TLT"):
+        x = e.modo[3:]
+        if x not in c:
+            return pd.Series(dtype=float)
+        q = c[x].to_numpy(dtype=float)
+        r = r - (q[sal] / q[ent] - 1)
+        cst += m.costos.get(x, 4e-4)
+    if e.modo == "corto":
+        r = -r
+    elif e.modo in ("revierte5", "sigue5"):
+        previo = np.sign(p[ent] / p[ent - 5] - 1)
+        r = (previo if e.modo == "sigue5" else -previo) * r
+    g = pd.Series(r - cst, index=fechas)
+    return g[np.isfinite(g.to_numpy())]
+
+
+def _tramo(g: pd.Series, r: tuple[date, date]) -> pd.Series:
+    return g[(g.index >= r[0]) & (g.index < r[1])]
+
+
+def placebo(m: Mercado, e: Espec, g: pd.Series, rango: tuple[date, date], rng: np.random.Generator,
+            sorteos: int = SORTEOS_PLACEBO) -> dict:
+    """La misma regla en días cualquiera del tramo: acierto de base y p de que la media del evento salga por azar."""
+    todos = [d for d in m.ses if rango[0] <= d < rango[1]]
+    base = _tramo(ganancias(m, e, anclas=todos), rango).to_numpy()
+    n = len(g)
+    if n == 0 or len(base) < 2 * n:
+        return {"acierto_base": float("nan"), "p": 1.0}
+    medias = base[rng.integers(0, len(base), (sorteos, n))].mean(1)
+    p = (1 + np.sum(medias >= g.mean())) / (sorteos + 1)
+    return {"acierto_base": float((base > 0).mean()), "p": float(p)}
+
+
+def medir(m: Mercado, e: Espec, rango: tuple[date, date], rng: np.random.Generator,
+          sorteos: int = SORTEOS_PLACEBO) -> dict:
+    g = _tramo(ganancias(m, e), rango)
+    if len(g) == 0:
+        return {"n": 0}
+    pl = placebo(m, e, g, rango, rng, sorteos)
+    return {"n": len(g), "media_pb": round(1e4 * float(g.mean()), 2),
+            "acierto": round(float((g > 0).mean()), 4), "acierto_base": round(pl["acierto_base"], 4),
+            "p": round(pl["p"], 4), "g": g}
+
+
+def pasa_diseno(d: dict) -> tuple[bool, str]:
+    if d.get("n", 0) < N_MIN:
+        return False, f"pocos eventos ({d.get('n', 0)} < {N_MIN})"
+    g = d["g"]
+    m1, m2 = g[g.index < MITAD].mean(), g[g.index >= MITAD].mean()
+    if not (d["media_pb"] > 0 and m1 > 0 and m2 > 0):
+        return False, "no gana neto de costos en ambas mitades de 2016–21"
+    if d["acierto"] < d["acierto_base"] + MARGEN_ACIERTO:
+        return False, f"acierto {100 * d['acierto']:.0f} % no supera al de días cualquiera ({100 * d['acierto_base']:.0f} %)"
+    if d["p"] >= P_DISENO:
+        return False, f"podría ser azar (p {d['p']:.3f})"
+    return True, "pasa el diseño"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# LORD++: control de falsos descubrimientos en línea
+# ---------------------------------------------------------------------------------------------------------------
+
+def gamma(j: int) -> float:
+    """Sucesión de Javanmard y Montanari (2018) usada por LORD++; suma ≈ 1."""
+    if j < 1:
+        return 0.0
+    lj = math.log(max(j, 2))
+    return 0.07720838 * lj / (j * math.exp(math.sqrt(lj)))
+
+
+def nivel_lord(t: int, rechazos: list[int]) -> float:
+    """Nivel de la prueba t (1, 2, …) dados los índices de las pruebas rechazadas antes (Ramdas et al., 2017)."""
+    a = gamma(t) * W0
+    if rechazos:
+        a += (ALFA - W0) * gamma(t - rechazos[0])
+        a += ALFA * sum(gamma(t - tau) for tau in rechazos[1:])
+    return a
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Elegir qué probar (curiosidad que aprende)
+# ---------------------------------------------------------------------------------------------------------------
+
+def estado_vacio() -> dict:
+    return {"version": VERSION, "probados": [], "familias": {}, "lord": {"pruebas": 0, "rechazos": []}, "noches": 0}
+
+
+def _beta(estado: dict, clave: str, rng: np.random.Generator) -> float:
+    f = estado["familias"].get(clave, {"pasa": 0, "falla": 0})
+    return float(rng.beta(1 + f["pasa"], 1 + f["falla"]))
+
+
+def elegir(candidatos: list[Espec], estado: dict, k: int, rng: np.random.Generator,
+           objetar=None, muestra: int = 4000) -> list[tuple[Espec, float, str]]:
+    """Thompson sobre familias (evento, modo, activo) + relevancia + novedad. `objetar(texto)` devuelve el id de un
+    intento fallido que ya cubre la idea (la memoria de la mente) o None."""
+    hechos = set(estado["probados"])
+    vecinos: dict[tuple[str, str], int] = {}
+    for x in estado.get("vistos", []):
+        vecinos[(x[0], x[1])] = vecinos.get((x[0], x[1]), 0) + 1
+    libres = [c for c in candidatos if c.id not in hechos]
+    if not libres:
+        return []
+    pool = [libres[i] for i in rng.choice(len(libres), size=min(muestra, len(libres)), replace=False)]
+    puntaje = []
+    for c in pool:
+        th = (_beta(estado, "evento:" + c.evento, rng) + _beta(estado, "modo:" + c.modo, rng)
+              + _beta(estado, "activo:" + c.activo, rng)) / 3
+        rel = 0.15 * (c.activo in NUCLEO) + 0.10 * (c.evento in CERCA_DE_LO_QUE_PASO)
+        nov = -0.03 * min(vecinos.get((c.evento, c.activo), 0), 10)
+        puntaje.append(th + rel + nov)
+    orden = np.argsort(puntaje)[::-1]
+    out, usados = [], set()
+    for j in orden:
+        c = pool[j]
+        if (c.evento, c.activo, c.modo) in usados:  # diversidad dentro de la tanda
+            continue
+        porque = (f"curiosidad {puntaje[j]:.2f}"
+                  + (f"; vecino de {CERCA_DE_LO_QUE_PASO[c.evento]}" if c.evento in CERCA_DE_LO_QUE_PASO else ""))
+        if objetar is not None:
+            ya = objetar(c.describir())
+            if ya:
+                porque += f"; mi memoria dice que {ya} se parece y falló: lo pruebo igual con el protocolo nuevo"
+        out.append((c, float(puntaje[j]), porque))
+        usados.add((c.evento, c.activo, c.modo))
+        if len(out) >= k:
+            break
+    return out
+
+
+def _aprender(estado: dict, e: Espec, paso: bool) -> None:
+    for clave in ("evento:" + e.evento, "modo:" + e.modo, "activo:" + e.activo):
+        f = estado["familias"].setdefault(clave, {"pasa": 0, "falla": 0})
+        f["pasa" if paso else "falla"] += 1
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Una noche de experimentos
+# ---------------------------------------------------------------------------------------------------------------
+
+def _limpio(d: dict | None) -> dict | None:
+    return None if d is None else {k: v for k, v in d.items() if k != "g"}
+
+
+def preregistrar(activos: list[str], estado: dict, presupuesto: int, ahora: datetime, semilla: int,
+                 objetar=None) -> list[dict]:
+    """Paso 1: elige la tanda y la deja escrita (especificación, motivo y hora) ANTES de calcular nada. En la nube
+    este archivo se sube a la rama `experimentador` antes del paso 2, así la hora del commit prueba la anticipación."""
+    rng = np.random.default_rng(semilla)
+    cuando = ahora.isoformat(timespec="seconds")
+    return [{"id": e.id, "preregistrado": cuando, "version": VERSION, "semilla": semilla, "espec": asdict(e),
+             "descripcion": e.describir(), "curiosidad": round(punt, 3), "porque": porque}
+            for e, punt, porque in elegir(gramatica(activos), estado, presupuesto, rng, objetar=objetar)]
+
+
+def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tuple[list[dict], dict]:
+    """Paso 2: diseño (2016–21) para todas; verificación en línea (2022–24) solo para las que pasan; aprende."""
+    rng = np.random.default_rng(semilla + 1)
+    lord = estado["lord"]
+    hechos = set(estado["probados"])
+    out = []
+    for reg in registros:
+        if reg["id"] in hechos:  # nunca se prueba dos veces lo mismo
+            continue
+        e = Espec(**reg["espec"])
+        reg = dict(reg)
+        d = medir(m, e, DISENO, rng)
+        ok, motivo = pasa_diseno(d)
+        reg["diseno"], reg["motivo"], reg["verificacion"] = _limpio(d), motivo, None
+        if ok:
+            lord["pruebas"] += 1
+            t = lord["pruebas"]
+            a = nivel_lord(t, lord["rechazos"])
+            v = medir(m, e, VERIFICACION, rng, SORTEOS_VERIFICACION)
+            bien = v.get("n", 0) >= 6 and v["media_pb"] > 0 and v["acierto"] > v["acierto_base"]
+            gana = bien and v["p"] <= a
+            if gana:
+                lord["rechazos"].append(t)
+            reg["verificacion"] = {**(_limpio(v) or {}), "nivel_lord": a, "prueba": t}
+            reg["veredicto"] = ("PASA (candidata, sin adoptar)" if gana else
+                                "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"
+                                if bien and v["p"] < P_PROMETEDORA else "pasó el diseño, no la verificación")
+        else:
+            reg["veredicto"] = "descartada en el diseño"
+        _aprender(estado, e, ok)
+        estado["probados"].append(e.id)
+        estado.setdefault("vistos", []).append([e.evento, e.activo])
+        hechos.add(e.id)
+        out.append(reg)
+    estado["noches"] = estado.get("noches", 0) + 1
+    estado["ultima"] = registros[0]["preregistrado"] if registros else estado.get("ultima")
+    return out, estado
+
+
+def noche(m: Mercado, estado: dict, presupuesto: int, ahora: datetime, semilla: int,
+          objetar=None) -> tuple[list[dict], dict]:
+    """Los dos pasos seguidos (pruebas y uso local)."""
+    activos = [a for a in m.cierres.columns if m.cierres[a].notna().sum() > 500]
+    return probar(m, estado, preregistrar(activos, estado, presupuesto, ahora, semilla, objetar), semilla)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Lo que la mente sabe de sus propios experimentos
+# ---------------------------------------------------------------------------------------------------------------
+
+def resumen(registros: list[dict]) -> dict:
+    """Marcador del objetivo «subir el acierto» con los experimentos propios."""
+    dis = [r for r in registros if r.get("diseno")]
+    ver = [r for r in registros if r.get("verificacion")]
+    ganan = [r for r in registros if str(r.get("veredicto", "")).startswith("PASA")]
+    prom = [r for r in registros if str(r.get("veredicto", "")).startswith("prometedora")]
+    mejor = max(ganan, key=lambda r: r["verificacion"]["acierto"] - r["verificacion"]["acierto_base"], default=None)
+    return {"probados": len(dis), "pasan_diseno": len(ver), "pasan_verificacion": len(ganan),
+            "prometedoras": [{"id": r["id"], "descripcion": r["descripcion"], "acierto": r["verificacion"]["acierto"],
+                              "acierto_base": r["verificacion"]["acierto_base"], "p": r["verificacion"]["p"]}
+                             for r in prom[-10:]],
+            "mejor": None if mejor is None else {
+                "id": mejor["id"], "descripcion": mejor["descripcion"],
+                "acierto": mejor["verificacion"]["acierto"], "acierto_base": mejor["verificacion"]["acierto_base"],
+                "media_pb": mejor["verificacion"]["media_pb"], "n": mejor["verificacion"]["n"]}}
+
+
+def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: datetime) -> str:
+    r = resumen(registros)
+    t = [f"# Experimentos propios de la mente · {ahora:%Y-%m-%d %H:%M} UTC", "",
+         ("Generado por `herramientas/experimentador.py` (protocolo en `probable/experimentador.py`). La mente elige "
+         "sola qué probar, lo pre-registra y lo prueba a ciegas: diseño 2016–21, verificación 2022–24 con control de "
+         "falsos descubrimientos en línea (LORD++, 5 %), 2025+ sellado. Nada de esto opera: lo que pase queda como "
+         "candidata para vigilar en sombra."), "",
+         "## Objetivo: subir el acierto", "",
+         f"- Experimentos probados en total: **{r['probados']}** en {estado.get('noches', 0)} noche(s).",
+         (f"- Pasaron el diseño: {r['pasan_diseno']}. Pasaron también la verificación: **{r['pasan_verificacion']}**. "
+         f"Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): {len(r['prometedoras'])}."),
+         (f"- Pruebas de verificación gastadas: {estado['lord']['pruebas']} (nivel de la próxima: "
+         f"{nivel_lord(estado['lord']['pruebas'] + 1, estado['lord']['rechazos']):.4f}).")]
+    if r["mejor"]:
+        b = r["mejor"]
+        t.append(f"- Mejor hallazgo: {b['descripcion']}: acierta {100 * b['acierto']:.0f} % vs "
+                 f"{100 * b['acierto_base']:.0f} % en días cualquiera, {b['media_pb']:+.1f} pb netos, n {b['n']} "
+                 f"(2022–24).")
+    t += ["", "## Esta noche", "", "| id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |",
+          "|---|---|---|---|---|"]
+    for x in nuevos:
+        d, v = x.get("diseno") or {}, x.get("verificacion")
+        ds = (f"{100 * d['acierto']:.0f} vs {100 * d['acierto_base']:.0f} %, {d['media_pb']:+.1f}, {d['p']:.3f}"
+              if d.get("n") else "sin eventos")
+        vs = (f"{100 * v['acierto']:.0f} vs {100 * v['acierto_base']:.0f} %, {v['media_pb']:+.1f} pb, p {v['p']:.3f} "
+              f"(nivel {v['nivel_lord']:.4f})" if v else "—")
+        t.append(f"| {x['id']} | {x['descripcion']} | {ds} | {vs} | {x['veredicto']} |")
+    fam = sorted(estado["familias"].items(), key=lambda kv: -(1 + kv[1]["pasa"]) / (2 + kv[1]["pasa"] + kv[1]["falla"]))
+    t += ["", "## Qué familias le están dando más (pasan el diseño / probadas)", ""]
+    t += [f"- {k}: {f['pasa']}/{f['pasa'] + f['falla']}" for k, f in fam[:12]]
+    return "\n".join(t) + "\n"

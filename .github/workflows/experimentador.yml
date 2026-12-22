@@ -1,0 +1,72 @@
+# Experimentador autónomo de la mente (neurona 11, pedido de Rivera 22-dic-2026: «que haga sus propias cosas y
+# persiga subir la probabilidad»). Cada noche la mente elige sola una tanda de experimentos, la PRE-REGISTRA con un
+# commit en la rama `experimentador` (la hora del commit prueba que eligió antes de ver resultados) y después la
+# prueba a ciegas con barras diarias SIP 2016–2024 (2025+ sellado; las barras no se versionan por licencia).
+# Solo sube resultados agregados. No opera ni toca el libro paper.
+name: Experimentador
+
+on:
+  schedule:
+    - cron: "3 9 * * *"
+  workflow_dispatch:
+    inputs:
+      presupuesto:
+        description: "Experimentos por noche"
+        default: "200"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: experimentador
+  cancel-in-progress: false
+
+jobs:
+  experimentar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: experimentador
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch)
+        run: uv sync --locked --no-install-package torch
+      - name: Lo que ya experimentó (rama experimentador, con historia)
+        run: |
+          E="$RUNNER_TEMP/exp"
+          if git clone -q --depth 50 --branch "$RAMA" "$URL" "$E"; then
+            echo "Rama existente"
+          else
+            mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
+          fi
+          mkdir -p salidas
+          cp "$E"/salidas/experimentador_estado.json "$E"/salidas/experimentos_mente.jsonl salidas/ 2>/dev/null || true
+      - name: 1 · Elegir y pre-registrar (sin mirar precios)
+        run: |
+          uv run --locked --no-sync python -m herramientas.experimentador preregistrar --presupuesto "${{ inputs.presupuesto || '200' }}"
+          E="$RUNNER_TEMP/exp"
+          mkdir -p "$E/salidas"
+          cp salidas/experimentos_preregistro.json "$E/salidas/"
+          cd "$E"
+          git add -A
+          git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Pre-registro de la tanda (corrida ${{ github.run_id }})"
+          git push -q origin "$RAMA"
+      - name: 2 · Probar a ciegas y aprender
+        run: uv run --locked --no-sync python -m herramientas.experimentador probar datos
+      - name: Guardar resultados
+        run: |
+          E="$RUNNER_TEMP/exp"
+          mkdir -p "$E/coordinacion"
+          cp salidas/experimentador_estado.json salidas/experimentos_mente.jsonl "$E/salidas/"
+          cp coordinacion/Experimentos.md "$E/coordinacion/"
+          cd "$E"
+          git add -A
+          git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Resultados de la tanda (corrida ${{ github.run_id }})"
+          git push -q origin "$RAMA"
