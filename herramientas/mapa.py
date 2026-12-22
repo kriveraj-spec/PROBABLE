@@ -60,7 +60,7 @@ def generar() -> str:
         ("- REGLA Toda hipótesis nueva: protocolo `investigacion/LABN.md` con adenda C7 → `herramientas.etiquetar` → registro → correr → "
         "registrar evidencia → `probable.explicador` → memoria y lecciones."),
         "- REGLA `datos/` y `salidas/` no se versionan: en Git solo agregados.",
-        "- REGLA Pruebas: `uv run --locked pytest -o addopts='' -q`; estilo: `uv run --locked ruff check .`.",
+        "- REGLA Pruebas: `bash herramientas/pruebas_rapidas.sh` (en paralelo) o `uv run --locked pytest -o addopts='' -q`; estilo: `uv run --locked ruff check .`.",
         "",
         "## Documentos clave",
         "",

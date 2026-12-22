@@ -19,6 +19,9 @@ from herramientas.liga_direccion import FRANJAS, TOLERANCIA, _leer, calificar, e
 from probable import errores, intradia
 
 AUTOR = "claude"
+# Versión de las instrucciones con que Claude apuesta. Se guarda en cada apuesta para comparar antes y después;
+# cambiarla cuando cambie la tarea programada o lo que muestra `contexto` (coordinacion/Claude_en_PROBABLE.md).
+VERSION = "2-numeros"  # 23-dic-2026: números calculados por código + instrucciones según la guía de Opus 5.6
 
 
 def inicio_de(fecha: str, franja: int) -> pd.Timestamp:
@@ -85,6 +88,60 @@ def aprendido(t: pd.DataFrame, apuestas: list[dict]) -> list[str]:
             "Anota en «nota» qué regla seguiste o por qué la rompes.", ""]
 
 
+def numeros(t: pd.DataFrame, hoy: str) -> pd.DataFrame:
+    """Lo que antes había que calcular de cabeza sobre la lista de cierres, en %: movimiento de hoy, última hora y dos
+    horas, parte del rango de hoy (0 = mínimo, 100 = máximo), diferencia con SPY y cuánto de la banda de 2 h ya se
+    movió. Solo usa cierres de velas ya publicadas en `t`; donde falta historia queda NaN."""
+    filas = {}
+    for a, x in t.loc[t.fecha == hoy].groupby("activo"):
+        c = x.set_index("franja").cierre.astype(float).dropna().sort_index()
+        if c.empty:
+            continue
+        u = c.index[-1]
+        cambio = lambda k, c=c, u=u: 100 * (c[u] / c[u - k] - 1) if u - k in c.index else float("nan")
+        ancho = c.max() - c.min()
+        fila = x.loc[x.franja == u].iloc[0]
+        dos = cambio(8)
+        tope = 100 * float(fila.p95 if dos > 0 else -fila.p05) if pd.notna(fila.p05) and pd.notna(fila.p95) else float("nan")
+        previo = t.loc[(t.activo == a) & (t.fecha < hoy)].sort_values("inicio").cierre.astype(float).dropna()
+        filas[a] = {"hasta": f"{fila.inicio + intradia.VELA:%H:%M}", "previo": 100 * (c[u] / previo.iloc[-1] - 1) if len(previo) else float("nan"),
+                    "hoy": 100 * (c[u] / c.iloc[0] - 1), "1h": cambio(4),
+                    "2h": dos, "rango": 100 * (c[u] - c.min()) / ancho if ancho > 0 else float("nan"),
+                    "2h/banda": abs(dos) / tope if tope > 0 else float("nan")}
+    n = pd.DataFrame.from_dict(filas, orient="index", columns=["hasta", "previo", "hoy", "1h", "2h", "rango", "2h/banda"])
+    # Solo se compara con SPY si los dos llegan hasta la misma vela.
+    n["hoy-SPY"] = (n.hoy - n.hoy["SPY"]).where(n.hasta == n.hasta["SPY"]) if "SPY" in n.index else float("nan")
+    return n
+
+
+def tabla_numeros(n: pd.DataFrame) -> list[str]:
+    if n.empty:
+        return []
+    def f(v: float, d: str) -> str:
+        return "—" if pd.isna(v) else format(v, d)
+    L = ["", "== Números de hoy, ya calculados (en %; úsalos en vez de calcular sobre los cierres) ==",
+         ("previo = desde el último cierre del diario en la sesión anterior (incluye el salto de la noche). "
+          "hoy = desde el cierre de la primera vela. rango = lugar entre el mínimo (0) y el máximo (100) de hoy. "
+         "2h/banda = parte de la banda de 2 h que ya recorrió (1 = llegó al borde)."),
+         "| activo | hasta | previo | hoy | última hora | últimas 2 h | hoy menos SPY | rango | 2h/banda |", "|---|---|---|---|---|---|---|---|---|"]
+    L += [f"| {a} | {x.hasta} | {f(x.previo, '+.2f')} | {f(x.hoy, '+.2f')} | {f(x['1h'], '+.2f')} | {f(x['2h'], '+.2f')} | {f(x['hoy-SPY'], '+.2f')} | "
+          f"{f(x.rango, '.0f')} | {f(x['2h/banda'], '.2f')} |" for a, x in n.iterrows()]
+    return [*L, ""]
+
+
+def por_version(t: pd.DataFrame, apuestas: list[dict]) -> list[str]:
+    """Acierto con cada versión de las instrucciones: dice si el último cambio ayudó."""
+    mias = [x for x in apuestas if x.get("autor") == AUTOR]
+    versiones = list(dict.fromkeys(str(x.get("version", "1")) for x in mias))
+    if len(versiones) < 2:
+        return []
+    partes = []
+    for v in versiones:
+        c = calificar(t, externas(t, [x for x in mias if str(x.get("version", "1")) == v], AUTOR)[0])
+        partes.append(f"versión {v}: {c['acierto_%']:.0f} % en {c['apuestas']}" if c.get("apuestas") else f"versión {v}: sin calificar")
+    return ["Acierto por versión de las instrucciones: " + "; ".join(partes) + "."]
+
+
 def contexto(diario: list[dict], ahora: pd.Timestamp, apuestas: list[dict] | None = None) -> str:
     t = tabla(diario)
     if t.empty:
@@ -96,7 +153,9 @@ def contexto(diario: list[dict], ahora: pd.Timestamp, apuestas: list[dict] | Non
         lineas.append("Hoy no hay velas en el diario (mercado cerrado o aún sin datos): no apostar.")
     previas_ = apuestas if apuestas is not None else previas()
     lineas += objetivo(t, previas_)
+    lineas += por_version(t, previas_)
     lineas += aprendido(t, previas_)
+    lineas += tabla_numeros(numeros(t, hoy))
     if hoy in set(t.fecha):
         spy = t.loc[(t.activo == "SPY") & (t.fecha == hoy)].sort_values("inicio")
         if len(spy) > 1:
@@ -126,7 +185,7 @@ def registrar(apuestas: list[dict], salida: Path, ahora: pd.Timestamp) -> tuple[
         if f not in abiertas(ahora, hoy) or d not in (1, -1, 0) or clave in previas:
             rechazos.append(f"{x['activo']} franja {f}: tarde, inválida o repetida")
             continue
-        nuevas.append({"autor": AUTOR, "activo": x["activo"], "inicio": str(i), "franja": f, "dir": d,
+        nuevas.append({"autor": AUTOR, "activo": x["activo"], "inicio": str(i), "franja": f, "dir": d, "version": VERSION,
                        "nota": str(x.get("nota", ""))[:200], "hecho_en": ahora.isoformat()})
         previas.add(clave)
     salida.parent.mkdir(parents=True, exist_ok=True)

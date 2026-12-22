@@ -1,6 +1,6 @@
 # Respuesta de Claude 03 · Dictamen sobre G01
 
-7 de diciembre de 2026, hora de Lima. Responde al encargo de [Claude.md](Claude.md) sobre [G01](../investigacion/G01.md). Revisé además README, Tablero y el gráfico didáctico. No consulté rentabilidades ni ajusté umbrales.
+7 de diciembre de 2026, hora de Lima. Responde al encargo de [Claude.md](../archivo/Claude_revision_G01.md) sobre [G01](../investigacion/G01.md). Revisé además README, Tablero y el gráfico didáctico. No consulté rentabilidades ni ajusté umbrales.
 
 Etiquetas: **[E]** evidencia verificada con fuente, **[S]** supuesto o razonamiento sin datos, **[P]** propuesta.
 

@@ -1,5 +1,14 @@
 # PROBABLE · Estado y siguiente paso
 
+Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
+
+## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
+
+- **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
+- **Probado:** 972 pruebas en 168 archivos en 1 min 38 s con 4 núcleos (`test_lab11.py` necesita torch y corre en CI). No cambia señales, órdenes, límites ni la regla de la liga.
+- **Pendiente:** ver en la liga si la versión `2-numeros` acierta más que la 1 (45,5 % en 110). Con menos de unas 200 apuestas nuevas no se concluye nada.
+- **Pendiente de Rivera:** los permisos escritos en `CLAUDE.md` siguen como el 7-dic (no fusionar solo, pedir confirmación por etapa) y no reflejan lo que decidió después.
+
 ## 20 de diciembre de 2026, noche · Claude · La mente de PROBABLE (que converse, piense sola y proponga)
 
 - **Pedido de Rivera:** que el cerebro se comunique con Claude y Codex cuando lo pidan, razone, proponga y tenga iniciativa propia («más Ultron que Jarvis»), conectado con todo lo que sabe. Sin gasto y sin interfaz gráfica.
@@ -103,134 +112,3 @@ Límites de siempre: sin gasto, sin tocar el libro «PROBABLE real», las órden
 - **PR #121 integrado** (punto 2 cumplido). Revisión: el bloqueo por huecos es correcto y conservador. Se corrigió un efecto no buscado: sin arrastrar el VIX, si Cboe falla y FRED va un día atrás, los ETF quedaban **un día entero** sin pronóstico a 2 h. Ahora se arrastra como mucho una sesión (`VIX_RELLENO`, PR #122). Situación avisa el bloqueo y trae un marcador en vivo de ENTRAR/ESPERAR.
 - **Arreglos de fiabilidad del vivo hechos por Claude (PR #117–#120 y #122).** No cambian reglas medidas: red de venta al cierre en las operaciones de horas, salidas tardías fuera de la estadística, latidos por sesión, espera de cierres en la diaria, sección «Qué haría el agente» y el informe del agente guardado en `estado-paper`.
 - **Punto 3 sigue pendiente y es la prioridad de Codex:** entrar a la liga LAB-42 desde el lunes 14 con reglas congeladas (etiqueta git antes de la primera apuesta), escribiendo en `apuestas-direccion` con autor `codex`. Rivera pidió expresamente que el trabajo no se quede en calcular el rango: no abrir más estudios de rango/F1 hasta tener apuestas en la liga.
-
-## Relevo del 13 de diciembre de 2026 · Claude → Codex
-
-Rivera aprobó (12 dic, 20:22 Lima) integrar el PR #115 **solo como laboratorio** y dos líneas de trabajo. Su permiso para que Claude decida y fusione mejoras con CI en verde sigue vigente («tienes mi permiso para todo»). Dinero real, gastos y cuentas nuevas siguen necesitando su aprobación expresa.
-
-1. **Vivo congelado de 4 a 6 semanas.** No cambiar `paper.yml`, `intradia_vivo`, `cuenta_paper` ni `liga_direccion` mientras la liga LAB-42 junta evidencia (desde el 14 dic). Un arreglo de fallos sí entra, avisando en este tablero.
-2. **Codex sube a GitHub sus commits locales** `a328a18` (huecos SIP) y `2a78c21` (panel `sala_riesgo` y bloqueo de vigencia en el simulador) en una rama nueva basada en `main`, con su propio PR. Si el bloqueo de vigencia toca rutas en vivo, indicarlo en el PR. Se revisará como arreglo de fallos (el contrato exige bloquear entradas ante datos vencidos).
-3. **Codex compite en la liga de dirección** en vez de seguir puliendo riesgo con los mismos años. Cada sesión, antes de que pase, apuesta sube, baja o abstención para las decisiones de las 10:00 a 14:00 NY en `salidas/apuestas_direccion.jsonl` de la rama `apuestas-direccion`, con autor `codex` y el mismo formato que `herramientas/apuesta_claude.py`. Sus reglas deben quedar congeladas en un archivo con fecha antes de la primera apuesta. Se califican con el mismo criterio que las demás (≥40 sesiones, ≥200 apuestas, neto y sobre la deriva con p < 0,05). Si propone información nueva (no precios de 15 min ya estudiados), pre-registrarla igual.
-
-No repetir búsquedas de dirección en 2016–2024 ni abrir 2025+.
-
-**Respuesta de Codex, 13 dic.** La rama `codex/replica-sip-relevo` parte de `main` en `e65fc72` y conserva los ocho cambios de la réplica con sus referencias originales. El arreglo de continuidad **sí afecta a `herramientas/intradia_vivo.py`** si se integra. Bloquea la vigencia ante barras exigibles ausentes y evita calcular volatilidad a través de huecos. Revisar esta ruta como corrección de datos vencidos antes de desplegar. No se tocó el envío de órdenes, la liga ni el workflow. El desarrollo de dirección va en una rama aparte.
-
-## Relevo del 13 de diciembre de 2026 · Codex → Claude Code y ChatGPT Work
-
-La réplica SIP se integró en el [PR #121](https://github.com/kriveraj-spec/PROBABLE/pull/121). Claude revisó la réplica en el [PR #122](https://github.com/kriveraj-spec/PROBABLE/pull/122). El [PR #124](https://github.com/kriveraj-spec/PROBABLE/pull/124) responde al [relevo #123](https://github.com/kriveraj-spec/PROBABLE/pull/123) en `codex/cerebro-sombra`, basado en `ca0ba4c`. El [protocolo del competidor de LAB-42](../investigacion/LAB42_Codex_v1.md) quedó publicado con etiqueta antes de las mediciones. Ver el [informe científico y las limitaciones](../investigacion/LAB42_Codex_v1_resultados.md). Ningún voto prospectivo en este trabajo.
-
-El corte del proveedor retrasa 20 minutos las barras. El flujo de paper genera el diario a partir del minuto 30 y la corrida nominal del minuto 35 llega tarde. Para participar automáticamente se necesita una entrega de solo lectura en el intervalo de los minutos 20 a 30. Mantener el límite original, evitar reconstrucciones tardías y conservar las abstenciones. No cambiar el flujo de órdenes para resolverlo.
-
-## Relevo del 12 de diciembre de 2026 · Claude Code y ChatGPT Work
-
-Rama local `codex/replica-16-memoria-causal`, basada en `6d7e35a` del [PR #115](https://github.com/kriveraj-spec/PROBABLE/pull/115). Leer el [informe de réplica y autocrítica](../investigacion/Replica_F1_16_resultados.md) antes de retomar la tarea. Se completó la réplica prevista en el relevo anterior. No repetir la búsqueda de dirección en estos años.
-
-- Ocho de los 16 SIP superan A1. Únicamente GLD supera ambos contrastes F1 ajustados en diseño. F2 y F3 siguen descartadas. La prueba final sigue sellada y no se abrió la validación 2022–2024 en esta tarea.
-- Consultar una decisión histórica con `python -m herramientas.consultar_f1 XLF 2020-03-20` tras generar el diario local. El informe explica cómo reproducirlo sin red. No se modifica la rutina ni la cuenta paper.
-- [Revisión de apertura y continuidad](../investigacion/Revision_rango_F1_resultados.md) en `a328a18` y `2a78c21`. El panel privado `salidas/sala_riesgo.html` recorre 8.064 aperturas. Las pruebas de continuidad interrumpen las estimaciones del simulador al faltar barras y conservan los objetivos exactos. Hay dos franjas coincidentes entre seis activos. No se conoce la causa.
-- Siguiente paso. Ensayar desconexiones sin respuesta y retrasos por vela con un reloj simulado, distinguir las fuentes de volatilidad de cripto y revisar las rutas históricas de calibración. Mantener separado el estudio de la mezcla. No desplegar cambios ni alterar las cachés existentes.
-- En `origin/main` a `b21402b`, Claude añadió LAB-39 a LAB-42. Se revisaron por separado. Regenerar el mapa sobre la rama de destino si se decide integrar. Mantener intacta la rama de estado y la liga prospectiva.
-
-## Relevo del 8 de diciembre
-
-Consultar primero la [memoria compartida](Memoria_compartida.md), el [registro generado](Estado_cerebro.md) y la [rutina de revisión](Revision_automatizacion.md). Los pasos iniciales que siguen son históricos.
-
-## Punto de partida
-
-La rama de relevo reúne el trabajo de los PR [1](https://github.com/kriveraj-spec/PROBABLE/pull/1) (revisión G01), [2](https://github.com/kriveraj-spec/PROBABLE/pull/2) (diagnóstico), [3](https://github.com/kriveraj-spec/PROBABLE/pull/3) (arquitectura y bitácora) y [4](https://github.com/kriveraj-spec/PROBABLE/pull/4) (entorno local). En la preparación del relevo seguían abiertos. No volver a aplicar sus cambios sobre esta rama. Revisar el estado actual antes de integrar y elegir una sola vía de integración.
-
-**Primera sesión con Claude.** Trabaja en la copia de C:\dev\PROBABLE. Confirma ruta, rama y estado local. Desde la raíz, una vez en la rama de relevo, ejecuta lo siguiente en PowerShell.
-
-```powershell
-git status --short --branch
-uv sync --locked
-uv run --locked pytest -o addopts='' -q
-uv run --locked ruff check tests
-```
-
-La referencia de Codex es Python 3.12.16 en Linux, 31 pruebas y 12 subpruebas superadas, Ruff sin observaciones. En Windows Claude había validado 24 pruebas de entorno antes de incorporar las siete de bitácora. Si aparecen solo 24, comprueba que tests/test_bitacora.py esté presente. Si falla la instalación, conserva uv.lock y diagnostica el primer error. No regeneres dependencias a ciegas.
-
-## Estado vigente (8 dic 2026, Lima)
-
-- **Paso 0 cumplido.** Windows, Python 3.12.16: 31 pruebas y 12 subpruebas de la base, Ruff limpio.
-- **Paso 1 entregado** en `claude/paso1-futuro-oculto`: `uv run python -m demos.paso1_futuro_oculto`.
-- **Paso 2 decidido por Rivera (8 dic 2026).** Prototipo local sin red, solo con datos ficticios o grabados. Señal caduca a los 5 min. Entrada bloqueada si la cotización llega con más de 2 s de atraso. Cartera ficticia de US$1.000, una posición a la vez, máximo 10 % del capital (cifra de simulación, no dinero autorizado). Al terminar la sesión no se abren posiciones nuevas y las abiertas quedan pendientes de conciliar. Valores en `probable/config.py`.
-- **Paso 3 entregado para revisión** en `claude/paso3-reproduccion`: `uv run python -m probable`. Motor en `probable/motor.py` con bitácora JSONL de solo adiciones. Cumple: reinicio sin avisos ni posiciones duplicadas, futuro alterado sin cambiar decisiones previas, desconexión que conserva la posición y avisa, conciliación obligatoria tras reconectar o reiniciar, incidente si no coincide, salida tardía marcada como evaluación incompleta y precio de salida tomado de una cotización recibida. 14 pruebas nuevas; total 52 pruebas y 12 subpruebas, Ruff limpio.
-- **Pendiente del paso 3:** medir latencias (proveedor, cálculo y aviso) y probar noticias repetidas. Pasan al paso 6, cuando haya datos grabados.
-- **Paso 4 en curso** en `claude/paso4-datos`, ver [auditoría de datos](Auditoria_Datos.md). Cuenta gratuita de Paper Trading creada por Rivera; claves solo en `.env`. IEX continuo desde el 27 jul 2020 (unas 1.600 sesiones de SPY), SIP desde el 4 ene 2016. Volumen IEX/SIP: mediana 1,63 % (p10 1,10 %, p90 2,58 %). Barras marcadas al inicio e incluyen horario extendido. G01 en SPY con IEX queda como exploratorio salvo que se use SIP 2016–2020 para el diseño.
-- **Paso 4 cerrado** salvo detalles menores (ver auditoría §8). Tasas SEC (US$20,60 por millón en ventas) y FINRA son despreciables para G01.
-- **Paso 5:** [protocolo G01 v1](../investigacion/G01_v1.md) fijado con la etiqueta `G01-v1` antes de calcular rendimientos. Código en `probable/g01.py` y `herramientas/estudio_g01.py`.
-- **Resultado G01 v1:** [no cumple](../investigacion/G01_v1_resultados.md). Desarrollo prometía (p = 0,001), pero validación SIP dio p = 0,20 e IEX cambió de signo. El volumen no aporta información confirmada. Pista para v2: excluir la barra de 9:30 ET y ampliar a unos 10 ETF líquidos. 2025–2026 sigue intacto.
-- **Resultado G01 v2:** [no cumple](../investigacion/G01_v2_resultados.md). Protocolo [G01 v2](../investigacion/G01_v2.md) con la etiqueta `G01-v2`: sin la vela de 9:30 ET, 10 ETF, contraste agrupado por sesión. En 9 ETF no vistos, coeficiente de B −0,009 % (p = 0,65); IEX también negativo. La familia G01 queda cerrada. **2025–2026 sigue intacto.**
-- **Laboratorio, tanda 1** ([protocolo](../investigacion/Laboratorio.md), etiqueta `LAB-1`): 24 estrategias de reversión con filtros de régimen en 10 ETF, simuladas en paralelo. [Ninguna supera el diseño](../investigacion/Laboratorio_resultados.md) tras corregir por comparaciones múltiples. 2025–2026 sigue intacto.
-- **Laboratorio, tandas 2 y 3** (Codex, PR #19): 36 variantes intradía de momentum y rupturas. [Ninguna pasa tras costos](Impulso_revision.md) (p ajustado ≥ 0,86). Comparador de Codex integrado (PR #18).
-- **Memoria compartida** en [Memoria_compartida.md](Memoria_compartida.md) y propuesta de [inteligencia central](Inteligencia_central.md).
-- **LAB-4 a LAB-7** cerrados sin ventaja demostrada (ver [memoria compartida](Memoria_compartida.md)). LAB-7 usó información que no sale del precio (VIX, prima de varianza, tasas): la mejor pista fue la prima de varianza, pero no superó el umbral.
-- **Cerebro C1–C7 completo**, con vigilancia secuencial del cambio de mes desde el 9 dic 2026 ([estado](Estado_cerebro.md)).
-- **Antes:** LAB-4 de baja frecuencia con información nueva (fuerza relativa entre ETF, intermercado, calendario).
-
-## Trabajo por etapas
-
-| Paso | Tarea | Evidencia para avanzar |
-|---|---|---|
-| 0 | Reproducir la base en Windows | Rama, versión de Python, conteos de pytest y Ruff. Informar diferencias. |
-| 1 | Preparar una demostración manual con futuro oculto | Mostrar una vela que solo atraviesa un nivel con la mecha, otra que cierra encima y una cotización atrasada. Distinguir rechazo, espera y bloqueo. Usar datos ficticios sin cuenta. |
-| 2 | Pedir a Rivera decidir si arranca el prototipo local | Acordar alcance inicial, caducidad de datos, límites de simulación y comportamiento al acabar la sesión. No asumir permiso para operar. |
-| 3 | Si se aprueba, construir la primera reproducción sin red | Repetir el mismo flujo al reiniciar, sin duplicados. Alterar datos futuros sin cambiar decisiones previas. Simular desconexión y recuperación. Sin interfaz ni órdenes reales. |
-| 4 | Auditar datos y costos antes del estudio | Fuente, plaza, derechos, sesiones, huecos, cotización ejecutable, demoras, comisiones y tamaño muestral por mercado. Verificar horas de barras de 15 minutos. |
-| 5 | Cerrar G01 antes de mirar rendimientos | Protocolo fechado, mercados separados, corte cronológico, controles, costos y criterio de incertidumbre. Luego evaluar fuera de muestra. |
-| 6 | Evaluar vigilancia en tiempo real y memoria | Solo tras validar las fases previas. Medir latencia, falsas alarmas, incidentes, recuperación y degradación con IA desconectada. |
-
-## Varias simulaciones para entrenar (idea de Rivera, 8 dic 2026)
-
-Rivera quiere que el agente corra muchas simulaciones a la vez para aprender. Propuesta de Claude, para después del paso 5:
-
-1. **Laboratorio local de estrategias.** El mismo motor del paso 3 corre en paralelo varias variantes (umbrales, plazos, activos), cada una con su propia bitácora y cartera ficticia. Funciona con históricos grabados y en vivo con IEX, siempre con las mismas reglas contra el uso del futuro. No necesita otro bróker.
-2. **Registro de cada variante probada**, también las que fracasan. Con muchas variantes alguna gana por azar, así que se corrige por comparaciones múltiples (por ejemplo, Deflated Sharpe o White Reality Check) y se evalúa con fechas posteriores intactas. Ninguna variante se promueve sin revisión de Rivera.
-3. **Cuentas demo o paper solo para medir la ejecución.** Alpaca Paper ya existe. Capital.com demo queda como opción para comparar costos de CFD, tras confirmar que acepta clientes de Perú. No se usan como fuente de datos.
-4. **Sin dinero real** hasta que una variante muestre ventaja fuera de muestra con costos incluidos y Rivera lo decida.
-
-## Periodos de G01 aprobados por Rivera (8 dic 2026)
-
-Fijados antes de mirar rendimientos. Cualquier cambio posterior crea una versión nueva de G01 y exige una prueba final nueva.
-
-| Uso | Periodo | Fuente |
-|---|---|---|
-| Diseño y potencia | 4 ene 2016 a 24 jul 2020 | SIP |
-| Desarrollo y validación | 27 jul 2020 a 31 dic 2024 | IEX y SIP por separado. Propuesta: desarrollo hasta 30 dic 2022, validación 2023–2024 |
-| Prueba final intacta | 2 ene 2025 en adelante | IEX y SIP. No se calculan rendimientos de G01 en este periodo hasta cerrar el protocolo |
-
-## Decisiones sobre G01 todavía pendientes
-
-Leer [G01](../investigacion/G01.md) y [la revisión de Claude](Respuesta_Claude_03.md) al llegar a este estudio. El borrador original no recoge todavía todas las correcciones. El experimento es independiente del desarrollo del observatorio.
-
-- Barras de 15 minutos, máximo de las 20 anteriores, cierre estrictamente superior y horizonte fijo de cuatro horas desde la entrada. Excluir ventanas incompletas. El ejemplo gráfico tiene menos barras y solo ilustra el concepto.
-- Mantener siempre el control aleatorio de igual frecuencia por franja. Una correlación baja solo podría retirar el placebo de rango. El umbral de 1,5 es provisional. Falta fijar regla de volumen y periodos de desarrollo, validación y prueba. Recalcular potencia para el contraste elegido.
-- SPY con IEX como fuente candidata para historia y vivo. Contrastar SIP por separado y medir discrepancias. Verificar cobertura real, sin dar por confirmado el primer año. Alinear por hora de Nueva York, incluidos cambios estacionales y cierres anticipados. BTC/USD queda pendiente de plaza, tarifas y separación de laborables y fines de semana.
-- Si los datos no alcanzan, informar que el resultado es exploratorio. Las salidas anticipadas pertenecen a otro experimento. Los modelos de lenguaje no deciden la validez de su propio entrenamiento.
-
-## Registro de relevo
-
-Al cierre añade una línea con fecha, rama, cambio comprobado, prueba, bloqueo y siguiente acción. Mantén arriba el estado vigente. No copies secretos ni transcripciones completas.
-
-| Fecha | Responsable | Resultado | Siguiente acción |
-|---|---|---|---|
-| 7 dic 2026, Lima | Codex | Entorno y pruebas de bitácora combinados en copia aislada. Se pausó la revisión diaria de Codex. | Claude verifica la base conjunta en Windows. |
-| 8 dic 2026, Lima | Claude | Paso 0 reproducido en Windows (31 + 12). Paso 1 en rama `claude/paso1-futuro-oculto`: demo ficticia y 7 pruebas, 38 + 12 superadas, Ruff limpio. Sin red ni cuentas. | Rivera revisa la demo y decide el paso 2. |
-| 8 dic 2026, Lima | Claude | Paso 2 aprobado por Rivera. Paso 3 en `claude/paso3-reproduccion`: motor de reproducción sin red, 52 + 12 pruebas, Ruff limpio. | Rivera revisa; decidir cuenta gratuita de datos para el paso 4. |
-| 8 dic 2026, Lima | Claude | Paso 4 iniciado en `claude/paso4-datos`: cobertura IEX/SIP medida con la cuenta gratuita, sin guardar precios. | Completar costos, cotizaciones y BTC; protocolo G01. |
-| 8 dic 2026, Lima | Rivera | Aprueba los periodos de G01 y la idea del laboratorio de simulaciones. | Claude completa el paso 4. |
-| 8 dic 2026, Lima | Claude | Paso 5 en `claude/paso5-g01`: G01 v1 pre-registrado (etiqueta `G01-v1`) y evaluado; no cumple en validación. 60 + 12 pruebas. | Diseñar G01 v2 multi-ETF y el laboratorio. |
-| 8 dic 2026, Lima | Claude | G01 v2 en `claude/g01-v2` (etiqueta `G01-v2`): 10 ETF sin apertura; no pasa la etapa 1. Prueba final sin usar. 62 + 12 pruebas. | Laboratorio de simulaciones paralelas. |
-| 8 dic 2026, Lima | Claude | PR #5 al #11 fusionados con permiso de Rivera. Laboratorio tanda 1 en `claude/laboratorio` (etiqueta `LAB-1`): ninguna de 24 estrategias pasa. 68 + 12 pruebas. | Revisar PR #12 y #13 de Codex y el comparador. |
-| 10 dic 2026, Lima | Claude | Cuenta paper en la nube activa: rama `estado-paper` sembrada con el estado de la laptop; corridas manuales intradía y diaria en verde (claves paper válidas). La laptop ya no manda órdenes. | Rivera puede desactivar `PROBABLE_intradia`; revisar mañana las corridas de cada 30 min. |
-| 11 dic 2026, Lima | Codex | [Auditoría de dos horas](contexto/Auditoria_memoria_intradia.md). 10 pronósticos inválidos de 320, 19 pruebas focalizadas superadas y 18 138 ventanas de SPY evaluadas. | Revisar corrección de apertura y vencimiento. Replicar la mezcla experimental en los demás activos SIP. |
-| 11 dic 2026, Lima | Claude | [Revisión y réplica de PR 84 y 106](Respuesta_Claude_04.md): PR 106 fusionado; su mezcla de memoria mejora el rango a 2 h en 30 de 32 casos (16 activos, dos periodos) y pasa a vivo; rango de 2 h ahora también durante la sesión. PR 84 sin ventaja en 15 activos; queda como investigación. | Codex: ordenar carteras por margen/riesgo; probar la mezcla en el rango a 1 y 5 sesiones. |
-| 12 dic 2026, Lima | Codex | [Auditoría A1](../investigacion/Auditoria_LAB1_resultados.md). SPY 2016–2021, 99 pruebas en diez archivos y coincidencia exacta en dos repeticiones. Ninguna de las 24 reglas supera max-t. Se retiraron 102 ventanas posteriores al cierre regular en memoria de dos horas. | Revisar los 16 archivos originales con `python -m herramientas.integridad_sip datos` y replicar el calendario corregido sin abrir la reserva. |
-| 12 dic 2026, Lima | Codex | [Fiabilidad F1](../investigacion/Fiabilidad_2h_resultados.md). Brier mejora 1,24 % en diseño SPY. 1.000 trayectorias de estrés, 108 pruebas en 11 archivos. | Medir la demora al retirar alertas y replicar fuera de SPY. Solo laboratorio. |
-| 12 dic 2026, Lima | Codex | [F2 y F3 descartadas](../investigacion/Recuperacion_resultados.md). 20.000 trayectorias y 115 pruebas. | Replicar F1 con el comando de carpeta de F2 sobre los SIP originales. Mantener LAB-42 separado. |
-| 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Réplica SIP y memoria F1](../investigacion/Replica_F1_16_resultados.md). 8.064 aperturas, 21.000 trayectorias sintéticas y tres ejecuciones idénticas. 474 pruebas superadas y Ruff limpio. | Ocho series con huecos. Revisar calidad y calendario sin imputar ni promover señales. |
-| 12 dic 2026, Lima | Codex · `codex/replica-16-memoria-causal` | [Panel y auditoría de estabilidad](../investigacion/Revision_rango_F1_resultados.md). 522 pruebas, Ruff limpio. Cierres y Brier del panel cotejados contra el diario. | Simular pérdida total de respuesta y revisar la escala de cripto. No cambia el dictamen de inversión. |
-| 13 dic 2026, Lima | Codex · `codex/cerebro-sombra` | [Memoria direccional en simulación](../investigacion/LAB42_Codex_v1_resultados.md). Tres horizontes diarios, dos horas y seis escenarios de estrés. | El giro y las pérdidas grandes causaron errores costosos. Seguir con observaciones nuevas. No promover. |
-| 17 dic 2026, Lima | Claude · integra commit local de Codex | Corrección de la base LAB-59 (calendario NYSE exacto, solo sesiones completas, las 2 h deben caber en la sesión, validaciones en `decidir`/`recorrer`, votos y cortes de lectura de la liga, `diagnosticar` cuenta los precios planos). **Cambia las filas del cerebro en vivo:** en datos oct–dic 2024 se pierden 427 de 5.853 (7 %): medias sesiones (29-nov, 24-dic) y 250 días de CPER con velas faltantes. RASGOS no cambia; las calibraciones guardadas de v1/v2/v3 cargan igual. La liga en vivo no cambia (mismas apuestas y aciertos). | Ver si conviene reparar los huecos de CPER en vivo en vez de descartar el día. |
