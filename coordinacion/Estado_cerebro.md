@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 36 hipótesis (9756 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 37 hipótesis (9757 variantes en diseño) y 33 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -522,5 +522,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-PD1: Cuota primaria adjudicada en bonos nominales frente a seis subastas previas del mismo plazo y dirección de TLT entre las 14 y 16 NY
 
 Usa Cuota adjudicada a intermediarios primarios en la adjudicación competitiva del Tesoro, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PD1.md`.
+En diseño no la superó: p = 0.986 (umbral 0.05), exceso medio +0.038 %, 1 variante(s). P de diferencia pareada de acierto en diseño por signos mensuales, 62/143 frente a 78/143. Exceso monetario sobre cero. Potencia predeterminada del registro, sin estimar. Juicio de falsación en Respuesta_Codex_02.md, sin habilitar fases posteriores..
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PD1.md`.

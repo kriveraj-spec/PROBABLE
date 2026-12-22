@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-22",
  "causas": {
   "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
   "ruido": "No hay señal: acierta como una moneda.",
@@ -940,6 +940,38 @@
     "granos"
    ],
    "referencia": "L-FD1"
+  },
+  {
+   "id": "AUD-233",
+   "que": "Auditoría del experimentador autónomo de eventos de PR 233 y 237",
+   "resultado": "falla",
+   "causas": [
+    "sobreajuste",
+    "informacion_repetida"
+   ],
+   "porque": "Se corta por ancla, se decide con el mismo cierre y se redondea p antes de LORD++. Con ventanas solapadas el placebo iid rechazó 73 de 500 simulaciones sin señal al 5 %. No interpretar el marcador neto como acierto de dirección.",
+   "rasgos": [
+    "validación temporal",
+    "LORD++",
+    "solapamiento"
+   ],
+   "referencia": "L-M02"
+  },
+  {
+   "id": "LAB-PD1",
+   "que": "Cuota competitiva adjudicada a intermediarios primarios del Tesoro frente a su mediana previa de seis subastas del mismo plazo, TLT de 14 a 16 NY",
+   "resultado": "no_pasa",
+   "causas": [
+    "deriva",
+    "costos"
+   ],
+   "porque": "Diseño 62/143 frente a 78/143. En 2022–24 acierta 58/105 frente a 61/105 de siempre sube, p 0,7410. +0,019 pb netos y −2,80 al duplicar costes. No confundir con LAB-50, que usa fechas anteriores a subastas.",
+   "rasgos": [
+    "adjudicaciones competitivas",
+    "primary dealers",
+    "inventario de duración"
+   ],
+   "referencia": "L-PD1"
   }
  ]
 }
