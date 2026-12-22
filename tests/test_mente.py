@@ -230,3 +230,19 @@ def test_cuenta_sus_experimentos_en_conversacion(tmp_path):
     assert r["tipo"] == "experimentos"
     assert "Llevo 2 experimentos" in r["respuesta"] and "Pistas que sigo" in r["respuesta"]
     assert "Nada ha pasado las dos pruebas" in r["respuesta"]
+
+
+def test_cuenta_lo_que_sigue_en_sombra(tmp_path):
+    raiz = _raiz(tmp_path)
+    exp = {"id": "X-1", "preregistrado": "2026-12-23T09:03:00+00:00", "espec": {"evento": "empleo"},
+           "descripcion": "Comprar DIA contra TLT", "diseno": {"n": 70, "p": 0.002, "media_pb": 49.0},
+           "verificacion": {"acierto": 0.67, "acierto_base": 0.53, "media_pb": 49.8, "p": 0.033},
+           "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"}
+    (raiz / "salidas" / "experimentos_mente.jsonl").write_text(json.dumps(exp), encoding="utf-8")
+    sombra = [{"tipo": "anotada", "clave": "X-1@2027-01-08", "id": "X-1", "nivel": "prometedora",
+               "descripcion": "Comprar DIA contra TLT el día del empleo", "entrada": "2027-01-07",
+               "salida": "2027-01-08"}]
+    (raiz / "salidas" / "sombra_mente.jsonl").write_text(json.dumps(sombra[0]), encoding="utf-8")
+    r = m.responder(m.conocer(raiz), "¿qué experimentos probaste?", AHORA)
+    assert "En sombra" in r["respuesta"] and "prometedora: 1 anotadas, ninguna calificada" in r["respuesta"]
+    assert "2027-01-07→2027-01-08" in r["respuesta"]

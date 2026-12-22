@@ -82,8 +82,9 @@ FILTROS = {
     "vol_alta": "su volatilidad de 20 sesiones está sobre su mediana histórica",
     "vol_baja": "su volatilidad de 20 sesiones está bajo su mediana histórica",
 }
-SEGUIMIENTO = 0.25  # parte de cada tanda para explorar alrededor de lo que casi pasó
+SEGUIMIENTO = 0.35  # parte de cada tanda para explorar alrededor de lo que casi pasó
 NUCLEO = ("SPY", "QQQ", "IWM", "DIA", "TLT", "IEF", "GLD", "XLF", "XLK", "XLE", "HYG", "SMH")
+HERMANOS = (("SPY", "DIA", "QQQ", "IWM"), ("TLT", "IEF"), ("XLK", "SMH", "QQQ"), ("GLD", "SLV"), ("XLF", "KRE"))
 # Eventos vecinos de las tres señales que sí pasaron (víspera Fed, subastas, rebalanceo de fin de mes).
 CERCA_DE_LO_QUE_PASO = {"fomc": "LAB-44", "subasta_larga": "LAB-50", "fin_mes": "LAB-74"}
 
@@ -97,6 +98,8 @@ def _en_sesion(fechas, ses: list[date], hacia_atras: bool = False) -> list[date]
     idx = pd.Index(ses)
     out = set()
     for f in fechas:
+        if not ses or (f < ses[0] if not hacia_atras else f > ses[-1]):  # fuera de la lista: no se pega al borde
+            continue
         i = idx.searchsorted(f, side="right" if hacia_atras else "left") - (1 if hacia_atras else 0)
         if 0 <= i < len(ses):
             out.add(ses[i])
@@ -348,7 +351,8 @@ def _beta(estado: dict, clave: str, rng: np.random.Generator) -> float:
 
 
 def vecinos_de(e: Espec) -> list[Espec]:
-    """Variantes que cambian una sola cosa: el día de entrada (al lado), cuántos días mantener o el filtro."""
+    """Variantes que cambian una sola cosa: el día de entrada (al lado), cuántos días mantener, el filtro o el activo
+    (por uno hermano)."""
     out = []
     i = DESFASES.index(e.desfase) if e.desfase in DESFASES else 0
     for j in (i - 1, i + 1):
@@ -356,6 +360,12 @@ def vecinos_de(e: Espec) -> list[Espec]:
             out.append(Espec(e.evento, e.activo, DESFASES[j], e.dias, e.modo, e.filtro))
     out += [Espec(e.evento, e.activo, e.desfase, h, e.modo, e.filtro) for h in DIAS if h != e.dias]
     out += [Espec(e.evento, e.activo, e.desfase, e.dias, e.modo, f) for f in FILTROS if f != e.filtro]
+    # ¿Se repite en activos hermanos? Si el efecto es real, debería verse también en un activo parecido.
+    for grupo in HERMANOS:
+        if e.activo in grupo:
+            for a in grupo:
+                if a != e.activo and not (e.modo == "vs_SPY" and a == "SPY") and not (e.modo == "vs_TLT" and a == "TLT"):
+                    out.append(Espec(e.evento, a, e.desfase, e.dias, e.modo, e.filtro))
     return out
 
 

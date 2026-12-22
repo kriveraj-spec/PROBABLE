@@ -69,6 +69,7 @@ class Saber:
     dialogo: list[dict] = field(default_factory=list)
     hallazgos: list[dict] = field(default_factory=list)  # del investigador autónomo (probable/investigador.py)
     experimentos: list[dict] = field(default_factory=list)  # propios (probable/experimentador.py)
+    sombra: list[dict] = field(default_factory=list)  # seguimiento hacia adelante (probable/sombra_mente.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -117,6 +118,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
     s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
     s.experimentos = _leer_jsonl(estado / "salidas" / "experimentos_mente.jsonl")
+    s.sombra = _leer_jsonl(estado / "salidas" / "sombra_mente.jsonl")
     fomc = _leer_json(raiz / "calibraciones" / "fomc_proximas.json", {}).get("fechas", [])
     s.fomc = sorted(date.fromisoformat(d) for d in fomc)
     s.subastas = sorted({date.fromisoformat(x["fecha"]) for x in _leer_jsonl(estado / "salidas" / "subastas_proximas.jsonl")
@@ -375,6 +377,27 @@ def contar_experimentos(s: Saber) -> list[str]:
     if elegidos:
         out.append("Por qué elegí lo de anoche, por ejemplo: " + " | ".join(
             f"{x['descripcion']}: {x['porque']}" for x in elegidos))
+    out += contar_sombra(s)
+    return out
+
+
+def contar_sombra(s: Saber) -> list[str]:
+    """Lo que sigue hacia adelante, sin órdenes: anotado antes, calificado después."""
+    if not s.sombra:
+        return []
+    from probable import sombra_mente
+    mk = sombra_mente.marcador(s.sombra)
+    partes = []
+    for nivel in sombra_mente.NIVELES:
+        x = mk[nivel]
+        if x["anotadas"]:
+            ac = (f", {x['aciertos']} de {x['calificadas']} acertadas ({x['media_pb']:+.1f} pb netos de media)"
+                  if x["calificadas"] else ", ninguna calificada aún")
+            partes.append(f"{nivel}: {x['anotadas']} anotadas{ac}")
+    out = ["En sombra (hacia adelante, sin órdenes): " + "; ".join(partes) + "."] if partes else []
+    prox = [p for p in mk["pendientes"] if p["nivel"] != "pista"][:2]
+    if prox:
+        out.append("Próximas señales: " + " | ".join(f"{p['entrada']}→{p['salida']} {p['descripcion']}" for p in prox))
     return out
 
 

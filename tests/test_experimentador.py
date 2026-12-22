@@ -118,7 +118,7 @@ def test_sigue_pistas_antes_que_terreno_nuevo():
     cands = ex.gramatica(["SPY", "TLT"])
     elegidos = ex.elegir(cands, est, 20, np.random.default_rng(0))
     seg = [e for e, _, por in elegidos if por.startswith("sigo la pista")]
-    assert len(seg) == 5 and all(e in ex.vecinos_de(base) for e in seg)
+    assert len(seg) == int(ex.SEGUIMIENTO * 20) and all(e in ex.vecinos_de(base) for e in seg)
     assert len(elegidos) == 20 and len({e.id for e, _, _ in elegidos}) == 20
 
 

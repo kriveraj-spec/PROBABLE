@@ -2,28 +2,36 @@
 
     uv run python -m herramientas.experimentador preregistrar [--presupuesto 60]
     uv run python -m herramientas.experimentador probar CARPETA_DATOS
+    uv run python -m herramientas.experimentador sombra-agendar      # con el pre-registro, antes de los precios
+    uv run python -m herramientas.experimentador sombra-calificar    # después, con cierres recientes
 
 `preregistrar` elige la tanda con la curiosidad de la mente y la escribe en salidas/experimentos_preregistro.json
 (sin tocar precios). `probar` carga las barras diarias SIP 2016–2024 (2025+ sellado), corre el protocolo fijo de
 probable/experimentador.py, agrega los resultados a salidas/experimentos_mente.jsonl, actualiza
-salidas/experimentador_estado.json y escribe coordinacion/Experimentos.md. No opera ni cambia el libro paper.
+salidas/experimentador_estado.json y escribe coordinacion/Experimentos.md. `sombra-*` sigue hacia adelante lo que la
+mente encontró (probable/sombra_mente.py) en salidas/sombra_mente.jsonl. No opera ni cambia el libro paper.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from probable import experimentador as ex
+from probable import sombra_mente as sm
 
 RAIZ = Path(__file__).resolve().parents[1]
 ESTADO = RAIZ / "salidas" / "experimentador_estado.json"
 PREREG = RAIZ / "salidas" / "experimentos_preregistro.json"
 LIBRO = RAIZ / "salidas" / "experimentos_mente.jsonl"
 INFORME = RAIZ / "coordinacion" / "Experimentos.md"
+SOMBRA = RAIZ / "salidas" / "sombra_mente.jsonl"
+NY = ZoneInfo("America/New_York")
 
 
 def _estado() -> dict:
@@ -84,10 +92,71 @@ def probar(carpeta: Path, ahora: datetime) -> None:
     with LIBRO.open("a", encoding="utf-8") as f:
         for r in nuevos:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    INFORME.write_text(ex.informe(libro, estado, nuevos, ahora), encoding="utf-8")
+    INFORME.write_text(ex.informe(libro, estado, nuevos, ahora) + "\n" + sm.seccion(sm.leer(SOMBRA)),
+                       encoding="utf-8")
     r = ex.resumen(libro)
     print(f"Probados {len(nuevos)}; en total {r['probados']}, pasan diseño {r['pasan_diseno']}, "
           f"pasan verificación {r['pasan_verificacion']}")
+
+
+def _agregar(filas: list[dict]) -> None:
+    SOMBRA.parent.mkdir(parents=True, exist_ok=True)
+    with SOMBRA.open("a", encoding="utf-8") as f:
+        for r in filas:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def sombra_agendar(ahora: datetime) -> list[dict]:
+    """De madrugada, antes de abrir: anota las señales de las próximas sesiones con la regla congelada."""
+    hoy = ahora.astimezone(NY).date()
+    desde = (hoy - timedelta(days=70)).replace(day=1)  # meses completos al inicio (inicio de mes bien calculado)
+    ses = sm.sesiones_nyse(desde, hoy + timedelta(days=75))
+    regs = sm.leer(SOMBRA)
+    ya = {r["clave"] for r in regs if r["tipo"] == "anotada"}
+    nuevas = sm.agendar(sm.candidatos(_libro(), _estado()), ses, sm.calendarios_futuros(ses), hoy, ahora, ya)
+    _agregar(nuevas)
+    print(f"Sombra: {len(nuevas)} señal(es) nuevas anotadas para las próximas {sm.HORIZONTE} sesiones")
+    return nuevas
+
+
+def cierres_recientes(activos: list[str], ahora: datetime):
+    """Cierres diarios SIP ajustados desde 2016 hasta ayer, solo para calificar señales ya anotadas."""
+    import pandas as pd
+    from alpaca.data.enums import Adjustment, DataFeed
+    from alpaca.data.historical import StockHistoricalDataClient
+    from alpaca.data.requests import StockBarsRequest
+    from alpaca.data.timeframe import TimeFrame
+
+    from herramientas.lab39 import costo
+    cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
+    hoy = ahora.astimezone(NY).date()
+    partes = []
+    for i in range(0, len(activos), 20):
+        pedido = StockBarsRequest(symbol_or_symbols=activos[i:i + 20], timeframe=TimeFrame.Day,
+                                  start=datetime(2016, 1, 1, tzinfo=UTC),
+                                  end=datetime.combine(hoy, datetime.min.time(), NY),  # solo velas cerradas
+                                  feed=DataFeed.SIP, adjustment=Adjustment.ALL)
+        partes.append(cliente.get_stock_bars(pedido).df.reset_index())
+    b = pd.concat(partes, ignore_index=True)
+    b = b.assign(fecha=pd.to_datetime(b.timestamp, utc=True).dt.tz_convert(NY).dt.date)
+    c = b.pivot_table(index="fecha", columns="symbol", values="close").sort_index()
+    return ex.Mercado(c.loc[c.index < hoy], {a: costo(a) for a in c.columns})
+
+
+def sombra_calificar(ahora: datetime, mercado_fn=cierres_recientes) -> list[dict]:
+    regs = sm.leer(SOMBRA)
+    hechas = {r["clave"] for r in regs if r["tipo"] == "calificada"}
+    hoy = ahora.astimezone(NY).date()
+    listas = [r for r in regs if r["tipo"] == "anotada" and r["clave"] not in hechas
+              and date.fromisoformat(r["salida"]) < hoy]
+    if not listas:
+        print("Sombra: nada que calificar todavía")
+        return []
+    activos = sorted({r["espec"]["activo"] for r in listas} | {"SPY", "TLT"})
+    nuevas = sm.calificar(listas, hechas, mercado_fn(activos, ahora))
+    _agregar(nuevas)
+    print(f"Sombra: {len(nuevas)} señal(es) calificadas")
+    return nuevas
 
 
 def main() -> None:
@@ -98,12 +167,18 @@ def main() -> None:
     a.add_argument("--presupuesto", type=int, default=200)
     b = sub.add_parser("probar")
     b.add_argument("carpeta", type=Path)
+    sub.add_parser("sombra-agendar")
+    sub.add_parser("sombra-calificar")
     args = ap.parse_args()
     ahora = datetime.now(UTC)
     if args.cmd == "preregistrar":
         preregistrar(args.presupuesto, ahora)
-    else:
+    elif args.cmd == "probar":
         probar(args.carpeta, ahora)
+    elif args.cmd == "sombra-agendar":
+        sombra_agendar(ahora)
+    else:
+        sombra_calificar(ahora)
 
 
 if __name__ == "__main__":

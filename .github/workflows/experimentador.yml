@@ -48,23 +48,32 @@ jobs:
           fi
           mkdir -p salidas
           cp "$E"/salidas/experimentador_estado.json "$E"/salidas/experimentos_mente.jsonl salidas/ 2>/dev/null || true
+          cp "$E"/salidas/sombra_mente.jsonl salidas/ 2>/dev/null || true
+          # Subastas largas ya anunciadas (las guarda la cuenta paper en estado-paper) para el calendario de la sombra.
+          git fetch -q --depth 1 origin estado-paper && git show FETCH_HEAD:salidas/subastas_proximas.jsonl > salidas/subastas_proximas.jsonl || rm -f salidas/subastas_proximas.jsonl
       - name: 1 · Elegir y pre-registrar (sin mirar precios)
         run: |
           uv run --locked --no-sync python -m herramientas.experimentador preregistrar --presupuesto "${{ inputs.presupuesto || '200' }}"
+          # Sombra: señales de las próximas sesiones, anotadas antes de abrir (van en el mismo commit de pre-registro).
+          uv run --locked --no-sync python -m herramientas.experimentador sombra-agendar || echo "::warning::sombra-agendar falló"
           E="$RUNNER_TEMP/exp"
           mkdir -p "$E/salidas"
           cp salidas/experimentos_preregistro.json "$E/salidas/"
+          cp salidas/sombra_mente.jsonl "$E/salidas/" 2>/dev/null || true
           cd "$E"
           git add -A
           git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Pre-registro de la tanda (corrida ${{ github.run_id }})"
           git push -q origin "$RAMA"
-      - name: 2 · Probar a ciegas y aprender
-        run: uv run --locked --no-sync python -m herramientas.experimentador probar datos
+      - name: 2 · Calificar la sombra (señales anotadas antes) y probar a ciegas
+        run: |
+          uv run --locked --no-sync python -m herramientas.experimentador sombra-calificar || echo "::warning::sombra-calificar falló"
+          uv run --locked --no-sync python -m herramientas.experimentador probar datos
       - name: Guardar resultados
         run: |
           E="$RUNNER_TEMP/exp"
           mkdir -p "$E/coordinacion"
           cp salidas/experimentador_estado.json salidas/experimentos_mente.jsonl "$E/salidas/"
+          cp salidas/sombra_mente.jsonl "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Experimentos.md "$E/coordinacion/"
           cd "$E"
           git add -A

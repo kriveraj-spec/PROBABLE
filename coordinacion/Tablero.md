@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 22 de diciembre de 2026, noche · Claude · La mente sigue en sombra lo que encontró (DIA/TLT y pistas)
+
+- **Pedido de Rivera (17:56 Lima):** seguir probando según el plan, incluida la pista DIA/TLT y las demás pistas abiertas; solo simulación, sin tocar órdenes ni el vivo; las fusiones quedan para su revisión.
+- **Hecho:** `probable/sombra_mente.py` + `sombra-agendar`/`sombra-calificar` en `herramientas/experimentador.py`. Cada madrugada, en el mismo commit del pre-registro, anota con la regla congelada las señales de las próximas 5 sesiones de las candidatas, prometedoras, las que pasaron el diseño y las pistas abiertas (22 hoy). Las califica cuando cierra la salida, con la misma función del experimentador (costos y filtros sin mirar el futuro); si el filtro no se cumple queda «no aplica». Fechas futuras solo de fuentes oficiales: sesiones NYSE, Fed (`fomc_proximas.json`), IPC y empleo 2027 de la BLS (`calibraciones/macro_proximas.json`) y subastas anunciadas de `estado-paper`; reembolso y Russell no se anotan. Resultado en `salidas/sombra_mente.jsonl` y en `Experimentos.md` (rama `experimentador`); la mente lo cuenta al preguntarle por sus experimentos.
+- **Primera señal de DIA/TLT:** entrada al cierre del 7-ene, salida al cierre del 8-ene (informe de empleo), si DIA sigue sobre su media de 50.
+- **Más seguimiento de pistas:** 35 % de cada tanda (antes 25 %) y los vecinos ahora incluyen activos hermanos (p. ej., SPY, QQQ, IWM contra TLT): si el efecto es real debería repetirse.
+- **Arreglo menor:** fechas de calendario anteriores a la primera sesión ya no se pegan a ella (no cambiaba resultados: caía en 2015).
+- **Pendiente:** hacen falta muchas señales para concluir algo (DIA/TLT da ~12 al año). Fuentes nuevas del PR 239 (formulario 4 y resultados de subastas) quedan como posibles eventos o filtros.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
