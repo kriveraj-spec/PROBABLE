@@ -76,7 +76,9 @@ def mercado(carpeta: Path) -> ex.Mercado:
 def probar(carpeta: Path, ahora: datetime) -> None:
     p = json.loads(PREREG.read_text(encoding="utf-8"))
     estado = _estado()
-    nuevos, estado = ex.probar(mercado(carpeta), estado, p["tanda"], p["semilla"])
+    m = mercado(carpeta)
+    nuevos, estado = ex.probar(m, estado, p["tanda"], p["semilla"])
+    nuevos += ex.metaanalisis(m, estado, ahora, p["semilla"])
     libro = _libro() + nuevos
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")
     with LIBRO.open("a", encoding="utf-8") as f:
