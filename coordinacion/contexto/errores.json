@@ -958,6 +958,25 @@
     "dato fuera del precio"
    ],
    "referencia": "L74"
+  },
+  {
+   "id": "LAB-82",
+   "que": "cómo salió cada subasta del Tesoro (cobertura y parte de los operadores primarios): contra el bono si salió floja, a favor si salió fuerte, desde las 13:15 hasta el cierre del mismo día o del siguiente (TLT, IEF)",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costo"
+   ],
+   "porque": "736 subastas nominales 2016–2024. Diseño: mismo día −4,9 pb (46,6 %), día siguiente −2,5 pb (52,0 %). 2022–24: −6,5 pb por subasta (p 0,94), acierto 48,8 %; TLT −6,3 e IEF −6,7. El resultado de la subasta se descuenta en minutos; no deja tendencia para el resto del día.",
+   "rasgos": [
+    "subastas del Tesoro",
+    "cobertura",
+    "bid to cover",
+    "operadores primarios",
+    "fiscaldata",
+    "dato fuera del precio"
+   ],
+   "referencia": "L75"
   }
  ]
 }
