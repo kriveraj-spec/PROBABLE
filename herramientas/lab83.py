@@ -70,14 +70,21 @@ def visitas(carpeta: Path, e: pd.DataFrame) -> pd.DataFrame:
     filas = []
     for f in e.itertuples():
         url = VISITAS.format(t=quote(f.titulo.replace(" ", "_"), safe=""))
-        r = requests.get(url, headers={"User-Agent": AGENTE}, timeout=60)
+        for intento in range(6):  # Wikimedia limita la frecuencia (429): esperar y reintentar
+            r = requests.get(url, headers={"User-Agent": AGENTE}, timeout=60)
+            if r.status_code != 429:
+                break
+            time.sleep(float(r.headers.get("Retry-After") or 0) or 5 * (intento + 1))
         if r.status_code != 200:
             print(f"sin visitas para {f.simbolo} ({f.titulo}): {r.status_code}", flush=True)
             continue
         for it in r.json().get("items", []):
             filas.append({"simbolo": f.simbolo, "fecha": pd.Timestamp(it["timestamp"][:8]).date(), "visitas": it["views"]})
-        time.sleep(0.05)
+        time.sleep(1.0)
     v = pd.DataFrame(filas)
+    faltan = len(e) - (v.simbolo.nunique() if len(v) else 0)
+    if faltan > 0.1 * len(e):  # sin datos suficientes no hay veredicto (la primera corrida perdió 98 % por 429)
+        raise RuntimeError(f"faltan visitas de {faltan} de {len(e)} empresas")
     carpeta.mkdir(parents=True, exist_ok=True)
     v.to_parquet(destino, index=False)
     return v

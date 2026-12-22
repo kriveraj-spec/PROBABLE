@@ -33,3 +33,7 @@ Autor: Claude. Fecha: 2026-12-22. Tercera fuente fuera del precio del plan de Ri
 
 - Objeción: «la lista actual tiene sesgo de supervivencia». Respuesta: favorece comprar (las que quedaron subieron); si gana «comprar» se tomará con cautela y se informará el sesgo. Afecta por igual a la acción y a sus controles, que salen de la misma lista.
 - Objeción: «4 variantes». Respuesta: el filtro C7 ya corrige por 4 y la verificación es una sola.
+
+## Adenda de ejecución (22-dic, antes de cualquier veredicto)
+
+La primera corrida (51193562356) no es válida: Wikimedia respondió 429 (demasiadas peticiones) a 493 de los 502 pedidos y el estudio corrió con 61 picos de 9 empresas. No cuenta como verificación. Se corrige solo la descarga (pausa de 1 s, reintentos con espera y error si faltan más del 10 % de las empresas); la regla, los plazos, la dirección y los tramos no cambian.
