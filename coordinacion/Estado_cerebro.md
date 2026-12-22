@@ -506,3 +506,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB78.md`.
+
+### LAB-FD1: Seis fechas nuevas con flujo obligado o anuncio: cobertura de divisas a fin de mes, pago de dividendos, inventario semanal de gas, efectivo de fin de mes, rebalanceo entre países e informe WASDE
+
+Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
