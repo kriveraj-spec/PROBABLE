@@ -87,3 +87,35 @@ def test_informe_y_resumen():
     txt = ex.informe(out, est, out, datetime(2026, 12, 22, tzinfo=UTC))
     assert "Objetivo: subir el acierto" in txt
     assert ex.resumen(out)["probados"] == len(out)
+
+
+def test_id_sin_filtro_no_cambia_y_descripcion_clara():
+    e = ex.Espec("fin_mes", "HYG", -1, 5, "vs_TLT")
+    assert e.id == ex.Espec("fin_mes", "HYG", -1, 5, "vs_TLT", "ninguno").id
+    assert e.id != ex.Espec("fin_mes", "HYG", -1, 5, "vs_TLT", "vol_alta").id
+    assert e.describir().startswith("Comprar HYG contra TLT")
+    assert "solo si su volatilidad" in ex.Espec("fomc", "SPY", 0, 1, "largo", "vol_alta").describir()
+
+
+def test_filtro_no_mira_el_futuro():
+    m = _mercado()
+    c1 = m.condicion("AAA", "tend_arriba").copy()
+    m2 = _mercado()
+    m2.cierres.iloc[-100:, :] *= 5  # cambiar el final no puede cambiar el pasado
+    m2._cond.clear()
+    c2 = m2.condicion("AAA", "tend_arriba")
+    assert (c1[:-100] == c2[:-100]).all()
+    e = ex.Espec("fin_mes", "AAA", 0, 1, "largo", "tend_arriba")
+    assert 0 < len(ex.ganancias(m, e)) < len(ex.ganancias(m, ex.Espec("fin_mes", "AAA", 0, 1, "largo")))
+
+
+def test_sigue_pistas_antes_que_terreno_nuevo():
+    est = ex.estado_vacio()
+    base = ex.Espec("fomc", "SPY", -1, 1, "largo")
+    est["pistas"] = [{"id": base.id, "espec": {"evento": "fomc", "activo": "SPY", "desfase": -1, "dias": 1,
+                                                "modo": "largo", "filtro": "ninguno"}, "p": 0.01}]
+    cands = ex.gramatica(["SPY", "TLT"])
+    elegidos = ex.elegir(cands, est, 20, np.random.default_rng(0))
+    seg = [e for e, _, por in elegidos if por.startswith("sigo la pista")]
+    assert len(seg) == 5 and all(e in ex.vecinos_de(base) for e in seg)
+    assert len(elegidos) == 20 and len({e.id for e, _, _ in elegidos}) == 20
