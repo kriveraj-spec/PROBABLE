@@ -41,3 +41,9 @@ def test_pista_plantada_pasa_y_el_ruido_no(tmp_path):
     r = labe1.estudio(labe1.mercado(_datos(tmp_path / "b", 0.0)))
     assert not r["robusta"]
     assert "LAB-E1" in labe1.informe(r)
+
+
+def test_labe2_usa_las_fechas_del_ipc(tmp_path):
+    from herramientas import labe2
+    r = labe2.estudio(labe1.mercado(_datos(tmp_path / "c", 0.0)))
+    assert r["eventos"] == 263 and not r["robusta"] and "LAB-E2" in labe2.informe(r)

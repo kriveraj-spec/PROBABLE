@@ -87,9 +87,13 @@ def mercado(carpeta: Path) -> ex.Mercado:
     return ex.Mercado(c, {ACC: costo("SPY"), BONO: costo("IEF")})
 
 
-def jobs(m: ex.Mercado) -> list[date]:
-    d = json.loads((RAIZ / "calibraciones" / "empleo_1994_2015.json").read_text(encoding="utf-8"))["empleo"]
+def fechas(m: ex.Mercado, archivo: str = "empleo_1994_2015.json", clave: str = "empleo") -> list[date]:
+    d = json.loads((RAIZ / "calibraciones" / archivo).read_text(encoding="utf-8"))[clave]
     return ex._en_sesion(sorted(date.fromisoformat(x) for x in d), m.ses)
+
+
+def jobs(m: ex.Mercado) -> list[date]:
+    return fechas(m)
 
 
 def serie(m: ex.Mercado, anclas: list[date], filtro: str = "tend_arriba", dias: int = 1,
@@ -114,14 +118,22 @@ def pasa(r: dict, p_max: float) -> bool:
             and r["p"] < p_max)
 
 
-def estudio(m: ex.Mercado, semilla: int = 20261222) -> dict:
+def estudio(m: ex.Mercado, semilla: int = 20261222, ev: list[date] | None = None, control: str = "viernes") -> dict:
+    """H2 = `viernes` (placebo de viernes sin evento, LAB-E1) o `sin_empleo` (eventos lejos del informe de empleo,
+    contra cualquier día: LAB-E2)."""
     rng = np.random.default_rng(semilla)
-    ev = jobs(m)
+    ev = jobs(m) if ev is None else ev
     evs = set(ev)
     todos = [d for d in m.ses if TRAMO[0] <= d < TRAMO[1]]
-    viernes = [d for d in todos if d.weekday() == 4 and d not in evs]
     h1 = contraste(serie(m, ev), serie(m, todos), rng)
-    h2 = contraste(serie(m, ev), serie(m, viernes), rng)
+    if control == "viernes":
+        viernes = [d for d in todos if d.weekday() == 4 and d not in evs]
+        h2 = contraste(serie(m, ev), serie(m, viernes), rng)
+    else:
+        pos = {d: i for i, d in enumerate(m.ses)}
+        cerca = {pos[d] + k for d in jobs(m) for k in (-1, 0, 1)}
+        lejos = [d for d in ev if pos[d] not in cerca]
+        h2 = contraste(serie(m, lejos), serie(m, todos), rng)
     desc = {
         "sin_filtro": contraste(serie(m, ev, "ninguno"), serie(m, todos, "ninguno"), rng),
         "tendencia_bajista": contraste(serie(m, ev, "tend_abajo"), serie(m, todos, "tend_abajo"), rng),
@@ -140,19 +152,20 @@ def estudio(m: ex.Mercado, semilla: int = 20261222) -> dict:
             "a_favor": sum(1 for x in anios.values() if x["media_pb"] > 0)}
 
 
-def informe(r: dict) -> str:
+def informe(r: dict, titulo: str = "# LAB-E1 · Pista del informe de empleo fuera de muestra (1994–2015)",
+            prereg: str = "LAB-E1", h2: str = "H2 vs viernes sin informe") -> str:
     def fila(nombre, x):
         if not x.get("n"):
             return f"| {nombre} | 0 | — | — | — |"
         return (f"| {nombre} | {x['n']} | {100 * x['acierto']:.0f} % vs {100 * x['acierto_base']:.0f} % | "
                 f"{x['media_pb']:+.1f} pb | {x['p']:.4f} |")
     v = "ROBUSTA (H1 y H2 pasan)" if r["robusta"] else "NO PASA"
-    t = ["# LAB-E1 · Pista del informe de empleo fuera de muestra (1994–2015)", "",
-         ("Pre-registro y adenda 1: `investigacion/LAB-E1_preregistro.md`. Acciones: mercado total (Kenneth French). "
+    t = [titulo, "",
+         (f"Pre-registro: `investigacion/{prereg}_preregistro.md`. Acciones: mercado total (Kenneth French). "
          "Bonos: bono a la par a 10 años con la curva del Tesoro. Fechas: archivo de la BLS."), "",
          f"**Veredicto: {v}.** Años con neto positivo: {r['a_favor']} de {len(r['anios'])}.", "",
          "| prueba | eventos | acierto vs base | neto medio | p |", "|---|---:|---|---:|---:|",
-         fila("H1 vs cualquier día (tendencia alcista)", r["h1"]), fila("H2 vs viernes sin informe", r["h2"])]
+         fila("H1 vs cualquier día (tendencia alcista)", r["h1"]), fila(h2, r["h2"])]
     t += ["", "## Descriptivo", "", "| variante | eventos | acierto vs base | neto medio | p |", "|---|---:|---|---:|---:|"]
     t += [fila(k, x) for k, x in r["descriptivo"].items()]
     t += ["", "## Año por año (H1)", "", "| año | eventos | acierto | neto medio |", "|---|---:|---:|---:|"]
