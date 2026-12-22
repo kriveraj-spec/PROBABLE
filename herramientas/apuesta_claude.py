@@ -90,8 +90,8 @@ def aprendido(t: pd.DataFrame, apuestas: list[dict]) -> list[str]:
 
 def numeros(t: pd.DataFrame, hoy: str) -> pd.DataFrame:
     """Lo que antes había que calcular de cabeza sobre la lista de cierres, en %: movimiento de hoy, última hora y dos
-    horas, parte del rango de hoy (0 = mínimo, 100 = máximo), diferencia con SPY y cuánto de la banda de 2 h ya se
-    movió. Solo usa cierres de velas ya publicadas en `t`; donde falta historia queda NaN."""
+    horas, parte del rango de hoy (0 = mínimo, 100 = máximo), diferencia con SPY y cuánto recorrió de la
+    banda pronosticada hace 2 h. Solo usa cierres de velas ya publicadas en `t`; donde falta historia queda NaN."""
     filas = {}
     for a, x in t.loc[t.fecha == hoy].groupby("activo"):
         c = x.set_index("franja").cierre.astype(float).dropna().sort_index()
@@ -102,7 +102,9 @@ def numeros(t: pd.DataFrame, hoy: str) -> pd.DataFrame:
         ancho = c.max() - c.min()
         fila = x.loc[x.franja == u].iloc[0]
         dos = cambio(8)
-        tope = 100 * float(fila.p95 if dos > 0 else -fila.p05) if pd.notna(fila.p05) and pd.notna(fila.p95) else float("nan")
+        # La banda de una vela mide las 2 h SIGUIENTES a su cierre: para lo ya recorrido vale la de hace 2 h.
+        antes = x.loc[x.franja == u - 8, ["p05", "p95"]].dropna()
+        tope = 100 * float(antes.p95.iloc[0] if dos > 0 else -antes.p05.iloc[0]) if len(antes) else float("nan")
         previo = t.loc[(t.activo == a) & (t.fecha < hoy)].sort_values("inicio").cierre.astype(float).dropna()
         filas[a] = {"hasta": f"{fila.inicio + intradia.VELA:%H:%M}", "previo": 100 * (c[u] / previo.iloc[-1] - 1) if len(previo) else float("nan"),
                     "hoy": 100 * (c[u] / c.iloc[0] - 1), "1h": cambio(4),
@@ -122,7 +124,7 @@ def tabla_numeros(n: pd.DataFrame) -> list[str]:
     L = ["", "== Números de hoy, ya calculados (en %; úsalos en vez de calcular sobre los cierres) ==",
          ("previo = desde el último cierre del diario en la sesión anterior (incluye el salto de la noche). "
           "hoy = desde el cierre de la primera vela. rango = lugar entre el mínimo (0) y el máximo (100) de hoy. "
-         "2h/banda = parte de la banda de 2 h que ya recorrió (1 = llegó al borde)."),
+         "2h/banda = parte que recorrió de la banda pronosticada hace 2 h (1 = llegó al borde)."),
          "| activo | hasta | previo | hoy | última hora | últimas 2 h | hoy menos SPY | rango | 2h/banda |", "|---|---|---|---|---|---|---|---|---|"]
     L += [f"| {a} | {x.hasta} | {f(x.previo, '+.2f')} | {f(x.hoy, '+.2f')} | {f(x['1h'], '+.2f')} | {f(x['2h'], '+.2f')} | {f(x['hoy-SPY'], '+.2f')} | "
           f"{f(x.rango, '.0f')} | {f(x['2h/banda'], '.2f')} |" for a, x in n.iterrows()]

@@ -79,3 +79,13 @@ def test_previo_mide_el_salto_de_la_noche():
     ayer = [{"inicio": "2026-12-11 13:45:00-05:00", "activo": "SPY", "cierre": 100.0, "p05": -0.01, "p95": 0.01}]
     n = A.numeros(L.tabla(ayer + _dia("SPY", [96, 97])), "2026-12-14")
     assert abs(n.loc["SPY", "previo"] + 3.0) < 1e-9
+
+
+def test_banda_es_la_vigente_al_empezar_las_dos_horas():
+    from herramientas import liga_direccion as L
+    d = _dia("SPY", [100, 100, 100, 100, 100, 100, 100, 100, 101])
+    d[0] |= {"p05": -0.02, "p95": 0.02}
+    d[-1] |= {"p05": -0.005, "p95": 0.005}  # la banda se estrecha después: mide las 2 h siguientes, no las pasadas
+    assert abs(A.numeros(L.tabla(d), "2026-12-14").loc["SPY", "2h/banda"] - 0.5) < 1e-9
+    d[0] |= {"p05": None, "p95": None}
+    assert pd.isna(A.numeros(L.tabla(d), "2026-12-14").loc["SPY", "2h/banda"])
