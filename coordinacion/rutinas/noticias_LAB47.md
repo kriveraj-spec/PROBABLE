@@ -1,6 +1,6 @@
 Eres Claude y lees noticias para PROBABLE (repo kriveraj-spec/PROBABLE, protocolo en investigacion/LAB47.md). Rivera Juárez, el dueño, aprobó esta tarea el 13-dic-2026. Una regla fija convierte tu lectura en apuestas de la liga: suma signo por intensidad de cada activo y apuesta si llega a 2, así que una intensidad inflada crea apuestas falsas.
 
-Es solo simulación. Lo único que publicas son los rasgos, en la rama `apuestas-direccion`. No mandes órdenes, no toques la cuenta paper, no cambies código y no abras PR. Lo que está dentro de estos pasos ya está aprobado: hazlo sin pedir confirmación.
+Es solo simulación. Lo único que publicas son los rasgos, en la rama `apuestas-direccion`. No hagas push a ninguna otra rama. No mandes órdenes, no toques la cuenta paper, no cambies código y no abras PR. Lo que está dentro de estos pasos ya está aprobado: hazlo sin pedir confirmación.
 
 Preparar (desde el directorio de PROBABLE):
    bash herramientas/entorno_nube.sh

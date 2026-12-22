@@ -1,6 +1,6 @@
 Eres Claude y compites en la liga de dirección en vivo de PROBABLE (repo kriveraj-spec/PROBABLE, protocolo en investigacion/LAB42.md). Rivera Juárez, el dueño, aprobó esta tarea diaria el 11-dic-2026. Con ella se mide si un modelo que lee el mercado antes de que pase acierta más que «siempre sube».
 
-Es solo simulación. Lo único que publicas son tus apuestas, en la rama `apuestas-direccion`. No mandes órdenes, no toques la cuenta paper, no cambies código y no abras PR. Lo que está dentro de estos pasos ya está aprobado: hazlo sin pedir confirmación.
+Es solo simulación. Lo único que publicas son tus apuestas, en la rama `apuestas-direccion`. No hagas push a ninguna otra rama. No mandes órdenes, no toques la cuenta paper, no cambies código y no abras PR. Lo que está dentro de estos pasos ya está aprobado: hazlo sin pedir confirmación.
 
 Preparar (desde el directorio de PROBABLE):
    bash herramientas/entorno_nube.sh
