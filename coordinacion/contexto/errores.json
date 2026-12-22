@@ -977,6 +977,23 @@
     "dato fuera del precio"
    ],
    "referencia": "L75"
+  },
+  {
+   "id": "LAB-83",
+   "que": "picos de visitas a Wikipedia (el triple de lo normal) por empresa del S&P 500: comprar o vender desde la segunda sesión después del pico, 5 o 20 sesiones, frente a otras acciones del índice",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "colas"
+   ],
+   "porque": "3.518 picos en 497 empresas. Diseño 2016–21: todas las variantes entre −0,13 % y +0,01 %; elegida vender 20 sesiones. 2022–24: acierto 51,6 % pero neto −1,01 % por evento (p 0,87): 2024 −3,5 %, las acciones con más atención siguieron subiendo fuerte. Acertar más veces no paga si las pérdidas son más grandes que las ganancias. La primera corrida se anuló por bloqueo de descarga (429).",
+   "rasgos": [
+    "Wikipedia",
+    "visitas",
+    "atención",
+    "dato fuera del precio"
+   ],
+   "referencia": "L76"
   }
  ]
 }
