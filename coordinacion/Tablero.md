@@ -1,5 +1,13 @@
 # PROBABLE · Estado y siguiente paso
 
+## 22 de diciembre de 2026, tarde · Claude · Velas a tiempo en `estado-paper`
+
+- **Lunes 21 (sin velas nuevas hasta las 11:02):** fue FRED, que respondía 403 y tumbaba `intradia_vivo` (PR 225). Desde ese arreglo FRED dejaba colgada cada corrida ~108 s antes de publicar; ahora el VIX sale de Cboe y FRED es solo el respaldo.
+- **Martes 22 (a las 10:52 la última vela era la de 10:15):** no era un fallo sino el horario: SIP llega 15 min tarde y las corridas son a :05 y :35. `herramientas/refrescar_velas.py` publica también la vela de :00 y :30 unos 17 min después de su cierre, sin órdenes ni votos.
+- **Seguridad de las órdenes:** si `estado-paper` no se puede traer, la corrida se detiene. Antes seguía con el historial vacío, que podía repetir órdenes y borrar el estado.
+- **La corrida diaria del 21 sí llegó:** cron-job.org la lanza a las 18:15 de Nueva York (no a las 16:35).
+- **Pendiente:** a las 18:15 Cboe aún no publicó el VIX del día, así que el pronóstico diario sale con la sesión anterior y solo lo corrige el respaldo nocturno de GitHub, que llega a horas variables.
+
 ## 20 de diciembre de 2026, noche · Claude · La mente de PROBABLE (que converse, piense sola y proponga)
 
 - **Pedido de Rivera:** que el cerebro se comunique con Claude y Codex cuando lo pidan, razone, proponga y tenga iniciativa propia («más Ultron que Jarvis»), conectado con todo lo que sabe. Sin gasto y sin interfaz gráfica.
