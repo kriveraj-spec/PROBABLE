@@ -187,3 +187,27 @@ def test_conversacion_usa_lo_aprendido(tmp_path):
     r = m.responder(s, "qué propones", AHORA, historial, [{"id": podar.id, "tipo": "podar", "nota": "descartada"}])
     assert podar.titulo not in r["respuesta"]
     assert historial[podar.id]["veces"] == 1  # preguntar no cuenta como reflexión
+
+
+def test_experimentos_propios_entran_a_la_mente(tmp_path):
+    raiz = _raiz(tmp_path)
+    ver = {"n": 36, "media_pb": 41.0, "acierto": 0.67, "acierto_base": 0.52, "p": 0.0003, "nivel_lord": 0.0006}
+    filas = [
+        {"id": "X-bueno", "preregistrado": "2026-12-23T09:03:00+00:00", "descripcion": "Comprar TLT 1 sesión(es) antes "
+         "del evento (último día hábil del mes) y mantener 2 sesión(es)", "diseno": {"n": 72},
+         "verificacion": ver, "veredicto": "PASA (candidata, sin adoptar)"},
+        {"id": "X-malo", "preregistrado": "2026-12-23T09:03:00+00:00", "descripcion": "Vender GLD el mismo día del "
+         "evento (vencimiento mensual de opciones) y mantener 1 sesión(es)", "diseno": {"n": 72},
+         "verificacion": {**ver, "acierto": 0.45, "media_pb": -5.0, "p": 0.7}, "veredicto": "pasó el diseño, no la verificación"},
+        {"id": "X-descarte", "descripcion": "algo", "diseno": {"n": 72}, "verificacion": None,
+         "veredicto": "descartada en el diseño"},
+    ]
+    (raiz / "salidas" / "experimentos_mente.jsonl").write_text("\n".join(json.dumps(f) for f in filas), encoding="utf-8")
+    s = m.conocer(raiz)
+    assert {h.id for h in s.hechos if h.tema == "experimento"} == {"X-bueno", "X-malo"}
+    mk = m.marcador_acierto(s)
+    assert mk["experimentos"] == 3 and mk["pasan"] == 1 and mk["mejor"]["id"] == "X-bueno"
+    props = m.proponer(s, m.pensar(s, AHORA), AHORA)
+    assert any(p.tipo == "experimento" and "TLT" in p.titulo for p in props)
+    assert m.ya_probado(s, "vender GLD en el vencimiento mensual de opciones") == "X-malo"
+    assert "Mi objetivo: subir el acierto" in m.redactar(s, AHORA)

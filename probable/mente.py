@@ -68,6 +68,7 @@ class Saber:
     subastas: list[date] = field(default_factory=list)
     dialogo: list[dict] = field(default_factory=list)
     hallazgos: list[dict] = field(default_factory=list)  # del investigador autónomo (probable/investigador.py)
+    experimentos: list[dict] = field(default_factory=list)  # propios (probable/experimentador.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -115,6 +116,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.previo = _leer_json(estado / "salidas" / "mente_estado.json", {})
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
     s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
+    s.experimentos = _leer_jsonl(estado / "salidas" / "experimentos_mente.jsonl")
     fomc = _leer_json(raiz / "calibraciones" / "fomc_proximas.json", {}).get("fechas", [])
     s.fomc = sorted(date.fromisoformat(d) for d in fomc)
     s.subastas = sorted({date.fromisoformat(x["fecha"]) for x in _leer_jsonl(estado / "salidas" / "subastas_proximas.jsonl")
@@ -151,6 +153,17 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
         d = h.get("doc", {})
         s.hechos.append(Hecho(f"arxiv:{d.get('id', '?')}", "hallazgo", f"{d.get('titulo', '')}. {d.get('resumen', '')[:600]}",
                               d.get("enlace", ""), resultado=h.get("veredicto", ""), fecha=h.get("visto", "")))
+    for x in s.experimentos:
+        v = x.get("verificacion")
+        if not v:  # solo lo que pasó el diseño entra a la memoria buscable (miles de descartes no aportan)
+            continue
+        ver = str(x.get("veredicto", ""))
+        r = "pasa" if ver.startswith("PASA") else "prometedora" if ver.startswith("prometedora") else "no_pasa"
+        s.hechos.append(Hecho(x["id"], "experimento",
+                              f"Experimento propio: {x.get('descripcion', '')}. 2022–24: acierta "
+                              f"{100 * v.get('acierto', 0):.0f} % vs {100 * v.get('acierto_base', 0):.0f} % en días "
+                              f"cualquiera, {v.get('media_pb', 0):+.1f} pb netos, p {v.get('p', 1):.4f}",
+                              "salidas/experimentos_mente.jsonl", resultado=r, fecha=x.get("preregistrado", "")))
     for i, d in enumerate(s.dialogo[-200:]):
         s.hechos.append(Hecho(f"dialogo:{i}", "dialogo", f"{d.get('de', '?')} preguntó: {d.get('pregunta', '')}",
                               "coordinacion/contexto/dialogo_mente.jsonl", fecha=d.get("cuando", "")))
@@ -303,6 +316,43 @@ def contradicciones(s: Saber) -> list[Pensamiento]:
     return out
 
 
+def marcador_acierto(s: Saber) -> dict:
+    """Dónde estamos frente al objetivo de Rivera (22-dic): subir el porcentaje de acierto, medido sin ver el futuro."""
+    liga = next((v for k, v in s.liga.items() if k.startswith("claude") and isinstance(v, dict)), {})
+    deriva = s.liga.get("siempre sube (deriva)", {})
+    exp = [x for x in s.experimentos if x.get("diseno")]
+    ver = [x for x in exp if x.get("verificacion")]
+    pasa = [x for x in ver if str(x.get("veredicto", "")).startswith("PASA")]
+    prom = [x for x in ver if str(x.get("veredicto", "")).startswith("prometedora")]
+    mejor = max(pasa + prom, key=lambda x: x["verificacion"]["acierto"] - x["verificacion"]["acierto_base"],
+                default=None)
+    return {"liga_claude_%": liga.get("acierto_%"), "liga_apuestas": liga.get("apuestas"),
+            "siempre_sube_%": deriva.get("acierto_%"), "experimentos": len(exp), "pasan_diseno": len(ver),
+            "pasan": len(pasa), "prometedoras": len(prom), "mejor": mejor}
+
+
+def objetivo_acierto(s: Saber) -> list[Pensamiento]:
+    m = marcador_acierto(s)
+    out = []
+    if m["liga_claude_%"] is not None:
+        out.append(Pensamiento("meta", f"Mi objetivo es subir el acierto medido sin ver el futuro. En vivo, Claude "
+                               f"acierta {m['liga_claude_%']:.0f} % en {m['liga_apuestas']} apuestas; «siempre sube» "
+                               f"{m['siempre_sube_%'] if m['siempre_sube_%'] is not None else float('nan'):.0f} %. "
+                               "Hace falta ~56 % para ganar a los costos.",
+                               [f"liga:{k}" for k in s.liga if k.startswith("claude")][:1]))
+    if m["experimentos"]:
+        txt = (f"Lancé {m['experimentos']} experimentos propios: {m['pasan_diseno']} pasaron el diseño 2016–21, "
+               f"{m['pasan']} pasaron la verificación estricta 2022–24 y {m['prometedoras']} quedaron prometedoras.")
+        ev = []
+        if m["mejor"]:
+            b, v = m["mejor"], m["mejor"]["verificacion"]
+            txt += (f" Lo mejor: {b['descripcion']} ({100 * v['acierto']:.0f} % vs {100 * v['acierto_base']:.0f} % en "
+                    f"días cualquiera, {v['media_pb']:+.1f} pb).")
+            ev.append(b["id"])
+        out.append(Pensamiento("observo", txt, ev))
+    return out
+
+
 def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
     p: list[Pensamiento] = []
     hoy = ahora.astimezone(NY).date()
@@ -351,6 +401,7 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
         p.append(Pensamiento("observo", f"Mi investigador leyó {len(s.hallazgos)} documentos abiertos; {len(utiles)} me "
                              "parecen útiles (nuevos con mecanismo de fecha conocida, o que explican una señal que pasó).",
                              [f"arxiv:{h['doc']['id']}" for h in utiles[-5:]]))
+    p += objetivo_acierto(s)
     p += contradicciones(s)
     if s.faltan:
         p.append(Pensamiento("dudo", "No pude leer: " + ", ".join(s.faltan) + ". Lo que diga de eso es incompleto.", []))
@@ -458,6 +509,19 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
     out.append(Propuesta("Medir mis propias propuestas",
                          "Cada propuesta mía debería guardarse y calificarse después (¿se hizo?, ¿sirvió?). Así aprendo "
                          "qué tipo de propuesta vale la pena, igual que califico pronósticos.", "Codex", 0.4, [], "meta"))
+    for x in s.experimentos[-400:]:
+        ver = str(x.get("veredicto", ""))
+        if not (ver.startswith(("PASA", "prometedora"))):
+            continue
+        v = x["verificacion"]
+        fuerte = ver.startswith("PASA")
+        out.append(Propuesta(
+            f"Vigilar en sombra: {x['descripcion']}",
+            (f"Lo encontré yo sola ({x['id']}, pre-registrado {x.get('preregistrado', '?')[:10]}): en 2022–24 acierta "
+             f"{100 * v['acierto']:.0f} % vs {100 * v['acierto_base']:.0f} % en días cualquiera, {v['media_pb']:+.1f} pb "
+             f"netos, p {v['p']:.4f}" + (" y supera el control de falsos hallazgos (LORD++)." if fuerte else
+                                         "; no supera el nivel estricto, así que solo vale vigilarlo en vivo.")),
+            "Claude", 0.75 if fuerte else 0.45, [x["id"]], "experimento"))
     return out
 
 
@@ -477,7 +541,7 @@ def pesos_por_tipo(calificaciones: list[dict]) -> dict[str, float]:
     return {k: (1 + a) / (2 + b) for k, (a, b) in c.items()}
 
 
-PLAZOS = {"alerta": 1, "evento": 3, "memoria": 7, "investigar": 21, "podar": 30, "meta": 30}
+PLAZOS = {"alerta": 1, "evento": 3, "memoria": 7, "investigar": 21, "podar": 30, "meta": 30, "experimento": 7}
 
 
 def _plazo(cuando: str, tipo: str) -> str:
@@ -708,7 +772,15 @@ def redactar(s: Saber, ahora: datetime, props: list[Propuesta] | None = None, me
          "", "## Quién soy", "", yo["soy"], "", "**Sé hacer (con evidencia):**", ""]
     t += [f"- {x}" for x in yo["se_hacer"]] + ["", "**No sé:**", ""] + [f"- {x}" for x in yo["no_se"]]
     t += ["", "Memoria: " + ", ".join(f"{v} {k}" for k, v in yo["memoria"].items()) + ".", "",
-          "## Qué pienso hoy (sin que nadie me lo pida)", ""]
+          "## Mi objetivo: subir el acierto (sin ver el futuro)", ""]
+    m = marcador_acierto(s)
+    if m["liga_claude_%"] is not None:
+        t.append(f"- En vivo: Claude {m['liga_claude_%']:.0f} % en {m['liga_apuestas']} apuestas; «siempre sube» "
+                 f"{m['siempre_sube_%'] or float('nan'):.0f} %. Meta: ≥ 56 % (lo que pide ganar a los costos).")
+    t.append(f"- Mis experimentos propios (cada noche elijo, pre-registro y pruebo a ciegas): {m['experimentos']} "
+             f"probados, {m['pasan_diseno']} pasan el diseño, {m['pasan']} pasan la verificación estricta, "
+             f"{m['prometedoras']} prometedoras. Detalle en coordinacion/Experimentos.md (rama experimentador).")
+    t += ["", "## Qué pienso hoy (sin que nadie me lo pida)", ""]
     t += [f"- **{p.tipo}**: {p.texto}" + (f" _(evidencia: {', '.join(p.evidencia[:6])})_" if p.evidencia else "")
           for p in pens]
     t += ["", "## Qué propongo", "", ("Califica una propuesta con `herramientas.mente calificar <id> sirvio|no_sirvio|descartada`:"
