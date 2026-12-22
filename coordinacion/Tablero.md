@@ -6,7 +6,7 @@
 - **Martes 22 (a las 10:52 la última vela era la de 10:15):** no era un fallo sino el horario: SIP llega 15 min tarde y las corridas son a :05 y :35. `herramientas/refrescar_velas.py` publica también la vela de :00 y :30 unos 17 min después de su cierre, sin órdenes ni votos.
 - **Seguridad de las órdenes:** si `estado-paper` no se puede traer, la corrida se detiene. Antes seguía con el historial vacío, que podía repetir órdenes y borrar el estado.
 - **La corrida diaria del 21 sí llegó:** cron-job.org la lanza a las 18:15 de Nueva York (no a las 16:35).
-- **Pendiente:** a las 18:15 Cboe aún no publicó el VIX del día, así que el pronóstico diario sale con la sesión anterior y solo lo corrige el respaldo nocturno de GitHub, que llega a horas variables.
+- **Pronóstico diario con el VIX del día:** a las 18:15 Cboe aún no lo publicó y se pronosticaba con la sesión anterior. `herramientas/esperar_vix.py` lo espera (hasta las 23:00 NY) y entonces añade el pronóstico y los escenarios. El rebalanceo de los libros sigue a las 18:15 con el último pronóstico disponible, como hasta ahora.
 
 ## 20 de diciembre de 2026, noche · Claude · La mente de PROBABLE (que converse, piense sola y proponga)
 

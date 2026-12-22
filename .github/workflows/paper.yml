@@ -26,7 +26,7 @@ concurrency:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # la corrida diaria puede esperar hasta 40 min a que Alpaca publique los cierres
+    timeout-minutes: 345  # la diaria espera los cierres de Alpaca (40 min) y después el VIX de Cboe (hasta las 23:00 NY)
     env:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -169,4 +169,19 @@ jobs:
           cd "$RUNNER_TEMP/estado"
           git add -A
           git -c user.name=probable-paper -c user.email=probable-paper@users.noreply.github.com commit -q -m "Estado de la cuenta paper (vela siguiente)" || exit 0
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" estado-paper
+      - name: Pronosticar con el VIX del día en cuanto Cboe lo publica
+        # A las 18:15 NY el VIX del día aún no está. El estado y las órdenes de la diaria ya quedaron guardados arriba;
+        # aquí solo se añaden el pronóstico y los escenarios de la sesión que cerró. No manda órdenes.
+        if: always() && steps.claves.outputs.hay == 'si' && steps.estado.outcome == 'success' && (inputs.que == 'diaria' || github.event.schedule == '15 23 * * 1-5')
+        run: |
+          uv run --locked --no-sync python -m herramientas.esperar_vix || exit 0
+          uv run --locked --no-sync python -m herramientas.pronostico_diario || { echo "::warning::pronostico_diario falló"; exit 0; }
+          uv run --locked --no-sync python -m herramientas.escenarios || echo "::warning::escenarios falló"
+          uv run --locked --no-sync python -m herramientas.situacion > /dev/null || echo "::warning::situacion falló"
+          cp salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz salidas/escenarios.jsonl salidas/alertas.jsonl "$RUNNER_TEMP/estado/salidas/" || true
+          cp coordinacion/Pronostico_diario.md coordinacion/Escenarios.md coordinacion/Situacion.md "$RUNNER_TEMP/estado/coordinacion/" || true
+          cd "$RUNNER_TEMP/estado"
+          git add -A
+          git -c user.name=probable-paper -c user.email=probable-paper@users.noreply.github.com commit -q -m "Estado de la cuenta paper (VIX del día)" || exit 0
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" estado-paper
