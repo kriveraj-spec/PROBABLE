@@ -1,0 +1,3206 @@
+{
+ "preregistrado": "2026-12-22T21:44:03+00:00",
+ "semilla": 20261222,
+ "tanda": [
+  {
+   "id": "X-44f49a71d8",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "IWM",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar IWM 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 1 sesión(es)",
+   "curiosidad": 1.165,
+   "porque": "curiosidad 1.17; vecino de LAB-44"
+  },
+  {
+   "id": "X-d9f9afe225",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "XLK",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "corto"
+   },
+   "descripcion": "Vender XLK 3 sesión(es) antes del evento (último día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 1.119,
+   "porque": "curiosidad 1.12; vecino de LAB-74"
+  },
+  {
+   "id": "X-eb33688286",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "IWM",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar IWM 5 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 2 sesión(es)",
+   "curiosidad": 1.109,
+   "porque": "curiosidad 1.11"
+  },
+  {
+   "id": "X-2f934a3e07",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "HYG",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt HYG 1 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 5 sesión(es)",
+   "curiosidad": 1.089,
+   "porque": "curiosidad 1.09"
+  },
+  {
+   "id": "X-30e22810a0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "XLK",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLK 1 sesión(es) después del evento (reconstitución anual del Russell) y mantener 1 sesión(es)",
+   "curiosidad": 1.082,
+   "porque": "curiosidad 1.08"
+  },
+  {
+   "id": "X-8d2bd0c952",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "IEF",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas IEF 3 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 1.081,
+   "porque": "curiosidad 1.08; vecino de LAB-44"
+  },
+  {
+   "id": "X-adbb0c3460",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "XOM",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XOM el mismo día del evento (día de anuncio de la Fed) y mantener 1 sesión(es)",
+   "curiosidad": 1.07,
+   "porque": "curiosidad 1.07; vecino de LAB-44"
+  },
+  {
+   "id": "X-5dbe2f436c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "XLF",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt XLF 2 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 2 sesión(es)",
+   "curiosidad": 1.05,
+   "porque": "curiosidad 1.05"
+  },
+  {
+   "id": "X-e2843553e2",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "IWM",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas IWM 5 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 5 sesión(es)",
+   "curiosidad": 1.05,
+   "porque": "curiosidad 1.05"
+  },
+  {
+   "id": "X-b618eddfad",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "JNJ",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar JNJ el mismo día del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 1.043,
+   "porque": "curiosidad 1.04; vecino de LAB-74"
+  },
+  {
+   "id": "X-06320e953d",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "IWM",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy IWM 5 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 1 sesión(es)",
+   "curiosidad": 1.04,
+   "porque": "curiosidad 1.04; mi memoria dice que LAB-76 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-1e92d42100",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "HYG",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy HYG 3 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 1.039,
+   "porque": "curiosidad 1.04; vecino de LAB-44"
+  },
+  {
+   "id": "X-5a385a6f11",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "IWM",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas IWM 1 sesión(es) después del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 1.032,
+   "porque": "curiosidad 1.03; vecino de LAB-74"
+  },
+  {
+   "id": "X-d3c39e9ec7",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "IWM",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt IWM 1 sesión(es) después del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 1.031,
+   "porque": "curiosidad 1.03; vecino de LAB-74"
+  },
+  {
+   "id": "X-a00cf22502",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "XLF",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XLF el mismo día del evento (último día hábil del trimestre) y mantener 3 sesión(es)",
+   "curiosidad": 1.025,
+   "porque": "curiosidad 1.02"
+  },
+  {
+   "id": "X-ed49f1ab93",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "XLF",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy XLF el mismo día del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 1.024,
+   "porque": "curiosidad 1.02; vecino de LAB-74"
+  },
+  {
+   "id": "X-9c4a95c98b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "QQQ",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar QQQ 3 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 1.024,
+   "porque": "curiosidad 1.02"
+  },
+  {
+   "id": "X-110c244494",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "HYG",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas HYG 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 1.022,
+   "porque": "curiosidad 1.02; vecino de LAB-50"
+  },
+  {
+   "id": "X-4d1ab484de",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "IEF",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt IEF 1 sesión(es) después del evento (anuncio del reembolso trimestral del Tesoro) y mantener 3 sesión(es)",
+   "curiosidad": 1.02,
+   "porque": "curiosidad 1.02"
+  },
+  {
+   "id": "X-47eaa5939b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "SMH",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas SMH 5 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 1.015,
+   "porque": "curiosidad 1.02"
+  },
+  {
+   "id": "X-ef884e8069",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "HYG",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas HYG 5 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 1 sesión(es)",
+   "curiosidad": 1.013,
+   "porque": "curiosidad 1.01; vecino de LAB-44"
+  },
+  {
+   "id": "X-1fff77a631",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "HYG",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy HYG 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 1.006,
+   "porque": "curiosidad 1.01; vecino de LAB-50"
+  },
+  {
+   "id": "X-0db10ee1dc",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "XLE",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLE 3 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 3 sesión(es)",
+   "curiosidad": 1.006,
+   "porque": "curiosidad 1.01"
+  },
+  {
+   "id": "X-4bf43998c2",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "FCX",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas FCX 2 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 1.005,
+   "porque": "curiosidad 1.01; vecino de LAB-44"
+  },
+  {
+   "id": "X-7d1cdfd18b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "CSCO",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas CSCO 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 1.005,
+   "porque": "curiosidad 1.00; vecino de LAB-44"
+  },
+  {
+   "id": "X-8886cc0e77",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "DIA",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy DIA el mismo día del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 1.003,
+   "porque": "curiosidad 1.00; vecino de LAB-50"
+  },
+  {
+   "id": "X-72d6f3bdfe",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "TLT",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy TLT 5 sesión(es) antes del evento (último día hábil del trimestre) y mantener 2 sesión(es)",
+   "curiosidad": 0.997,
+   "porque": "curiosidad 1.00"
+  },
+  {
+   "id": "X-a6784acd78",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "QQQ",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas QQQ 1 sesión(es) después del evento (último día hábil del trimestre) y mantener 1 sesión(es)",
+   "curiosidad": 0.993,
+   "porque": "curiosidad 0.99"
+  },
+  {
+   "id": "X-67c26c9ede",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "TLT",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 0.992,
+   "porque": "curiosidad 0.99; vecino de LAB-50; mi memoria dice que LAB-71 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-02c9661968",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "XLF",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XLF 2 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 0.99,
+   "porque": "curiosidad 0.99"
+  },
+  {
+   "id": "X-3d7b07c137",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "IWM",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt IWM 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.99,
+   "porque": "curiosidad 0.99; vecino de LAB-50"
+  },
+  {
+   "id": "X-790be3ec3d",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "KO",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar KO 1 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 0.989,
+   "porque": "curiosidad 0.99; vecino de LAB-44"
+  },
+  {
+   "id": "X-f637d5100c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "SMH",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt SMH 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.982,
+   "porque": "curiosidad 0.98; vecino de LAB-50"
+  },
+  {
+   "id": "X-532a8a3380",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "GLD",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy GLD 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.981,
+   "porque": "curiosidad 0.98; vecino de LAB-44"
+  },
+  {
+   "id": "X-6942d71a2f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "TLT",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas TLT 5 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 5 sesión(es)",
+   "curiosidad": 0.979,
+   "porque": "curiosidad 0.98"
+  },
+  {
+   "id": "X-a880811b42",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "XLF",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLF 1 sesión(es) después del evento (reconstitución anual del Russell) y mantener 5 sesión(es)",
+   "curiosidad": 0.979,
+   "porque": "curiosidad 0.98"
+  },
+  {
+   "id": "X-95d5f3079e",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "AMD",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas AMD 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 0.975,
+   "porque": "curiosidad 0.97; vecino de LAB-50"
+  },
+  {
+   "id": "X-b89a83cfc0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "IWM",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas IWM 1 sesión(es) después del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 1 sesión(es)",
+   "curiosidad": 0.974,
+   "porque": "curiosidad 0.97"
+  },
+  {
+   "id": "X-a9485aa732",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "QQQ",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas QQQ 5 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.974,
+   "porque": "curiosidad 0.97; vecino de LAB-44"
+  },
+  {
+   "id": "X-c6d4c50b0f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "DIA",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas DIA 1 sesión(es) después del evento (sesión antes de un feriado bursátil) y mantener 2 sesión(es)",
+   "curiosidad": 0.971,
+   "porque": "curiosidad 0.97"
+  },
+  {
+   "id": "X-9a80510c16",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "NEM",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy NEM el mismo día del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.97,
+   "porque": "curiosidad 0.97; vecino de LAB-44"
+  },
+  {
+   "id": "X-928dbdd846",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "XLF",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLF 1 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 2 sesión(es)",
+   "curiosidad": 0.969,
+   "porque": "curiosidad 0.97"
+  },
+  {
+   "id": "X-d6480366a1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "T",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas T 3 sesión(es) antes del evento (último día hábil del trimestre) y mantener 5 sesión(es)",
+   "curiosidad": 0.966,
+   "porque": "curiosidad 0.97"
+  },
+  {
+   "id": "X-49f8b54b97",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "SCCO",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy SCCO 3 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.966,
+   "porque": "curiosidad 0.97; vecino de LAB-44"
+  },
+  {
+   "id": "X-0ae749558f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "TLT",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy TLT 1 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 0.965,
+   "porque": "curiosidad 0.97"
+  },
+  {
+   "id": "X-e93916283c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "XLE",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XLE 2 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 2 sesión(es)",
+   "curiosidad": 0.964,
+   "porque": "curiosidad 0.96"
+  },
+  {
+   "id": "X-92005fbf53",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "SPY",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar SPY 1 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.963,
+   "porque": "curiosidad 0.96; vecino de LAB-44"
+  },
+  {
+   "id": "X-bb4140888e",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "PG",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy PG 5 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 1 sesión(es)",
+   "curiosidad": 0.956,
+   "porque": "curiosidad 0.96; vecino de LAB-44"
+  },
+  {
+   "id": "X-a8837b01d6",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "MA",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar MA 2 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 5 sesión(es)",
+   "curiosidad": 0.956,
+   "porque": "curiosidad 0.96"
+  },
+  {
+   "id": "X-4d418a3804",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "XLK",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLK 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.956,
+   "porque": "curiosidad 0.96; vecino de LAB-50"
+  },
+  {
+   "id": "X-387ce2115a",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "XLY",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt XLY el mismo día del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.955,
+   "porque": "curiosidad 0.96; vecino de LAB-50"
+  },
+  {
+   "id": "X-fca2fa4493",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "IEF",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "corto"
+   },
+   "descripcion": "Vender IEF 3 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 3 sesión(es)",
+   "curiosidad": 0.954,
+   "porque": "curiosidad 0.95"
+  },
+  {
+   "id": "X-24f1b813a1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "QQQ",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas QQQ el mismo día del evento (sesión antes de un feriado bursátil) y mantener 5 sesión(es)",
+   "curiosidad": 0.954,
+   "porque": "curiosidad 0.95"
+  },
+  {
+   "id": "X-9937fdbeeb",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "XLE",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XLE 3 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 1 sesión(es)",
+   "curiosidad": 0.954,
+   "porque": "curiosidad 0.95"
+  },
+  {
+   "id": "X-43ba110dcd",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "XLV",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt XLV 5 sesión(es) antes del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.952,
+   "porque": "curiosidad 0.95; vecino de LAB-74"
+  },
+  {
+   "id": "X-b2de63389b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "GS",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas GS 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.95,
+   "porque": "curiosidad 0.95; vecino de LAB-44"
+  },
+  {
+   "id": "X-e55d62400a",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "XLK",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLK 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 1 sesión(es)",
+   "curiosidad": 0.949,
+   "porque": "curiosidad 0.95"
+  },
+  {
+   "id": "X-440b331795",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "GLD",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas GLD 5 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 2 sesión(es)",
+   "curiosidad": 0.949,
+   "porque": "curiosidad 0.95"
+  },
+  {
+   "id": "X-c6ea48e97c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "COST",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt COST 5 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 2 sesión(es)",
+   "curiosidad": 0.949,
+   "porque": "curiosidad 0.95"
+  },
+  {
+   "id": "X-ec2f5ff7f0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "XLI",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLI 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.946,
+   "porque": "curiosidad 0.95; vecino de LAB-50"
+  },
+  {
+   "id": "X-940eb31937",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "XLE",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLE el mismo día del evento (primer día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.945,
+   "porque": "curiosidad 0.95"
+  },
+  {
+   "id": "X-ca3cab7aa4",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "HYG",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt HYG 5 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.944,
+   "porque": "curiosidad 0.94; vecino de LAB-44"
+  },
+  {
+   "id": "X-19ce12f84d",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "LQD",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt LQD 1 sesión(es) antes del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.941,
+   "porque": "curiosidad 0.94; vecino de LAB-74"
+  },
+  {
+   "id": "X-151889169d",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "ORCL",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas ORCL 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.94,
+   "porque": "curiosidad 0.94; vecino de LAB-50"
+  },
+  {
+   "id": "X-c1bf00ac35",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "WFC",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar WFC 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.938,
+   "porque": "curiosidad 0.94; vecino de LAB-50"
+  },
+  {
+   "id": "X-720178f902",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "UNG",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt UNG 1 sesión(es) después del evento (primer día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.935,
+   "porque": "curiosidad 0.93"
+  },
+  {
+   "id": "X-54f8d090d2",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "QQQ",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas QQQ 3 sesión(es) antes del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.935,
+   "porque": "curiosidad 0.93; vecino de LAB-74"
+  },
+  {
+   "id": "X-fc994c2b02",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "GDX",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar GDX el mismo día del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.933,
+   "porque": "curiosidad 0.93; vecino de LAB-74"
+  },
+  {
+   "id": "X-36ce1e6daf",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "TLT",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar TLT 5 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 5 sesión(es)",
+   "curiosidad": 0.932,
+   "porque": "curiosidad 0.93"
+  },
+  {
+   "id": "X-d0df1028c0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "CAT",
+    "desfase": -2,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas CAT 2 sesión(es) antes del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.931,
+   "porque": "curiosidad 0.93; vecino de LAB-74"
+  },
+  {
+   "id": "X-e9f98bd973",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "SMH",
+    "desfase": -2,
+    "dias": 3,
+    "modo": "corto"
+   },
+   "descripcion": "Vender SMH 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.931,
+   "porque": "curiosidad 0.93; vecino de LAB-50"
+  },
+  {
+   "id": "X-132ebf88cb",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "XLY",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy XLY 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 3 sesión(es)",
+   "curiosidad": 0.928,
+   "porque": "curiosidad 0.93"
+  },
+  {
+   "id": "X-ace2c2ef2c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "NEM",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas NEM 3 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 1 sesión(es)",
+   "curiosidad": 0.922,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-89740f27e5",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "INTC",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar INTC el mismo día del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.922,
+   "porque": "curiosidad 0.92; vecino de LAB-74"
+  },
+  {
+   "id": "X-4f5da08069",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "EEM",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt EEM 5 sesión(es) antes del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.922,
+   "porque": "curiosidad 0.92; vecino de LAB-74"
+  },
+  {
+   "id": "X-9e89017f48",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "XLK",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLK 5 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 5 sesión(es)",
+   "curiosidad": 0.921,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-7ab5e2b7be",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "SMH",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt SMH 2 sesión(es) antes del evento (último día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 0.921,
+   "porque": "curiosidad 0.92; vecino de LAB-74"
+  },
+  {
+   "id": "X-888631d0a1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "XLE",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt XLE 2 sesión(es) antes del evento (primer día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 0.92,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-ab3e5d1d9d",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "XLF",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy XLF 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 5 sesión(es)",
+   "curiosidad": 0.92,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-177ef82ab2",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "MRK",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy MRK 1 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 5 sesión(es)",
+   "curiosidad": 0.92,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-6a54bd3fd8",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "XLF",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XLF 1 sesión(es) después del evento (sesión después de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 0.919,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-0b8a4ea314",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "DIS",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas DIS 5 sesión(es) antes del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.919,
+   "porque": "curiosidad 0.92; vecino de LAB-74"
+  },
+  {
+   "id": "X-df688160b1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "XLI",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLI 3 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 1 sesión(es)",
+   "curiosidad": 0.919,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-8a4d07fd7a",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "IWM",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas IWM 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.919,
+   "porque": "curiosidad 0.92; vecino de LAB-50"
+  },
+  {
+   "id": "X-8fcee86735",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "XLB",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt XLB 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 5 sesión(es)",
+   "curiosidad": 0.918,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-9187f33522",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "DIA",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas DIA 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.917,
+   "porque": "curiosidad 0.92; vecino de LAB-44"
+  },
+  {
+   "id": "X-56acec1575",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "HYG",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas HYG 3 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 0.917,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-a4ee2f9c5c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "QQQ",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt QQQ 1 sesión(es) después del evento (sesión antes de un feriado bursátil) y mantener 5 sesión(es)",
+   "curiosidad": 0.916,
+   "porque": "curiosidad 0.92"
+  },
+  {
+   "id": "X-0a0d9382d6",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "JPM",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar JPM 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.915,
+   "porque": "curiosidad 0.91; vecino de LAB-50"
+  },
+  {
+   "id": "X-b0423abe96",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "IEF",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy IEF 5 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 0.914,
+   "porque": "curiosidad 0.91; vecino de LAB-44; mi memoria dice que LAB-71 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-30cdd06773",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "MA",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas MA 3 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.913,
+   "porque": "curiosidad 0.91; vecino de LAB-44"
+  },
+  {
+   "id": "X-006878c940",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "EEM",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender EEM 3 sesión(es) antes del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.912,
+   "porque": "curiosidad 0.91; vecino de LAB-74"
+  },
+  {
+   "id": "X-51c7843dfe",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "EFA",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "corto"
+   },
+   "descripcion": "Vender EFA el mismo día del evento (sesión después de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 0.911,
+   "porque": "curiosidad 0.91"
+  },
+  {
+   "id": "X-e0e5beda87",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "T",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas T 5 sesión(es) antes del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.908,
+   "porque": "curiosidad 0.91; vecino de LAB-74"
+  },
+  {
+   "id": "X-295537ab5c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "CVX",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt CVX el mismo día del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.908,
+   "porque": "curiosidad 0.91; vecino de LAB-50"
+  },
+  {
+   "id": "X-5536b73544",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "XLE",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt XLE 3 sesión(es) antes del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.906,
+   "porque": "curiosidad 0.91; vecino de LAB-74"
+  },
+  {
+   "id": "X-d8c7b6c32c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "SMH",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas SMH 2 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.906,
+   "porque": "curiosidad 0.91; vecino de LAB-44"
+  },
+  {
+   "id": "X-d55bfd43c9",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "DIA",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt DIA 3 sesión(es) antes del evento (último día hábil del trimestre) y mantener 5 sesión(es)",
+   "curiosidad": 0.904,
+   "porque": "curiosidad 0.90"
+  },
+  {
+   "id": "X-0db5818b84",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "XLU",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLU 2 sesión(es) antes del evento (primer día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.904,
+   "porque": "curiosidad 0.90"
+  },
+  {
+   "id": "X-7a95f3d36c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "MCD",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt MCD el mismo día del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.902,
+   "porque": "curiosidad 0.90; vecino de LAB-44"
+  },
+  {
+   "id": "X-14842308a9",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "V",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas V 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.902,
+   "porque": "curiosidad 0.90; vecino de LAB-50"
+  },
+  {
+   "id": "X-5c5c5d45e5",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "TLT",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.899,
+   "porque": "curiosidad 0.90; vecino de LAB-50"
+  },
+  {
+   "id": "X-fbd9299e17",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "JPM",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "corto"
+   },
+   "descripcion": "Vender JPM 1 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 5 sesión(es)",
+   "curiosidad": 0.898,
+   "porque": "curiosidad 0.90"
+  },
+  {
+   "id": "X-3eacb1c6d3",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "FCX",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt FCX 5 sesión(es) antes del evento (primer día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.898,
+   "porque": "curiosidad 0.90"
+  },
+  {
+   "id": "X-7c3cdce966",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "DE",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt DE 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.897,
+   "porque": "curiosidad 0.90; vecino de LAB-50"
+  },
+  {
+   "id": "X-4599f458d5",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "DIA",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender DIA 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.896,
+   "porque": "curiosidad 0.90; vecino de LAB-44"
+  },
+  {
+   "id": "X-e2fef9423b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "UNH",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas UNH el mismo día del evento (sesión después de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 0.896,
+   "porque": "curiosidad 0.90"
+  },
+  {
+   "id": "X-f4c2274422",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "NEM",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas NEM 1 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 0.896,
+   "porque": "curiosidad 0.90"
+  },
+  {
+   "id": "X-3e9de1a81c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "GS",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy GS 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.895,
+   "porque": "curiosidad 0.90; vecino de LAB-50"
+  },
+  {
+   "id": "X-ecbebfc968",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "SMH",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy SMH el mismo día del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 0.895,
+   "porque": "curiosidad 0.90; vecino de LAB-50"
+  },
+  {
+   "id": "X-e007dfdd85",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "IBM",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas IBM el mismo día del evento (sesión antes de un feriado bursátil) y mantener 5 sesión(es)",
+   "curiosidad": 0.895,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-dd3fa4285f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "QQQ",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt QQQ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.894,
+   "porque": "curiosidad 0.89; vecino de LAB-50"
+  },
+  {
+   "id": "X-efdb407ca1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "MA",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy MA el mismo día del evento (anuncio del reembolso trimestral del Tesoro) y mantener 1 sesión(es)",
+   "curiosidad": 0.894,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-f2aaf1f519",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "QQQ",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas QQQ 5 sesión(es) antes del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.894,
+   "porque": "curiosidad 0.89; vecino de LAB-74"
+  },
+  {
+   "id": "X-0caaf81883",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "JPM",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy JPM 1 sesión(es) después del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.893,
+   "porque": "curiosidad 0.89; vecino de LAB-74"
+  },
+  {
+   "id": "X-76307e4cd3",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "GOOGL",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas GOOGL 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 0.893,
+   "porque": "curiosidad 0.89; vecino de LAB-50"
+  },
+  {
+   "id": "X-6da9c28bbf",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "NKE",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt NKE 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.893,
+   "porque": "curiosidad 0.89; vecino de LAB-50"
+  },
+  {
+   "id": "X-a984fd5e16",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "DIA",
+    "desfase": -2,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt DIA 2 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 3 sesión(es)",
+   "curiosidad": 0.893,
+   "porque": "curiosidad 0.89; mi memoria dice que LAB-76 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-657423ce2a",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "MS",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender MS 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.893,
+   "porque": "curiosidad 0.89; vecino de LAB-44"
+  },
+  {
+   "id": "X-fba9f70d96",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "EWZ",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy EWZ 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.893,
+   "porque": "curiosidad 0.89; vecino de LAB-50"
+  },
+  {
+   "id": "X-7c18a698b5",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "JNJ",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar JNJ 2 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 5 sesión(es)",
+   "curiosidad": 0.893,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-fc1ab6e14e",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "DIA",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar DIA 2 sesión(es) antes del evento (último día hábil del trimestre) y mantener 2 sesión(es)",
+   "curiosidad": 0.892,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-824bc5ed71",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "HD",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender HD 3 sesión(es) antes del evento (último día hábil del trimestre) y mantener 2 sesión(es)",
+   "curiosidad": 0.892,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-3a288d9475",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "XLF",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy XLF 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 0.892,
+   "porque": "curiosidad 0.89; vecino de LAB-50"
+  },
+  {
+   "id": "X-7940e485c0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "MMM",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas MMM 2 sesión(es) antes del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.892,
+   "porque": "curiosidad 0.89; vecino de LAB-74"
+  },
+  {
+   "id": "X-5e6bb37bb9",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "GOOGL",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt GOOGL 5 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 1 sesión(es)",
+   "curiosidad": 0.891,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-0f4b584d3a",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "SPY",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas SPY 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 5 sesión(es)",
+   "curiosidad": 0.891,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-64c9bd5665",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "V",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt V 1 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 0.89,
+   "porque": "curiosidad 0.89; vecino de LAB-44"
+  },
+  {
+   "id": "X-50406109f2",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "XLF",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLF el mismo día del evento (día de anuncio de la Fed) y mantener 1 sesión(es)",
+   "curiosidad": 0.889,
+   "porque": "curiosidad 0.89; vecino de LAB-44"
+  },
+  {
+   "id": "X-a5e81c15e2",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "GLD",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar GLD 5 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 2 sesión(es)",
+   "curiosidad": 0.888,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-fa28e3a78d",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "DIA",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy DIA el mismo día del evento (sesión después de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 0.888,
+   "porque": "curiosidad 0.89"
+  },
+  {
+   "id": "X-6965cf4c51",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "XBI",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XBI 3 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.884,
+   "porque": "curiosidad 0.88; vecino de LAB-44"
+  },
+  {
+   "id": "X-c4a7ddafbc",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "XLY",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLY el mismo día del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.884,
+   "porque": "curiosidad 0.88; vecino de LAB-50"
+  },
+  {
+   "id": "X-f88dab20ba",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "DIA",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas DIA 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.882,
+   "porque": "curiosidad 0.88; vecino de LAB-50"
+  },
+  {
+   "id": "X-4922f5b175",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "GE",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar GE el mismo día del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.881,
+   "porque": "curiosidad 0.88; vecino de LAB-44; mi memoria dice que LAB-66 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-f8641ae697",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "INTC",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas INTC 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.881,
+   "porque": "curiosidad 0.88; vecino de LAB-50"
+  },
+  {
+   "id": "X-0c6be8e27c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "IEF",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy IEF 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.881,
+   "porque": "curiosidad 0.88; vecino de LAB-50"
+  },
+  {
+   "id": "X-7006d128c0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "UNG",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar UNG 5 sesión(es) antes del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.881,
+   "porque": "curiosidad 0.88; vecino de LAB-74"
+  },
+  {
+   "id": "X-9ff7d409a0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "GDX",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy GDX 1 sesión(es) antes del evento (último día hábil del trimestre) y mantener 3 sesión(es)",
+   "curiosidad": 0.88,
+   "porque": "curiosidad 0.88"
+  },
+  {
+   "id": "X-bfdc6ba00f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "VZ",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar VZ 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 0.88,
+   "porque": "curiosidad 0.88; vecino de LAB-44"
+  },
+  {
+   "id": "X-8438c71721",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "DIS",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt DIS el mismo día del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 1 sesión(es)",
+   "curiosidad": 0.879,
+   "porque": "curiosidad 0.88"
+  },
+  {
+   "id": "X-67a7bf0636",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "USO",
+    "desfase": -2,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas USO 2 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.879,
+   "porque": "curiosidad 0.88; vecino de LAB-44"
+  },
+  {
+   "id": "X-7e5a35f68a",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "XLY",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XLY 3 sesión(es) antes del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.879,
+   "porque": "curiosidad 0.88; vecino de LAB-74"
+  },
+  {
+   "id": "X-06295c50d7",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "TSLA",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt TSLA 5 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 0.878,
+   "porque": "curiosidad 0.88"
+  },
+  {
+   "id": "X-8d549fb807",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "PG",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas PG 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.878,
+   "porque": "curiosidad 0.88; vecino de LAB-50"
+  },
+  {
+   "id": "X-5c5cefc745",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "INTC",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas INTC 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.876,
+   "porque": "curiosidad 0.88; vecino de LAB-50"
+  },
+  {
+   "id": "X-570247e043",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "XLK",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLK el mismo día del evento (día de anuncio de la Fed) y mantener 5 sesión(es)",
+   "curiosidad": 0.875,
+   "porque": "curiosidad 0.88; vecino de LAB-44"
+  },
+  {
+   "id": "X-de4e144ef6",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "C",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy C 1 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.874,
+   "porque": "curiosidad 0.87; vecino de LAB-44"
+  },
+  {
+   "id": "X-611e447839",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "GOOGL",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy GOOGL 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.874,
+   "porque": "curiosidad 0.87; vecino de LAB-50"
+  },
+  {
+   "id": "X-c73720522f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "JNJ",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt JNJ 3 sesión(es) antes del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.874,
+   "porque": "curiosidad 0.87; vecino de LAB-74"
+  },
+  {
+   "id": "X-8fbb0eae22",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "XLE",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar XLE 1 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 3 sesión(es)",
+   "curiosidad": 0.873,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-8c8785f207",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "MRK",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "corto"
+   },
+   "descripcion": "Vender MRK 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.873,
+   "porque": "curiosidad 0.87; vecino de LAB-50"
+  },
+  {
+   "id": "X-df577e4f24",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "V",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt V 5 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 3 sesión(es)",
+   "curiosidad": 0.873,
+   "porque": "curiosidad 0.87; mi memoria dice que LAB-76 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-a9368fa0d2",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "DIA",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar DIA 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.873,
+   "porque": "curiosidad 0.87; vecino de LAB-50; mi memoria dice que LAB-71 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-175fb32bd1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "IWM",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas IWM el mismo día del evento (día de anuncio de la Fed) y mantener 1 sesión(es)",
+   "curiosidad": 0.872,
+   "porque": "curiosidad 0.87; vecino de LAB-44"
+  },
+  {
+   "id": "X-a5944a15b6",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "MS",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas MS 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 0.872,
+   "porque": "curiosidad 0.87; vecino de LAB-50"
+  },
+  {
+   "id": "X-55291ef0e0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "GM",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar GM 5 sesión(es) antes del evento (sesión antes de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 0.871,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-bf41fce3c8",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "PEP",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy PEP el mismo día del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.871,
+   "porque": "curiosidad 0.87; vecino de LAB-44"
+  },
+  {
+   "id": "X-73aaf48e9b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "VNQ",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar VNQ 1 sesión(es) después del evento (último día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 0.87,
+   "porque": "curiosidad 0.87; vecino de LAB-74"
+  },
+  {
+   "id": "X-676abfb50e",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "IWM",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt IWM 1 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 1 sesión(es)",
+   "curiosidad": 0.87,
+   "porque": "curiosidad 0.87; mi memoria dice que LAB-76 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-a98383f709",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "USO",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt USO 2 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 5 sesión(es)",
+   "curiosidad": 0.869,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-75d5979af0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "EFA",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt EFA 1 sesión(es) antes del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.869,
+   "porque": "curiosidad 0.87; vecino de LAB-74"
+  },
+  {
+   "id": "X-8652db3055",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "XLP",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas XLP 5 sesión(es) antes del evento (primer día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.868,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-e625229697",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "XLU",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy XLU 1 sesión(es) después del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 1 sesión(es)",
+   "curiosidad": 0.868,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-7b75b8f96c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "DIA",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar DIA 1 sesión(es) después del evento (primer día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 0.868,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-595abafecd",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "ORCL",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas ORCL 5 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro) y mantener 2 sesión(es)",
+   "curiosidad": 0.868,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-29629ffbe4",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "NVDA",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar NVDA el mismo día del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.868,
+   "porque": "curiosidad 0.87; vecino de LAB-44; mi memoria dice que LAB-66 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-1bcee27e24",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "XLP",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLP 3 sesión(es) antes del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.867,
+   "porque": "curiosidad 0.87; vecino de LAB-74"
+  },
+  {
+   "id": "X-d91afba7a3",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "XLI",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy XLI 2 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 2 sesión(es)",
+   "curiosidad": 0.867,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-71a51d892a",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "NVDA",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt NVDA 2 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 1 sesión(es)",
+   "curiosidad": 0.866,
+   "porque": "curiosidad 0.87; vecino de LAB-44"
+  },
+  {
+   "id": "X-6dcb2070d6",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "PEP",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt PEP el mismo día del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 1 sesión(es)",
+   "curiosidad": 0.866,
+   "porque": "curiosidad 0.87; vecino de LAB-50"
+  },
+  {
+   "id": "X-03209fa5f5",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "XLK",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas XLK el mismo día del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.866,
+   "porque": "curiosidad 0.87; vecino de LAB-74"
+  },
+  {
+   "id": "X-ec70100116",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "BAC",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "corto"
+   },
+   "descripcion": "Vender BAC 3 sesión(es) antes del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.866,
+   "porque": "curiosidad 0.87; vecino de LAB-74"
+  },
+  {
+   "id": "X-c196267c6c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "SPY",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt SPY 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 5 sesión(es)",
+   "curiosidad": 0.866,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-5800f6ed37",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "SBUX",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas SBUX 2 sesión(es) antes del evento (primer día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.865,
+   "porque": "curiosidad 0.87"
+  },
+  {
+   "id": "X-6dc54bde95",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "FCX",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar FCX 1 sesión(es) después del evento (primer día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.863,
+   "porque": "curiosidad 0.86"
+  },
+  {
+   "id": "X-abbd15493b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "VZ",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy VZ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 3 sesión(es)",
+   "curiosidad": 0.863,
+   "porque": "curiosidad 0.86; vecino de LAB-50"
+  },
+  {
+   "id": "X-4ee30affc0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "QQQ",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender QQQ 1 sesión(es) después del evento (último día hábil del trimestre) y mantener 2 sesión(es)",
+   "curiosidad": 0.862,
+   "porque": "curiosidad 0.86"
+  },
+  {
+   "id": "X-f1c84fb876",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "UNH",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt UNH el mismo día del evento (último día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 0.861,
+   "porque": "curiosidad 0.86; vecino de LAB-74"
+  },
+  {
+   "id": "X-fe2fff078b",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "KRE",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas KRE el mismo día del evento (sesión después de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 0.861,
+   "porque": "curiosidad 0.86"
+  },
+  {
+   "id": "X-8d5babd353",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "USO",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "vs_SPY"
+   },
+   "descripcion": "Comprar contra spy USO 5 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.861,
+   "porque": "curiosidad 0.86; vecino de LAB-44"
+  },
+  {
+   "id": "X-6d3cb08878",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "MRK",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas MRK 2 sesión(es) antes del evento (último día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 0.859,
+   "porque": "curiosidad 0.86; vecino de LAB-74"
+  },
+  {
+   "id": "X-601d4ff46c",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "T",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar T 1 sesión(es) antes del evento (último día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.859,
+   "porque": "curiosidad 0.86; vecino de LAB-74"
+  },
+  {
+   "id": "X-f5e7c9f0d5",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "QQQ",
+    "desfase": -2,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar QQQ 2 sesión(es) antes del evento (último día hábil del trimestre) y mantener 3 sesión(es)",
+   "curiosidad": 0.859,
+   "porque": "curiosidad 0.86"
+  },
+  {
+   "id": "X-2f13103b30",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "FCX",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas FCX 1 sesión(es) después del evento (último día hábil del mes) y mantener 5 sesión(es)",
+   "curiosidad": 0.858,
+   "porque": "curiosidad 0.86; vecino de LAB-74"
+  },
+  {
+   "id": "X-18926d4bca",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "HYG",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "sigue5"
+   },
+   "descripcion": "Seguir lo que se movió en las 5 sesiones previas HYG 5 sesión(es) antes del evento (sesión después de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 0.858,
+   "porque": "curiosidad 0.86"
+  },
+  {
+   "id": "X-2283fff019",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "SLV",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt SLV 1 sesión(es) antes del evento (último día hábil del mes) y mantener 2 sesión(es)",
+   "curiosidad": 0.858,
+   "porque": "curiosidad 0.86; vecino de LAB-74"
+  },
+  {
+   "id": "X-bea57037a0",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "GDX",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender GDX 1 sesión(es) después del evento (anuncio del reembolso trimestral del Tesoro) y mantener 2 sesión(es)",
+   "curiosidad": 0.856,
+   "porque": "curiosidad 0.86"
+  },
+  {
+   "id": "X-a96c437b4d",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "FXI",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar FXI 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
+   "curiosidad": 0.855,
+   "porque": "curiosidad 0.86; vecino de LAB-50"
+  },
+  {
+   "id": "X-5c9ef722b1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "AAPL",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas AAPL 5 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 3 sesión(es)",
+   "curiosidad": 0.855,
+   "porque": "curiosidad 0.86; vecino de LAB-44"
+  },
+  {
+   "id": "X-154442a6ad",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "GOOGL",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "revierte5"
+   },
+   "descripcion": "Ir contra lo que se movió en las 5 sesiones previas GOOGL 1 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 3 sesión(es)",
+   "curiosidad": 0.855,
+   "porque": "curiosidad 0.85"
+  },
+  {
+   "id": "X-eb4c2191de",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "opex",
+    "activo": "UNG",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar UNG 1 sesión(es) después del evento (vencimiento mensual de opciones (tercer viernes)) y mantener 5 sesión(es)",
+   "curiosidad": 0.855,
+   "porque": "curiosidad 0.85"
+  },
+  {
+   "id": "X-931de4081f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "CAT",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "corto"
+   },
+   "descripcion": "Vender CAT 5 sesión(es) antes del evento (último día hábil del mes) y mantener 1 sesión(es)",
+   "curiosidad": 0.855,
+   "porque": "curiosidad 0.85; vecino de LAB-74"
+  },
+  {
+   "id": "X-bf05a349ca",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "MA",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt MA 1 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.854,
+   "porque": "curiosidad 0.85; vecino de LAB-44"
+  },
+  {
+   "id": "X-5453c4fef1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "QQQ",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "largo"
+   },
+   "descripcion": "Comprar QQQ 1 sesión(es) antes del evento (primer día hábil del mes) y mantener 3 sesión(es)",
+   "curiosidad": 0.853,
+   "porque": "curiosidad 0.85"
+  },
+  {
+   "id": "X-4239720051",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "GOOGL",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "corto"
+   },
+   "descripcion": "Vender GOOGL el mismo día del evento (sesión antes de un feriado bursátil) y mantener 1 sesión(es)",
+   "curiosidad": 0.853,
+   "porque": "curiosidad 0.85"
+  },
+  {
+   "id": "X-be9381d04f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "GE",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt GE 1 sesión(es) después del evento (sesión después de un feriado bursátil) y mantener 3 sesión(es)",
+   "curiosidad": 0.853,
+   "porque": "curiosidad 0.85"
+  },
+  {
+   "id": "X-c8c517bd7f",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "WFC",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender WFC 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 2 sesión(es)",
+   "curiosidad": 0.852,
+   "porque": "curiosidad 0.85; vecino de LAB-50"
+  },
+  {
+   "id": "X-5b10ebf1ae",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "russell",
+    "activo": "SCCO",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "vs_TLT"
+   },
+   "descripcion": "Comprar contra tlt SCCO 1 sesión(es) antes del evento (reconstitución anual del Russell) y mantener 3 sesión(es)",
+   "curiosidad": 0.851,
+   "porque": "curiosidad 0.85"
+  },
+  {
+   "id": "X-f838a917c1",
+   "preregistrado": "2026-12-22T21:44:03+00:00",
+   "version": 1,
+   "semilla": 20261222,
+   "espec": {
+    "evento": "fomc",
+    "activo": "AMZN",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "corto"
+   },
+   "descripcion": "Vender AMZN 3 sesión(es) antes del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
+   "curiosidad": 0.851,
+   "porque": "curiosidad 0.85; vecino de LAB-44"
+  }
+ ]
+}
