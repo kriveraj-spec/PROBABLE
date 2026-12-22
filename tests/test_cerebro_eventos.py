@@ -73,3 +73,20 @@ def test_seccion_lee_el_archivo_de_subastas(tmp_path, monkeypatch):
     monkeypatch.setattr(evv, "cierres_diarios", lambda *a, **k: {"TLT": p, "SPY": p})
     texto = evv.seccion(False, datetime(2026, 12, 17, 16, 0, tzinfo=UTC))
     assert "subasta del Tesoro" in texto
+
+
+def test_rebalanceo_aparece_y_solo_decide_con_el_cierre_de_la_senal():
+    from datetime import date
+
+    from herramientas import eventos_vivo as evv
+    ses = evv.sesiones(date(2026, 11, 1), date(2026, 12, 31))
+    spy = pd.Series(np.linspace(100, 110, len(ses)), index=ses)  # SPY gana en el mes
+    tlt = pd.Series(100.0, index=ses)
+    antes = {"SPY": spy.loc[spy.index < date(2026, 12, 23)], "TLT": tlt.loc[tlt.index < date(2026, 12, 23)]}
+    d = evv.rebalanceo(date(2026, 12, 22), antes)
+    assert len(d) == 1 and d.iloc[0].dir == 0 and str(d.iloc[0].entrada) == "2026-12-23"
+    d = evv.rebalanceo(date(2026, 12, 23), {"SPY": spy, "TLT": tlt})
+    assert d.iloc[0].dir == 1 and d.iloc[0].fuerza == 1.0
+    texto = evv.informe(d, date(2026, 12, 23))
+    assert "largo TLT / corto SPY" in texto
+    assert evv.rebalanceo(date(2026, 12, 2), {"SPY": spy, "TLT": tlt}).empty  # señal a más de 10 sesiones

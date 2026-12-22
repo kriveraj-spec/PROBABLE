@@ -68,17 +68,49 @@ def decidir(ev: pd.DataFrame, cc: dict[str, pd.Series], m: ce.Meta) -> pd.DataFr
                     porque=[m.porque(f) for f in x.to_dict("records")])
 
 
+def rebalanceo(hoy: date, cc: dict[str, pd.Series]) -> pd.DataFrame:
+    """Tercera señal (LAB-74/75): el rebalanceo de fin de mes si su señal cae en las próximas HORIZONTE sesiones o ya
+    está abierta. dir = +1 largo TLT / corto SPY; 0 si aún no llega el cierre que la decide. Fuerza fija completa: en
+    LAB-62 el filtro de fuerza no mejoró a tomar todas las señales."""
+    from herramientas.rebalanceo_vivo import dia_senal
+
+    filas = []
+    for k in (0, 1):
+        m = pd.Timestamp(hoy.year, hoy.month, 1) + pd.offsets.MonthBegin(k)
+        senal, fin = dia_senal(m.year, m.month)
+        if fin < hoy or len(sesiones(hoy, senal)) > HORIZONTE + 1:
+            continue
+        spy, tlt = cc.get("SPY"), cc.get("TLT")
+        direc, porque = 0, f"se decide con el cierre del {senal:%d-%m}: va contra quien haya ganado en el mes"
+        if spy is not None and tlt is not None and senal in spy.index and senal in tlt.index:
+            base = [d for d in spy.index if d < date(senal.year, senal.month, 1)]
+            if base:
+                mtd = (spy[senal] / spy[base[-1]] - 1) - (tlt[senal] / tlt[base[-1]] - 1)
+                direc = 1 if mtd > 0 else -1
+                porque = f"en el mes {'SPY' if mtd > 0 else 'TLT'} iba ganando por {abs(1e4 * mtd):.0f} pb: los fondos rebalancean al revés"
+        filas.append({"tipo": "rebalanceo", "activo": "SPY-TLT", "dir": direc, "entrada": senal, "salida": fin,
+                      "fuerza": 1.0, "porque": porque})
+    return pd.DataFrame(filas)
+
+
 def informe(d: pd.DataFrame, hoy: date) -> str:
     lin = ["## Eventos con ventaja (LAB-62)", "",
            ("La víspera de la Fed (comprar índices de 14:00 de la víspera a 13:45 del anuncio) y las subastas largas del "
             "Tesoro (vender TLT las 5 sesiones que terminan en la subasta) proponen; el cerebro decide la fuerza (0 = no "
             "entra, 1 = completa) según la tendencia, la volatilidad y el tipo de evento. Prueba 2022–2024 (LAB-62): la señal "
             "sola ganó +61 pb por evento (p 0,01); el filtro de fuerza no mejoró a tomarlas todas (p 0,78), así que la "
-            "fuerza es informativa y el tamaño de referencia es el completo."), ""]
+            "fuerza es informativa y el tamaño de referencia es el completo. El rebalanceo de fin de mes (LAB-74/75, +83 pb "
+            "por mes en 2022–2024, p 0,014) entra siempre completo: va contra quien haya ganado en el mes entre acciones y "
+            "bonos, del cierre de 6 sesiones antes del fin de mes al último día."), ""]
     if d.empty:
         return "\n".join([*lin, f"Sin eventos en las próximas {HORIZONTE} sesiones."]) + "\n"
     lin += ["| Evento | Activo | Dirección | Entra | Sale | Fuerza | Por qué |", "|---|---|---|---|---|---|---|"]
     for f in d.itertuples():
+        if f.tipo == "rebalanceo":
+            sentido = {1: "largo TLT / corto SPY", -1: "largo SPY / corto TLT"}.get(int(f.dir), "por decidir")
+            lin.append(f"| rebalanceo de fin de mes | SPY y TLT (y 4 pares) | {sentido} | cierre {f.entrada} | {f.salida} | "
+                       f"{100 * f.fuerza:.0f} % | {f.porque} |")
+            continue
         que = "víspera de la Fed" if f.tipo == "fed" else "subasta del Tesoro"
         activo = "SPY, QQQ, IWM, DIA" if f.tipo == "fed" else "TLT"
         lin.append(f"| {que} | {activo} | {'SUBE' if f.dir > 0 else 'BAJA'} | {f.entrada} | {f.salida} | "
@@ -107,9 +139,13 @@ def seccion(registrar: bool = False, ahora: datetime | None = None) -> str:
     lineas = SUBASTAS.read_text(encoding="utf-8").splitlines() if SUBASTAS.exists() else []
     sub = [date.fromisoformat(json.loads(x)["fecha"][:10]) for x in lineas if x.strip()]
     ev = proximos(hoy, ses, sorted(set(sub)), calendario.proximas())
-    d = decidir(ev, cierres_diarios(), m) if not ev.empty else ev
+    cc = cierres_diarios()
+    d = decidir(ev, cc, m) if not ev.empty else ev
     if registrar and not d.empty:
         anotar(d, hoy, ahora)
+    rb = rebalanceo(hoy, cc)
+    if not rb.empty:
+        d = pd.concat([d, rb], ignore_index=True) if not d.empty else rb
     return informe(d, hoy)
 
 
