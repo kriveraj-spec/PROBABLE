@@ -946,15 +946,11 @@
    "que": "Auditoría del experimentador autónomo de eventos de PR 233 y 237",
    "resultado": "falla",
    "causas": [
-    "sobreajuste",
+    "operacion",
     "informacion_repetida"
    ],
    "porque": "Se corta por ancla, se decide con el mismo cierre y se redondea p antes de LORD++. Con ventanas solapadas el placebo iid rechazó 73 de 500 simulaciones sin señal al 5 %. No interpretar el marcador neto como acierto de dirección.",
-   "rasgos": [
-    "validación temporal",
-    "LORD++",
-    "solapamiento"
-   ],
+   "rasgos": [],
    "referencia": "L-M02"
   },
   {

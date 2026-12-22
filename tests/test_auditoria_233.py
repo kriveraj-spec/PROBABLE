@@ -12,6 +12,17 @@ from herramientas.auditoria_233 import frontera, mercado, suma_gamma
 from probable import experimentador as ex
 
 
+def test_auditoria_y_descarte_no_penalizan_rasgos_del_explorador():
+    from probable import errores
+
+    memoria = errores.cargar()
+    ids = {"AUD-233", "LAB-PD1"}
+    entradas = [e for e in memoria["errores"] if e["id"] in ids]
+    assert len(entradas) == len(ids) and {e["id"] for e in entradas} == ids
+    assert all(set(e["causas"]) <= memoria["causas"].keys() for e in entradas)
+    assert errores.cicatrices(memoria) == errores.cicatrices(memoria, sin=ids)
+
+
 def test_enero_contamina_el_diseno_por_ancla():
     assert frontera(0) == pytest.approx(-4)
     assert frontera(10) - frontera(0) == pytest.approx(1000)
