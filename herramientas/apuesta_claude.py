@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from herramientas.liga_direccion import FRANJAS, TOLERANCIA, _leer, externas, tabla
+from herramientas.liga_direccion import FRANJAS, TOLERANCIA, _leer, calificar, externas, tabla
 from probable import errores, intradia
 
 AUTOR = "claude"
@@ -49,6 +49,30 @@ def previas() -> list[dict]:
     return [json.loads(x) for x in txt.splitlines() if x.strip()]
 
 
+META_ACIERTO = 55.0  # meta de Rivera (22-dic-2026): subir el % de acierto; se mide solo en apuestas ya calificadas
+
+
+def objetivo(t: pd.DataFrame, apuestas: list[dict]) -> list[str]:
+    """Meta explícita de acierto (pedido de Rivera, 22-dic): marcador, sesgo y cómo apostar para subirlo sin trampas.
+    Pasar (0) no cuenta ni a favor ni en contra: el acierto se mide sobre las apuestas sube/baja."""
+    d, _ = externas(t, apuestas, AUTOR)
+    c = calificar(t, d)
+    L = ["", f"== OBJETIVO: subir tu % de acierto (meta {META_ACIERTO:.0f} % en las últimas 100 apuestas) =="]
+    if not c.get("apuestas"):
+        return [*L, "Aún sin apuestas calificadas.", ""]
+    ult = d[d.isin((-1, 1))].tail(100)
+    c100 = calificar(t, d.where(d.index.isin(ult.index), 0))
+    L.append(f"Total: {c['acierto_%']:.0f} % en {c['apuestas']} apuestas (dijiste sube el {c['sube_%']:.0f} %). "
+             f"Últimas {c100['apuestas']}: {c100['acierto_%']:.0f} %.")
+    L += ["Cómo subirlo (sin mirar el futuro):",
+          "- Apuesta POCO: solo cuando al menos 2 motivos concretos y distintos apuntan al mismo lado; si no, 0 (pasar).",
+          "- Sigue la dirección del día del índice: en LAB-67/68 la tendencia dentro del día solo aparece en SPY/QQQ/XLK.",
+          "- No digas sube por costumbre: a 2 h el mercado sube ~50 % de las veces."]
+    if c["sube_%"] > 60:
+        L.append(f"- Hoy equilibra: llevas {c['sube_%']:.0f} % de «sube». Un «sube» necesita un motivo anotado en «nota».")
+    return [*L, ""]
+
+
 def aprendido(t: pd.DataFrame, apuestas: list[dict]) -> list[str]:
     """Diagnóstico de las apuestas previas de Claude y las reglas que salen de él (memoria de errores)."""
     d, _ = externas(t, apuestas, AUTOR)
@@ -70,7 +94,9 @@ def contexto(diario: list[dict], ahora: pd.Timestamp, apuestas: list[dict] | Non
               f"cierra): {', '.join(f'{f} → {inicio_de(hoy, f) + intradia.VELA:%H:%M}' for f in abiertas(ahora, hoy)) or 'ninguna'}.")]
     if hoy not in set(t.fecha):
         lineas.append("Hoy no hay velas en el diario (mercado cerrado o aún sin datos): no apostar.")
-    lineas += aprendido(t, apuestas if apuestas is not None else previas())
+    previas_ = apuestas if apuestas is not None else previas()
+    lineas += objetivo(t, previas_)
+    lineas += aprendido(t, previas_)
     if hoy in set(t.fecha):
         spy = t.loc[(t.activo == "SPY") & (t.fecha == hoy)].sort_values("inicio")
         if len(spy) > 1:
