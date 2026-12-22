@@ -518,3 +518,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
+
+### LAB-PD1: Cuota primaria adjudicada en bonos nominales frente a seis subastas previas del mismo plazo y dirección de TLT entre las 14 y 16 NY
+
+Usa Cuota adjudicada a intermediarios primarios en la adjudicación competitiva del Tesoro, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PD1.md`.
