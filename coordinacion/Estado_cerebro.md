@@ -507,6 +507,12 @@ Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica, con frec
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB78.md`.
 
+### LAB-79: Aprender cuándo apostar: modelo de árboles reentrenado cada año solo con el pasado estima P(sube mañana) en 79 activos; apuesta solo si se aleja de 50 % más que un umbral elegido en 2018–21; 2022–24 verifica acierto contra el esperado sin elegir días
+
+Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB79.md`.
+
 ### LAB-FD1: Seis fechas nuevas con flujo obligado o anuncio: cobertura de divisas a fin de mes, pago de dividendos, inventario semanal de gas, efectivo de fin de mes, rebalanceo entre países e informe WASDE
 
 Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.

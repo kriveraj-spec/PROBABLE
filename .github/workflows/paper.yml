@@ -48,12 +48,21 @@ jobs:
         if: steps.claves.outputs.hay == 'si'
         run: uv sync --locked --no-install-package torch
       - name: Traer el estado
+        id: estado
         if: steps.claves.outputs.hay == 'si'
         run: |
           mkdir -p salidas
-          if git fetch -q origin estado-paper; then
-            git archive FETCH_HEAD | tar -x -C .
-          fi
+          # Sin el estado previo se repetirían órdenes y al guardar se borraría el historial: si la rama existe y no
+          # se puede traer, la corrida se detiene aquí (solo sigue de cero si la rama de verdad no existe).
+          traido=no
+          for i in 1 2 3; do
+            if git fetch -q origin estado-paper; then traido=si; break; fi
+            rc=0; git ls-remote --exit-code origin refs/heads/estado-paper > /dev/null || rc=$?
+            if [ "$rc" = 2 ]; then traido=nuevo; break; fi
+            sleep $((i * 5))
+          done
+          if [ "$traido" = no ]; then echo "::error::no se pudo traer estado-paper"; exit 1; fi
+          if [ "$traido" = si ]; then git archive FETCH_HEAD | tar -x -C .; fi
           # Hallazgos del investigador autónomo (rama propia, solo lectura): la mente los lee al pensar.
           if git fetch -q origin investigador; then
             git show FETCH_HEAD:salidas/investigador_hallazgos.jsonl > salidas/investigador_hallazgos.jsonl || true
@@ -133,7 +142,7 @@ jobs:
           # Qué hacer ahora, activo por activo (solo lee la cuenta; no manda órdenes).
           uv run --locked --no-sync python -m herramientas.situacion || echo "::warning::situacion falló"
       - name: Guardar el estado en la rama estado-paper
-        if: always() && steps.claves.outputs.hay == 'si'
+        if: always() && steps.claves.outputs.hay == 'si' && steps.estado.outcome == 'success'
         run: |
           mkdir -p "$RUNNER_TEMP/estado/salidas" "$RUNNER_TEMP/estado/coordinacion"
           cp salidas/paper_*.json* salidas/pronosticos.jsonl salidas/calibracion_pronostico.npz \
@@ -145,4 +154,19 @@ jobs:
           git init -q -b estado-paper
           git add -A
           git -c user.name=probable-paper -c user.email=probable-paper@users.noreply.github.com commit -q -m "Estado de la cuenta paper" || exit 0
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" estado-paper
+      - name: Publicar la vela siguiente en cuanto Alpaca la entrega
+        # Las corridas de :05 y :35 ven la vela que cerró a :45 y :15. Este paso espera ~10 min y publica también la de
+        # :00 o :30, sin mandar órdenes. Termina antes del siguiente despertador; si no alcanza el tiempo, no hace nada.
+        if: always() && steps.claves.outputs.hay == 'si' && steps.estado.outcome == 'success'
+        run: |
+          if ! uv run --locked --no-sync python -m herramientas.refrescar_velas; then
+            echo "::warning::refrescar_velas falló o no tocaba"; exit 0
+          fi
+          uv run --locked --no-sync python -m herramientas.situacion > /dev/null || echo "::warning::situacion falló"
+          cp salidas/intradia.jsonl salidas/alertas.jsonl "$RUNNER_TEMP/estado/salidas/" || true
+          cp coordinacion/Pronostico_intradia.md coordinacion/Situacion.md "$RUNNER_TEMP/estado/coordinacion/" || true
+          cd "$RUNNER_TEMP/estado"
+          git add -A
+          git -c user.name=probable-paper -c user.email=probable-paper@users.noreply.github.com commit -q -m "Estado de la cuenta paper (vela siguiente)" || exit 0
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" estado-paper

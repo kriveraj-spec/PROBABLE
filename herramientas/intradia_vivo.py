@@ -46,6 +46,7 @@ ESCALA_SESION = "sesion"  # LAB-38: escala con la volatilidad de la sesión en c
 CAL_REPO = RAIZ / "calibraciones" / "intradia_2h.npz"  # versión compacta (2.001 cuantiles de z, sin fechas)
 VELA = intradia.VELA
 HORIZONTE = intradia.HORIZONTE
+RETRASO = timedelta(minutes=20)  # margen de las corridas normales sobre los 15 min de retraso del SIP gratuito
 VIX_RELLENO = 1  # sesiones que se puede arrastrar el último VIX conocido (13-dic-2026, revisión de PR 121)
 
 
@@ -118,7 +119,7 @@ def calibracion() -> dict[str, dict]:
     return salida
 
 
-def descargar() -> pd.DataFrame:
+def descargar(retraso: timedelta = RETRASO) -> pd.DataFrame:
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.historical import StockHistoricalDataClient
     from alpaca.data.requests import StockBarsRequest
@@ -128,7 +129,7 @@ def descargar() -> pd.DataFrame:
     from herramientas.red import reintentar
     load_dotenv(RAIZ / ".env")
     inicio = datetime.combine(monitor.INICIO_VIGILANCIA, datetime.min.time(), UTC)
-    fin = datetime.now(UTC) - timedelta(minutes=20)
+    fin = datetime.now(UTC) - retraso
     if fin <= inicio:
         return pd.DataFrame(columns=["symbol", "timestamp", "close"])
     cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
@@ -430,11 +431,11 @@ def guardar(diario: list[dict]) -> None:
         temporal.replace(DIARIO)
 
 
-def main() -> None:
+def main(retraso: timedelta = RETRASO) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     diario = [json.loads(x) for x in DIARIO.read_text(encoding="utf-8").splitlines() if x.strip()] if DIARIO.exists() else []
     try:
-        barras = descargar()
+        barras = descargar(retraso)
         recibido = datetime.now(UTC)
         vix = pdx.vix_vivo()
     except ValueError:
