@@ -21,7 +21,7 @@ def frontera(salto):
     t = date(2021, 12, 31)
     m = mercado(pd.DataFrame({"X": precios}, index=fechas), [t])
     e = ex.Espec("fin_mes", "X", 1, 5, "largo")
-    return ex.medir(m, e, ex.DISENO, np.random.default_rng(233))["media_pb"]
+    return ex.medir(m, e, ex.DISENO, np.random.default_rng(233)).get("media_pb")
 
 
 def suma_gamma(n=100000):

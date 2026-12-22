@@ -23,9 +23,36 @@ def test_auditoria_y_descarte_no_penalizan_rasgos_del_explorador():
     assert errores.cicatrices(memoria) == errores.cicatrices(memoria, sin=ids)
 
 
-def test_enero_contamina_el_diseno_por_ancla():
+def test_salida_en_enero_excluida_desde_238():
+    if hasattr(ex, "amplitud"):
+        assert frontera(0) is None and frontera(10) is None
+        return
     assert frontera(0) == pytest.approx(-4)
     assert frontera(10) - frontera(0) == pytest.approx(1000)
+
+
+def test_juicio_todavia_incorpora_entrada_anterior():
+    idx = pd.bdate_range("2021-12-01", "2022-01-31").date
+    precios = np.where(idx < date(2022, 1, 1), 100.0, 110.0)
+    m = mercado(pd.DataFrame({"X": precios}, index=idx), [date(2022, 1, 3)])
+    e = ex.Espec("fin_mes", "X", 0, 1, "largo")
+    r = ex.medir(m, e, ex.VERIFICACION, np.random.default_rng(233))
+    assert r["n"] == 1 and r["media_pb"] == pytest.approx(996)
+
+
+def test_resolucion_del_metaanalisis():
+    sorteos = ex.SORTEOS_VERIFICACION // 10
+    suelo = 1 / (sorteos + 1)
+    assert round(suelo, 4) < ex.nivel_lord(3, []) < suelo
+    if hasattr(ex, "amplitud"):
+        idx = pd.bdate_range("2022-01-03", periods=260).date
+        entradas = np.arange(10, 250, 20)
+        cambio = np.zeros(len(idx))
+        cambio[entradas + 1] = 0.02
+        precios = 100 * (1 + cambio).cumprod()
+        m = mercado(pd.DataFrame({"X": precios, "Y": precios}, index=idx), [])
+        r = ex.amplitud(m, entradas, 1, ex.VERIFICACION, np.random.default_rng(233), sorteos)
+        assert r["p_direccion"] == round(suelo, 4)
 
 
 def test_mismos_precios_previos_decision_distinta_en_el_cierre():
@@ -52,7 +79,9 @@ def test_filtros_no_necesitan_barras_posteriores_al_cierre():
 
 
 def test_feriado_inferido_por_hueco_y_subasta_fuera_de_rango(tmp_path, monkeypatch):
-    monkeypatch.setitem(sys.modules, "probable.calendario", SimpleNamespace(FOMC=[]))
+    monkeypatch.setitem(
+        sys.modules, "probable.calendario", SimpleNamespace(FOMC=[], EMPLEO=[], IPC=[])
+    )
     d = tmp_path / "calibraciones"
     d.mkdir()
     (d / "subastas_tesoro.json").write_text('{"fechas":["2016-01-13"]}')

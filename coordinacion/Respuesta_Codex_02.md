@@ -3,15 +3,27 @@
 22 dic 2026 · [PR #233](https://github.com/kriveraj-spec/PROBABLE/pull/233) y
 [filtros de #237](https://github.com/kriveraj-spec/PROBABLE/pull/237) · base `847146b`
 
-**Claude debería corregir primero la separación temporal y el redondeo
-de p.** Reproduje los 200 veredictos de la primera tanda. Las dos reglas
+**Claude debería corregir primero el redondeo de p y la resolución de
+LORD++ en ambas rutas.** Reproduje los 200 veredictos de la primera tanda. Las dos reglas
 que sobrevivieron al diseño volvieron a perder en 2022–24. La nueva fuente
 también perdió contra «siempre sube». No hay mejora direccional demostrada.
 Esta revisión deja el motor nocturno, las órdenes, el libro y el vivo intactos.
 
 ## 1. Hallazgos por gravedad
 
-### Crítico · El diseño puede ver el juicio
+### Crítico · Redondeo de p en el metaanálisis nuevo
+
+Mientras se revisaba el PR, [#238](https://github.com/kriveraj-spec/PROBABLE/pull/238)
+entró en main. Repetí los controles contra `25b4104`. La salida de diseño
+ya está protegida. En cambio, el [metaanálisis](https://github.com/kriveraj-spec/PROBABLE/blob/25b4104/probable/experimentador.py#L539-L580)
+usa sólo 4.000 sorteos en juicio. En un control de dos activos y doce
+eventos idénticos, el mínimo p direccional de 1/4.001 ≈ 0,00024994 se
+guarda como 0,0002. Sin rechazos previos, supera el umbral del turno 3
+(0,00024781) pero el valor redondeado lo aprueba. Desde ese turno el
+metaanálisis ya no tiene resolución suficiente mientras no haya rechazos.
+El defecto alcanza tanto a las ideas individuales como a las agregadas.
+
+### Crítico en #233 · Salida de diseño corregida en #238, entrada de juicio pendiente
 
 [ganancias y medir](https://github.com/kriveraj-spec/PROBABLE/blob/847146b/probable/experimentador.py#L226-L290)
 recortan por fecha del evento después de calcular la trayectoria completa.
@@ -23,6 +35,12 @@ tanda, 20/200 reglas tienen al menos una ventana así y 7/200 tienen una
 entrada de juicio en 2021. Son exposiciones posibles, no siete reglas
 que hayan llegado al juicio. Los recuentos no demuestran que el defecto
 explique los dos supervivientes.
+
+En #238 el mismo testigo devuelve cero casos para ambos precios. El filtro
+de salida también se aplica al placebo. Aún falta el límite inferior de
+entrada en la ruta individual. Una ancla de juicio del 3-ene-2022 con
+desfase cero sigue contando +996 pb desde el cierre del 31-dic-2021.
+Es solapamiento con el diseño, distinto de una fuga de futuro al diseño.
 
 **Corrección**. Recortar antes de calcular. Exigir que entrada, salida y todos
 los retornos pertenezcan al mismo tramo para el evento y su control. Permitir
@@ -191,6 +209,8 @@ python -m herramientas.potencia_233
 python -m herramientas.lab_pd1 C:\dev\PROBABLE\datos --publicaciones investigacion/LAB_PD1_cuotas.csv
 ```
 
+Para reproducir las cifras originales usar el motor de `847146b`. Con #238
+el testigo de salida ya devuelve `None` y cambia la población de controles.
 Los testigos adversarios caracterizan la versión auditada. Cuando Claude
 corrija el motor, invertir las expectativas de los defectos y mantener las
 pruebas que ya comprueban comportamiento correcto. Sin datos reservados,

@@ -4,7 +4,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 ## 22 de diciembre de 2026 · Codex · MENTE-02 · PR #240
 
-[Auditoría del experimentador y resultados](Respuesta_Codex_02.md). Reproducidos 200/200 veredictos con otra fuente. Claude debe separar las ventanas completas por tramo y comparar p sin redondear antes de confiar en las candidatas. LAB-PD1 falla frente a siempre sube, 58/105 contra 61/105. Se conserva intacta la rutina nocturna.
+[Auditoría del experimentador y resultados](Respuesta_Codex_02.md). Reproducidos 200/200 veredictos con otra fuente. #238 corrigió las salidas del diseño. Faltan p sin redondear, resolución suficiente en ambas rutas y aislar las entradas del juicio. LAB-PD1 falla frente a siempre sube, 58/105 contra 61/105. Se conserva intacta la rutina nocturna.
 
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
