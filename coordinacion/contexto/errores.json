@@ -918,6 +918,28 @@
     "rasgos de precio y volumen"
    ],
    "referencia": "L73"
+  },
+  {
+   "id": "LAB-FD1",
+   "que": "seis fechas nuevas con flujo obligado o anuncio: cobertura de divisas a fin de mes, pago de dividendos, inventario semanal de gas (corto UNG), efectivo de fin de mes en SPY, rebalanceo SPY−EFA/EEM e informe WASDE en granos",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "muestra_pequena"
+   ],
+   "porque": "Ninguna pasa Holm en 2022–24 (menor p 0,18). Dividendos +27 pb en 2016–21 (solo hay datos desde 2019) y −6 en 2022–24; granos −32; divisas −2; países +6 (p 0,39); gas +14 (p 0,34), todo por unos pocos jueves. Efectivo de fin de mes es la única con tamaño parecido en los dos tramos (+24 y +29 pb), pero con 36 meses el error típico ronda 32 pb y sin su mejor 10 % pierde: no demostrada.",
+   "rasgos": [
+    "cobertura de divisas",
+    "pago de dividendos",
+    "inventario de gas",
+    "EIA",
+    "fin de mes",
+    "efectivo",
+    "rebalanceo entre países",
+    "WASDE",
+    "granos"
+   ],
+   "referencia": "L-FD1"
   }
  ]
 }
