@@ -87,3 +87,13 @@ def test_pares_entra_en_los_cuatro_contra_el_ganador_de_cada_uno():
     assert lados[("IWM−TLT", "IWM")] == -1 and lados[("SPY−IEF", "IEF")] == 1
     assert {o["cantidad"] for o in ops if o["simbolo"] == "EFA"} == {18}
     assert pr.libro("rebalanceo_pares_placebo") == "rebalanceo_pares"
+
+
+def test_tope_de_tlt_desde_enero():
+    from datetime import date
+
+    from herramientas import paper_rebalanceo as pr
+    assert pr.escala(date(2026, 12, 23)) == 1.0  # la entrada de diciembre no cambia
+    f = pr.escala(date(2027, 1, 26))
+    tlt = sum(cap for v in pr.PARES.values() for _, b, cap in v if b == "TLT")
+    assert f < 1 and abs(tlt * f - pr.TOPE_TLT) < 1e-9

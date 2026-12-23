@@ -37,6 +37,18 @@ DIAS, PLACEBO = 5, 10
 PARES = {"rebalanceo_fin_mes": [("SPY", "TLT", CAPITAL)],
          "rebalanceo_pares": [("QQQ", "TLT", 1_500.0), ("IWM", "TLT", 1_500.0), ("EFA", "TLT", 1_500.0), ("SPY", "IEF", 1_500.0)]}
 SIMBOLOS = sorted({x for v in PARES.values() for a, b, _ in v for x in (a, b)})
+# Tope de TLT (LAB-84: las señales juntas llegaron a poner 75 % de la cuenta en bonos). Rivera, 23-dic: «haz lo que creas
+# necesario». Desde la señal de enero, la suma de patas en TLT del día de entrada no pasa de TOPE_TLT; todas las patas
+# de ese día se achican en la misma proporción para no cambiar la apuesta, solo su tamaño.
+TOPE_TLT, TOPE_DESDE = 6_000.0, date(2027, 1, 1)
+
+
+def escala(hoy: date) -> float:
+    """Factor de tamaño de las patas que entran `hoy` (1 antes de TOPE_DESDE)."""
+    if hoy < TOPE_DESDE:
+        return 1.0
+    tlt = sum(cap for v in PARES.values() for _, b, cap in v if b == "TLT")
+    return min(1.0, TOPE_TLT / tlt) if tlt else 1.0
 
 
 def libro(estrategia: str) -> str:
@@ -116,7 +128,7 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precios: dict[s
                 continue
             mtd = (precios[a] / base[a] - 1) - (precios[b] / base[b] - 1)
             for s, lado in direccion(mtd, a, b).items():
-                q = int(cap // precios[s])  # enteras: el corto no admite fracciones
+                q = int(cap * escala(hoy) // precios[s])  # enteras: el corto no admite fracciones
                 o = {"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "par": f"{a}−{b}", "simbolo": s, "lado": lado, "cantidad": q,
                      "mtd_pb": round(1e4 * mtd, 1), "senal_precio": precios[s], "entrada_hora": ny.isoformat(),
                      "salida_prevista": p["salida"].isoformat()}
