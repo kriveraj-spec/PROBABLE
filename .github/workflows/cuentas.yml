@@ -2,7 +2,8 @@
 # Solo LEE precios y titulares: no manda órdenes, no toca la cuenta paper y no escribe en `estado-paper`. Todo queda en la
 # rama `cuentas`. Lo despierta cada corrida de «Cuenta paper» (cron-job.org) y, de respaldo, el reloj de GitHub. Un turno
 # se queda hasta el cierre; el que espera en la cola toma la posta.
-# Antes de cada entrada se revisan 7 temporalidades y sus máximos y mínimos (investigacion/LAB_CM2.md).
+# Antes de cada entrada se revisan 7 temporalidades y sus máximos y mínimos (investigacion/LAB_CM2.md), y se repite el
+# análisis en cada vela mientras la operación está abierta (investigacion/LAB_CM3.md).
 # Para detenerlo: desactivar este workflow en la pestaña Actions.
 name: Cuentas
 

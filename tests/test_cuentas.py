@@ -214,7 +214,7 @@ def test_exporta_el_neto_diario(corrida, tmp_path, monkeypatch):
     d = h.json.loads((tmp_path / "cuentas_giro.json").read_text(encoding="utf-8"))["diario"]
     assert list(d) == list(v.index)
     assert cu.CAPITAL * np.prod([1 + x / 1e4 for x in d.values()]) == pytest.approx(v.giro.iloc[-1], abs=0.01)
-    assert len(list(tmp_path.iterdir())) == 15
+    assert len(list(tmp_path.iterdir())) == 22
 
 
 def _tf(tendencias, precio, minimo=90.0, maximo=100.0, rompe=0):
@@ -258,7 +258,7 @@ def test_velas_grandes_a_mano(corrida):
 
 def test_las_7t_solo_entran_aprobadas_y_todas_escriben_la_revision(corrida):
     _, v, ops, memoria = corrida
-    x = ops.loc[ops.cuenta.str.endswith("-7t")]
+    x = ops.loc[ops.cuenta.str.contains("-7")]
     assert len(x) and x.revision.map(lambda q: q["aprueba"]).all()
     assert ops.loc[ops.cuenta.isin(cu.ESTILOS)].revision.map(lambda q: len(q["texto"]) > 20).all()
     assert any(k.startswith(cu.REGLA_7T) for k in memoria)
@@ -280,3 +280,31 @@ def test_analizar_un_activo_da_lo_mismo_que_las_matrices(datos, corrida):
     solo = analizar(dd.loc[dd.symbol == "SPY"], pd.Timestamp("2024-03-15 16:05", tz="America/New_York"), -1)
     assert list(solo["plazos"]) == ["mes", "semana", "día"] and solo["resumen"] in ("a favor", "en contra", "mixto")
     assert solo["precio"] == dd.loc[(dd.symbol == "SPY") & (dd.fecha == datetime(2024, 3, 15).date()), "close"].item()
+
+
+def test_reducir_cierra_la_mitad_y_la_plata_cuadra():
+    c = cu.abrir("x", {"estilo": "tendencia"}, "h")
+    cu.ejecutar(c, {"activo": "SPY", "dir": 1, "razon": "r", "estilo": "tendencia", "sit": "s"}, 100.0, 100.0, 1.0, "h", "2024-01-02", None)
+    antes = c["pos"]["SPY"]["acciones"]
+    a = cu.ejecutar(c, {"activo": "SPY", "dir": 1, "reducir": 0.5, "razon": "seguimiento"}, 101.0, 101.0, 1.0, "h", "2024-01-02", None)[0]
+    assert a["que"] == "reduce" and c["pos"]["SPY"]["acciones"] == pytest.approx(antes / 2)
+    b = cu.ejecutar(c, {"activo": "SPY", "dir": 0, "razon": "fin"}, 99.0, 99.0, 1.0, "h", "2024-01-02", None)[0]
+    assert c["caja"] - cu.CAPITAL == pytest.approx(a["usd"] + b["usd"], abs=0.01)
+
+
+def test_seguimiento_decide(monkeypatch):
+    def caso(tend, d=1, rompe=0, precio=95.0):
+        m = cu.Mercado(None, None, None, None, {"c": np.array([[precio]])}, tf=_tf(tend, precio, rompe=rompe))
+        return cu.seguir(m, 0, 0, {"dir": d, "precio": 95.0, "revision": {"a_favor": 6}})["decision"]
+    assert caso([1, 1, 1, 1, 1, 0, 0]) == "mantener"
+    assert caso([1, 1, 1, 0, 0, 0, -1]) == "reducir"
+    assert caso([-1, -1, -1, -1, 1, 1, 1]) == "voltear"
+    assert caso([-1] * 7, precio=90.2) == "salir"  # en contra, pero no vende pegado al mínimo
+
+
+def test_las_7s_siguen_la_operacion(corrida):
+    _, v, ops, _ = corrida
+    s = ops.loc[ops.cuenta.str.endswith("-7s")]
+    assert s.razon_salida.str.startswith("seguimiento").any()
+    assert not ops.loc[~ops.cuenta.str.endswith("-7s")].razon_salida.str.startswith("seguimiento").any()
+    assert "H1" in h.tabla_7s(v, ops)

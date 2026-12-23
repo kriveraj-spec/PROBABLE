@@ -35,6 +35,7 @@ INFORME = RAIZ / "coordinacion" / "Cuentas.md"
 MEMORIA = RAIZ / "calibraciones" / "cuentas_memoria.json"
 RESULTADOS = RAIZ / "investigacion" / "LAB_CM1_resultados.md"
 RESULTADOS_7T = RAIZ / "investigacion" / "LAB_CM2_resultados.md"
+RESULTADOS_7S = RAIZ / "investigacion" / "LAB_CM3_resultados.md"
 LIMA = "America/Lima"
 API = "https://data.alpaca.markets"
 ESPERA = timedelta(seconds=12)  # lo que tarda en aparecer la vela
@@ -230,6 +231,7 @@ def mirar(ahora: datetime | None = None) -> bool:
     cu.cerrar_memoria(e["memoria"], fecha)
     # 1) Todas deciden con lo que se ve; 2) recién entonces se piden los precios a los que se ejecuta.
     planes = {}
+    antes = {(n, a): (q.get("seguimiento") or {}).get("decision") for n, c in e["cuentas"].items() for a, q in c["pos"].items()}
     for c in e["cuentas"].values():
         planes[c["id"]] = cu.decidir(c, m, t, e["memoria"]) if fresco else []
         if c["estilo"] != "mantener":  # si una vuelta falló al cierre, lo que quedó de otro día se cierra primero
@@ -237,8 +239,11 @@ def mirar(ahora: datetime | None = None) -> bool:
             if viejas:
                 planes[c["id"]] = [{"activo": a, "dir": 0, "razon": "quedó abierta de otra sesión"} for a in viejas]
     decidido = datetime.now(UTC)
+    # El seguimiento se anota cuando cambia de opinión; la tabla del informe lo muestra en cada vuelta.
+    movs = [{"hora": hora, "cuenta": n, "que": "seguimiento", "activo": a, "razon": f"{q['seguimiento']['decision']}: {q['seguimiento']['porque']}", **q["seguimiento"]}
+            for n, c in e["cuentas"].items() for a, q in c["pos"].items()
+            if q.get("seguimiento") and c["estilo"] != "mantener" and q["seguimiento"]["decision"] != (antes.get((n, a)) or "mantener")]
     precios = ultimos()
-    movs = []
     for n, ordenes in planes.items():
         c = e["cuentas"][n]
         for o in ordenes:
@@ -266,7 +271,7 @@ def mirar(ahora: datetime | None = None) -> bool:
             f.write(json.dumps(e["cuentas"].pop(n), ensure_ascii=False) + "\n")
     dia = e["sesiones"].setdefault(fecha, {"vueltas": 0, "movs": 0})
     dia["vueltas"] += 1
-    dia["movs"] += sum(x["que"] in ("entra", "sale", "voltea") for x in movs)
+    dia["movs"] += sum(x["que"] in ("entra", "sale", "voltea", "reduce") for x in movs)
     dia["valores"] = {n: round(c["valor"], 3) for n, c in e["cuentas"].items()}
     e["ultima"] = cierre.isoformat()
     _anotar(fecha, movs)
@@ -294,6 +299,8 @@ def fila(c: dict, spy: float | None) -> dict:
             "bruto_usd": round(bruto, 2), "costo_usd": round(c["costos"], 2), "spy_usd": None if contra is None else round(contra, 2),
             "movimientos": c["movs"], "operaciones": c["ops"], "acierto": round(c["ganadas"] / c["ops"], 3) if c["ops"] else None,
             "neto_pb_op": round(cu.media_pb(c), 1) if c["ops"] else None,
+            "abiertas": [{"activo": a, "dir": q["dir"], "entro": q["hora"], "precio": q["precio"], "razon": q["razon"], **(q.get("seguimiento") or {})}
+                         for a, q in c["pos"].items() if c["estilo"] != "mantener"],
             "tiene": [f"{'compra' if q['dir'] > 0 else 'corto'} {a}" for a, q in c["pos"].items()]}
 
 
@@ -312,11 +319,11 @@ def razones(memoria: dict, minimo: int = 1) -> list[dict]:
 
 
 def comparar_7t(filas: list[dict]) -> dict:
-    """Las cuentas que obedecen la revisión de temporalidades contra las mismas sin ella."""
+    """Las cuentas que obedecen la revisión (y las que además obedecen el seguimiento) contra las mismas sin nada."""
     por = {f["cuenta"]: f for f in filas}
-    pares = [(por[n], por[f"{n}-7t"]) for n in (*cu.ESTILOS, "cerebro") if n in por and f"{n}-7t" in por]
+    pares = [(por[n], por[f"{n}-7t"], por[f"{n}-7s"]) for n in (*cu.ESTILOS, "cerebro")]
     return {k: {"usd": round(sum(p[j]["usd"] for p in pares), 2), "operaciones": sum(p[j]["operaciones"] for p in pares),
-                "costo_usd": round(sum(p[j]["costo_usd"] for p in pares), 2)} for j, k in enumerate(("sin_revision", "con_revision"))}
+                "costo_usd": round(sum(p[j]["costo_usd"] for p in pares), 2)} for j, k in enumerate(("sin_revision", "con_revision", "con_seguimiento"))}
 
 
 def resumen(e: dict, movs: list[dict], avisos: list[str], spy: float | None, cierre: pd.Timestamp, sit: str) -> dict:
@@ -329,7 +336,7 @@ def resumen(e: dict, movs: list[dict], avisos: list[str], spy: float | None, cie
     frase = (f"{len(filas)} cuentas, {dia['movs']} movimientos hoy. {len(en_verde)} de {len(con)} cuentas que ya operaron van sobre su break even."
              + (f" La mejor es «{con[0]['cuenta']}» (US$ {con[0]['usd']:+.2f} sobre 1.000)." if con else "")
              + (f" La que está más cerca de pasarlo es «{casi[0]['cuenta']}» (le faltan US$ {abs(casi[0]['usd']):.2f})." if casi else ""))
-    cerradas = [x for x in movs if x["que"] in ("sale", "voltea")]
+    cerradas = [x for x in movs if x["que"] in ("sale", "voltea", "reduce")]
     return {"cuando": datetime.now(UTC).isoformat(timespec="seconds"), "hora_lima": _lima(cierre.isoformat(), "%d-%m %H:%M"), "frase": frase,
             "limites": "Simulación con precios reales: no hay órdenes ni dinero. Pocas sesiones no prueban nada.", "avisos": avisos, "situacion": sit,
             "sesiones": len(e["sesiones"]), "hoy": {k: dia[k] for k in ("vueltas", "movs")}, "cuentas": filas,
@@ -345,8 +352,8 @@ def _mov(x: dict) -> str:
     if x["que"] == "entra":
         return (f"- {h} · **{x['cuenta']}** {lado} {x['activo']} a {x['precio']:.2f}. Razón: {x['razon_entrada']}."
                 + (f" Revisión: {x['revision']['texto']}." if x.get("revision") else ""))
-    if x["que"] in ("sale", "voltea"):
-        return (f"- {h} · **{x['cuenta']}** {'se da la vuelta en' if x['que'] == 'voltea' else 'sale de'} {x['activo']} a {x['precio']:.2f}: "
+    if x["que"] in ("sale", "voltea", "reduce"):
+        return (f"- {h} · **{x['cuenta']}** { {'voltea': 'se da la vuelta en', 'reduce': 'reduce a la mitad'}.get(x['que'], 'sale de')} {x['activo']} a {x['precio']:.2f}: "
                 f"US$ {x['usd']:+.2f} tras costos, {x['veredicto']}. {x['razon_salida'][:1].upper() + x['razon_salida'][1:]}.")
     return f"- {h} · **{x['cuenta']}** {x['que']} {x.get('activo', '')}: {x['razon']}.".replace(" :", ":")
 
@@ -370,7 +377,16 @@ def informe(r: dict) -> str:
     L += ["", "## ¿Sirve revisar todas las temporalidades antes de entrar?", "",
           (f"Las 7 cuentas «-7t» solo entran si al menos 4 de 7 temporalidades (mes, semana, día, 4 h, 1 h, 15 min, 5 min) van a favor y el precio "
            f"no está pegado al máximo o mínimo. Van US$ {v['con_revision']['usd']:+.2f} en {v['con_revision']['operaciones']} operaciones; las mismas "
-           f"cuentas sin obedecerla, US$ {v['sin_revision']['usd']:+.2f} en {v['sin_revision']['operaciones']}.")]
+           f"cuentas sin obedecerla, US$ {v['sin_revision']['usd']:+.2f} en {v['sin_revision']['operaciones']}. Las «-7s» además repiten el análisis con la operación abierta "
+           f"y reducen, salen o se dan la vuelta: US$ {v['con_seguimiento']['usd']:+.2f} en {v['con_seguimiento']['operaciones']}.")]
+    ab = [(f["cuenta"], q) for f in r["cuentas"] for q in f["abiertas"]]
+    if ab:
+        L += ["", "## Seguimiento de lo que está abierto", "", "| cuenta | operación | entró | va (pb, sin costos) | a favor al entrar → ahora | el seguimiento dice |",
+              "|---|---|---|---:|:-:|---|"]
+        for n, q in ab:
+            L.append(f"| {n} | {'compra' if q['dir'] > 0 else 'corto'} {q['activo']} a {q['precio']:.2f} | {_lima(q['entro'])} | {q.get('va_pb', 0):+.0f} | "
+                     f"{q.get('al_entrar', '–')} → {q.get('a_favor', '–')} | {(q.get('decision') or 'recién abierta')}{': ' + q['porque'] if q.get('porque') else ''} |")
+        L += ["", "Solo las cuentas «-7s» obedecen el seguimiento; en las demás queda escrito para comparar."]
     fs = r.get("temporalidades") or {}
     if fs:
         flecha = {"sube": "↑", "baja": "↓", "lateral": "→", "sin datos": "–"}
@@ -453,8 +469,9 @@ def historia(carpeta: Path) -> None:
     MEMORIA.write_text(json.dumps(memoria, ensure_ascii=False, indent=1), encoding="utf-8")
     RESULTADOS.write_text(tabla(v, ops, memoria), encoding="utf-8")
     RESULTADOS_7T.write_text(tabla_7t(v, ops), encoding="utf-8")
+    RESULTADOS_7S.write_text(tabla_7s(v, ops), encoding="utf-8")
     exportar(v)
-    print(RESULTADOS.read_text(encoding="utf-8"), RESULTADOS_7T.read_text(encoding="utf-8"), sep="\n")
+    print(RESULTADOS.read_text(encoding="utf-8"), RESULTADOS_7T.read_text(encoding="utf-8"), RESULTADOS_7S.read_text(encoding="utf-8"), sep="\n")
 
 
 def exportar(v: pd.DataFrame) -> None:
@@ -462,7 +479,7 @@ def exportar(v: pd.DataFrame) -> None:
     r = 1e4 * (v / v.shift(1).fillna(cu.CAPITAL) - 1)
     r["azar"] = r[[c for c in r if c.startswith("azar-")]].mean(axis=1)
     EXAMEN.mkdir(parents=True, exist_ok=True)
-    for n in (*cu.ESTILOS, "cerebro", "azar", *(f"{q}-7t" for q in (*cu.ESTILOS, "cerebro"))):
+    for n in (*cu.ESTILOS, "cerebro", "azar", *(f"{q}-{z}" for z in ("7t", "7s") for q in (*cu.ESTILOS, "cerebro"))):
         x = r[n].loc[r.index >= "2024-01-01"] if n.startswith("noticias") else r[n]
         (EXAMEN / f"cuentas_{n}.json").write_text(json.dumps(
             {"pieza": f"cuentas_{n}", "unidad": "pb por día sobre el capital de la cuenta", "diario": x.round(3).to_dict()},
@@ -546,6 +563,29 @@ def tabla_7t(v: pd.DataFrame, ops: pd.DataFrame) -> str:
         a, b = z.loc[z.si].neto_pb, z.loc[~z.si].neto_pb
         c = [f"{len(a):,}", f"{a.mean():+.2f}", f"{len(b):,}", f"{b.mean():+.2f}"] if len(a) and len(b) else ["–"] * 4
         L.append(f"| {n} | " + " | ".join(c) + f" | {v[n].iloc[-1]:,.0f} | {v[n + '-7t'].iloc[-1]:,.0f} |")
+    return "\n".join(L) + "\n"
+
+
+def tabla_7s(v: pd.DataFrame, ops: pd.DataFrame) -> str:
+    """LAB-CM3. Mismo filtro de entrada; una gemela sigue la operación con la revisión y la otra la deja a su regla."""
+    rng = np.random.default_rng(SEMILLA)
+    r = 1e4 * (v / v.shift(1).fillna(cu.CAPITAL) - 1)
+    ns = (*cu.ESTILOS, "cerebro")
+    con, sin = r[[f"{n}-7s" for n in ns]].mean(axis=1), r[[f"{n}-7t" for n in ns]].mean(axis=1)
+    (p1, lo1, hi1), (p2, lo2, hi2) = _p((con - sin).to_numpy(), rng), _p(con.to_numpy(), rng)
+    ps = sorted([("H1", p1), ("H2", p2)], key=lambda q: q[1])
+    pasa = [ps[0][0]] if ps[0][1] <= 0.025 else []
+    pasa += [ps[1][0]] if pasa and ps[1][1] <= 0.05 else []
+    L = ["# LAB-CM3 · ¿sirve seguir revisando las temporalidades con la operación abierta? (2022–2024)", "",
+         "Generado por `herramientas/cuentas.py historia`. Costos incluidos. Media de 7 cuentas por sesión.", "",
+         f"- **H1, seguir mejora frente a dejar correr:** {(con - sin).mean():+.2f} pb por sesión, IC 90 % {lo1:+.2f} a {hi1:+.2f}, p {p1:.3f}.",
+         f"- **H2, las que siguen ganan dinero:** {con.mean():+.2f} pb por sesión, IC 90 % {lo2:+.2f} a {hi2:+.2f}, p {p2:.3f}.", "",
+         f"**Veredicto (Holm, 2 pruebas al 5 %):** {'pasa ' + ' y '.join(pasa) if pasa else 'no pasa ninguna'}.", "",
+         "| cuenta | US$ 1.000 dejando correr (-7t) | siguiendo (-7s) | movimientos -7t | movimientos -7s | peor caída -7t | peor caída -7s |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for n in ns:
+        a, b = f"{n}-7t", f"{n}-7s"
+        cae = {q: 100 * (v[q] / np.maximum(v[q].cummax(), cu.CAPITAL) - 1).min() for q in (a, b)}
+        L.append(f"| {n} | {v[a].iloc[-1]:,.0f} | {v[b].iloc[-1]:,.0f} | {(ops.cuenta == a).sum():,} | {(ops.cuenta == b).sum():,} | {cae[a]:.1f} % | {cae[b]:.1f} % |")
     return "\n".join(L) + "\n"
 
 

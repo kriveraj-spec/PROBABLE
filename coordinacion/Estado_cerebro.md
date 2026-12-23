@@ -530,3 +530,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa tendencia y extremos de 7 temporalidades (mes a 5 minutos) de 14 activos, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM2.md`.
+
+### LAB-CM3: Repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta: ¿mejora frente a dejar correr?
+
+Usa tendencia y extremos de 7 temporalidades repetidos mientras la operación está abierta, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM3.md`.

@@ -28,6 +28,8 @@ INDICES = ("SPY", "QQQ", "IWM", "DIA", "XLK", "SMH")
 VELA = pd.Timedelta(minutes=5)
 PREVIAS = 10  # sesiones que definen lo normal (volatilidad, volumen, relación con SPY)
 CAPITAL = 1000.0
+# LAB-CM3: además siguen la operación mientras está abierta. Pierden la mayoría a favor → reducen a la mitad (una vez);
+# la mayoría se pone en contra → salen, o se dan la vuelta si la revisión aprueba el otro lado.
 PUESTOS = 3  # posiciones a la vez; cada una usa un tercio de la cuenta
 DESDE = 2  # primera vela en la que se puede entrar (cierra 9:45)
 SIN_ENTRAR, CERRAR = 6, 2  # velas que faltan para el cierre: ya no se entra / se sale de todo
@@ -52,6 +54,7 @@ ESTILOS = ("tendencia", "rebote", "ruptura", "giro", "fuerza", "noticias")  # lo
 # LAB-CM2: las mismas cuentas, pero solo entran si la revisión de las 7 temporalidades lo aprueba. Todas la hacen y la
 # escriben antes de entrar; estas además la obedecen. Así se ve si sirve.
 FUNDADORAS |= {f"{n}-7t": {**FUNDADORAS[n], "filtro": True} for n in (*ESTILOS, "cerebro")}
+FUNDADORAS |= {f"{n}-7s": {**FUNDADORAS[n], "filtro": True, "sigue": True} for n in (*ESTILOS, "cerebro")}
 RANGOS = {"z": (0.25, 3.0), "stop": (0.5, 3.0), "rvol": (1.0, 4.0), "giro": (0.5, 3.0), "cada": (3, 24)}
 
 # Nacer y retirarse (mismas reglas para todas las hijas; las fundadoras no se retiran: son la vara de medir).
@@ -217,6 +220,8 @@ def _rebote(m: Mercado, t: int, a: int, pos: dict | None, p: dict) -> Voto:
 def _ruptura(m: Mercado, t: int, a: int, pos: dict | None, p: dict) -> Voto:
     x, c = m.x, m.x["c"][t, a]
     if pos:
+        if pos.get("nivel") is None:  # se dio la vuelta por el seguimiento: no hay nivel roto; mandan el stop y el seguimiento
+            return pos["dir"], "", 1.0
         return (0, "volvió a meterse dentro: ruptura falsa", 0.0) if (c - pos["nivel"]) * pos["dir"] < 0 else (pos["dir"], "", 1.0)
     if m.k[t] < 6 or not x["rvol"][t, a] >= p["rvol"]:
         return NADA
@@ -345,6 +350,23 @@ def _azar(c: dict, m: Mercado, t: int) -> dict[int, Voto]:
     return out
 
 
+def seguir(m: Mercado, t: int, a: int, pos: dict) -> dict:
+    """La misma revisión, repetida con la operación abierta: qué cambió desde que entró y qué haría."""
+    d = pos["dir"]
+    r = temporalidades.revisar(m.tf, t, a, d)
+    va = 1e4 * d * (m.x["c"][t, a] / pos["precio"] - 1)
+    s = {"va_pb": round(float(va), 1), "a_favor": r["a_favor"], "al_entrar": (pos.get("revision") or {}).get("a_favor")}
+    if r["a_favor"] is None:
+        return s | {"decision": "mantener", "porque": "no hay datos para revisar todas las temporalidades"}
+    desde = "" if s["al_entrar"] is None else f" (al entrar eran {s['al_entrar']})"
+    if r["en_contra"] >= temporalidades.A_FAVOR:
+        otra = temporalidades.revisar(m.tf, t, a, -d)["aprueba"]
+        return s | {"decision": "voltear" if otra else "salir", "porque": f"{r['en_contra']} de 7 temporalidades se pusieron en contra{desde.replace('eran', 'a favor eran')}"}
+    if r["a_favor"] < temporalidades.A_FAVOR:
+        return s | {"decision": "reducir", "porque": f"solo {r['a_favor']} de 7 temporalidades siguen a favor{desde}"}
+    return s | {"decision": "mantener", "porque": f"{r['a_favor']} de 7 temporalidades siguen a favor{desde}"}
+
+
 def _fuera(m: Mercado, t: int, a: int, c: dict, pos: dict, stop: float | None) -> str | None:
     """¿El gráfico ya desmintió la apuesta?"""
     if stop is None:
@@ -371,6 +393,7 @@ def decidir(c: dict, m: Mercado, t: int, memoria: dict) -> list[dict]:
             continue
         if pos["dir"] * (x["c"][t, a] - pos["mejor"]) > 0:
             pos["mejor"] = float(x["c"][t, a])
+        pos["seguimiento"] = seg = seguir(m, t, a, pos)
         if azar is not None:
             d, porque, _ = azar[a]
             estilo = "azar"
@@ -382,6 +405,12 @@ def decidir(c: dict, m: Mercado, t: int, memoria: dict) -> list[dict]:
                 c["pausa"][f"{nombre}{pos['dir']}"] = [int(m.dia[t]), k + PAUSA, m.fecha(t)]
             else:
                 d, porque, _ = REGLAS[estilo](m, t, a, pos, p)
+            if c.get("sigue") and d == pos["dir"]:
+                if seg["decision"] == "reducir" and not pos.get("reducida"):
+                    ordenes.append({"activo": nombre, "dir": d, "reducir": 0.5, "razon": f"seguimiento: {seg['porque']}"})
+                elif seg["decision"] in ("salir", "voltear"):
+                    d, porque = (-d if seg["decision"] == "voltear" else 0), f"seguimiento: {seg['porque']}"
+                    c["pausa"][f"{nombre}{pos['dir']}"] = [int(m.dia[t]), k + PAUSA, m.fecha(t)]
         if d != pos["dir"]:
             rev = temporalidades.revisar(m.tf, t, a, d) if d else None
             if d and (faltan < SIN_ENTRAR or (c.get("filtro") and not rev["aprueba"])):
@@ -389,7 +418,7 @@ def decidir(c: dict, m: Mercado, t: int, memoria: dict) -> list[dict]:
             ordenes.append({"activo": nombre, "dir": d, "razon": porque, "estilo": estilo, "sit": sit, "k": k, "revision": rev})
     if k < DESDE or faltan < SIN_ENTRAR:
         return ordenes
-    libres = PUESTOS - len(c["pos"]) + sum(q["dir"] == 0 for q in ordenes)
+    libres = PUESTOS - len(c["pos"]) + sum(q["dir"] == 0 for q in ordenes)  # reducir no libera el puesto
     if libres <= 0:
         return ordenes
     candidatas = []
@@ -444,13 +473,15 @@ def ejecutar(c: dict, o: dict, precio: float, spy: float, beta: float, hora: str
     """Ejecuta una orden simulada a un precio posterior a la decisión. Cobra medio costo por lado. Devuelve sus movimientos."""
     movs, a, pos = [], o["activo"], c["pos"].get(o["activo"])
     lado = costo_ida_vuelta(a) / 2
+    parte = o.get("reducir", 1.0)
     if pos:
-        monto = pos["acciones"] * precio
+        acciones, entrada = pos["acciones"] * parte, pos["costo"] * parte
+        monto = acciones * precio
         costo = monto * lado
-        bruto = pos["dir"] * pos["acciones"] * (precio - pos["precio"])
+        bruto = pos["dir"] * acciones * (precio - pos["precio"])
         c["caja"] += pos["dir"] * monto - costo
-        base = pos["acciones"] * pos["precio"]
-        bruto_pb, neto_pb = 1e4 * bruto / base, 1e4 * (bruto - costo - pos["costo"]) / base
+        base = acciones * pos["precio"]
+        bruto_pb, neto_pb = 1e4 * bruto / base, 1e4 * (bruto - costo - entrada) / base
         propio = bruto_pb - 1e4 * pos["dir"] * pos["beta"] * (spy / pos["spy"] - 1)
         c["ops"] += 1
         c["ganadas"] += neto_pb > 0
@@ -459,16 +490,21 @@ def ejecutar(c: dict, o: dict, precio: float, spy: float, beta: float, hora: str
         c["costos"] += costo
         c["movs"] += 1
         v = _veredicto(a, bruto_pb, neto_pb, propio)
-        movs.append({"hora": hora, "cuenta": c["id"], "que": "voltea" if o["dir"] else "sale", "activo": a, "precio": round(precio, 4),
+        movs.append({"hora": hora, "cuenta": c["id"], "que": "reduce" if parte < 1 else "voltea" if o["dir"] else "sale", "activo": a, "precio": round(precio, 4),
                      "entro": pos["hora"], "dir": pos["dir"], "precio_entrada": round(pos["precio"], 4), "razon_entrada": pos["razon"],
                      "razon_salida": o["razon"], "situacion": pos.get("sit"), "estilo": pos["estilo"], "bruto_pb": round(bruto_pb, 2),
-                     "neto_pb": round(neto_pb, 2), "propio_pb": round(propio, 2), "usd": round(bruto - costo - pos["costo"], 3), "veredicto": v, "revision": pos.get("revision")})
+                     "neto_pb": round(neto_pb, 2), "propio_pb": round(propio, 2), "usd": round(bruto - costo - entrada, 3), "veredicto": v, "revision": pos.get("revision")})
         # Enseñan las cuentas sin filtro: el cerebro y las «-7t» repiten las mismas razones y contarían doble.
         if memoria is not None and pos["estilo"] in ESTILOS and c["estilo"] != "cerebro" and not c.get("filtro"):
             rev = pos.get("revision") or {}
             if rev.get("a_favor") is not None:
                 recordar(memoria, REGLA_7T, "la revisión aprueba" if rev["aprueba"] else "la revisión rechaza", fecha, neto_pb, v.startswith("acertó por") or v == "acertó el mercado")
             recordar(memoria, nombre_razon(pos["estilo"], pos["dir"]), pos["sit"], fecha, neto_pb, v in ("acertó por su razón", "acertó el mercado"))
+        if parte < 1:
+            pos["acciones"] -= acciones
+            pos["costo"] -= entrada
+            pos["reducida"] = True
+            return movs
         del c["pos"][a]
     if o["dir"]:
         valor = c["caja"] + sum(q["dir"] * q["acciones"] * q["ultimo"] for q in c["pos"].values())
@@ -531,11 +567,11 @@ def nacer(cuentas: dict[str, dict], hora: str, numero: int) -> tuple[dict, dict]
         ancho = 0.6
     else:
         ancho = 0.25
-    p = {"estilo": madre["estilo"], **({"filtro": True} if madre.get("filtro") else {})}
+    p = {"estilo": madre["estilo"], **{q: True for q in ("filtro", "sigue") if madre.get(q)}}
     for q, (lo, hi) in RANGOS.items():
         if q in madre:
             v = min(hi, max(lo, madre[q] * math.exp(rng.gauss(0, ancho))))
             p[q] = round(v) if q == "cada" else round(v, 2)
-    nombre = f"{madre['estilo']}-{numero}{'-7t' if madre.get('filtro') else ''}"
-    ajustes = ", ".join(f"{q} {v}" for q, v in p.items() if q not in ("estilo", "filtro"))
+    nombre = f"{madre['estilo']}-{numero}{'-7s' if madre.get('sigue') else '-7t' if madre.get('filtro') else ''}"
+    ajustes = ", ".join(f"{q} {v}" for q, v in p.items() if q not in ("estilo", "filtro", "sigue"))
     return abrir(nombre, p, hora, madre["id"]), {"hora": hora, "cuenta": nombre, "que": "nace", "razon": f"hija de {madre['id']} ({ajustes})"}
