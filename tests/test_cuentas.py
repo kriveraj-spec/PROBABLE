@@ -12,6 +12,13 @@ from probable import cuentas as cu
 DIAS = 14
 
 
+def _diarias(semilla=2):
+    rng = np.random.default_rng(semilla)
+    f = pd.bdate_range("2022-06-01", "2024-03-29")
+    c = {a: (100 + i) * np.exp(np.cumsum(rng.normal(0, 0.01, len(f)))) for i, a in enumerate(cu.ACTIVOS)}
+    return pd.concat([pd.DataFrame({"symbol": a, "fecha": f.date, "high": x * 1.01, "low": x * 0.99, "close": x}) for a, x in c.items()])
+
+
 def _datos(semilla=1):
     rng = np.random.default_rng(semilla)
     s = h.sesiones(datetime(2024, 3, 1).date(), datetime(2024, 3, 29).date()).iloc[:DIAS]
@@ -36,7 +43,7 @@ def datos():
 
 @pytest.fixture(scope="module")
 def corrida(datos):
-    m = cu.mercado(*datos)
+    m = cu.mercado(*datos, None, _diarias())
     return (m, *h.simular(m, list(range(cu.PREVIAS, DIAS))))
 
 
@@ -48,7 +55,13 @@ def test_no_mira_el_futuro(datos):
     f = b2.timestamp >= corte
     b2.loc[f, ["open", "high", "low", "close"]] *= 3
     b2.loc[f, "volume"] = 9_999_999
-    m1, m2 = cu.mercado(b, s), cu.mercado(b2, s)
+    d2 = _diarias()
+    d2.loc[pd.to_datetime(d2.fecha) >= s.index[cu.PREVIAS + 1], ["high", "low", "close"]] *= 3
+    m1, m2 = cu.mercado(b, s, None, _diarias()), cu.mercado(b2, s, None, d2)
+    for q in ("tendencia", "maximo", "minimo"):
+        for n, v in getattr(m1.tf, q).items():
+            np.testing.assert_allclose(v[:T], getattr(m2.tf, q)[n][:T], err_msg=f"{q} {n}")
+            assert np.isfinite(v[T - 1]).all(), (q, n)
     for n in m1.x:
         np.testing.assert_allclose(m1.x[n][:T], m2.x[n][:T], err_msg=n)
     for c1, c2 in zip(cu.fundar("x").values(), cu.fundar("x").values(), strict=True):
@@ -138,6 +151,7 @@ def test_vuelta_en_vivo_completa(datos, tmp_path, monkeypatch):
     m = cu.mercado(b, s)
     ab = s.market_open.iloc[-1].tz_convert("UTC")
     monkeypatch.setattr(h, "titulares", lambda *a, **k: [])
+    monkeypatch.setattr(h, "_cargar_diarias", lambda c: _diarias())
     for j in range(30, 78):
         ahora = (ab + (j + 1) * cu.VELA + pd.Timedelta(seconds=15)).to_pydatetime()
         monkeypatch.setattr(h, "_cargar", lambda c: (b.loc[b.timestamp + cu.VELA <= pd.Timestamp(c)], s))
@@ -161,6 +175,7 @@ def test_datos_vencidos_no_abren(datos, tmp_path, monkeypatch):
     ahora = (s.market_open.iloc[-1].tz_convert("UTC") + 40 * cu.VELA + pd.Timedelta(seconds=15))
     monkeypatch.setattr(h, "_cargar", lambda c: (b.loc[b.timestamp + 6 * cu.VELA <= ahora], s))
     monkeypatch.setattr(h, "titulares", lambda *a, **k: [])
+    monkeypatch.setattr(h, "_cargar_diarias", lambda c: _diarias())
     monkeypatch.setattr(h, "ultimos", dict)
     h.mirar(ahora.to_pydatetime())
     assert "Datos vencidos" in (tmp_path / "i.md").read_text(encoding="utf-8")
@@ -199,4 +214,69 @@ def test_exporta_el_neto_diario(corrida, tmp_path, monkeypatch):
     d = h.json.loads((tmp_path / "cuentas_giro.json").read_text(encoding="utf-8"))["diario"]
     assert list(d) == list(v.index)
     assert cu.CAPITAL * np.prod([1 + x / 1e4 for x in d.values()]) == pytest.approx(v.giro.iloc[-1], abs=0.01)
-    assert len(list(tmp_path.iterdir())) == 8
+    assert len(list(tmp_path.iterdir())) == 15
+
+
+def _tf(tendencias, precio, minimo=90.0, maximo=100.0, rompe=0):
+    from probable import temporalidades as te
+    u = lambda v: np.array([[float(v)]])
+    ns = (*te.NOMBRES, "hoy")
+    return te.Temporalidades({n: u(v) for n, v in zip(te.NOMBRES, tendencias, strict=True)}, {n: u(maximo) for n in ns},
+                             {n: u(minimo) for n in ns}, u(precio), u(rompe))
+
+
+def test_revision_de_temporalidades():
+    from probable.temporalidades import revisar
+    assert revisar(_tf([1, 1, 1, 1, -1, -1, -1], 95), 0, 0, 1)["aprueba"]
+    assert not revisar(_tf([1, 1, 1, 0, -1, -1, -1], 95), 0, 0, 1)["aprueba"]  # sin mayoría
+    # lo que pasó con SPY y XLK: vender justo en el mínimo del día
+    r = revisar(_tf([-1] * 7, 90.2), 0, 0, -1)
+    assert not r["aprueba"] and "pegado al mínimo" in r["texto"]
+    assert revisar(_tf([-1] * 7, 90.2, rompe=-1), 0, 0, -1)["aprueba"]  # si lo rompe, ya no es perseguir
+    assert not revisar(None, 0, 0, 1)["aprueba"]
+
+
+def test_velas_grandes_a_mano(corrida):
+    """1 h y semana recalculadas con pandas para un momento cualquiera."""
+    m = corrida[0]
+    t = (cu.PREVIAS + 2) * 78 + 30  # 31 velas de hoy: 2 horas cerradas y 7 velas de la tercera
+    a, c, h_, d = 3, m.x["c"][:, 3], m.x["h"][:, 3], cu.PREVIAS + 2
+    horas = [h_[j * 78 + i: j * 78 + min(i + 12, 78)].max() for j in range(d) for i in range(0, 78, 12)]
+    horas += [h_[d * 78: d * 78 + 12].max(), h_[d * 78 + 12: d * 78 + 24].max()]
+    assert m.tf.maximo["1 h"][t, a] == max(*horas[-7:], h_[d * 78 + 24: t + 1].max())
+    cie = [c[j * 78 + min(i + 11, 77)] for j in range(d) for i in range(0, 78, 12)] + [c[d * 78 + 11], c[d * 78 + 23]]
+    mm, mp = np.mean(cie[-10:]), np.mean(cie[-11:-1])
+    esperado = 1 if cie[-1] > mm > mp else -1 if cie[-1] < mm < mp else 0
+    assert m.tf.tendencia["1 h"][t, a] == esperado
+    x = _diarias()
+    x = x.loc[(x.symbol == cu.ACTIVOS[a]) & (pd.to_datetime(x.fecha) < pd.Timestamp(m.fecha(t)))].set_index("fecha")
+    x.index = pd.to_datetime(x.index)
+    lunes = pd.Timestamp(m.fecha(t)) - pd.Timedelta(days=pd.Timestamp(m.fecha(t)).day_of_week)
+    desde = lunes - pd.Timedelta(weeks=20)
+    assert m.tf.maximo["semana"][t, a] == pytest.approx(max(x.loc[x.index >= desde, "high"].max(), h_[d * 78: t + 1].max()))
+
+
+def test_las_7t_solo_entran_aprobadas_y_todas_escriben_la_revision(corrida):
+    _, v, ops, memoria = corrida
+    x = ops.loc[ops.cuenta.str.endswith("-7t")]
+    assert len(x) and x.revision.map(lambda q: q["aprueba"]).all()
+    assert ops.loc[ops.cuenta.isin(cu.ESTILOS)].revision.map(lambda q: len(q["texto"]) > 20).all()
+    assert any(k.startswith(cu.REGLA_7T) for k in memoria)
+    assert "H1" in h.tabla_7t(v, ops)
+
+
+def test_analizar_un_activo_da_lo_mismo_que_las_matrices(datos, corrida):
+    from probable.temporalidades import NOMBRES, analizar
+    b, _ = datos
+    m, dd = corrida[0], _diarias()
+    for a, t in ((0, (cu.PREVIAS + 1) * 78 + 5), (3, (cu.PREVIAS + 2) * 78 + 30), (8, (cu.PREVIAS + 3) * 78 + 60)):
+        n = cu.ACTIVOS[a]
+        r = analizar(dd.loc[dd.symbol == n], m.cierres[t], 1, b.loc[b.symbol == n])
+        for q in (*NOMBRES, "hoy"):
+            assert r["plazos"][q]["maximo"] == pytest.approx(m.tf.maximo[q][t, a]), (q, n)
+            assert r["plazos"][q]["minimo"] == pytest.approx(m.tf.minimo[q][t, a]), (q, n)
+            if q != "hoy":
+                assert r["plazos"][q]["tendencia"] == m.tf.tendencia[q][t, a], (q, n)
+    solo = analizar(dd.loc[dd.symbol == "SPY"], pd.Timestamp("2024-03-15 16:05", tz="America/New_York"), -1)
+    assert list(solo["plazos"]) == ["mes", "semana", "día"] and solo["resumen"] in ("a favor", "en contra", "mixto")
+    assert solo["precio"] == dd.loc[(dd.symbol == "SPY") & (dd.fecha == datetime(2024, 3, 15).date()), "close"].item()

@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 
 from herramientas.red import reintentar
 from probable import cuentas as cu
+from probable import temporalidades
 from probable.intradia import ZONA, costo_ida_vuelta
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -33,6 +34,7 @@ ESTADO, RESUMEN = SALIDA / "estado.json", SALIDA / "resumen.json"
 INFORME = RAIZ / "coordinacion" / "Cuentas.md"
 MEMORIA = RAIZ / "calibraciones" / "cuentas_memoria.json"
 RESULTADOS = RAIZ / "investigacion" / "LAB_CM1_resultados.md"
+RESULTADOS_7T = RAIZ / "investigacion" / "LAB_CM2_resultados.md"
 LIMA = "America/Lima"
 API = "https://data.alpaca.markets"
 ESPERA = timedelta(seconds=12)  # lo que tarda en aparecer la vela
@@ -70,6 +72,22 @@ def barras(inicio: datetime, fin: datetime, feed: str, pausa: float = 0.0) -> pd
     ny = b.timestamp.dt.tz_convert(ZONA)
     m = ny.dt.hour * 60 + ny.dt.minute
     return b.loc[(m >= 570) & (m < 960), ["symbol", "timestamp", "open", "high", "low", "close", "volume"]]
+
+
+def diarias(inicio: datetime, fin: datetime) -> pd.DataFrame:
+    """Barras diarias SIP de sesiones terminadas, para el mes, la semana y el día."""
+    partes, pagina = [], None
+    while True:
+        d = reintentar(lambda pagina=pagina: _pedir("/v2/stocks/bars", {
+            "symbols": ",".join(cu.ACTIVOS), "timeframe": "1Day", "start": inicio.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ"), "feed": "sip", "adjustment": "all", "limit": 10000,
+            **({"page_token": pagina} if pagina else {})}), intentos=5)
+        partes += [pd.DataFrame(b).assign(symbol=a) for a, b in (d.get("bars") or {}).items() if b]
+        pagina = d.get("next_page_token")
+        if not pagina:
+            break
+    x = pd.concat(partes, ignore_index=True).rename(columns={"h": "high", "l": "low", "c": "close"})
+    return x.assign(fecha=pd.to_datetime(x.t, utc=True).dt.tz_convert(ZONA).dt.date)[["symbol", "fecha", "high", "low", "close"]]
 
 
 def titulares(inicio: datetime, fin: datetime, pausa: float = 0.0) -> list[dict]:
@@ -135,6 +153,18 @@ def _cargar(corte: datetime) -> tuple[pd.DataFrame, pd.DataFrame]:
     return v, s
 
 
+def _cargar_diarias(corte: datetime) -> pd.DataFrame:
+    hoy = pd.Timestamp(corte).tz_convert(ZONA).date()
+    ruta = RAIZ / "datos" / "cuentas_vivo" / f"diarias_{hoy}.parquet"
+    if ruta.exists():
+        return pd.read_parquet(ruta)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    d = diarias(corte - timedelta(days=700), corte - timedelta(minutes=20))
+    d = d.loc[d.fecha < hoy]
+    d.to_parquet(ruta, index=False)
+    return d
+
+
 def sembrar(estado: dict) -> None:
     """Lo que las razones hicieron en 2022–2024 entra una sola vez a la memoria, y lo vivo se suma encima."""
     if estado.get("sembrada") or not MEMORIA.exists():
@@ -168,18 +198,23 @@ def mirar(ahora: datetime | None = None) -> bool:
         aviso_noticias = None
     except Exception as err:  # noqa: BLE001 — sin titulares las demás cuentas siguen; se avisa en el informe
         ns, aviso_noticias = [], f"Sin titulares en esta vuelta ({type(err).__name__}): la cuenta de noticias no abre."
-    m = cu.mercado(velas, s, ns)
+    avisos = [aviso_noticias] if aviso_noticias else []
+    try:
+        dd = _cargar_diarias(ahora)
+    except Exception as err:  # noqa: BLE001 — sin barras diarias las cuentas «-7t» no entran; las demás siguen
+        dd = None
+        avisos.append(f"Sin barras diarias ({type(err).__name__}): no se pudieron revisar todas las temporalidades.")
+    m = cu.mercado(velas, s, ns, dd)
     hechas = np.flatnonzero(m.cierres <= pd.Timestamp(ahora))
     t = int(hechas[-1])
     fecha, hora, cierre = m.fecha(t), ahora.isoformat(timespec="seconds"), m.cierres[t]
     if e["ultima"] and cierre <= pd.Timestamp(e["ultima"]):
         return True
-    avisos = [aviso_noticias] if aviso_noticias else []
     fresco = np.isfinite(m.x["crudo"][t, 0]) and pd.Timestamp(ahora) - cierre < cu.VELA
     if not fresco:
         avisos.append("Datos vencidos: SPY no tiene la vela de ahora. Nadie abre nada nuevo.")
-    if not e["cuentas"]:
-        e["cuentas"] = cu.fundar(hora)
+    for n, p in cu.FUNDADORAS.items():
+        e["cuentas"].setdefault(n, cu.abrir(n, dict(p), hora))
     cu.cerrar_memoria(e["memoria"], fecha)
     # 1) Todas deciden con lo que se ve; 2) recién entonces se piden los precios a los que se ejecuta.
     planes = {}
@@ -225,6 +260,7 @@ def mirar(ahora: datetime | None = None) -> bool:
     _anotar(fecha, movs)
     recientes = [json.loads(x) for x in (SALIDA / f"movimientos_{fecha}.jsonl").read_text(encoding="utf-8").splitlines()]
     r = resumen(e, recientes, avisos, precios.get("SPY"), cierre, cu.situacion(m, t))
+    r["temporalidades"] = {a: temporalidades.ficha(m.tf, t, i) for i, a in enumerate(cu.ACTIVOS)} if m.tf else {}
     ESTADO.write_text(json.dumps(e, ensure_ascii=False, default=float), encoding="utf-8")
     RESUMEN.write_text(json.dumps(r, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     INFORME.write_text(informe(r), encoding="utf-8")
@@ -262,6 +298,14 @@ def razones(memoria: dict, minimo: int = 1) -> list[dict]:
     return sorted(out, key=lambda x: -x["espero_pb"])
 
 
+def comparar_7t(filas: list[dict]) -> dict:
+    """Las cuentas que obedecen la revisión de temporalidades contra las mismas sin ella."""
+    por = {f["cuenta"]: f for f in filas}
+    pares = [(por[n], por[f"{n}-7t"]) for n in (*cu.ESTILOS, "cerebro") if n in por and f"{n}-7t" in por]
+    return {k: {"usd": round(sum(p[j]["usd"] for p in pares), 2), "operaciones": sum(p[j]["operaciones"] for p in pares),
+                "costo_usd": round(sum(p[j]["costo_usd"] for p in pares), 2)} for j, k in enumerate(("sin_revision", "con_revision"))}
+
+
 def resumen(e: dict, movs: list[dict], avisos: list[str], spy: float | None, cierre: pd.Timestamp, sit: str) -> dict:
     filas = sorted((fila(c, spy) for c in e["cuentas"].values()), key=lambda f: -f["usd"])
     activas = [f for f in filas if f["estilo"] not in ("azar", "mantener")]
@@ -279,14 +323,15 @@ def resumen(e: dict, movs: list[dict], avisos: list[str], spy: float | None, cie
             "azar_usd": round(float(np.mean([f["usd"] for f in azar])), 2) if azar else None,
             "total_activas": {k: round(sum(f[k] for f in activas), 2) for k in ("usd", "bruto_usd", "costo_usd")},
             "veredictos_hoy": pd.Series([x["veredicto"] for x in cerradas], dtype=object).value_counts().to_dict(),
-            "razones": razones(e["memoria"]), "ultimos": movs[-15:][::-1]}
+            "comparacion_7t": comparar_7t(filas), "razones": razones(e["memoria"]), "ultimos": movs[-15:][::-1]}
 
 
 def _mov(x: dict) -> str:
     h = _lima(x["hora"])
     lado = "compra" if x.get("dir", 0) > 0 else "vende en corto"
     if x["que"] == "entra":
-        return f"- {h} · **{x['cuenta']}** {lado} {x['activo']} a {x['precio']:.2f}. Razón: {x['razon_entrada']}."
+        return (f"- {h} · **{x['cuenta']}** {lado} {x['activo']} a {x['precio']:.2f}. Razón: {x['razon_entrada']}."
+                + (f" Revisión: {x['revision']['texto']}." if x.get("revision") else ""))
     if x["que"] in ("sale", "voltea"):
         return (f"- {h} · **{x['cuenta']}** {'se da la vuelta en' if x['que'] == 'voltea' else 'sale de'} {x['activo']} a {x['precio']:.2f}: "
                 f"US$ {x['usd']:+.2f} tras costos, {x['veredicto']}. {x['razon_salida'][:1].upper() + x['razon_salida'][1:]}.")
@@ -308,6 +353,23 @@ def informe(r: dict) -> str:
         ac = "–" if f["acierto"] is None else f"{100 * f['acierto']:.0f} % de {f['operaciones']}"
         L.append(f"| {f['cuenta']} | **{f['usd']:+.2f}** | {f['bruto_usd']:+.2f} | {f['costo_usd']:.2f} | {usd(f['spy_usd'])} | {f['movimientos']} | {ac} | "
                  f"{', '.join(f['tiene']) or 'nada'} |")
+    v = r["comparacion_7t"]
+    L += ["", "## ¿Sirve revisar todas las temporalidades antes de entrar?", "",
+          (f"Las 7 cuentas «-7t» solo entran si al menos 4 de 7 temporalidades (mes, semana, día, 4 h, 1 h, 15 min, 5 min) van a favor y el precio "
+           f"no está pegado al máximo o mínimo. Van US$ {v['con_revision']['usd']:+.2f} en {v['con_revision']['operaciones']} operaciones; las mismas "
+           f"cuentas sin obedecerla, US$ {v['sin_revision']['usd']:+.2f} en {v['sin_revision']['operaciones']}.")]
+    fs = r.get("temporalidades") or {}
+    if fs:
+        flecha = {"sube": "↑", "baja": "↓", "lateral": "→", "sin datos": "–"}
+        nombres = temporalidades.NOMBRES
+        L += ["", "| activo | precio | " + " | ".join(nombres) + " | mínimo de hoy | máximo de hoy | ¿comprar? | ¿vender? |",
+              "|---|---:|" + ":-:|" * len(nombres) + "---:|---:|---|---|"]
+        for a, x in fs.items():
+            q = x["temporalidades"]
+            L.append(f"| {a} | {x['precio'] or 0:.2f} | " + " | ".join(flecha[q[n]["tendencia"]] for n in nombres)
+                     + f" | {q['hoy']['minimo'] or 0:.2f} | {q['hoy']['maximo'] or 0:.2f} | "
+                     + " | ".join("la revisión lo aprueba" if x[z]["aprueba"] else "no" for z in ("comprar", "vender")) + " |")
+        L += ["", "«La revisión lo aprueba» no es una recomendación: solo dice que las temporalidades no se contradicen."]
     L += ["", "## Lo último que hicieron", "", *[_mov(x) for x in r["ultimos"]], "", "## ¿Sus razones eran ciertas? (hoy)", ""]
     L += [f"- {v[:1].upper() + v[1:]}: {n}" for v, n in r["veredictos_hoy"].items()] or ["- Aún no se cierra ninguna operación."]
     L += ["", "## Qué razón funciona en qué situación", "",
@@ -339,9 +401,8 @@ def simular(m: cu.Mercado, dias: list[int]) -> tuple[pd.DataFrame, pd.DataFrame,
             for c in cs.values():
                 for o in cu.decidir(c, m, t, memoria):
                     a = cu.ACTIVOS.index(o["activo"])
-                    # Solo la memoria de las fundadoras aprende: el cerebro repite sus razones y contaría doble.
                     ops += cu.ejecutar(c, o, float(pr[a]), float(pr[0]), float(m.x["beta"][t, a]), hora, fecha,
-                                       None if c["estilo"] == "cerebro" else memoria)
+                                       memoria)
         cierre = dict(zip(cu.ACTIVOS, m.x["c"][filas[-1]], strict=True))
         valores.append({"fecha": fecha, **{n: cu.valorar(c, cierre) for n, c in cs.items()}})
     cu.cerrar_memoria(memoria, "9999")
@@ -373,13 +434,14 @@ def historia(carpeta: Path) -> None:
         rn.write_text(json.dumps(titulares(datetime(2024, 1, 1), datetime(2024, 12, 31, 23), 1.0)), encoding="utf-8")
     ns = json.loads(rn.read_text(encoding="utf-8"))
     print(f"titulares 2024: {len(ns):,}", flush=True)
-    m = cu.mercado(pd.read_parquet(rv), s, ns)
+    m = cu.mercado(pd.read_parquet(rv), s, ns, diarias(datetime(2019, 12, 1), datetime(2024, 12, 31, 23)))
     dias = [d for d in range(len(s)) if s.index[d].date() >= INICIO]
     v, ops, memoria = simular(m, dias)
     MEMORIA.write_text(json.dumps(memoria, ensure_ascii=False, indent=1), encoding="utf-8")
     RESULTADOS.write_text(tabla(v, ops, memoria), encoding="utf-8")
+    RESULTADOS_7T.write_text(tabla_7t(v, ops), encoding="utf-8")
     exportar(v)
-    print(RESULTADOS.read_text(encoding="utf-8"))
+    print(RESULTADOS.read_text(encoding="utf-8"), RESULTADOS_7T.read_text(encoding="utf-8"), sep="\n")
 
 
 def exportar(v: pd.DataFrame) -> None:
@@ -387,8 +449,8 @@ def exportar(v: pd.DataFrame) -> None:
     r = 1e4 * (v / v.shift(1).fillna(cu.CAPITAL) - 1)
     r["azar"] = r[[c for c in r if c.startswith("azar-")]].mean(axis=1)
     EXAMEN.mkdir(parents=True, exist_ok=True)
-    for n in (*cu.ESTILOS, "cerebro", "azar"):
-        x = r[n].loc[r.index >= "2024-01-01"] if n == "noticias" else r[n]
+    for n in (*cu.ESTILOS, "cerebro", "azar", *(f"{q}-7t" for q in (*cu.ESTILOS, "cerebro"))):
+        x = r[n].loc[r.index >= "2024-01-01"] if n.startswith("noticias") else r[n]
         (EXAMEN / f"cuentas_{n}.json").write_text(json.dumps(
             {"pieza": f"cuentas_{n}", "unidad": "pb por día sobre el capital de la cuenta", "diario": x.round(3).to_dict()},
             ensure_ascii=False, indent=0), encoding="utf-8")
@@ -433,6 +495,44 @@ def tabla(v: pd.DataFrame, ops: pd.DataFrame, memoria: dict) -> str:
         L.append(f"| {q['razon']} | {q['situacion']} | {q['sesiones']} | {q['operaciones']} | {q['neto_pb']:+.1f} | {q['neto_pb'] / sd:+.1f} | {q['espero_pb']:+.1f} |")
     costo = np.mean([costo_ida_vuelta(a) for a in cu.ACTIVOS]) * 1e4
     L += ["", f"Costo medio de ida y vuelta supuesto en los 14 activos: {costo:.1f} pb."]
+    return "\n".join(L) + "\n"
+
+
+def tabla_7t(v: pd.DataFrame, ops: pd.DataFrame) -> str:
+    """LAB-CM2. Sobre las operaciones de las 6 cuentas sin filtro: ¿a las que la revisión aprueba les va mejor?"""
+    rng = np.random.default_rng(SEMILLA)
+    x = ops.loc[ops.cuenta.isin(cu.ESTILOS) & ops.revision.map(lambda q: bool(q) and q.get("a_favor") is not None)].copy()
+    x["si"], x["n"] = x.revision.map(lambda q: q["aprueba"]), x.revision.map(lambda q: q["a_favor"])
+    x["fecha"] = x.hora.str[:10]
+    g = x.groupby(["fecha", "si"]).neto_pb.agg(["sum", "size"]).unstack(fill_value=0.0)
+    dias = sorted(set(x.fecha))
+    S = {b: g["sum"].get(b, pd.Series(0.0, g.index)).reindex(dias).to_numpy() for b in (True, False)}
+    N = {b: g["size"].get(b, pd.Series(0.0, g.index)).reindex(dias).to_numpy() for b in (True, False)}
+    T, B = len(dias), 5
+    idx = ((rng.integers(0, T, (5000, T // B + 1))[:, :, None] + np.arange(B)) % T).reshape(5000, -1)[:, :T]
+    m = {b: S[b][idx].sum(1) / np.maximum(N[b][idx].sum(1), 1) for b in (True, False)}
+    si, no = S[True].sum() / max(N[True].sum(), 1), S[False].sum() / max(N[False].sum(), 1)
+    dif = m[True] - m[False]
+    p1, p2 = float((dif - (si - no) >= si - no).mean()), float((m[True] - si >= si).mean())
+    ps = sorted([("H1", p1), ("H2", p2)], key=lambda q: q[1])
+    pasa = [ps[0][0]] if ps[0][1] <= 0.025 else []
+    pasa += [ps[1][0]] if pasa and ps[1][1] <= 0.05 else []
+    q = np.quantile(dif, [0.05, 0.95])
+    L = ["# LAB-CM2 · ¿sirve revisar todas las temporalidades antes de entrar? (2022–2024)", "",
+         "Generado por `herramientas/cuentas.py historia`. Costos incluidos.", "",
+         (f"- **H1, la revisión separa buenas de malas:** aprobadas {si:+.2f} pb por operación ({int(N[True].sum()):,}), rechazadas {no:+.2f} pb "
+          f"({int(N[False].sum()):,}). Diferencia {si - no:+.2f} pb, IC 90 % {q[0]:+.2f} a {q[1]:+.2f}, p {p1:.3f}."),
+         f"- **H2, las aprobadas ganan dinero:** {si:+.2f} pb por operación tras costos, p {p2:.3f}.", "",
+         f"**Veredicto (Holm, 2 pruebas al 5 %):** {'pasa ' + ' y '.join(pasa) if pasa else 'no pasa ninguna'}.", "",
+         "## Según cuántas temporalidades iban a favor", "", "| a favor (de 7) | operaciones | acierto | antes de costos (pb) | neto (pb) |", "|---:|---:|---:|---:|---:|"]
+    for n, z in x.groupby("n"):
+        L.append(f"| {n} | {len(z):,} | {100 * (z.neto_pb > 0).mean():.0f} % | {z.bruto_pb.mean():+.2f} | {z.neto_pb.mean():+.2f} |")
+    L += ["", "## Por estilo", "", "| estilo | aprobadas: operaciones | neto (pb) | rechazadas: operaciones | neto (pb) | US$ 1.000 sin revisión | con revisión |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for n in (*cu.ESTILOS, "cerebro"):
+        z = x.loc[x.cuenta == n]
+        a, b = z.loc[z.si].neto_pb, z.loc[~z.si].neto_pb
+        c = [f"{len(a):,}", f"{a.mean():+.2f}", f"{len(b):,}", f"{b.mean():+.2f}"] if len(a) and len(b) else ["–"] * 4
+        L.append(f"| {n} | " + " | ".join(c) + f" | {v[n].iloc[-1]:,.0f} | {v[n + '-7t'].iloc[-1]:,.0f} |")
     return "\n".join(L) + "\n"
 
 

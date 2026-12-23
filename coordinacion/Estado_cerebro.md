@@ -524,3 +524,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa velas de 5 minutos de 14 activos y titulares, con memoria de razones por situación, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM1.md`.
+
+### LAB-CM2: Revisar 7 temporalidades y sus máximos y mínimos antes de cada entrada: ¿las aprobadas van mejor que las rechazadas?
+
+Usa tendencia y extremos de 7 temporalidades (mes a 5 minutos) de 14 activos, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM2.md`.

@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
+from probable import temporalidades
 from probable.intradia import ZONA, costo_ida_vuelta
 
 ACTIVOS = ("SPY", "QQQ", "IWM", "DIA", "XLK", "SMH", "NVDA", "AAPL", "MSFT", "AMD", "TSLA", "GLD", "TLT", "FCX")
@@ -48,6 +49,9 @@ FUNDADORAS = {
     "mantener-spy": {"estilo": "mantener"},
 }
 ESTILOS = ("tendencia", "rebote", "ruptura", "giro", "fuerza", "noticias")  # los que aprenden y tienen hijas
+# LAB-CM2: las mismas cuentas, pero solo entran si la revisión de las 7 temporalidades lo aprueba. Todas la hacen y la
+# escriben antes de entrar; estas además la obedecen. Así se ve si sirve.
+FUNDADORAS |= {f"{n}-7t": {**FUNDADORAS[n], "filtro": True} for n in (*ESTILOS, "cerebro")}
 RANGOS = {"z": (0.25, 3.0), "stop": (0.5, 3.0), "rvol": (1.0, 4.0), "giro": (0.5, 3.0), "cada": (3, 24)}
 
 # Nacer y retirarse (mismas reglas para todas las hijas; las fundadoras no se retiran: son la vara de medir).
@@ -61,6 +65,7 @@ RETIRO_OPS = 20
 # de la duda es (30/4)² ≈ 60 sesiones. Se parte de que toda razón pierde el costo.
 DUDA, PREVIA_PB = 60.0, -4.0
 EXPLORA_DESDE = -8.0
+REGLA_7T = "todas las operaciones"  # en la memoria: cómo les va según lo que dijo la revisión de temporalidades
 
 
 # ---------------------------------------------------------------- lo que se ve
@@ -74,6 +79,7 @@ class Mercado:
     faltan: np.ndarray  # velas que quedan para el cierre de la sesión
     x: dict[str, np.ndarray]
     noticias: dict[tuple[int, int], dict] = field(default_factory=dict)
+    tf: temporalidades.Temporalidades | None = None
 
     def fecha(self, t: int) -> str:
         return str(self.cierres[t].tz_convert(ZONA).date())
@@ -83,8 +89,10 @@ def _ema(c: np.ndarray, n: int) -> np.ndarray:
     return pd.DataFrame(c).ewm(span=n, adjust=False, ignore_na=True).mean().to_numpy()
 
 
-def mercado(barras: pd.DataFrame, sesiones: pd.DataFrame, noticias: list[dict] | None = None) -> Mercado:
-    """barras: symbol, timestamp (inicio, UTC), open, high, low, close, volume. sesiones: market_open, market_close."""
+def mercado(barras: pd.DataFrame, sesiones: pd.DataFrame, noticias: list[dict] | None = None,
+            diarias: pd.DataFrame | None = None) -> Mercado:
+    """barras: symbol, timestamp (inicio, UTC), open, high, low, close, volume. sesiones: market_open, market_close.
+    diarias (para revisar las temporalidades largas): symbol, fecha, high, low, close."""
     ini, dia, k, faltan = [], [], [], []
     for d, (a, c) in enumerate(zip(sesiones.market_open, sesiones.market_close, strict=True)):
         n = int((c - a) / VELA)
@@ -146,6 +154,8 @@ def mercado(barras: pd.DataFrame, sesiones: pd.DataFrame, noticias: list[dict] |
     x["puesto"] = np.argsort(np.argsort(-z, axis=1, kind="stable"), axis=1)
     m = Mercado(rejilla + VELA, dia, k, faltan, x)
     m.noticias = _noticias(m, noticias or [])
+    if diarias is not None:
+        m.tf = temporalidades.calcular(m.cierres, dia, k, faltan, h, lo, c, diarias, ACTIVOS)
     return m
 
 
@@ -373,9 +383,10 @@ def decidir(c: dict, m: Mercado, t: int, memoria: dict) -> list[dict]:
             else:
                 d, porque, _ = REGLAS[estilo](m, t, a, pos, p)
         if d != pos["dir"]:
-            if d and faltan < SIN_ENTRAR:
-                d = 0
-            ordenes.append({"activo": nombre, "dir": d, "razon": porque, "estilo": estilo, "sit": sit, "k": k})
+            rev = temporalidades.revisar(m.tf, t, a, d) if d else None
+            if d and (faltan < SIN_ENTRAR or (c.get("filtro") and not rev["aprueba"])):
+                d, rev = 0, None
+            ordenes.append({"activo": nombre, "dir": d, "razon": porque, "estilo": estilo, "sit": sit, "k": k, "revision": rev})
     if k < DESDE or faltan < SIN_ENTRAR:
         return ordenes
     libres = PUESTOS - len(c["pos"]) + sum(q["dir"] == 0 for q in ordenes)
@@ -393,7 +404,8 @@ def decidir(c: dict, m: Mercado, t: int, memoria: dict) -> list[dict]:
             votos = [(c["estilo"], REGLAS[c["estilo"]](m, t, a, None, c))]
         for estilo, (d, porque, fuerza) in votos:
             q = c["pausa"].get(f"{nombre}{d}")
-            if d and not (q and q[2] == m.fecha(t) and k < q[1]):
+            if d and not (q and q[2] == m.fecha(t) and k < q[1]) and not (
+                    c.get("filtro") and not temporalidades.revisar(m.tf, t, a, d)["aprueba"]):
                 candidatas.append((fuerza, a, d, porque, estilo))
     if c["estilo"] != "cerebro":
         elegidas = [(q, False, None) for q in sorted(candidatas, key=lambda q: (-q[0], q[1]))[:libres]]
@@ -410,7 +422,8 @@ def decidir(c: dict, m: Mercado, t: int, memoria: dict) -> list[dict]:
                 usados.add(q[1])
                 explora = explora or e <= 0
     for (_, a, d, porque, estilo), prueba, e in elegidas:
-        o = {"activo": ACTIVOS[a], "dir": d, "razon": porque, "estilo": estilo, "sit": sit, "k": k, "explora": prueba}
+        o = {"activo": ACTIVOS[a], "dir": d, "razon": porque, "estilo": estilo, "sit": sit, "k": k, "explora": prueba,
+             "revision": temporalidades.revisar(m.tf, t, a, d)}
         if e is not None:
             o["esperado_pb"] = round(e, 1)
         if estilo == "ruptura":
@@ -449,8 +462,12 @@ def ejecutar(c: dict, o: dict, precio: float, spy: float, beta: float, hora: str
         movs.append({"hora": hora, "cuenta": c["id"], "que": "voltea" if o["dir"] else "sale", "activo": a, "precio": round(precio, 4),
                      "entro": pos["hora"], "dir": pos["dir"], "precio_entrada": round(pos["precio"], 4), "razon_entrada": pos["razon"],
                      "razon_salida": o["razon"], "situacion": pos.get("sit"), "estilo": pos["estilo"], "bruto_pb": round(bruto_pb, 2),
-                     "neto_pb": round(neto_pb, 2), "propio_pb": round(propio, 2), "usd": round(bruto - costo - pos["costo"], 3), "veredicto": v})
-        if memoria is not None and pos["estilo"] in ESTILOS:
+                     "neto_pb": round(neto_pb, 2), "propio_pb": round(propio, 2), "usd": round(bruto - costo - pos["costo"], 3), "veredicto": v, "revision": pos.get("revision")})
+        # Enseñan las cuentas sin filtro: el cerebro y las «-7t» repiten las mismas razones y contarían doble.
+        if memoria is not None and pos["estilo"] in ESTILOS and c["estilo"] != "cerebro" and not c.get("filtro"):
+            rev = pos.get("revision") or {}
+            if rev.get("a_favor") is not None:
+                recordar(memoria, REGLA_7T, "la revisión aprueba" if rev["aprueba"] else "la revisión rechaza", fecha, neto_pb, v.startswith("acertó por") or v == "acertó el mercado")
             recordar(memoria, nombre_razon(pos["estilo"], pos["dir"]), pos["sit"], fecha, neto_pb, v in ("acertó por su razón", "acertó el mercado"))
         del c["pos"][a]
     if o["dir"]:
@@ -462,9 +479,9 @@ def ejecutar(c: dict, o: dict, precio: float, spy: float, beta: float, hora: str
         c["movs"] += 1
         c["pos"][a] = {"dir": o["dir"], "acciones": acciones, "precio": precio, "ultimo": precio, "mejor": precio, "spy": spy,
                        "beta": beta if np.isfinite(beta) else 1.0, "costo": costo, "hora": hora, "razon": o["razon"], "estilo": o["estilo"],
-                       "fecha": fecha, "sit": o.get("sit"), "k": o.get("k", 0), "nivel": o.get("nivel"), "explora": o.get("explora", False)}
+                       "fecha": fecha, "sit": o.get("sit"), "k": o.get("k", 0), "nivel": o.get("nivel"), "explora": o.get("explora", False), "revision": o.get("revision")}
         movs.append({"hora": hora, "cuenta": c["id"], "que": "entra", "activo": a, "dir": o["dir"], "precio": round(precio, 4), "usd_puestos": round(monto, 2),
-                     "razon_entrada": o["razon"], "estilo": o["estilo"], "situacion": o.get("sit"),
+                     "razon_entrada": o["razon"], "estilo": o["estilo"], "situacion": o.get("sit"), "revision": o.get("revision"),
                      **({"esperado_pb": o["esperado_pb"], "explora": o["explora"]} if "esperado_pb" in o else {})})
     return movs
 
@@ -514,11 +531,11 @@ def nacer(cuentas: dict[str, dict], hora: str, numero: int) -> tuple[dict, dict]
         ancho = 0.6
     else:
         ancho = 0.25
-    p = {"estilo": madre["estilo"]}
+    p = {"estilo": madre["estilo"], **({"filtro": True} if madre.get("filtro") else {})}
     for q, (lo, hi) in RANGOS.items():
         if q in madre:
             v = min(hi, max(lo, madre[q] * math.exp(rng.gauss(0, ancho))))
             p[q] = round(v) if q == "cada" else round(v, 2)
-    nombre = f"{madre['estilo']}-{numero}"
-    ajustes = ", ".join(f"{q} {v}" for q, v in p.items() if q != "estilo")
+    nombre = f"{madre['estilo']}-{numero}{'-7t' if madre.get('filtro') else ''}"
+    ajustes = ", ".join(f"{q} {v}" for q, v in p.items() if q not in ("estilo", "filtro"))
     return abrir(nombre, p, hora, madre["id"]), {"hora": hora, "cuenta": nombre, "que": "nace", "razon": f"hija de {madre['id']} ({ajustes})"}
