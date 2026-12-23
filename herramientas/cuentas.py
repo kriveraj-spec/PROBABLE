@@ -39,6 +39,7 @@ ESPERA = timedelta(seconds=12)  # lo que tarda en aparecer la vela
 VIEJO = timedelta(minutes=2)  # un precio más viejo que esto no sirve para ejecutar
 INICIO, FIN = date(2022, 1, 1), date(2024, 12, 31)
 SEMILLA = 231226
+EXAMEN = RAIZ / "calibraciones" / "examen"  # neto diario agregado de cada cuenta para el examen de todo el cerebro
 
 
 # ---------------------------------------------------------------- datos
@@ -142,6 +143,7 @@ def sembrar(estado: dict) -> None:
         x = estado["memoria"].setdefault(clave, cu._celda())
         for n in ("dias", "suma", "suma2", "ops", "ganadas", "por_su_razon"):
             x[n] += q[n]
+        x["de_historia"] = q["dias"]
     estado["sembrada"] = True
 
 
@@ -253,7 +255,8 @@ def razones(memoria: dict, minimo: int = 1) -> list[dict]:
         suma = q["suma"] + (q["hoy"]["suma"] / q["hoy"]["n"] if q["hoy"] else 0)
         if dias >= minimo:
             razon, _, sit = clave.partition(" | ")
-            out.append({"razon": razon, "situacion": sit or "todas", "sesiones": dias, "operaciones": q["ops"], "acierto": q["ganadas"] / q["ops"],
+            out.append({"razon": razon, "situacion": sit or "todas", "sesiones": dias, "sesiones_vivo": dias - q.get("de_historia", 0),
+                        "operaciones": q["ops"], "acierto": q["ganadas"] / q["ops"],
                         "acierto_por_su_razon": q["por_su_razon"] / q["ops"], "neto_pb": suma / dias,
                         "espero_pb": cu.esperado(memoria, razon, sit) if sit else cu.esperado(memoria, razon, "")})
     return sorted(out, key=lambda x: -x["espero_pb"])
@@ -310,10 +313,10 @@ def informe(r: dict) -> str:
     L += ["", "## Qué razón funciona en qué situación", "",
           ("Memoria que usa la cuenta `cerebro`. Una sesión entera vale como una sola observación. «Espera» ya está encogido por la duda: con "
            "pocas sesiones se queda cerca de −4 pb, lo que cuesta operar (1 pb = 0,01 %)."), "",
-          "| razón | situación | sesiones | operaciones | acierto | neto por operación (pb) | espera (pb) |", "|---|---|---:|---:|---:|---:|---:|"]
+          "| razón | situación | sesiones (en vivo) | operaciones | acierto | neto por operación (pb) | espera (pb) |", "|---|---|---:|---:|---:|---:|---:|"]
     qs = r["razones"]
     for q in qs[:12] + [x for x in qs[-6:] if x not in qs[:12]]:
-        L.append(f"| {q['razon']} | {q['situacion']} | {q['sesiones']} | {q['operaciones']} | {100 * q['acierto']:.0f} % | {q['neto_pb']:+.1f} | {q['espero_pb']:+.1f} |")
+        L.append(f"| {q['razon']} | {q['situacion']} | {q['sesiones']} ({q['sesiones_vivo']}) | {q['operaciones']} | {100 * q['acierto']:.0f} % | {q['neto_pb']:+.1f} | {q['espero_pb']:+.1f} |")
     L += ["", "## Cuándo creerle a una cuenta (fijado antes de empezar)", "",
           ("Al menos 20 sesiones y 100 operaciones, ganancia por sesión mayor que cero después de corregir por todas las cuentas que han nacido, "
            f"y más que SPY y que las monedas. Van {r['sesiones']} sesiones.")]
@@ -375,7 +378,20 @@ def historia(carpeta: Path) -> None:
     v, ops, memoria = simular(m, dias)
     MEMORIA.write_text(json.dumps(memoria, ensure_ascii=False, indent=1), encoding="utf-8")
     RESULTADOS.write_text(tabla(v, ops, memoria), encoding="utf-8")
+    exportar(v)
     print(RESULTADOS.read_text(encoding="utf-8"))
+
+
+def exportar(v: pd.DataFrame) -> None:
+    """Neto diario de 2022–2024 por cuenta (sin precios). `noticias` solo existe en 2024."""
+    r = 1e4 * (v / v.shift(1).fillna(cu.CAPITAL) - 1)
+    r["azar"] = r[[c for c in r if c.startswith("azar-")]].mean(axis=1)
+    EXAMEN.mkdir(parents=True, exist_ok=True)
+    for n in (*cu.ESTILOS, "cerebro", "azar"):
+        x = r[n].loc[r.index >= "2024-01-01"] if n == "noticias" else r[n]
+        (EXAMEN / f"cuentas_{n}.json").write_text(json.dumps(
+            {"pieza": f"cuentas_{n}", "unidad": "pb por día sobre el capital de la cuenta", "diario": x.round(3).to_dict()},
+            ensure_ascii=False, indent=0), encoding="utf-8")
 
 
 def tabla(v: pd.DataFrame, ops: pd.DataFrame, memoria: dict) -> str:

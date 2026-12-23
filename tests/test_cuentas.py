@@ -174,3 +174,29 @@ def test_proxima_no_decide_hacia_atras():
     assert h.proxima(datetime(2026, 12, 25, 18, 0, tzinfo=UTC), None) is None
     # 24-dic cierra a la 1 p. m.
     assert h.proxima(datetime(2026, 12, 24, 18, 10, tzinfo=UTC), None) is None
+
+
+def test_la_historia_se_siembra_una_vez_y_se_distingue_de_lo_vivo(tmp_path, monkeypatch):
+    mem: dict = {}
+    for f in ("2024-01-02", "2024-01-03"):
+        cu.recordar(mem, "r", "s", f, 10.0, True)
+    cu.cerrar_memoria(mem, "2024-01-04")
+    ruta = tmp_path / "m.json"
+    ruta.write_text(h.json.dumps(mem), encoding="utf-8")
+    monkeypatch.setattr(h, "MEMORIA", ruta)
+    e = {"memoria": {}, "sembrada": False}
+    cu.recordar(e["memoria"], "r", "s", "2026-12-23", -5.0, False)
+    h.sembrar(e)
+    h.sembrar(e)
+    q = next(x for x in h.razones(e["memoria"]) if x["situacion"] == "todas")
+    assert (q["sesiones"], q["sesiones_vivo"], q["operaciones"]) == (3, 1, 3)
+
+
+def test_exporta_el_neto_diario(corrida, tmp_path, monkeypatch):
+    _, v, _, _ = corrida
+    monkeypatch.setattr(h, "EXAMEN", tmp_path)
+    h.exportar(v)
+    d = h.json.loads((tmp_path / "cuentas_giro.json").read_text(encoding="utf-8"))["diario"]
+    assert list(d) == list(v.index)
+    assert cu.CAPITAL * np.prod([1 + x / 1e4 for x in d.values()]) == pytest.approx(v.giro.iloc[-1], abs=0.01)
+    assert len(list(tmp_path.iterdir())) == 8
