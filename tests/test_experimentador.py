@@ -118,7 +118,7 @@ def test_sigue_pistas_antes_que_terreno_nuevo():
     cands = ex.gramatica(["SPY", "TLT"])
     elegidos = ex.elegir(cands, est, 20, np.random.default_rng(0))
     seg = [e for e, _, por in elegidos if por.startswith("sigo la pista")]
-    assert len(seg) == 5 and all(e in ex.vecinos_de(base) for e in seg)
+    assert len(seg) == int(ex.SEGUIMIENTO * 20) and all(e in ex.vecinos_de(base) for e in seg)
     assert len(elegidos) == 20 and len({e.id for e, _, _ in elegidos}) == 20
 
 
@@ -160,3 +160,41 @@ def test_amplitud_ignora_activos_sin_datos():
     m.cierres["VACIO"] = np.nan
     a = ex.amplitud(m, np.arange(100, 1500, 21), 1, ex.DISENO, np.random.default_rng(0))
     assert a["activos"] == 4
+
+
+def test_robustez_anio_por_anio_sin_2025():
+    ses = [d.date() for d in pd.bdate_range("2015-01-02", "2025-06-30")]
+    rng = np.random.default_rng(2)
+    r = pd.DataFrame(rng.normal(0.0002, 0.01, (len(ses), 2)), index=ses, columns=["SPY", "TLT"])
+    m = ex.Mercado((1 + r).cumprod() * 100, {"SPY": 1e-4, "TLT": 1e-4})
+    e = ex.Espec("inicio_mes", "SPY", 0, 1, "largo")
+    libro = [{"id": e.id, "espec": {"evento": "inicio_mes", "activo": "SPY", "desfase": 0, "dias": 1, "modo": "largo"},
+              "descripcion": e.describir(), "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+              "diseno": {"n": 72, "p": 0.005, "media_pb": 10.0, "acierto": 0.6, "acierto_base": 0.5},
+              "verificacion": {"n": 36, "p": 0.03, "media_pb": 9.0, "acierto": 0.6, "acierto_base": 0.5,
+                               "nivel_lord": 0.001, "prueba": 1}}]
+    est = ex.estado_vacio()
+    rob = ex.robustez(m, est, libro)
+    anios = rob[e.id]["anios"]
+    assert sorted(anios) == [str(y) for y in range(2016, 2025)] and all(v["n"] == 12 for v in anios.values())
+    assert "Año por año" in ex.informe(libro, est, [], datetime(2026, 12, 23, tzinfo=UTC))
+
+
+def test_aprende_de_lo_que_se_cae_al_verificar_y_agrupa_temas():
+    est = ex.estado_vacio()
+    libro = []
+    for a in ("SPY", "DIA", "IWM"):
+        e = ex.Espec("empleo", a, 0, 1, "vs_TLT", "tend_arriba")
+        libro.append({"id": e.id, "espec": {**e.__dict__}, "descripcion": e.describir(), "verificacion": {"p": 0.01},
+                      "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"})
+    e = ex.Espec("opex", "QQQ", 1, 2, "corto")
+    libro.append({"id": e.id, "espec": {**e.__dict__}, "descripcion": e.describir(), "verificacion": {"p": 0.6},
+                  "veredicto": "pasó el diseño, no la verificación"})
+    ex.reconstruir_aprendizaje(est, libro)
+    assert est["temas"]["empleo|0|1|vs_TLT|tend_arriba"] == ["SPY", "DIA", "IWM"]
+    assert est["verif"]["evento:empleo"] == {"ok": 3, "no": 0} and est["verif"]["evento:opex"] == {"ok": 0, "no": 1}
+    # con el tema completo, la mente deja de replicarlo: el mismo tema en QQQ no entra entre lo elegido
+    cands = [ex.Espec("empleo", "QQQ", 0, 1, "vs_TLT", "tend_arriba"), ex.Espec("empleo", "QQQ", 0, 2, "vs_TLT", "tend_arriba")]
+    elegidos = ex.elegir(cands, est, 1, np.random.default_rng(0))
+    assert [c for c, _, _ in elegidos] == [cands[1]]
+    assert "## Temas" in ex.informe([], est, [], datetime(2026, 12, 23, tzinfo=UTC))

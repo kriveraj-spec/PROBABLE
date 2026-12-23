@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 36 hipótesis (9756 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 37 hipótesis (9757 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -518,6 +518,54 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
+
+### LAB-OJ1: Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)
+
+Usa velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante, con frecuencia intradía (hasta el cierre).
+En diseño la superó: p = 0.00025 (umbral 0.05), exceso medio +0.160 %, 1 variante(s). No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_OJ1_resultados.md`.
+
+### LAB-EX1: Examen final del cerebro entero (consejo con pesos que aprenden + defensa de tendencia) contra solo SPY, contra la moneda y sin cada pieza, en miles de caminos
+
+Usa Barras SIP 2016–2024 por bloques de meses; 9 escenarios × 3 supuestos de ventaja; retrospectivo, 2025+ sellado, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX1.md`.
+
+### LAB-EX2: Revisar día, semana y mes (tendencia y máximos/mínimos) antes de cada señal del consejo y frenarla si van en contra o si está pegada al extremo
+
+Usa Barras diarias SIP 2016–2024; dos frenos, contra frenar la misma cantidad al azar; p < 0,025 y mejora en los dos tramos, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX2.md`.
+
+### LAB-EX3: La defensa de tendencia (medio SPY si la media 50 está bajo la 200) gana a tener siempre la misma proporción media
+
+Usa Mercado total de EE. UU. diario 1926–2015 (Kenneth French); bootstrap por bloques, p < 0,05 y positiva en 2 de 3 épocas, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX3.md`.
+
+### LAB-EX4: Qué múltiplo de los tamaños del consejo se puede usar sin que duela si las ventajas son cero o van al revés
+
+Usa Caminos de LAB-EX1; multiplicadores 1, 2, 3, 4 y 6; reglas de tope fijadas antes; no aporta evidencia de ventaja, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX4.md`.
+
+### LAB-81: Compras en bolsa de directivos y consejeros (formulario 4 de la SEC): ¿la acción le gana a SPY y a otras acciones con compras en las 1–4 semanas siguientes?
+
+Usa Conjuntos trimestrales de la SEC 2016–2024 (dato que no sale del precio) y barras diarias SIP; plazo 5 o 21 sesiones elegido en 2016–21, 2022–24 juzga, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB81.md`.
+
+### LAB-82: Cómo salió cada subasta del Tesoro (cobertura y parte de operadores primarios): contra el bono si salió floja, a favor si salió fuerte, desde las 13:15 hasta el cierre del mismo día o del siguiente
+
+Usa API fiscaldata del Tesoro 2015–2024 (dato fuera del precio) y velas de 15 min SIP de TLT e IEF; 2016–21 elige la salida, 2022–24 juzga, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB82.md`.
+
+### LAB-83: Picos de visitas a Wikipedia (el triple de lo normal) por empresa del S&P 500: ¿la acción le gana o pierde frente a otras del índice en las 1–4 semanas siguientes?
+
+Usa API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras diarias SIP; plazo y dirección elegidos en 2016–21, 2022–24 juzga, con frecuencia eventos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB83.md`.
 
 ### LAB-85: Seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull) en 15 min y diario con las reglas de una guía de robots: stop obligatorio y riesgo de 0,5 % por operación, contra la misma señal sin ellas y contra «siempre comprado»
 

@@ -1,0 +1,32 @@
+{
+ "id": "empleo",
+ "nombre": "acciones contra bonos el día del informe de empleo, con el mercado al alza",
+ "grupo": "empleo",
+ "papel": "direccion",
+ "lab": "LAB-E1",
+ "paso": true,
+ "evidencia": {
+  "media_pb": 19.5,
+  "error_pb": 6.2,
+  "n": 174,
+  "tramo": "1994–2015",
+  "nota": "regla 2 (tendencia un día antes); el error sale de la prueba con regla 1 (+21,3 pb, p 0,0003)"
+ },
+ "dudas": [
+  "medido con índices y curva del Tesoro, no con ETF que se puedan comprar",
+  "en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246)"
+ ],
+ "regla": {
+  "evento": "empleo",
+  "entra": -1,
+  "sale": 0,
+  "patas": {
+   "SPY": 1,
+   "TLT": -1
+  },
+  "filtro": {
+   "activo": "SPY",
+   "tipo": "sobre_media50"
+  }
+ }
+}
