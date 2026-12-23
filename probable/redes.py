@@ -452,7 +452,7 @@ def tanda(estado: dict, ideas: list[dict], pegados: list[dict], cuando: str, cla
     nuevas: list[dict] = []
     if not gem:
         notas.append("Falta la clave GEMINI_API_KEY: no se vieron videos ni se extrajeron reglas")
-        por_leer = [p for p in pubs if p.id not in vistos and not p.id.startswith("yt:") and interes(p, ideas) >= 2.0]
+        por_leer = [p for p in pubs if p.id not in vistos and not p.id.startswith("yt:") and interes(p, ideas) >= 1.9]
         estado["por_leer"] = [{"autor": p.autor, "titulo": p.titulo, "enlace": p.enlace}
                               for p in sorted(por_leer, key=lambda p: -interes(p, ideas))[:10]]
         return nuevas, notas
