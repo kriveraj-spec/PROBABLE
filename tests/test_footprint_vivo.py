@@ -25,6 +25,11 @@ def aislado(tmp_path, monkeypatch):
     monkeypatch.setattr(op, "binance_vivo", lambda s, a, b: operaciones(a, 8))
     pedidos = []
 
+    def dibujar(h, titulo, subtitulo, ruta, *resto):
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.touch()
+    monkeypatch.setattr("herramientas.dibujo_footprint.dibujar", dibujar)  # el dibujo real se prueba en convertir
+
     def acciones(s, a, b, feed="sip"):
         pedidos.append((s, a, b))
         return operaciones(a, (b - a).total_seconds() / 3600, 3000)
@@ -127,3 +132,6 @@ def test_no_pide_nada_a_alpaca_mientras_la_cuenta_paper_opera_al_cierre(aislado)
     assert "SPY" in f.mirar(fin)["miradas"] and not pedidos
     f.mirar(fin + timedelta(minutes=46))
     assert pedidos
+    pedidos.clear()
+    noche = f.mirar(fin + timedelta(hours=5))
+    assert not pedidos and noche["miradas"]["SPY"]["cierre_vela"].startswith("2026-12-23T21:00")

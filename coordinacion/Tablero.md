@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · Gráficos footprint (PR aparte, espera la revisión de Rivera)
+
+- **Pedido de Rivera:** que PROBABLE sepa hacer, convertir y analizar gráficos footprint (cuánto se compró y cuánto se vendió con apuro en cada precio).
+- **Datos gratis comprobados:** cripto completa y con el lado exacto (Binance). Acciones completas con 15 min de retraso (SIP) y lado estimado; en tiempo real solo IEX, 2,4 % del volumen de SPY en la muestra. El footprint de acciones, por tanto, llega tarde.
+- **Medido** ([LAB-FP1](../investigacion/LAB_FP1_resultados.md), todas las operaciones de BTC y ETH, juzgado en 2022–24): no anticipa la dirección a 15 min ni a 1 hora y no paga costes. Mejora 0,4 % la estimación de cuánto se moverá la próxima hora.
+- **Hecho:** `probable/footprint.py` (construir y leer), `herramientas/footprint.py` (`mirar`, `dibujar`, `convertir`, `contar`) y `footprint_vivo.yml`. Deja `coordinacion/Footprint.md` y `salidas/footprint_resumen.json` en la rama `footprint`, y la pieza `calibraciones/piezas/footprint.json` para el cerebro único (no vota). No manda órdenes, no toca `paper.yml` ni `estado-paper`, y no pide nada a Alpaca en los últimos 35 min de la sesión.
+- **Pendiente:** al fusionar se despierta solo. Falta medirlo en acciones: con las lecturas que se guardan en vivo, o bajando historia de SPY cuando la clave de Alpaca esté libre (unas tres horas para 150 sesiones).
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).

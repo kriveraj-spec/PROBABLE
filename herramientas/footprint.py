@@ -105,7 +105,8 @@ def cripto(simbolo: str, ahora: datetime) -> tuple[pd.DataFrame, datetime, int]:
 def accion(simbolo: str, ahora: datetime) -> tuple[pd.DataFrame, datetime, int] | None:
     """La sesión de hoy hasta la última vela que el SIP gratuito ya deja ver."""
     s = sesion(pd.Timestamp(ahora).tz_convert(ZONA).date())
-    if s is None:
+    # Pasada una hora del cierre ya no hay nada nuevo que pedir: queda lo que se vio en la sesión.
+    if s is None or ahora > s[1] + timedelta(hours=1):
         return None
     fin = min(_piso15(ahora - RETRASO), s[1])
     if s[1] - RESERVADO <= ahora < s[1] + timedelta(minutes=5):
@@ -214,11 +215,14 @@ def veredicto() -> str:
 def mirar(ahora: datetime) -> dict:
     from herramientas.dibujo_footprint import dibujar, recortar
     notas = json.loads(NOTAS.read_text(encoding="utf-8")) if NOTAS.exists() else {}
+    antes = json.loads(RESUMEN.read_text(encoding="utf-8"))["miradas"] if RESUMEN.exists() else {}
     r = {"version": "footprint-v1", "generado": ahora.isoformat(), "vota": False, "veredicto": veredicto(), "miradas": {}, "avisos": []}
     for a in [*CRIPTO, *ACCIONES]:
         try:
             x = cripto(a, ahora) if a in CRIPTO else accion(a, ahora)
             if x is None:
+                if a in antes:
+                    r["miradas"][a] = antes[a]  # la bolsa no da velas nuevas: vale lo último, con su hora
                 continue
             print(f"{a}: {len(x[0]):,} operaciones, {datetime.now(UTC):%H:%M:%S} UTC", flush=True)
             h = armar(*x)
@@ -254,7 +258,7 @@ def informe(r: dict) -> str:
          f"Mirada de las {pd.Timestamp(r['generado']).tz_convert(LIMA):%H:%M} de Lima del {pd.Timestamp(r['generado']).tz_convert(LIMA):%d-%m-%Y}. Es simulación y no manda órdenes.", "",
          f"**¿Sirve para anticipar?** {r['veredicto']}", "", r["marcador_frase"], ""]
     for a, m in r["miradas"].items():
-        L += [f"## {m['nombre']}", "", (f"Vela cerrada a las {pd.Timestamp(m['cierre_vela']).tz_convert(LIMA):%H:%M} de Lima, precio {_precio(a)(m['precio'])}. "
+        L += [f"## {m['nombre']}", "", (f"Vela cerrada a las {pd.Timestamp(m['cierre_vela']).tz_convert(LIMA):%H:%M} de Lima del {pd.Timestamp(m['cierre_vela']).tz_convert(LIMA):%d-%m}, precio {_precio(a)(m['precio'])}. "
               f"{'Datos al momento, solo de Binance.' if a in CRIPTO else 'Datos completos con 16 minutos de retraso; el lado es estimado.'}"), ""]
         L += [f"- {f}" for f in m["frases"]]
         L += [f"- En todo lo que veo, el precio con más volumen es {_precio(a)(m['punto_control'])} y el 70 % del volumen está entre {_precio(a)(m['valor'][0])} y {_precio(a)(m['valor'][1])}.", ""]
@@ -274,7 +278,7 @@ def a_pedido(activo: str, fecha: date | None, velas: int, minutos: int, ahora: d
     if fecha is None:
         x = cripto(activo, ahora) if es_cripto else accion(activo, ahora)
         if x is None:
-            raise SystemExit("La bolsa todavía no tiene velas hoy; usa --fecha.")
+            raise SystemExit("La bolsa no da velas nuevas ahora; usa --fecha AAAA-MM-DD.")
         d, ini, n = x
         fin = ini + n * VELA
     elif es_cripto:
