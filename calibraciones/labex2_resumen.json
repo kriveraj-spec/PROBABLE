@@ -1,0 +1,105 @@
+{
+ "caminos": 10000,
+ "frenos": {
+  "A · tendencia en contra": {
+   "frenadas": 67,
+   "de": 253,
+   "mejora_pb": -670.4130833905851,
+   "azar_pb": -388.46201057863135,
+   "p": 0.9848015198480152,
+   "tramos": {
+    "2016–21": -348.8324205433227,
+    "2022–24": -321.5806628472625
+   },
+   "pasa": false,
+   "piezas": {
+    "rebalanceo_pares": {
+     "frenadas": 55,
+     "de": 107,
+     "neto_frenadas_pb": 85.73724545895021,
+     "neto_resto_pb": 25.122881903931923
+    },
+    "fed": {
+     "frenadas": 9,
+     "de": 71,
+     "neto_frenadas_pb": 73.79062399822804,
+     "neto_resto_pb": 6.808527903422191
+    },
+    "empleo": {
+     "frenadas": 3,
+     "de": 75,
+     "neto_frenadas_pb": -95.65396617996771,
+     "neto_resto_pb": 48.85231071912003
+    }
+   }
+  },
+  "B · pegado al extremo": {
+   "frenadas": 29,
+   "de": 253,
+   "mejora_pb": 86.0278216654554,
+   "azar_pb": -102.6395779194238,
+   "p": 0.0038996100389961006,
+   "tramos": {
+    "2016–21": 52.448089665657676,
+    "2022–24": 33.57973199979773
+   },
+   "pasa": true,
+   "piezas": {
+    "rebalanceo_pares": {
+     "frenadas": 0,
+     "de": 107,
+     "neto_frenadas_pb": null,
+     "neto_resto_pb": 56.27979774996938
+    },
+    "fed": {
+     "frenadas": 27,
+     "de": 71,
+     "neto_frenadas_pb": -14.853111515301805,
+     "neto_resto_pb": 33.80178083884948
+    },
+    "empleo": {
+     "frenadas": 2,
+     "de": 75,
+     "neto_frenadas_pb": 69.85263590765585,
+     "neto_resto_pb": 42.33834522495106
+    }
+   }
+  }
+ },
+ "examen": {
+  "general": {
+   "cerebro": {
+    "dif_media_us": 0.0,
+    "caida_mediana_%": 16.808918931291384,
+    "acierto_%": 54.87885383529863
+   },
+   "A · tendencia en contra": {
+    "dif_media_us": -210.563433177158,
+    "caida_mediana_%": 17.384715962690745,
+    "acierto_%": 52.45785850239004
+   },
+   "B · pegado al extremo": {
+    "dif_media_us": 35.593322517353954,
+    "caida_mediana_%": 16.81000319911592,
+    "acierto_%": 57.006828957801794
+   }
+  },
+  "costos dobles": {
+   "cerebro": {
+    "dif_media_us": 0.0,
+    "caida_mediana_%": 16.89287374287771,
+    "acierto_%": 53.67326473141604
+   },
+   "A · tendencia en contra": {
+    "dif_media_us": -177.88660344591335,
+    "caida_mediana_%": 17.41599211689856,
+    "acierto_%": 51.91251714954402
+   },
+   "B · pegado al extremo": {
+    "dif_media_us": 44.66391659660076,
+    "caida_mediana_%": 16.88920825974971,
+    "acierto_%": 55.63805418886133
+   }
+  }
+ }
+}
