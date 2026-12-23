@@ -44,6 +44,11 @@ def precios(b: pd.DataFrame, s: pd.DataFrame) -> dict[str, pd.DataFrame]:
         dia = pd.Series(momento.index, index=momento.to_numpy())
         x = b.assign(fecha=t.map(dia)).dropna(subset=["fecha"])
         out[n] = x.pivot_table(index="fecha", columns="symbol", values=col, aggfunc="first").reindex(index=s.index, columns=["SPY", *ACCIONES])
+    # Si falta la vela de la salida, se vende al último precio visto antes: la compra ya estaba hecha.
+    i = np.clip(np.searchsorted(ab.to_numpy(), t.to_numpy(), side="right") - 1, 0, len(s) - 1)
+    antes = (t.to_numpy() >= ab.to_numpy()[i]) & (t.to_numpy() < (ci - M).to_numpy()[i])
+    ultimo = b.assign(fecha=s.index[i])[antes].sort_values("t").pivot_table(index="fecha", columns="symbol", values="c", aggfunc="last")
+    out["sale"] = out["sale"].fillna(ultimo.reindex_like(out["sale"]))
     return out
 
 
@@ -60,10 +65,11 @@ def medir(p: dict[str, pd.DataFrame], costo: float = COSTO_PB, entra: str = "ent
     luego = 1e4 * (p["sale"] / p[entra] - 1)
     filas = []
     for f in z.index:
-        q = z.loc[f].where(luego.loc[f, list(ACCIONES)].notna()).dropna()
+        q = z.loc[f].dropna()  # solo lo que se sabe al decidir
         if len(q) < 25:
             continue
         elige = q[q > 0].nlargest(ELIGE).index
+        elige = elige[luego.loc[f, elige].notna()]  # sin precio de entrada no hay compra y esa parte queda en efectivo
         bruto = luego.loc[f, elige].sum() / ELIGE  # si hay menos de 4, el resto queda en efectivo
         canasta = luego.loc[f, q.index].mean() * len(elige) / ELIGE
         filas.append((f, bruto - costo * len(elige) / ELIGE, bruto - canasta, luego.loc[f, "SPY"], len(elige)))

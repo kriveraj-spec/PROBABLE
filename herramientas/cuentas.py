@@ -462,7 +462,10 @@ def simular(m: cu.Mercado, dias: list[int], cs: dict[str, dict] | None = None) -
         for t in filas[:-1]:
             pr = m.x["o"][t + 1]
             hora = m.cierres[t].isoformat()
+            visto = dict(zip(cu.ACTIVOS, m.x["c"][t], strict=True))
             for c in cs.values():
+                if c["pos"]:
+                    cu.valorar(c, visto)  # como en vivo: el tamaño de lo nuevo sale del capital de ahora
                 for o in cu.decidir(c, m, t, memoria):
                     a = cu.ACTIVOS.index(o["activo"])
                     ops += cu.ejecutar(c, o, float(pr[a]), float(pr[0]), float(m.x["beta"][t, a]), hora, fecha,

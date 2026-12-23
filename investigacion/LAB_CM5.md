@@ -22,6 +22,10 @@ Velas SIP de 30 minutos, 2016–2024 completo (2025 en adelante sellado). Bootst
 - **Pasa solo si se cumplen las dos al 5 %.** Otros costos, entrar 30 minutos más tarde y el detalle por año son descriptivos y no cambian el veredicto.
 - Si pasa, se añade como cuenta simulada y candidata a pieza del cerebro. No autoriza dinero ni órdenes.
 
+## Corrección del 23-dic, antes de ver resultados
+
+Codex notó que el código quitaba de la lista a las acciones sin precio de salida, algo que no se sabe al decidir. Ahora se elige solo con lo conocido a esa hora: si falta la entrada, esa parte queda en efectivo; si falta la salida, se vende al último precio visto. La regla y las hipótesis no cambian. Vale la corrida hecha con el código corregido.
+
 ## Adenda C7
 
 Objeción: «potencia insuficiente: con estos datos el efecto esperado no se detectaría». Respuesta: un efecto neto de 3 pb por sesión queda cerca del límite; se informa el intervalo y no se buscarán variantes si falla por poco.

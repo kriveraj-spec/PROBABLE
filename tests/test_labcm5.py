@@ -44,6 +44,21 @@ def test_no_mira_el_futuro():
     pd.testing.assert_frame_equal(c5.medir(p).iloc[:80], c5.medir(q).iloc[:80])
 
 
+def test_elige_solo_con_lo_que_se_sabe_al_decidir():
+    b, s = _barras(0)
+    p = c5.precios(b, s)
+    f = c5.medir(p).query("ops == 4").index[5]
+    z = np.log(p["decide"] / p["apertura"]).loc[f].drop("SPY")
+    fuerte = z.idxmax()
+    t = pd.to_datetime(b.t, utc=True).dt.tz_convert("America/New_York")
+    hoy = (t.dt.date == f.date()) & (b.symbol == fuerte)
+    sin_salida = c5.precios(b[~(hoy & (t.dt.strftime("%H:%M") == "15:30"))], s)
+    assert sin_salida["sale"].loc[f, fuerte] == b[hoy & (t.dt.strftime("%H:%M") == "15:00")].c.item()
+    assert c5.medir(sin_salida).ops[f] == 4
+    sin_entrada = c5.medir(c5.precios(b[~(hoy & (t.dt.strftime("%H:%M") == "10:30"))], s))
+    assert sin_entrada.ops[f] == 3  # no se cambia por otra
+
+
 @pytest.mark.parametrize("plantar,pasa", [(0.0004, True), (0.0, False)])
 def test_encuentra_lo_plantado(plantar, pasa):
     b, s = _barras(plantar)
