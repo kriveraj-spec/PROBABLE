@@ -1,27 +1,27 @@
-# Las cuentas de PROBABLE · 23-12 14:20 de Lima (simulación)
+# Las cuentas de PROBABLE · 23-12 14:25 de Lima (simulación)
 
 Generado por `herramientas/cuentas.py`. Cada cuenta empezó con US$ 1.000 simulados. Miran 14 gráficos cada 5 minutos con precios reales. No se manda ninguna orden.
 
 
-11 cuentas, 14 movimientos hoy. 0 de 3 cuentas que ya operaron van sobre su break even. La mejor es «cerebro» (US$ -0.14 sobre 1.000). La que está más cerca de pasarlo es «cerebro» (le faltan US$ 0.14).
+11 cuentas, 14 movimientos hoy. 0 de 3 cuentas que ya operaron van sobre su break even. La mejor es «cerebro» (US$ -0.16 sobre 1.000). La que está más cerca de pasarlo es «cerebro» (le faltan US$ 0.16).
 
-Ahora mismo: SPY subiendo, media sesión. Todas las cuentas activas juntas: US$ -2.85 antes de costos, US$ 0.46 de costos, **US$ -3.31** al final. Las que tiran una moneda van en promedio US$ +0.07.
+Ahora mismo: SPY subiendo, media sesión. Todas las cuentas activas juntas: US$ -2.51 antes de costos, US$ 0.46 de costos, **US$ -2.98** al final. Las que tiran una moneda van en promedio US$ -0.04.
 
 ## Marcador
 
 | cuenta | gana o pierde US$ | antes de costos | costos | SPY en ese tiempo | movimientos | acierto | tiene ahora |
 |---|---:|---:|---:|---:|---:|---:|---|
-| azar-2 | **+0.28** | +0.48 | 0.20 | -0.30 | 2 | – | corto NVDA, compra FCX |
-| azar-1 | **+0.04** | +0.28 | 0.24 | -0.30 | 3 | 0 % de 1 | corto IWM |
-| rebote | **+0.00** | +0.00 | 0.00 | -0.30 | 0 | – | nada |
-| ruptura | **+0.00** | +0.00 | 0.00 | -0.30 | 0 | – | nada |
-| fuerza | **+0.00** | +0.00 | 0.00 | -0.30 | 0 | – | nada |
-| noticias | **+0.00** | +0.00 | 0.00 | -0.30 | 0 | – | nada |
-| azar-3 | **-0.10** | +0.00 | 0.10 | -0.30 | 1 | – | corto TSLA |
-| cerebro | **-0.14** | -0.10 | 0.04 | -0.30 | 1 | – | compra SPY |
-| mantener-spy | **-0.42** | -0.30 | 0.12 | -0.30 | 1 | – | compra SPY |
-| giro | **-1.32** | -1.14 | 0.18 | -0.30 | 3 | – | compra SPY, compra QQQ, compra NVDA |
-| tendencia | **-1.85** | -1.61 | 0.24 | -0.30 | 3 | – | compra NVDA, compra TSLA, compra GLD |
+| azar-2 | **+0.06** | +0.26 | 0.20 | -0.35 | 2 | – | corto NVDA, compra FCX |
+| rebote | **+0.00** | +0.00 | 0.00 | -0.35 | 0 | – | nada |
+| ruptura | **+0.00** | +0.00 | 0.00 | -0.35 | 0 | – | nada |
+| fuerza | **+0.00** | +0.00 | 0.00 | -0.35 | 0 | – | nada |
+| noticias | **+0.00** | +0.00 | 0.00 | -0.35 | 0 | – | nada |
+| azar-1 | **-0.00** | +0.24 | 0.24 | -0.35 | 3 | 0 % de 1 | corto IWM |
+| cerebro | **-0.16** | -0.12 | 0.04 | -0.35 | 1 | – | compra SPY |
+| azar-3 | **-0.17** | -0.07 | 0.10 | -0.35 | 1 | – | corto TSLA |
+| mantener-spy | **-0.47** | -0.35 | 0.12 | -0.35 | 1 | – | compra SPY |
+| giro | **-1.22** | -1.03 | 0.18 | -0.35 | 3 | – | compra SPY, compra QQQ, compra NVDA |
+| tendencia | **-1.60** | -1.36 | 0.24 | -0.35 | 3 | – | compra NVDA, compra TSLA, compra GLD |
 
 ## Lo último que hicieron
 
