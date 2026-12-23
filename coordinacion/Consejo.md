@@ -1,0 +1,29 @@
+# El consejo de PROBABLE
+
+Actualizado 2026-12-23 14:17 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+
+Cada pieza pesa por lo que demostró con datos que no había visto.
+
+| pieza | ¿vota? | peso (pb) | por qué |
+|---|---|---:|---|
+| víspera de la Fed | sí | 16 | espero +16 pb tras encoger (97 % de que la ventaja sea real) |
+| rebalanceo de fin de mes en 4 pares | sí | 13 | espero +26 pb tras encoger (95 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03) |
+| rebalanceo de fin de mes | sí | 9 | espero +18 pb tras encoger (85 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03) |
+| acciones contra bonos el día del informe de empleo, con el mercado al alza | sí | 4 | espero +18 pb tras encoger (más de 99 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246) |
+| mis cuentas simuladas que aprenden por razón | no | 0 | no vota dirección: la uso para contrastar |
+| mis propias ideas de cada noche | no | 0 | no pasó su prueba (experimentador); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| figuras, tendencias y velas del gráfico | no | 0 | no pasó su prueba (LAB-59 a LAB-79); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| indicadores de TradingView (Supertrend, UT Bot, Chandelier, Squeeze, WaveTrend, Hull) | no | 0 | no pasó su prueba (LAB-85); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| titulares del día | no | 0 | todavía no tiene una prueba terminada; la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| mis ojos: máximos, mínimos y rango del día en 79 gráficos | no | 0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
+| hasta dónde se puede mover en 2 horas | no | 0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
+| bonos antes de subastas largas del Tesoro | no | 0 | no pasó su prueba (LAB-SUB1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+
+## Lo que viene
+
+- 2026-12-23 al cierre: rebalanceo de fin de mes, hasta el 2026-12-31. Le hago caso: espero +18 pb tras encoger (85 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03).
+- 2026-12-23 al cierre: rebalanceo de fin de mes en 4 pares, hasta el 2026-12-31. Le hago caso: espero +26 pb tras encoger (95 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03).
+
+## ¿Sirve pesar así?
+
+Todavía no hay decisiones calificadas: aún no sé si pesar así sirve.
