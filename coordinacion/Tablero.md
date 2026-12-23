@@ -2,6 +2,24 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · Las señales juntas en una cuenta simulada (LAB-84, descriptivo)
+
+- **Pedido de Rivera:** «sigue con el desarrollo… mucho más en todo». Se midió qué hace la suma de las señales que pasaron, como en el libro paper ([resultados](../investigacion/LAB84_resultados.md)). Retrospectivo: 2022–24 no es independiente porque las señales se eligieron mirándolo; no cambia el criterio para proponer dinero real.
+- **US$ 12.000, tamaños del libro paper:** todo junto termina en US$ 21.301 en 2022–24 frente a US$ 15.472 de SPY (caída máxima 11 % frente a 25 %), y en 2016–21 US$ 37.267 frente a 31.342 (29 % frente a 34 %). Cada señal suma en los dos tramos.
+- **Lo que hay que vigilar:** el rebalanceo SPY−TLT y los 4 pares son casi la misma apuesta (correlación 0,87): agregar pares sube el tamaño, no diversifica. Con todo junto, TLT llegó a pesar 75 % del capital. Las subastas y el rebalanceo casi nunca chocan (6 días en 6 años).
+- **Igual riesgo por señal** (Fed 100 %, subastas 34 %, pares 8 %, fijado con 2016–21): 2022–24 mejor (US$ 23.113, caída 10 %), 2016–21 igual. No se adopta: la diferencia depende de 2022–24.
+- **Siguiente:** proponer a Rivera un tope de TLT neto (p. ej. 50 %) en el libro paper si lo aprueba; seguir la primera entrada del rebalanceo hoy.
+
+## 22 de diciembre de 2026, noche · Claude · Plan para subir el acierto y rebalanceo en el cerebro
+
+- **Plan** (pedido de Rivera: «haz un plan de lo que falta por probar y sigue con ello»): 1) usar bien las 3 señales que pasaron; 2) datos gratis que no salgan del precio (Codex propone 3; si en una semana no llegan, Claude elige una); 3) fechas nuevas en el experimentador (hilo de la mente); 4) medir en vivo cada semana y mes; desde el 1-feb-2027, criterio ya fijado para proponer dinero real.
+- **Descartado antes de correr:** reversión semanal entre 49 acciones relativa a SPY (LAB-80 propuesto): el filtro C7 la rechaza por potencia (efecto esperado ~0,15 %/semana < detectable con 6 años).
+- **Hecho:** la sección «Eventos con ventaja» del cerebro (`herramientas/eventos_vivo.py`) ya muestra el rebalanceo de fin de mes con su dirección, que solo se decide con el cierre del día de la señal. Prueba nueva en `tests/test_cerebro_eventos.py`.
+- **Primera fuente fuera del precio (elegida por Claude, para que Codex no la repita): compras de directivos, formulario 4 de la SEC (LAB-81).** Pasa el filtro C7. Opción `lab81`. **Resultado: no pasa** (22.281 compras operables; 2022–24 le gana al control el 50,3 %, +0,14 % neto p 0,28; contra SPY −0,79 %, p 0,91) (L74). Codex puede proponer otras dos.
+- **Segunda fuente fuera del precio: cómo salió cada subasta del Tesoro (cobertura y operadores primarios, LAB-82).** Se publica a las 13:00 y se apuesta desde las 13:15. Opción `lab82`. **Resultado: no pasa** (736 subastas; 2022–24 −6,5 pb, acierto 48,8 %, p 0,94) (L75).
+- **Tercera fuente fuera del precio: picos de visitas a Wikipedia por empresa del S&P 500 (LAB-83).** Opción `lab83`. **Resultado: no pasa** (3.518 picos; 2022–24 acierto 51,6 % pero −1,01 % por evento, p 0,87) (L76). La primera corrida se anuló antes del veredicto porque Wikimedia bloqueó la descarga (429).
+- **Siguiente:** revisar la primera entrada del rebalanceo (23-dic) y la primera corrida de `graficos_diario`.
+
 ## 23 de diciembre de 2026, 15:00 Lima · Claude · Examen final del cerebro (LAB-EX1, mismo PR 249)
 
 - **Pedido de Rivera:** «simulaciones, miles de simulaciones probando y poniendo a prueba td esto». Plan subido antes de correr.
