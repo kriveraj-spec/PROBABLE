@@ -1,0 +1,5799 @@
+{
+ "cuando": "2026-12-23T19:02:23+00:00",
+ "cierre_vela": "2026-12-23T18:45:00+00:00",
+ "hora_lima": "23-12 13:45",
+ "sesion_cerrada": false,
+ "limites": "Lectura de gráficos en simulación: estima extremos y rango, no dirección. No manda órdenes.",
+ "avisos": [],
+ "conjunto": {
+  "activos": 79,
+  "suben": 57,
+  "sobre_vwap": 68,
+  "nuevos_max": [
+   "C",
+   "CAT",
+   "DIA",
+   "EEM",
+   "EFA",
+   "GE",
+   "JPM",
+   "MA",
+   "PFE",
+   "QQQ",
+   "SMH",
+   "SPY",
+   "VNQ",
+   "WFC",
+   "XLI",
+   "XLK"
+  ],
+  "nuevos_min": [
+   "UNG"
+  ],
+  "max_hecho": 16,
+  "max_falta": 20,
+  "min_hecho": 71,
+  "min_falta": 0,
+  "grupos": {
+   "índices": 0.0051047011685670385,
+   "tecnología": 0.009614342501796692,
+   "bancos": 0.00044846146298771483,
+   "energía": 0.006709171439230527,
+   "salud": 0.0028659487030948303,
+   "consumo": 3.525133381820922e-05,
+   "industria": 0.008553939811130035,
+   "bonos": -0.0014548438258242073,
+   "oro y mineras": 0.012504529773851747,
+   "cobre": 0.008796399004871244,
+   "otros países": 0.005086000792953238
+  },
+  "raros": [],
+  "juntos": 0.35933084041285845,
+  "frase": "Miro 79 gráficos y la mayoría sube: 57 suben desde la apertura y 68 están sobre su VWAP. Se mueven algo juntos (correlación media con SPY hoy 0.36). Más fuerte: oro y mineras (+1.25 %); más débil: bonos (-0.15 %). Ninguno se sale de lo normal frente a SPY. Doy por hecho el máximo del día en 16 y el mínimo en 71; espero un nuevo máximo en 20 y un nuevo mínimo en 0."
+ },
+ "atencion": [
+  "MS",
+  "NVDA",
+  "CAT",
+  "SLV",
+  "DIS",
+  "XLI",
+  "C",
+  "GE"
+ ],
+ "miradas": {
+  "AAPL": {
+   "activo": "AAPL",
+   "precio": 342.7501,
+   "max": 342.96,
+   "hora_max": "09:30",
+   "min": 340.38,
+   "hora_min": "09:30",
+   "posicion": 0.9186434108527108,
+   "rango": 0.0075797637934074125,
+   "rango_tipico": 0.016975866538179174,
+   "dia": 0.0035430696258123007,
+   "sesion": 0.0006425714535953642,
+   "vwap": 0.0027999095923352257,
+   "volumen": 0.49127328133057024,
+   "volumen_vela": 0.5881647889595146,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 342.96,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 342.25,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.12492510652699258,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.18421309802896796,
+     "ojos": 0.12492510652699258
+    },
+    "final": [
+     342.96000000000004,
+     343.51768793722414,
+     344.78317248456483
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9482340760954396,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9337690658087178,
+     "ojos": 0.9482340760954396
+    },
+    "final": [
+     340.38000000000017,
+     340.38000000000017,
+     340.38000000000017
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.009218191248674845,
+   "frase": "AAPL 342.75: +0.35 % frente a ayer; pegado al máximo (máximo 342.96 a las 09:30, mínimo 340.38 a las 09:30); hoy lateral, última hora sube, semana sube, mes baja; volumen 0.5 veces lo normal. Creo que todavía hará un nuevo máximo (88 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 344.78 y mínimo de hasta 340.38 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.3886719075222964
+  },
+  "AMD": {
+   "activo": "AMD",
+   "precio": 478.203,
+   "max": 480.0,
+   "hora_max": "10:00",
+   "min": 467.3965,
+   "hora_min": "09:30",
+   "posicion": 0.8574205577815666,
+   "rango": 0.026965328152863677,
+   "rango_tipico": 0.0564133999491675,
+   "dia": 0.00538852913968535,
+   "sesion": 0.018666922290388577,
+   "vwap": 0.005336401397920243,
+   "volumen": 0.5632819252512938,
+   "volumen_vela": 0.5037037184398127,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "lateral",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 479.75,
+    "que": "máximo de ayer",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 477.56,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.3704031282711361,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.28610237756023194,
+     "ojos": 0.3704031282711361
+    },
+    "final": [
+     480.0,
+     482.1241867925008,
+     488.6397528226126
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.938522225739861,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.91457922857185,
+     "ojos": 0.938522225739861
+    },
+    "final": [
+     467.3965,
+     467.3965,
+     467.3088114865831
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.03151004937456903,
+   "frase": "AMD 478.20: +0.54 % frente a ayer; pegado al máximo (máximo 480.00 a las 10:00, mínimo 467.40 a las 09:30); hoy sube, última hora lateral, semana lateral, mes sube; volumen 0.6 veces lo normal. No está claro si el máximo ya se hizo (37 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 488.64 y mínimo de hasta 467.31 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.03988469316573782
+  },
+  "AMZN": {
+   "activo": "AMZN",
+   "precio": 272.015,
+   "max": 273.2,
+   "hora_max": "09:30",
+   "min": 270.01,
+   "hora_min": "11:00",
+   "posicion": 0.6285266457680241,
+   "rango": 0.011814377245287222,
+   "rango_tipico": 0.025369614256630757,
+   "dia": -0.0029872081515962545,
+   "sesion": -0.003972903698279184,
+   "vwap": 0.0016914273137536018,
+   "volumen": 0.6353434314177937,
+   "volumen_vela": 0.6165355113584053,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "baja",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 272.26,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 271.65,
+    "que": "techo reciente",
+    "coinciden": 4
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.7608662283395486,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7558423092252199,
+     "ojos": 0.7608662283395486
+    },
+    "final": [
+     273.2,
+     273.2,
+     273.89485509132663
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9212629772575898,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9174470137889772,
+     "ojos": 0.9212629772575898
+    },
+    "final": [
+     270.00999999999993,
+     270.00999999999993,
+     270.00999999999993
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.011814377245287444,
+   "frase": "AMZN 272.01: -0.30 % frente a ayer; en la mitad alta del día (máximo 273.20 a las 09:30, mínimo 270.01 a las 11:00); hoy baja, última hora lateral, semana sube, mes sube; volumen 0.6 veces lo normal. No está claro si el máximo ya se hizo (76 %) y creo que el mínimo del día ya se hizo (92 %). Terminaría el día con máximo de hasta 273.89 y mínimo de hasta 270.01 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -1.3280852974567907
+  },
+  "BA": {
+   "activo": "BA",
+   "precio": 161.57,
+   "max": 162.18,
+   "hora_max": "09:30",
+   "min": 160.07,
+   "hora_min": "10:15",
+   "posicion": 0.7109004739336446,
+   "rango": 0.013181732991816242,
+   "rango_tipico": 0.023995850251739892,
+   "dia": 0.0034157247546886538,
+   "sesion": -0.002069114604243305,
+   "vwap": 0.0031087497286030885,
+   "volumen": 0.45718096327442076,
+   "volumen_vela": 0.5928407081789341,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 161.7599,
+    "que": "máximo de ayer",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 161.4,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.6417165656793007,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.6270588634013592,
+     "ojos": 0.6417165656793007
+    },
+    "final": [
+     162.18,
+     162.18,
+     162.87540091454187
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9440890677956106,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9316299394726172,
+     "ojos": 0.9440890677956106
+    },
+    "final": [
+     160.07000000000002,
+     160.07000000000002,
+     160.07000000000002
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.01318173299181602,
+   "frase": "BA 161.57: +0.34 % frente a ayer; en la mitad alta del día (máximo 162.18 a las 09:30, mínimo 160.07 a las 10:15); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (64 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 162.88 y mínimo de hasta 160.07 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.4898129390096832
+  },
+  "BAC": {
+   "activo": "BAC",
+   "precio": 46.89,
+   "max": 46.9237,
+   "hora_max": "09:30",
+   "min": 46.5227,
+   "hora_min": "09:30",
+   "posicion": 0.9159600997506324,
+   "rango": 0.008619448140370078,
+   "rango_tipico": 0.022618393607103715,
+   "dia": 0.007736943907156624,
+   "sesion": 0.0011743354329027955,
+   "vwap": 0.00401308405520151,
+   "volumen": 0.342291738542592,
+   "volumen_vela": 0.39855406272787197,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 46.9237,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 46.81,
+    "que": "piso reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.17103656098922934,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.19274764249783044,
+     "ojos": 0.17103656098922934
+    },
+    "final": [
+     46.9237,
+     47.00713514003023,
+     47.2003159777142
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9600935928094426,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9365261123402068,
+     "ojos": 0.9600935928094426
+    },
+    "final": [
+     46.5227,
+     46.5227,
+     46.5227
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.010412876725345521,
+   "frase": "BAC 46.89: +0.77 % frente a ayer; pegado al máximo (máximo 46.92 a las 09:30, mínimo 46.52 a las 09:30); hoy lateral, última hora sube, semana sube, mes lateral; volumen 0.3 veces lo normal. Creo que todavía hará un nuevo máximo (83 %) y creo que el mínimo del día ya se hizo (96 %). Terminaría el día con máximo de hasta 47.20 y mínimo de hasta 46.52 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.5876638822905923
+  },
+  "C": {
+   "activo": "C",
+   "precio": 110.95,
+   "max": 111.015,
+   "hora_max": "13:30",
+   "min": 109.92,
+   "hora_min": "10:15",
+   "posicion": 0.9406392694063948,
+   "rango": 0.009961790393013148,
+   "rango_tipico": 0.023355580054226333,
+   "dia": 0.004708865344562163,
+   "sesion": 0.005847423054258671,
+   "vwap": 0.005041551922822185,
+   "volumen": 0.5024680162847772,
+   "volumen_vela": 0.5019387054739335,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 111.0,
+    "que": "máximo de ayer",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 110.74,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [
+    "hizo nuevo máximo del día",
+    "superó el máximo de ayer"
+   ],
+   "pred_max": {
+    "hecho": 0.1143929879450632,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.16367262819572462,
+     "ojos": 0.1143929879450632
+    },
+    "final": [
+     111.01500000000001,
+     111.22445396700466,
+     111.67707254232526
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9533037158362396,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9634100159880108,
+     "ojos": 0.9533037158362396
+    },
+    "final": [
+     109.91999999999996,
+     109.91999999999996,
+     109.91999999999996
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.011867303193274337,
+   "frase": "C 110.95: +0.47 % frente a ayer; pegado al máximo (máximo 111.02 a las 13:30, mínimo 109.92 a las 10:15); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.5 veces lo normal. En la última vela hizo nuevo máximo del día, superó el máximo de ayer. Creo que todavía hará un nuevo máximo (89 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 111.68 y mínimo de hasta 109.92 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.13103673075189617
+  },
+  "CAT": {
+   "activo": "CAT",
+   "precio": 583.0,
+   "max": 583.33,
+   "hora_max": "13:30",
+   "min": 569.8,
+   "hora_min": "09:30",
+   "posicion": 0.9756097560975581,
+   "rango": 0.02374517374517393,
+   "rango_tipico": 0.024953018970543805,
+   "dia": 0.015113525560662922,
+   "sesion": 0.019230769230769162,
+   "vwap": 0.011412000302331471,
+   "volumen": 0.6331521346313269,
+   "volumen_vela": 0.8235041043556071,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 604.67,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 581.61,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.11541615381559642,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.11587150024802474,
+     "ojos": 0.11541615381559642
+    },
+    "final": [
+     583.4248578715155,
+     585.3092181375686,
+     589.1249618014277
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.993151916084617,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9923792567261193,
+     "ojos": 0.993151916084617
+    },
+    "final": [
+     569.7999999999997,
+     569.7999999999997,
+     569.7999999999997
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.02721870505013846,
+   "frase": "CAT 583.00: +1.51 % frente a ayer; pegado al máximo (máximo 583.33 a las 13:30, mínimo 569.80 a las 09:30); hoy sube, última hora sube, semana sube, mes sube; volumen 0.6 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (88 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 589.12 y mínimo de hasta 569.80 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.9912617956991722
+  },
+  "COST": {
+   "activo": "COST",
+   "precio": 1049.0384,
+   "max": 1052.38,
+   "hora_max": "09:30",
+   "min": 1045.74,
+   "hora_min": "11:45",
+   "posicion": 0.4967469879517849,
+   "rango": 0.006349570638973345,
+   "rango_tipico": 0.01910159286439339,
+   "dia": 0.0012774649231648283,
+   "sesion": -0.002559211965048158,
+   "vwap": 0.00016362859726726242,
+   "volumen": 0.4720695379930474,
+   "volumen_vela": 0.433098647258919,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 1049.3,
+    "que": "techo reciente",
+    "coinciden": 4
+   },
+   "soporte": {
+    "precio": 1048.8667754008209,
+    "que": "VWAP del día",
+    "coinciden": 4
+   },
+   "cambios": [
+    "cruzó el VWAP hacia arriba"
+   ],
+   "pred_max": {
+    "hecho": 0.7928705746101911,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7755174172438732,
+     "ojos": 0.7928705746101911
+    },
+    "final": [
+     1052.3800000000003,
+     1052.3800000000003,
+     1054.0923923136572
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "volumen de la última vela"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.7624188438658662,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.7596520795571672,
+     "ojos": 0.7624188438658662
+    },
+    "final": [
+     1045.7399999999996,
+     1045.7399999999996,
+     1043.6705824884884
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.006349570638974011,
+   "frase": "COST 1049.04: +0.13 % frente a ayer; en la mitad baja del día (máximo 1052.38 a las 09:30, mínimo 1045.74 a las 11:45); hoy lateral, última hora lateral, semana sube, mes baja; volumen 0.5 veces lo normal. En la última vela cruzó el VWAP hacia arriba. No está claro si el máximo ya se hizo (79 %) y no está claro si el mínimo ya se hizo (76 %). Terminaría el día con máximo de hasta 1054.09 y mínimo de hasta 1043.67 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.35384162768481914
+  },
+  "CPER": {
+   "activo": "CPER",
+   "precio": 32.505,
+   "max": 32.52,
+   "hora_max": "12:45",
+   "min": 32.201,
+   "hora_min": "09:30",
+   "posicion": 0.9529780564263309,
+   "rango": 0.009906524642091963,
+   "rango_tipico": 0.014285714285714013,
+   "dia": -0.0010755992624461586,
+   "sesion": 0.008532423208191364,
+   "vwap": 0.004818132207008663,
+   "volumen": 0.34344029481571237,
+   "volumen_vela": 0.06675479180436228,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 32.52,
+    "que": "techo reciente",
+    "coinciden": 6
+   },
+   "soporte": {
+    "precio": 32.49,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.152974393874189,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.1582157144857407,
+     "ojos": 0.152974393874189
+    },
+    "final": [
+     32.52,
+     32.57121439983409,
+     32.68034967612613
+    ],
+    "porque": [
+     "salto de la apertura",
+     "agitación de hoy frente a lo normal",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9929054786753667,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9836832774038612,
+     "ojos": 0.9929054786753667
+    },
+    "final": [
+     32.20099999999999,
+     32.20099999999999,
+     32.20099999999999
+    ],
+    "porque": [
+     "volumen de la última vela",
+     "salto de la apertura",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.011496984560544599,
+   "frase": "CPER 32.51: -0.11 % frente a ayer; pegado al máximo (máximo 32.52 a las 12:45, mínimo 32.20 a las 09:30); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.3 veces lo normal. Creo que todavía hará un nuevo máximo (85 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 32.68 y mínimo de hasta 32.20 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.7325185516332525
+  },
+  "CSCO": {
+   "activo": "CSCO",
+   "precio": 131.605,
+   "max": 132.4,
+   "hora_max": "10:00",
+   "min": 129.9,
+   "hora_min": "09:30",
+   "posicion": 0.6819999999999936,
+   "rango": 0.019245573518090753,
+   "rango_tipico": 0.04539488546500725,
+   "dia": 0.0075409585055885575,
+   "sesion": 0.00893130941428999,
+   "vwap": -0.0006057937546803949,
+   "volumen": 0.4873332297552063,
+   "volumen_vela": 0.5141631796692636,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 131.68477381356274,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 131.43,
+    "que": "máximo de ayer",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.6998988173182755,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.5939230241491509,
+     "ojos": 0.6998988173182755
+    },
+    "final": [
+     132.39999999999998,
+     132.39999999999998,
+     133.43963664910783
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9105508051818137,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8847330122237603,
+     "ojos": 0.9105508051818137
+    },
+    "final": [
+     129.89999999999998,
+     129.89999999999998,
+     129.6745602998764
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.019245573518090753,
+   "frase": "CSCO 131.60: +0.75 % frente a ayer; en la mitad alta del día (máximo 132.40 a las 10:00, mínimo 129.90 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (70 %) y creo que el mínimo del día ya se hizo (91 %). Terminaría el día con máximo de hasta 133.44 y mínimo de hasta 129.67 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.046972317499900496
+  },
+  "CVX": {
+   "activo": "CVX",
+   "precio": 208.63,
+   "max": 209.2,
+   "hora_max": "12:15",
+   "min": 206.66,
+   "hora_min": "09:30",
+   "posicion": 0.7755905511811043,
+   "rango": 0.012290719055453314,
+   "rango_tipico": 0.017874832774365967,
+   "dia": 0.0016323395266215623,
+   "sesion": 0.008897915759949804,
+   "vwap": 0.0012643779181511494,
+   "volumen": 0.658706749318119,
+   "volumen_vela": 0.4988338153563198,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 208.91,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 208.56,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.6098323830620571,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.45387383286776045,
+     "ojos": 0.6098323830620571
+    },
+    "final": [
+     209.20000000000005,
+     209.33621304815992,
+     210.50227176332677
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9463915792989727,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9151851397876031,
+     "ojos": 0.9463915792989727
+    },
+    "final": [
+     206.66000000000005,
+     206.66000000000005,
+     206.6499367684225
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.012949835711602908,
+   "frase": "CVX 208.63: +0.16 % frente a ayer; en la mitad alta del día (máximo 209.20 a las 12:15, mínimo 206.66 a las 09:30); hoy sube, última hora lateral, semana sube, mes lateral; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (61 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 210.50 y mínimo de hasta 206.65 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.848412705826333
+  },
+  "DE": {
+   "activo": "DE",
+   "precio": 638.3469,
+   "max": 638.895,
+   "hora_max": "13:15",
+   "min": 626.8,
+   "hora_min": "09:30",
+   "posicion": 0.9546837536171993,
+   "rango": 0.019296426292278346,
+   "rango_tipico": 0.02346427212994584,
+   "dia": 0.0120121438876295,
+   "sesion": 0.010842280285035644,
+   "vwap": 0.006780153874639483,
+   "volumen": 0.5615407956305796,
+   "volumen_vela": 0.35815393340737794,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 678.4999,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 634.73,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.18937201915901888,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.17176754207340872,
+     "ojos": 0.18937201915901888
+    },
+    "final": [
+     638.895,
+     640.5255373283828,
+     644.1229114850215
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9949299713622732,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9920540438368541,
+     "ojos": 0.9949299713622732
+    },
+    "final": [
+     626.8,
+     626.8,
+     626.8
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.021897794078466593,
+   "frase": "DE 638.35: +1.20 % frente a ayer; pegado al máximo (máximo 638.89 a las 13:15, mínimo 626.80 a las 09:30); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.6 veces lo normal. Creo que todavía hará un nuevo máximo (81 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 644.12 y mínimo de hasta 626.80 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.5662974206892515
+  },
+  "DIA": {
+   "activo": "DIA",
+   "precio": 499.69,
+   "max": 499.8,
+   "hora_max": "13:30",
+   "min": 497.175,
+   "hora_min": "11:15",
+   "posicion": 0.9580952380952329,
+   "rango": 0.0052798310454065245,
+   "rango_tipico": 0.0151698301698302,
+   "dia": 0.005169777920823959,
+   "sesion": 0.0026486345486285146,
+   "vwap": 0.0028796708156793027,
+   "volumen": 0.4970688049944309,
+   "volumen_vela": 0.7915005087064818,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 512.99,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 499.24,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.10891370550875722,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.1205396520336956,
+     "ojos": 0.10891370550875722
+    },
+    "final": [
+     499.8229953004971,
+     500.41212591016347,
+     501.6014120396269
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9487030621922146,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9526790119560321,
+     "ojos": 0.9487030621922146
+    },
+    "final": [
+     497.175,
+     497.175,
+     497.175
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde el extremo contrario",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.006511039191760437,
+   "frase": "DIA 499.69: +0.52 % frente a ayer; pegado al máximo (máximo 499.80 a las 13:30, mínimo 497.18 a las 11:15); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.5 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (89 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 501.60 y mínimo de hasta 497.18 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.6555153147928358
+  },
+  "DIS": {
+   "activo": "DIS",
+   "precio": 135.21,
+   "max": 135.44,
+   "hora_max": "12:15",
+   "min": 133.0,
+   "hora_min": "09:30",
+   "posicion": 0.9057377049180368,
+   "rango": 0.01834586466165411,
+   "rango_tipico": 0.015914751679114603,
+   "dia": 0.023155505107832042,
+   "sesion": 0.012960743182499401,
+   "vwap": 0.003981677547080675,
+   "volumen": 1.0858312073501963,
+   "volumen_vela": 1.3061625198530227,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 135.28,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 134.9217,
+    "que": "piso reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.3925013638137186,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.33761460678451316,
+     "ojos": 0.3925013638137186
+    },
+    "final": [
+     135.44,
+     135.62074634370538,
+     136.29863701144043
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "salto de la apertura",
+     "tendencia del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9923923719443212,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9923792567261193,
+     "ojos": 0.9923923719443212
+    },
+    "final": [
+     133.0,
+     133.0,
+     133.0
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.019704859727108115,
+   "frase": "DIS 135.21: +2.32 % frente a ayer; pegado al máximo (máximo 135.44 a las 12:15, mínimo 133.00 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 1.1 veces lo normal. No está claro si el máximo ya se hizo (39 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 136.30 y mínimo de hasta 133.00 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.9836708090210476
+  },
+  "EEM": {
+   "activo": "EEM",
+   "precio": 56.6055,
+   "max": 56.62,
+   "hora_max": "13:30",
+   "min": 56.0925,
+   "hora_min": "09:30",
+   "posicion": 0.9725118483412355,
+   "rango": 0.009404109283772222,
+   "rango_tipico": 0.01622823222237313,
+   "dia": -0.0014905627094725649,
+   "sesion": 0.007753249065337364,
+   "vwap": 0.0037156183358355577,
+   "volumen": 0.5500860274252036,
+   "volumen_vela": 0.24674961121568986,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "lateral",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 56.61,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 56.56,
+    "que": "piso reciente",
+    "coinciden": 3
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.1245771207462774,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.10330972180018762,
+     "ojos": 0.1245771207462774
+    },
+    "final": [
+     56.628443971463334,
+     56.730117491855495,
+     56.9355579361122
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9808812010926633,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9741557953347024,
+     "ojos": 0.9808812010926633
+    },
+    "final": [
+     56.09249999999999,
+     56.09249999999999,
+     56.09249999999999
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.011367250378490956,
+   "frase": "EEM 56.61: -0.15 % frente a ayer; pegado al máximo (máximo 56.62 a las 13:30, mínimo 56.09 a las 09:30); hoy sube, última hora lateral, semana lateral, mes lateral; volumen 0.6 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (88 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 56.94 y mínimo de hasta 56.09 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.6765076522000045
+  },
+  "EFA": {
+   "activo": "EFA",
+   "precio": 99.595,
+   "max": 99.615,
+   "hora_max": "13:30",
+   "min": 99.265,
+   "hora_min": "11:15",
+   "posicion": 0.9428571428571533,
+   "rango": 0.003525915478768793,
+   "rango_tipico": 0.010336871542695025,
+   "dia": 0.004994954591321932,
+   "sesion": 0.0023651368760064795,
+   "vwap": 0.0018427567132270894,
+   "volumen": 0.4382094397457694,
+   "volumen_vela": 0.5210891500521374,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 101.58,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 99.59,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.12707171036325804,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.13467794440489558,
+     "ojos": 0.12707171036325804
+    },
+    "final": [
+     99.61562014153712,
+     99.70694674014537,
+     99.89123629970864
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9198433946717681,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9249832259524622,
+     "ojos": 0.9198433946717681
+    },
+    "final": [
+     99.26499999999996,
+     99.26499999999996,
+     99.26499999999996
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.004452191005343442,
+   "frase": "EFA 99.59: +0.50 % frente a ayer; pegado al máximo (máximo 99.61 a las 13:30, mínimo 99.27 a las 11:15); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.4 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (87 %) y creo que el mínimo del día ya se hizo (92 %). Terminaría el día con máximo de hasta 99.89 y mínimo de hasta 99.26 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.20221544642952977
+  },
+  "EWZ": {
+   "activo": "EWZ",
+   "precio": 30.16,
+   "max": 30.255,
+   "hora_max": "12:00",
+   "min": 29.81,
+   "hora_min": "09:30",
+   "posicion": 0.786516853932587,
+   "rango": 0.014927876551492858,
+   "rango_tipico": 0.015836830638930266,
+   "dia": 0.007348029392117539,
+   "sesion": 0.01038525963149084,
+   "vwap": 0.002761719334180901,
+   "volumen": 0.7531184035613309,
+   "volumen_vela": 0.4312540624709825,
+   "tendencia": {
+    "última hora": "baja",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 30.19,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 30.08,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.6800539825868157,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.6292974755949904,
+     "ojos": 0.6800539825868157
+    },
+    "final": [
+     30.255,
+     30.255,
+     30.362237215117194
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tendencia del día",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9861156499301923,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.983685794256,
+     "ojos": 0.9861156499301923
+    },
+    "final": [
+     29.809999999999995,
+     29.809999999999995,
+     29.809999999999995
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.014927876551492858,
+   "frase": "EWZ 30.16: +0.73 % frente a ayer; en la mitad alta del día (máximo 30.25 a las 12:00, mínimo 29.81 a las 09:30); hoy sube, última hora baja, semana sube, mes sube; volumen 0.8 veces lo normal. No está claro si el máximo ya se hizo (68 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 30.36 y mínimo de hasta 29.81 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.8674344397086634
+  },
+  "F": {
+   "activo": "F",
+   "precio": 12.635,
+   "max": 12.72,
+   "hora_max": "09:45",
+   "min": 12.54,
+   "hora_min": "09:30",
+   "posicion": 0.5277777777777769,
+   "rango": 0.014354066985646119,
+   "rango_tipico": 0.030346737969594306,
+   "dia": 0.009185303514376963,
+   "sesion": 0.0035742652899126703,
+   "vwap": 0.0012300631716151145,
+   "volumen": 0.5484581039487252,
+   "volumen_vela": 0.83774312908973,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 12.68,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 12.619477245794913,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8094374765588187,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7418609276402965,
+     "ojos": 0.8094374765588187
+    },
+    "final": [
+     12.719999999999997,
+     12.719999999999997,
+     12.77453646452699
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.818959411715527,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.7787213522489549,
+     "ojos": 0.818959411715527
+    },
+    "final": [
+     12.54,
+     12.54,
+     12.487742259347804
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.014354066985645675,
+   "frase": "F 12.63: +0.92 % frente a ayer; en la mitad alta del día (máximo 12.72 a las 09:45, mínimo 12.54 a las 09:30); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.5 veces lo normal. Creo que el máximo del día ya se hizo (81 %) y creo que el mínimo del día ya se hizo (82 %). Terminaría el día con máximo de hasta 12.77 y mínimo de hasta 12.49 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.04229623757198999
+  },
+  "FCX": {
+   "activo": "FCX",
+   "precio": 51.18,
+   "max": 51.43,
+   "hora_max": "09:45",
+   "min": 50.4,
+   "hora_min": "10:45",
+   "posicion": 0.7572815533980585,
+   "rango": 0.020436507936507864,
+   "rango_tipico": 0.03283759993163082,
+   "dia": 0.007480314960629952,
+   "sesion": 0.011262596324836949,
+   "vwap": 0.007146241576811541,
+   "volumen": 0.5508293605376716,
+   "volumen_vela": 0.8299751717680335,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 51.23,
+    "que": "piso reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 51.125,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.5680917399053325,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.4760790426646446,
+     "ojos": 0.5680917399053325
+    },
+    "final": [
+     51.43000000000001,
+     51.472038891085184,
+     51.95571263850198
+    ],
+    "porque": [
+     "volumen del día",
+     "SPY frente a su propio extremo",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9415110336692731,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9071977288847186,
+     "ojos": 0.9415110336692731
+    },
+    "final": [
+     50.4,
+     50.4,
+     50.36479088294317
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.021270612918356857,
+   "frase": "FCX 51.18: +0.75 % frente a ayer; en la mitad alta del día (máximo 51.43 a las 09:45, mínimo 50.40 a las 10:45); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.6 veces lo normal. No está claro si el máximo ya se hizo (57 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 51.96 y mínimo de hasta 50.36 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.2946204684469113
+  },
+  "FXI": {
+   "activo": "FXI",
+   "precio": 31.315,
+   "max": 31.365,
+   "hora_max": "09:30",
+   "min": 31.205,
+   "hora_min": "10:45",
+   "posicion": 0.687500000000018,
+   "rango": 0.005127383432142363,
+   "rango_tipico": 0.010140148171922325,
+   "dia": 0.003685897435897534,
+   "sesion": -0.00015964240102173122,
+   "vwap": 0.001391062603586013,
+   "volumen": 0.7213752096152195,
+   "volumen_vela": 0.7293357101119109,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 31.365,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 31.271499386645175,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.6656035115055422,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.6311272031439152,
+     "ojos": 0.6656035115055422
+    },
+    "final": [
+     31.364999999999995,
+     31.364999999999995,
+     31.42092541263802
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9234689660676106,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9114049650599417,
+     "ojos": 0.9234689660676106
+    },
+    "final": [
+     31.205,
+     31.205,
+     31.202330867104497
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "salto de la apertura",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.005127383432142141,
+   "frase": "FXI 31.32: +0.37 % frente a ayer; en la mitad alta del día (máximo 31.36 a las 09:30, mínimo 31.20 a las 10:45); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (67 %) y creo que el mínimo del día ya se hizo (92 %). Terminaría el día con máximo de hasta 31.42 y mínimo de hasta 31.20 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.48226215016310103
+  },
+  "GDX": {
+   "activo": "GDX",
+   "precio": 76.6,
+   "max": 76.82,
+   "hora_max": "12:45",
+   "min": 75.57,
+   "hora_min": "09:30",
+   "posicion": 0.824000000000001,
+   "rango": 0.0165409554055842,
+   "rango_tipico": 0.027815225587979886,
+   "dia": 0.007232084155160967,
+   "sesion": 0.012825598307549813,
+   "vwap": 0.004297965413243565,
+   "volumen": 0.5331196889552918,
+   "volumen_vela": 0.7340211565072937,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "lateral",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 76.625,
+    "que": "techo reciente",
+    "coinciden": 5
+   },
+   "soporte": {
+    "precio": 76.37,
+    "que": "piso reciente",
+    "coinciden": 4
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.41389220286696643,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.3528125438915589,
+     "ojos": 0.41389220286696643
+    },
+    "final": [
+     76.82,
+     76.97415238611102,
+     77.59315271575139
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen del día",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9341478347701958,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9131039577936098,
+     "ojos": 0.9341478347701958
+    },
+    "final": [
+     75.57000000000002,
+     75.57000000000002,
+     75.55394611793683
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen del día",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.018580817601045352,
+   "frase": "GDX 76.60: +0.72 % frente a ayer; en la mitad alta del día (máximo 76.82 a las 12:45, mínimo 75.57 a las 09:30); hoy sube, última hora lateral, semana lateral, mes sube; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (41 %) y creo que el mínimo del día ya se hizo (93 %). Terminaría el día con máximo de hasta 77.59 y mínimo de hasta 75.55 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.4811311921981115
+  },
+  "GE": {
+   "activo": "GE",
+   "precio": 354.92,
+   "max": 355.1967,
+   "hora_max": "13:30",
+   "min": 348.86,
+   "hora_min": "09:30",
+   "posicion": 0.9563337383811755,
+   "rango": 0.018164019950696497,
+   "rango_tipico": 0.027191982672955528,
+   "dia": 0.02014888908050927,
+   "sesion": 0.01420202886126587,
+   "vwap": 0.006843576190663558,
+   "volumen": 0.6802117638998181,
+   "volumen_vela": 0.7814589719094857,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 388.25,
+    "que": "máximo de 52 semanas",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 352.50758746738,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.16201353959319592,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.1718922520305435,
+     "ojos": 0.16201353959319592
+    },
+    "final": [
+     355.19669999999996,
+     356.0187433608325,
+     357.8322342049384
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9919895051346785,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9923792567261193,
+     "ojos": 0.9919895051346785
+    },
+    "final": [
+     348.86,
+     348.86,
+     348.86
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "rango_final": 0.02052039030221997,
+   "frase": "GE 354.92: +2.01 % frente a ayer; pegado al máximo (máximo 355.20 a las 13:30, mínimo 348.86 a las 09:30); hoy sube, última hora sube, semana sube, mes sube; volumen 0.7 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (84 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 357.83 y mínimo de hasta 348.86 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.7975941231234052
+  },
+  "GLD": {
+   "activo": "GLD",
+   "precio": 330.02,
+   "max": 330.59,
+   "hora_max": "12:45",
+   "min": 326.61,
+   "hora_min": "10:15",
+   "posicion": 0.8567839195979903,
+   "rango": 0.012185787330455167,
+   "rango_tipico": 0.012900440759076592,
+   "dia": 0.0010313030817761248,
+   "sesion": 0.007633121641426488,
+   "vwap": 0.004826653364408573,
+   "volumen": 0.7239585608558341,
+   "volumen_vela": 0.4040202281846504,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "lateral",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 330.59,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 329.725,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.40919644185049314,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.42326137368423195,
+     "ojos": 0.40919644185049314
+    },
+    "final": [
+     330.58999999999986,
+     330.79144294652076,
+     332.06344760636944
+    ],
+    "porque": [
+     "salto de la apertura",
+     "precio frente al medio del día (VWAP)",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9847156141861284,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.980790194972028,
+     "ojos": 0.9847156141861284
+    },
+    "final": [
+     326.61,
+     326.61,
+     326.61
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.01280255640219452,
+   "frase": "GLD 330.02: +0.10 % frente a ayer; pegado al máximo (máximo 330.59 a las 12:45, mínimo 326.61 a las 10:15); hoy sube, última hora lateral, semana lateral, mes lateral; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (41 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 332.06 y mínimo de hasta 326.61 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.5717248217685615
+  },
+  "GM": {
+   "activo": "GM",
+   "precio": 90.88,
+   "max": 91.1,
+   "hora_max": "12:45",
+   "min": 89.36,
+   "hora_min": "09:30",
+   "posicion": 0.8735632183908049,
+   "rango": 0.01947179946284683,
+   "rango_tipico": 0.036798007106823016,
+   "dia": 0.01769316909294516,
+   "sesion": 0.013380909901873128,
+   "vwap": 0.0034595809607387285,
+   "volumen": 0.4176424438599877,
+   "volumen_vela": 0.40262836207730895,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 91.1,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 90.855,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.29983477903905525,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.32478822374947464,
+     "ojos": 0.29983477903905525
+    },
+    "final": [
+     91.09999999999997,
+     91.29088097093457,
+     91.97032026650284
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9696929012447124,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.962140756551985,
+     "ojos": 0.9696929012447124
+    },
+    "final": [
+     89.36,
+     89.36,
+     89.36
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.021607889110726974,
+   "frase": "GM 90.88: +1.77 % frente a ayer; pegado al máximo (máximo 91.10 a las 12:45, mínimo 89.36 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.4 veces lo normal. No está claro si el máximo ya se hizo (30 %) y creo que el mínimo del día ya se hizo (97 %). Terminaría el día con máximo de hasta 91.97 y mínimo de hasta 89.36 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.5328847757910216
+  },
+  "GOOGL": {
+   "activo": "GOOGL",
+   "precio": 288.634,
+   "max": 290.25,
+   "hora_max": "09:30",
+   "min": 286.89,
+   "hora_min": "11:00",
+   "posicion": 0.5190476190476253,
+   "rango": 0.011711805918644735,
+   "rango_tipico": 0.029576032104364325,
+   "dia": -0.004435706401766049,
+   "sesion": -0.003645275984673235,
+   "vwap": 0.0005915294110860891,
+   "volumen": 0.5215106435746094,
+   "volumen_vela": 0.651303238725492,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 288.85,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 288.48,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8219037983663342,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.8003043109153679,
+     "ojos": 0.8219037983663342
+    },
+    "final": [
+     290.25000000000006,
+     290.25000000000006,
+     290.9290738957631
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.838208122530372,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8171504100230631,
+     "ojos": 0.838208122530372
+    },
+    "final": [
+     286.89000000000004,
+     286.89000000000004,
+     286.2042475295968
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.011711805918644735,
+   "frase": "GOOGL 288.63: -0.44 % frente a ayer; en la mitad alta del día (máximo 290.25 a las 09:30, mínimo 286.89 a las 11:00); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.5 veces lo normal. Creo que el máximo del día ya se hizo (82 %) y creo que el mínimo del día ya se hizo (84 %). Terminaría el día con máximo de hasta 290.93 y mínimo de hasta 286.20 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -1.2151079596151233
+  },
+  "GS": {
+   "activo": "GS",
+   "precio": 811.71,
+   "max": 817.0,
+   "hora_max": "09:30",
+   "min": 805.25,
+   "hora_min": "11:00",
+   "posicion": 0.5497872340425562,
+   "rango": 0.014591741695125782,
+   "rango_tipico": 0.02432738045153582,
+   "dia": 0.00028343274017839093,
+   "sesion": -0.0044032871335704105,
+   "vwap": 0.003122276849610639,
+   "volumen": 0.5286982844826102,
+   "volumen_vela": 0.5766369606708652,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "baja",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 812.24,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 811.48,
+    "que": "cierre de ayer",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8589383343369354,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.8684288467724073,
+     "ojos": 0.8589383343369354
+    },
+    "final": [
+     817.0000000000001,
+     817.0000000000001,
+     817.895586780912
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9233361344139094,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9134159476829717,
+     "ojos": 0.9233361344139094
+    },
+    "final": [
+     805.2500000000002,
+     805.2500000000002,
+     805.1592092788477
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.01459174169512556,
+   "frase": "GS 811.71: +0.03 % frente a ayer; en la mitad alta del día (máximo 817.00 a las 09:30, mínimo 805.25 a las 11:00); hoy baja, última hora lateral, semana sube, mes lateral; volumen 0.5 veces lo normal. Creo que el máximo del día ya se hizo (86 %) y creo que el mínimo del día ya se hizo (92 %). Terminaría el día con máximo de hasta 817.90 y mínimo de hasta 805.16 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -1.4751938296624927
+  },
+  "HD": {
+   "activo": "HD",
+   "precio": 331.3351,
+   "max": 332.535,
+   "hora_max": "09:30",
+   "min": 329.77,
+   "hora_min": "11:00",
+   "posicion": 0.5660397830018101,
+   "rango": 0.008384631713012292,
+   "rango_tipico": 0.017652320597926652,
+   "dia": 0.002708812492434376,
+   "sesion": -0.0025134720173405345,
+   "vwap": 0.0015082780318982358,
+   "volumen": 0.518138228202845,
+   "volumen_vela": 0.5299562175211749,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "lateral",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 332.535,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 331.14,
+    "que": "máximo de ayer",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.7812724570013198,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7425608815604237,
+     "ojos": 0.7812724570013198
+    },
+    "final": [
+     332.5350000000001,
+     332.5350000000001,
+     333.29962939465196
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8607213140304852,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.832921509999269,
+     "ojos": 0.8607213140304852
+    },
+    "final": [
+     329.77,
+     329.77,
+     329.2509668601804
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.008384631713012514,
+   "frase": "HD 331.34: +0.27 % frente a ayer; en la mitad alta del día (máximo 332.54 a las 09:30, mínimo 329.77 a las 11:00); hoy lateral, última hora sube, semana lateral, mes baja; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (78 %) y creo que el mínimo del día ya se hizo (86 %). Terminaría el día con máximo de hasta 333.30 y mínimo de hasta 329.25 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.4756276933348559
+  },
+  "HYG": {
+   "activo": "HYG",
+   "precio": 76.15,
+   "max": 76.17,
+   "hora_max": "13:15",
+   "min": 76.0625,
+   "hora_min": "10:15",
+   "posicion": 0.813953488372133,
+   "rango": 0.0014133114215284515,
+   "rango_tipico": 0.0027146722296070847,
+   "dia": 0.0003941145559642756,
+   "sesion": 0.0009200841219769718,
+   "vwap": 0.0003910874716430701,
+   "volumen": 0.721194792287196,
+   "volumen_vela": 0.36239248101072313,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 76.18,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 76.14,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.4420465569149649,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.46626200022924685,
+     "ojos": 0.4420465569149649
+    },
+    "final": [
+     76.16999999999997,
+     76.1739593843751,
+     76.21335977915467
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9531645668857289,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9589988383036949,
+     "ojos": 0.9531645668857289
+    },
+    "final": [
+     76.06250000000001,
+     76.06250000000001,
+     76.06250000000001
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.0014653657765006933,
+   "frase": "HYG 76.15: +0.04 % frente a ayer; en la mitad alta del día (máximo 76.17 a las 13:15, mínimo 76.06 a las 10:15); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (44 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 76.21 y mínimo de hasta 76.06 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.29291091281973325
+  },
+  "IBM": {
+   "activo": "IBM",
+   "precio": 280.09,
+   "max": 282.4699,
+   "hora_max": "10:00",
+   "min": 278.53,
+   "hora_min": "12:30",
+   "posicion": 0.3959491357648654,
+   "rango": 0.014145334434351842,
+   "rango_tipico": 0.03281784608271443,
+   "dia": -0.002386379826186169,
+   "sesion": -0.00500888099467145,
+   "vwap": -0.0002181696850992454,
+   "volumen": 0.5426166535368271,
+   "volumen_vela": 0.45139687140786616,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 280.1511204817357,
+    "que": "VWAP del día",
+    "coinciden": 4
+   },
+   "soporte": {
+    "precio": 279.89,
+    "que": "techo reciente",
+    "coinciden": 4
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.868063291257558,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.8559458828914419,
+     "ojos": 0.868063291257558
+    },
+    "final": [
+     282.46989999999994,
+     282.46989999999994,
+     282.98111185956117
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen de la última vela",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.7331357282627097,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.6830394524697446,
+     "ojos": 0.7331357282627097
+    },
+    "final": [
+     278.53000000000003,
+     278.53000000000003,
+     277.03665568848777
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.014145334434351398,
+   "frase": "IBM 280.09: -0.24 % frente a ayer; en la mitad baja del día (máximo 282.47 a las 10:00, mínimo 278.53 a las 12:30); hoy lateral, última hora lateral, semana sube, mes sube; volumen 0.5 veces lo normal. Creo que el máximo del día ya se hizo (87 %) y no está claro si el mínimo ya se hizo (73 %). Terminaría el día con máximo de hasta 282.98 y mínimo de hasta 277.04 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.6405598530654921
+  },
+  "IEF": {
+   "activo": "IEF",
+   "precio": 90.665,
+   "max": 90.775,
+   "hora_max": "09:30",
+   "min": 90.58,
+   "hora_min": "11:45",
+   "posicion": 0.4358974358974602,
+   "rango": 0.00215279311106209,
+   "rango_tipico": 0.003773333935991552,
+   "dia": -0.0010467166152490215,
+   "sesion": -0.0006613392119039219,
+   "vwap": -1.094772044896164e-05,
+   "volumen": 0.7499947324743543,
+   "volumen_vela": 0.5357746883958522,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "baja",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 90.66599258594107,
+    "que": "VWAP del día",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 90.655,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.9297210624559168,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.9044719933963663,
+     "ojos": 0.9297210624559168
+    },
+    "final": [
+     90.77499999999999,
+     90.77499999999999,
+     90.77902905268104
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8335513631291259,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8083105593670696,
+     "ojos": 0.8335513631291259
+    },
+    "final": [
+     90.58000000000001,
+     90.58000000000001,
+     90.5434452352238
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.002152793111061868,
+   "frase": "IEF 90.67: -0.10 % frente a ayer; en la mitad baja del día (máximo 90.78 a las 09:30, mínimo 90.58 a las 11:45); hoy lateral, última hora lateral, semana baja, mes lateral; volumen 0.7 veces lo normal. Creo que el máximo del día ya se hizo (93 %) y creo que el mínimo del día ya se hizo (83 %). Terminaría el día con máximo de hasta 90.78 y mínimo de hasta 90.54 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.046565589520923364
+  },
+  "INTC": {
+   "activo": "INTC",
+   "precio": 56.555,
+   "max": 56.7915,
+   "hora_max": "10:00",
+   "min": 55.36,
+   "hora_min": "09:30",
+   "posicion": 0.8347886831994414,
+   "rango": 0.025858020231213974,
+   "rango_tipico": 0.05496949270882967,
+   "dia": -0.005538948478987171,
+   "sesion": 0.011536397782149876,
+   "vwap": 0.00542078826214043,
+   "volumen": 0.6905908371326828,
+   "volumen_vela": 0.9055363308910349,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "lateral",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 56.6,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 56.35,
+    "que": "piso reciente",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.38036682960962986,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.3960601212226085,
+     "ojos": 0.38036682960962986
+    },
+    "final": [
+     56.79150000000002,
+     56.904514148131845,
+     57.48373907903152
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9449881690363139,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9515295215630899,
+     "ojos": 0.9449881690363139
+    },
+    "final": [
+     55.36000000000002,
+     55.36000000000002,
+     55.36000000000002
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.027899460768277207,
+   "frase": "INTC 56.55: -0.55 % frente a ayer; en la mitad alta del día (máximo 56.79 a las 10:00, mínimo 55.36 a las 09:30); hoy sube, última hora lateral, semana lateral, mes lateral; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (38 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 57.48 y mínimo de hasta 55.36 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.2072256945879571
+  },
+  "IWM": {
+   "activo": "IWM",
+   "precio": 266.28,
+   "max": 266.71,
+   "hora_max": "09:45",
+   "min": 264.571,
+   "hora_min": "10:15",
+   "posicion": 0.7989714820009274,
+   "rango": 0.008084786314448422,
+   "rango_tipico": 0.017483256024409366,
+   "dia": 0.0026357406431207764,
+   "sesion": 0.0017304943194642597,
+   "vwap": 0.0025146222734639956,
+   "volumen": 0.49705688743004234,
+   "volumen_vela": 0.6106820883979173,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 266.59,
+    "que": "piso reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 266.18,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.5042735513607928,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.45864215902262323,
+     "ojos": 0.5042735513607928
+    },
+    "final": [
+     266.70999999999987,
+     266.8058068104581,
+     267.67237580287167
+    ],
+    "porque": [
+     "volumen del día",
+     "agitación de hoy frente a lo normal",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9594284367155108,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9423103591658551,
+     "ojos": 0.9594284367155108
+    },
+    "final": [
+     264.5710000000001,
+     264.5710000000001,
+     264.5710000000001
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen del día",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.008446907674907633,
+   "frase": "IWM 266.28: +0.26 % frente a ayer; en la mitad alta del día (máximo 266.71 a las 09:45, mínimo 264.57 a las 10:15); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (50 %) y creo que el mínimo del día ya se hizo (96 %). Terminaría el día con máximo de hasta 267.67 y mínimo de hasta 264.57 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.6980258521237408
+  },
+  "JNJ": {
+   "activo": "JNJ",
+   "precio": 255.85,
+   "max": 256.405,
+   "hora_max": "09:30",
+   "min": 254.42,
+   "hora_min": "10:00",
+   "posicion": 0.720403022670034,
+   "rango": 0.007802059586510479,
+   "rango_tipico": 0.018907407309600055,
+   "dia": 0.005620627309173898,
+   "sesion": -0.000859140078884657,
+   "vwap": 0.001687466406643301,
+   "volumen": 0.5136095288527593,
+   "volumen_vela": 0.5913355697662223,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "lateral",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 255.9466,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 255.465,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "cambios": [
+    "cruzó el VWAP hacia arriba"
+   ],
+   "pred_max": {
+    "hecho": 0.4528024848079679,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.5008009122453817,
+     "ojos": 0.4528024848079679
+    },
+    "final": [
+     256.4050000000001,
+     256.4584029134113,
+     257.46163016563787
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9145584389859539,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8684176802051603,
+     "ojos": 0.9145584389859539
+    },
+    "final": [
+     254.41999999999993,
+     254.41999999999993,
+     254.14090092922538
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.008011960197356283,
+   "frase": "JNJ 255.85: +0.56 % frente a ayer; en la mitad alta del día (máximo 256.40 a las 09:30, mínimo 254.42 a las 10:00); hoy lateral, última hora lateral, semana lateral, mes baja; volumen 0.5 veces lo normal. En la última vela cruzó el VWAP hacia arriba. No está claro si el máximo ya se hizo (45 %) y creo que el mínimo del día ya se hizo (91 %). Terminaría el día con máximo de hasta 257.46 y mínimo de hasta 254.14 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.12351203412313512
+  },
+  "JPM": {
+   "activo": "JPM",
+   "precio": 309.375,
+   "max": 309.5563,
+   "hora_max": "13:30",
+   "min": 307.0,
+   "hora_min": "09:30",
+   "posicion": 0.9290771818644056,
+   "rango": 0.008326710097720014,
+   "rango_tipico": 0.01842055388074837,
+   "dia": 0.0060975609756097615,
+   "sesion": 0.002836304700162051,
+   "vwap": 0.003966480923467408,
+   "volumen": 0.4427197573886497,
+   "volumen_vela": 0.6226208186990997,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 329.91,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 309.095,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.15867437073783722,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.18442249256222265,
+     "ojos": 0.15867437073783722
+    },
+    "final": [
+     309.55630000000014,
+     310.0371135271095,
+     311.1285645482241
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9521984533838683,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9570211689572117,
+     "ojos": 0.9521984533838683
+    },
+    "final": [
+     306.9999999999999,
+     306.9999999999999,
+     306.9999999999999
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.009892877938467937,
+   "frase": "JPM 309.38: +0.61 % frente a ayer; pegado al máximo (máximo 309.56 a las 13:30, mínimo 307.00 a las 09:30); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.4 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (84 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 311.13 y mínimo de hasta 307.00 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.35753853084141307
+  },
+  "KO": {
+   "activo": "KO",
+   "precio": 93.65,
+   "max": 93.9,
+   "hora_max": "09:30",
+   "min": 93.4,
+   "hora_min": "09:30",
+   "posicion": 0.5,
+   "rango": 0.005353319057815886,
+   "rango_tipico": 0.01668625131045509,
+   "dia": 0.00396655231560894,
+   "sesion": 0.0011224544336949638,
+   "vwap": -6.97188416473038e-05,
+   "volumen": 0.5071868813243469,
+   "volumen_vela": 0.5284112737051649,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "lateral",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 93.65652962475815,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 93.55,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.715303006044457,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7155844279338928,
+     "ojos": 0.715303006044457
+    },
+    "final": [
+     93.89999999999998,
+     93.89999999999998,
+     94.08640304145266
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.7095033813077797,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.705721417585309,
+     "ojos": 0.7095033813077797
+    },
+    "final": [
+     93.4,
+     93.4,
+     93.18642347253893
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "lo que hizo ayer"
+    ]
+   },
+   "rango_final": 0.005353319057815442,
+   "frase": "KO 93.65: +0.40 % frente a ayer; en la mitad alta del día (máximo 93.90 a las 09:30, mínimo 93.40 a las 09:30); hoy lateral, última hora lateral, semana lateral, mes baja; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (72 %) y no está claro si el mínimo ya se hizo (71 %). Terminaría el día con máximo de hasta 94.09 y mínimo de hasta 93.19 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.1916206104690779
+  },
+  "KRE": {
+   "activo": "KRE",
+   "precio": 60.88,
+   "max": 60.99,
+   "hora_max": "10:00",
+   "min": 60.555,
+   "hora_min": "11:15",
+   "posicion": 0.7471264367816118,
+   "rango": 0.007183552142680183,
+   "rango_tipico": 0.016533480519572596,
+   "dia": 0.004454710443821286,
+   "sesion": 0.0013981412945143212,
+   "vwap": 0.0024829466350957397,
+   "volumen": 0.29490836304927504,
+   "volumen_vela": 0.40941239914545846,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 60.915,
+    "que": "techo reciente",
+    "coinciden": 4
+   },
+   "soporte": {
+    "precio": 60.82,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.5273296958473106,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.4415275958428484,
+     "ojos": 0.5273296958473106
+    },
+    "final": [
+     60.99000000000001,
+     61.021067255501514,
+     61.2536617354961
+    ],
+    "porque": [
+     "volumen del día",
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9086640686100923,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8620603266198815,
+     "ojos": 0.9086640686100923
+    },
+    "final": [
+     60.55500000000002,
+     60.55500000000002,
+     60.483674057622245
+    ],
+    "porque": [
+     "volumen del día",
+     "volumen de la última vela",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "rango_final": 0.007696594096300746,
+   "frase": "KRE 60.88: +0.45 % frente a ayer; en la mitad alta del día (máximo 60.99 a las 10:00, mínimo 60.55 a las 11:15); hoy lateral, última hora lateral, semana sube, mes baja; volumen 0.3 veces lo normal. No está claro si el máximo ya se hizo (53 %) y creo que el mínimo del día ya se hizo (91 %). Terminaría el día con máximo de hasta 61.25 y mínimo de hasta 60.48 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.37822022002855493
+  },
+  "LQD": {
+   "activo": "LQD",
+   "precio": 102.89,
+   "max": 103.0374,
+   "hora_max": "09:30",
+   "min": 102.725,
+   "hora_min": "11:45",
+   "posicion": 0.5281690140845087,
+   "rango": 0.003041129228522843,
+   "rango_tipico": 0.0030490615720706327,
+   "dia": -0.00029148853478433434,
+   "sesion": -0.0003886136209074742,
+   "vwap": 0.00021933919188343864,
+   "volumen": 0.6751741135576663,
+   "volumen_vela": 0.5014645997446252,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "lateral",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 102.8901,
+    "que": "piso reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 102.8674371394667,
+    "que": "VWAP del día",
+    "coinciden": 3
+   },
+   "cambios": [
+    "cruzó el VWAP hacia arriba"
+   ],
+   "pred_max": {
+    "hecho": 0.9539593606273991,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.9301034099719003,
+     "ojos": 0.9539593606273991
+    },
+    "final": [
+     103.03739999999999,
+     103.03739999999999,
+     103.03739999999999
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9452361370407069,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9394499465188406,
+     "ojos": 0.9452361370407069
+    },
+    "final": [
+     102.72500000000001,
+     102.72500000000001,
+     102.72500000000001
+    ],
+    "porque": [
+     "volumen de la última vela",
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.003041129228522621,
+   "frase": "LQD 102.89: -0.03 % frente a ayer; en la mitad alta del día (máximo 103.04 a las 09:30, mínimo 102.72 a las 11:45); hoy lateral, última hora lateral, semana lateral, mes lateral; volumen 0.7 veces lo normal. En la última vela cruzó el VWAP hacia arriba. Creo que el máximo del día ya se hizo (95 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 103.04 y mínimo de hasta 102.73 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.08162226103935812
+  },
+  "MA": {
+   "activo": "MA",
+   "precio": 674.17,
+   "max": 674.67,
+   "hora_max": "13:30",
+   "min": 670.6935,
+   "hora_min": "09:30",
+   "posicion": 0.8742612850496664,
+   "rango": 0.005928937733853168,
+   "rango_tipico": 0.015637878805801697,
+   "dia": 0.006404132083358105,
+   "sesion": 0.0017533692922628852,
+   "vwap": 0.0014874706812351146,
+   "volumen": 0.5436972002098042,
+   "volumen_vela": 0.7797707060966463,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 682.16,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 674.14,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.2518109059304881,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.28413312653216843,
+     "ojos": 0.2518109059304881
+    },
+    "final": [
+     674.6699999999998,
+     675.2688242122605,
+     677.0789450195849
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9325637267269684,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9377375035880259,
+     "ojos": 0.9325637267269684
+    },
+    "final": [
+     670.6934999999999,
+     670.6934999999999,
+     670.6934999999999
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.006821781055371234,
+   "frase": "MA 674.17: +0.64 % frente a ayer; pegado al máximo (máximo 674.67 a las 13:30, mínimo 670.69 a las 09:30); hoy lateral, última hora sube, semana sube, mes sube; volumen 0.5 veces lo normal. En la última vela hizo nuevo máximo del día. No está claro si el máximo ya se hizo (25 %) y creo que el mínimo del día ya se hizo (93 %). Terminaría el día con máximo de hasta 677.08 y mínimo de hasta 670.69 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.18043976863555922
+  },
+  "MCD": {
+   "activo": "MCD",
+   "precio": 285.11,
+   "max": 286.5,
+   "hora_max": "09:30",
+   "min": 284.33,
+   "hora_min": "11:15",
+   "posicion": 0.3594470046083059,
+   "rango": 0.007631976928217377,
+   "rango_tipico": 0.016843027336668426,
+   "dia": 0.004226691557183582,
+   "sesion": -0.004434667225364786,
+   "vwap": -0.0003574168320641391,
+   "volumen": 0.58048389222259,
+   "volumen_vela": 0.533417698120988,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "baja",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 285.12,
+    "que": "techo reciente",
+    "coinciden": 5
+   },
+   "soporte": {
+    "precio": 285.06,
+    "que": "techo reciente",
+    "coinciden": 5
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8642546127478271,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7936181550270226,
+     "ojos": 0.8642546127478271
+    },
+    "final": [
+     286.50000000000006,
+     286.50000000000006,
+     287.1195185123712
+    ],
+    "porque": [
+     "salto de la apertura",
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.6856348591037917,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.5426681119221726,
+     "ojos": 0.6856348591037917
+    },
+    "final": [
+     284.3300000000001,
+     284.3300000000001,
+     282.9805873737755
+    ],
+    "porque": [
+     "salto de la apertura",
+     "tiempo desde el extremo contrario",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.0076319769282171546,
+   "frase": "MCD 285.11: +0.42 % frente a ayer; en la mitad baja del día (máximo 286.50 a las 09:30, mínimo 284.33 a las 11:15); hoy baja, última hora lateral, semana sube, mes lateral; volumen 0.6 veces lo normal. Creo que el máximo del día ya se hizo (86 %) y no está claro si el mínimo ya se hizo (69 %). Terminaría el día con máximo de hasta 287.12 y mínimo de hasta 282.98 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.6339592040497176
+  },
+  "MMM": {
+   "activo": "MMM",
+   "precio": 185.41,
+   "max": 185.63,
+   "hora_max": "09:30",
+   "min": 184.24,
+   "hora_min": "10:15",
+   "posicion": 0.8417266187050353,
+   "rango": 0.007544507164567893,
+   "rango_tipico": 0.02691332199427321,
+   "dia": 0.003029483364890506,
+   "sesion": -0.00021569156106759912,
+   "vwap": 0.0036463007205800313,
+   "volumen": 0.4520304621249856,
+   "volumen_vela": 0.5292912925078213,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 185.58,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 185.27,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.25967964612751065,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.2919950065488046,
+     "ojos": 0.25967964612751065
+    },
+    "final": [
+     185.62999999999997,
+     185.87706198817335,
+     186.6473681865775
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9186795759121641,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8877559111287763,
+     "ojos": 0.9186795759121641
+    },
+    "final": [
+     184.23999999999998,
+     184.23999999999998,
+     184.09830235221543
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.00888548625799701,
+   "frase": "MMM 185.41: +0.30 % frente a ayer; en la mitad alta del día (máximo 185.63 a las 09:30, mínimo 184.24 a las 10:15); hoy lateral, última hora sube, semana sube, mes lateral; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (26 %) y creo que el mínimo del día ya se hizo (92 %). Terminaría el día con máximo de hasta 186.65 y mínimo de hasta 184.10 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.4605951482383865
+  },
+  "MRK": {
+   "activo": "MRK",
+   "precio": 137.95,
+   "max": 138.7972,
+   "hora_max": "09:30",
+   "min": 136.77,
+   "hora_min": "09:30",
+   "posicion": 0.5820836621941506,
+   "rango": 0.014821963880967903,
+   "rango_tipico": 0.0185333191948287,
+   "dia": 0.012923122108818408,
+   "sesion": 0.0056130631287358845,
+   "vwap": 0.0020854331217794453,
+   "volumen": 0.6909028884902174,
+   "volumen_vela": 0.7151120365920944,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 138.48,
+    "que": "máximo de ayer",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 137.84,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8304740490453625,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7929479488779388,
+     "ojos": 0.8304740490453625
+    },
+    "final": [
+     138.79719999999995,
+     138.79719999999995,
+     139.17733584630005
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9310842157965573,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8931720124897478,
+     "ojos": 0.9310842157965573
+    },
+    "final": [
+     136.76999999999995,
+     136.76999999999995,
+     136.65190068400773
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.014821963880967903,
+   "frase": "MRK 137.95: +1.29 % frente a ayer; en la mitad alta del día (máximo 138.80 a las 09:30, mínimo 136.77 a las 09:30); hoy sube, última hora lateral, semana sube, mes lateral; volumen 0.7 veces lo normal. Creo que el máximo del día ya se hizo (83 %) y creo que el mínimo del día ya se hizo (93 %). Terminaría el día con máximo de hasta 139.18 y mínimo de hasta 136.65 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.4203123466480784
+  },
+  "MS": {
+   "activo": "MS",
+   "precio": 166.72,
+   "max": 168.175,
+   "hora_max": "09:30",
+   "min": 165.88,
+   "hora_min": "11:00",
+   "posicion": 0.36601307189542376,
+   "rango": 0.013835302628406154,
+   "rango_tipico": 0.022765350924931704,
+   "dia": -0.003407256859345953,
+   "sesion": -0.006673021925643452,
+   "vwap": 0.0005815049430839547,
+   "volumen": 0.4765882647013764,
+   "volumen_vela": 0.49122697226893963,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "baja",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 166.75,
+    "que": "piso reciente",
+    "coinciden": 4
+   },
+   "soporte": {
+    "precio": 166.62310783915953,
+    "que": "VWAP del día",
+    "coinciden": 5
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.9638929114191084,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.9535593111858545,
+     "ojos": 0.9638929114191084
+    },
+    "final": [
+     168.17499999999995,
+     168.17499999999995,
+     168.17499999999995
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8334048307673644,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8001422783648672,
+     "ojos": 0.8334048307673644
+    },
+    "final": [
+     165.88,
+     165.88,
+     165.49202213267398
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.013835302628405932,
+   "frase": "MS 166.72: -0.34 % frente a ayer; en la mitad baja del día (máximo 168.18 a las 09:30, mínimo 165.88 a las 11:00); hoy baja, última hora lateral, semana sube, mes lateral; volumen 0.5 veces lo normal. Creo que el máximo del día ya se hizo (96 %) y creo que el mínimo del día ya se hizo (83 %). Terminaría el día con máximo de hasta 168.17 y mínimo de hasta 165.49 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -2.053888908465131
+  },
+  "MSFT": {
+   "activo": "MSFT",
+   "precio": 458.39,
+   "max": 460.3199,
+   "hora_max": "09:30",
+   "min": 454.6,
+   "hora_min": "10:15",
+   "posicion": 0.6625989964859467,
+   "rango": 0.012582270127584616,
+   "rango_tipico": 0.02638037178985808,
+   "dia": -0.0011331197838356788,
+   "sesion": -0.0004361194094942844,
+   "vwap": 0.0023221350237441207,
+   "volumen": 0.43000999643730636,
+   "volumen_vela": 0.4278346306496846,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 458.91,
+    "que": "cierre de ayer",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 458.32,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.7306414230168312,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.6450774514711984,
+     "ojos": 0.7306414230168312
+    },
+    "final": [
+     460.3199000000002,
+     460.3199000000002,
+     462.3627250635054
+    ],
+    "porque": [
+     "volumen del día",
+     "volumen de la última vela",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9297903312853887,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8908901053401823,
+     "ojos": 0.9297903312853887
+    },
+    "final": [
+     454.6000000000002,
+     454.6000000000002,
+     454.18723142014005
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "volumen del día"
+    ]
+   },
+   "rango_final": 0.012582270127584616,
+   "frase": "MSFT 458.39: -0.11 % frente a ayer; en la mitad alta del día (máximo 460.32 a las 09:30, mínimo 454.60 a las 10:15); hoy lateral, última hora lateral, semana sube, mes baja; volumen 0.4 veces lo normal. No está claro si el máximo ya se hizo (73 %) y creo que el mínimo del día ya se hizo (93 %). Terminaría el día con máximo de hasta 462.36 y mínimo de hasta 454.19 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.8201261518300254
+  },
+  "NEM": {
+   "activo": "NEM",
+   "precio": 107.04,
+   "max": 107.55,
+   "hora_max": "09:45",
+   "min": 106.1572,
+   "hora_min": "11:15",
+   "posicion": 0.6338311315336064,
+   "rango": 0.013120165188983846,
+   "rango_tipico": 0.03046226515783823,
+   "dia": 0.004976058586048326,
+   "sesion": 0.007814706713115571,
+   "vwap": 0.0029071216435538894,
+   "volumen": 0.4795146710827613,
+   "volumen_vela": 0.5213812704277389,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 107.18,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 106.91,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.6586037150282518,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.5742979940952541,
+     "ojos": 0.6586037150282518
+    },
+    "final": [
+     107.54999999999998,
+     107.54999999999998,
+     108.27080294585834
+    ],
+    "porque": [
+     "volumen del día",
+     "SPY frente a su propio extremo",
+     "tendencia del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8538225604722793,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.7977182105372155,
+     "ojos": 0.8538225604722793
+    },
+    "final": [
+     106.15720000000002,
+     106.15720000000002,
+     105.74169408566003
+    ],
+    "porque": [
+     "volumen del día",
+     "volumen de la última vela",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.013120165188983623,
+   "frase": "NEM 107.04: +0.50 % frente a ayer; en la mitad alta del día (máximo 107.55 a las 09:45, mínimo 106.16 a las 11:15); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (66 %) y creo que el mínimo del día ya se hizo (85 %). Terminaría el día con máximo de hasta 108.27 y mínimo de hasta 105.74 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.1950563023375445
+  },
+  "NFLX": {
+   "activo": "NFLX",
+   "precio": 64.49,
+   "max": 64.91,
+   "hora_max": "10:45",
+   "min": 63.4,
+   "hora_min": "09:30",
+   "posicion": 0.7218543046357601,
+   "rango": 0.023817034700315487,
+   "rango_tipico": 0.029543980595283736,
+   "dia": 0.020411392405063067,
+   "sesion": 0.015910522999369903,
+   "vwap": 0.0012339630497246734,
+   "volumen": 0.8726302564523093,
+   "volumen_vela": 0.733526442662233,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 64.79,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 64.41051979855501,
+    "que": "VWAP del día",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.7243669500374448,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7110039486345685,
+     "ojos": 0.7243669500374448
+    },
+    "final": [
+     64.90999999999998,
+     64.90999999999998,
+     65.23232236730736
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tendencia del día",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9718250645313399,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9686480638701562,
+     "ojos": 0.9718250645313399
+    },
+    "final": [
+     63.39999999999997,
+     63.39999999999997,
+     63.39999999999997
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.02381703470031571,
+   "frase": "NFLX 64.49: +2.04 % frente a ayer; en la mitad alta del día (máximo 64.91 a las 10:45, mínimo 63.40 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.9 veces lo normal. No está claro si el máximo ya se hizo (72 %) y creo que el mínimo del día ya se hizo (97 %). Terminaría el día con máximo de hasta 65.23 y mínimo de hasta 63.40 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.6810144927924469
+  },
+  "NKE": {
+   "activo": "NKE",
+   "precio": 32.755,
+   "max": 32.88,
+   "hora_max": "09:30",
+   "min": 32.32,
+   "hora_min": "10:15",
+   "posicion": 0.7767857142857152,
+   "rango": 0.017326732673267342,
+   "rango_tipico": 0.0277912921279152,
+   "dia": 0.004138565297363783,
+   "sesion": 0.001988375650046059,
+   "vwap": 0.004450755513257132,
+   "volumen": 0.697641528859221,
+   "volumen_vela": 0.5913496919200788,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "lateral",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 32.88,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 32.745,
+    "que": "máximo de ayer",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.5170083029207475,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.49851863163969334,
+     "ojos": 0.5170083029207475
+    },
+    "final": [
+     32.879999999999995,
+     32.89291079426244,
+     33.120868972894144
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9403829225349323,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9381297973697635,
+     "ojos": 0.9403829225349323
+    },
+    "final": [
+     32.31999999999999,
+     32.31999999999999,
+     32.31999999999999
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.017726200317526253,
+   "frase": "NKE 32.76: +0.41 % frente a ayer; en la mitad alta del día (máximo 32.88 a las 09:30, mínimo 32.32 a las 10:15); hoy lateral, última hora lateral, semana lateral, mes baja; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (52 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 33.12 y mínimo de hasta 32.32 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.12548678268705193
+  },
+  "NVDA": {
+   "activo": "NVDA",
+   "precio": 139.17,
+   "max": 139.63,
+   "hora_max": "13:00",
+   "min": 133.6065,
+   "hora_min": "09:30",
+   "posicion": 0.92363243961152,
+   "rango": 0.04508388439185218,
+   "rango_tipico": 0.04667215783048706,
+   "dia": 0.03142370117838866,
+   "sesion": 0.03935772964899176,
+   "vwap": 0.01866270656904989,
+   "volumen": 0.7585722469507192,
+   "volumen_vela": 1.043642945071418,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 139.63,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 136.6202955134555,
+    "que": "VWAP del día",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.29614145171524836,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.2878519515189765,
+     "ojos": 0.29614145171524836
+    },
+    "final": [
+     139.62999999999997,
+     140.1656703854826,
+     141.81783793240422
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "precio frente al medio del día (VWAP)",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9944476927241984,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9923792567261193,
+     "ojos": 0.9944476927241984
+    },
+    "final": [
+     133.60650000000007,
+     133.60650000000007,
+     133.60650000000007
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)",
+     "tendencia del día"
+    ]
+   },
+   "rango_final": 0.04909319820130409,
+   "frase": "NVDA 139.17: +3.14 % frente a ayer; pegado al máximo (máximo 139.63 a las 13:00, mínimo 133.61 a las 09:30); hoy sube, última hora sube, semana sube, mes baja; volumen 0.8 veces lo normal. No está claro si el máximo ya se hizo (30 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 141.82 y mínimo de hasta 133.61 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 1.7065966860261177
+  },
+  "ORCL": {
+   "activo": "ORCL",
+   "precio": 117.75,
+   "max": 118.5,
+   "hora_max": "09:45",
+   "min": 115.61,
+   "hora_min": "09:30",
+   "posicion": 0.740484429065744,
+   "rango": 0.02499783755730478,
+   "rango_tipico": 0.043340849801903225,
+   "dia": -0.0026257834999152685,
+   "sesion": 0.005121638924455718,
+   "vwap": 0.003921911516944876,
+   "volumen": 0.3325981953540492,
+   "volumen_vela": 0.32444531943182175,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 118.06,
+    "que": "cierre de ayer",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 117.7,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.5717964308517685,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.5595463071063863,
+     "ojos": 0.5717964308517685
+    },
+    "final": [
+     118.50000000000003,
+     118.50000000000003,
+     119.62727006173314
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "volumen de la última vela"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9472364858600019,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9317046844055257,
+     "ojos": 0.9472364858600019
+    },
+    "final": [
+     115.61,
+     115.61,
+     115.61
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.024997837557305003,
+   "frase": "ORCL 117.75: -0.26 % frente a ayer; en la mitad alta del día (máximo 118.50 a las 09:45, mínimo 115.61 a las 09:30); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.3 veces lo normal. No está claro si el máximo ya se hizo (57 %) y creo que el mínimo del día ya se hizo (95 %). Terminaría el día con máximo de hasta 119.63 y mínimo de hasta 115.61 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.37046257875518296
+  },
+  "PEP": {
+   "activo": "PEP",
+   "precio": 139.63,
+   "max": 140.155,
+   "hora_max": "09:30",
+   "min": 139.39,
+   "hora_min": "10:45",
+   "posicion": 0.31372549019608426,
+   "rango": 0.005488198579525205,
+   "rango_tipico": 0.020237106050390308,
+   "dia": 0.0030170246390344158,
+   "sesion": -0.0013588900014304128,
+   "vwap": -0.00048141920481992173,
+   "volumen": 0.55332070677987,
+   "volumen_vela": 0.4208959571452426,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 139.6972529404261,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 139.48,
+    "que": "piso reciente",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8281143584208117,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7785160709743005,
+     "ojos": 0.8281143584208117
+    },
+    "final": [
+     140.15499999999997,
+     140.15499999999997,
+     140.4183931081874
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "volumen de la última vela"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.45257811205848736,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.45076387002719215,
+     "ojos": 0.45257811205848736
+    },
+    "final": [
+     139.39000000000004,
+     139.3373587563838,
+     138.79336509784875
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.005868069058533987,
+   "frase": "PEP 139.63: +0.30 % frente a ayer; en la mitad baja del día (máximo 140.16 a las 09:30, mínimo 139.39 a las 10:45); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.6 veces lo normal. Creo que el máximo del día ya se hizo (83 %) y no está claro si el mínimo ya se hizo (45 %). Terminaría el día con máximo de hasta 140.42 y mínimo de hasta 138.79 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.36990277489892764
+  },
+  "PFE": {
+   "activo": "PFE",
+   "precio": 26.465,
+   "max": 26.4899,
+   "hora_max": "13:30",
+   "min": 26.265,
+   "hora_min": "10:00",
+   "posicion": 0.8892841262783503,
+   "rango": 0.008562726061298154,
+   "rango_tipico": 0.02154168022196301,
+   "dia": 0.007422915873620095,
+   "sesion": 0.003032025772218949,
+   "vwap": 0.0044048646104637434,
+   "volumen": 0.557149427614389,
+   "volumen_vela": 0.9088258900754105,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 29.4,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 26.45,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.1904856439019782,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.2502415547279526,
+     "ojos": 0.1904856439019782
+    },
+    "final": [
+     26.4899,
+     26.53016043225844,
+     26.637618792463062
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9326707316434774,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9328006307351707,
+     "ojos": 0.9326707316434774
+    },
+    "final": [
+     26.265,
+     26.265,
+     26.265
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.010095580896951839,
+   "frase": "PFE 26.46: +0.74 % frente a ayer; pegado al máximo (máximo 26.49 a las 13:30, mínimo 26.27 a las 10:00); hoy lateral, última hora sube, semana sube, mes baja; volumen 0.6 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (81 %) y creo que el mínimo del día ya se hizo (93 %). Terminaría el día con máximo de hasta 26.64 y mínimo de hasta 26.27 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.1003322320804611
+  },
+  "PG": {
+   "activo": "PG",
+   "precio": 175.5,
+   "max": 175.562,
+   "hora_max": "10:30",
+   "min": 174.79,
+   "hora_min": "09:30",
+   "posicion": 0.9196891191709712,
+   "rango": 0.004416728645803669,
+   "rango_tipico": 0.012999772783302554,
+   "dia": 0.008968609865470878,
+   "sesion": 0.0035739814152966343,
+   "vwap": 0.0014204143624558796,
+   "volumen": 0.7980301499511857,
+   "volumen_vela": 0.7196200973964404,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 175.56,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 175.25107086191198,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.1564293039099791,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.1457719517259101,
+     "ojos": 0.1564293039099791
+    },
+    "final": [
+     175.56200000000007,
+     175.80715031765527,
+     176.31320708942783
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9006139591259232,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8628259875158905,
+     "ojos": 0.9006139591259232
+    },
+    "final": [
+     174.79000000000002,
+     174.79000000000002,
+     174.63613363083502
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "rango_final": 0.005819270654243702,
+   "frase": "PG 175.50: +0.90 % frente a ayer; pegado al máximo (máximo 175.56 a las 10:30, mínimo 174.79 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.8 veces lo normal. Creo que todavía hará un nuevo máximo (84 %) y creo que el mínimo del día ya se hizo (90 %). Terminaría el día con máximo de hasta 176.31 y mínimo de hasta 174.64 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.4110616387684902
+  },
+  "QQQ": {
+   "activo": "QQQ",
+   "precio": 674.79,
+   "max": 674.97,
+   "hora_max": "13:30",
+   "min": 666.39,
+   "hora_min": "09:30",
+   "posicion": 0.9790209790209717,
+   "rango": 0.012875343267455985,
+   "rango_tipico": 0.021971403644413745,
+   "dia": 0.008368325886519479,
+   "sesion": 0.01016467065868265,
+   "vwap": 0.0046581700664094505,
+   "volumen": 0.6751605391223932,
+   "volumen_vela": 0.5683501453310714,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 675.45,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 673.74,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.11176334902146894,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.0926383490559933,
+     "ojos": 0.11176334902146894
+    },
+    "final": [
+     675.1527791596608,
+     676.7609694901457,
+     680.0133314562125
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9785564931776621,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9777274598582523,
+     "ojos": 0.9785564931776621
+    },
+    "final": [
+     666.3900000000001,
+     666.3900000000001,
+     666.3900000000001
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.015562912844048649,
+   "frase": "QQQ 674.79: +0.84 % frente a ayer; pegado al máximo (máximo 674.97 a las 13:30, mínimo 666.39 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.7 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (89 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 680.01 y mínimo de hasta 666.39 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.5943419322861877
+  },
+  "SBUX": {
+   "activo": "SBUX",
+   "precio": 105.3,
+   "max": 105.4,
+   "hora_max": "09:45",
+   "min": 104.55,
+   "hora_min": "09:30",
+   "posicion": 0.8823529411764618,
+   "rango": 0.008130081300813163,
+   "rango_tipico": 0.022543269725701753,
+   "dia": 0.005538579067990712,
+   "sesion": 0.004675126419234843,
+   "vwap": 0.0023774505184681605,
+   "volumen": 0.4713054364144141,
+   "volumen_vela": 0.750910380704658,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 105.33,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 105.05024823287354,
+    "que": "VWAP del día",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.2649614239871971,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.23502789205064628,
+     "ojos": 0.2649614239871971
+    },
+    "final": [
+     105.39999999999999,
+     105.5839530484302,
+     106.05237483685062
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9209511470951774,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9027370307257044,
+     "ojos": 0.9209511470951774
+    },
+    "final": [
+     104.55000000000003,
+     104.55000000000003,
+     104.50281537868673
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.009889555699953867,
+   "frase": "SBUX 105.30: +0.55 % frente a ayer; pegado al máximo (máximo 105.40 a las 09:45, mínimo 104.55 a las 09:30); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.5 veces lo normal. No está claro si el máximo ya se hizo (26 %) y creo que el mínimo del día ya se hizo (92 %). Terminaría el día con máximo de hasta 106.05 y mínimo de hasta 104.50 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.07812778113986107
+  },
+  "SCCO": {
+   "activo": "SCCO",
+   "precio": 143.49,
+   "max": 144.69,
+   "hora_max": "09:45",
+   "min": 142.05,
+   "hora_min": "11:00",
+   "posicion": 0.5454545454545474,
+   "rango": 0.01858500527983087,
+   "rango_tipico": 0.02993915864408092,
+   "dia": 0.007300807300807399,
+   "sesion": 0.006594177481585417,
+   "vwap": 0.0023979199229213766,
+   "volumen": 0.6896700360689317,
+   "volumen_vela": 0.5386539752272863,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 144.69,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 143.35,
+    "que": "techo reciente",
+    "coinciden": 11
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8467743926302479,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.7548363087836449,
+     "ojos": 0.8467743926302479
+    },
+    "final": [
+     144.69000000000003,
+     144.69000000000003,
+     145.40049080672446
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "volumen de la última vela"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.879381052734542,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8159365981481809,
+     "ojos": 0.879381052734542
+    },
+    "final": [
+     142.05,
+     142.05,
+     141.47846151037268
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.01858500527983109,
+   "frase": "SCCO 143.49: +0.73 % frente a ayer; en la mitad alta del día (máximo 144.69 a las 09:45, mínimo 142.05 a las 11:00); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.7 veces lo normal. Creo que el máximo del día ya se hizo (85 %) y creo que el mínimo del día ya se hizo (88 %). Terminaría el día con máximo de hasta 145.40 y mínimo de hasta 141.48 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.01047590907646165
+  },
+  "SLV": {
+   "activo": "SLV",
+   "precio": 37.5389,
+   "max": 37.68,
+   "hora_max": "12:45",
+   "min": 36.74,
+   "hora_min": "09:30",
+   "posicion": 0.8498936170212745,
+   "rango": 0.025585193249863858,
+   "rango_tipico": 0.024020170526206197,
+   "dia": 0.003177445216461683,
+   "sesion": 0.021744692433315116,
+   "vwap": 0.00981302466482492,
+   "volumen": 0.9045223768496445,
+   "volumen_vela": 0.744448435935979,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "lateral",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 37.595,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 37.42,
+    "que": "cierre de ayer",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.4846950722995361,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.47006936055162696,
+     "ojos": 0.4846950722995361
+    },
+    "final": [
+     37.67999999999999,
+     37.70630440044155,
+     37.983104507118505
+    ],
+    "porque": [
+     "salto de la apertura",
+     "tendencia del día",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9881021378452141,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9867786281012028,
+     "ojos": 0.9881021378452141
+    },
+    "final": [
+     36.74,
+     36.74,
+     36.74
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.02630115406754352,
+   "frase": "SLV 37.54: +0.32 % frente a ayer; en la mitad alta del día (máximo 37.68 a las 12:45, mínimo 36.74 a las 09:30); hoy sube, última hora lateral, semana lateral, mes lateral; volumen 0.9 veces lo normal. No está claro si el máximo ya se hizo (48 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 37.98 y mínimo de hasta 36.74 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 1.1413537633285253
+  },
+  "SMH": {
+   "activo": "SMH",
+   "precio": 446.47,
+   "max": 446.7499,
+   "hora_max": "13:30",
+   "min": 436.88,
+   "hora_min": "09:30",
+   "posicion": 0.9716410500612978,
+   "rango": 0.022591787218458226,
+   "rango_tipico": 0.039705083286720066,
+   "dia": 0.005902895122225971,
+   "sesion": 0.018570483425729645,
+   "vwap": 0.007495478757386875,
+   "volumen": 0.5357851282889843,
+   "volumen_vela": 0.8442871890306358,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "lateral",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 457.785,
+    "que": "piso reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 445.28,
+    "que": "techo reciente",
+    "coinciden": 4
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.1362321264228278,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.10246555219682649,
+     "ojos": 0.1362321264228278
+    },
+    "final": [
+     446.92026958756355,
+     448.91885366799795,
+     452.97345638673886
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9710952737124413,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9695877032356138,
+     "ojos": 0.9710952737124413
+    },
+    "final": [
+     436.88000000000005,
+     436.88000000000005,
+     436.88000000000005
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.027556431212227395,
+   "frase": "SMH 446.47: +0.59 % frente a ayer; pegado al máximo (máximo 446.75 a las 13:30, mínimo 436.88 a las 09:30); hoy sube, última hora lateral, semana lateral, mes lateral; volumen 0.5 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (86 %) y creo que el mínimo del día ya se hizo (97 %). Terminaría el día con máximo de hasta 452.97 y mínimo de hasta 436.88 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.5498226298269008
+  },
+  "SPY": {
+   "activo": "SPY",
+   "precio": 732.79,
+   "max": 732.96,
+   "hora_max": "13:30",
+   "min": 726.94,
+   "hora_min": "09:30",
+   "posicion": 0.9717607973421806,
+   "rango": 0.008281288689575561,
+   "rango_tipico": 0.018787917784458763,
+   "dia": 0.0056127350075476645,
+   "sesion": 0.005875005147492729,
+   "vwap": 0.0034424407367075194,
+   "volumen": 0.48739313781281235,
+   "volumen_vela": 0.8508584417880817,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 733.0993,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 732.05,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.12904504137074416,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.1065458433609113,
+     "ojos": 0.12904504137074416
+    },
+    "final": [
+     733.0434672048785,
+     734.1664963194955,
+     736.4347773256848
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9779907593096843,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9772100638678214,
+     "ojos": 0.9779907593096843
+    },
+    "final": [
+     726.9400000000002,
+     726.9400000000002,
+     726.9400000000002
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "rango_final": 0.009940980437856517,
+   "frase": "SPY 732.79: +0.56 % frente a ayer; pegado al máximo (máximo 732.96 a las 13:30, mínimo 726.94 a las 09:30); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.5 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (87 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 736.43 y mínimo de hasta 726.94 (9 de cada 10 veces no pasa de ahí)."
+  },
+  "T": {
+   "activo": "T",
+   "precio": 24.165,
+   "max": 24.27,
+   "hora_max": "09:45",
+   "min": 24.003,
+   "hora_min": "09:30",
+   "posicion": 0.6067415730337055,
+   "rango": 0.011123609548806312,
+   "rango_tipico": 0.020945345297328832,
+   "dia": 0.008977035490605356,
+   "sesion": 0.003529900332225999,
+   "vwap": 0.0004152932024241718,
+   "volumen": 0.5550863120682752,
+   "volumen_vela": 0.40602188229338937,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 24.18,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 24.15496860573327,
+    "que": "VWAP del día",
+    "coinciden": 3
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.7752731197116893,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.625520225275306,
+     "ojos": 0.7752731197116893
+    },
+    "final": [
+     24.27,
+     24.27,
+     24.390531578679198
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "volumen de la última vela",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8745471282759191,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.7975784733973399,
+     "ojos": 0.8745471282759191
+    },
+    "final": [
+     24.002999999999997,
+     24.002999999999997,
+     23.92657164215462
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.011123609548806535,
+   "frase": "T 24.16: +0.90 % frente a ayer; en la mitad alta del día (máximo 24.27 a las 09:45, mínimo 24.00 a las 09:30); hoy lateral, última hora lateral, semana sube, mes sube; volumen 0.6 veces lo normal. No está claro si el máximo ya se hizo (78 %) y creo que el mínimo del día ya se hizo (87 %). Terminaría el día con máximo de hasta 24.39 y mínimo de hasta 23.93 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.2933235262334981
+  },
+  "TLT": {
+   "activo": "TLT",
+   "precio": 79.7149,
+   "max": 80.06,
+   "hora_max": "09:30",
+   "min": 79.6,
+   "hora_min": "11:45",
+   "posicion": 0.2497826086956604,
+   "rango": 0.005778894472362017,
+   "rango_tipico": 0.005252278681633471,
+   "dia": -0.00206685027541309,
+   "sesion": -0.0033145786446612258,
+   "vwap": -0.0006661378507859528,
+   "volumen": 0.6811194552068399,
+   "volumen_vela": 1.3250445044712902,
+   "tendencia": {
+    "última hora": "baja",
+    "hoy": "baja",
+    "semana": "baja",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 79.74,
+    "que": "piso reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 79.6,
+    "que": "piso reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.9902304181638628,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.9846129040384933,
+     "ojos": 0.9902304181638628
+    },
+    "final": [
+     80.05999999999997,
+     80.05999999999997,
+     80.05999999999997
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer",
+     "tendencia del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.730918984224735,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.7019698993698593,
+     "ojos": 0.730918984224735
+    },
+    "final": [
+     79.59999999999998,
+     79.59999999999998,
+     79.49977281823536
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "distancia al extremo contrario",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.005778894472361795,
+   "frase": "TLT 79.71: -0.21 % frente a ayer; en la mitad baja del día (máximo 80.06 a las 09:30, mínimo 79.60 a las 11:45); hoy baja, última hora baja, semana baja, mes lateral; volumen 0.7 veces lo normal. Creo que el máximo del día ya se hizo (99 %) y no está claro si el mínimo ya se hizo (73 %). Terminaría el día con máximo de hasta 80.06 y mínimo de hasta 79.50 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.6730741976583818
+  },
+  "TSLA": {
+   "activo": "TSLA",
+   "precio": 393.59,
+   "max": 394.8,
+   "hora_max": "13:00",
+   "min": 385.16,
+   "hora_min": "10:00",
+   "posicion": 0.8744813278008259,
+   "rango": 0.025028559559663544,
+   "rango_tipico": 0.03699463398556613,
+   "dia": 0.003646470828233328,
+   "sesion": 0.005235735812432862,
+   "vwap": 0.009556555030032055,
+   "volumen": 0.7746169442410438,
+   "volumen_vela": 0.43693836868090036,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 394.8,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 393.13,
+    "que": "máximo de ayer",
+    "coinciden": 6
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.3420176587707949,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.3532653836974399,
+     "ojos": 0.3420176587707949
+    },
+    "final": [
+     394.8000000000001,
+     395.6450668962037,
+     399.04649139050156
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9776340198996278,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9745861681667182,
+     "ojos": 0.9776340198996278
+    },
+    "final": [
+     385.15999999999997,
+     385.15999999999997,
+     385.15999999999997
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.027222626690735607,
+   "frase": "TSLA 393.59: +0.36 % frente a ayer; pegado al máximo (máximo 394.80 a las 13:00, mínimo 385.16 a las 10:00); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.8 veces lo normal. No está claro si el máximo ya se hizo (34 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 399.05 y mínimo de hasta 385.16 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.19139417875717102
+  },
+  "UNG": {
+   "activo": "UNG",
+   "precio": 10.245,
+   "max": 10.435,
+   "hora_max": "11:00",
+   "min": 10.22,
+   "hora_min": "13:30",
+   "posicion": 0.11627906976743532,
+   "rango": 0.021037181996086174,
+   "rango_tipico": 0.026206749989606815,
+   "dia": -0.006304558680892414,
+   "sesion": -0.003404669260700377,
+   "vwap": -0.00814565994864036,
+   "volumen": 0.5645585454076906,
+   "volumen_vela": 0.4996442943896191,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "baja",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 10.275,
+    "que": "piso reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 10.2401,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [
+    "hizo nuevo mínimo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.9879954011172741,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.9823010141425795,
+     "ojos": 0.9879954011172741
+    },
+    "final": [
+     10.435000000000002,
+     10.435000000000002,
+     10.435000000000002
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "volumen de la última vela",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.3536649670335303,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.3442054386437139,
+     "ojos": 0.3536649670335303
+    },
+    "final": [
+     10.22,
+     10.202565607529062,
+     10.123915349037242
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.022781955187763048,
+   "frase": "UNG 10.24: -0.63 % frente a ayer; cerca del mínimo (máximo 10.44 a las 11:00, mínimo 10.22 a las 13:30); hoy lateral, última hora lateral, semana baja, mes lateral; volumen 0.6 veces lo normal. En la última vela hizo nuevo mínimo del día. Creo que el máximo del día ya se hizo (99 %) y no está claro si el mínimo ya se hizo (35 %). Terminaría el día con máximo de hasta 10.44 y mínimo de hasta 10.12 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.24026822669193953
+  },
+  "UNH": {
+   "activo": "UNH",
+   "precio": 346.39,
+   "max": 349.115,
+   "hora_max": "09:45",
+   "min": 343.517,
+   "hora_min": "09:30",
+   "posicion": 0.5132190067881357,
+   "rango": 0.016296136726857702,
+   "rango_tipico": 0.02314278196489028,
+   "dia": 0.006625788265380184,
+   "sesion": 0.005311121430229715,
+   "vwap": -0.0032400132007648352,
+   "volumen": 0.5547613798079813,
+   "volumen_vela": 0.514488868279063,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 347.365,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 346.32,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8577025640379297,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.8200151327371275,
+     "ojos": 0.8577025640379297
+    },
+    "final": [
+     349.1149999999999,
+     349.1149999999999,
+     350.05912405437465
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen de la última vela",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8558420809179242,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8284055083772317,
+     "ojos": 0.8558420809179242
+    },
+    "final": [
+     343.51700000000017,
+     343.51700000000017,
+     342.516057514581
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "lo que hizo ayer",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "rango_final": 0.016296136726857036,
+   "frase": "UNH 346.39: +0.66 % frente a ayer; en la mitad alta del día (máximo 349.12 a las 09:45, mínimo 343.52 a las 09:30); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.6 veces lo normal. Creo que el máximo del día ya se hizo (86 %) y creo que el mínimo del día ya se hizo (86 %). Terminaría el día con máximo de hasta 350.06 y mínimo de hasta 342.52 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.2388226786833641
+  },
+  "USO": {
+   "activo": "USO",
+   "precio": 137.11,
+   "max": 138.03,
+   "hora_max": "12:00",
+   "min": 136.445,
+   "hora_min": "10:15",
+   "posicion": 0.41955835962146193,
+   "rango": 0.011616402213346033,
+   "rango_tipico": 0.015902056019005517,
+   "dia": -0.038431867592397695,
+   "sesion": -0.0024736267733719286,
+   "vwap": -0.0007224258416613782,
+   "volumen": 1.4665269140454504,
+   "volumen_vela": 0.9953275595785018,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 137.17,
+    "que": "piso reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 136.9,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8754330142387438,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.8917388390307823,
+     "ojos": 0.8754330142387438
+    },
+    "final": [
+     138.02999999999997,
+     138.02999999999997,
+     138.1074615696448
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "salto de la apertura",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.7165922920270433,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.7692557772502496,
+     "ojos": 0.7165922920270433
+    },
+    "final": [
+     136.44499999999996,
+     136.44499999999996,
+     136.0532726321255
+    ],
+    "porque": [
+     "salto de la apertura",
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.011616402213346033,
+   "frase": "USO 137.11: -3.84 % frente a ayer; en la mitad baja del día (máximo 138.03 a las 12:00, mínimo 136.44 a las 10:15); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 1.5 veces lo normal. Creo que el máximo del día ya se hizo (88 %) y no está claro si el mínimo ya se hizo (72 %). Terminaría el día con máximo de hasta 138.11 y mínimo de hasta 136.05 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.48684126150520435
+  },
+  "V": {
+   "activo": "V",
+   "precio": 441.275,
+   "max": 441.78,
+   "hora_max": "10:00",
+   "min": 440.0,
+   "hora_min": "09:30",
+   "posicion": 0.7162921348314589,
+   "rango": 0.004045454545454463,
+   "rango_tipico": 0.017955006786982253,
+   "dia": 0.0058237600291757285,
+   "sesion": 0.0014183592420287106,
+   "vwap": 0.0004923613781333547,
+   "volumen": 0.6970611065876487,
+   "volumen_vela": 0.8184954398431646,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 441.28,
+    "que": "techo reciente",
+    "coinciden": 5
+   },
+   "soporte": {
+    "precio": 441.05784015398524,
+    "que": "VWAP del día",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.394478263151758,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.42177167015728206,
+     "ojos": 0.394478263151758
+    },
+    "final": [
+     441.7800000000001,
+     441.9615172559055,
+     443.09232376370056
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8071275824860685,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.7874953557674398,
+     "ojos": 0.8071275824860685
+    },
+    "final": [
+     439.99999999999983,
+     439.99999999999983,
+     439.3434407514742
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.00445799376342193,
+   "frase": "V 441.27: +0.58 % frente a ayer; en la mitad alta del día (máximo 441.78 a las 10:00, mínimo 440.00 a las 09:30); hoy lateral, última hora sube, semana sube, mes sube; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (39 %) y creo que el mínimo del día ya se hizo (81 %). Terminaría el día con máximo de hasta 443.09 y mínimo de hasta 439.34 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.18819274473791614
+  },
+  "VNQ": {
+   "activo": "VNQ",
+   "precio": 96.8661,
+   "max": 96.91,
+   "hora_max": "13:30",
+   "min": 96.22,
+   "hora_min": "09:30",
+   "posicion": 0.9363768115942119,
+   "rango": 0.007171066306381091,
+   "rango_tipico": 0.013642754120462341,
+   "dia": 0.008391630231105562,
+   "sesion": 0.004522451519236803,
+   "vwap": 0.0035826007010022476,
+   "volumen": 1.0924183699248862,
+   "volumen_vela": 0.499357789542934,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 100.09,
+    "que": "máximo de 52 semanas",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 96.775,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.16910553853223173,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.1990236388842639,
+     "ojos": 0.16910553853223173
+    },
+    "final": [
+     96.91000000000001,
+     97.0134174566514,
+     97.25606228127361
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.980390821263608,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.979944776968934,
+     "ojos": 0.980390821263608
+    },
+    "final": [
+     96.21999999999998,
+     96.21999999999998,
+     96.21999999999998
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.008245868391721256,
+   "frase": "VNQ 96.87: +0.84 % frente a ayer; pegado al máximo (máximo 96.91 a las 13:30, mínimo 96.22 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 1.1 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (83 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 97.26 y mínimo de hasta 96.22 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.30488709549303655
+  },
+  "VZ": {
+   "activo": "VZ",
+   "precio": 50.83,
+   "max": 51.05,
+   "hora_max": "10:00",
+   "min": 50.53,
+   "hora_min": "09:30",
+   "posicion": 0.5769230769230759,
+   "rango": 0.010290916287353902,
+   "rango_tipico": 0.01711053633516102,
+   "dia": 0.008331680222178228,
+   "sesion": 0.003751974723538609,
+   "vwap": -0.0004274669465519354,
+   "volumen": 0.7249402963308368,
+   "volumen_vela": 0.7169965357537531,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 50.85173743692902,
+    "que": "VWAP del día",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 50.81,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.8075841825393171,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.6885239558615522,
+     "ojos": 0.8075841825393171
+    },
+    "final": [
+     51.05,
+     51.05,
+     51.240145855752196
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "SPY frente a su propio extremo",
+     "tendencia del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8640138148683365,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8036809932211624,
+     "ojos": 0.8640138148683365
+    },
+    "final": [
+     50.53,
+     50.53,
+     50.39583843400383
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.010290916287353902,
+   "frase": "VZ 50.83: +0.83 % frente a ayer; en la mitad alta del día (máximo 51.05 a las 10:00, mínimo 50.53 a las 09:30); hoy lateral, última hora lateral, semana sube, mes sube; volumen 0.7 veces lo normal. Creo que el máximo del día ya se hizo (81 %) y creo que el mínimo del día ya se hizo (86 %). Terminaría el día con máximo de hasta 51.24 y mínimo de hasta 50.40 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.34797645596483623
+  },
+  "WFC": {
+   "activo": "WFC",
+   "precio": 78.895,
+   "max": 78.925,
+   "hora_max": "13:30",
+   "min": 78.16,
+   "hora_min": "09:30",
+   "posicion": 0.9607843137254888,
+   "rango": 0.009787615148413531,
+   "rango_tipico": 0.022139062125932973,
+   "dia": 0.007598978288633429,
+   "sesion": 0.0034978377003305194,
+   "vwap": 0.002830072251796212,
+   "volumen": 0.5338034217747216,
+   "volumen_vela": 0.32915897946302886,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 83.69,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 78.89,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.08638431372574376,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.13205111990852775,
+     "ojos": 0.08638431372574376
+    },
+    "final": [
+     78.92676678120675,
+     79.06753652362355,
+     79.35196928669608
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9729318751115947,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9775067190218426,
+     "ojos": 0.9729318751115947
+    },
+    "final": [
+     78.16000000000003,
+     78.16000000000003,
+     78.16000000000003
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.01161126565536752,
+   "frase": "WFC 78.89: +0.76 % frente a ayer; pegado al máximo (máximo 78.92 a las 13:30, mínimo 78.16 a las 09:30); hoy sube, última hora lateral, semana sube, mes lateral; volumen 0.5 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (91 %) y creo que el mínimo del día ya se hizo (97 %). Terminaría el día con máximo de hasta 79.35 y mínimo de hasta 78.16 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.2904115288578362
+  },
+  "WMT": {
+   "activo": "WMT",
+   "precio": 123.31,
+   "max": 123.5,
+   "hora_max": "09:30",
+   "min": 122.64,
+   "hora_min": "10:15",
+   "posicion": 0.779069767441863,
+   "rango": 0.007012393998695465,
+   "rango_tipico": 0.018797340719786892,
+   "dia": 0.003009598177972972,
+   "sesion": -0.0012149684108212488,
+   "vwap": 0.0014397144346942614,
+   "volumen": 0.4342916585792501,
+   "volumen_vela": 0.36739356722466265,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 123.3499,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 123.13272403981665,
+    "que": "VWAP del día",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.40703504006371427,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.39738506319692235,
+     "ojos": 0.40703504006371427
+    },
+    "final": [
+     123.50000000000001,
+     123.589362254589,
+     124.04994890498887
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen del día",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.896852098161981,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8746102192274996,
+     "ojos": 0.896852098161981
+    },
+    "final": [
+     122.64000000000001,
+     122.64000000000001,
+     122.5250595425876
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "volumen de la última vela",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.007741049042636838,
+   "frase": "WMT 123.31: +0.30 % frente a ayer; en la mitad alta del día (máximo 123.50 a las 09:30, mínimo 122.64 a las 10:15); hoy lateral, última hora lateral, semana sube, mes baja; volumen 0.4 veces lo normal. No está claro si el máximo ya se hizo (41 %) y creo que el mínimo del día ya se hizo (90 %). Terminaría el día con máximo de hasta 124.05 y mínimo de hasta 122.53 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.23713271495530538
+  },
+  "XBI": {
+   "activo": "XBI",
+   "precio": 156.37,
+   "max": 156.915,
+   "hora_max": "09:30",
+   "min": 154.28,
+   "hora_min": "10:45",
+   "posicion": 0.793168880455412,
+   "rango": 0.017079336271713652,
+   "rango_tipico": 0.02018139669332908,
+   "dia": 0.005594855305466329,
+   "sesion": 0.002371794871794952,
+   "vwap": 0.007520086651209956,
+   "volumen": 0.9540648428420073,
+   "volumen_vela": 1.0314322473286446,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "lateral",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 156.83,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 155.8,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.5084731905619322,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.5317919151056945,
+     "ojos": 0.5084731905619322
+    },
+    "final": [
+     156.915,
+     156.92016916646975,
+     157.8287368069911
+    ],
+    "porque": [
+     "precio frente al medio del día (VWAP)",
+     "SPY frente a su propio extremo",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9749553009196693,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9653050945590408,
+     "ojos": 0.9749553009196693
+    },
+    "final": [
+     154.28000000000003,
+     154.28000000000003,
+     154.28000000000003
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)",
+     "lo que hizo ayer"
+    ]
+   },
+   "rango_final": 0.017112841369391507,
+   "frase": "XBI 156.37: +0.56 % frente a ayer; en la mitad alta del día (máximo 156.91 a las 09:30, mínimo 154.28 a las 10:45); hoy lateral, última hora sube, semana lateral, mes lateral; volumen 1.0 veces lo normal. No está claro si el máximo ya se hizo (51 %) y creo que el mínimo del día ya se hizo (97 %). Terminaría el día con máximo de hasta 157.83 y mínimo de hasta 154.28 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.14041778701317656
+  },
+  "XLB": {
+   "activo": "XLB",
+   "precio": 49.3,
+   "max": 49.3593,
+   "hora_max": "09:45",
+   "min": 48.88,
+   "hora_min": "11:15",
+   "posicion": 0.8762779052785291,
+   "rango": 0.00980564648117821,
+   "rango_tipico": 0.01955848473027877,
+   "dia": 0.008386173041521783,
+   "sesion": 0.004073319755600657,
+   "vwap": 0.0041519467845323454,
+   "volumen": 0.6593157731048084,
+   "volumen_vela": 0.8678909903855385,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 49.3593,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 49.22,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.34330676676605326,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.3061456614533011,
+     "ojos": 0.34330676676605326
+    },
+    "final": [
+     49.359300000000005,
+     49.4187397438806,
+     49.61454378153317
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "precio frente al medio del día (VWAP)",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9688534602732435,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9551732469853852,
+     "ojos": 0.9688534602732435
+    },
+    "final": [
+     48.88,
+     48.88,
+     48.88
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.011021680521288824,
+   "frase": "XLB 49.30: +0.84 % frente a ayer; pegado al máximo (máximo 49.36 a las 09:45, mínimo 48.88 a las 11:15); hoy sube, última hora sube, semana sube, mes lateral; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (34 %) y creo que el mínimo del día ya se hizo (97 %). Terminaría el día con máximo de hasta 49.61 y mínimo de hasta 48.88 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.04758659833730425
+  },
+  "XLE": {
+   "activo": "XLE",
+   "precio": 61.63,
+   "max": 61.72,
+   "hora_max": "12:30",
+   "min": 60.89,
+   "hora_min": "09:30",
+   "posicion": 0.8915662650602452,
+   "rango": 0.013631138117917496,
+   "rango_tipico": 0.01756174002227129,
+   "dia": 0.002929210740439281,
+   "sesion": 0.010907897974247405,
+   "vwap": 0.0030899587754609215,
+   "volumen": 0.7128093755154197,
+   "volumen_vela": 0.3375967936653753,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 61.67,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 61.585,
+    "que": "techo reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.3858843729573339,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.280176621447758,
+     "ojos": 0.3858843729573339
+    },
+    "final": [
+     61.71999999999998,
+     61.831512706733555,
+     62.16418844594659
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9777715105205599,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9607336510390874,
+     "ojos": 0.9777715105205599
+    },
+    "final": [
+     60.89000000000002,
+     60.89000000000002,
+     60.89000000000002
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela",
+     "agitación de hoy frente a lo normal"
+    ]
+   },
+   "rango_final": 0.015462517765372441,
+   "frase": "XLE 61.63: +0.29 % frente a ayer; pegado al máximo (máximo 61.72 a las 12:30, mínimo 60.89 a las 09:30); hoy sube, última hora lateral, semana sube, mes lateral; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (39 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 62.16 y mínimo de hasta 60.89 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 1.047986455235992
+  },
+  "XLF": {
+   "activo": "XLF",
+   "precio": 55.525,
+   "max": 55.56,
+   "hora_max": "09:30",
+   "min": 55.295,
+   "hora_min": "10:15",
+   "posicion": 0.8679245283018732,
+   "rango": 0.004792476715797189,
+   "rango_tipico": 0.016486413596628724,
+   "dia": 0.004977375565610842,
+   "sesion": -9.004141905277763e-05,
+   "vwap": 0.0021253668704970252,
+   "volumen": 0.41998000341584923,
+   "volumen_vela": 0.4560543939935234,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 55.56,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 55.465,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.30341184526988646,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.2619580376149547,
+     "ojos": 0.30341184526988646
+    },
+    "final": [
+     55.56,
+     55.61076676593445,
+     55.75203662368495
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9415123401362636,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9062405351603499,
+     "ojos": 0.9415123401362636
+    },
+    "final": [
+     55.295,
+     55.295,
+     55.28368472686582
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.0057105844277864914,
+   "frase": "XLF 55.52: +0.50 % frente a ayer; pegado al máximo (máximo 55.56 a las 09:30, mínimo 55.30 a las 10:15); hoy lateral, última hora sube, semana sube, mes lateral; volumen 0.4 veces lo normal. No está claro si el máximo ya se hizo (30 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 55.75 y mínimo de hasta 55.28 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -1.1874071560018817
+  },
+  "XLI": {
+   "activo": "XLI",
+   "precio": 168.14,
+   "max": 168.2,
+   "hora_max": "13:30",
+   "min": 166.52,
+   "hora_min": "09:30",
+   "posicion": 0.9642857142857125,
+   "rango": 0.010088878212827224,
+   "rango_tipico": 0.014620446791709818,
+   "dia": 0.01021389089161251,
+   "sesion": 0.009486071085494707,
+   "vwap": 0.0056906651126436,
+   "volumen": 0.7963431947069145,
+   "volumen_vela": 0.5255007611350221,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 172.47,
+    "que": "máximo de 20 sesiones",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 167.55,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.13964510228364355,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.12351342162784786,
+     "ojos": 0.13964510228364355
+    },
+    "final": [
+     168.20990751306365,
+     168.5197032361977,
+     169.14571681243726
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9841897478514332,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9776662200934263,
+     "ojos": 0.9841897478514332
+    },
+    "final": [
+     166.52,
+     166.52,
+     166.52
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "precio frente al medio del día (VWAP)",
+     "tiempo desde el extremo contrario"
+    ]
+   },
+   "rango_final": 0.012008787149877964,
+   "frase": "XLI 168.14: +1.02 % frente a ayer; pegado al máximo (máximo 168.20 a las 13:30, mínimo 166.52 a las 09:30); hoy sube, última hora sube, semana sube, mes sube; volumen 0.8 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (86 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 169.15 y mínimo de hasta 166.52 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.8689612754591061
+  },
+  "XLK": {
+   "activo": "XLK",
+   "precio": 165.85,
+   "max": 165.89,
+   "hora_max": "13:30",
+   "min": 163.24,
+   "hora_min": "09:30",
+   "posicion": 0.9849056603773614,
+   "rango": 0.016233766233766156,
+   "rango_tipico": 0.024965416545076446,
+   "dia": 0.006737890008498226,
+   "sesion": 0.012020990969001666,
+   "vwap": 0.0057797238803452,
+   "volumen": 0.5261478845468526,
+   "volumen_vela": 0.6436392184718058,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "sube"
+   },
+   "resistencia": {
+    "precio": 167.08,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "soporte": {
+    "precio": 165.63,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [
+    "hizo nuevo máximo del día"
+   ],
+   "pred_max": {
+    "hecho": 0.11447167399636614,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.08563949195025809,
+     "ojos": 0.11447167399636614
+    },
+    "final": [
+     165.9697624248679,
+     166.50093181295452,
+     167.5764780292634
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tiempo desde que se hizo el extremo",
+     "volumen del día"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9759997605658314,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9718188207377263,
+     "ojos": 0.9759997605658314
+    },
+    "final": [
+     163.23999999999995,
+     163.23999999999995,
+     163.23999999999995
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "tiempo desde el extremo contrario",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "rango_final": 0.01997630368141734,
+   "frase": "XLK 165.85: +0.67 % frente a ayer; pegado al máximo (máximo 165.89 a las 13:30, mínimo 163.24 a las 09:30); hoy sube, última hora lateral, semana sube, mes sube; volumen 0.5 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (89 %) y creo que el mínimo del día ya se hizo (98 %). Terminaría el día con máximo de hasta 167.58 y mínimo de hasta 163.24 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.4099450331797745
+  },
+  "XLP": {
+   "activo": "XLP",
+   "precio": 88.45,
+   "max": 88.51,
+   "hora_max": "12:15",
+   "min": 88.16,
+   "hora_min": "09:45",
+   "posicion": 0.8285714285714263,
+   "rango": 0.0039700544464611465,
+   "rango_tipico": 0.01640554439007058,
+   "dia": 0.005570713960891371,
+   "sesion": 0.00033928975344954537,
+   "vwap": 0.0009534601082408223,
+   "volumen": 0.5631822792695652,
+   "volumen_vela": 0.5518716727571142,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "baja"
+   },
+   "resistencia": {
+    "precio": 88.465,
+    "que": "techo reciente",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 88.36574678550512,
+    "que": "VWAP del día",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.24534868719389127,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.2823896233756849,
+     "ojos": 0.24534868719389127
+    },
+    "final": [
+     88.51000000000005,
+     88.5829082375783,
+     88.80181455019174
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.8624232749721626,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.8438513699333436,
+     "ojos": 0.8624232749721626
+    },
+    "final": [
+     88.16000000000003,
+     88.16000000000003,
+     88.07601647196584
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura",
+     "tiempo desde que se hizo el extremo"
+    ]
+   },
+   "rango_final": 0.004797053511550242,
+   "frase": "XLP 88.45: +0.56 % frente a ayer; en la mitad alta del día (máximo 88.51 a las 12:15, mínimo 88.16 a las 09:45); hoy lateral, última hora lateral, semana sube, mes baja; volumen 0.6 veces lo normal. No está claro si el máximo ya se hizo (25 %) y creo que el mínimo del día ya se hizo (86 %). Terminaría el día con máximo de hasta 88.80 y mínimo de hasta 88.08 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.0942580693239868
+  },
+  "XLU": {
+   "activo": "XLU",
+   "precio": 43.355,
+   "max": 43.43,
+   "hora_max": "10:15",
+   "min": 43.16,
+   "hora_min": "09:30",
+   "posicion": 0.7222222222222149,
+   "rango": 0.006255792400370774,
+   "rango_tipico": 0.014375045708662881,
+   "dia": 0.006149918774657648,
+   "sesion": 0.0017329020332716993,
+   "vwap": 0.0016936561143541251,
+   "volumen": 0.5898936279323951,
+   "volumen_vela": 0.5116652157219044,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 43.43,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 43.345,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.6053653354234595,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.5831542391826319,
+     "ojos": 0.6053653354234595
+    },
+    "final": [
+     43.43000000000001,
+     43.43000000000001,
+     43.531919583161695
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9436213493942331,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9232061688037217,
+     "ojos": 0.9436213493942331
+    },
+    "final": [
+     43.160000000000004,
+     43.160000000000004,
+     43.160000000000004
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "distancia al extremo de ayer"
+    ]
+   },
+   "rango_final": 0.006255792400370774,
+   "frase": "XLU 43.35: +0.61 % frente a ayer; en la mitad alta del día (máximo 43.43 a las 10:15, mínimo 43.16 a las 09:30); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.6 veces lo normal. No está claro si el máximo ya se hizo (61 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 43.53 y mínimo de hasta 43.16 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.028958420301517632
+  },
+  "XLV": {
+   "activo": "XLV",
+   "precio": 179.83,
+   "max": 180.11,
+   "hora_max": "09:30",
+   "min": 178.885,
+   "hora_min": "10:00",
+   "posicion": 0.7714285714285748,
+   "rango": 0.006847974955977332,
+   "rango_tipico": 0.015783155488304335,
+   "dia": 0.007225271647810061,
+   "sesion": 0.001726827094474137,
+   "vwap": 0.0020302783410188763,
+   "volumen": 0.7578977178136463,
+   "volumen_vela": 0.5653634935204345,
+   "tendencia": {
+    "última hora": "sube",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 179.91,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 179.76,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.4011233843429063,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.46639028847217845,
+     "ojos": 0.4011233843429063
+    },
+    "final": [
+     180.11,
+     180.16536051860595,
+     180.7179797116094
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "salto de la apertura",
+     "SPY frente a su propio extremo"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9399525167675363,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9166128970750648,
+     "ojos": 0.9399525167675363
+    },
+    "final": [
+     178.88500000000005,
+     178.88500000000005,
+     178.88500000000005
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura"
+    ]
+   },
+   "rango_final": 0.007157450421253264,
+   "frase": "XLV 179.83: +0.72 % frente a ayer; en la mitad alta del día (máximo 180.11 a las 09:30, mínimo 178.88 a las 10:00); hoy lateral, última hora sube, semana sube, mes lateral; volumen 0.8 veces lo normal. No está claro si el máximo ya se hizo (40 %) y creo que el mínimo del día ya se hizo (94 %). Terminaría el día con máximo de hasta 180.72 y mínimo de hasta 178.89 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -0.0009028190480342295
+  },
+  "XLY": {
+   "activo": "XLY",
+   "precio": 118.27,
+   "max": 118.37,
+   "hora_max": "09:30",
+   "min": 117.54,
+   "hora_min": "10:15",
+   "posicion": 0.8795180722891461,
+   "rango": 0.007061425897566753,
+   "rango_tipico": 0.014455981662910733,
+   "dia": 0.0016090785907858507,
+   "sesion": -0.0004225828262338638,
+   "vwap": 0.003268101900312459,
+   "volumen": 0.8029596815984127,
+   "volumen_vela": 0.3678922908693272,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "lateral",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 118.37,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "soporte": {
+    "precio": 118.19,
+    "que": "techo reciente",
+    "coinciden": 1
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.296492275355771,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.29621866076184805,
+     "ojos": 0.296492275355771
+    },
+    "final": [
+     118.37000000000002,
+     118.47847576188822,
+     118.8219633467662
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "distancia al extremo de ayer",
+     "precio frente al medio del día (VWAP)"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9671478790385384,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9535502609628258,
+     "ojos": 0.9671478790385384
+    },
+    "final": [
+     117.54000000000003,
+     117.54000000000003,
+     117.54000000000003
+    ],
+    "porque": [
+     "agitación de hoy frente a lo normal",
+     "tiempo desde que se hizo el extremo",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.00798430969787467,
+   "frase": "XLY 118.27: +0.16 % frente a ayer; pegado al máximo (máximo 118.37 a las 09:30, mínimo 117.54 a las 10:15); hoy lateral, última hora lateral, semana sube, mes lateral; volumen 0.8 veces lo normal. No está claro si el máximo ya se hizo (30 %) y creo que el mínimo del día ya se hizo (97 %). Terminaría el día con máximo de hasta 118.82 y mínimo de hasta 117.54 (9 de cada 10 veces no pasa de ahí).",
+   "raro": -1.2217240259893583
+  },
+  "XOM": {
+   "activo": "XOM",
+   "precio": 159.32,
+   "max": 159.62,
+   "hora_max": "11:15",
+   "min": 157.285,
+   "hora_min": "09:30",
+   "posicion": 0.8715203426124153,
+   "rango": 0.014845662332708232,
+   "rango_tipico": 0.016357805590028085,
+   "dia": 0.0040965525934328895,
+   "sesion": 0.009504498796096827,
+   "vwap": 0.0027045804491370173,
+   "volumen": 0.6638611920078913,
+   "volumen_vela": 0.6037411254188552,
+   "tendencia": {
+    "última hora": "lateral",
+    "hoy": "sube",
+    "semana": "sube",
+    "mes": "lateral"
+   },
+   "resistencia": {
+    "precio": 159.54,
+    "que": "máximo de ayer",
+    "coinciden": 3
+   },
+   "soporte": {
+    "precio": 159.24,
+    "que": "piso reciente",
+    "coinciden": 2
+   },
+   "cambios": [],
+   "pred_max": {
+    "hecho": 0.4813235935061233,
+    "vistas": {
+     "hora": 0.7196100083031595,
+     "distancia": 0.4107778280574896,
+     "ojos": 0.4813235935061233
+    },
+    "final": [
+     159.61999999999995,
+     159.7421583742857,
+     160.43852688424357
+    ],
+    "porque": [
+     "distancia al extremo de ayer",
+     "tendencia del día",
+     "salto de la apertura"
+    ]
+   },
+   "pred_min": {
+    "hecho": 0.9902565607838661,
+    "vistas": {
+     "hora": 0.7541237598760518,
+     "distancia": 0.9870755719194952,
+     "ojos": 0.9902565607838661
+    },
+    "final": [
+     157.28499999999997,
+     157.28499999999997,
+     157.28499999999997
+    ],
+    "porque": [
+     "tiempo desde que se hizo el extremo",
+     "salto de la apertura",
+     "volumen de la última vela"
+    ]
+   },
+   "rango_final": 0.015622331273075885,
+   "frase": "XOM 159.32: +0.41 % frente a ayer; pegado al máximo (máximo 159.62 a las 11:15, mínimo 157.28 a las 09:30); hoy sube, última hora lateral, semana sube, mes lateral; volumen 0.7 veces lo normal. No está claro si el máximo ya se hizo (48 %) y creo que el mínimo del día ya se hizo (99 %). Terminaría el día con máximo de hasta 160.44 y mínimo de hasta 157.28 (9 de cada 10 veces no pasa de ahí).",
+   "raro": 0.8991355055029083
+  }
+ },
+ "marcador": {
+  "sesiones": 0
+ },
+ "marcador_frase": "Todavía no tengo sesiones calificadas: la primera nota sale al cierre.",
+ "notas": {}
+}
