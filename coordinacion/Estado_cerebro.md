@@ -518,3 +518,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
+
+### LAB-R1: Cuatro ideas enseñadas en YouTube y blogs: cierre pegado al mínimo del día (IBS), martes de rebote, barrido de liquidez (CRT / Turtle Soup) y «Oops» de Larry Williams
+
+Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga, Holm sobre 4, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R1.md`.
