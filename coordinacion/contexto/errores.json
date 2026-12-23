@@ -942,6 +942,54 @@
    "referencia": "L-FD1"
   },
   {
+   "id": "LAB-EX1",
+   "que": "examen final del cerebro entero (defensa de tendencia, consejo con Fed, rebalanceo y empleo) contra solo SPY en 270.000 caminos simulados",
+   "resultado": "no_pasa",
+   "causas": [
+    "operacion",
+    "sesgo_alcista"
+   ],
+   "porque": "A 3 años queda en 17.437 contra 18.217 de solo SPY (mediana, ventaja encogida) y por debajo en 73 % de los caminos. La defensa cuesta 930 de media y las señales suman unos 280. Cae menos y protege en crisis. Aportan rebalanceo y Fed; empleo no aguanta costos dobles.",
+   "rasgos": [
+    "examen final",
+    "defensa de tendencia",
+    "media 50 y 200",
+    "consejo",
+    "cerebro completo"
+   ],
+   "referencia": "investigacion/LAB_EX1_resultados.md"
+  },
+  {
+   "id": "LAB-EX3",
+   "que": "defensa de tendencia: medio SPY cuando la media de 50 está bajo la de 200, contra tener siempre la misma proporción, 1928–2015",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "+0,15 pb por día (p 0,25); positiva en dos de tres épocas pero sin significancia. A 3 años deja una mediana de 557 menos sobre 12.000, y gana en 26 % de las ventanas. Sí reduce la peor caída (36 % contra 55 % en el 5 % peor): es un cinturón, no una ganancia.",
+   "rasgos": [
+    "defensa de tendencia",
+    "media 50 y 200",
+    "cruce de medias"
+   ],
+   "referencia": "investigacion/LAB_EX3_resultados.md"
+  },
+  {
+   "id": "LAB-EX2",
+   "que": "revisar día, semana y mes antes de cada señal del consejo: frenar si la tendencia va en contra, o si se compra pegado al máximo o se vende pegado al mínimo",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "Pasa solo el freno por extremos (+86 pb de cuenta, azar −103, p 0,004, positivo en los dos tramos), casi todo en la víspera de la Fed (27 de 29 frenadas). Frenar por tendencia en contra empeora (p 0,98): el rebalanceo gana justo yendo contra el mes.",
+   "rasgos": [
+    "temporalidades",
+    "máximos y mínimos",
+    "pegado al extremo",
+    "tendencia en contra"
+   ],
+   "referencia": "investigacion/LAB_EX2_resultados.md"
+  },
+  {
    "id": "LAB-81",
    "que": "compras en bolsa de directivos y consejeros (formulario 4 de la SEC, 2016–2024): comprar la acción de la apertura siguiente a la presentación durante 5 o 21 sesiones",
    "resultado": "no_pasa",
