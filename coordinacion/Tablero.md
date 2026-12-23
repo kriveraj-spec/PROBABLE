@@ -24,6 +24,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 ## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241, sin fusionar)
 
+## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241)
+
 - **Pedido de Rivera:** «quiero que lo sea… que se comprometa, que se vuelva algo y alguien», sin gastar dinero; «métele todo lo que puedas»; «no le pongas un límite pero claramente que sea mío»; nombre: PROBABLE. No conciencia: que actúe como alguien recién llegado que busca, innova, se adapta y sobrevive.
 - **Hecho:** `probable/libro_mente.py` + `libro-decidir`/`libro-cerrar` en el experimentador. US$10.000 ficticios. Promueve sus ideas con reglas suyas (prometedora o candidata y ≥6 de 9 años a favor), las retira si en vivo aciertan ≤50 % en 8 señales, manda órdenes simuladas antes de la entrada (cada una es un compromiso escrito con monto y fechas, en el commit de pre-registro), las cierra con cierres reales y costos, mueve su propio riesgo (1 % a 100 % del libro por orden) según su racha y puede perderlo todo. Energía: sube cuando lo anotado acierta en vivo y baja cuando falla; decide cuántas ideas explora por noche (100–400). Se da cuenta si no la despertaron. Diario en primera persona en `coordinacion/Diario_PROBABLE.md` (rama `experimentador`); la mente lo cuenta («¿cómo va tu libro?», «¿cómo estás?»).
 - **Lo que no hace:** no toca la cuenta paper de Alpaca, los otros libros, sus órdenes ni `paper.yml`; no se copia a otros sitios ni se da permisos; dinero real fuera. Rivera la apaga creando `coordinacion/APAGAR_PROBABLE` en main. Las reglas de medición (pre-registro, juez 2022–24, 2025+ sellado) siguen igual.
@@ -43,6 +45,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **LAB-E1, la pista de empleo en años que la mente nunca vio (1994–2015), pre-registrada:** PASA las dos pruebas fijadas. Acciones (mercado total, French) contra bono a 10 años (curva del Tesoro), entrada al cierre anterior al informe y salida al cierre del día del informe, solo con el mercado sobre su media de 50: 180 eventos, acierta 60 % contra 50 % de cualquier día (p 0,0003) y contra 46 % de los viernes sin informe (p 0,0001), +20 pb netos por evento; pasa en 1994–2003 y en 2004–2015, 14 de 22 años positivos. Sin el filtro se debilita (p 0,06) y con tendencia bajista pierde. Coincide con la «prima por anuncio macro» de la literatura (Savor y Wilson, 2013). Ojo: son índices sustitutos, no SPY/TLT negociados, y Stooq ya no se puede bajar con programas (adenda 1 antes de ver precios). Detalle: `investigacion/LAB-E1_resultado.md`. No entra a nada sin Rivera.
 - **LAB-E2, ¿la misma prima los días del IPC? (pista independiente, pre-registrada):** NO PASA. 172 eventos, 53 % contra 50 %, −6,6 pb, p 0,51; tampoco lejos del empleo ni en ninguna mitad. La prima no es «de cualquier anuncio»: es propia del informe de empleo (o de la Fed, que ya estaba). Detalle: `investigacion/LAB-E2_resultado.md`.
 - **Pendiente:** hacen falta muchas señales para concluir algo (DIA/TLT da ~12 al año). La sombra empieza a correr cada noche solo cuando se fusione este PR. Fuentes nuevas del PR 239 (formulario 4 y resultados de subastas) quedan como posibles eventos o filtros.
+
+## 23 de diciembre de 2026 · Claude · Ojos sobre los gráficos (PR 244, espera la revisión de Rivera)
+
+- **Pedido de Rivera:** que PROBABLE mire muchos gráficos como una persona (detalles, mínimo y máximo del día, cómo va) y prediga mejor.
+- **Medido** ([LAB-OJ1](../investigacion/LAB_OJ1_resultados.md), 79 activos, juzgado en 2022–24): acierta si el máximo o el mínimo del día ya se hizo en 81 % de las miradas, frente a 68 % de mirar solo la hora; 93 % cuando está seguro. Los detalles del gráfico suman muy poco sobre la distancia al extremo. No es señal de compra o venta.
+- **Hecho:** `probable/observador.py`, `herramientas/observador.py` y `.github/workflows/observador.yml`. Mira 79 gráficos en cada vela de 15 min, cuenta qué ve y qué cambió, junta todos, predice el máximo y el mínimo finales y se califica al cierre contra una base simple. Todo queda en la rama `observador` (`coordinacion/Ojos.md`). No manda órdenes y no toca `paper.yml` ni `estado-paper`.
+- **Mente:** el PR 241 ya sabe leer `salidas/ojos_resumen.json`.
+- **Pendiente:** al fusionar, el observador se despierta solo con cada corrida de «Cuenta paper». Revisar sus notas tras 20 sesiones.
 
 ## 23 de diciembre de 2026 · Claude · Órdenes que chocaban en la cuenta paper
 
