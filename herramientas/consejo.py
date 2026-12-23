@@ -135,7 +135,7 @@ def calificar(ahora: datetime, precio_fn=precios_alpaca) -> list[dict]:
     if listas:
         ses = sm.sesiones_nyse(min(date.fromisoformat(r["entrada"]) for r in listas) - timedelta(days=100), hoy)
         precio = precio_fn(ahora)
-        nuevas = [{**co.calificar(r, ses, precio, costo), "calificada_en": hoy.isoformat()} for r in listas]
+        nuevas = [{**co.calificar(co.aplicar_freno(r, regs), ses, precio, costo), "calificada_en": hoy.isoformat()} for r in listas]
         # Sin datos se reintenta otra noche, hasta 10 días después de la salida.
         nuevas = [n for n, r in zip(nuevas, listas, strict=True)
                   if n["resultado"] != "sin datos" or (hoy - date.fromisoformat(r["salida"])).days > 10]

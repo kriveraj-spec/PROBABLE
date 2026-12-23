@@ -10,7 +10,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Piezas:** aportan rebalanceo y Fed; empleo queda en cero con costos dobles; aprender dentro del camino no aporta. [Tablas](../investigacion/LAB_EX1_resultados.md).
 - **Nuevo en el consejo:** el día de cada entrada, y cada sesión mientras la operación sigue abierta, mira día, semana y mes con sus máximos y mínimos y lo anota. LAB-EX2 dirá si debe frenar (se corre tras el cierre). La mente también cuenta el footprint.
 - **La defensa con 1928–2015 (LAB-EX3):** no pasa (+0,15 pb por día contra la misma proporción fija, p 0,25). A 3 años deja US$ 557 menos (mediana, sobre US$ 12.000), pero la caída del 5 % peor baja de 55 % a 36 %. Es un cinturón, no una ganancia. **Decide Rivera** si la conserva. [Tablas](../investigacion/LAB_EX3_resultados.md).
-- **Falta:** LAB-EX2; sumar cuentas e indicadores al examen.
+- **Revisar plazos (LAB-EX2):** frenar porque la tendencia va en contra **no** sirve (quita ganancia, p 0,98). Frenar cuando se compra pegado al máximo o se vende pegado al mínimo **pasa** (p 0,004; mejora en los dos tramos) y ya frena entradas del consejo. Es pequeño (+US$ 36 en 3 años) y sale casi todo de la Fed (27 de 29 frenadas); lo frenado se sigue calificando. [Tablas](../investigacion/LAB_EX2_resultados.md).
+- **Falta:** LAB-EX4 (cuánto apostar por señal); sumar cuentas e indicadores al examen.
 
 ## 23 de diciembre de 2026, tarde · Claude · Un solo cerebro: el consejo (PR aparte, encima del 241)
 

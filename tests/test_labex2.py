@@ -71,6 +71,20 @@ def test_la_revision_se_anota_el_dia_de_la_entrada_y_una_vez(tmp_path, monkeypat
     assert co.vivido(regs) == {}
 
 
+def test_frena_si_compra_pegado_al_maximo_y_lo_mide():
+    f = [d.date() for d in pd.bdate_range("2025-06-02", "2027-01-25")]
+    sube = {a: _barras(pd.Series(np.linspace(100, 200, len(f)), index=f)) for a in ("SPY", "QQQ", "IWM", "DIA")}
+    p = next(x for x in co.leer_piezas() if x["id"] == "fed")
+    d = {"clave": "f", "pieza": "fed", "accion": "APOSTAR", "tamano": 0.2, "regla": p["regla"], "entrada": "2027-01-26",
+         "salida": "2027-01-27", "hora_entra": "14:00"}
+    r = co.revisar([d], [], sube, datetime(2027, 1, 26, 9, 3, tzinfo=UTC))
+    assert r[0]["frena"] and "No entro" in co.frase_plazos(r[0])
+    q = co.aplicar_freno(d, r)
+    assert (q["accion"], q["tamano"]) == ("FRENADA", 0.0) and co.aplicar_freno(d, []) == d
+    m = [{"tipo": "calificada", "accion": q["accion"], "tamano": 0.0, "neto_pb": -20.0, "pieza": "fed"}]
+    assert co.marcador(m)["apostadas"] == 0 and "Frené 1" in co.frase_marcador(m)
+
+
 def test_sigue_la_operacion_abierta_con_el_lado_que_tomo(tmp_path):
     f = [d.date() for d in pd.bdate_range("2025-06-02", "2026-12-29") if d.date() != date(2026, 12, 25)]
     sube = np.where([d <= date(2026, 12, 23) for d in f], 1.0, -5.0).cumsum() + 100

@@ -204,8 +204,8 @@ def patas(regla: dict, sentido: Callable[[str, str], int]) -> list[tuple[str, in
 
 def mirar_plazos(lados: list[tuple[str, int]], diarias: dict, momento: datetime) -> dict:
     """Día, semana y mes de cada activo que se compra o vende, solo con velas cerradas en `momento`. Cuenta cuántas
-    lecturas van en contra y cuántas compran pegadas al máximo (o venden pegadas al mínimo). No decide nada: si debe
-    frenar lo dice LAB-EX2."""
+    lecturas van en contra y cuántas compran pegadas al máximo (o venden pegadas al mínimo). LAB-EX2: `en_extremo`
+    frena la entrada (pasó su prueba); ir contra la tendencia no (frenar por eso quita ganancia)."""
     from probable.temporalidades import BORDE, analizar
     favor = contra = pegadas = con_extremo = n = 0
     detalle: dict[str, dict] = {}
@@ -275,7 +275,7 @@ def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora:
             x = {"lecturas": 0}
         out.append({"tipo": "revision", "momento": "seguimiento" if abierta else "entrada", "clave": d["clave"],
                     "pieza": d["pieza"], "accion": d["accion"], "entrada": d["entrada"], "salida": d["salida"],
-                    "dia": hoy.isoformat(), **x, "registrada": ahora.isoformat(timespec="seconds")})
+                    "dia": hoy.isoformat(), **x, "frena": not abierta and bool(x.get("en_extremo")), "registrada": ahora.isoformat(timespec="seconds")})
     return out
 
 
@@ -289,7 +289,16 @@ def frase_plazos(r: dict) -> str:
         t += f"; {r['pegadas']} pegadas a un máximo o mínimo"
     if r.get("va_pb") is not None:
         t += f"; va {r['va_pb']:+.0f} pb sin contar costos"
-    return t + ". Por ahora lo anoto; no cambia la operación."
+    if r.get("frena"):
+        return t + ". No entro: sería perseguir el precio en su extremo. Igual la califico, para saber si frenar ayudó."
+    return t + ("." if sigue else ". No está pegado al extremo: puedo entrar.")
+
+
+def aplicar_freno(d: dict, registros: list[dict]) -> dict:
+    """La decisión como quedó al entrar: si la mirada de los plazos la frenó, no se apostó nada."""
+    if d["accion"] == "APOSTAR" and any(r.get("tipo") == "revision" and r["clave"] == d["clave"] and r.get("frena") for r in registros):
+        return {**d, "accion": "FRENADA", "tamano": 0.0}
+    return d
 
 
 # ---------------------------------------------------------------- calificar
@@ -337,7 +346,9 @@ def marcador(registros: list[dict]) -> dict:
     """¿Sirve pesar? Pb por señal de lo que apostó, contra hacerles caso a todas por igual."""
     c = [r for r in registros if r.get("tipo") == "calificada" and isinstance(r.get("neto_pb"), (int, float))]
     a = [r for r in c if r["accion"] == "APOSTAR"]
-    return {"calificadas": len(c), "apostadas": len(a), "aciertos": sum(r["neto_pb"] > 0 for r in a),
+    f = [r for r in c if r["accion"] == "FRENADA"]
+    return {"frenadas": len(f), "pb_frenadas": sum(r["neto_pb"] for r in f) / len(f) if f else None,
+            "calificadas": len(c), "apostadas": len(a), "aciertos": sum(r["neto_pb"] > 0 for r in a),
             "pb_apostadas": sum(r["neto_pb"] for r in a) / len(a) if a else None,
             "pb_todas": sum(r["neto_pb"] for r in c) / len(c) if c else None,
             "libro_pb": sum(r["tamano"] * r["neto_pb"] for r in a)}
@@ -348,10 +359,12 @@ def frase_marcador(registros: list[dict]) -> str:
     k = marcador(registros)
     if not k["calificadas"]:
         return "Todavía no hay decisiones calificadas: aún no sé si pesar así sirve."
+    freno = (f" Frené {k['frenadas']} por estar pegadas al extremo; habrían dado {k['pb_frenadas']:+.0f} pb cada una."
+             if k["frenadas"] else "")
     if not k["apostadas"]:
-        return f"Llevo {k['calificadas']} señales calificadas, ninguna con apuesta: aún no sé si pesar así sirve."
+        return f"Llevo {k['calificadas']} señales calificadas, ninguna con apuesta: aún no sé si pesar así sirve.{freno}"
     return (f"Acerté {k['aciertos']} de {k['apostadas']} apuestas simuladas ({k['pb_apostadas']:+.0f} pb por señal); "
-            f"haciéndoles caso a todas por igual serían {k['pb_todas']:+.0f} pb.")
+            f"haciéndoles caso a todas por igual serían {k['pb_todas']:+.0f} pb.{freno}")
 
 
 def frases(voces: list[dict], w: dict[str, dict]) -> list[str]:
