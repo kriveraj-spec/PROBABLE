@@ -1,28 +1,15 @@
 from datetime import date, datetime
-from types import SimpleNamespace
 
 import pytest
+from alpaca_falso import AlpacaFalso
 
 from herramientas import paper_rebalanceo as pr
 
 NY = pr.NY
 
 
-class Falso:
-    def __init__(self, fallar=()):
-        self.ordenes, self.fallar = {}, set(fallar)
-
-    def submit_order(self, req):
-        if req.symbol in self.fallar:
-            raise RuntimeError("rechazada")
-        i = f"o{len(self.ordenes)}"
-        self.ordenes[i] = req
-        return SimpleNamespace(id=i)
-
-    def get_order_by_id(self, i):  # TLT: compra 100, vende 102; SPY: vende 500, recompra 495
-        r = self.ordenes[i]
-        precios = {("TLT", "buy"): 100.0, ("TLT", "sell"): 102.0, ("SPY", "sell"): 500.0, ("SPY", "buy"): 495.0}
-        return SimpleNamespace(filled_avg_price=precios[(r.symbol, r.side.value)])
+def Falso(fallar=()):
+    return AlpacaFalso({}, {"TLT": {"buy": 100.0, "sell": 102.0}, "SPY": {"sell": 500.0, "buy": 495.0}}, sin_corto=fallar)
 
 
 @pytest.fixture(autouse=True)
@@ -73,7 +60,7 @@ def test_orden_rechazada_no_rompe_ni_queda_abierta():
     h = pr.paso(Falso(fallar={"SPY"}), datetime(2026, 12, 23, 15, 35, tzinfo=NY), True, planes,
                 {"SPY": 500.0, "TLT": 100.0}, {"SPY": 480.0, "TLT": 101.0})
     assert any("rechazada" in x for x in h)
-    assert pr.abiertas() == {"TLT": 30}
+    assert pr.abiertas() == {}  # el corto de SPY va antes: sin él, no se compra TLT suelto
 
 
 def test_pares_entra_en_los_cuatro_contra_el_ganador_de_cada_uno():
@@ -97,3 +84,73 @@ def test_tope_de_tlt_desde_enero():
     f = pr.escala(date(2027, 1, 26))
     tlt = sum(cap for v in pr.PARES.values() for _, b, cap in v if b == "TLT")
     assert f < 1 and abs(tlt * f - pr.TOPE_TLT) < 1e-9
+
+
+# 23-dic-2026: la situación real de la cuenta (TLT y QQQ en largo de otros libros) y de los precios.
+PRECIOS = {"SPY": 733.19, "TLT": 79.835, "QQQ": 675.9, "IWM": 266.56, "EFA": 99.695, "IEF": 90.71}
+MTD = {"SPY": -0.00815, "QQQ": 0.0071, "IWM": -0.03206, "EFA": -0.01028, "TLT": 0.0, "IEF": 0.00231}
+BASE = {s: PRECIOS[s] / (1 + MTD[s]) for s in PRECIOS}
+ENTRA = datetime(2026, 12, 23, 15, 35, tzinfo=NY)
+
+
+def _reales():
+    return [p for p in pr.plan(date(2026, 12, 20)) if not p["estrategia"].endswith("placebo")]
+
+
+def test_el_23_dic_entran_los_cinco_pares_con_una_orden_neta_por_simbolo():
+    otros = {"TLT": 61.626, "QQQ": 1.837}
+    cli = AlpacaFalso(otros, PRECIOS)
+    pr.paso(cli, ENTRA, True, _reales(), PRECIOS, BASE)
+    ops = pr.leer()
+    assert len(ops) == 10 and not pr.incompletos(ops)
+    assert [o.symbol for o in cli.ordenes].count("TLT") == 1 and cli.pos["TLT"] == pytest.approx(61.626 - 55)
+    ab = pr.abiertas()
+    assert ab["QQQ"] == pytest.approx(-1.837)  # quería 2: el corto no admite la fracción que falta
+    for s in PRECIOS:  # la cuenta es la suma de los libros
+        assert cli.pos[s] == pytest.approx(otros.get(s, 0) + ab[s])
+    pr.paso(cli, datetime(2026, 12, 31, 15, 35, tzinfo=NY), True, _reales(), PRECIOS, BASE)
+    assert pr.abiertas() == {} and {s: q for s, q in cli.pos.items() if abs(q) > 1e-6} == pytest.approx(otros)
+    assert pr.resultados(pr.leer()).usd.abs().max() < 1e-6  # mismos precios: ni gana ni pierde
+
+
+def test_par_que_quedo_cojo_se_cierra_en_la_corrida_siguiente_y_no_cuenta():
+    sana = {"fecha": "2026-12-23", "estrategia": "rebalanceo_pares", "salida_prevista": "2026-12-31", "precio_entrada": 100.0}
+    pr.guardar([{**sana, "par": "EFA−TLT", "simbolo": "TLT", "lado": -1, "cantidad": 18, "error": "insufficient qty",
+                 "precio_entrada": None},
+                {**sana, "par": "EFA−TLT", "simbolo": "EFA", "lado": 1, "cantidad": 15, "entrada_id": "x"},
+                {**sana, "par": "IWM−TLT", "simbolo": "TLT", "lado": -1, "cantidad": 18, "entrada_id": "y"},
+                {**sana, "par": "IWM−TLT", "simbolo": "IWM", "lado": 1, "cantidad": 5, "entrada_id": "z"}])
+    cli = AlpacaFalso({"EFA": 15, "IWM": 5, "TLT": 43.6}, {"EFA": 101.0})
+    pr.paso(cli, datetime(2026, 12, 24, 9, 35, tzinfo=NY), True, [], PRECIOS, BASE)
+    assert [(o.symbol, o.side.value, o.qty) for o in cli.ordenes] == [("EFA", "sell", 15)]
+    assert pr.abiertas() == {"TLT": -18, "IWM": 5}
+    assert pr.resultados(pr.leer()).empty
+    assert "Par incompleto, fuera del marcador: EFA−TLT" in pr.informe(pr.leer()) and "+15.00" in pr.informe(pr.leer())
+
+
+def test_si_falla_tlt_las_patas_de_acciones_quedan_para_cerrarse():
+    cli = AlpacaFalso({}, PRECIOS, sin_corto={"TLT"})
+    pr.paso(cli, ENTRA, True, _reales(), PRECIOS, BASE)
+    pr.paso(cli, datetime(2026, 12, 24, 9, 35, tzinfo=NY), True, _reales(), PRECIOS, BASE)
+    assert {s: q for s, q in cli.pos.items() if q} == {"SPY": 2, "IEF": -16}  # solo sobrevive SPY−IEF
+    assert pr.abiertas() == {"SPY": 2, "IEF": -16}
+
+
+def test_patas_opuestas_que_se_anulan_no_mandan_orden(monkeypatch):
+    monkeypatch.setattr(pr, "PARES", {"rebalanceo_fin_mes": [("SPY", "TLT", 1_500.0)], "rebalanceo_pares": [("QQQ", "TLT", 1_500.0)]})
+    cli = AlpacaFalso({"QQQ": 5.0}, PRECIOS)
+    pr.paso(cli, ENTRA, True, _reales(), PRECIOS, BASE)
+    assert "TLT" not in {o.symbol for o in cli.ordenes} and not pr.incompletos(pr.leer())
+    assert all(o["precio_entrada"] == PRECIOS["TLT"] for o in pr.leer() if o["simbolo"] == "TLT")
+
+
+def test_cierre_rechazado_sigue_abierto_y_se_reintenta():
+    pr.guardar([{"fecha": "2026-12-23", "estrategia": "rebalanceo_fin_mes", "par": "SPY−TLT", "simbolo": s, "lado": lado,
+                 "cantidad": 3, "salida_prevista": "2026-12-31", "entrada_id": s, "precio_entrada": 100.0}
+                for s, lado in (("SPY", 1), ("TLT", -1))])
+    cli = AlpacaFalso({"SPY": 0, "TLT": -3}, PRECIOS, sin_corto={"SPY"})
+    h = pr.paso(cli, datetime(2026, 12, 31, 15, 35, tzinfo=NY), True, [], PRECIOS, BASE)
+    assert any("cierre rechazado SPY" in x for x in h) and pr.abiertas() == {"SPY": 3}
+    cli.pos["SPY"] = 3
+    pr.paso(cli, datetime(2026, 12, 31, 15, 50, tzinfo=NY), True, [], PRECIOS, BASE)
+    assert pr.abiertas() == {}
