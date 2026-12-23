@@ -58,10 +58,14 @@ jobs:
             if uv run --locked --no-sync python -m herramientas.footprint mirar; then
               FALLOS=0; mkdir -p "$E/salidas" "$E/coordinacion"
               # Los dibujos pesan: van a una rama con un solo commit, sin historia.
-              D="$(mktemp -d)"; mv salidas/footprint/*.png "$D/"
-              ( cd "$D" && git init -q -b dibujos && git add -A && \
-                git -c user.name=probable-footprint -c user.email=probable-footprint@users.noreply.github.com commit -q -m "Último dibujo" && \
-                git push -q -f "$URL" dibujos:footprint-dibujos ) || echo "::warning::no se pudo publicar el dibujo"
+              # Sin cripto no hay dibujos nuevos: quedan los anteriores y el informe se publica igual.
+              if compgen -G "salidas/footprint/*.png" > /dev/null; then
+                D="$(mktemp -d)"; mv salidas/footprint/*.png "$D/"
+                ( cd "$D" && git init -q -b dibujos && git add -A && \
+                  git -c user.name=probable-footprint -c user.email=probable-footprint@users.noreply.github.com commit -q -m "Último dibujo" && \
+                  git push -q -f "$URL" dibujos:footprint-dibujos ) || echo "::warning::no se pudo publicar el dibujo"
+              fi
+              mkdir -p salidas/footprint
               cp -r salidas/footprint salidas/footprint_resumen.json salidas/footprint_notas.json "$E/salidas/"
               cp coordinacion/Footprint.md "$E/coordinacion/"
               ( cd "$E" && git add -A && \

@@ -47,6 +47,7 @@ NOTAS = RAIZ / "salidas" / "footprint_notas.json"
 PRIVADO = RAIZ / "datos" / "footprint"
 RESULTADOS = RAIZ / "investigacion" / "LAB_FP1_resultados.md"
 VELA = timedelta(minutes=15)
+REGLA = "patrones del diario"
 GUARDA = ["delta_rel", "cvd_corta", "cvd_larga", "vuelta", "absorcion", "deseq", "apilados", "divergencia", "poc_pos",
           "sin_terminar", "grandes", "cierre_pos"]
 # Sentido que se le atribuye a cada patrón (+1: esperan subida). Se cuenta qué pasó una hora después.
@@ -172,7 +173,7 @@ def anotar(activo: str, l: pd.DataFrame, visto: datetime) -> int:
             for t, x in g.iterrows():
                 if l.index.get_loc(t) < fp.LARGA or (activo, t.isoformat()) in hay:
                     continue
-                f.write(json.dumps({"activo": activo, "vela": t.isoformat(), "visto": visto.isoformat(),
+                f.write(json.dumps({"activo": activo, "vela": t.isoformat(), "visto": visto.isoformat(), "hasta": l.index[-1].isoformat(),
                                     **{c: round(float(x[c]), 4) for c in GUARDA},
                                     "absorbe": int(x.absorbe_ventas) - int(x.absorbe_compras)}, ensure_ascii=False) + "\n")
                 nuevas += 1
@@ -184,14 +185,20 @@ def _filas(ruta: Path) -> list[dict]:
 
 
 def seguir(activo: str, l: pd.DataFrame, notas: dict) -> None:
-    """Qué hizo el precio en la hora siguiente a cada patrón, en el sentido que se le atribuye."""
-    senales = {"absorcion": l.absorbe_ventas.astype(int) - l.absorbe_compras.astype(int), "apilados": l.apilados,
-               "divergencia": l.divergencia}
+    """Qué hizo el precio en la hora siguiente a ver cada patrón, en el sentido que se le atribuye.
+
+    Usa el patrón tal como quedó en el diario, no el que se vería hoy: el alto de nivel cambia con las velas nuevas.
+    Cuenta desde la última vela cerrada al anotarlo (`hasta`) y deja fuera lo que se anotó con una hora o más de atraso.
+    """
     luego = 1e4 * np.log(l.close.shift(-4) / l.close)
-    for k, s in senales.items():
-        for i, t in enumerate(l.index):
-            if i >= fp.LARGA and s.iloc[i] and np.isfinite(luego.iloc[i]):
-                notas.setdefault(k, {})[f"{activo} {t.isoformat()}"] = round(float(s.iloc[i] * luego.iloc[i]), 1)
+    for dia in sorted(set(l.index.strftime("%Y-%m-%d"))):
+        for x in _filas(DIARIO / f"{dia}.jsonl"):
+            hasta = pd.Timestamp(x["hasta"]) if x["activo"] == activo and "hasta" in x else None
+            if hasta is None or hasta not in luego.index or not np.isfinite(luego[hasta]) or hasta - pd.Timestamp(x["vela"]) >= 4 * VELA:
+                continue
+            for k, c in {"absorcion": "absorbe", "apilados": "apilados", "divergencia": "divergencia"}.items():
+                if x[c]:
+                    notas.setdefault(k, {}).setdefault(f"{activo} {x['vela']}", round(float(np.sign(x[c]) * luego[hasta]), 1))
 
 
 def marcador(notas: dict) -> str:
@@ -200,7 +207,7 @@ def marcador(notas: dict) -> str:
         x = np.array(list(notas.get(k, {}).values()), float)
         if len(x):
             partes.append(f"{nombre}: {len(x)} veces, {100 * (x > 0).mean():.0f} % a favor, {x.mean():+.1f} pb de media")
-    return ("Una hora después de cada patrón, desde que miro: " + "; ".join(partes) + ". Sin descontar costes."
+    return ("Una hora después de ver cada patrón: " + "; ".join(partes) + ". Sin descontar costes."
             if partes else "Todavía no hay patrones con una hora de resultado.")
 
 
@@ -215,6 +222,8 @@ def veredicto() -> str:
 def mirar(ahora: datetime) -> dict:
     from herramientas.dibujo_footprint import dibujar, recortar
     notas = json.loads(NOTAS.read_text(encoding="utf-8")) if NOTAS.exists() else {}
+    if notas.get("regla") != REGLA:
+        notas = {"regla": REGLA}  # las notas de antes recalculaban los patrones con velas posteriores
     antes = json.loads(RESUMEN.read_text(encoding="utf-8"))["miradas"] if RESUMEN.exists() else {}
     r = {"version": "footprint-v1", "generado": ahora.isoformat(), "vota": False, "veredicto": veredicto(), "miradas": {}, "avisos": []}
     for a in [*CRIPTO, *ACCIONES]:

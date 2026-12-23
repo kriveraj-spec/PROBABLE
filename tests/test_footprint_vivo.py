@@ -61,15 +61,30 @@ def test_segunda_mirada_pide_solo_lo_nuevo_y_no_repite_filas(aislado):
     assert all(b - a < timedelta(minutes=15) for _, a, b in pedidos) and pedidos
 
 
-def test_seguir_usa_la_hora_siguiente():
-    n = 24
-    l = pd.DataFrame({"close": np.exp(np.arange(n) * 1e-3), "absorbe_ventas": False, "absorbe_compras": False,
-                      "apilados": 0, "divergencia": 0}, index=pd.date_range("2026-12-23", periods=n, freq="15min", tz="UTC"))
-    l.iloc[18, l.columns.get_loc("apilados")] = -1
-    l.iloc[22, l.columns.get_loc("apilados")] = 1  # aún sin una hora por delante
+def test_seguir_califica_el_patron_anotado_y_no_el_recalculado(aislado):
+    n = 28
+    base = {c: 0.0 for c in f.GUARDA} | {"volumen": 1.0, "absorbe_ventas": False, "absorbe_compras": False}
+    l = pd.DataFrame({"close": np.exp(np.arange(n) * 1e-3), **base}, index=pd.date_range("2026-12-23", periods=n, freq="15min", tz="UTC"))
+    col = l.columns.get_loc("apilados")
+    l.iloc[16, col] = 1    # se anota con una hora de atraso: no cuenta
+    l.iloc[18, col] = -2   # se ve dos velas después de cerrar
+    f.anotar("X", l.iloc[:21], AHORA)
     notas = {}
+    f.seguir("X", l.iloc[:21], notas)
+    assert not notas       # aún sin una hora por delante
+    l["apilados"] = 0.0    # con velas nuevas el patrón desaparece y sale otro
+    l.iloc[19, col] = 1
+    f.anotar("X", l, AHORA)
     f.seguir("X", l, notas)
-    assert list(notas["apilados"].values()) == [-40.0]
+    assert notas == {"apilados": {f"X {l.index[18].isoformat()}": -40.0}}
+
+
+def test_las_notas_con_la_regla_vieja_se_descartan(aislado):
+    f.NOTAS.parent.mkdir(parents=True)
+    f.NOTAS.write_text(json.dumps({"apilados": {"BTCUSDT viejo": 99.0}}))
+    f.mirar(AHORA)
+    notas = json.loads(f.NOTAS.read_text())
+    assert notas["regla"] == f.REGLA and "BTCUSDT viejo" not in notas.get("apilados", {})
 
 
 @pytest.mark.parametrize("lado", [True, False])
