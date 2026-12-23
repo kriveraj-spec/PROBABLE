@@ -1766,6 +1766,29 @@
     "fases": {}
   },
   {
+    "id": "LAB-OJ1",
+    "descripcion": "Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)",
+    "familia": "volatilidad",
+    "informacion": "velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante",
+    "frecuencia": "intradía (hasta el cierre)",
+    "etiqueta": "LAB-OJ1",
+    "documento": "investigacion/LAB_OJ1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.00025,
+        "exceso": 0.0016,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra",
+        "umbral": 0.05,
+        "t": [
+          3.48
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
     "id": "LAB-MM1",
     "descripcion": "Cinco señales de corto plazo en mercados distintos: fondos de países de noche contra el movimiento de SPY, prima de volatilidad (corto VIXY cubierto), tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario y 24 parejas de activos parecidos",
     "familia": "direccion",
