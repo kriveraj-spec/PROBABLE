@@ -50,3 +50,7 @@ Objeción: «LAB-26 y LAB-67 mostraron que seguir el impulso del día no funcion
 Objeción: «LAB-1 y LAB-15 descartaron la reversión». Respuesta: era de un activo solo, expuesta al mercado. M5 es entre dos activos y va cubierta. La literatura posterior ya advierte que casi no sobrevive a los costos.
 
 Objeción: «Las parejas y los países se eligieron hoy». Respuesta: cierto; todas las empresas siguen vivas, lo que favorece a M5. Se fijan aquí por parecido de negocio, sin mirar sus precios.
+
+## Fe de errata (23-dic-2026, antes de ver ningún resultado)
+
+La primera corrida (51465442517) se cortó al cruzar VIX y VIX3M, que en Cboe empiezan en fechas distintas. No llegó a calcular ni a mostrar resultados. Se alinean las dos series y se repite; las reglas no cambian.

@@ -49,6 +49,8 @@ def test_m2_decide_con_la_sesion_anterior_y_cubre_el_indice():
     ev = mm.m2_volatilidad(r, bajo, alto)
     assert ev.neto.mean() > 0.001  # beta exacta: queda la caída fija de 20 pb al día sobre 5 unidades de capital
     assert mm.m2_volatilidad(r, alto, bajo).empty
+    largo = pd.concat([pd.Series(15.0, index=_ses("2021-11-01", "2021-12-31")), bajo])  # Cboe: otra fecha de inicio
+    pd.testing.assert_frame_equal(ev, mm.m2_volatilidad(r, largo, alto))
     i = ses.index(ev.fecha.iloc[10])
     r2 = r.copy()
     r2.iloc[i + 1:] = 0.05

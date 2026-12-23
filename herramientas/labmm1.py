@@ -96,7 +96,8 @@ def m2_volatilidad(r: pd.DataFrame, vix: pd.Series, vix3m: pd.Series) -> pd.Data
     """Semanal: corto VIXY + corto SPY por su beta de 60 sesiones, si VIX < VIX3M en la sesión anterior a la entrada.
     Rendimiento sobre todo el capital comprometido (1 + |beta|)."""
     ses = list(r.index)
-    contango = (vix < vix3m).where(vix.notna() & vix3m.notna()).reindex(ses)
+    vix, vix3m = vix.reindex(ses), vix3m.reindex(ses)  # cada serie de Cboe empieza en otra fecha
+    contango = (vix < vix3m).where(vix.notna() & vix3m.notna())
     beta = (r.VIXY.rolling(60).cov(r.SPY) / r.SPY.rolling(60).var()).clip(upper=0)
     fin = [i for i in range(len(ses) - 1) if ses[i].isocalendar()[:2] != ses[i + 1].isocalendar()[:2]] + [len(ses) - 1]
     filas = []
@@ -309,17 +310,18 @@ def main(carpeta: str) -> None:
     flojos = {a: v for a, v in en.notna().mean().items() if v < 0.99}
     notas.append(f"Diarias: {len(en)} sesiones; símbolos con menos del 99 %: " + (str(flojos) if flojos else "ninguno"))
 
+    m2 = m2_volatilidad(c[["SPY", "VIXY"]].pct_change(), indice_cboe("VIX"), indice_cboe("VIX3M"))
+    m3 = m3_cripto(monedas())
+    m5 = m5_parejas(o, c)
     intr = barras_15m(["SPY", *ASIA, *EUROPA, "USO", "UNG"])
     ses = list(intr["SPY"][0].index)
     m4 = pd.concat([m4_inventario(*intr["USO"], miercoles_de_petroleo(ses), "USO"),
                     m4_inventario(*intr["UNG"], [ses[i] for i in jueves_de_gas(ses)], "UNG")])
     m4 = m4.assign(neto=m4.s * m4.bruto - m4.costo)
-    m5 = m5_parejas(o, c)
     pruebas = {
         "M1 países de noche": m1_paises({a: v[0] for a, v in intr.items()}),
-        "M2 prima de volatilidad": m2_volatilidad(c[["SPY", "VIXY"]].pct_change(), indice_cboe("VIX"),
-                                                  indice_cboe("VIX3M")),
-        "M3 tendencia en cripto": m3_cripto(monedas()),
+        "M2 prima de volatilidad": m2,
+        "M3 tendencia en cripto": m3,
         "M4 petróleo y gas tras el inventario": m4,
         "M5 parejas parecidas": m5,
     }
