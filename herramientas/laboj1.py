@@ -28,7 +28,9 @@ CALIBRACION = RAIZ / "calibraciones" / "ojos.json"
 INICIO, CORTE, FIN = "2016-01-01", "2022-01-01", "2025-01-01"
 SEMILLA = 81223
 VISTAS = ("hora", "distancia", "ojos")
-PAUSA = 0.6  # segundos entre pedidos: ~100 por minuto, la mitad del límite, para no estorbar a la cuenta paper
+# Segundos entre pedidos: 150 por minuto como mucho, bajo el límite de 200, para no estorbar a la cuenta paper. Alpaca
+# cuenta minutos (no velas de 15) en cada página, así que los 79 activos son unas 10.000 páginas: algo más de una hora.
+PAUSA = 0.4
 _turno, _ultimo = threading.Lock(), [0.0]
 
 
@@ -67,6 +69,7 @@ def velas(simbolo: str, carpeta: Path) -> pd.DataFrame:
         timestamp=lambda x: pd.to_datetime(x.timestamp, utc=True))
     carpeta.mkdir(parents=True, exist_ok=True)
     b.to_parquet(ruta, index=False)
+    print(f"{simbolo}: {len(b):,} velas en {len(partes)} páginas", flush=True)
     return b
 
 

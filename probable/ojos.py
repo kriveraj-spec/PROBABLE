@@ -41,7 +41,7 @@ NOMBRES = {
     "gap": "salto de la apertura", "ayer": "distancia al extremo de ayer", "rompio_ayer": "ya superó el extremo de ayer",
     "dia_previo": "lo que hizo ayer", "vol_hoy": "agitación de hoy frente a lo normal", "spy_ap": "tendencia del mercado (SPY)",
     "spy_d": "SPY frente a su propio extremo", "amplitud": "cuántos activos van en ese sentido",
-    "nuevos": "cuántos activos están haciendo nuevo extremo",
+    "nuevos": "cuántos activos hicieron nuevo extremo en la última media hora",
 }
 
 
@@ -247,7 +247,8 @@ def tabla(paneles: list[Panel], prf: np.ndarray, lado: int, solo_ultima: bool = 
     t = pd.concat(partes, ignore_index=True)
     g = t.groupby(["fecha", "k"])
     t["amplitud"] = np.sign(t.ap).groupby([t.fecha, t.k]).transform("mean")
-    t["nuevos"] = (t.edad < 0.7).astype(float).groupby([t.fecha, t.k]).transform("mean")  # extremo en esta vela
+    t["nuevos"] = (t.edad < 0.7).astype(float).groupby([t.fecha, t.k]).transform("mean")
+    # `nuevos`: hicieron el extremo en esta vela o en la anterior (edad 0 o 1).
     spy = t.loc[t.activo == "SPY", ["fecha", "k", "ap", "d"]].rename(columns={"ap": "spy_ap", "d": "spy_d"})
     t = t.merge(spy, on=["fecha", "k"], how="left")
     t[["spy_ap", "spy_d"]] = t[["spy_ap", "spy_d"]].fillna(0.0)

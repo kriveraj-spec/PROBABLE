@@ -11,7 +11,7 @@ Autor: Claude. Fecha: 2026-12-23. Rivera (23-dic): que PROBABLE «sienta todo y 
 - **Pregunta 1:** ¿el máximo (mínimo) hecho hasta ahora será el del día? Tres vistas, cada una contiene a la anterior:
   1. `hora`: frecuencia histórica a esa hora.
   2. `distancia`: regresión logística con la hora y la distancia al extremo, medida en unidades de lo que falta por moverse (volatilidad previa mezclada con la de la sesión, como LAB-38, por la parte del día que queda).
-  3. `ojos`: lo mismo más 21 detalles del gráfico (tendencia del día y de la última hora, VWAP, tiempo desde el extremo, toques, mecha de rechazo, volumen, hueco, extremo de ayer, agitación, SPY, cuántos activos van igual y cuántos hacen nuevo extremo).
+  3. `ojos`: lo mismo más 21 detalles del gráfico (tendencia del día y de la última hora, VWAP, tiempo desde el extremo, toques, mecha de rechazo, volumen, hueco, extremo de ayer, agitación, SPY, cuántos activos van igual y cuántos hicieron nuevo extremo en las dos últimas velas).
 - **Pregunta 2:** ¿hasta dónde llegará el extremo final? Banda 10/50/90 % = precio ± cuantil de esa hora × lo que falta por moverse. Base: extensión típica (cuantiles 10/50/90 en %) de ese activo a esa hora.
 - **Aprende** en 2016–2021 una sola vez; **se juzga** en 2022–2024 una sola vez. Sin elegir variantes: penalización, nudos y rasgos están fijos en el código.
 
