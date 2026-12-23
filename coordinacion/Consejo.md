@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-23 14:17 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-23 18:50 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -21,7 +21,7 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 
 ## Lo que viene
 
-- 2026-12-23 al cierre: rebalanceo de fin de mes, hasta el 2026-12-31. Le hago caso: espero +18 pb tras encoger (85 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03).
+- 2026-12-23 al cierre: rebalanceo de fin de mes, hasta el 2026-12-31. Es la misma causa que otra que pesa más: no la cuento dos veces.
 - 2026-12-23 al cierre: rebalanceo de fin de mes en 4 pares, hasta el 2026-12-31. Le hago caso: espero +26 pb tras encoger (95 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03).
 
 ## ¿Sirve pesar así?
