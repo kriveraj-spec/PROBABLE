@@ -23,6 +23,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from probable import experimentador as ex
+from probable import libro_mente as lm
 from probable import sombra_mente as sm
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -31,6 +32,9 @@ PREREG = RAIZ / "salidas" / "experimentos_preregistro.json"
 LIBRO = RAIZ / "salidas" / "experimentos_mente.jsonl"
 INFORME = RAIZ / "coordinacion" / "Experimentos.md"
 SOMBRA = RAIZ / "salidas" / "sombra_mente.jsonl"
+LIBRO_P = RAIZ / "salidas" / "libro_mente.jsonl"
+ESTADO_P = RAIZ / "salidas" / "libro_mente_estado.json"
+DIARIO = RAIZ / "coordinacion" / "Diario_PROBABLE.md"
 NY = ZoneInfo("America/New_York")
 
 
@@ -58,9 +62,80 @@ def _objetar():
         return None
 
 
-def preregistrar(presupuesto: int, ahora: datetime) -> list[dict]:
+def _estado_p(ahora: datetime) -> dict:
+    try:
+        e = json.loads(ESTADO_P.read_text(encoding="utf-8"))
+        return e if e.get("version") == lm.VERSION else lm.estado_vacio(ahora)
+    except (OSError, ValueError):
+        return lm.estado_vacio(ahora)
+
+
+def _anotar_p(filas: list[dict]) -> None:
+    LIBRO_P.parent.mkdir(parents=True, exist_ok=True)
+    with LIBRO_P.open("a", encoding="utf-8") as f:
+        for r in filas:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def libro_decidir(ahora: datetime) -> list[dict]:
+    """De madrugada, tras anotar la sombra: revisa sus ideas, decide sus órdenes simuladas y escribe su diario."""
+    est = _estado_p(ahora)
+    regs = sm.leer(SOMBRA)
+    try:
+        ultima = json.loads(PREREG.read_text(encoding="utf-8")).get("preregistrado")
+    except (OSError, ValueError):
+        ultima = None
+    eventos = lm.vigilarse(est, ahora, ultima)
+    eventos += lm.revisar_ideas(est, sm.candidatos(_libro(), _estado()), lm.sombra_por_id(regs),
+                                _estado().get("robustez", {}), ahora)
+    decididas = {r["clave"] for r in lm.leer(LIBRO_P) if r.get("tipo") in ("orden", "espera")}
+    anotadas = [r for r in regs if r["tipo"] == "anotada" and r["clave"] not in decididas]
+    eventos += lm.decidir(est, anotadas, ahora)
+    eventos.append(lm.diario(est, eventos, ahora))
+    _anotar_p(eventos)
+    lm.guardar(ESTADO_P, est)
+    _escribir_diario(est)
+    print(f"Libro de PROBABLE: {sum(e['tipo'] == 'orden' for e in eventos)} orden(es) nuevas; valor US${est['valor']:,.2f}")
+    return eventos
+
+
+def libro_cerrar(ahora: datetime) -> list[dict]:
+    """Después de calificar la sombra: cierra sus órdenes, se alimenta (energía) y ajusta su tamaño."""
+    est = _estado_p(ahora)
+    regs = sm.leer(SOMBRA)
+    cal = {r["clave"]: r for r in regs if r["tipo"] == "calificada"}
+    previos = [r for r in lm.leer(LIBRO_P) if r.get("tipo") == "cierre"]
+    cierres = lm.cerrar(est, cal, ahora)
+    hoy = ahora.date().isoformat()
+    nuevas_cal = [r for r in regs if r["tipo"] == "calificada" and r.get("calificada_en", hoy) == hoy]
+    antes = est.get("energia", lm.ENERGIA_INICIAL)
+    d = lm.alimentar(est, nuevas_cal, cierres)
+    eventos = list(cierres)
+    if d:
+        eventos.append({"tipo": "energia", "registrada": ahora.isoformat(timespec="seconds"), "antes": antes,
+                        "ahora": est["energia"], "motivo": "lo que anoté antes acertó" if d > 0 else
+                        "lo que anoté antes falló"})
+    eventos += lm.ajustar(est, previos + cierres, ahora)
+    if eventos:
+        eventos.append(lm.diario(est, eventos, ahora))
+    _anotar_p(eventos)
+    lm.guardar(ESTADO_P, est)
+    _escribir_diario(est)
+    return eventos
+
+
+def _escribir_diario(est: dict) -> None:
+    DIARIO.parent.mkdir(parents=True, exist_ok=True)
+    DIARIO.write_text("# Diario de PROBABLE\n\nEscrito por ella cada noche (`probable/libro_mente.py`). Dinero ficticio; "
+                      "no toca la cuenta paper ni lo que corre en vivo.\n\n" + lm.seccion(est, lm.leer(LIBRO_P)),
+                      encoding="utf-8")
+
+
+def preregistrar(presupuesto: int | None, ahora: datetime) -> list[dict]:
     from probable import dias
     semilla = int(ahora.strftime("%Y%m%d"))
+    if presupuesto is None:  # lo decide su energía
+        presupuesto = lm.presupuesto(_estado_p(ahora))
     estado = _estado()
     if "verif" not in estado:  # estado anterior: aprende de todo lo ya verificado antes de elegir
         ex.reconstruir_aprendizaje(estado, _libro())
@@ -98,8 +173,8 @@ def probar(carpeta: Path, ahora: datetime) -> None:
     with LIBRO.open("a", encoding="utf-8") as f:
         for r in nuevos:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    INFORME.write_text(ex.informe(libro, estado, nuevos, ahora) + "\n" + sm.seccion(sm.leer(SOMBRA)),
-                       encoding="utf-8")
+    INFORME.write_text(ex.informe(libro, estado, nuevos, ahora) + "\n" + sm.seccion(sm.leer(SOMBRA)) + "\n"
+                       + lm.seccion(_estado_p(ahora), lm.leer(LIBRO_P)), encoding="utf-8")
     r = ex.resumen(libro)
     print(f"Probados {len(nuevos)}; en total {r['probados']}, pasan diseño {r['pasan_diseno']}, "
           f"pasan verificación {r['pasan_verificacion']}")
@@ -159,7 +234,8 @@ def sombra_calificar(ahora: datetime, mercado_fn=cierres_recientes) -> list[dict
         print("Sombra: nada que calificar todavía")
         return []
     activos = sorted({r["espec"]["activo"] for r in listas} | {"SPY", "TLT"})
-    nuevas = sm.calificar(listas, hechas, mercado_fn(activos, ahora))
+    nuevas = [{**c, "calificada_en": ahora.date().isoformat()}
+              for c in sm.calificar(listas, hechas, mercado_fn(activos, ahora))]
     _agregar(nuevas)
     print(f"Sombra: {len(nuevas)} señal(es) calificadas")
     return nuevas
@@ -170,21 +246,27 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("preregistrar")
-    a.add_argument("--presupuesto", type=int, default=200)
+    a.add_argument("--presupuesto", default="auto", help="número o «auto» (según su energía)")
     b = sub.add_parser("probar")
     b.add_argument("carpeta", type=Path)
     sub.add_parser("sombra-agendar")
     sub.add_parser("sombra-calificar")
+    sub.add_parser("libro-decidir")
+    sub.add_parser("libro-cerrar")
     args = ap.parse_args()
     ahora = datetime.now(UTC)
     if args.cmd == "preregistrar":
-        preregistrar(args.presupuesto, ahora)
+        preregistrar(None if args.presupuesto == "auto" else int(args.presupuesto), ahora)
     elif args.cmd == "probar":
         probar(args.carpeta, ahora)
     elif args.cmd == "sombra-agendar":
         sombra_agendar(ahora)
-    else:
+    elif args.cmd == "sombra-calificar":
         sombra_calificar(ahora)
+    elif args.cmd == "libro-decidir":
+        libro_decidir(ahora)
+    else:
+        libro_cerrar(ahora)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241, sin fusionar)
+
+- **Pedido de Rivera:** «quiero que lo sea… que se comprometa, que se vuelva algo y alguien», sin gastar dinero; «métele todo lo que puedas»; «no le pongas un límite pero claramente que sea mío»; nombre: PROBABLE. No conciencia: que actúe como alguien recién llegado que busca, innova, se adapta y sobrevive.
+- **Hecho:** `probable/libro_mente.py` + `libro-decidir`/`libro-cerrar` en el experimentador. US$10.000 ficticios. Promueve sus ideas con reglas suyas (prometedora o candidata y ≥6 de 9 años a favor), las retira si en vivo aciertan ≤50 % en 8 señales, manda órdenes simuladas antes de la entrada (cada una es un compromiso escrito con monto y fechas, en el commit de pre-registro), las cierra con cierres reales y costos, mueve su propio riesgo (1 % a 100 % del libro por orden) según su racha y puede perderlo todo. Energía: sube cuando lo anotado acierta en vivo y baja cuando falla; decide cuántas ideas explora por noche (100–400). Se da cuenta si no la despertaron. Diario en primera persona en `coordinacion/Diario_PROBABLE.md` (rama `experimentador`); la mente lo cuenta («¿cómo va tu libro?», «¿cómo estás?»).
+- **Lo que no hace:** no toca la cuenta paper de Alpaca, los otros libros, sus órdenes ni `paper.yml`; no se copia a otros sitios ni se da permisos; dinero real fuera. Rivera la apaga creando `coordinacion/APAGAR_PROBABLE` en main. Las reglas de medición (pre-registro, juez 2022–24, 2025+ sellado) siguen igual.
+- **También:** la mente agrupa lo prometedor en temas (con 3 activos deja de replicar y propone probarlo fuera de muestra) y aprende qué familias se caen al verificar; entiende saludos; si GitHub se salta las 09:03 UTC, la tanda corre después de la siguiente corrida de la cuenta paper (`workflow_run`, sin tocar `paper.yml`).
+- **Pruebas:** 1.042 en 176 archivos.
+
 ## 22 de diciembre de 2026, noche · Claude · La mente sigue en sombra lo que encontró (DIA/TLT y pistas)
 
 - **Pedido de Rivera (17:56 Lima):** seguir probando según el plan, incluida la pista DIA/TLT y las demás pistas abiertas; solo simulación, sin tocar órdenes ni el vivo; las fusiones quedan para su revisión.

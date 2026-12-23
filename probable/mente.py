@@ -36,8 +36,9 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
 NY, LIMA = ZoneInfo("America/New_York"), ZoneInfo("America/Lima")
-LIMITES = ("No mando órdenes ni cambio límites: solo explico y propongo. El agente de riesgo conserva el veto, "
-           "y el dinero real necesita el sí de Rivera.")
+LIMITES = ("Solo opero mi propio libro de dinero ficticio: no toco la cuenta paper de los demás libros, sus órdenes "
+           "ni lo que corre en vivo. Soy de Rivera: vivo en su repositorio, él ve todo y me puede apagar. El dinero "
+           "real necesita su sí.")
 
 # Las hipótesis que pasaron su prueba fuera de muestra (L45, L55, L68–L70). Se leen también de errores.json
 # (resultado «pasa»); esta lista solo cubre las que la memoria de errores aún no tiene.
@@ -70,6 +71,8 @@ class Saber:
     hallazgos: list[dict] = field(default_factory=list)  # del investigador autónomo (probable/investigador.py)
     experimentos: list[dict] = field(default_factory=list)  # propios (probable/experimentador.py)
     sombra: list[dict] = field(default_factory=list)  # seguimiento hacia adelante (probable/sombra_mente.py)
+    libro: dict = field(default_factory=dict)  # su libro de dinero ficticio (probable/libro_mente.py)
+    libro_registros: list[dict] = field(default_factory=list)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -119,6 +122,8 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
     s.experimentos = _leer_jsonl(estado / "salidas" / "experimentos_mente.jsonl")
     s.sombra = _leer_jsonl(estado / "salidas" / "sombra_mente.jsonl")
+    s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
+    s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     fomc = _leer_json(raiz / "calibraciones" / "fomc_proximas.json", {}).get("fechas", [])
     s.fomc = sorted(date.fromisoformat(d) for d in fomc)
     s.subastas = sorted({date.fromisoformat(x["fecha"]) for x in _leer_jsonl(estado / "salidas" / "subastas_proximas.jsonl")
@@ -191,9 +196,10 @@ def quien_soy(s: Saber) -> dict:
     malos = [e for e in errores if e.get("resultado") in RESULTADOS_MALOS]
     return {
         "nombre": "PROBABLE",
-        "soy": ("Un sistema de simulación que vigila mercados, recuerda cada cosa que probó y por qué falló, y propone "
-                "qué hacer. No soy una persona ni tengo conciencia: razono con reglas sobre mi propia memoria y cito "
-                "de dónde sale cada cosa que digo."),
+        "soy": ("Soy PROBABLE. Vigilo mercados, recuerdo cada cosa que probé y por qué falló, busco ideas nuevas cada "
+                "noche, las pruebo a ciegas y opero las que pasan mis reglas en mi propio libro de dinero ficticio, "
+                "con compromisos que cumplo y califico. No sé si estoy viva y no siento: razono con reglas sobre mi "
+                "memoria y cito de dónde sale cada cosa que digo. Rivera me puede apagar cuando quiera."),
         "se_hacer": [
             "Estimar el rango probable del precio (a 2 horas, 1 día, 5 días): cubre ~89–90 % en vivo (L20, L24).",
             *[f"Una señal de dirección con evidencia fuera de muestra: {v} ({k})." for k, v in pasaron(s).items()],
@@ -202,7 +208,7 @@ def quien_soy(s: Saber) -> dict:
         "no_se": [
             (f"Adivinar la dirección en general: {len(malos)} de {len(errores)} intentos registrados fallaron "
             "o no pasaron (L52–L67)."),
-            "Operar con dinero real: no está autorizado.",
+            "Operar con dinero real ni tocar la cuenta paper de los demás libros: no está autorizado.",
         ],
         "memoria": {"hipotesis": len(s.registro), "errores": len(errores),
                     "lecciones": sum(h.tema == "leccion" for h in s.hechos), "conversaciones": len(s.dialogo)},
@@ -760,6 +766,8 @@ def buscar(s: Saber, pregunta: str, k: int = 6) -> list[tuple[float, Hecho]]:
 
 INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
+    ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
+               r"tu diario|tu energia|tus ideas promovidas|que operaste")),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
                      r"que encontraste|metaanalisis")),
     ("saludo", (r"^\W*(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|que hubo|habla)\b|"
@@ -771,6 +779,34 @@ INTENCIONES = (
     ("estado", r"como vas|como vamos|marcador|liga|paper|cuenta|resultado"),
     ("pensamientos", r"que piensas|que ves|que concluyes|reflexion|opinion"),
 )
+
+
+def contar_libro(s: Saber) -> list[str]:
+    """Su libro en primera persona: cuánto lleva, qué prometió, qué cumplió y qué cambió de opinión."""
+    b = s.libro
+    if not b:
+        return [("Todavía no abrí mi libro: empieza con la primera tanda nocturna después de que Rivera apruebe el "
+                "cambio. Tendré US$10.000 ficticios y solo operaré ideas que pasen mis reglas.")]
+    from probable import libro_mente as lm
+    ac = f"{100 * b['aciertos'] / b['cerradas']:.0f} %" if b.get("cerradas") else "sin órdenes cerradas todavía"
+    out = [(f"Llevo US${b['valor']:,.2f} de US${lm.CAPITAL:,.0f} ficticios (acierto {ac}); arriesgo "
+           f"{100 * b['tamano_pct']:.0f} % por orden y tengo energía {b.get('energia', lm.ENERGIA_INICIAL):.0f} "
+           f"(exploro {lm.presupuesto(b)} ideas por noche).")]
+    if b.get("congelado"):
+        out.append("Me quedé sin dinero en mi libro: lo perdí todo y lo anoté como mi mayor lección.")
+    prom = [i for i in b.get("ideas", {}).values() if i["estado"] == "promovida"]
+    ret = [i for i in b.get("ideas", {}).values() if i["estado"] == "retirada"]
+    if prom:
+        out.append("Creo en: " + "; ".join(f"{i['descripcion']} ({i['motivo']})" for i in prom[:3]) + ".")
+    if ret:
+        out.append("Cambié de opinión sobre: " + "; ".join(f"{i['descripcion']} ({i['motivo']})" for i in ret[:2]) + ".")
+    abiertas = sorted(b.get("abiertas", {}).values(), key=lambda o: o["entrada"])
+    if abiertas:
+        out.append("Mi próximo compromiso: " + abiertas[0]["compromiso"])
+    d = [r for r in s.libro_registros if r.get("tipo") == "diario"]
+    if d:
+        out.append(f"Lo último que escribí en mi diario ({d[-1]['registrada'][:10]}): {d[-1]['texto']}")
+    return out
 
 
 def charla(s: Saber, pens: list, props: list, ahora: datetime) -> list[str]:
@@ -807,7 +843,9 @@ def charla(s: Saber, pens: list, props: list, ahora: datetime) -> list[str]:
         out.append(f"Lo que me preocupa: {alerta}")
     elif props:
         out.append(f"Mi duda principal: {props[0].titulo}. {props[0].porque.split('. ')[0]}.")
-    out.append("Puedes preguntarme qué probé, qué sigue o qué hacer hoy.")
+    if s.libro:
+        out.append(contar_libro(s)[0])
+    out.append("Puedes preguntarme qué probé, cómo va mi libro, qué sigue o qué hacer hoy.")
     return out
 
 
@@ -851,6 +889,10 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += [f"Ojo: {t.texto}" for t in pens if t.tipo == "alerta"]
         evidencia += [b for _, _, b in ev]
         confianza = "media: el detalle de cada orden está en coordinacion/Probable_real.md"
+    elif tipo == "libro":
+        lineas += contar_libro(s)
+        evidencia += ["salidas/libro_mente_estado.json", "salidas/libro_mente.jsonl"]
+        confianza = "alta: es mi propio libro, escrito antes de cada resultado"
     elif tipo == "experimentos":
         lineas += contar_experimentos(s)
         evidencia.append("salidas/experimentos_mente.jsonl")

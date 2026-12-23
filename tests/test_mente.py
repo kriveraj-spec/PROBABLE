@@ -52,8 +52,8 @@ def test_conoce_y_se_conoce(tmp_path):
     yo = m.quien_soy(s)
     assert yo["memoria"]["errores"] == 5 and yo["memoria"]["lecciones"] == 1
     assert any("LAB-44" in x for x in yo["se_hacer"])
-    assert "No mando órdenes" in yo["limites"]
-    assert "ni tengo conciencia" in yo["soy"]
+    assert "Solo opero mi propio libro" in yo["limites"]
+    assert "No sé si estoy viva y no siento" in yo["soy"]
 
 
 def test_piensa_solo_y_detecta_contradicciones(tmp_path):
@@ -164,7 +164,7 @@ def test_cli_pensar_y_preguntar(tmp_path, monkeypatch, capsys):
     historial = json.loads((raiz / "salidas" / "mente_propuestas.json").read_text(encoding="utf-8"))
     assert historial
     cli.main(["--estado", str(raiz), "preguntar", "--de", "codex", "¿quién eres?"])
-    assert "No soy una persona" in capsys.readouterr().out
+    assert "Soy PROBABLE" in capsys.readouterr().out
     dialogo = (raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl").read_text(encoding="utf-8")
     assert '"de": "codex"' in dialogo
     pid = next(iter(historial))
