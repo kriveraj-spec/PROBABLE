@@ -117,11 +117,13 @@ def _json(ruta: Path, defecto):
 
 
 def calificar_pendientes(paneles: dict[str, ojos.Panel], notas: dict, corte: datetime) -> dict:
-    """Pone nota a cada sesión terminada que aún no la tiene, con el máximo y el mínimo de sus velas completas."""
+    """Pone nota a cada sesión terminada que aún no la tiene, con el máximo y el mínimo de sus velas completas. Si a
+    algún activo le faltaba una vela, la sesión se vuelve a calificar cuando esa vela llega."""
     for ruta in sorted(DIARIO.glob("*.jsonl")):
         dia = ruta.stem
         s = sesiones(date.fromisoformat(dia), date.fromisoformat(dia))
-        if dia in notas or s.empty or s.market_close.iloc[0] > pd.Timestamp(corte):
+        nota = notas.get(dia)
+        if (nota and not nota.get("faltan")) or s.empty or s.market_close.iloc[0] > pd.Timestamp(corte):
             continue
         finales = {}
         for a, p in paneles.items():
@@ -130,9 +132,13 @@ def calificar_pendientes(paneles: dict[str, ojos.Panel], notas: dict, corte: dat
                 n = p.velas_dia[i]
                 finales[a] = (float(p.h[i, :n].max()), float(p.lo[i, :n].min()))
         filas = [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()]
-        nota = ob.calificar(filas, finales, s.market_close.iloc[0].to_pydatetime())
-        if nota:
-            notas[dia] = nota
+        faltan = sorted({f["a"] for f in filas} - set(finales))
+        # Solo se rehace si ahora hay más activos completos que antes; nunca se pierde uno ya calificado.
+        if nota and not set(faltan) < set(nota["faltan"]):
+            continue
+        nueva = ob.calificar(filas, finales, s.market_close.iloc[0].to_pydatetime())
+        if nueva:
+            notas[dia] = {**nueva, "faltan": faltan}
     return notas
 
 

@@ -165,3 +165,23 @@ def test_solo_pide_lo_nuevo(tmp_path, monkeypatch):
     ultima = todas.loc[todas.timestamp == v.timestamp.max(), "close"].iloc[0]
     assert v.close.iloc[-1] == pytest.approx(ultima + 3)
     assert max(d.fecha) == date(2026, 12, 22)
+
+
+def test_rehace_la_nota_cuando_llega_la_vela_que_faltaba(mundo, monkeypatch):
+    carpeta, _todas = mundo
+    hv.mirar(datetime(2026, 12, 23, 17, 20, tzinfo=UTC))
+    ruta = carpeta / "s/ojos/2026-12-23.jsonl"
+    filas = [{**json.loads(x), "visto": "2026-12-23T17:20:00+00:00"} for x in ruta.read_text(encoding="utf-8").splitlines()]
+    ruta.write_text("\n".join(json.dumps(f) for f in filas) + "\n", encoding="utf-8")
+    completa = hv.descargar
+
+    def con_hueco(corte):
+        v, d = completa(corte)
+        return v.drop(v.index[(v.symbol == "TLT") & (v.timestamp == pd.Timestamp("2026-12-23 19:30", tz="UTC"))]), d
+
+    monkeypatch.setattr(hv, "descargar", con_hueco)
+    n = hv.mirar(datetime(2026, 12, 23, 21, 17, tzinfo=UTC))["notas"]["2026-12-23"]
+    assert n["faltan"] == ["TLT"] and n["activos"] == len(ACTIVOS) - 1
+    monkeypatch.setattr(hv, "descargar", completa)
+    n = hv.mirar(datetime(2026, 12, 23, 21, 19, tzinfo=UTC))["notas"]["2026-12-23"]
+    assert not n["faltan"] and n["activos"] == len(ACTIVOS)
