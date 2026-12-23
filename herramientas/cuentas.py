@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import UTC, date, datetime, timedelta
@@ -91,18 +92,39 @@ def diarias(inicio: datetime, fin: datetime) -> pd.DataFrame:
     return x.assign(fecha=pd.to_datetime(x.t, utc=True).dt.tz_convert(ZONA).dt.date)[["symbol", "fecha", "high", "low", "close"]]
 
 
-def titulares(inicio: datetime, fin: datetime, pausa: float = 0.0) -> list[dict]:
+# Pocos titulares nombran a los 14 activos (12 en 24 h el 23-dic-2026), pero salen más de 50 por hora en total. En vivo se
+# leen todos y se reconoce por el texto a quién tocan. Las palabras son fijas: no se ajustan mirando resultados.
+TEMAS = tuple((re.compile(q), a) for q, a in (
+    (r"\b(Fed|FOMC|Powell|Federal Reserve|CPI|PCE|[Ii]nflation|[Pp]ayrolls?|[Jj]obless [Cc]laims|GDP|[Rr]ecession|[Tt]ariffs?)\b", ("SPY", "QQQ", "IWM", "DIA", "TLT", "GLD")),
+    (r"\b(Treasury|Treasuries) ([Yy]ields?|[Aa]uction|[Bb]onds?|[Nn]otes?)\b", ("TLT",)),
+    (r"\b(S&P 500|Wall Street|[Ss]tock [Mm]arket|U\.?S\.? [Ss]tocks)\b", ("SPY",)), (r"\b(Nasdaq 100|Big Tech|Magnificent (7|Seven))\b", ("QQQ", "XLK")),
+    (r"\bDow Jones Industrial\b", ("DIA",)), (r"\bRussell 2000\b", ("IWM",)), (r"\b([Ss]emiconductors?|[Cc]hipmakers?|AI [Cc]hips?|TSMC)\b", ("SMH", "NVDA", "AMD")),
+    (r"\b([Gg]old [Pp]rices?|[Bb]ullion|[Ss]pot [Gg]old)\b", ("GLD",)), (r"\b([Cc]opper|Freeport)\b", ("FCX",)), (r"\b(Nvidia|NVIDIA)\b", ("NVDA",)),
+    (r"\b(Apple|iPhone)\b", ("AAPL",)), (r"\bMicrosoft\b", ("MSFT",)), (r"\bAMD\b", ("AMD",)), (r"\b(Tesla|Musk)\b", ("TSLA",))))
+
+
+def tocados(titular: str) -> list[str]:
+    """A qué activos toca un titular, según las palabras fijas de TEMAS."""
+    return [a for a in cu.ACTIVOS if any(a in quienes and q.search(titular) for q, quienes in TEMAS)]
+
+
+def titulares(inicio: datetime, fin: datetime, pausa: float = 0.0, todos: bool = False) -> list[dict]:
+    """Titulares de Alpaca. Con `todos` lee también los que no llevan nuestros símbolos y los reconoce por el texto."""
     out, pagina = [], None
-    while True:
+    for _ in range(8 if todos else 100_000):  # en vivo, como mucho 400 titulares: la clave la comparte la cuenta paper
         d = reintentar(lambda pagina=pagina: _pedir("/v1beta1/news", {
-            "symbols": ",".join(cu.ACTIVOS), "start": inicio.strftime("%Y-%m-%dT%H:%M:%SZ"), "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "limit": 50, "sort": "asc", **({"page_token": pagina} if pagina else {})}, pausa), intentos=5)
-        out += [{"publicado": n["created_at"], "titular": " ".join(str(n.get("headline", "")).split()).replace("|", "/"),
-                 "simbolos": [s for s in n.get("symbols", []) if s in cu.ACTIVOS], "nombrados": len(n.get("symbols", []))}
-                for n in d.get("news", [])]
+            "start": inicio.strftime("%Y-%m-%dT%H:%M:%SZ"), "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ"), "limit": 50,
+            "sort": "desc" if todos else "asc", **({} if todos else {"symbols": ",".join(cu.ACTIVOS)}), **({"page_token": pagina} if pagina else {})}, pausa), intentos=5)
+        for n in d.get("news") or []:
+            texto = " ".join(str(n.get("headline", "")).split()).replace("|", "/")
+            sim = [s for s in n.get("symbols") or [] if s in cu.ACTIVOS]
+            nombrados = len(n.get("symbols") or [])
+            por_texto = tocados(texto) if todos and not sim and nombrados <= 3 else []
+            out.append({"publicado": n["created_at"], "titular": texto, "simbolos": sim or por_texto, "nombrados": 1 if por_texto else nombrados})
         pagina = d.get("next_page_token")
         if not pagina:
-            return out
+            break
+    return out
 
 
 def probar_noticias() -> None:
@@ -214,7 +236,7 @@ def mirar(ahora: datetime | None = None) -> bool:
         print("Alpaca no devolvió velas.")
         return False
     try:
-        ns = titulares(ahora - timedelta(minutes=60), ahora)
+        ns = titulares(ahora - timedelta(minutes=60), ahora, todos=True)
         aviso_noticias = None
     except Exception as err:  # noqa: BLE001 — sin titulares las demás cuentas siguen; se avisa en el informe
         ns, aviso_noticias = [], f"Sin titulares en esta vuelta ({type(err).__name__}): la cuenta de noticias no abre."
@@ -286,6 +308,9 @@ def mirar(ahora: datetime | None = None) -> bool:
     r = resumen(e, recientes, avisos, precios.get("SPY"), cierre, cu.situacion(m, t))
     r["temporalidades"] = {a: temporalidades.ficha(m.tf, t, i) for i, a in enumerate(cu.ACTIVOS)} if m.tf else {}
     r["titulares_ultima_hora"] = len(ns)
+    mios = sorted((n for n in ns if n["simbolos"]), key=lambda n: n["publicado"], reverse=True)
+    r["titulares_de_mis_activos"] = len(mios)
+    r["ultimos_titulares"] = [{q: n[q] for q in ("publicado", "simbolos")} for n in mios[:6]]  # sin el texto: el repo es público
     ESTADO.write_text(json.dumps(e, ensure_ascii=False, default=float), encoding="utf-8")
     RESUMEN.write_text(json.dumps(r, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     INFORME.write_text(informe(r), encoding="utf-8")
@@ -386,6 +411,9 @@ def informe(r: dict) -> str:
            f"no está pegado al máximo o mínimo. Van US$ {v['con_revision']['usd']:+.2f} en {v['con_revision']['operaciones']} operaciones; las mismas "
            f"cuentas sin obedecerla, US$ {v['sin_revision']['usd']:+.2f} en {v['sin_revision']['operaciones']}. Las «-7s» además repiten el análisis con la operación abierta "
            f"y reducen, salen o se dan la vuelta: US$ {v['con_seguimiento']['usd']:+.2f} en {v['con_seguimiento']['operaciones']}.")]
+    if r.get("titulares_ultima_hora"):
+        L += ["", "## Noticias de la última hora", "", f"Leyó {r['titulares_ultima_hora']} titulares; {r['titulares_de_mis_activos']} tocan a los 14 activos."]
+        L += [f"- {_lima(n['publicado'])} · {', '.join(n['simbolos'])}" for n in r["ultimos_titulares"]]
     ab = [(f["cuenta"], q) for f in r["cuentas"] for q in f["abiertas"]]
     if ab:
         L += ["", "## Seguimiento de lo que está abierto", "", "| cuenta | operación | entró | va (pb, sin costos) | a favor al entrar → ahora | el seguimiento dice |",

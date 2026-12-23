@@ -308,3 +308,19 @@ def test_las_7s_siguen_la_operacion(corrida):
     assert s.razon_salida.str.startswith("seguimiento").any()
     assert not ops.loc[~ops.cuenta.str.endswith("-7s")].razon_salida.str.startswith("seguimiento").any()
     assert "H1" in h.tabla_7s(v, ops)
+
+
+def test_reconoce_a_quien_toca_un_titular():
+    assert h.tocados("Fed's Powell Signals Patience On Rates") == ["SPY", "QQQ", "IWM", "DIA", "GLD", "TLT"]
+    assert h.tocados("Copper Hits Record High") == ["FCX"]
+    assert h.tocados("FedEx Beats Estimates; Federated Hermes Rises") == []
+
+
+def test_en_vivo_lee_todos_los_titulares(monkeypatch):
+    crudos = [{"created_at": "2024-01-02T15:00:00Z", "headline": "Tesla Recalls Cars", "symbols": []},
+              {"created_at": "2024-01-02T15:01:00Z", "headline": "Apple Among 20 Movers", "symbols": list("ABCDE")},
+              {"created_at": "2024-01-02T15:02:00Z", "headline": "Something Else", "symbols": ["NVDA"]}]
+    pedidos = []
+    monkeypatch.setattr(h, "_pedir", lambda ruta, q, pausa=0.0: pedidos.append(q) or {"news": crudos, "next_page_token": None})
+    ns = h.titulares(h.datetime(2024, 1, 2, 14), h.datetime(2024, 1, 2, 16), todos=True)
+    assert [n["simbolos"] for n in ns] == [["TSLA"], [], ["NVDA"]] and "symbols" not in pedidos[0]

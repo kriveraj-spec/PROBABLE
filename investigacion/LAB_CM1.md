@@ -50,3 +50,7 @@ Objeción: «las lecciones L61, L62, L67 y L71 ya fallaron con ideas parecidas»
 ```propuesta
 {"id": "LAB-CM1", "mecanismo": "Los flujos grandes se ejecutan repartidos durante la sesión y las noticias se incorporan con demora, así que la reacción del precio podría continuar; la memoria por situación elegiría cuándo", "referencia": "Gao, Han, Li y Zhou 2018 (Market intraday momentum, J. Financial Economics); Barber y Odean 2000 (Trading is hazardous to your wealth, J. of Finance) como advertencia sobre operar mucho", "informacion": "velas de 5 minutos de 14 activos y titulares, con memoria de razones por situación", "frecuencia": "intradía", "variantes": 7, "n_esperado": 750, "sigma": 0.004, "efecto_esperado": 0.0004}
 ```
+
+## Nota posterior a la corrida (23-dic, 2:50 p. m.)
+
+La cuenta `noticias` **no se probó con historia**: la fuente gratuita de Alpaca devolvió 0 titulares de 2024, ni siquiera pidiéndolos todos (`salidas/cuentas/prueba_noticias.txt` en la rama `cuentas`). Su línea en los resultados no es un «no pasa»: no hubo datos. En vivo sí llegan, pero casi ninguno lleva el símbolo de los 14 activos (0 en la última hora y 12 en 24 horas). Desde hoy, solo en vivo, se leen todos los de la última hora y se reconoce por palabras fijas a quién tocan (`TEMAS` en `herramientas/cuentas.py`). La regla de la cuenta no cambia. Solo se podrá juzgar con las sesiones que vengan.
