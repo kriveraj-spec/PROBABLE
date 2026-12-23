@@ -82,8 +82,9 @@ FILTROS = {
     "vol_alta": "su volatilidad de 20 sesiones está sobre su mediana histórica",
     "vol_baja": "su volatilidad de 20 sesiones está bajo su mediana histórica",
 }
-SEGUIMIENTO = 0.25  # parte de cada tanda para explorar alrededor de lo que casi pasó
+SEGUIMIENTO = 0.35  # parte de cada tanda para explorar alrededor de lo que casi pasó
 NUCLEO = ("SPY", "QQQ", "IWM", "DIA", "TLT", "IEF", "GLD", "XLF", "XLK", "XLE", "HYG", "SMH")
+HERMANOS = (("SPY", "DIA", "QQQ", "IWM"), ("TLT", "IEF"), ("XLK", "SMH", "QQQ"), ("GLD", "SLV"), ("XLF", "KRE"))
 # Eventos vecinos de las tres señales que sí pasaron (víspera Fed, subastas, rebalanceo de fin de mes).
 CERCA_DE_LO_QUE_PASO = {"fomc": "LAB-44", "subasta_larga": "LAB-50", "fin_mes": "LAB-74"}
 
@@ -92,11 +93,20 @@ CERCA_DE_LO_QUE_PASO = {"fomc": "LAB-44", "subasta_larga": "LAB-50", "fin_mes": 
 # Calendarios de eventos (anclas = sesiones bursátiles conocidas de antemano)
 # ---------------------------------------------------------------------------------------------------------------
 
+def _exactas(fechas, ses: list[date]) -> list[date]:
+    """Solo las fechas que son sesión. Para informes de las 8:30 (empleo, IPC) que caen en feriado bursátil (p. ej.
+    Viernes Santo): pasarlos al lunes metería el fin de semana en la señal (auditoría de Codex, PR 243)."""
+    hay = set(ses)
+    return sorted({f for f in fechas if f in hay})
+
+
 def _en_sesion(fechas, ses: list[date], hacia_atras: bool = False) -> list[date]:
     """Lleva cada fecha a una sesión: la misma si existe, si no la siguiente (o la anterior con `hacia_atras`)."""
     idx = pd.Index(ses)
     out = set()
     for f in fechas:
+        if not ses or (f < ses[0] if not hacia_atras else f > ses[-1]):  # fuera de la lista: no se pega al borde
+            continue
         i = idx.searchsorted(f, side="right" if hacia_atras else "left") - (1 if hacia_atras else 0)
         if 0 <= i < len(ses):
             out.add(ses[i])
@@ -122,8 +132,8 @@ def calendarios(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[date]]:
     try:
         from probable.calendario import EMPLEO, FOMC, IPC
         out["fomc"] = _en_sesion(sorted(FOMC), ses)
-        out["ipc"] = _en_sesion(sorted(IPC), ses)
-        out["empleo"] = _en_sesion(sorted(EMPLEO), ses)
+        out["ipc"] = _exactas(IPC, ses)
+        out["empleo"] = _exactas(EMPLEO, ses)
     except Exception:  # noqa: BLE001 - sin calendarios oficiales, esos eventos quedan vacíos
         out["fomc"], out["ipc"], out["empleo"] = [], [], []
     try:
@@ -347,8 +357,23 @@ def _beta(estado: dict, clave: str, rng: np.random.Generator) -> float:
     return float(rng.beta(1 + f["pasa"], 1 + f["falla"]))
 
 
+REPLICAS_TEMA = 3  # con tantos activos prometedores, el tema ya no se replica: toca probarlo fuera de muestra
+
+
+def tema(e: Espec) -> str:
+    """La idea sin el activo: mismo evento, entrada, días, jugada y filtro."""
+    return f"{e.evento}|{e.desfase}|{e.dias}|{e.modo}|{e.filtro}"
+
+
+def _beta_verif(estado: dict, clave: str, rng: np.random.Generator) -> float:
+    """Segunda etapa: de lo que pasó el diseño en esta familia, ¿cuánto aguantó en 2022–24?"""
+    f = estado.get("verif", {}).get(clave, {"ok": 0, "no": 0})
+    return float(rng.beta(1 + f["ok"], 1 + f["no"]))
+
+
 def vecinos_de(e: Espec) -> list[Espec]:
-    """Variantes que cambian una sola cosa: el día de entrada (al lado), cuántos días mantener o el filtro."""
+    """Variantes que cambian una sola cosa: el día de entrada (al lado), cuántos días mantener, el filtro o el activo
+    (por uno hermano)."""
     out = []
     i = DESFASES.index(e.desfase) if e.desfase in DESFASES else 0
     for j in (i - 1, i + 1):
@@ -356,6 +381,12 @@ def vecinos_de(e: Espec) -> list[Espec]:
             out.append(Espec(e.evento, e.activo, DESFASES[j], e.dias, e.modo, e.filtro))
     out += [Espec(e.evento, e.activo, e.desfase, h, e.modo, e.filtro) for h in DIAS if h != e.dias]
     out += [Espec(e.evento, e.activo, e.desfase, e.dias, e.modo, f) for f in FILTROS if f != e.filtro]
+    # ¿Se repite en activos hermanos? Si el efecto es real, debería verse también en un activo parecido.
+    for grupo in HERMANOS:
+        if e.activo in grupo:
+            for a in grupo:
+                if a != e.activo and not (e.modo == "vs_SPY" and a == "SPY") and not (e.modo == "vs_TLT" and a == "TLT"):
+                    out.append(Espec(e.evento, a, e.desfase, e.dias, e.modo, e.filtro))
     return out
 
 
@@ -397,8 +428,16 @@ def elegir(candidatos: list[Espec], estado: dict, k: int, rng: np.random.Generat
     for c in pool:
         th = (_beta(estado, "evento:" + c.evento, rng) + _beta(estado, "modo:" + c.modo, rng)
               + _beta(estado, "activo:" + c.activo, rng) + _beta(estado, "filtro:" + c.filtro, rng)) / 4
+        # Aprender de lo que se cayó al verificar: familias que pasan el diseño y se caen en 2022–24 pesan menos.
+        vf = (_beta_verif(estado, "evento:" + c.evento, rng) + _beta_verif(estado, "modo:" + c.modo, rng)
+              + _beta_verif(estado, "filtro:" + c.filtro, rng)) / 3
+        th = 0.6 * th + 0.4 * vf
         rel = (0.15 * (c.activo in NUCLEO) + 0.10 * (c.evento in CERCA_DE_LO_QUE_PASO)
                + 0.10 * (c.evento in estado.get("eventos_amplios", ())))
+        n_tema = len(estado.get("temas", {}).get(tema(c), []))
+        # Replicar una idea prometedora en otro activo vale la pena hasta tener REPLICAS_TEMA; después, cada prueba
+        # más gasta nivel de LORD++ en lo mismo: mejor probar el tema fuera de muestra (lo propone la mente).
+        rel += 0.15 if 0 < n_tema < REPLICAS_TEMA else -0.20 if n_tema >= REPLICAS_TEMA else 0.0
         nov = -0.03 * min(vecinos.get((c.evento, c.activo), 0), 10)
         puntaje.append(th + rel + nov)
     orden = np.argsort(puntaje)[::-1]
@@ -425,6 +464,26 @@ def _aprender(estado: dict, e: Espec, paso: bool) -> None:
     for clave in ("evento:" + e.evento, "modo:" + e.modo, "activo:" + e.activo, "filtro:" + e.filtro):
         f = estado["familias"].setdefault(clave, {"pasa": 0, "falla": 0})
         f["pasa" if paso else "falla"] += 1
+
+
+def _aprender_verif(estado: dict, e: Espec, aguanto: bool) -> None:
+    for clave in ("evento:" + e.evento, "modo:" + e.modo, "filtro:" + e.filtro):
+        f = estado.setdefault("verif", {}).setdefault(clave, {"ok": 0, "no": 0})
+        f["ok" if aguanto else "no"] += 1
+    if aguanto:
+        activos = estado.setdefault("temas", {}).setdefault(tema(e), [])
+        if e.activo not in activos:
+            activos.append(e.activo)
+
+
+def reconstruir_aprendizaje(estado: dict, libro: list[dict]) -> dict:
+    """Rehace `verif` y `temas` desde el libro (para estados anteriores a esta versión). No cambia veredictos."""
+    estado["verif"], estado["temas"] = {}, {}
+    for r in libro:
+        if r.get("verificacion") and "espec" in r and r.get("tipo") != "amplio":
+            v = str(r.get("veredicto", ""))
+            _aprender_verif(estado, Espec(**r["espec"]), v.startswith(("PASA", "prometedora")))
+    return estado
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -477,6 +536,7 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
             reg["veredicto"] = ("PASA (candidata, sin adoptar)" if gana else
                                 "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"
                                 if bien and v["p"] < P_PROMETEDORA else "pasó el diseño, no la verificación")
+            _aprender_verif(estado, e, bien and v["p"] < P_PROMETEDORA)
         else:
             reg["veredicto"] = "descartada en el diseño"
         _aprender(estado, e, ok)
@@ -487,6 +547,32 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
     estado["noches"] = estado.get("noches", 0) + 1
     estado["ultima"] = registros[0]["preregistrado"] if registros else estado.get("ultima")
     return out, estado
+
+
+def por_anio(m: Mercado, e: Espec) -> dict:
+    """Acierto y neto por año calendario 2016–2024 (la salida dentro del mismo año; 2025+ sellado)."""
+    g = ganancias(m, e)
+    out = {}
+    for y in range(DISENO[0].year, VERIFICACION[1].year):
+        x = _tramo(g, (date(y, 1, 1), date(y + 1, 1, 1)), m, e)
+        if len(x):
+            out[str(y)] = {"n": len(x), "acierto": round(100 * float((x > 0).mean()), 1),
+                           "media_pb": round(1e4 * float(x.mean()), 1)}
+    return out
+
+
+def robustez(m: Mercado, estado: dict, libro: list[dict]) -> dict:
+    """Año por año de las candidatas y prometedoras (descriptivo: no cambia ningún veredicto)."""
+    out = {}
+    for r in libro:
+        v = str(r.get("veredicto", ""))
+        if "espec" in r and (v.startswith(("PASA", "prometedora"))):
+            e = Espec(**r["espec"])
+            anios = por_anio(m, e)
+            out[e.id] = {"descripcion": r["descripcion"], "anios": anios,
+                         "a_favor": sum(1 for x in anios.values() if x["media_pb"] > 0)}
+    estado["robustez"] = out
+    return out
 
 
 def noche(m: Mercado, estado: dict, presupuesto: int, ahora: datetime, semilla: int,
@@ -664,6 +750,21 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
                   if v else "—")
             t.append(f"| {x['descripcion']} | {d.get('z_medio', float('nan')):+.2f} | "
                      f"{100 * d.get('activos_a_favor', 0):.0f} % | {d.get('p', 1):.3f} | {vs} | {x['veredicto']} |")
+    temas = {k: v for k, v in estado.get("temas", {}).items() if len(v) >= 2}
+    if temas:
+        t += ["", "## Temas: la misma idea prometedora en varios activos", "",
+              (f"Activos parecidos se mueven juntos: un tema cuenta como UNA pista. Con {REPLICAS_TEMA} o más activos la "
+               "mente deja de replicarlo (gastaría nivel de LORD++ en lo mismo) y propone probarlo fuera de muestra."),
+              "", "| tema (evento, entrada, días, jugada, filtro) | activos |", "|---|---|"]
+        t += [f"| {k} | {', '.join(v)} |" for k, v in sorted(temas.items(), key=lambda kv: -len(kv[1]))]
+    rob = estado.get("robustez", {})
+    if rob:
+        t += ["", "## Año por año de lo más prometedor (2016–2024, salida dentro del año)", "",
+              "Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.", "",
+              "| experimento | años a favor | por año (acierto %, eventos) |", "|---|---:|---|"]
+        for x in rob.values():
+            celdas = ", ".join(f"{a}: {v['acierto']:.0f} % ({v['n']})" for a, v in sorted(x["anios"].items()))
+            t.append(f"| {x['descripcion']} | {x['a_favor']}/{len(x['anios'])} | {celdas} |")
     fam = sorted(estado["familias"].items(), key=lambda kv: -(1 + kv[1]["pasa"]) / (2 + kv[1]["pasa"] + kv[1]["falla"]))
     t += ["", "## Qué familias le están dando más (pasan el diseño / probadas)", ""]
     t += [f"- {k}: {f['pasa']}/{f['pasa'] + f['falla']}" for k, f in fam[:12]]

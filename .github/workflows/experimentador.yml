@@ -8,11 +8,16 @@ name: Experimentador
 on:
   schedule:
     - cron: "3 9 * * *"
+  # GitHub se salta a veces los horarios programados (11 y 23 de diciembre). Respaldo: tras cada corrida de la
+  # cuenta paper (que despierta cron-job.org) se revisa si ya hubo tanda hoy; si no, corre. No toca paper.yml.
+  workflow_run:
+    workflows: ["Cuenta paper"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       presupuesto:
-        description: "Experimentos por noche"
-        default: "200"
+        description: "Experimentos por noche (auto = según su energía)"
+        default: "auto"
 
 permissions:
   contents: write
@@ -22,7 +27,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      correr: ${{ steps.d.outputs.correr }}
+    steps:
+      - id: d
+        env:
+          EVENTO: ${{ github.event_name }}
+          URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          # Interruptor de Rivera: si existe coordinacion/APAGAR_PROBABLE en main, no corre nada (ni a mano).
+          if curl -sf -H "Authorization: Bearer ${{ github.token }}" \
+               "https://api.github.com/repos/${{ github.repository }}/contents/coordinacion/APAGAR_PROBABLE?ref=main" >/dev/null; then
+            echo "Apagada por Rivera"; echo "correr=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$EVENTO" != "workflow_run" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          hoy=$(TZ=America/New_York date +%F)
+          git init -q t && cd t
+          if git fetch -q --depth 1 "$URL" experimentador; then
+            ultima=$(git show FETCH_HEAD:salidas/experimentos_preregistro.json | python3 -c "import json,sys,datetime,zoneinfo;t=datetime.datetime.fromisoformat(json.load(sys.stdin)['preregistrado']);print(t.astimezone(zoneinfo.ZoneInfo('America/New_York')).date())" || echo ninguna)
+          else
+            ultima=ninguna
+          fi
+          echo "Última tanda: $ultima · hoy (NY): $hoy"
+          if [ "$ultima" = "$hoy" ]; then echo "correr=false" >> "$GITHUB_OUTPUT"; else echo "correr=true" >> "$GITHUB_OUTPUT"; fi
+
   experimentar:
+    needs: decidir
+    if: needs.decidir.outputs.correr == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -48,23 +82,38 @@ jobs:
           fi
           mkdir -p salidas
           cp "$E"/salidas/experimentador_estado.json "$E"/salidas/experimentos_mente.jsonl salidas/ 2>/dev/null || true
+          cp "$E"/salidas/sombra_mente.jsonl "$E"/salidas/libro_mente.jsonl "$E"/salidas/libro_mente_estado.json salidas/ 2>/dev/null || true
+          cp "$E"/salidas/experimentos_preregistro.json salidas/ 2>/dev/null || true
+          # Subastas largas ya anunciadas (las guarda la cuenta paper en estado-paper) para el calendario de la sombra.
+          git fetch -q --depth 1 origin estado-paper && git show FETCH_HEAD:salidas/subastas_proximas.jsonl > salidas/subastas_proximas.jsonl || rm -f salidas/subastas_proximas.jsonl
       - name: 1 · Elegir y pre-registrar (sin mirar precios)
         run: |
-          uv run --locked --no-sync python -m herramientas.experimentador preregistrar --presupuesto "${{ inputs.presupuesto || '200' }}"
+          uv run --locked --no-sync python -m herramientas.experimentador preregistrar --presupuesto "${{ inputs.presupuesto || 'auto' }}"
+          # Sombra: señales de las próximas sesiones, anotadas antes de abrir (van en el mismo commit de pre-registro).
+          uv run --locked --no-sync python -m herramientas.experimentador sombra-agendar || echo "::warning::sombra-agendar falló"
+          # Su libro: revisa sus ideas y decide sus órdenes simuladas (compromisos) antes de abrir, en el mismo commit.
+          uv run --locked --no-sync python -m herramientas.experimentador libro-decidir || echo "::warning::libro-decidir falló"
           E="$RUNNER_TEMP/exp"
-          mkdir -p "$E/salidas"
+          mkdir -p "$E/salidas" "$E/coordinacion"
           cp salidas/experimentos_preregistro.json "$E/salidas/"
+          cp salidas/sombra_mente.jsonl salidas/libro_mente.jsonl salidas/libro_mente_estado.json "$E/salidas/" 2>/dev/null || true
+          cp coordinacion/Diario_PROBABLE.md "$E/coordinacion/" 2>/dev/null || true
           cd "$E"
           git add -A
           git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Pre-registro de la tanda (corrida ${{ github.run_id }})"
           git push -q origin "$RAMA"
-      - name: 2 · Probar a ciegas y aprender
-        run: uv run --locked --no-sync python -m herramientas.experimentador probar datos
+      - name: 2 · Calificar la sombra (señales anotadas antes) y probar a ciegas
+        run: |
+          uv run --locked --no-sync python -m herramientas.experimentador sombra-calificar || echo "::warning::sombra-calificar falló"
+          uv run --locked --no-sync python -m herramientas.experimentador libro-cerrar || echo "::warning::libro-cerrar falló"
+          uv run --locked --no-sync python -m herramientas.experimentador probar datos
       - name: Guardar resultados
         run: |
           E="$RUNNER_TEMP/exp"
           mkdir -p "$E/coordinacion"
           cp salidas/experimentador_estado.json salidas/experimentos_mente.jsonl "$E/salidas/"
+          cp salidas/sombra_mente.jsonl salidas/libro_mente.jsonl salidas/libro_mente_estado.json "$E/salidas/" 2>/dev/null || true
+          cp coordinacion/Diario_PROBABLE.md "$E/coordinacion/" 2>/dev/null || true
           cp coordinacion/Experimentos.md "$E/coordinacion/"
           cd "$E"
           git add -A
