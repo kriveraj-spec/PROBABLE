@@ -15,16 +15,13 @@ on:
   schedule:
     - cron: "25 13-20 * * 1-5"
   workflow_dispatch:
-  push:  # mientras el PR está en revisión: cambiar este archivo en su rama reinicia el turno con el código nuevo
-    branches: ["claude/project-thread-5bvz8t"]
-    paths: [".github/workflows/cuentas.yml"]
 
 permissions:
   contents: write
 
 concurrency:
   group: cuentas
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  cancel-in-progress: false
 
 jobs:
   operar:
