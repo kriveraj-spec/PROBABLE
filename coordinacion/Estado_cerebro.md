@@ -536,3 +536,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Mercado total de EE. UU. diario 1926–2015 (Kenneth French); bootstrap por bloques, p < 0,05 y positiva en 2 de 3 épocas, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX3.md`.
+
+### LAB-EX4: Qué múltiplo de los tamaños del consejo se puede usar sin que duela si las ventajas son cero o van al revés
+
+Usa Caminos de LAB-EX1; multiplicadores 1, 2, 3, 4 y 6; reglas de tope fijadas antes; no aporta evidencia de ventaja, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX4.md`.
