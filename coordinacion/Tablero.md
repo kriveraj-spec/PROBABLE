@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · Muchas cuentas simuladas que se mueven toda la sesión
+
+- **Pedido de Rivera:** varias cuentas moviéndose a cada rato, atentas a gráficos y noticias, que comparen sus razones con lo que pasó, revisen todas las temporalidades antes de entrar y sigan el análisis con la operación abierta.
+- **Hecho (PR 248, sin fusionar):** `probable/cuentas.py`, `probable/temporalidades.py`, `herramientas/cuentas.py` y `cuentas.yml`. Libros virtuales de US$ 1.000, sin órdenes, sin tocar `paper.yml` ni `estado-paper`. Marcador en `coordinacion/Cuentas.md` de la rama `cuentas`.
+- **Primera tarde en vivo (2:06 a 4:00 p. m.):** 27 cuentas y 113 movimientos. Una tarde de subida no demuestra nada.
+- **Con historia 2022–2024, no pasa nada:** ninguna cuenta gana tras costos (LAB-CM1); la revisión de temporalidades no separa buenas de malas (LAB-CM2, p 0,32); el seguimiento empeora 1,53 pb por sesión (LAB-CM3). Lección L-CM1.
+- **Noticias:** sin historia gratuita; solo se puede juzgar en vivo.
+- **LAB-CM4 (2016–2021), no pasa pero deja una pista:** «comprar los más fuertes del día» elige bien (+6,2 pb por sesión antes de costos, p < 0,001, los seis años), y el costo de 4,6 operaciones por sesión se lo come (−0,3 pb netos). Lección L-CM2. Siguiente idea: la misma razón con muchas menos operaciones, en acciones no usadas hasta ahora.
+- **Pendiente de Rivera:** revisar el PR 248. Al fusionarlo, las cuentas arrancan solas cada día de mercado.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).

@@ -67,9 +67,12 @@ jobs:
         run: |
           git config user.name probable-laboratorio
           git config user.email probable-laboratorio@users.noreply.github.com
-          git checkout -b "laboratorio-${{ env.LAB }}"
-          git add investigacion/ calibraciones/
-          git add -f salidas/fomc_verificadas.json 2>/dev/null || true
-          git add -f salidas/macro_verificadas.json 2>/dev/null || true
+          # Los resultados van sobre `main`, no sobre la rama del PR: si esta cambia el workflow, GitHub rechaza la subida.
+          { git ls-files -mo --exclude-standard investigacion calibraciones; ls salidas/fomc_verificadas.json salidas/macro_verificadas.json 2>/dev/null || true; } > "$RUNNER_TEMP/lista"
+          tar cf "$RUNNER_TEMP/resultados.tar" -T "$RUNNER_TEMP/lista"
+          git fetch -q --depth 1 origin main
+          git checkout -qf -B "laboratorio-${{ env.LAB }}" FETCH_HEAD
+          tar xf "$RUNNER_TEMP/resultados.tar"
+          git add -f $(sort -u "$RUNNER_TEMP/lista")
           git commit -qm "Resultados de ${{ env.LAB }} (corrida ${{ github.run_id }})"
           git push -f origin "laboratorio-${{ env.LAB }}"
