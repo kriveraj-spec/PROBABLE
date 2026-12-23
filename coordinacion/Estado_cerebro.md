@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 36 hipótesis (9756 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 37 hipótesis (9757 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -518,6 +518,12 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
+
+### LAB-OJ1: Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)
+
+Usa velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante, con frecuencia intradía (hasta el cierre).
+En diseño la superó: p = 0.00025 (umbral 0.05), exceso medio +0.160 %, 1 variante(s). No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_OJ1_resultados.md`.
 
 ### LAB-81: Compras en bolsa de directivos y consejeros (formulario 4 de la SEC): ¿la acción le gana a SPY y a otras acciones con compras en las 1–4 semanas siguientes?
 

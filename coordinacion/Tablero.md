@@ -20,6 +20,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Tercera fuente fuera del precio: picos de visitas a Wikipedia por empresa del S&P 500 (LAB-83).** Opción `lab83`. **Resultado: no pasa** (3.518 picos; 2022–24 acierto 51,6 % pero −1,01 % por evento, p 0,87) (L76). La primera corrida se anuló antes del veredicto porque Wikimedia bloqueó la descarga (429).
 - **Siguiente:** revisar la primera entrada del rebalanceo (23-dic) y la primera corrida de `graficos_diario`.
 
+## 23 de diciembre de 2026 · Claude · Ojos sobre los gráficos (PR 244, espera la revisión de Rivera)
+
+- **Pedido de Rivera:** que PROBABLE mire muchos gráficos como una persona (detalles, mínimo y máximo del día, cómo va) y prediga mejor.
+- **Medido** ([LAB-OJ1](../investigacion/LAB_OJ1_resultados.md), 79 activos, juzgado en 2022–24): acierta si el máximo o el mínimo del día ya se hizo en 81 % de las miradas, frente a 68 % de mirar solo la hora; 93 % cuando está seguro. Los detalles del gráfico suman muy poco sobre la distancia al extremo. No es señal de compra o venta.
+- **Hecho:** `probable/observador.py`, `herramientas/observador.py` y `.github/workflows/observador.yml`. Mira 79 gráficos en cada vela de 15 min, cuenta qué ve y qué cambió, junta todos, predice el máximo y el mínimo finales y se califica al cierre contra una base simple. Todo queda en la rama `observador` (`coordinacion/Ojos.md`). No manda órdenes y no toca `paper.yml` ni `estado-paper`.
+- **Mente:** el PR 241 ya sabe leer `salidas/ojos_resumen.json`.
+- **Pendiente:** al fusionar, el observador se despierta solo con cada corrida de «Cuenta paper». Revisar sus notas tras 20 sesiones.
+
 ## 23 de diciembre de 2026 · Claude · Órdenes que chocaban en la cuenta paper
 
 - **Qué pasó:** en la primera entrada del rebalanceo de fin de mes Alpaca rechazó 3 de 10 órdenes. La cuenta es una sola para todos los libros: no acepta una compra con una venta viva del mismo símbolo ni vender en corto por encima de lo que haya en largo. QQQ−TLT no entró y EFA−TLT quedó solo con EFA (15 acciones). SPY−TLT, IWM−TLT y SPY−IEF se enviaron completos.
