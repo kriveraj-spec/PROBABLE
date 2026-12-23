@@ -107,7 +107,11 @@ def libro_cerrar(ahora: datetime) -> list[dict]:
     previos = [r for r in lm.leer(LIBRO_P) if r.get("tipo") == "cierre"]
     cierres = lm.cerrar(est, cal, ahora)
     hoy = ahora.date().isoformat()
-    nuevas_cal = [r for r in regs if r["tipo"] == "calificada" and r.get("calificada_en", hoy) == hoy]
+    calificadas = [r for r in regs if r["tipo"] == "calificada"]
+    # Cada calificación la alimenta una sola vez, aunque la corrida se repita o una noche falle (el archivo solo crece).
+    vistas = est.get("sombra_vista", sum(r.get("calificada_en", hoy) < hoy for r in calificadas))
+    nuevas_cal = calificadas[vistas:]
+    est["sombra_vista"] = len(calificadas)
     antes = est.get("energia", lm.ENERGIA_INICIAL)
     d = lm.alimentar(est, nuevas_cal, cierres)
     eventos = list(cierres)
@@ -115,7 +119,8 @@ def libro_cerrar(ahora: datetime) -> list[dict]:
         eventos.append({"tipo": "energia", "registrada": ahora.isoformat(timespec="seconds"), "antes": antes,
                         "ahora": est["energia"], "motivo": "lo que anoté antes acertó" if d > 0 else
                         "lo que anoté antes falló"})
-    eventos += lm.ajustar(est, previos + cierres, ahora)
+    if any(c.get("resultado") in ("acierto", "fallo") for c in cierres):  # sin órdenes nuevas no hay nada que aprender
+        eventos += lm.ajustar(est, previos + cierres, ahora)
     if eventos:
         eventos.append(lm.diario(est, eventos, ahora))
     _anotar_p(eventos)

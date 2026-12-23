@@ -149,6 +149,8 @@ def calificar(anotadas: list[dict], calificadas: set[str], m: ex.Mercado) -> lis
             continue
         e = ex.Espec(**a["espec"])
         ev, ent_f, sal_f = (date.fromisoformat(a[k]) for k in ("evento_fecha", "entrada", "salida"))
+        if ev > ultimo:  # sale antes de su evento: espera a que esa sesión exista para ubicarla
+            continue
         base = {"tipo": "calificada", "clave": a["clave"], "id": a["id"], "nivel": a["nivel"]}
         if not antes_de_entrar(datetime.fromisoformat(a["registrada"]), ent_f):
             out.append({**base, "resultado": "anulada (se anotó después del cierre de entrada)"})
