@@ -146,7 +146,10 @@ def informe(r: dict) -> str:
         L += ["## Avisos", "", *[f"- ⚠ {a}" for a in r["avisos"]], ""]
     L += ["## Todos juntos", "", c.get("frase", "Sin gráficos completos en esta mirada."), "",
           "## Lo que más me llama la atención", ""]
-    L += [f"- {ms[a]['frase']}" for a in r["atencion"]]
+    for a in r["atencion"]:
+        z = ms[a].get("raro", 0.0)
+        extra = f" Va más {'fuerte' if z > 0 else 'débil'} de lo que explica SPY ({abs(z):.1f} desvíos)." if abs(z) >= 1.5 else ""
+        L.append(f"- {ms[a]['frase']}{extra}")
     L += ["", "## Los principales", ""] + [f"- {ms[a]['frase']}" for a in PRINCIPALES if a in ms]
     L += ["", "## Los demás, en una línea", "",
           ("| activo | precio | hoy | mínimo (hora) | máximo (hora) | dónde está | ¿mínimo hecho? | ¿máximo hecho? | "

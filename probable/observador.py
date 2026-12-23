@@ -160,7 +160,9 @@ def mirar(paneles: dict[str, ojos.Panel], diarias: dict[str, pd.DataFrame], cal:
         for nombre, lado in ojos.LADOS.items():
             if nombre in tablas and a in tablas[nombre].index:
                 f = tablas[nombre].loc[a]
-                m[f"pred_{nombre}"] = _prediccion(f, lado, vista, banda)
+                m[f"pred_{nombre}"] = q = _prediccion(f, lado, vista, banda)
+                # El extremo final nunca queda por dentro del que ya se hizo (ni por redondeo).
+                q["final"] = [max(x, m["max"]) if lado > 0 else min(x, m["min"]) for x in q["final"]]
                 m[f"pred_{nombre}"]["porque"] = [ojos.NOMBRES[n] for n, _ in ojos.empujes(
                     tablas[nombre].loc[[a]], cal["lados"][nombre])]
         if "pred_max" in m and "pred_min" in m:

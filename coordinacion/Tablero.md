@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · Ojos sobre los gráficos (PR 244, espera la revisión de Rivera)
+
+- **Pedido de Rivera:** que PROBABLE mire muchos gráficos como una persona (detalles, mínimo y máximo del día, cómo va) y prediga mejor.
+- **Medido** ([LAB-OJ1](../investigacion/LAB_OJ1_resultados.md), 79 activos, juzgado en 2022–24): acierta si el máximo o el mínimo del día ya se hizo en 81 % de las miradas, frente a 68 % de mirar solo la hora; 93 % cuando está seguro. Los detalles del gráfico suman muy poco sobre la distancia al extremo. No es señal de compra o venta.
+- **Hecho:** `probable/observador.py`, `herramientas/observador.py` y `.github/workflows/observador.yml`. Mira 79 gráficos en cada vela de 15 min, cuenta qué ve y qué cambió, junta todos, predice el máximo y el mínimo finales y se califica al cierre contra una base simple. Todo queda en la rama `observador` (`coordinacion/Ojos.md`). No manda órdenes y no toca `paper.yml` ni `estado-paper`.
+- **Mente:** el PR 241 ya sabe leer `salidas/ojos_resumen.json`.
+- **Pendiente:** al fusionar, el observador se despierta solo con cada corrida de «Cuenta paper». Revisar sus notas tras 20 sesiones.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
