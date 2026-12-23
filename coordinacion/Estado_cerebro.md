@@ -519,6 +519,12 @@ Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), divid
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
 
+### LAB-OJ1: Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)
+
+Usa velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante, con frecuencia intradía (hasta el cierre).
+En diseño la superó: p = 0.00025 (umbral 0.05), exceso medio +0.160 %, 1 variante(s). No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_OJ1_resultados.md`.
+
 ### LAB-EX1: Examen final del cerebro entero (consejo con pesos que aprenden + defensa de tendencia) contra solo SPY, contra la moneda y sin cada pieza, en miles de caminos
 
 Usa Barras SIP 2016–2024 por bloques de meses; 9 escenarios × 3 supuestos de ventaja; retrospectivo, 2025+ sellado, con frecuencia diaria.
@@ -542,9 +548,3 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Caminos de LAB-EX1; multiplicadores 1, 2, 3, 4 y 6; reglas de tope fijadas antes; no aporta evidencia de ventaja, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX4.md`.
-
-### LAB-OJ1: Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)
-
-Usa velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante, con frecuencia intradía (hasta el cierre).
-En diseño la superó: p = 0.00025 (umbral 0.05), exceso medio +0.160 %, 1 variante(s). No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra.
-Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_OJ1_resultados.md`.
