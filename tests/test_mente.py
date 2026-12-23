@@ -288,6 +288,18 @@ def test_cuenta_lo_que_ven_sus_ojos(tmp_path):
     assert "SPY sigue dentro" in m.responder(s, "qué ves en SPY", AHORA)["respuesta"]
 
 
+def test_cuenta_quien_empuja_con_su_veredicto_y_su_hora(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    assert "Todavía no puedo ver el footprint" in m.responder(s, "¿qué dice el footprint?", AHORA)["respuesta"]
+    s.footprint = {"veredicto": "No pasó su prueba.", "miradas": {
+        "BTCUSDT": {"nombre": "Bitcoin", "cierre_vela": AHORA.isoformat(), "frase": "Mandaron los compradores.", "frases": []},
+        "SPY": {"nombre": "SPY", "cierre_vela": "2026-12-18T20:00:00+00:00", "frase": "Mandaron los vendedores."}}}
+    t = m.responder(s, "¿quién empuja ahora?", AHORA)["respuesta"]
+    assert "Bitcoin (vela de las" in t and "No pasó su prueba" in t and "no hacia dónde irá" in t
+    assert t.count("no es de este momento") == 1
+    assert "SPY" not in m.responder(s, "footprint de BTC", AHORA)["respuesta"]
+
+
 def _cuentas(razones, **k):
     return {"cuando": AHORA.isoformat(), "hora_lima": "21-12 10:00", "frase": "11 cuentas, 8 movimientos hoy.",
             "situacion": "SPY subiendo, media sesión", "avisos": [], "limites": "Simulación: no hay órdenes ni dinero.",
@@ -334,4 +346,4 @@ def test_sentir_no_falla_sin_las_ramas(monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "RAIZ", tmp_path)  # sin repositorio ni red
     s = m.Saber()
     cli.sentir(s)
-    assert s.ojos == {} and s.cuentas == {}
+    assert s.ojos == {} and s.cuentas == {} and s.footprint == {}

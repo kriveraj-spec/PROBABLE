@@ -74,6 +74,7 @@ class Saber:
     libro: dict = field(default_factory=dict)  # su libro de dinero ficticio (probable/libro_mente.py)
     libro_registros: list[dict] = field(default_factory=list)
     ojos: dict = field(default_factory=dict)  # lo que ve el observador de gráficos (rama observador, PR 244)
+    footprint: dict = field(default_factory=dict)  # quién empuja dentro de cada vela (rama footprint, PR 251)
     cuentas: dict = field(default_factory=dict)  # cuentas simuladas que aprenden por razón (rama cuentas, PR 248)
     piezas: list[dict] = field(default_factory=list)  # las piezas del consejo (calibraciones/piezas)
     consejo: list[dict] = field(default_factory=list)  # lo que el consejo decidió antes y cómo salió
@@ -129,6 +130,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
+    s.footprint = _leer_json(estado / "salidas" / "footprint_resumen.json", {})
     s.cuentas = _leer_json(estado / "salidas" / "cuentas" / "resumen.json", {})
     s.consejo = _leer_jsonl(estado / "salidas" / "consejo.jsonl")
     from probable import consejo
@@ -791,6 +793,8 @@ INTENCIONES = (
                  r"todo junto|juntas todo|tradingview|indicador")),
     ("cuentas", (r"(las|tus|esas|estas|cuantas|muchas) cuentas|cuentas (simuladas|nuevas)|cual cuenta|que cuenta |"
                  r"break ?-?even|punto de quiebre|(que|cual|cuales) (razon|razones)\b|razon(es)? .*(funcion|gana|sirv)")),
+    ("footprint", (r"foot ?print|quien (empuja|manda|domina|compra|vende)|compradores|vendedores|\bdelta\b|"
+                   r"presion (de )?(compra|venta)|order ?flow|flujo de ordenes")),
     ("ojos", (r"que ves en|que ves ahora|los graficos|el grafico|que llama la atencion|tus ojos|que miras|"
               r"como se ve el mercado|que esta pasando en el mercado")),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
@@ -998,6 +1002,30 @@ def contar_ojos(s: Saber, pregunta: str = "") -> list[str]:
     return out
 
 
+def contar_footprint(s: Saber, pregunta: str, ahora: datetime) -> list[str]:
+    """Quién empujó en la última vela de cada activo. Siempre con su veredicto: describe, no anticipa."""
+    f = s.footprint
+    miradas = {a: x for a, x in (f.get("miradas") or {}).items() if (x or {}).get("frase")}
+    if not miradas:
+        return ["Todavía no puedo ver el footprint: su lector aún no ha corrido o no pude leerlo."]
+    q = pregunta.upper()
+    pedidos = [a for a, x in miradas.items() if re.search(rf"\b({re.escape(a)}|{re.escape(a.removesuffix('USDT'))}|"
+                                                          rf"{re.escape(str(x.get('nombre', a)).upper())})\b", q)]
+    out = []
+    for a in pedidos or list(miradas):
+        x = miradas[a]
+        edad = _edad_min({"cuando": x.get("cierre_vela")}, ahora)
+        cuando = ("no sé de qué hora es" if edad is None else
+                  datetime.fromisoformat(x["cierre_vela"]).astimezone(LIMA).strftime("vela de las %H:%M de Lima")
+                  + (f" del {x['cierre_vela'][:10]}, no es de este momento" if edad > 60 else ""))
+        out.append(f"{x.get('nombre', a)} ({cuando}): {x['frase'] if pedidos else (x.get('frases') or [x['frase']])[0]}")
+    for av in (f.get("avisos") or [])[:3]:
+        out.append(f"Aviso: {av if isinstance(av, str) else av.get('texto', av)}")
+    out += [x for x in (f.get("veredicto"), f.get("marcador_frase")) if x]
+    out.append("Me dice quién empujó, no hacia dónde irá: no lo uso para decidir si algo sube o baja.")
+    return out
+
+
 def charla(s: Saber, pens: list, props: list, ahora: datetime) -> list[str]:
     """Respuesta a un saludo o charla simple: estado real en palabras sencillas (cómo voy, qué hago hoy, qué dudo).
     Sin fingir emociones: no las tengo, pero sí un estado que puedo contar."""
@@ -1093,6 +1121,10 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += contar_cuentas(s, ahora)
         evidencia.append("salidas/cuentas/resumen.json (rama cuentas)")
         confianza = "baja mientras haya pocas sesiones: es simulación y aún no demuestra ventaja"
+    elif tipo == "footprint":
+        lineas += contar_footprint(s, pregunta, ahora)
+        evidencia.append("salidas/footprint_resumen.json (rama footprint)")
+        confianza = "media: describe quién empujó, no predice dirección"
     elif tipo == "ojos":
         lineas += contar_ojos(s, pregunta)
         evidencia.append("salidas/ojos_resumen.json (rama observador)")
