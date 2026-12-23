@@ -269,6 +269,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.replicar_2h` · CMD `uv run python -m herramientas.replicar_2h` · Reproduce las carteras de dos horas y genera el relevo agregado para Claude y Codex.
 - MOD `herramientas.revisar_salidas_2h` · CMD `uv run python -m herramientas.revisar_salidas_2h` · Reconstruye las salidas posibles de las compras históricas del selector de dos horas.
 - MOD `herramientas.revision_impulso` · CMD `uv run python -m herramientas.revision_impulso` · Revisión de Claude de LAB-2 y LAB-3 (PR #19) sobre las salidas de diseño.
+- MOD `herramientas.revision_m03` · CMD `uv run python -m herramientas.revision_m03` · Revisión de Claude del PR 243 (LAB-M03): rehace con código propio las cifras que sostienen el informe de Codex. uv run python -m herramientas.revision_m03 datos…
 - MOD `herramientas.revision_mensual` · CMD `uv run python -m herramientas.revision_mensual` · Revisión mensual del cerebro: junta en una página el estado de las vigilancias en vivo, las decisiones vigentes y los avisos de salud.
 - MOD `herramientas.rutina` · CMD `uv run python -m herramientas.rutina` · Audita el registro, actualiza las decisiones del cerebro y el panel sin abrir el navegador. La red solo se usa con --tom.
 - MOD `herramientas.sala_riesgo` · CMD `uv run python -m herramientas.sala_riesgo` · Revisión local de aperturas de dos horas y autocrítica de F1, sin cotizaciones ni red.
