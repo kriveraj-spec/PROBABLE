@@ -93,3 +93,9 @@ def test_archivo_diario_de_binance(monkeypatch):
         monkeypatch.setattr(op.requests, "get", lambda *a, b=b, **k: SimpleNamespace(status_code=200, content=b.getvalue(), raise_for_status=lambda: None))
         d = op.binance_dia("BTCUSDT", datetime(2024, 6, 5).date())
         assert d.lado.tolist() == [-1, 1] and d.t.iloc[1] == pd.Timestamp("2024-06-05 00:00:01")
+
+
+def test_espera_solo_con_la_bolsa_abierta():
+    assert f.espera(AHORA) == pytest.approx((16 - 7 + 0.5) * 60)  # la vela de 19:00 está lista a las 19:16:30
+    assert f.espera(datetime(2026, 12, 23, 23, 0, tzinfo=UTC)) is None
+    assert f.espera(datetime(2026, 12, 25, 16, 0, tzinfo=UTC)) is None

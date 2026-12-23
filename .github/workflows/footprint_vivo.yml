@@ -1,6 +1,7 @@
 # Footprint: quién compra y quién vende con apuro en cada precio (pedido de Rivera, 23-dic-2026).
 # Solo LEE operaciones: no manda órdenes, no toca la cuenta paper ni `estado-paper`; escribe en la rama `footprint`.
-# Lo despierta cada corrida de «Cuenta paper» y, de respaldo, el reloj de GitHub (la cripto no cierra).
+# Lo despierta cada corrida de «Cuenta paper» y, de respaldo, el reloj de GitHub (la cripto no cierra). Con la bolsa abierta, un turno se
+# queda mirando cada 15 min y solo pide lo nuevo; así usa pocos pedidos de la clave que comparte con la cuenta paper.
 # Para detenerlo: desactivar este workflow en la pestaña Actions.
 name: Footprint en vivo
 
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   mirar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 350
     env:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -52,13 +53,21 @@ jobs:
           fi
           mkdir -p "$GITHUB_WORKSPACE/salidas" && cd "$E"
           if [ -d salidas ]; then cp -r salidas/. "$GITHUB_WORKSPACE/salidas/"; fi
-      - name: Mirar
-        run: uv run --locked --no-sync python -m herramientas.footprint mirar
-      - name: Publicar
+      - name: Mirar (con la bolsa abierta se queda hasta el cierre; si no, una sola vez)
         run: |
-          E="$RUNNER_TEMP/fp"; mkdir -p "$E/salidas" "$E/coordinacion"
-          cp -r salidas/footprint salidas/footprint_resumen.json salidas/footprint_notas.json "$E/salidas/"
-          cp coordinacion/Footprint.md "$E/coordinacion/"
-          cd "$E" && git add -A
-          git -c user.name=probable-footprint -c user.email=probable-footprint@users.noreply.github.com commit -q -m "Mirada $(date -u +%FT%H:%MZ)"
-          git push -q origin "$RAMA"
+          E="$RUNNER_TEMP/fp"; FALLOS=0; FIN=$(( $(date +%s) + 320 * 60 ))
+          while true; do
+            if uv run --locked --no-sync python -m herramientas.footprint mirar; then
+              FALLOS=0; mkdir -p "$E/salidas" "$E/coordinacion"
+              cp -r salidas/footprint salidas/footprint_resumen.json salidas/footprint_notas.json "$E/salidas/"
+              cp coordinacion/Footprint.md "$E/coordinacion/"
+              ( cd "$E" && git add -A && \
+                git -c user.name=probable-footprint -c user.email=probable-footprint@users.noreply.github.com commit -q -m "Mirada $(date -u +%FT%H:%MZ)" && \
+                git push -q origin "$RAMA" ) || echo "::warning::no se pudo publicar esta mirada"
+            else
+              FALLOS=$((FALLOS + 1)); echo "::warning::mirada fallida ($FALLOS)"
+              if [ "$FALLOS" -ge 5 ]; then exit 1; fi
+            fi
+            [ "$(date +%s)" -lt "$FIN" ] || break
+            uv run --locked --no-sync python -m herramientas.footprint esperar || break
+          done

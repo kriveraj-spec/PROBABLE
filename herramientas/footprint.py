@@ -2,6 +2,7 @@
 no manda órdenes ni toca la cuenta paper.
 
     uv run python -m herramientas.footprint mirar                      # Bitcoin, Ether, SPY, QQQ y NVDA
+    uv run python -m herramientas.footprint esperar                    # duerme hasta la próxima vela; 1 si la bolsa cerró
     uv run python -m herramientas.footprint dibujar SPY [--fecha 2024-06-05] [--velas 12] [--minutos 15]
     uv run python -m herramientas.footprint convertir operaciones.csv  # tus propias operaciones: hora,precio,cantidad[,lado]
     uv run python -m herramientas.footprint contar [ACTIVO]
@@ -18,12 +19,14 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time as dormir
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pandas_market_calendars as mcal
+import requests
 from dotenv import load_dotenv
 
 from herramientas import operaciones as op
@@ -74,14 +77,31 @@ def armar(d: pd.DataFrame, inicio: datetime, velas: int, minutos: int = 15, fila
                         paso, ini.to_datetime64(), velas, minutos, grande)
 
 
+def _traer(simbolo: str, clave: str, desde: datetime, fin: datetime, bajar) -> pd.DataFrame:
+    """Operaciones de [desde, fin). Dentro de una misma máquina guarda lo bajado en `datos/` y pide solo lo nuevo."""
+    ruta = PRIVADO / f"{simbolo}_{clave}.parquet"
+    previo = pd.read_parquet(ruta) if ruta.exists() else None
+    if previo is not None and pd.Timestamp(previo.attrs["hasta"]) < desde:
+        previo = None
+    tengo = desde if previo is None else pd.Timestamp(previo.attrs["hasta"]).to_pydatetime()
+    if tengo < fin:
+        nuevo = bajar(simbolo, tengo, fin)
+        previo = nuevo if previo is None else pd.concat([previo, nuevo], ignore_index=True)
+        previo = previo.loc[previo.t >= pd.Timestamp(desde).tz_convert("UTC").tz_localize(None)].reset_index(drop=True)
+        previo.attrs["hasta"] = fin.isoformat()
+        PRIVADO.mkdir(parents=True, exist_ok=True)
+        previo.to_parquet(ruta, index=False)
+    return previo
+
+
 def cripto(simbolo: str, ahora: datetime) -> tuple[pd.DataFrame, datetime, int]:
     fin = _piso15(ahora)
     ini = fin - timedelta(hours=HORAS)
-    return op.binance_vivo(simbolo, ini, fin), ini, HORAS * 4
+    return _traer(simbolo, "vivo", ini, fin, op.binance_vivo), ini, HORAS * 4
 
 
 def accion(simbolo: str, ahora: datetime) -> tuple[pd.DataFrame, datetime, int] | None:
-    """La sesión de hoy hasta la última vela que el SIP gratuito ya deja ver. Guarda lo bajado para pedir solo lo nuevo."""
+    """La sesión de hoy hasta la última vela que el SIP gratuito ya deja ver."""
     s = sesion(pd.Timestamp(ahora).tz_convert(ZONA).date())
     if s is None:
         return None
@@ -89,16 +109,18 @@ def accion(simbolo: str, ahora: datetime) -> tuple[pd.DataFrame, datetime, int] 
     velas = int((fin - s[0]) / VELA)
     if velas < 1:
         return None
-    ruta = PRIVADO / f"{simbolo}_{s[0]:%Y-%m-%d}.parquet"
-    previo = pd.read_parquet(ruta) if ruta.exists() else None
-    desde = s[0] if previo is None else pd.Timestamp(previo.attrs["hasta"]).to_pydatetime()
-    if desde < fin:
-        nuevo = op.acciones(simbolo, desde, fin - timedelta(microseconds=1))
-        previo = nuevo if previo is None else pd.concat([previo, nuevo], ignore_index=True)
-        previo.attrs["hasta"] = fin.isoformat()
-        PRIVADO.mkdir(parents=True, exist_ok=True)
-        previo.to_parquet(ruta, index=False)
-    return previo, s[0], velas
+
+    def bajar(a: str, desde: datetime, hasta: datetime) -> pd.DataFrame:
+        return op.acciones(a, desde, hasta - timedelta(microseconds=1))
+    return _traer(simbolo, f"{s[0]:%Y-%m-%d}", s[0], fin, bajar), s[0], velas
+
+
+def espera(ahora: datetime) -> float | None:
+    """Segundos hasta la próxima vela con datos si la bolsa está abierta; None si ya no toca quedarse mirando."""
+    s = sesion(pd.Timestamp(ahora).tz_convert(ZONA).date())
+    if s is None or not s[0] <= ahora < s[1] + RETRASO:
+        return None
+    return (_piso15(ahora - RETRASO) + VELA + RETRASO + timedelta(seconds=30) - ahora).total_seconds()
 
 
 # ---------------------------------------------------------------- una mirada
@@ -180,6 +202,7 @@ def mirar(ahora: datetime) -> dict:
             x = cripto(a, ahora) if a in CRIPTO else accion(a, ahora)
             if x is None:
                 continue
+            print(f"{a}: {len(x[0]):,} operaciones, {datetime.now(UTC):%H:%M:%S} UTC", flush=True)
             h = armar(*x)
             l = fp.lecturas(h)
             r["miradas"][a] = mirada(a, h)
@@ -189,7 +212,7 @@ def mirar(ahora: datetime) -> dict:
             chico = armar(x[0], x[1] + (x[2] - ver) * VELA, ver, filas=48)
             dibujar(recortar(chico, 0), f"{CRIPTO.get(a, a)}: footprint de 15 minutos", r["miradas"][a]["frase"][:170],
                     (DIARIO if a in CRIPTO else PRIVADO) / f"{a}.png", LIMA, _fuente(a))
-        except Exception as e:
+        except (requests.RequestException, ValueError, KeyError, RuntimeError) as e:
             r["avisos"].append(f"{a}: no pude armar el footprint ({type(e).__name__})")
             print(f"{a}: {e!r}", file=sys.stderr, flush=True)
     if not r["miradas"]:
@@ -307,6 +330,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="que", required=True)
     s.add_parser("mirar")
+    s.add_parser("esperar")
     c = s.add_parser("contar")
     c.add_argument("activo", nargs="?")
     b = s.add_parser("dibujar")
@@ -323,6 +347,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.que == "mirar":
         r = mirar(ahora)
         print(r["frase"], *r["avisos"], sep="\n")
+    elif a.que == "esperar":
+        seg = espera(ahora)
+        if seg is None:
+            return 1
+        dormir.sleep(seg)
     elif a.que == "contar":
         if not RESUMEN.exists():
             raise SystemExit("Todavía no hay ninguna mirada.")
