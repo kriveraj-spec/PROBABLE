@@ -11,7 +11,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Nuevo en el consejo:** el día de cada entrada, y cada sesión mientras la operación sigue abierta, mira día, semana y mes con sus máximos y mínimos y lo anota. LAB-EX2 dirá si debe frenar (se corre tras el cierre). La mente también cuenta el footprint.
 - **La defensa con 1928–2015 (LAB-EX3):** no pasa (+0,15 pb por día contra la misma proporción fija, p 0,25). A 3 años deja US$ 557 menos (mediana, sobre US$ 12.000), pero la caída del 5 % peor baja de 55 % a 36 %. Es un cinturón, no una ganancia. **Decide Rivera** si la conserva. [Tablas](../investigacion/LAB_EX3_resultados.md).
 - **Revisar plazos (LAB-EX2):** frenar porque la tendencia va en contra **no** sirve (quita ganancia, p 0,98). Frenar cuando se compra pegado al máximo o se vende pegado al mínimo **pasa** (p 0,004; mejora en los dos tramos) y ya frena entradas del consejo. Es pequeño (+US$ 36 en 3 años) y sale casi todo de la Fed (27 de 29 frenadas); lo frenado se sigue calificando. [Tablas](../investigacion/LAB_EX2_resultados.md).
-- **Falta:** LAB-EX4 (cuánto apostar por señal); sumar cuentas e indicadores al examen.
+- **Cuánto apostar (LAB-EX4):** el múltiplo más grande que cumple las reglas fijadas antes es **×4**. Mediana en 3 años US$ 18.326 frente a 18.217 de SPY y 17.437 con el tamaño de hoy; peor que SPY en 44 % de los caminos (hoy 73 %). Si las señales no valieran nada, 16.975 frente a 17.160 sin señales. Pide hasta 334 % de exposición bruta si todo coincide y no se cobró interés: sirve para el libro ficticio, no como plan para una cuenta real. Es propuesta; **decide Rivera**. [Tablas](../investigacion/LAB_EX4_resultados.md).
+- **Falta:** sumar cuentas e indicadores al examen.
 
 ## 23 de diciembre de 2026, tarde · Claude · Un solo cerebro: el consejo (PR aparte, encima del 241)
 
