@@ -234,3 +234,8 @@ def test_tramo_con_stop():
     b = plano([(100, 100, 100, 100), (100, 101, 97, 98), (98, 103, 98, 103)])
     assert lab85.tramo_con_stop(b, 0, 2, 1, 97.5) == (pytest.approx(-0.025), True)
     assert lab85.tramo_con_stop(b, 0, 2, 1, 90) == (pytest.approx(0.03), False)
+
+
+def test_serie_del_examen_va_en_pb_y_respeta_el_sello():
+    x = pd.Series([1.0, 0.0001, -0.0002, 1.0], index=pd.to_datetime(["2015-12-31", "2016-01-04", "2024-12-31", "2025-01-02"]))
+    assert lab85.para_examen("a", "b", x)["diario"] == {"2016-01-04": 1.0, "2024-12-31": -2.0}

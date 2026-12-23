@@ -26,6 +26,7 @@ from probable import reglas_tv as rg
 RAIZ = Path(__file__).resolve().parents[1]
 RESULTADOS = RAIZ / "investigacion" / "LAB85_resultados.md"
 RESUMEN = RAIZ / "calibraciones" / "lab85_resumen.json"
+EXAMEN = RAIZ / "calibraciones" / "examen"
 DISENO, JUICIO = ("2016-01-01", "2022-01-01"), ("2022-01-01", "2025-01-01")
 FIN = pd.Timestamp("2025-01-01", tz="America/New_York")
 MODOS = {"guía": rg.GUIA, "solo stop": rg.SOLO_STOP, "sin reglas": rg.SIN_REGLAS}
@@ -201,6 +202,13 @@ def ficha(c: dict[str, pd.Series], ops: pd.DataFrame) -> dict:
             "acierto_%": round(100 * float((g.neto > 0).mean()), 1), "pb_por_operacion": round(1e4 * float(g.neto.mean()), 1)}
 
 
+def para_examen(pieza: str, nota: str, x: pd.Series) -> dict:
+    """Neto diario de una cartera, sin precios, para el examen de todo el cerebro (2025+ sellado)."""
+    x = tramo(x, (DISENO[0], JUICIO[1])).dropna()
+    return {"pieza": pieza, "unidad": "pb por día sobre el capital", "nota": nota,
+            "diario": {f.strftime("%Y-%m-%d"): round(1e4 * float(v), 4) for f, v in x.items()}}
+
+
 def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ruta = Path(carpeta)
@@ -282,6 +290,12 @@ def main(carpeta: str) -> None:
                                    "candidatos": {k: ficha(carteras[k], ops[k]) for k in carteras},
                                    "propias_stop": d2, "propias_tamano": d3, "eventos": resumen_ev},
                                   ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    EXAMEN.mkdir(parents=True, exist_ok=True)
+    for pieza, nota, x in (
+            ("indicadores_tv", f"{elegida}, reglas de la guía; elegida con 2016–2021", carteras[elegida]["guía"]),
+            ("indicadores_tv_media", "media de los 12 candidatos de LAB-85, reglas de la guía",
+             pd.DataFrame({k: c["guía"] for k, c in carteras.items()}).fillna(0).mean(axis=1))):
+        (EXAMEN / f"{pieza}.json").write_text(json.dumps(para_examen(pieza, nota, x), ensure_ascii=False, indent=0), encoding="utf-8")
     print("\n".join(L), flush=True)
 
 
