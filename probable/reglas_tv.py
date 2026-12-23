@@ -3,7 +3,7 @@ comparador señal por señal. Solo simulación sobre velas históricas: no conoc
 
 Reglas: vela cerrada y entrada en la apertura siguiente; una sola operación, que el aviso contrario cierra y da vuelta;
 stop fijo desde la entrada en la línea del indicador o, si no tiene, en el extremo de las últimas 10 velas; tamaño que
-arriesga 0,5 % de la cuenta hasta el stop, con tope de 1 vez la cuenta (sin apalancar); 500 velas antes del primer aviso.
+arriesga 0,5 % de la cuenta entre el precio de entrada y el stop, con tope de 1 vez la cuenta (sin apalancar); 500 velas antes del primer aviso.
 """
 
 from __future__ import annotations
@@ -63,8 +63,8 @@ def operar(b: pd.DataFrame, avisos: pd.DataFrame, costo: float, modo: Modo = GUI
             continue  # sigue abierta una operación del mismo lado: no se suma
         e = i + 1
         stop = stops[lado][i]
-        distancia = lado * (c[i] - stop) / c[i]
-        valido = np.isfinite(distancia) and distancia > 0 and lado * (o[e] - stop) > 0
+        distancia = lado * (o[e] - stop) / o[e]  # desde la entrada real, no desde el cierre del aviso
+        valido = np.isfinite(distancia) and distancia > 0 and lado * (c[i] - stop) > 0
         if (modo.con_stop or modo.por_riesgo) and not valido:
             continue  # sin stop válido, o la apertura ya lo pasó: no se abre
         peso = min(RIESGO / distancia, TOPE) if modo.por_riesgo else 1.0

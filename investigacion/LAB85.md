@@ -49,3 +49,10 @@ Nada de esto toca órdenes ni lo que corre en vivo. Si H1 pasa: candidato a la l
 - «potencia insuficiente: con estos datos el efecto esperado no se detectaría»: cierto para H1. Con 12 candidatos solo se vería un Sharpe de alrededor de 1,4; un efecto típico (0,5) pasaría inadvertido. Se corre igual porque es un pedido directo de Rivera y porque quien vende estos indicadores promete efectos grandes, que sí se verían. Un «no pasa» se leerá como «no hay una ventaja grande», no como «es exactamente cero». H2 y H3 comparan la misma señal consigo misma y tienen más potencia.
 - Objeción propia: «2022–2024 ya se miró muchas veces». Sí; por eso un pase solo lleva a la sombra.
 - Objeción propia: «falta comparar con un TradingView real». Las fórmulas se comprobaron contra cálculos a mano y una segunda versión del Supertrend, no contra avisos exportados de TradingView. `herramientas.comparar_tv` lo hace en cuanto haya un archivo exportado.
+
+## Corrección del 23-dic-2026, después del primer veredicto
+
+La revisión de Codex en el PR 247 encontró un error en el tamaño: la distancia al stop se medía desde el cierre del aviso y no desde la apertura en que se entra. Con un salto de apertura se arriesgaba más o menos del 0,5 % que dice la regla. Se corrige en `reglas_tv.operar` y se repite la corrida completa, sin cambiar nada más: mismos candidatos, tramos, umbrales y elección con 2016–21.
+
+- **Vale el primer veredicto** (corrida 51412417705, NO PASA): H1 +0,04 pb/día, p 0,4175; H2 Sharpe −0,07, p 0,82; H3 Sharpe −0,10, p 0,86. H2 no usa el tamaño, así que no debería cambiar.
+- La repetición es descriptiva porque 2022–24 ya se vio. Si alguna cifra pasara el umbral ahora, no se contaría como un pase: haría falta un estudio nuevo con datos no vistos.

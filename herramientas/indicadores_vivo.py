@@ -29,7 +29,7 @@ RESUMEN = RAIZ / "salidas" / "indicadores_tv.json"
 INFORME = RAIZ / "coordinacion" / "Indicadores.md"
 HISTORIA = RAIZ / "calibraciones" / "lab85_resumen.json"
 INICIO = "2026-12-24"  # primer cierre que cuenta
-DIAS = 1100  # días naturales de velas: 500 de arranque y margen
+DESDE = datetime(2023, 12, 1, tzinfo=UTC)  # fijo: 500 velas de arranque antes de INICIO y ningún aviso anotado queda fuera
 CIERRE_VISTO = 16 * 60 + 15  # la vela de hoy solo vale desde las 16:15 de Nueva York
 MINIMO = 200  # operaciones cerradas antes de decir algo del marcador
 PRINCIPALES = ["SPY", "QQQ", "IWM", "DIA", "TLT", "GLD", "USO", "NVDA", "AAPL", "MSFT", "FCX", "SCCO"]
@@ -44,7 +44,7 @@ def descargar(ahora: datetime) -> pd.DataFrame:
 
     cli = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
     return pd.concat([cli.get_stock_bars(StockBarsRequest(
-        symbol_or_symbols=dias.UNIVERSO[i:i + 20], timeframe=TimeFrame.Day, start=ahora - timedelta(days=DIAS),
+        symbol_or_symbols=dias.UNIVERSO[i:i + 20], timeframe=TimeFrame.Day, start=DESDE,
         end=ahora - timedelta(minutes=20), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).df.reset_index()
         for i in range(0, len(dias.UNIVERSO), 20)], ignore_index=True)
 
@@ -59,7 +59,8 @@ def por_activo(barras: pd.DataFrame, ahora: datetime) -> dict[str, pd.DataFrame]
 
 
 def lectura(b: pd.DataFrame) -> dict[str, dict]:
-    """Qué dice hoy cada indicador: lado del último aviso, desde cuándo, stop de la guía y parte de la cuenta."""
+    """Qué dice hoy cada indicador: lado del último aviso, desde cuándo, stop de la guía y parte de la cuenta
+    (estimada con el cierre: la definitiva sale de la apertura siguiente, como en `reglas_tv.operar`)."""
     out = {}
     for n in tv.INDICADORES:
         todo = tv.calcular(n, b)
@@ -177,8 +178,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Sin velas suficientes: no se anota nada.")
         return 1
     reciente = max(b.index[-1] for b in velas.values())
-    velas = {a: b for a, b in velas.items() if b.index[-1] == reciente}  # un activo atrasado no da lectura de hoy
-    lecturas = {a: lectura(b) for a, b in velas.items()}
+    # Un activo atrasado no da lectura de hoy, pero sus avisos ya anotados se siguen calificando.
+    lecturas = {a: lectura(b) for a, b in velas.items() if b.index[-1] == reciente}
     reg = [json.loads(x) for x in REGISTRO.read_text(encoding="utf-8").splitlines() if x.strip()] if REGISTRO.exists() else []
     nuevos = anotar(reg, lecturas, ahora.isoformat(timespec="seconds"))
     d = resumen(velas, lecturas, reg + nuevos, ahora)
@@ -187,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in nuevos)
     RESUMEN.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     INFORME.write_text(texto(d), encoding="utf-8")
-    print(f"{len(velas)} activos, cierre {reciente}, {len(nuevos)} avisos nuevos.")
+    print(f"{len(lecturas)} activos, cierre {reciente}, {len(nuevos)} avisos nuevos.")
     return 0
 
 

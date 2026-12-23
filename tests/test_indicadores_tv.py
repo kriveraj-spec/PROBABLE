@@ -143,6 +143,13 @@ def test_stop_y_tamano_arriesgan_medio_por_ciento():
     assert r.sum() == pytest.approx(-0.005)
 
 
+@pytest.mark.parametrize(("lado", "entra", "stop"), [(1, 110, 98), (-1, 90, 102)])
+def test_el_tamano_sale_del_precio_de_entrada_aunque_abra_con_salto(lado, entra, stop):
+    b = plano([(100, 100, 100, 100), (entra, max(entra, stop), min(entra, stop), stop), (stop, stop, stop, stop)])
+    r, _ = rg.operar(b, avisos(3, {0: lado}, linea=stop), 0.0, rg.GUIA, calentamiento=0)
+    assert r.sum() == pytest.approx(-rg.RIESGO)
+
+
 def test_si_abre_pasado_el_stop_sale_en_la_apertura_y_pierde_mas():
     b = plano([(100, 100, 100, 100), (100, 100, 99, 99), (90, 91, 89, 90)])
     _, ops = rg.operar(b, avisos(3, {0: 1}, linea=98), 0.0, rg.SOLO_STOP, calentamiento=0)

@@ -57,6 +57,43 @@ def test_un_ajuste_de_precios_posterior_no_cambia_la_nota():
     assert iv.calificar(reg, ajustadas) == iv.calificar(reg, velas)
 
 
+def test_la_descarga_siempre_cubre_lo_anotado_y_su_arranque(monkeypatch):
+    from alpaca.data.historical import StockHistoricalDataClient
+    pedidos = []
+
+    class Vacio:
+        df = barras().set_index(["symbol", "timestamp"])
+
+    monkeypatch.setenv("ALPACA_API_KEY", "x")
+    monkeypatch.setenv("ALPACA_SECRET_KEY", "x")
+    monkeypatch.setattr(StockHistoricalDataClient, "get_stock_bars", lambda self, r: pedidos.append(r.start) or Vacio)
+    for ahora in (TARDE, datetime(2032, 1, 5, 22, 20, tzinfo=UTC)):
+        iv.descargar(ahora)
+    # 252 sesiones al año: el arranque de 500 velas cabe antes del primer cierre que cuenta, hoy y dentro de años
+    assert {p.strftime("%Y-%m-%d") for p in pedidos} == {iv.DESDE.strftime("%Y-%m-%d")}
+    assert np.busday_count(iv.DESDE.date(), iv.INICIO) * 252 / 261 > iv.rg.CALENTAMIENTO + 100
+
+
+def test_un_activo_atrasado_no_da_lectura_pero_conserva_sus_notas(tmp_path, monkeypatch):
+    reg, _velas = dia_a_dia()
+    b = barras()
+    atrasado = b.loc[~((b.symbol == "NVDA") & (b.timestamp == b.timestamp.max()))]
+
+    class Reloj(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return TARDE
+    for k in ("REGISTRO", "RESUMEN", "INFORME"):
+        monkeypatch.setattr(iv, k, tmp_path / getattr(iv, k).name)
+    monkeypatch.setattr(iv, "datetime", Reloj)
+    monkeypatch.setattr(iv, "descargar", lambda ahora: atrasado)
+    iv.REGISTRO.write_text("".join(json.dumps(r) + "\n" for r in reg if r["activo"] == "NVDA"), encoding="utf-8")
+    assert iv.main(["anotar"]) == 0
+    d = json.loads(iv.RESUMEN.read_text(encoding="utf-8"))
+    assert set(d["lectura"]) == {"SPY"}
+    assert sum(v["cerradas"] + v["abiertas"] for v in d["en_vivo"].values()) > 0
+
+
 def test_anotar_y_leer_de_punta_a_punta(tmp_path, monkeypatch, capsys):
     class Reloj(datetime):
         @classmethod
