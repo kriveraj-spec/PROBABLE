@@ -1,0 +1,30 @@
+{
+ "id": "fed",
+ "nombre": "víspera de la Fed",
+ "grupo": "fed",
+ "papel": "direccion",
+ "lab": "LAB-44 H2",
+ "paso": true,
+ "evidencia": {
+  "media_pb": 18.9,
+  "p": 0.018,
+  "n": 66,
+  "tramo": "2016–2024",
+  "nota": "exceso sobre un día cualquiera (24,5 − 5,6 pb); el índice ya se tiene como base, así que solo cuenta lo que agrega"
+ },
+ "dudas": [],
+ "regla": {
+  "evento": "fomc",
+  "entra": -1,
+  "hora_entra": "14:00",
+  "sale": 0,
+  "hora_sale": "13:45",
+  "patas": {
+   "SPY": 0.25,
+   "QQQ": 0.25,
+   "IWM": 0.25,
+   "DIA": 0.25
+  },
+  "base_pb": 5.6
+ }
+}
