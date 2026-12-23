@@ -67,7 +67,7 @@ def test_enlace_video(url, v):
 def test_concepto_reconoce_nombres_nuevos_de_ideas_viejas():
     assert redes.concepto("ICT Turtle Soup con CRT")[1] == "LAB-R1"
     assert redes.concepto("Opening Range Breakout")[1] == "LAB-68"
-    assert redes.concepto("Silver Bullet: fair value gap 10am") == ("bala de plata (ICT)", "")
+    assert redes.concepto("Silver Bullet: fair value gap 10am") == ("bala de plata (ICT)", "LAB-R2")
     assert redes.concepto("mercado de cobre") == ("", "")
 
 

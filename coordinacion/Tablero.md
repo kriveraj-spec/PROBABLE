@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · PROBABLE aprende de YouTube, Instagram y Facebook
+
+- **Pedido de Rivera:** que PROBABLE esté siempre atento a las redes, recopile lo que enseñan los traders, lo desarrolle y lo implemente.
+- **Hecho** ([guía](Aprender_de_redes.md)): `probable/redes.py` y `herramientas/redes.py`, dentro del investigador nocturno. Busca videos y blogs, saca la regla, la cruza con lo ya probado, la pone en cola y califica a cada fuente según cómo salieron sus ideas. Instagram y Facebook no permiten lectura automática: entran pegando el texto.
+- **Probado:** siete ideas en 2022–24, con costos. [LAB-R1](../investigacion/LAB_R1_resultados.md): IBS, martes de rebote, barrido y Oops. [LAB-R2](../investigacion/LAB_R2_resultados.md): bala de plata, Smash Day y lunes de caída. Ninguna pasa. Quedan en la memoria de errores y como piezas sin peso en `calibraciones/piezas/redes_*.json`.
+- **Falta:** probar la conexión real con Google. No toca órdenes, límites ni `paper.yml`.
+- **Pendiente de Rivera:** guardar `GEMINI_API_KEY` y `YOUTUBE_API_KEY` como secretos de GitHub (gratis, sin tarjeta) y revisar el PR 250.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
