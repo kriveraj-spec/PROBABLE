@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-23",
  "causas": {
   "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
   "ruido": "No hay señal: acierta como una moneda.",
@@ -940,6 +940,66 @@
     "granos"
    ],
    "referencia": "L-FD1"
+  },
+  {
+   "id": "AUD-E1",
+   "que": "Limitaciones de LAB-E1 y la calificación al cierre de entrada",
+   "resultado": "falla",
+   "causas": [
+    "operacion",
+    "retraso_datos"
+   ],
+   "porque": "Se reproduce 108/180 netos. Dos fechas erróneas, una omitida, siete anuncios movidos al lunes y decisión al mismo cierre. El primer intento de auditoría exigió por error 50 sesiones NYSE completas incluso en festivos de bonos. Corregido a 50 observaciones comunes. La pista subsiste con calendario corregido y filtro D−2. Evitar equiparar p de media y acierto.",
+   "rasgos": [],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "M03-BC",
+   "que": "Víspera de anuncios del BCE y Banco de Inglaterra en acciones europeas en dólares",
+   "resultado": "no_pasa",
+   "causas": [
+    "muestra_pequena",
+    "informacion_repetida"
+   ],
+   "porque": "En juicio 15/24 cada uno, Holm 0,626 y 0,683. Cuatro aciertos compartidos, quedan 11/20 cada uno sin solape. Sin confirmación.",
+   "rasgos": [
+    "BCE",
+    "BoE",
+    "víspera monetaria europea"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "M03-FM",
+   "que": "Rebalanceo de fin de mes entre acciones y bono local a diez años en Europa y Japón",
+   "resultado": "no_pasa",
+   "causas": [
+    "deriva",
+    "sin_replica"
+   ],
+   "porque": "Medias negativas de diseño. En juicio 21/36 y 16/34, frente a 22/36 y 24/34 siempre largo en el diferencial, Holm 1.",
+   "rasgos": [
+    "fin de mes Europa",
+    "fin de mes Japón",
+    "JGB"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "LAB-M03",
+   "que": "Presión de compra de dólares por importadores en fechas gotobi con referencia diaria del BCE",
+   "resultado": "no_pasa",
+   "causas": [
+    "sin_replica",
+    "costos"
+   ],
+   "porque": "En juicio 101/190 frente a 59,56 % de control. −4,06 pb, Holm 1. No inferir comportamiento a minutos del fixing.",
+   "rasgos": [
+    "gotobi",
+    "pagos japoneses",
+    "USDJPY diario"
+   ],
+   "referencia": "L-M03"
   }
  ]
 }

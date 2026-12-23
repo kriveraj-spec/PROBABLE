@@ -236,6 +236,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.lab79` · CMD `uv run python -m herramientas.lab79` · LAB-79 · aprender CUÁNDO apostar (y cuándo abstenerse) para subir el acierto (protocolo en investigacion/LAB79.md). Pedido de Rivera (22-dic-2026): «que PROBABL…
 - MOD `herramientas.lab8` · CMD `uv run python -m herramientas.lab8` · LAB-8 (investigacion/LAB8.md): seguimiento de tendencia en 16 mercados.
 - MOD `herramientas.lab9` · CMD `uv run python -m herramientas.lab9` · LAB-9 (investigacion/LAB9.md): aprendizaje automático walk-forward en 16 mercados.
+- MOD `herramientas.lab_m03` · CMD `uv run python -m herramientas.lab_m03` · Cinco contrastes registrados en LAB-M03. No usa el experimentador ni escribe en su estado.
 - MOD `herramientas.labfd1` · CMD `uv run python -m herramientas.labfd1` · LAB-FD1: seis fechas nuevas de flujos obligados o anuncios (protocolo en investigacion/LAB_FD1.md). F1 cobertura de divisas a fin de mes, F2 pago de dividendos,…
 - MOD `herramientas.laboratorio` · CMD `uv run python -m herramientas.laboratorio` · Laboratorio de simulaciones, tanda 1 (investigacion/Laboratorio.md).
 - MOD `herramientas.labsub1` · CMD `uv run python -m herramientas.labsub1` · LAB-SUB1: ¿la subasta larga del Tesoro ya figuraba en un calendario tentativo público a T−5? (protocolo en investigacion/LAB_SUB1.md). Prueba de fecha = primera…
@@ -263,6 +264,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.red` · Reintentos para las consultas de red de la rutina (Alpaca y FRED).
 - MOD `herramientas.refrescar_velas` · CMD `uv run python -m herramientas.refrescar_velas` · Segunda publicación de cada corrida de la nube: la vela que cierra después de que la corrida empezó. El SIP gratuito de Alpaca llega 15 minutos tarde y el despe…
 - MOD `herramientas.reparar_barras` · CMD `uv run python -m herramientas.reparar_barras` · Completa las barras regulares de 15 minutos que faltan en un parquet SIP (causa desconocida). La barra marcada como sintetica repite el último cierre regular de…
+- MOD `herramientas.replica_e1` · CMD `uv run python -m herramientas.replica_e1` · Auditoría independiente LAB-E1 según LAB_M03.md. Sólo 1993–2024.
 - MOD `herramientas.replica_f1` · CMD `uv run python -m herramientas.replica_f1` · Reproduce la memoria de F1 por sesión cerrada, sin red. Solo diseño SIP 2016–2021.
 - MOD `herramientas.replicar_2h` · CMD `uv run python -m herramientas.replicar_2h` · Reproduce las carteras de dos horas y genera el relevo agregado para Claude y Codex.
 - MOD `herramientas.revisar_salidas_2h` · CMD `uv run python -m herramientas.revisar_salidas_2h` · Reconstruye las salidas posibles de las compras históricas del selector de dos horas.
@@ -370,4 +372,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-78` [direccion] Replay ciego diario: 24 estrategias de gráficos (Ichimoku, Heikin-Ashi, Supertrend, Gann, etc.) en 79 activos y un jurado que pesa por acierto reciente; 2016–21 elige, 2022–24 verifica · sin resultado · decisión seguir investigando · `investigacion/LAB78.md`
 - HIP `LAB-79` [direccion] Aprender cuándo apostar: modelo de árboles reentrenado cada año solo con el pasado estima P(sube mañana) en 79 activos; apuesta solo si se aleja de 50 % más que un umbral elegido en 2018–21; 2022–24 verifica acierto contra el esperado sin elegir días · sin resultado · decisión seguir investigando · `investigacion/LAB79.md`
 - HIP `LAB-FD1` [direccion] Seis fechas nuevas con flujo obligado o anuncio: cobertura de divisas a fin de mes, pago de dividendos, inventario semanal de gas, efectivo de fin de mes, rebalanceo entre países e informe WASDE · sin resultado · decisión seguir investigando · `investigacion/LAB_FD1.md`
-- HIP `LAB-M03` [direccion] Dos vísperas monetarias europeas, dos rebalanceos regionales y pagos gotobi en Japón. Auditoría separada de LAB-E1 · sin resultado · decisión seguir investigando · `investigacion/LAB_M03.md`
+- HIP `LAB-M03` [direccion] Dos vísperas monetarias europeas, dos rebalanceos regionales y pagos gotobi en Japón. Auditoría separada de LAB-E1 · p 0.534, no pasa · decisión descartar · `investigacion/LAB_M03.md`

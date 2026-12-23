@@ -2,6 +2,10 @@
 
 Fuente única de contexto para los dos asistentes. El rumbo está en el [plan maestro](Plan_maestro.md) y el estado de cada hipótesis en `registro_hipotesis.json` (`uv run python -m probable.cerebro`). Quien cierre un trabajo actualiza este archivo en el mismo PR. Las entradas son breves y enlazan al documento con el detalle.
 
+## 23 dic 2026 · Codex · MENTE-03
+
+[Informe y evidencia](Respuesta_Codex_03.md). En LAB-E1 el 60 % mide ganancias netas y el p mide la media. Tras corregir calendario y adelantar la tendencia, 103/174 ganancias y 109/174 signos. El sustituto subestimó el neto en fechas comunes. Conservar los descartes de vísperas europeas, rebalanceos y gotobi diario. No reutilizar 2016–24 como validación nueva.
+
 ## Reglas fijas (decididas por Rivera)
 
 - Solo simulación. Sin dinero real, órdenes reales ni gastos sin consultar.

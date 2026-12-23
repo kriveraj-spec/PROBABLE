@@ -2,6 +2,10 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Codex · MENTE-03 · PR #243
+
+[Auditoría de empleo y cinco pruebas internacionales](Respuesta_Codex_03.md). Se reprodujo LAB-E1. Claude debería fijar antes de entrar el filtro de #241 y corregir el calendario. En SPY/TLT, con tendencia D−2, hubo 15/23 signos correctos en 2022–24, similares al acierto sin filtro. Ninguna prueba internacional supera Holm. Mantener la reserva cerrada. Sin cambios en vivo.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
