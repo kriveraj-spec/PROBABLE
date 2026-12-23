@@ -159,15 +159,21 @@ def a_tiempo(entrada: str, hora: str, ahora: datetime, cierre: time = time(16, 0
     return (t - ahora).total_seconds() >= 60 * MARGEN_MIN
 
 
+def mandan(voces: list[dict], w: dict[str, dict]) -> dict[tuple[str, str], str]:
+    """De cada causa y evento, la única pieza que cuenta: la que más pesa entre las que votan."""
+    mejor: dict[tuple[str, str], str] = {}
+    for v in sorted(voces, key=lambda x: -w[x["pieza"]]["peso"]):
+        if w[v["pieza"]]["vota"]:
+            mejor.setdefault((v["grupo"], v["evento"]), v["pieza"])
+    return mejor
+
+
 def decidir(voces: list[dict], w: dict[str, dict], ahora: datetime, ya: set[str],
             cierres: dict[str, time] | None = None) -> list[dict]:
     """Decisión por voz, anotada antes de la entrada: APOSTAR (con tamaño) la más fuerte de cada grupo; ESCUCHAR las
     demás con peso 0, para que junten evidencia."""
     out = []
-    mejor: dict[tuple[str, str], str] = {}
-    for v in sorted(voces, key=lambda x: -w[x["pieza"]]["peso"]):
-        if w[v["pieza"]]["vota"]:
-            mejor.setdefault((v["grupo"], v["evento"]), v["pieza"])
+    mejor = mandan(voces, w)
     for v in voces:
         if v["clave"] in ya or not a_tiempo(v["entrada"], v["hora_entra"], ahora, (cierres or {}).get(v["entrada"], time(16, 0))):
             continue
@@ -246,10 +252,16 @@ def frase_marcador(registros: list[dict]) -> str:
             f"haciéndoles caso a todas por igual serían {k['pb_todas']:+.0f} pb.")
 
 
-def frase_voz(v: dict, x: dict) -> str:
+def frases(voces: list[dict], w: dict[str, dict]) -> list[str]:
+    jefes = mandan(voces, w)
+    return [frase_voz(v, w[v["pieza"]], jefes.get((v["grupo"], v["evento"]), v["pieza"]) == v["pieza"]) for v in voces]
+
+
+def frase_voz(v: dict, x: dict, manda: bool = True) -> str:
     cuando = v["entrada"] + (f" a las {v['hora_entra']} de Nueva York" if v["hora_entra"] != "cierre" else " al cierre")
     return (f"{cuando}: {v['nombre']}, hasta el {v['salida']}. "
-            + (f"Le hago caso: {x['motivo']}." if x["vota"] else f"Solo la escucho: {x['motivo']}."))
+            + ("Es la misma causa que otra que pesa más: no la cuento dos veces." if x["vota"] and not manda
+               else f"Le hago caso: {x['motivo']}." if x["vota"] else f"Solo la escucho: {x['motivo']}."))
 
 
 def informe(piezas: list[dict], w: dict[str, dict], voces: list[dict], registros: list[dict], ahora: datetime) -> str:
@@ -260,7 +272,7 @@ def informe(piezas: list[dict], w: dict[str, dict], voces: list[dict], registros
          "| pieza | ¿vota? | peso (pb) | por qué |", "|---|---|---:|---|"]
     for k, x in sorted(w.items(), key=lambda kv: (-kv[1]["peso"], kv[0])):
         L.append(f"| {por[k]['nombre']} | {'sí' if x['vota'] else 'no'} | {x['peso']:.0f} | {x['motivo']} |")
-    L += ["", "## Lo que viene", ""] + ([f"- {frase_voz(v, w[v['pieza']])}" for v in voces] or
+    L += ["", "## Lo que viene", ""] + ([f"- {f}" for f in frases(voces, w)] or
                                         ["- Nada con fecha en las próximas dos semanas: esperar."])
     L += ["", "## ¿Sirve pesar así?", "", frase_marcador(registros), ""]
     return "\n".join(L)

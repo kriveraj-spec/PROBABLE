@@ -959,7 +959,7 @@ def juntar(s: Saber, ahora: datetime) -> list[str]:
     else:
         prox = f" Lo próximo que pesa es el {votos[0]['entrada']}: {votos[0]['nombre']}." if votos else ""
         out = [f"Hoy no hay nada con evidencia para entrar: lo correcto es esperar.{prox}"]
-    out += [f"- {co.frase_voz(v, w[v['pieza']])}" for v in voces]
+    out += [f"- {f}" for f in co.frases(voces, w)]
     edad = _edad_min(s.ojos, ahora) if s.ojos else None
     if edad is not None and edad <= 60 and (s.ojos.get("conjunto") or {}).get("frase"):
         out.append(f"Mis ojos ahora (no dicen si sube o baja): {s.ojos['conjunto']['frase']}")

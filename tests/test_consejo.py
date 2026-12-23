@@ -71,6 +71,7 @@ def test_decide_antes_una_sola_vez_y_no_cuenta_dos_veces_la_misma_causa():
     d = {x["pieza"]: x for x in co.decidir(voces, w, temprano, ya)}
     assert d["rebalanceo_pares"]["accion"] == "APOSTAR" and 0 < d["rebalanceo_pares"]["tamano"] <= co.TAMANO_MAX
     assert d["rebalanceo"]["accion"] == "ESCUCHAR" and "dos veces" in d["rebalanceo"]["motivo"]
+    assert sum("Le hago caso" in f for f in co.frases(voces, w)) == 1
     assert co.decidir(voces, w, temprano, ya) == []
     tarde = datetime(2026, 12, 23, 20, 45, tzinfo=UTC)  # 15:45 NY
     assert co.decidir(voces, w, tarde, set()) == []

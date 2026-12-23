@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026, tarde · Claude · Un solo cerebro: el consejo (PR aparte, encima del 241)
+
+- **Pedido de Rivera:** que todo lo pedido hoy termine dentro de PROBABLE y que elijamos el mejor camino.
+- **Hecho:** `probable/consejo.py` junta las piezas (una por archivo en `calibraciones/piezas/`) y pesa cada una por su evidencia fuera de muestra. Votan la dirección la Fed, el rebalanceo de fin de mes y el empleo. No votan subastas, indicadores de TradingView (LAB-85 no pasó), gráficos, titulares ni ideas propias. Ojos, rango y cuentas acompañan sin votar.
+- **Se mide solo:** anota cada decisión antes de la entrada y la califica después contra hacerles caso a todas por igual. No manda órdenes ni cambia libros.
+- **Para sumar una pieza:** [Un solo cerebro](Un_solo_cerebro.md).
+- **Falta:** resultados de LAB-CM1 y de las ideas de redes; meses de decisiones calificadas para saber si pesar así sirve.
+
 ## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241, sin fusionar)
 
 - **Pedido de Rivera:** «quiero que lo sea… que se comprometa, que se vuelva algo y alguien», sin gastar dinero; «métele todo lo que puedas»; «no le pongas un límite pero claramente que sea mío»; nombre: PROBABLE. No conciencia: que actúe como alguien recién llegado que busca, innova, se adapta y sobrevive.
