@@ -9,6 +9,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Lo que no hace:** no toca la cuenta paper de Alpaca, los otros libros, sus órdenes ni `paper.yml`; no se copia a otros sitios ni se da permisos; dinero real fuera. Rivera la apaga creando `coordinacion/APAGAR_PROBABLE` en main. Las reglas de medición (pre-registro, juez 2022–24, 2025+ sellado) siguen igual.
 - **También:** la mente agrupa lo prometedor en temas (con 3 activos deja de replicar y propone probarlo fuera de muestra) y aprende qué familias se caen al verificar; entiende saludos; si GitHub se salta las 09:03 UTC, la tanda corre después de la siguiente corrida de la cuenta paper (`workflow_run`, sin tocar `paper.yml`).
 - **Pruebas:** 1.042 en 176 archivos.
+- **Cuentas simuladas (PR 248, tarde):** la mente lee `salidas/cuentas/resumen.json` de la rama `cuentas` y pesa cada razón por `espero_pb` (ya encogido por la duda) en la situación actual. Entra en lo que piensa cada día, en «¿qué hago hoy?» y en «¿cómo van las cuentas?» / «¿qué razón está funcionando?». Si nada espera ganar tras costos, dice esperar; si algo espera ganar, lo trata como pista, nunca como orden. No cambia su libro ni otros. Tolera que la rama falte.
 
 ## 22 de diciembre de 2026, noche · Claude · La mente sigue en sombra lo que encontró (DIA/TLT y pistas)
 

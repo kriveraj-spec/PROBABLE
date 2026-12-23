@@ -1,4 +1,4 @@
-"""Hablar con la mente de PROBABLE (probable/mente.py). Sin red, salvo la voz local opcional.
+"""Hablar con la mente de PROBABLE (probable/mente.py). Red: solo git (sus ojos y sus cuentas) y la voz local opcional.
 
     uv run python -m herramientas.mente pensar                         # reflexiona sola y escribe coordinacion/Mente.md
     uv run python -m herramientas.mente preguntar --de codex "¿ya probaste el RSI?"
@@ -41,6 +41,27 @@ OLLAMA = os.environ.get("PROBABLE_VOZ_URL", "http://localhost:11434")
 MODELO = os.environ.get("PROBABLE_VOZ_MODELO", "qwen2.5:7b")
 
 
+def _de_rama(rama: str, archivo: str) -> dict:
+    """JSON publicado en una rama de origin (solo lectura, sin escribir en la carpeta). Vacío si falta o no hay red."""
+    try:
+        f = subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/{rama}:refs/remotes/origin/{rama}"], cwd=RAIZ,
+                           check=False, capture_output=True, timeout=60)
+        if f.returncode != 0:
+            return {}
+        r = subprocess.run(["git", "show", f"origin/{rama}:{archivo}"], cwd=RAIZ, check=False, capture_output=True,
+                           timeout=30)
+        d = json.loads(r.stdout) if r.returncode == 0 else {}
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def sentir(s: mente.Saber) -> None:
+    """Trae lo último que ven sus ojos y lo que aprenden sus cuentas simuladas, si no estaba ya en el estado."""
+    s.ojos = s.ojos or _de_rama("observador", "salidas/ojos_resumen.json")
+    s.cuentas = s.cuentas or _de_rama("cuentas", "salidas/cuentas/resumen.json")
+
+
 def _estado_git() -> Path:
     """Copia lo necesario de origin/estado-paper a una carpeta temporal (solo lectura del estado en vivo)."""
     d = Path(tempfile.mkdtemp(prefix="mente_"))
@@ -61,11 +82,6 @@ def _estado_git() -> Path:
         r = subprocess.run(["git", "show", f"origin/experimentador:{f}"], cwd=RAIZ, check=False, capture_output=True)
         if r.returncode == 0:
             (d / f).write_bytes(r.stdout)
-    subprocess.run(["git", "fetch", "-q", "origin", "observador"], cwd=RAIZ, check=False, capture_output=True)
-    r = subprocess.run(["git", "show", "origin/observador:salidas/ojos_resumen.json"], cwd=RAIZ, check=False,
-                       capture_output=True)
-    if r.returncode == 0:
-        (d / "salidas" / "ojos_resumen.json").write_bytes(r.stdout)
     return d
 
 
@@ -144,6 +160,8 @@ def main(argv: list[str] | None = None) -> None:
 
     estado = _estado_git() if a.estado_git else (a.estado or RAIZ)
     s = mente.conocer(RAIZ, estado)
+    if a.estado is None and a.que in ("pensar", "preguntar", "experimentar"):
+        sentir(s)
     ahora = _ahora()
     if a.que == "pensar":
         print(pensar(s, estado, ahora))

@@ -74,6 +74,7 @@ class Saber:
     libro: dict = field(default_factory=dict)  # su libro de dinero ficticio (probable/libro_mente.py)
     libro_registros: list[dict] = field(default_factory=list)
     ojos: dict = field(default_factory=dict)  # lo que ve el observador de gráficos (rama observador, PR 244)
+    cuentas: dict = field(default_factory=dict)  # cuentas simuladas que aprenden por razón (rama cuentas, PR 248)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -126,6 +127,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
+    s.cuentas = _leer_json(estado / "salidas" / "cuentas" / "resumen.json", {})
     fomc = _leer_json(raiz / "calibraciones" / "fomc_proximas.json", {}).get("fechas", [])
     s.fomc = sorted(date.fromisoformat(d) for d in fomc)
     s.subastas = sorted({date.fromisoformat(x["fecha"]) for x in _leer_jsonl(estado / "salidas" / "subastas_proximas.jsonl")
@@ -474,6 +476,8 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
     for cuando, que, base in proximos_eventos(s, hoy):
         p.append(Pensamiento("observo", f"Se acerca {que}: empieza el {cuando.isoformat()}. Es una de mis señales "
                              f"con evidencia ({base}).", [base]))
+    if s.cuentas:
+        p.append(Pensamiento("observo", lectura_razones(s), ["salidas/cuentas/resumen.json"]))
     utiles = [h for h in s.hallazgos if h.get("util")]
     if s.hallazgos:
         p.append(Pensamiento("observo", f"Mi investigador leyó {len(s.hallazgos)} documentos abiertos; {len(utiles)} me "
@@ -770,6 +774,8 @@ INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
                r"tu diario|tu energia|tus ideas promovidas|que operaste")),
+    ("cuentas", (r"(las|tus|esas|estas|cuantas|muchas) cuentas|cuentas (simuladas|nuevas)|cual cuenta|que cuenta |"
+                 r"break ?-?even|punto de quiebre|(que|cual|cuales) (razon|razones)\b|razon(es)? .*(funcion|gana|sirv)")),
     ("ojos", (r"que ves en|que ves ahora|los graficos|el grafico|que llama la atencion|tus ojos|que miras|"
               r"como se ve el mercado|que esta pasando en el mercado")),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
@@ -810,6 +816,83 @@ def contar_libro(s: Saber) -> list[str]:
     d = [r for r in s.libro_registros if r.get("tipo") == "diario"]
     if d:
         out.append(f"Lo último que escribí en mi diario ({d[-1]['registrada'][:10]}): {d[-1]['texto']}")
+    return out
+
+
+SESIONES_SERIAS = 20  # mínimo del protocolo LAB-CM1 para proponer algo con una cuenta
+
+
+def _frase_razon(q: dict) -> str:
+    sit = "" if q.get("situacion") in (None, "", "todas") else f" cuando está {q['situacion']}"
+    return (f"«{q.get('razon', '?')}»{sit}: espero {q.get('espero_pb', 0):+.1f} pb por sesión tras costos "
+            f"({q.get('sesiones', 0)} sesiones, {q.get('operaciones', 0)} operaciones, "
+            f"acierto {100 * (q.get('acierto') or 0):.0f} %)")
+
+
+def pesar_razones(s: Saber) -> dict:
+    """Lo que las cuentas simuladas enseñan sobre cada razón, para decidir: qué se espera AHORA (la situación actual
+    si ya la vivieron; si no, todas) y si alcanza para tomarlo en serio. Usa `espero_pb`, que ya descuenta la duda, y
+    no `neto_pb`. Con ≤ 0 lo correcto es esperar; con > 0 es una pista por vigilar, nunca permiso para operar."""
+    rs = [q for q in s.cuentas.get("razones") or [] if isinstance(q.get("espero_pb"), (int, float))]
+    ahora = [q for q in rs if q.get("situacion") == s.cuentas.get("situacion")]
+    base = ahora or [q for q in rs if q.get("situacion") in (None, "", "todas")] or rs
+    orden = sorted(base, key=lambda q: -q["espero_pb"])
+    a_favor = [q for q in orden if q["espero_pb"] > 0]
+    return {"orden": orden, "a_favor": a_favor, "en_esta_situacion": bool(ahora),
+            "serias": [q for q in a_favor if q.get("sesiones", 0) >= SESIONES_SERIAS]}
+
+
+def lectura_razones(s: Saber) -> str:
+    """Una frase con lo que las razones de las cuentas dicen para decidir."""
+    z = pesar_razones(s)
+    if not z["orden"]:
+        return "Mis cuentas simuladas todavía no cierran sesiones: ninguna razón tiene evidencia y no cambio nada por ellas."
+    donde = f"Con {s.cuentas.get('situacion')}, " if z["en_esta_situacion"] else "En general, "
+    mejor = _frase_razon(z["orden"][0])
+    if z["serias"]:
+        return (f"{donde}la razón con mejor evidencia en mis cuentas es {_frase_razon(z['serias'][0])}. Es una pista por "
+                "vigilar en simulación, todavía no una señal demostrada.")
+    if z["a_favor"]:
+        return f"{donde}la razón que mejor va es {mejor}, pero con tan pocas sesiones puede ser suerte."
+    return f"{donde}ninguna razón de mis cuentas espera ganar tras costos; la menos mala es {mejor}. Lo correcto es esperar."
+
+
+def _edad_min(d: dict, ahora: datetime) -> float | None:
+    try:
+        return (ahora - datetime.fromisoformat(d["cuando"])).total_seconds() / 60
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def contar_cuentas(s: Saber, ahora: datetime) -> list[str]:
+    """Cómo van las cuentas simuladas, cuál está más cerca de su punto de quiebre y qué razón lo explica."""
+    c = s.cuentas
+    if not c:
+        return ["Todavía no puedo ver mis cuentas simuladas: no han corrido o no pude leer lo que publicaron."]
+    out = []
+    edad = _edad_min(c, ahora)
+    if edad is None or edad > 60:
+        out.append("Ojo: no es de este momento, es lo último que publicaron.")
+    out.append(f"Mis cuentas simuladas a las {c.get('hora_lima', '?')} (hora de Lima): {c.get('frase', 'sin resumen')}")
+    filas = c.get("cuentas") or []
+    activas = [f for f in filas if f.get("estilo") not in ("azar", "mantener") and f.get("movimientos")]
+    if activas:
+        mejor = max(activas, key=lambda f: f.get("usd", 0))
+        vara = []
+        if c.get("azar_usd") is not None:
+            vara.append(f"las que juegan al azar llevan US$ {c['azar_usd']:+.2f}")
+        if mejor.get("spy_usd") is not None:
+            vara.append(f"tener SPY en ese tiempo daba US$ {mejor['spy_usd']:+.2f}")
+        out.append(f"La mejor, «{mejor['cuenta']}», lleva US$ {mejor.get('usd', 0):+.2f}: US$ {mejor.get('bruto_usd', 0):+.2f} "
+                   f"antes de costos y US$ {mejor.get('costo_usd', 0):.2f} de costos."
+                   + (f" Para comparar, {' y '.join(vara)}." if vara else ""))
+    v = c.get("veredictos_hoy") or {}
+    if v:
+        out.append("Por qué ganaron o perdieron hoy: "
+                   + "; ".join(f"{k} ({n})" for k, n in sorted(v.items(), key=lambda x: -x[1])) + ".")
+    out.append(lectura_razones(s))
+    out += [f"Aviso: {a}" for a in (c.get("avisos") or [])[:3]]
+    out.append(c.get("limites") or "Es simulación: no hay órdenes ni dinero.")
     return out
 
 
@@ -915,9 +998,16 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas.append("Base: SPY en la cuenta paper como siempre (mitad si la tendencia larga se rompe).")
         lineas += [f"- {c.isoformat()}: {q} ({b})." for c, q, b in ev] or [("- Ninguna señal con evidencia en los "
                                                                             "próximos 14 días: esperar.")]
+        if s.cuentas:
+            lineas.append(lectura_razones(s))
+            evidencia.append("salidas/cuentas/resumen.json (rama cuentas)")
         lineas += [f"Ojo: {t.texto}" for t in pens if t.tipo == "alerta"]
         evidencia += [b for _, _, b in ev]
         confianza = "media: el detalle de cada orden está en coordinacion/Probable_real.md"
+    elif tipo == "cuentas":
+        lineas += contar_cuentas(s, ahora)
+        evidencia.append("salidas/cuentas/resumen.json (rama cuentas)")
+        confianza = "baja mientras haya pocas sesiones: es simulación y aún no demuestra ventaja"
     elif tipo == "ojos":
         lineas += contar_ojos(s, pregunta)
         evidencia.append("salidas/ojos_resumen.json (rama observador)")

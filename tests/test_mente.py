@@ -286,3 +286,52 @@ def test_cuenta_lo_que_ven_sus_ojos(tmp_path):
     t = m.responder(s, "¿qué ves en los gráficos?", AHORA)["respuesta"]
     assert "Veo casi todo quieto" in t and "NVDA" in t and "no una señal de dirección" in t
     assert "SPY sigue dentro" in m.responder(s, "qué ves en SPY", AHORA)["respuesta"]
+
+
+def _cuentas(razones, **k):
+    return {"cuando": AHORA.isoformat(), "hora_lima": "21-12 10:00", "frase": "11 cuentas, 8 movimientos hoy.",
+            "situacion": "SPY subiendo, media sesión", "avisos": [], "limites": "Simulación: no hay órdenes ni dinero.",
+            "azar_usd": -0.5, "veredictos_hoy": {"acertó por su razón": 2},
+            "cuentas": [{"cuenta": "azar-1", "estilo": "azar", "usd": 9.0, "movimientos": 3},
+                        {"cuenta": "giro", "estilo": "giro", "usd": -0.2, "bruto_usd": 0.1, "costo_usd": 0.3,
+                         "spy_usd": 0.4, "movimientos": 3}], "razones": razones, **k}
+
+
+def _razon(nombre, espero, sesiones=30, situacion="todas"):
+    return {"razon": nombre, "situacion": situacion, "sesiones": sesiones, "operaciones": 90, "acierto": 0.5,
+            "neto_pb": 50.0, "espero_pb": espero}
+
+
+def test_cuenta_como_van_sus_cuentas_y_tolera_que_falten(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    for q in ("¿cómo van las cuentas?", "¿qué razón está funcionando?", "¿cuál está más cerca del punto de quiebre?"):
+        assert m.intencion(q) == "cuentas", q
+    assert m.intencion("¿cómo va la cuenta paper?") == "estado" and m.intencion("hola, ¿qué me cuentas?") == "saludo"
+    assert "Todavía no puedo ver mis cuentas" in m.responder(s, "¿cómo van las cuentas?", AHORA)["respuesta"]
+    s.cuentas = _cuentas([])
+    t = m.responder(s, "¿cómo van las cuentas?", AHORA)["respuesta"]
+    assert "La mejor, «giro»" in t and "acertó por su razón (2)" in t and "ninguna razón tiene evidencia" in t
+    assert "no es de este momento" not in t
+    s.cuentas["cuando"] = "2026-12-18T20:00:00+00:00"
+    assert "no es de este momento" in m.responder(s, "¿cómo van las cuentas?", AHORA)["respuesta"]
+
+
+def test_pesa_las_razones_por_lo_esperado_y_no_por_el_neto(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    s.cuentas = _cuentas([_razon("rebote al alza", -2.0), _razon("giro al alza", -3.0)])
+    assert "Lo correcto es esperar" in m.lectura_razones(s)  # neto_pb es +50, pero lo esperado es negativo
+    s.cuentas = _cuentas([_razon("rebote al alza", 2.0, 3)])
+    assert "puede ser suerte" in m.lectura_razones(s)
+    # la situación de ahora manda sobre el promedio general
+    s.cuentas = _cuentas([_razon("rebote al alza", 3.0), _razon("giro al alza", 1.0, 25, "SPY subiendo, media sesión")])
+    t = m.lectura_razones(s)
+    assert "giro al alza" in t and "todavía no una señal demostrada" in t
+    assert t in m.responder(s, "¿qué hago hoy?", AHORA)["respuesta"]
+    assert t in [p.texto for p in m.pensar(s, AHORA)]
+
+
+def test_sentir_no_falla_sin_las_ramas(monkeypatch, tmp_path):
+    monkeypatch.setattr(cli, "RAIZ", tmp_path)  # sin repositorio ni red
+    s = m.Saber()
+    cli.sentir(s)
+    assert s.ojos == {} and s.cuentas == {}
