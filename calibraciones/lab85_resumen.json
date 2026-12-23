@@ -1,0 +1,109 @@
+{
+ "elegida": "chandelier · diario",
+ "beta": -0.0402109754630517,
+ "neto": {
+  "media": 3.5948580180529176e-06,
+  "p": 0.4175,
+  "ic90": [
+   -2.559762494097222e-05,
+   3.3719598353845875e-05
+  ],
+  "n": 753,
+  "sigma": 0.0006624312747511426
+ },
+ "alfa": {
+  "media": 1.7819720814641943e-05,
+  "p": 0.22275,
+  "ic90": [
+   -1.784776402863369e-05,
+   5.553577052463745e-05
+  ],
+  "n": 753,
+  "sigma": 0.0007014089208361568
+ },
+ "pasa_h1": false,
+ "h2": {
+  "sharpe_extra": -0.06740134902724836,
+  "p": 0.82225,
+  "gana": 6,
+  "de": 12,
+  "pasa": false
+ },
+ "h3": {
+  "sharpe_extra": -0.09751596468943115,
+  "p": 0.8605,
+  "gana": 5,
+  "de": 12,
+  "pasa": false
+ },
+ "propias_stop": {
+  "sharpe_extra": 0.005352703807439776,
+  "p": 0.48475,
+  "gana": 14,
+  "de": 24
+ },
+ "propias_tamano": {
+  "sharpe_extra": -0.05525295112921819,
+  "p": 0.698,
+  "gana": 5,
+  "de": 24
+ },
+ "eventos": [
+  {
+   "senal": "Rebalanceo SPY−TLT",
+   "tramo": "2016–21",
+   "eventos": 71,
+   "sin_pb": 58.5,
+   "con_pb": 22.3
+  },
+  {
+   "senal": "Rebalanceo SPY−TLT",
+   "tramo": "2022–24",
+   "eventos": 36,
+   "sin_pb": 83.2,
+   "con_pb": 57.6
+  },
+  {
+   "senal": "Rebalanceo, 4 pares",
+   "tramo": "2016–21",
+   "eventos": 71,
+   "sin_pb": 49.5,
+   "con_pb": 22.3
+  },
+  {
+   "senal": "Rebalanceo, 4 pares",
+   "tramo": "2022–24",
+   "eventos": 36,
+   "sin_pb": 67.9,
+   "con_pb": 36.4
+  },
+  {
+   "senal": "TLT antes de subastas",
+   "tramo": "2016–21",
+   "eventos": 116,
+   "sin_pb": 12.2,
+   "con_pb": -13.1
+  },
+  {
+   "senal": "TLT antes de subastas",
+   "tramo": "2022–24",
+   "eventos": 51,
+   "sin_pb": 69.1,
+   "con_pb": 52.3
+  },
+  {
+   "senal": "Víspera de la Fed",
+   "tramo": "2016–21",
+   "eventos": 47,
+   "sin_pb": 10.8,
+   "con_pb": 9.9
+  },
+  {
+   "senal": "Víspera de la Fed",
+   "tramo": "2022–24",
+   "eventos": 24,
+   "sin_pb": 40.6,
+   "con_pb": 37.7
+  }
+ ]
+}

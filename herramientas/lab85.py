@@ -193,6 +193,14 @@ def fila_cartera(nombre: str, c: dict[str, pd.Series], ops: pd.DataFrame) -> str
             f"{100 * (g.neto > 0).mean():.1f} | {1e4 * g.neto.mean():+.1f} |")
 
 
+def ficha(c: dict[str, pd.Series], ops: pd.DataFrame) -> dict:
+    """Historial de un candidato con las reglas de la guía, para que PROBABLE lo cite junto a cada aviso."""
+    g = tramo(ops.loc[ops.modo == "guía"], JUICIO)
+    return {"sharpe_2016_21": round(sharpe(tramo(c["guía"], DISENO)), 2), "sharpe_2022_24": round(sharpe(tramo(c["guía"], JUICIO)), 2),
+            "pb_dia_2022_24": round(1e4 * tramo(c["guía"], JUICIO).mean(), 2), "operaciones": len(g),
+            "acierto_%": round(100 * float((g.neto > 0).mean()), 1), "pb_por_operacion": round(1e4 * float(g.neto.mean()), 1)}
+
+
 def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ruta = Path(carpeta)
@@ -271,6 +279,7 @@ def main(carpeta: str) -> None:
     RESULTADOS.write_text("\n".join(L) + "\n", encoding="utf-8")
     RESUMEN.write_text(json.dumps({"elegida": elegida, "beta": bt, "neto": neto, "alfa": alfa, "pasa_h1": bool(pasa1),
                                    "h2": h2 | {"pasa": bool(pasa2)}, "h3": h3 | {"pasa": bool(pasa3)},
+                                   "candidatos": {k: ficha(carteras[k], ops[k]) for k in carteras},
                                    "propias_stop": d2, "propias_tamano": d3, "eventos": resumen_ev},
                                   ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     print("\n".join(L), flush=True)

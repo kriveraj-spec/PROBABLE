@@ -940,6 +940,30 @@
     "granos"
    ],
    "referencia": "L-FD1"
+  },
+  {
+   "id": "LAB-85",
+   "que": "seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull Suite) en velas de 15 minutos (16 activos) y diarias (79), con stop obligatorio y riesgo de 0,5 % por operación, como pide una guía para hacer robots de MetaTrader",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "El mejor de 2016–21 (Chandelier Exit diario, Sharpe +0,17) queda en +0,04 pb/día en 2022–24 (p 0,42), con Sharpe 0,09 frente a 0,57 de «siempre comprado». Los otros 11 perdían ya en 2016–21. Aciertan entre 17 y 39 % de las operaciones. El stop no mejora la misma señal (Sharpe −0,07, p 0,82) ni el tamaño por riesgo (−0,10, p 0,86); en las 24 estrategias diarias tampoco (+0,01 y −0,06).",
+   "rasgos": [
+    "TradingView",
+    "Pine",
+    "Supertrend",
+    "UT Bot",
+    "Chandelier Exit",
+    "Squeeze Momentum",
+    "WaveTrend",
+    "Hull",
+    "stop obligatorio",
+    "riesgo por operación",
+    "MetaTrader"
+   ],
+   "referencia": "L-TV1"
   }
  ]
 }

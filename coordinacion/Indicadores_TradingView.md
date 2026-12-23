@@ -24,4 +24,12 @@ Sirve para probar rápido un indicador que le guste a Rivera. No crea un robot, 
 
 ## Reglas de la guía que PROBABLE ya cumplía
 
-Solo velas cerradas, entrar en la vela siguiente y no subir la apuesta para recuperar pérdidas ya eran reglas de PROBABLE. El stop obligatorio y el riesgo de 0,5 % por operación se midieron en [LAB-85](../investigacion/LAB85.md).
+Solo velas cerradas, entrar en la vela siguiente y no subir la apuesta para recuperar pérdidas ya eran reglas de PROBABLE. El stop obligatorio y el riesgo de 0,5 % por operación se midieron en [LAB-85](../investigacion/LAB85_resultados.md) y no mejoraron las señales. El riesgo de 0,5 % sirve para limitar cuánto se pierde de una vez, no para ganar.
+
+## Lo que PROBABLE lee cada día (en sombra)
+
+`indicadores.yml` corre tras cada cierre, desde que su PR esté en `main`. Anota los avisos nuevos en 79 activos, los sigue con las reglas de la guía y los califica. No manda órdenes ni vota, y escribe solo en la rama `indicadores`.
+
+- Para una persona: `coordinacion/Indicadores.md` de esa rama, o `uv run python -m herramientas.indicadores_vivo leer SPY` con esos archivos en `salidas/`.
+- Para la mente: `salidas/indicadores_tv.json`. `lectura[activo][indicador]` trae `lado` (1, −1, 0), `desde`, `nuevo`, `stop` y `parte` de la cuenta; `historia.candidatos["supertrend · diario"]` trae el historial de LAB-85; `en_vivo[indicador]` trae el marcador desde el 24-dic-2026.
+- Regla al citarlo: el aviso va siempre con su historial. LAB-85 no pasó, así que un aviso no es motivo para entrar.
