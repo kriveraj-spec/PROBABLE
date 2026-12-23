@@ -159,6 +159,12 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
             continue
         ver = str(x.get("veredicto", ""))
         r = "pasa" if ver.startswith("PASA") else "prometedora" if ver.startswith("prometedora") else "no_pasa"
+        if x.get("tipo") == "amplio":
+            s.hechos.append(Hecho(x["id"], "experimento",
+                                  f"Metaanálisis propio: {x.get('descripcion', '')}. 2022–24: {v.get('sentido', '?')} en el "
+                                  f"{100 * v.get('activos_a_favor', 0):.0f} % de los activos, p {v.get('p_direccion', 1):.4f}",
+                                  "salidas/experimentos_mente.jsonl", resultado=r, fecha=x.get("preregistrado", "")))
+            continue
         s.hechos.append(Hecho(x["id"], "experimento",
                               f"Experimento propio: {x.get('descripcion', '')}. 2022–24: acierta "
                               f"{100 * v.get('acierto', 0):.0f} % vs {100 * v.get('acierto_base', 0):.0f} % en días "
@@ -329,6 +335,47 @@ def marcador_acierto(s: Saber) -> dict:
     return {"liga_claude_%": liga.get("acierto_%"), "liga_apuestas": liga.get("apuestas"),
             "siempre_sube_%": deriva.get("acierto_%"), "experimentos": len(exp), "pasan_diseno": len(ver),
             "pasan": len(pasa), "prometedoras": len(prom), "mejor": mejor}
+
+
+def contar_experimentos(s: Saber) -> list[str]:
+    """Qué probó, por qué, qué casi funciona y qué aprendió, contado desde sus propios registros."""
+    exp = [x for x in s.experimentos if x.get("diseno")]
+    if not exp:
+        return ["Todavía no he corrido experimentos propios (corren cada noche a las 09:03 UTC en la nube)."]
+    m = marcador_acierto(s)
+    ultima = max(str(x.get("preregistrado", "")) for x in exp)[:10]
+    anoche = [x for x in exp if str(x.get("preregistrado", "")).startswith(ultima)]
+    out = [(f"Llevo {m['experimentos']} experimentos propios; la última tanda ({ultima}) fueron {len(anoche)}. "
+           f"{m['pasan_diseno']} pasaron el diseño 2016–21, {m['pasan']} la verificación estricta 2022–24 y "
+           f"{m['prometedoras']} quedaron prometedoras.")]
+    por_evento: dict[str, list[int]] = {}
+    for x in exp:
+        ev = (x.get("espec") or {}).get("evento", "?")
+        par = por_evento.setdefault(ev, [0, 0])
+        par[0] += 1
+        par[1] += bool(x.get("verificacion"))
+    rank = sorted(por_evento.items(), key=lambda kv: -(1 + kv[1][1]) / (2 + kv[1][0]))
+    out.append("Lo que aprendí por evento (pasan el diseño / probados): "
+               + "; ".join(f"{k} {v[1]}/{v[0]}" for k, v in rank[:6]) + ".")
+    casi = sorted((x for x in exp if not x.get("verificacion") and x["diseno"].get("p", 1) < 0.05
+                   and x["diseno"].get("media_pb", 0) > 0), key=lambda x: x["diseno"]["p"])[:3]
+    if casi:
+        out.append("Pistas que sigo (casi pasan): " + "; ".join(f"{x['descripcion']} (p {x['diseno']['p']:.3f})"
+                                                             for x in casi) + ".")
+    amplios = [x for x in exp if x.get("tipo") == "amplio" and x["diseno"].get("p", 1) < 0.05]
+    if amplios:
+        out.append("Eventos que mueven a muchos activos a la vez: " + "; ".join(
+            f"{x['descripcion']} ({x['diseno'].get('sentido')}, p {x['diseno']['p']:.3f})" for x in amplios[:3]) + ".")
+    if m["mejor"]:
+        out.append(f"Lo mejor que encontré: {m['mejor']['descripcion']}.")
+    else:
+        out.append("Nada ha pasado las dos pruebas todavía: sería engañarme llamar hallazgo a algo que solo brilla en "
+                   "2016–21.")
+    elegidos = [x for x in anoche if x.get("porque")][:2]
+    if elegidos:
+        out.append("Por qué elegí lo de anoche, por ejemplo: " + " | ".join(
+            f"{x['descripcion']}: {x['porque']}" for x in elegidos))
+    return out
 
 
 def objetivo_acierto(s: Saber) -> list[Pensamiento]:
@@ -515,6 +562,14 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
             continue
         v = x["verificacion"]
         fuerte = ver.startswith("PASA")
+        if x.get("tipo") == "amplio":
+            out.append(Propuesta(
+                f"Vigilar en sombra el evento amplio: {x['descripcion']}",
+                (f"Mi metaanálisis ({x['id']}) ve que en 2022–24 el {100 * v.get('activos_a_favor', 0):.0f} % de los "
+                 f"activos va hacia «{v.get('sentido', '?')}» ese día (p {v.get('p_direccion', 1):.4f}). Primero hay que "
+                 "ver qué activo y qué jugada lo aprovechan neto de costos."),
+                "Claude", 0.7 if fuerte else 0.4, [x["id"]], "experimento"))
+            continue
         out.append(Propuesta(
             f"Vigilar en sombra: {x['descripcion']}",
             (f"Lo encontré yo sola ({x['id']}, pre-registrado {x.get('preregistrado', '?')[:10]}): en 2022–24 acierta "
@@ -644,6 +699,8 @@ def buscar(s: Saber, pregunta: str, k: int = 6) -> list[tuple[float, Hecho]]:
 
 INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
+    ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
+                     r"que encontraste|metaanalisis")),
     ("quien", r"quien eres|que eres|conciencia|te conoces|presentate|eres una persona|piensas por ti"),
     ("propuestas", r"propon|que sigue|que har[ií]as|que probar|siguiente paso|ideas?\b|mejorar"),
     ("hoy", r"\bhoy\b|ahora|que hago|que hacer|manana|esta semana|proxim"),
@@ -689,6 +746,10 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += [f"Ojo: {t.texto}" for t in pens if t.tipo == "alerta"]
         evidencia += [b for _, _, b in ev]
         confianza = "media: el detalle de cada orden está en coordinacion/Probable_real.md"
+    elif tipo == "experimentos":
+        lineas += contar_experimentos(s)
+        evidencia.append("salidas/experimentos_mente.jsonl")
+        confianza = "alta: son mis propios registros pre-registrados"
     elif tipo == "errores":
         causas = s.errores.get("causas", {})
         lineas.append("Por qué fallo, contado desde mi memoria de errores:")

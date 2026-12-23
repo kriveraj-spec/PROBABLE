@@ -20,6 +20,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Tercera fuente fuera del precio: picos de visitas a Wikipedia por empresa del S&P 500 (LAB-83).** Opción `lab83`. **Resultado: no pasa** (3.518 picos; 2022–24 acierto 51,6 % pero −1,01 % por evento, p 0,87) (L76). La primera corrida se anuló antes del veredicto porque Wikimedia bloqueó la descarga (429).
 - **Siguiente:** revisar la primera entrada del rebalanceo (23-dic) y la primera corrida de `graficos_diario`.
 
+## 23 de diciembre de 2026 · Claude · Órdenes que chocaban en la cuenta paper
+
+- **Qué pasó:** en la primera entrada del rebalanceo de fin de mes Alpaca rechazó 3 de 10 órdenes. La cuenta es una sola para todos los libros: no acepta una compra con una venta viva del mismo símbolo ni vender en corto por encima de lo que haya en largo. QQQ−TLT no entró y EFA−TLT quedó solo con EFA (15 acciones). SPY−TLT, IWM−TLT y SPY−IEF se enviaron completos.
+- **Arreglo (PR para revisión, sin fusionar):** `herramientas/orden_neta.py` parte la orden al cruzar de largo a corto; `paper_rebalanceo` suma las patas y manda una orden por símbolo, TLT al final; `paper_subastas` usa lo mismo para su corto. Un cierre rechazado se reintenta en vez de cortar la corrida, y el precio de salida se completa aunque llegue tarde.
+- **Regla fijada antes de ver resultados:** un par incompleto no cuenta en el marcador, gane o pierda, y su pata suelta se cierra en la corrida siguiente. Al fusionar, eso vende los 15 EFA.
+- **Probado:** una cuenta de mentira con las reglas de Alpaca y las posiciones del 23-dic; ahí entran los cinco pares y al cerrar quedan intactas las posiciones de los otros libros. Falta verlo contra Alpaca.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
@@ -45,6 +52,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **21-dic, investigador autónomo (Rivera: «que navegue solo por todo lado», sin nada ilegal):** `probable/investigador.py` + `.github/workflows/investigador.yml` (06:41 UTC, ~1 min, sin claves). Curiosidad C = novedad + ganancia de información (incertidumbre Beta de «este tema da hallazgos útiles») + 1,5·relevancia − costo; temas sacados de su memoria (mecanismos de LAB-44/50/74, flujos obligados no probados, causas de fallo). Lee la API pública de arXiv con pausa de 3 s, traduce los mecanismos con un glosario y los cruza con `ya_probado`. Estado y hallazgos en la rama `investigador`; la corrida de paper.yml los trae para que la mente los lea y proponga «Leer a fondo: …».
 
 - **22-dic, experimentador autónomo (Rivera: «que haga sus propias cosas y persiga subir la probabilidad»):** neurona 11, `probable/experimentador.py` + `.github/workflows/experimentador.yml` (09:03 UTC). Cubre el motor que pedía MENTE-01; a Codex ahora se le pide auditarlo (MENTE-02, abajo). La mente elige ~200 experimentos por noche, los pre-registra con un commit en la rama `experimentador` antes de ver precios, los prueba a ciegas (diseño 2016–21 contra placebo de días cualquiera; verificación 2022–24 una vez, LORD++ 5 %; 2025+ sellado) y aprende qué familias rinden. Desde el 22-dic por la noche también prueba cada idea en contexto (tendencia o volatilidad del activo, medidas sin mirar el futuro) y dedica un cuarto de cada tanda a explorar alrededor de lo que casi pasó (cambia una sola cosa: día de entrada, días o filtro). `Mente.md` tiene ahora la sección «Mi objetivo: subir el acierto» y propone «Vigilar en sombra» lo que pase. Nada se adopta sin Claude o Rivera.
+
+- **22-dic, noche · más cerebro para el experimentador:** eventos de IPC y empleo (fechas BLS de `probable/calendario.py`) en la gramática, y **metaanálisis por evento**: para cada evento × desfase × días mira si mueve a la mayoría de los 79 activos a la vez (placebo con todos los activos juntos, así la correlación queda dentro); lo que pasa en 2016–21 gasta una prueba LORD++ en 2022–24, y los eventos «amplios» suben en la curiosidad de la mente.
 
 ### Encargo para Codex (MENTE-02, reemplaza a MENTE-01): auditar el experimentador de la mente
 

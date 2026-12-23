@@ -60,6 +60,8 @@ EVENTOS = {
     "subasta_larga": "subasta del Tesoro a 10, 20 o 30 años",
     "reembolso": "anuncio del reembolso trimestral del Tesoro",
     "russell": "reconstitución anual del Russell",
+    "ipc": "publicación del IPC (inflación, 8:30 NY)",
+    "empleo": "informe de empleo (8:30 NY)",
     "vispera_feriado": "sesión antes de un feriado bursátil",
     "post_feriado": "sesión después de un feriado bursátil",
 }
@@ -118,10 +120,12 @@ def calendarios(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[date]]:
         viernes3.append(v.date() if hasattr(v, "date") else v)
     out["opex"] = _en_sesion(viernes3, ses, hacia_atras=True)
     try:
-        from probable.calendario import FOMC
+        from probable.calendario import EMPLEO, FOMC, IPC
         out["fomc"] = _en_sesion(sorted(FOMC), ses)
-    except Exception:  # noqa: BLE001 - sin calendario de la Fed, el evento queda vacío
-        out["fomc"] = []
+        out["ipc"] = _en_sesion(sorted(IPC), ses)
+        out["empleo"] = _en_sesion(sorted(EMPLEO), ses)
+    except Exception:  # noqa: BLE001 - sin calendarios oficiales, esos eventos quedan vacíos
+        out["fomc"], out["ipc"], out["empleo"] = [], [], []
     try:
         d = json.loads((raiz / "calibraciones" / "subastas_tesoro.json").read_text(encoding="utf-8"))
         out["subasta_larga"] = _en_sesion(sorted(date.fromisoformat(x) for x in d["fechas"]), ses)
@@ -260,15 +264,22 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Seri
     return g[np.isfinite(g.to_numpy())]
 
 
-def _tramo(g: pd.Series, r: tuple[date, date]) -> pd.Series:
-    return g[(g.index >= r[0]) & (g.index < r[1])]
+def _tramo(g: pd.Series, r: tuple[date, date], m: Mercado | None = None, e: Espec | None = None) -> pd.Series:
+    """Eventos del tramo. Con `m` y `e` exige además que la SALIDA caiga dentro del tramo: así ningún precio de
+    2022–24 entra al diseño (ni de 2025+ a la verificación)."""
+    ok = (g.index >= r[0]) & (g.index < r[1])
+    if m is not None and e is not None and len(g):
+        i = pd.Index(m.ses).get_indexer(list(g.index)) + e.desfase - 1 + e.dias
+        salida = np.array([m.ses[k] if 0 <= k < len(m.ses) else date.max for k in i])
+        ok &= salida < r[1]
+    return g[ok]
 
 
 def placebo(m: Mercado, e: Espec, g: pd.Series, rango: tuple[date, date], rng: np.random.Generator,
             sorteos: int = SORTEOS_PLACEBO) -> dict:
     """La misma regla en días cualquiera del tramo: acierto de base y p de que la media del evento salga por azar."""
     todos = [d for d in m.ses if rango[0] <= d < rango[1]]
-    base = _tramo(ganancias(m, e, anclas=todos), rango).to_numpy()
+    base = _tramo(ganancias(m, e, anclas=todos), rango, m, e).to_numpy()
     n = len(g)
     if n == 0 or len(base) < 2 * n:
         return {"acierto_base": float("nan"), "p": 1.0}
@@ -279,7 +290,7 @@ def placebo(m: Mercado, e: Espec, g: pd.Series, rango: tuple[date, date], rng: n
 
 def medir(m: Mercado, e: Espec, rango: tuple[date, date], rng: np.random.Generator,
           sorteos: int = SORTEOS_PLACEBO) -> dict:
-    g = _tramo(ganancias(m, e), rango)
+    g = _tramo(ganancias(m, e), rango, m, e)
     if len(g) == 0:
         return {"n": 0}
     pl = placebo(m, e, g, rango, rng, sorteos)
@@ -386,7 +397,8 @@ def elegir(candidatos: list[Espec], estado: dict, k: int, rng: np.random.Generat
     for c in pool:
         th = (_beta(estado, "evento:" + c.evento, rng) + _beta(estado, "modo:" + c.modo, rng)
               + _beta(estado, "activo:" + c.activo, rng) + _beta(estado, "filtro:" + c.filtro, rng)) / 4
-        rel = 0.15 * (c.activo in NUCLEO) + 0.10 * (c.evento in CERCA_DE_LO_QUE_PASO)
+        rel = (0.15 * (c.activo in NUCLEO) + 0.10 * (c.evento in CERCA_DE_LO_QUE_PASO)
+               + 0.10 * (c.evento in estado.get("eventos_amplios", ())))
         nov = -0.03 * min(vecinos.get((c.evento, c.activo), 0), 10)
         puntaje.append(th + rel + nov)
     orden = np.argsort(puntaje)[::-1]
@@ -485,6 +497,113 @@ def noche(m: Mercado, estado: dict, presupuesto: int, ahora: datetime, semilla: 
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# Metaanálisis por evento: ¿mueve el evento a MUCHOS activos a la vez, aunque sea poco a cada uno?
+# ---------------------------------------------------------------------------------------------------------------
+
+SORTEOS_META = 500
+P_META = 0.01
+
+
+def _desc_amplio(evento: str, desfase: int, dias: int) -> str:
+    cuando = ("el mismo día" if desfase == 0 else
+              f"{abs(desfase)} sesión(es) {'antes' if desfase < 0 else 'después'}")
+    return f"Todos los activos a la vez, {cuando} del evento ({EVENTOS[evento]}), mantener {dias} sesión(es)"
+
+
+def amplitud(m: Mercado, entradas: np.ndarray, dias: int, rango: tuple[date, date], rng: np.random.Generator,
+             sorteos: int = SORTEOS_META) -> dict:
+    """Estadístico de amplitud: media entre activos de z = (media en el evento − media en días cualquiera) / error.
+    Su p sale de sortear conjuntos de días cualquiera del mismo tamaño, con TODOS los activos a la vez, así la
+    correlación entre activos queda dentro del placebo."""
+    p = m.cierres.to_numpy(dtype=float)
+    n_ses = len(m.ses)
+    k_ok = np.array([rango[0] <= d < rango[1] for d in m.ses])
+    k_ok[max(n_ses - dias, 0):] = False
+    salida_ok = np.zeros(n_ses, dtype=bool)  # la salida (k + dias) también dentro del tramo
+    salida_ok[:max(n_ses - dias, 0)] = np.array([d < rango[1] for d in m.ses[dias:]])
+    k_ok &= salida_ok
+    k_ok[:5] = False
+    base_idx = np.flatnonzero(k_ok)
+    entradas = entradas[np.isin(entradas, base_idx)]
+    n = len(entradas)
+    if n < 6 or len(base_idx) < 4 * n:
+        return {"n": int(n)}
+    r = p[base_idx + dias] / p[base_idx] - 1  # días cualquiera × activos
+    mu, sd = np.nanmean(r, 0), np.nanstd(r, 0)
+    pos = {k: j for j, k in enumerate(base_idx)}
+
+    def estad(filas: np.ndarray) -> np.ndarray:
+        x = r[filas]  # (…, n, activos)
+        z = (np.nanmean(x, -2) - mu) / (sd / np.sqrt(n))
+        return np.nanmean(z, -1)
+
+    obs = float(estad(np.array([pos[k] for k in entradas])))
+    nul = estad(rng.integers(0, len(base_idx), (sorteos, n)))
+    p_val = (1 + np.sum(np.abs(nul) >= abs(obs))) / (sorteos + 1)
+    p_dir = (1 + np.sum(nul * np.sign(obs) >= abs(obs))) / (sorteos + 1)
+    with np.errstate(all="ignore"):
+        ev_mu = np.nanmean(r[[pos[k] for k in entradas]], 0)
+    validos = np.isfinite(ev_mu) & np.isfinite(mu)  # activos sin datos no cuentan ni a favor ni en contra
+    if not validos.any():
+        return {"n": int(n)}
+    a_favor = (ev_mu[validos] > mu[validos]) if obs > 0 else (ev_mu[validos] < mu[validos])
+    return {"n": int(n), "z_medio": round(obs, 3), "p": round(float(p_val), 4), "p_direccion": round(float(p_dir), 4),
+            "activos_a_favor": round(float(a_favor.mean()), 3), "activos": int(validos.sum()),
+            "sentido": "sube" if obs > 0 else "baja"}
+
+
+def metaanalisis(m: Mercado, estado: dict, ahora: datetime, semilla: int) -> list[dict]:
+    """Recorre la grilla evento × desfase × días que aún no revisó (protocolo fijo en este archivo, así que la grilla
+    entera queda pre-registrada por el código). Lo que pasa el diseño gasta una prueba LORD++ en 2022–24."""
+    rng = np.random.default_rng(semilla + 2)
+    hechas = set(estado.setdefault("meta_hecho", []))
+    lord = estado["lord"]
+    pos = pd.Index(m.ses)
+    out = []
+    for ev, anclas in m.eventos.items():
+        i = pos.get_indexer(anclas)
+        i = i[i >= 0]
+        for o in DESFASES:
+            for h in DIAS:
+                clave = f"{ev}|{o}|{h}"
+                if clave in hechas:
+                    continue
+                ent = i + o - 1
+                d = amplitud(m, ent, h, DISENO, rng)
+                reg = {"id": "M-" + hashlib.sha1(clave.encode()).hexdigest()[:10], "tipo": "amplio",
+                       "preregistrado": ahora.isoformat(timespec="seconds"), "version": VERSION,
+                       "espec": {"evento": ev, "desfase": o, "dias": h}, "descripcion": _desc_amplio(ev, o, h),
+                       "porque": "metaanálisis de la grilla completa", "diseno": d, "verificacion": None}
+                if d.get("n", 0) >= N_MIN and d["p"] < P_META and d["activos_a_favor"] >= 0.6:
+                    lord["pruebas"] += 1
+                    t = lord["pruebas"]
+                    a = nivel_lord(t, lord["rechazos"])
+                    v = amplitud(m, ent, h, VERIFICACION, rng, SORTEOS_VERIFICACION // 10)
+                    gana = v.get("n", 0) >= 6 and v.get("sentido") == d["sentido"] and v["p_direccion"] <= a
+                    if gana:
+                        lord["rechazos"].append(t)
+                    reg["verificacion"] = {**v, "nivel_lord": a, "prueba": t,
+                                           "acierto": v.get("activos_a_favor", 0), "acierto_base": 0.5,
+                                           "media_pb": 0.0}
+                    reg["veredicto"] = ("PASA (candidata, sin adoptar)" if gana else
+                                        "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"
+                                        if v.get("sentido") == d["sentido"] and v.get("p_direccion", 1) < P_PROMETEDORA
+                                        else "pasó el diseño, no la verificación")
+                    reg["motivo"] = f"mueve al {100 * d['activos_a_favor']:.0f} % de los activos hacia {d['sentido']}"
+                else:
+                    reg["veredicto"] = "descartada en el diseño"
+                    reg["motivo"] = "no mueve a la mayoría de activos más que un día cualquiera"
+                if d.get("n", 0) >= N_MIN and d.get("p", 1) < 0.05:
+                    amplios = set(estado.get("eventos_amplios", []))
+                    amplios.add(ev)
+                    estado["eventos_amplios"] = sorted(amplios)
+                hechas.add(clave)
+                out.append(reg)
+    estado["meta_hecho"] = sorted(hechas)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # Lo que la mente sabe de sus propios experimentos
 # ---------------------------------------------------------------------------------------------------------------
 
@@ -527,6 +646,8 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
                  f"(2022–24).")
     t += ["", "## Esta noche", "", "| id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |",
           "|---|---|---|---|---|"]
+    amplios = [x for x in nuevos if x.get("tipo") == "amplio"]
+    nuevos = [x for x in nuevos if x.get("tipo") != "amplio"]
     for x in nuevos:
         d, v = x.get("diseno") or {}, x.get("verificacion")
         ds = (f"{100 * d['acierto']:.0f} vs {100 * d['acierto_base']:.0f} %, {d['media_pb']:+.1f}, {d['p']:.3f}"
@@ -534,6 +655,15 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
         vs = (f"{100 * v['acierto']:.0f} vs {100 * v['acierto_base']:.0f} %, {v['media_pb']:+.1f} pb, p {v['p']:.3f} "
               f"(nivel {v['nivel_lord']:.4f})" if v else "—")
         t.append(f"| {x['id']} | {x['descripcion']} | {ds} | {vs} | {x['veredicto']} |")
+    if amplios:
+        t += ["", f"## Metaanálisis por evento ({len(amplios)} combinaciones nuevas, todos los activos a la vez)", "",
+              "| evento | z medio | activos a favor | p (2016–21) | 2022–24 | veredicto |", "|---|---:|---:|---:|---|---|"]
+        for x in sorted(amplios, key=lambda r: r["diseno"].get("p", 1))[:15]:
+            d, v = x["diseno"], x.get("verificacion")
+            vs = (f"{v.get('sentido', '?')}, {100 * v.get('activos_a_favor', 0):.0f} % a favor, p {v.get('p_direccion', 1):.4f}"
+                  if v else "—")
+            t.append(f"| {x['descripcion']} | {d.get('z_medio', float('nan')):+.2f} | "
+                     f"{100 * d.get('activos_a_favor', 0):.0f} % | {d.get('p', 1):.3f} | {vs} | {x['veredicto']} |")
     fam = sorted(estado["familias"].items(), key=lambda kv: -(1 + kv[1]["pasa"]) / (2 + kv[1]["pasa"] + kv[1]["falla"]))
     t += ["", "## Qué familias le están dando más (pasan el diseño / probadas)", ""]
     t += [f"- {k}: {f['pasa']}/{f['pasa'] + f['falla']}" for k, f in fam[:12]]
