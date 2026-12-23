@@ -1,0 +1,64 @@
+# Footprint: quién compra y quién vende con apuro en cada precio (pedido de Rivera, 23-dic-2026).
+# Solo LEE operaciones: no manda órdenes, no toca la cuenta paper ni `estado-paper`; escribe en la rama `footprint`.
+# Lo despierta cada corrida de «Cuenta paper» y, de respaldo, el reloj de GitHub (la cripto no cierra).
+# Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Footprint en vivo
+
+on:
+  workflow_run:
+    workflows: ["Cuenta paper"]
+    types: [requested]
+  schedule:
+    - cron: "24 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [claude/footprint]
+    paths: [.github/workflows/footprint_vivo.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: footprint-vivo
+  cancel-in-progress: false
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: footprint
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Lo que ya vio (rama footprint)
+        run: |
+          E="$RUNNER_TEMP/fp"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/salidas" && cd "$E"
+          if [ -d salidas ]; then cp -r salidas/. "$GITHUB_WORKSPACE/salidas/"; fi
+      - name: Mirar
+        run: uv run --locked --no-sync python -m herramientas.footprint mirar
+      - name: Publicar
+        run: |
+          E="$RUNNER_TEMP/fp"; mkdir -p "$E/salidas" "$E/coordinacion"
+          cp -r salidas/footprint salidas/footprint_resumen.json salidas/footprint_notas.json "$E/salidas/"
+          cp coordinacion/Footprint.md "$E/coordinacion/"
+          cd "$E" && git add -A
+          git -c user.name=probable-footprint -c user.email=probable-footprint@users.noreply.github.com commit -q -m "Mirada $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"
