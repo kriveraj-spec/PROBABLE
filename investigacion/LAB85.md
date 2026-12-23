@@ -56,3 +56,5 @@ La revisión de Codex en el PR 247 encontró un error en el tamaño: la distanci
 
 - **Vale el primer veredicto** (corrida 51412417705, NO PASA): H1 +0,04 pb/día, p 0,4175; H2 Sharpe −0,07, p 0,82; H3 Sharpe −0,10, p 0,86. H2 no usa el tamaño, así que no debería cambiar.
 - La repetición es descriptiva porque 2022–24 ya se vio. Si alguna cifra pasara el umbral ahora, no se contaría como un pase: haría falta un estudio nuevo con datos no vistos.
+
+Resultado de la repetición (corrida 51422287099, sobre `f6e39a7`): se elige la misma señal y nada cambia de lado. H1 +0,03 pb/día (p 0,416) y +0,14 sobre «siempre comprado» (p 0,244); H2 idéntica; H3 Sharpe −0,11 (p 0,898). En las 24 estrategias diarias de PROBABLE el tamaño por riesgo resta 0,17 de Sharpe y no 0,06. Las tablas de [resultados](LAB85_resultados.md) y `calibraciones/examen/` son de esta corrida corregida.

@@ -6,7 +6,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera:** integrar lo que sirva de la guía «De TradingView a MetaTrader» y probarlo con todo lo de PROBABLE.
 - **Hecho:** fórmulas de Pine (`probable/pine.py`), seis indicadores populares (`probable/indicadores_tv.py`), las reglas de la guía (`probable/reglas_tv.py`), un comparador señal por señal (`herramientas/comparar_tv.py`) y [cómo traer otro indicador](Indicadores_TradingView.md).
-- **Resultado:** [**no pasa**](../investigacion/LAB85_resultados.md). El mejor de 12, elegido con 2016–21, queda en +0,04 pb/día en 2022–24 (p 0,42). El stop y el riesgo de 0,5 % no mejoran la misma señal.
+- **Resultado:** [**no pasa**](../investigacion/LAB85_resultados.md). El mejor de 12, elegido con 2016–21, queda en +0,03 pb/día en 2022–24 (p 0,42), con el tamaño ya corregido tras la revisión de Codex. El stop y el riesgo de 0,5 % no mejoran la misma señal.
 - **Con lo que ya funciona:** un stop de 10 sesiones le quita ganancia a las señales de fin de mes, subastas y víspera de la Fed en los dos tramos. Es retrospectivo y descriptivo; la recomendación es no añadirlo. No cambia órdenes ni lo que corre en vivo.
 - **Dentro de PROBABLE, en sombra:** `herramientas/indicadores_vivo.py` anota y califica cada cierre lo que dicen los seis en 79 activos, y deja `salidas/indicadores_tv.json` para la mente (rama `indicadores`). Empieza cuando Rivera fusione el PR.
 - **Falta:** comparar las fórmulas con avisos exportados de un TradingView real. Hasta ahora se comprobaron con cálculos a mano y una segunda versión del Supertrend.
