@@ -536,3 +536,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa tendencia y extremos de 7 temporalidades repetidos mientras la operación está abierta, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM3.md`.
+
+### LAB-CM4: Comprar intradía los 2 activos más fuertes del día frente a SPY, elegida en 2022–2024 y juzgada en 2016–2021
+
+Usa fuerza relativa intradía de 14 activos frente a SPY en velas de 5 minutos, 2016-2021, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM4.md`.

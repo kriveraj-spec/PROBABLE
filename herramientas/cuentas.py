@@ -450,9 +450,9 @@ def informe(r: dict) -> str:
 
 
 # ---------------------------------------------------------------- historia 2022–2024
-def simular(m: cu.Mercado, dias: list[int]) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def simular(m: cu.Mercado, dias: list[int], cs: dict[str, dict] | None = None) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Las fundadoras sobre el pasado: deciden al cierre de cada vela y ejecutan en la apertura de la siguiente."""
-    cs = cu.fundar("historia")
+    cs = cs or cu.fundar("historia")
     memoria: dict = {}
     valores, ops = [], []
     for d in dias:
@@ -482,23 +482,28 @@ def _p(x: np.ndarray, rng: np.random.Generator, bloque: int = 5, n: int = 5000) 
     return float(((b - x.mean()) >= x.mean()).mean()), float(np.quantile(b, 0.05)), float(np.quantile(b, 0.95))
 
 
+def bajar_velas(ruta: Path, desde: date, hasta: date) -> pd.DataFrame:
+    """Velas SIP de 5 min, año por año y al ritmo lento para no estorbar a la cuenta paper."""
+    if not ruta.exists():
+        partes = []
+        for y in range(desde.year, hasta.year + 1):
+            partes.append(barras(max(datetime(y, 1, 1), datetime(desde.year, desde.month, desde.day)), min(datetime(y, 12, 31, 23), datetime(hasta.year, hasta.month, hasta.day, 23)), "sip", 1.0))
+            print(f"velas {y}: {len(partes[-1]):,}", flush=True)
+        pd.concat(partes, ignore_index=True).to_parquet(ruta, index=False)
+    return pd.read_parquet(ruta)
+
+
 def historia(carpeta: Path) -> None:
     load_dotenv(RAIZ / ".env")
     carpeta.mkdir(parents=True, exist_ok=True)
     s = sesiones(INICIO - timedelta(days=25), FIN)
     rv, rn = carpeta / "cuentas_5m.parquet", carpeta / "cuentas_noticias.json"
-    if not rv.exists():
-        partes = []
-        for y in (2021, 2022, 2023, 2024):  # al ritmo lento para no estorbar a la cuenta paper
-            a, b = max(datetime(y, 1, 1), datetime(2021, 12, 1)), datetime(y, 12, 31, 23)
-            partes.append(barras(a, b, "sip", 1.0))
-            print(f"velas {y}: {len(partes[-1]):,}", flush=True)
-        pd.concat(partes, ignore_index=True).to_parquet(rv, index=False)
+    velas = bajar_velas(rv, date(2021, 12, 1), FIN)
     if not rn.exists():
         rn.write_text(json.dumps(titulares(datetime(2024, 1, 1), datetime(2024, 12, 31, 23), 1.0)), encoding="utf-8")
     ns = json.loads(rn.read_text(encoding="utf-8"))
     print(f"titulares 2024: {len(ns):,}", flush=True)
-    m = cu.mercado(pd.read_parquet(rv), s, ns, diarias(datetime(2019, 12, 1), datetime(2024, 12, 31, 23)))
+    m = cu.mercado(velas, s, ns, diarias(datetime(2019, 12, 1), datetime(2024, 12, 31, 23)))
     dias = [d for d in range(len(s)) if s.index[d].date() >= INICIO]
     v, ops, memoria = simular(m, dias)
     MEMORIA.write_text(json.dumps(memoria, ensure_ascii=False, indent=1), encoding="utf-8")

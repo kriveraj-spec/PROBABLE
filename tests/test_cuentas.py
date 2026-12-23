@@ -324,3 +324,19 @@ def test_en_vivo_lee_todos_los_titulares(monkeypatch):
     monkeypatch.setattr(h, "_pedir", lambda ruta, q, pausa=0.0: pedidos.append(q) or {"news": crudos, "next_page_token": None})
     ns = h.titulares(h.datetime(2024, 1, 2, 14), h.datetime(2024, 1, 2, 16), todos=True)
     assert [n["simbolos"] for n in ns] == [["TSLA"], [], ["NVDA"]] and "symbols" not in pedidos[0]
+
+
+def test_labcm4_solo_compra_y_mide_contra_la_canasta(datos):
+    from herramientas import labcm4
+    m = cu.mercado(*datos)
+    dias = list(range(cu.PREVIAS, DIAS))
+    d = labcm4.medir(m, dias)
+    _, ops, _ = h.simular(m, dias, labcm4.cuentas())
+    o = ops.loc[ops.cuenta == "fuerza-alza"]
+    assert len(o) and (o.dir == 1).all() and d.ops.sum() == len(o)
+    q = o.iloc[0]  # la canasta a mano, para la primera operación
+    i, j = (int(np.flatnonzero([c.isoformat() == z for c in m.cierres])[0]) + 1 for z in (q.entro, q.hora))
+    primera = o.loc[o.entro.str[:10] == q.entro[:10]]
+    if len(primera) == 1:
+        assert d.elegir.iloc[0] == pytest.approx((q.bruto_pb - 1e4 * np.mean(m.x["o"][j] / m.x["o"][i] - 1)) / cu.PUESTOS, abs=0.01)
+    assert "Veredicto" in labcm4.tabla(d)

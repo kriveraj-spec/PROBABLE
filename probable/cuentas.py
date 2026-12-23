@@ -433,7 +433,7 @@ def decidir(c: dict, m: Mercado, t: int, memoria: dict) -> list[dict]:
             votos = [(c["estilo"], REGLAS[c["estilo"]](m, t, a, None, c))]
         for estilo, (d, porque, fuerza) in votos:
             q = c["pausa"].get(f"{nombre}{d}")
-            if d and not (q and q[2] == m.fecha(t) and k < q[1]) and not (
+            if d and c.get("solo", d) == d and not (q and q[2] == m.fecha(t) and k < q[1]) and not (
                     c.get("filtro") and not temporalidades.revisar(m.tf, t, a, d)["aprueba"]):
                 candidatas.append((fuerza, a, d, porque, estilo))
     if c["estilo"] != "cerebro":
