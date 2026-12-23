@@ -55,7 +55,7 @@ jobs:
           fi
           mkdir -p "$GITHUB_WORKSPACE/salidas/cuentas" && cd "$E"
           if [ -d salidas/cuentas ]; then cp -r salidas/cuentas/. "$GITHUB_WORKSPACE/salidas/cuentas/"; fi
-      - name: ¿Llegan los titulares?
+      - name: ¿Llegan los titulares? (queda en salidas/cuentas/prueba_noticias.txt)
         run: uv run --locked --no-sync python -m herramientas.cuentas noticias || echo "::warning::noticias no respondió"
       - name: Operar en simulación hasta el cierre
         run: |

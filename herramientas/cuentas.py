@@ -108,13 +108,20 @@ def titulares(inicio: datetime, fin: datetime, pausa: float = 0.0) -> list[dict]
 def probar_noticias() -> None:
     """Cuántos titulares devuelve Alpaca según cómo se le pida (para saber hasta dónde llega su historia gratuita)."""
     ahora = datetime.now(UTC)
-    casos = {"última hora": (ahora - timedelta(hours=1), ahora), "últimas 24 h": (ahora - timedelta(days=1), ahora),
-             "hace 30 días": (ahora - timedelta(days=31), ahora - timedelta(days=30)), "jun 2024": (datetime(2024, 6, 3), datetime(2024, 6, 4))}
+    casos = {"última hora": (ahora - timedelta(hours=1), ahora), "últimas 24 h": (ahora - timedelta(days=1), ahora), "jun 2024": (datetime(2024, 6, 3), datetime(2024, 6, 4))}
+    lineas = [f"Prueba de titulares, {ahora:%F %H:%M} UTC"]
     for n, (a, b) in casos.items():
         for simbolos in (",".join(cu.ACTIVOS), "NVDA", None):
             q = {"start": a.strftime("%Y-%m-%dT%H:%M:%SZ"), "end": b.strftime("%Y-%m-%dT%H:%M:%SZ"), "limit": 50, **({"symbols": simbolos} if simbolos else {})}
-            d = _pedir("/v1beta1/news", q)
-            print(f"noticias {n} [{simbolos or 'todas'}]: {len(d.get('news') or [])}, sigue={bool(d.get('next_page_token'))}, claves={sorted(d)}", flush=True)
+            try:
+                d = reintentar(lambda q=q: _pedir("/v1beta1/news", q, 1.0))
+                dice = f"{len(d.get('news') or [])} titulares, hay más: {bool(d.get('next_page_token'))}, claves {sorted(d)}"
+            except Exception as err:  # noqa: BLE001 — es un diagnóstico: anota la falla y prueba el caso siguiente
+                dice = f"falla {type(err).__name__} {getattr(getattr(err, 'response', None), 'status_code', '')}"
+            lineas.append(f"- {n} [{'los 14' if simbolos and ',' in simbolos else simbolos or 'todas'}]: {dice}")
+            print(lineas[-1], flush=True)
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    (SALIDA / "prueba_noticias.txt").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
 
 def ultimos(ahora: datetime | None = None) -> dict[str, float]:
