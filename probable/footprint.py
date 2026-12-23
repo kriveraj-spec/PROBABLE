@@ -182,16 +182,9 @@ def lecturas(h: Huella) -> pd.DataFrame:
         x, y = h.compra[fila, j], h.venta[fila, j]
         return np.nan_to_num(np.minimum(x, y) / np.where(x + y > 0, (x + y) / 2, np.nan))
     poc = np.argmax(tot, axis=1)
-    maxp = pd.Series(hi).shift().rolling(LARGA, min_periods=LARGA).max().to_numpy()
-    minp = pd.Series(lo).shift().rolling(LARGA, min_periods=LARGA).min().to_numpy()
-    with np.errstate(invalid="ignore"):
-        nuevo_max, nuevo_min = hi > maxp, lo < minp
     d = {
         "delta": delta, "volumen": vol, "n": h.n,
         "delta_rel": delta / v1,
-        "cvd": np.cumsum(delta),
-        "cvd_corta": _suma(delta, CORTA) / np.maximum(_suma(vol, CORTA), 1e-12),
-        "cvd_larga": _suma(delta, LARGA) / np.maximum(_suma(vol, LARGA), 1e-12),
         # + si el delta terminó lejos de su peor momento; − si se dio la vuelta desde el mejor (compradores atrapados).
         "vuelta": ((delta - h.delta_min) - (h.delta_max - delta)) / v1 - delta / v1,
         "absorcion": v_abajo * cierre - c_arriba * (1 - cierre),
@@ -202,7 +195,6 @@ def lecturas(h: Huella) -> pd.DataFrame:
         "apilados": (rc >= APILADOS).astype(int) - (rv >= APILADOS).astype(int),
         "zona_compra": np.where(rc >= APILADOS, h.piso[np.where(rc > 0, fc - rc + 1, 0)], np.nan),
         "zona_venta": np.where(rv >= APILADOS, h.piso[fv] + h.paso, np.nan),
-        "divergencia": np.where(nuevo_min & (delta > 0), 1, 0) - np.where(nuevo_max & (delta < 0), 1, 0),
         "poc": np.where(con, medio[poc], np.nan),
         "poc_pos": np.nan_to_num((medio[poc] - (hi + lo) / 2) / rango),
         "concentra": tot.max(1) / v1,
@@ -211,7 +203,19 @@ def lecturas(h: Huella) -> pd.DataFrame:
         "parte_grandes": h.grandes.sum(1) / v1,
         "cierre_pos": cierre, "open": o, "high": hi, "low": lo, "close": c,
     }
-    return pd.DataFrame(d, index=pd.DatetimeIndex(h.inicio, tz="UTC"))
+    return ventanas(pd.DataFrame(d, index=pd.DatetimeIndex(h.inicio, tz="UTC")))
+
+
+def ventanas(l: pd.DataFrame) -> pd.DataFrame:
+    """Lecturas que miran varias velas. Se vuelven a calcular al unir días para que la ventana no se corte."""
+    delta, vol = l.delta.to_numpy(), l.volumen.to_numpy()
+    maxp = l.high.shift().rolling(LARGA, min_periods=LARGA).max()
+    minp = l.low.shift().rolling(LARGA, min_periods=LARGA).min()
+    return l.assign(
+        cvd=np.cumsum(delta),
+        cvd_corta=_suma(delta, CORTA) / np.maximum(_suma(vol, CORTA), 1e-12),
+        cvd_larga=_suma(delta, LARGA) / np.maximum(_suma(vol, LARGA), 1e-12),
+        divergencia=((l.low < minp) & (l.delta > 0)).astype(int) - ((l.high > maxp) & (l.delta < 0)).astype(int))
 
 
 def perfil(h: Huella) -> dict:
