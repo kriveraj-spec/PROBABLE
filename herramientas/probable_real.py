@@ -65,7 +65,7 @@ def operaciones() -> pd.DataFrame:
             filas.append({"libro": "subastas", "estrategia": o["estrategia"], "clave": o["subasta"],
                           "usd": o["cantidad"] * (o["precio_entrada"] - o["precio_salida"]), "tardia": bool(o.get("tardia")),
                           "salida": o.get("salida_prevista")})
-    for o in paper_rebalanceo.leer():
+    for o in paper_rebalanceo.completas(paper_rebalanceo.leer()):  # sin pares a los que Alpaca rechazó una pata
         if o.get("precio_entrada") and o.get("precio_salida"):
             filas.append({"libro": "rebalanceo", "estrategia": o["estrategia"], "clave": o["fecha"],
                           "usd": o["lado"] * o["cantidad"] * (o["precio_salida"] - o["precio_entrada"]),

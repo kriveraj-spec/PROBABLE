@@ -10,6 +10,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Hecho:** `probable/footprint.py` (construir y leer), `herramientas/footprint.py` (`mirar`, `dibujar`, `convertir`, `contar`) y `footprint_vivo.yml`. Deja `coordinacion/Footprint.md` y `salidas/footprint_resumen.json` en la rama `footprint`, y la pieza `calibraciones/piezas/footprint.json` para el cerebro único (no vota). No manda órdenes, no toca `paper.yml` ni `estado-paper`, y no pide nada a Alpaca en los últimos 35 min de la sesión.
 - **Pendiente:** al fusionar se despierta solo. Falta medirlo en acciones: con las lecturas que se guardan en vivo, o bajando historia de SPY cuando la clave de Alpaca esté libre (unas tres horas para 150 sesiones).
 
+## 23 de diciembre de 2026 · Claude · Órdenes que chocaban en la cuenta paper
+
+- **Qué pasó:** en la primera entrada del rebalanceo de fin de mes Alpaca rechazó 3 de 10 órdenes. La cuenta es una sola para todos los libros: no acepta una compra con una venta viva del mismo símbolo ni vender en corto por encima de lo que haya en largo. QQQ−TLT no entró y EFA−TLT quedó solo con EFA (15 acciones). SPY−TLT, IWM−TLT y SPY−IEF se enviaron completos.
+- **Arreglo (PR para revisión, sin fusionar):** `herramientas/orden_neta.py` parte la orden al cruzar de largo a corto; `paper_rebalanceo` suma las patas y manda una orden por símbolo, TLT al final; `paper_subastas` usa lo mismo para su corto. Un cierre rechazado se reintenta en vez de cortar la corrida, y el precio de salida se completa aunque llegue tarde.
+- **Regla fijada antes de ver resultados:** un par incompleto no cuenta en el marcador, gane o pierda, y su pata suelta se cierra en la corrida siguiente. Al fusionar, eso vende los 15 EFA.
+- **Probado:** una cuenta de mentira con las reglas de Alpaca y las posiciones del 23-dic; ahí entran los cinco pares y al cerrar quedan intactas las posiciones de los otros libros. Falta verlo contra Alpaca.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
