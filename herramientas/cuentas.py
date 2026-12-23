@@ -104,6 +104,18 @@ def titulares(inicio: datetime, fin: datetime, pausa: float = 0.0) -> list[dict]
             return out
 
 
+def probar_noticias() -> None:
+    """Cuántos titulares devuelve Alpaca según cómo se le pida (para saber hasta dónde llega su historia gratuita)."""
+    ahora = datetime.now(UTC)
+    casos = {"última hora": (ahora - timedelta(hours=1), ahora), "últimas 24 h": (ahora - timedelta(days=1), ahora),
+             "hace 30 días": (ahora - timedelta(days=31), ahora - timedelta(days=30)), "jun 2024": (datetime(2024, 6, 3), datetime(2024, 6, 4))}
+    for n, (a, b) in casos.items():
+        for simbolos in (",".join(cu.ACTIVOS), "NVDA", None):
+            q = {"start": a.strftime("%Y-%m-%dT%H:%M:%SZ"), "end": b.strftime("%Y-%m-%dT%H:%M:%SZ"), "limit": 50, **({"symbols": simbolos} if simbolos else {})}
+            d = _pedir("/v1beta1/news", q)
+            print(f"noticias {n} [{simbolos or 'todas'}]: {len(d.get('news') or [])}, sigue={bool(d.get('next_page_token'))}, claves={sorted(d)}", flush=True)
+
+
 def ultimos(ahora: datetime | None = None) -> dict[str, float]:
     """Último precio negociado de cada activo, solo si es fresco."""
     d = reintentar(lambda: _pedir("/v2/stocks/trades/latest", {"symbols": ",".join(cu.ACTIVOS), "feed": "iex"}))
@@ -261,6 +273,7 @@ def mirar(ahora: datetime | None = None) -> bool:
     recientes = [json.loads(x) for x in (SALIDA / f"movimientos_{fecha}.jsonl").read_text(encoding="utf-8").splitlines()]
     r = resumen(e, recientes, avisos, precios.get("SPY"), cierre, cu.situacion(m, t))
     r["temporalidades"] = {a: temporalidades.ficha(m.tf, t, i) for i, a in enumerate(cu.ACTIVOS)} if m.tf else {}
+    r["titulares_ultima_hora"] = len(ns)
     ESTADO.write_text(json.dumps(e, ensure_ascii=False, default=float), encoding="utf-8")
     RESUMEN.write_text(json.dumps(r, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     INFORME.write_text(informe(r), encoding="utf-8")
@@ -539,12 +552,15 @@ def tabla_7t(v: pd.DataFrame, ops: pd.DataFrame) -> str:
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("que", choices=["esperar", "mirar", "historia"])
+    ap.add_argument("que", choices=["esperar", "mirar", "historia", "noticias"])
     ap.add_argument("carpeta", nargs="?", default="datos")
     ap.add_argument("--minutos", type=float, default=330)
     a = ap.parse_args(argv)
     if a.que == "historia":
         historia(Path(a.carpeta))
+        return 0
+    if a.que == "noticias":
+        probar_noticias()
         return 0
     if a.que == "mirar":
         return 0 if mirar() else 1
