@@ -116,3 +116,14 @@ def test_binance_en_vivo_no_pierde_ni_repite(monkeypatch):
     d = op.binance_vivo("X", ini, ini + timedelta(minutes=40))
     dentro = [x["a"] for x in todas if t0 <= x["T"] < t0 + 2_400_000]
     assert d.cantidad.astype(int).tolist() == dentro and d.t.is_monotonic_increasing
+
+
+def test_no_pide_nada_a_alpaca_mientras_la_cuenta_paper_opera_al_cierre(aislado):
+    _, pedidos = aislado
+    fin = datetime(2026, 12, 23, 20, 32, tzinfo=UTC)
+    assert set(f.mirar(fin)["miradas"]) == {"BTCUSDT", "ETHUSDT"} and not pedidos
+    f.mirar(fin - timedelta(minutes=15))
+    pedidos.clear()
+    assert "SPY" in f.mirar(fin)["miradas"] and not pedidos
+    f.mirar(fin + timedelta(minutes=46))
+    assert pedidos

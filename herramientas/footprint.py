@@ -12,7 +12,7 @@ lado es estimado. `mirar` escribe en la rama `footprint` de la nube:
 - `coordinacion/Footprint.md` y `salidas/footprint_resumen.json`: lo que ve, para leer y para la mente.
 - `salidas/footprint/AAAA-MM-DD.jsonl`: lecturas de cada vela cerrada. `salidas/footprint_notas.json`: qué pasó después
   de cada patrón.
-- `salidas/footprint/BTCUSDT.png` y `ETHUSDT.png`. Los dibujos de acciones se quedan en `datos/` por licencia."""
+- rama `footprint-dibujos`: solo el último dibujo de Bitcoin y Ether. Los de acciones se quedan en `datos/` por licencia."""
 
 from __future__ import annotations
 
@@ -36,7 +36,9 @@ from probable import footprint as fp
 CRIPTO = {"BTCUSDT": "Bitcoin", "ETHUSDT": "Ether"}
 ACCIONES = ["SPY", "QQQ", "NVDA"]
 HORAS = 8  # historia de cripto en cada mirada
+DIBUJOS = "https://raw.githubusercontent.com/kriveraj-spec/PROBABLE/footprint-dibujos"
 RETRASO = timedelta(minutes=16)
+RESERVADO = timedelta(minutes=35)  # tramo final de la sesión en que no se pide nada a Alpaca
 ZONA, LIMA = "America/New_York", "America/Lima"
 INFORME = RAIZ / "coordinacion" / "Footprint.md"
 RESUMEN = RAIZ / "salidas" / "footprint_resumen.json"
@@ -106,6 +108,12 @@ def accion(simbolo: str, ahora: datetime) -> tuple[pd.DataFrame, datetime, int] 
     if s is None:
         return None
     fin = min(_piso15(ahora - RETRASO), s[1])
+    if s[1] - RESERVADO <= ahora < s[1] + timedelta(minutes=5):
+        # La cuenta paper manda órdenes con esta misma clave al final de la sesión: no se le quita ni un pedido.
+        rutas = PRIVADO / f"{simbolo}_{s[0]:%Y-%m-%d}.parquet"
+        if not rutas.exists():
+            return None
+        fin = min(fin, pd.Timestamp(pd.read_parquet(rutas).attrs["hasta"]).to_pydatetime())
     velas = int((fin - s[0]) / VELA)
     if velas < 1:
         return None
@@ -124,6 +132,16 @@ def espera(ahora: datetime) -> float | None:
 
 
 # ---------------------------------------------------------------- una mirada
+def _titular(frases: list[str], largo: int = 165) -> str:
+    """Las primeras frases que caben enteras bajo el título del dibujo."""
+    out = frases[0]
+    for f in frases[1:]:
+        if len(out) + len(f) + 1 > largo:
+            break
+        out += " " + f
+    return out
+
+
 def _precio(activo: str):
     return (lambda x: f"US$ {x:,.0f}") if activo == "BTCUSDT" else (lambda x: f"US$ {x:,.2f}")
 
@@ -210,7 +228,7 @@ def mirar(ahora: datetime) -> dict:
             seguir(a, l, notas)
             ver = min(12, x[2])
             chico = armar(x[0], x[1] + (x[2] - ver) * VELA, ver, filas=48)
-            dibujar(recortar(chico, 0), f"{CRIPTO.get(a, a)}: footprint de 15 minutos", r["miradas"][a]["frase"][:170],
+            dibujar(recortar(chico, 0), f"{CRIPTO.get(a, a)}: footprint de 15 minutos", _titular(r["miradas"][a]["frases"]),
                     (DIARIO if a in CRIPTO else PRIVADO) / f"{a}.png", LIMA, _fuente(a))
         except (requests.RequestException, ValueError, KeyError, RuntimeError) as e:
             r["avisos"].append(f"{a}: no pude armar el footprint ({type(e).__name__})")
@@ -241,7 +259,7 @@ def informe(r: dict) -> str:
         L += [f"- {f}" for f in m["frases"]]
         L += [f"- En todo lo que veo, el precio con más volumen es {_precio(a)(m['punto_control'])} y el 70 % del volumen está entre {_precio(a)(m['valor'][0])} y {_precio(a)(m['valor'][1])}.", ""]
         if a in CRIPTO:
-            L += [f"![Footprint de {m['nombre']}](../salidas/footprint/{a}.png)", ""]
+            L += [f"![Footprint de {m['nombre']}]({DIBUJOS}/{a}.png)", ""]
     if r["avisos"]:
         L += ["## Avisos", "", *[f"- {x}" for x in r["avisos"]], ""]
     L += ["Cripto: datos de Binance Vision, CC BY-NC-SA 4.0. Los dibujos de acciones no se publican por licencia; se hacen en la laptop con `uv run python -m herramientas.footprint dibujar SPY`."]
@@ -273,7 +291,7 @@ def a_pedido(activo: str, fecha: date | None, velas: int, minutos: int, ahora: d
     h = armar(d, fin - timedelta(minutes=velas * minutos), velas, minutos, filas=48)
     l = fp.lecturas(h)
     print("\n".join(fp.frases(l, _precio(activo))))
-    return dibujar(h, f"{CRIPTO.get(activo, activo)}: footprint de {minutos} minutos", " ".join(fp.frases(l, _precio(activo))[:2])[:170],
+    return dibujar(h, f"{CRIPTO.get(activo, activo)}: footprint de {minutos} minutos", _titular(fp.frases(l, _precio(activo))),
                    PRIVADO / f"{activo}_{fin:%Y%m%d_%H%M}_{minutos}m.png", LIMA, _fuente(activo))
 
 
@@ -319,7 +337,7 @@ def convertir(ruta: Path, minutos: int, velas: int) -> tuple[Path, Path]:
                   "delta": h.compra[i, j] - h.venta[i, j]}).to_csv(tabla, index=False)
     l = fp.lecturas(h)
     ver = armar(d, (ini + pd.Timedelta(minutes=minutos * max(0, n - velas))).tz_localize("UTC"), min(n, velas), minutos, filas=48)
-    dib = dibujar(recortar(ver, 0), f"{ruta.stem}: footprint de {minutos} minutos", " ".join(fp.frases(l)[:2])[:170],
+    dib = dibujar(recortar(ver, 0), f"{ruta.stem}: footprint de {minutos} minutos", _titular(fp.frases(l)),
                   tabla.with_suffix(".png"), LIMA, "Hora de Lima. Fuente: archivo propio.")
     print("\n".join(fp.frases(l)))
     return tabla, dib

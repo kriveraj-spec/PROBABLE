@@ -32,7 +32,7 @@ COLUMNAS = ["id", "precio", "cantidad", "primera", "ultima", "t", "vendedor", "m
 # Condiciones SIP que no representan una operación a precio de mercado en ese momento (precio medio, fuera de hora,
 # apertura/cierre oficial repetido, a plazo, derivada, reportada tarde…).
 FUERA = set("BCGHLMNPQRTUVWZ479")
-PAUSA = 0.4  # 150 pedidos por minuto como mucho: la cuenta paper usa la misma clave (límite 200)
+PAUSA = 1.0  # 60 pedidos por minuto: la cuenta paper y otros programas usan la misma clave (límite 200 entre todos)
 _turno, _ultimo = threading.Lock(), [0.0]
 
 
