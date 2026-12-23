@@ -602,3 +602,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa fuerza relativa de la primera hora de 31 acciones grandes de 2015 frente a SPY, velas de 30 minutos, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM5.md`.
+
+### LAB-PR1: Practicar a ciegas predicciones de sube/baja y de ganarle a su grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea a qué herramientas de gráficos hacer caso
+
+Usa velas de 30 minutos y diarias de 51 activos, 35 herramientas de gráficos en dos temporalidades y 15 medidas del precio, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR1.md`.

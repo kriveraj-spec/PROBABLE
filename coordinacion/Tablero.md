@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026, noche · Claude · PROBABLE practica predicciones en muchos activos y plazos (LAB-PR1)
+
+- **Pedido de Rivera:** que practique con todo (activos, horas y días, índices, teoría de gráficos), siempre probando y mejorando.
+- **Hecho:** `probable/practica.py` y `herramientas/practica.py`. Tres veces por sesión predice 62 activos a 1 hora, cierre, 1, 3 y 5 días: si sube y si le gana a su grupo. 35 herramientas de gráficos en dos temporalidades predicen por su cuenta y un modelo aprende en línea a cuáles hacer caso. No abre operaciones.
+- **Antes de mirar datos:** [protocolo](../investigacion/LAB_PR1.md) con diez pruebas y corrección de Holm, juzgadas en 2022–2024.
+- **Pendiente:** correr LAB-PR1 en la nube y revisión de Rivera. Al fusionar, practica en las mismas vueltas de «Cuentas» y deja su marcador en `coordinacion/Practica.md` de la rama `cuentas`. Footprint y ojos se pueden sumar después (el footprint no tiene historia gratuita).
+
 ## 23 de diciembre de 2026 · Claude · Muchas cuentas simuladas que se mueven toda la sesión
 
 - **Pedido de Rivera:** varias cuentas moviéndose a cada rato, atentas a gráficos y noticias, que comparen sus razones con lo que pasó, revisen todas las temporalidades antes de entrar y sigan el análisis con la operación abierta.
