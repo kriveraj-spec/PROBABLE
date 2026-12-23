@@ -12,6 +12,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **LAB-CM4 (2016–2021), no pasa pero deja una pista:** «comprar los más fuertes del día» elige bien (+6,2 pb por sesión antes de costos, p < 0,001, los seis años), y el costo de 4,6 operaciones por sesión se lo come (−0,3 pb netos). Lección L-CM2. Siguiente idea: la misma razón con muchas menos operaciones, en acciones no usadas hasta ahora.
 - **Pendiente de Rivera:** revisar el PR 248. Al fusionarlo, las cuentas arrancan solas cada día de mercado.
 
+## 23 de diciembre de 2026 · Claude · Órdenes que chocaban en la cuenta paper
+
+- **Qué pasó:** en la primera entrada del rebalanceo de fin de mes Alpaca rechazó 3 de 10 órdenes. La cuenta es una sola para todos los libros: no acepta una compra con una venta viva del mismo símbolo ni vender en corto por encima de lo que haya en largo. QQQ−TLT no entró y EFA−TLT quedó solo con EFA (15 acciones). SPY−TLT, IWM−TLT y SPY−IEF se enviaron completos.
+- **Arreglo (PR para revisión, sin fusionar):** `herramientas/orden_neta.py` parte la orden al cruzar de largo a corto; `paper_rebalanceo` suma las patas y manda una orden por símbolo, TLT al final; `paper_subastas` usa lo mismo para su corto. Un cierre rechazado se reintenta en vez de cortar la corrida, y el precio de salida se completa aunque llegue tarde.
+- **Regla fijada antes de ver resultados:** un par incompleto no cuenta en el marcador, gane o pierda, y su pata suelta se cierra en la corrida siguiente. Al fusionar, eso vende los 15 EFA.
+- **Probado:** una cuenta de mentira con las reglas de Alpaca y las posiciones del 23-dic; ahí entran los cinco pares y al cerrar quedan intactas las posiciones de los otros libros. Falta verlo contra Alpaca.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).

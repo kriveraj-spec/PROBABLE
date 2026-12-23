@@ -7,6 +7,10 @@ CAPITAL por pata: si las acciones iban ganando, compra TLT y vende SPY en corto;
 Cierra todo a las 15:30 del último día del mes. `rebalanceo_placebo` aplica la misma regla 10 sesiones antes (mitad
 de mes; `rebalanceo_pares_placebo` igual para los pares): si gana lo mismo, el fin de mes no aporta nada. Mismas garantías que `cuenta_paper` (clave PK, PARAR_PAPER).
 
+Todas las patas del día se suman por símbolo y se manda solo el neto (`orden_neta`): la cuenta es una sola y Alpaca
+rechaza órdenes opuestas. Un par con una pata rechazada es incompleto: se cierra en la corrida siguiente y no cuenta en
+el marcador, gane o pierda (regla fijada el 23-dic-2026, antes de ver resultados).
+
 Uso: uv run python -m herramientas.paper_rebalanceo [--enviar]"""
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from herramientas import cuenta_paper as cp
+from herramientas import orden_neta
 from herramientas.lab4 import RAIZ
 from herramientas.paper_fomc import sesiones
 
@@ -101,64 +106,151 @@ def _orden(cli, simbolo: str, cantidad: float, compra: bool) -> str:
     return str(r.id)
 
 
-def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precios: dict[str, float],
-         base: dict[str, float]) -> list[str]:
-    """Una revisión: cierra lo vencido, abre la ventana de hoy y completa precios. `base`: cierre del mes anterior."""
-    ny = ahora.astimezone(NY)
-    hoy, t = ny.date(), ny.time()
-    ops, hecho = leer(), []
+def clave(o: dict) -> tuple[str, str, str]:
+    return o["fecha"], o["estrategia"], o.get("par", "")
+
+
+def incompletos(ops: list[dict]) -> set[tuple[str, str, str]]:
+    """Pares con alguna pata que no llegó a entrar."""
+    return {clave(o) for o in ops if not o.get("entrada_id")}
+
+
+def completas(ops: list[dict]) -> list[dict]:
+    """Patas de pares que entraron enteros: las únicas que cuentan en el marcador."""
+    malos = incompletos(ops)
+    return [o for o in ops if clave(o) not in malos]
+
+
+def sin_precio(o: dict) -> bool:
+    return bool((o.get("entrada_id") and o.get("precio_entrada") is None)
+                or (o.get("salida_id") and o.get("precio_salida") is None))
+
+
+def prevista(o: dict) -> date:
+    return date.fromisoformat(o["salida_prevista"])
+
+
+def _cerrar(cli, ny: datetime, enviar: bool, ops: list[dict]) -> list[str]:
+    """Cierra lo vencido y las patas sueltas de pares incompletos, con una orden neta por símbolo."""
+    hoy, hecho, malos = ny.date(), [], incompletos(ops)
+    por_simbolo: dict[str, list[dict]] = {}
     for o in ops:
         if "salida_id" in o or not o.get("entrada_id"):
             continue
-        prevista = date.fromisoformat(o["salida_prevista"])
-        if (hoy == prevista and t >= CIERRE) or hoy > prevista:
-            o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista
+        if (hoy == prevista(o) and ny.time() >= CIERRE) or hoy > prevista(o) or clave(o) in malos:
+            por_simbolo.setdefault(o["simbolo"], []).append(o)
+    for s, patas in por_simbolo.items():
+        neto = round(-sum(o["lado"] * o["cantidad"] for o in patas), 9)
+        ids = orden_neta.SIN_ORDEN
+        if enviar and neto:
+            try:
+                ids, hechas = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), s, neto)
+            except Exception as e:  # noqa: BLE001 — sigue abierta y se reintenta en la próxima corrida
+                hecho.append(f"cierre rechazado {s}: {str(e)[:200]}")
+                continue
+            falta = round(abs(neto) - abs(hechas), 9)
+            if falta > 1e-6:  # menos de una acción que el corto no admite: queda abierta aparte y se reintenta
+                mayor = max((o for o in patas if -o["lado"] * neto > 0), key=lambda o: o["cantidad"])
+                ops.append({**mayor, "cantidad": falta, "residuo": True})
+                mayor["cantidad"] = round(mayor["cantidad"] - falta, 9)
+                hecho.append(f"cierre de {s} incompleto: {hechas:g} de {neto:g}")
+        for o in patas:
+            o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista(o) and not o.get("residuo")
             if enviar:
-                o["salida_id"] = _orden(cli, o["simbolo"], o["cantidad"], compra=o["lado"] < 0)
-                guardar(ops)
-            hecho.append(f"cierra {o['cantidad']} {o['simbolo']} ({o['estrategia']})")
+                o["salida_id"] = ids
+            hecho.append(f"cierra {o['cantidad']} {s} ({o['estrategia']}{', par incompleto' if clave(o) in malos else ''})")
+        if enviar:
+            guardar(ops)
+    return hecho
+
+
+def _abrir(cli, ny: datetime, enviar: bool, planes: list[dict], precios: dict[str, float], base: dict[str, float],
+           ops: list[dict]) -> list[str]:
+    """Abre las ventanas de hoy: calcula todas las patas, las suma por símbolo y manda solo el neto."""
+    hoy, hecho, nuevas = ny.date(), [], []
+    if not CIERRE <= ny.time() < CIERRE_FIN:
+        return []
     for p in planes:
-        if hoy != p["entrada"] or not CIERRE <= t < CIERRE_FIN:
-            continue
-        if any(o["estrategia"] == p["estrategia"] and o["fecha"] == hoy.isoformat() for o in ops):
+        if hoy != p["entrada"] or any(o["estrategia"] == p["estrategia"] and o["fecha"] == hoy.isoformat() for o in ops):
             continue
         for a, b, cap in PARES[libro(p["estrategia"])]:
             if not all(precios.get(x) and base.get(x) for x in (a, b)):
                 hecho.append(f"faltan precios de {a}/{b}: no entra")
                 continue
             mtd = (precios[a] / base[a] - 1) - (precios[b] / base[b] - 1)
-            for s, lado in direccion(mtd, a, b).items():
-                q = int(cap * escala(hoy) // precios[s])  # enteras: el corto no admite fracciones
-                o = {"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "par": f"{a}−{b}", "simbolo": s, "lado": lado, "cantidad": q,
-                     "mtd_pb": round(1e4 * mtd, 1), "senal_precio": precios[s], "entrada_hora": ny.isoformat(),
-                     "salida_prevista": p["salida"].isoformat()}
-                ops.append(o)
-                if enviar and q > 0:
-                    try:
-                        o["entrada_id"] = _orden(cli, s, q, compra=lado > 0)
-                    except Exception as e:  # noqa: BLE001 — Alpaca puede rechazar (p. ej. corto sin acciones prestables)
-                        o["error"] = str(e)[:200]
-                        hecho.append(f"orden rechazada {s}: {o['error']}")
-                    guardar(ops)
-                hecho.append(f"{'compra' if lado > 0 else 'vende en corto'} {q} {s} ({p['estrategia']}, mes {1e4 * mtd:+.0f} pb)")
+            par = [{"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "par": f"{a}−{b}", "simbolo": s, "lado": lado,
+                    "cantidad": int(cap * escala(hoy) // precios[s]),  # enteras: el corto no admite fracciones
+                    "mtd_pb": round(1e4 * mtd, 1), "senal_precio": precios[s], "entrada_hora": ny.isoformat(),
+                    "salida_prevista": p["salida"].isoformat()} for s, lado in direccion(mtd, a, b).items()]
+            if not all(o["cantidad"] for o in par):
+                hecho.append(f"{a}/{b}: una pata no llega a una acción, no entra")
+                continue
+            nuevas += par
+            hecho += [f"{'compra' if o['lado'] > 0 else 'vende en corto'} {o['cantidad']} {o['simbolo']} "
+                      f"({o['estrategia']}, mes {1e4 * mtd:+.0f} pb)" for o in par]
+    ops += nuevas
+    if not enviar or not nuevas:
+        return hecho
+    guardar(ops)  # antes de mandar: si la corrida muere a medias, lo que falte queda como par incompleto
+    # Primero los símbolos de menos pares: si uno falla, su par se retira del neto de los que faltan (TLT va al final).
+    simbolos = sorted({o["simbolo"] for o in nuevas}, key=lambda s: (sum(o["simbolo"] == s for o in nuevas), s))
+    for s in simbolos:
+        caidos = {clave(o) for o in nuevas if o.get("error")}
+        patas = [o for o in nuevas if o["simbolo"] == s and clave(o) not in caidos]
+        for o in nuevas:
+            if o["simbolo"] == s and clave(o) in caidos:
+                o["error"] = "no enviada: la otra pata del par fue rechazada"
+        if not patas:
+            continue
+        neto = sum(o["lado"] * o["cantidad"] for o in patas)
+        if neto == 0:
+            for o in patas:
+                o["entrada_id"], o["precio_entrada"] = orden_neta.SIN_ORDEN, o["senal_precio"]
+        else:
+            try:
+                ids, hechas = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), s, neto)
+            except Exception as e:  # noqa: BLE001 — Alpaca puede rechazar (p. ej. corto sin acciones prestables)
+                for o in patas:
+                    o["error"] = str(e)[:300]
+                hecho.append(f"orden rechazada {s}: {str(e)[:300]}")
+            else:
+                # Al cruzar de largo fraccionado a corto puede faltar menos de una acción: se quita de la pata mayor.
+                falta = round(abs(neto) - abs(hechas), 9)
+                if falta:
+                    mayor = max((o for o in patas if o["lado"] * neto > 0), key=lambda o: o["cantidad"])
+                    mayor["cantidad"] = round(mayor["cantidad"] - falta, 9)
+                for o in patas:
+                    o["entrada_id"] = ids
+                hecho.append(f"orden neta {s}: {hechas:+g}")
+        guardar(ops)
+    return hecho
+
+
+def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precios: dict[str, float],
+         base: dict[str, float]) -> list[str]:
+    """Una revisión: cierra lo vencido, abre la ventana de hoy y completa precios. `base`: cierre del mes anterior."""
+    ny = ahora.astimezone(NY)
+    ops = leer()
+    hecho = _cerrar(cli, ny, enviar, ops) + _abrir(cli, ny, enviar, planes, precios, base, ops)
     for o in ops:
-        for clave, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):
-            if o.get(pid) and o.get(clave) is None:
+        for campo, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):
+            if o.get(pid) and o.get(campo) is None:
+                if o[pid] == orden_neta.SIN_ORDEN:
+                    o[campo] = precios.get(o["simbolo"])
+                    continue
                 try:
-                    r = cli.get_order_by_id(o[pid])
+                    o[campo] = orden_neta.precio(cli, o[pid])
                 except Exception as e:  # noqa: BLE001 — se reintenta en la próxima corrida
                     hecho.append(f"precio de {o[pid]} aún no disponible ({e})")
-                    continue
-                o[clave] = float(r.filled_avg_price) if r.filled_avg_price else None
     if enviar:
         guardar(ops)
     return hecho
 
 
 def resultados(ops: list[dict]) -> pd.DataFrame:
-    """Dólares por operación cerrada (las dos patas sumadas)."""
+    """Dólares por operación cerrada (las dos patas sumadas), sin los pares incompletos."""
     filas = [{"estrategia": o["estrategia"], "fecha": o["fecha"], "usd": o["lado"] * o["cantidad"] * (o["precio_salida"] - o["precio_entrada"]),
-              "tardia": bool(o.get("tardia"))} for o in ops if o.get("precio_entrada") and o.get("precio_salida")]
+              "tardia": bool(o.get("tardia"))} for o in completas(ops) if o.get("precio_entrada") and o.get("precio_salida")]
     if not filas:
         return pd.DataFrame(columns=["estrategia", "fecha", "usd", "tardia"])
     return pd.DataFrame(filas).groupby(["estrategia", "fecha"], as_index=False).agg(usd=("usd", "sum"), tardia=("tardia", "max"))
@@ -173,6 +265,11 @@ def informe(ops: list[dict]) -> str:
     for o in abiertas_:
         lineas.append(f"- Abierta: {'largo' if o['lado'] > 0 else 'corto'} {o['cantidad']} {o['simbolo']} ({o['estrategia']}) "
                       f"hasta el {o['salida_prevista']}.")
+    for f, e, par in sorted(incompletos(ops)):
+        patas = [o for o in ops if clave(o) == (f, e, par)]
+        usd = sum(o["lado"] * o["cantidad"] * (o["precio_salida"] - o["precio_entrada"]) for o in patas
+                  if o.get("precio_entrada") and o.get("precio_salida"))
+        lineas.append(f"- Par incompleto, fuera del marcador: {par} ({e}, {f}); pata suelta: US$ {usd:+,.2f} ya cerrados.")
     if r.empty:
         return "\n".join([*lineas, "", "Aún sin operaciones cerradas.", ""])
     lineas += ["", "| estrategia | entrada | US$ | tardía |", "|---|---|---:|---|"]
@@ -193,7 +290,7 @@ def main(argv: list[str] | None = None) -> None:
         return
     ahora = datetime.now(NY)
     planes = plan(ahora.date())
-    pendiente = any(o.get("entrada_id") and "salida_id" not in o for o in leer())
+    pendiente = any((o.get("entrada_id") and "salida_id" not in o) or sin_precio(o) for o in leer())
     if not pendiente and not any(p["entrada"] == ahora.date() for p in planes):
         print("Hoy no toca nada.")
         return
