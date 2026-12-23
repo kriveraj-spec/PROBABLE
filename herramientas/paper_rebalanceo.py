@@ -126,6 +126,10 @@ def sin_precio(o: dict) -> bool:
                 or (o.get("salida_id") and o.get("precio_salida") is None))
 
 
+def prevista(o: dict) -> date:
+    return date.fromisoformat(o["salida_prevista"])
+
+
 def _cerrar(cli, ny: datetime, enviar: bool, ops: list[dict]) -> list[str]:
     """Cierra lo vencido y las patas sueltas de pares incompletos, con una orden neta por símbolo."""
     hoy, hecho, malos = ny.date(), [], incompletos(ops)
@@ -133,8 +137,7 @@ def _cerrar(cli, ny: datetime, enviar: bool, ops: list[dict]) -> list[str]:
     for o in ops:
         if "salida_id" in o or not o.get("entrada_id"):
             continue
-        prevista = date.fromisoformat(o["salida_prevista"])
-        if (hoy == prevista and ny.time() >= CIERRE) or hoy > prevista or clave(o) in malos:
+        if (hoy == prevista(o) and ny.time() >= CIERRE) or hoy > prevista(o) or clave(o) in malos:
             por_simbolo.setdefault(o["simbolo"], []).append(o)
     for s, patas in por_simbolo.items():
         neto = round(-sum(o["lado"] * o["cantidad"] for o in patas), 9)
@@ -145,10 +148,14 @@ def _cerrar(cli, ny: datetime, enviar: bool, ops: list[dict]) -> list[str]:
             except Exception as e:  # noqa: BLE001 — sigue abierta y se reintenta en la próxima corrida
                 hecho.append(f"cierre rechazado {s}: {str(e)[:200]}")
                 continue
-            if abs(hechas - neto) > 1e-6:
+            falta = round(abs(neto) - abs(hechas), 9)
+            if falta > 1e-6:  # menos de una acción que el corto no admite: queda abierta aparte y se reintenta
+                mayor = max((o for o in patas if -o["lado"] * neto > 0), key=lambda o: o["cantidad"])
+                ops.append({**mayor, "cantidad": falta, "residuo": True})
+                mayor["cantidad"] = round(mayor["cantidad"] - falta, 9)
                 hecho.append(f"cierre de {s} incompleto: {hechas:g} de {neto:g}")
         for o in patas:
-            o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > date.fromisoformat(o["salida_prevista"])
+            o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista(o) and not o.get("residuo")
             if enviar:
                 o["salida_id"] = ids
             hecho.append(f"cierra {o['cantidad']} {s} ({o['estrategia']}{', par incompleto' if clave(o) in malos else ''})")

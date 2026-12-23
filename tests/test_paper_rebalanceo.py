@@ -154,3 +154,16 @@ def test_cierre_rechazado_sigue_abierto_y_se_reintenta():
     cli.pos["SPY"] = 3
     pr.paso(cli, datetime(2026, 12, 31, 15, 50, tzinfo=NY), True, [], PRECIOS, BASE)
     assert pr.abiertas() == {}
+
+
+def test_cierre_que_cruza_a_corto_deja_abierta_la_fraccion():
+    pr.guardar([{"fecha": "2026-12-23", "estrategia": "rebalanceo_fin_mes", "par": "SPY−TLT", "simbolo": s, "lado": lado,
+                 "cantidad": 18, "salida_prevista": "2026-12-31", "entrada_id": s, "precio_entrada": 70.0}
+                for s, lado in (("TLT", 1), ("SPY", -1))])
+    cli = AlpacaFalso({"TLT": 6.5, "SPY": -18}, PRECIOS)
+    pr.paso(cli, datetime(2026, 12, 31, 15, 35, tzinfo=NY), True, [], PRECIOS, BASE)
+    assert pr.abiertas() == {"TLT": 0.5} and cli.pos["TLT"] == -11
+    cli.pos["TLT"] = 3.0  # otro libro compró: ya se puede vender la fracción
+    pr.paso(cli, datetime(2027, 1, 4, 9, 35, tzinfo=NY), True, [], PRECIOS, BASE)
+    assert pr.abiertas() == {} and cli.pos["TLT"] == 2.5
+    assert not pr.resultados(pr.leer()).tardia.any()
