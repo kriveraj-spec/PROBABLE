@@ -1,8 +1,8 @@
 from datetime import date, datetime
-from types import SimpleNamespace
 
 import pandas as pd
 import pytest
+from alpaca_falso import AlpacaFalso
 
 from herramientas import paper_subastas as ps
 
@@ -10,17 +10,8 @@ NY = ps.NY
 SES = [d.date() for d in pd.bdate_range("2027-01-04", "2027-03-31")]
 
 
-class Falso:
-    def __init__(self):
-        self.ordenes = {}
-
-    def submit_order(self, req):
-        i = f"o{len(self.ordenes)}"
-        self.ordenes[i] = req
-        return SimpleNamespace(id=i)
-
-    def get_order_by_id(self, i):  # vende en corto a 100 y recompra a 99: gana 1 %
-        return SimpleNamespace(filled_avg_price=100.0 if self.ordenes[i].side.value == "sell" else 99.0)
+def Falso(posiciones=None):  # vende en corto a 100 y recompra a 99: gana 1 %
+    return AlpacaFalso(posiciones, {"TLT": {"sell": 100.0, "buy": 99.0}})
 
 
 @pytest.fixture(autouse=True)
@@ -67,7 +58,7 @@ def test_nada_antes_del_inicio_del_libro():
     assert {x["subasta"] for x in p if x["estrategia"] == "subastas_previa"} == {date(2027, 1, 12)}
 
 
-class FallaPrecio(Falso):
+class FallaPrecio(AlpacaFalso):
     def get_order_by_id(self, i):
         raise RuntimeError("red caída")
 
@@ -82,3 +73,13 @@ def test_orden_aceptada_se_guarda_aunque_falle_la_consulta_de_precio():
     # La corrida siguiente no vuelve a vender: ya hay una operación de esa estrategia hoy.
     ps.paso(cli, datetime(2027, 2, 3, 15, 50, tzinfo=NY), True, planes, 95.0)
     assert len(cli.ordenes) == 1
+
+
+def test_corto_con_tlt_en_largo_de_otro_libro():
+    planes = [{"estrategia": "subastas_previa", "entrada": date(2027, 2, 3), "salida": date(2027, 2, 10),
+               "subasta": date(2027, 2, 10)}]
+    cli = Falso({"TLT": 6.626})
+    ps.paso(cli, datetime(2027, 2, 3, 15, 35, tzinfo=NY), True, planes, 95.0)
+    assert ps.abiertas()["TLT"] == pytest.approx(-14.626) and cli.pos["TLT"] == -8
+    ps.paso(cli, datetime(2027, 2, 10, 15, 35, tzinfo=NY), True, planes, 95.0)
+    assert ps.abiertas() == {} and cli.pos["TLT"] == pytest.approx(6.626)
