@@ -73,6 +73,7 @@ class Saber:
     sombra: list[dict] = field(default_factory=list)  # seguimiento hacia adelante (probable/sombra_mente.py)
     libro: dict = field(default_factory=dict)  # su libro de dinero ficticio (probable/libro_mente.py)
     libro_registros: list[dict] = field(default_factory=list)
+    ojos: dict = field(default_factory=dict)  # lo que ve el observador de gráficos (rama observador, PR 244)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -124,6 +125,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.sombra = _leer_jsonl(estado / "salidas" / "sombra_mente.jsonl")
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
+    s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
     fomc = _leer_json(raiz / "calibraciones" / "fomc_proximas.json", {}).get("fechas", [])
     s.fomc = sorted(date.fromisoformat(d) for d in fomc)
     s.subastas = sorted({date.fromisoformat(x["fecha"]) for x in _leer_jsonl(estado / "salidas" / "subastas_proximas.jsonl")
@@ -768,6 +770,8 @@ INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
                r"tu diario|tu energia|tus ideas promovidas|que operaste")),
+    ("ojos", (r"que ves en|que ves ahora|los graficos|el grafico|que llama la atencion|tus ojos|que miras|"
+              r"como se ve el mercado|que esta pasando en el mercado")),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
                      r"que encontraste|metaanalisis")),
     ("saludo", (r"^\W*(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|que hubo|habla)\b|"
@@ -806,6 +810,31 @@ def contar_libro(s: Saber) -> list[str]:
     d = [r for r in s.libro_registros if r.get("tipo") == "diario"]
     if d:
         out.append(f"Lo último que escribí en mi diario ({d[-1]['registrada'][:10]}): {d[-1]['texto']}")
+    return out
+
+
+def contar_ojos(s: Saber, pregunta: str = "") -> list[str]:
+    """Lo que vio el observador de gráficos en la última vela (lectura de máximos, mínimos y rango; no dirección)."""
+    o = s.ojos
+    if not o:
+        return ["Todavía no tengo ojos: el observador de gráficos aún no ha corrido o no pude leer lo que vio."]
+    out = [f"Lo último que miré fue a las {o.get('hora_lima') or o.get('cuando', '?')} (hora de Lima)."]
+    miradas = o.get("miradas") or {}
+    pedidos = [a for a in miradas if re.search(rf"\b{re.escape(a)}\b", pregunta.upper())]
+    for a in pedidos[:3]:
+        if (miradas[a] or {}).get("frase"):
+            out.append(f"{a}: {miradas[a]['frase']}")
+    if not pedidos and (o.get("conjunto") or {}).get("frase"):
+        out.append(o["conjunto"]["frase"])
+    aten = o.get("atencion") or []
+    if aten and not pedidos:
+        nombres = [x if isinstance(x, str) else x.get("activo", "?") for x in aten[:5]]
+        out.append("Lo que más me llama la atención: " + ", ".join(nombres) + ".")
+    for av in (o.get("avisos") or [])[:3]:
+        out.append(f"Aviso: {av if isinstance(av, str) else av.get('texto', av)}")
+    if o.get("marcador_frase"):
+        out.append(o["marcador_frase"])
+    out.append("Es lectura de máximos, mínimos y rango, no una señal de dirección.")
     return out
 
 
@@ -889,6 +918,10 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += [f"Ojo: {t.texto}" for t in pens if t.tipo == "alerta"]
         evidencia += [b for _, _, b in ev]
         confianza = "media: el detalle de cada orden está en coordinacion/Probable_real.md"
+    elif tipo == "ojos":
+        lineas += contar_ojos(s, pregunta)
+        evidencia.append("salidas/ojos_resumen.json (rama observador)")
+        confianza = "media: es lectura del gráfico, no predice dirección"
     elif tipo == "libro":
         lineas += contar_libro(s)
         evidencia += ["salidas/libro_mente_estado.json", "salidas/libro_mente.jsonl"]

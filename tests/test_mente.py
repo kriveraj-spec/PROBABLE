@@ -274,3 +274,15 @@ def test_entiende_un_saludo_y_cuenta_su_estado(tmp_path):
     assert r["tipo"] == "saludo"
     assert "No tengo sentimientos" in r["respuesta"] and "Qué hago hoy" in r["respuesta"]
     assert "No encuentro nada" not in r["respuesta"]
+
+
+def test_cuenta_lo_que_ven_sus_ojos(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    r = m.responder(s, "¿qué ves en los gráficos?", AHORA)
+    assert "Todavía no tengo ojos" in r["respuesta"]
+    s.ojos = {"hora_lima": "10:15", "conjunto": {"frase": "Veo casi todo quieto."}, "atencion": ["NVDA"],
+              "miradas": {"SPY": {"frase": "SPY sigue dentro de su rango."}}, "avisos": [],
+              "marcador_frase": "Voy parejo con la base."}
+    t = m.responder(s, "¿qué ves en los gráficos?", AHORA)["respuesta"]
+    assert "Veo casi todo quieto" in t and "NVDA" in t and "no una señal de dirección" in t
+    assert "SPY sigue dentro" in m.responder(s, "qué ves en SPY", AHORA)["respuesta"]

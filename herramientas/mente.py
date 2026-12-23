@@ -61,6 +61,11 @@ def _estado_git() -> Path:
         r = subprocess.run(["git", "show", f"origin/experimentador:{f}"], cwd=RAIZ, check=False, capture_output=True)
         if r.returncode == 0:
             (d / f).write_bytes(r.stdout)
+    subprocess.run(["git", "fetch", "-q", "origin", "observador"], cwd=RAIZ, check=False, capture_output=True)
+    r = subprocess.run(["git", "show", "origin/observador:salidas/ojos_resumen.json"], cwd=RAIZ, check=False,
+                       capture_output=True)
+    if r.returncode == 0:
+        (d / "salidas" / "ojos_resumen.json").write_bytes(r.stdout)
     return d
 
 
