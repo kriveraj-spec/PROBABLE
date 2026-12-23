@@ -231,7 +231,8 @@ def defensa(r: np.ndarray) -> np.ndarray:
 
 
 def simular(h: Historia, M: np.ndarray, previo: int, esc: Escenario, suma: dict[str, float], rng: np.random.Generator,
-            otras: dict[str, np.ndarray] | None = None, quiero: tuple[str, ...] | None = None) -> dict[str, dict[str, np.ndarray]]:
+            otras: dict[str, np.ndarray] | None = None, quiero: tuple[str, ...] | None = None,
+            frenos: dict[str, dict[str, np.ndarray]] | None = None) -> dict[str, dict[str, np.ndarray]]:
     """Cada variante en los mismos caminos: riqueza y peor caída a cada horizonte, y operaciones ganadas."""
     N, L = M.shape
     D, Q = _dias_de(h, M)
@@ -290,6 +291,9 @@ def simular(h: Historia, M: np.ndarray, previo: int, esc: Escenario, suma: dict[
         "todas por igual (25 %)": (w, fijos(IGUALES), None), "tamaños del libro real": (w, fijos(LIBRO_REAL), None)}
     for k, serie in (otras or {}).items():
         variantes[f"con {k}"] = (w, aprende, None, np.where(viva, serie[D], 0.0))
+    for k, marca in (frenos or {}).items():  # LAB-EX2: operaciones que ese freno se habría saltado
+        libre = np.stack([np.bincount(plano, np.where(viva, marca[p][D], 0.0).ravel(), N * L).reshape(N, L) == 0 for p in PIEZAS], 2)
+        variantes[k] = (w, aprende * libre, None)
     fuera = {}
     for nombre, (b, s, signo, *extra) in variantes.items():
         if quiero and nombre not in quiero:
@@ -341,7 +345,7 @@ def _bolsa(h: Historia, quiero: tuple[tuple[int, int], ...] | None) -> np.ndarra
 
 
 def correr(h: Historia, esc: Escenario, ventaja: str, caminos: int, semilla: int, otras=None, bolsa=None,
-           quiero=None) -> dict[int, dict]:
+           quiero=None, frenos=None) -> dict[int, dict]:
     todos = _bolsa(h, None)
     suma = ajuste(h, ventaja, np.isin(h.mes, todos))
     bolsa = _bolsa(h, esc.meses) if bolsa is None else bolsa
@@ -351,7 +355,7 @@ def correr(h: Historia, esc: Escenario, ventaja: str, caminos: int, semilla: int
         n = min(TANDA, caminos - i)
         rng = np.random.default_rng([semilla, i])  # la misma semilla en cada combinación: mismos caminos
         M = np.hstack([sortear(rng, n, PREVIO, todos, len(h.meses)), sortear(rng, n, hz, bolsa, len(h.meses))])
-        partes.append(simular(h, M, PREVIO, esc, suma, rng, otras, quiero))
+        partes.append(simular(h, M, PREVIO, esc, suma, rng, otras, quiero, frenos))
     v = {k: {c: np.concatenate([p[k][c] for p in partes]) for c in partes[0][k]} for k in partes[0]}
     return {z: resumir(v, z) for z in HORIZONTES if z <= hz}
 
@@ -502,18 +506,18 @@ def examen(h: Historia, caminos: int = CAMINOS, carpeta: Path = OTRAS) -> dict:
             "aportes": aportes(esc, hist), "escenarios": esc, "historia": hist, "otras": otras}
 
 
-def cargar(d: Path) -> Historia:
+def cargar(d: Path) -> tuple[Historia, pd.DataFrame]:
     from herramientas import lab62, lab65
     from herramientas.lab71 import rendimientos
     from probable import calendario
 
     c = (1 + rendimientos(lab65.barras(d), ["SPY", "TLT", "IEF", "QQQ", "IWM", "EFA"]).fillna(0)).cumprod()
-    return construir(c, lab62.cargar(d), list(calendario.EMPLEO))
+    return construir(c, lab62.cargar(d), list(calendario.EMPLEO)), c
 
 
 def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    s = examen(cargar(Path(carpeta)))
+    s = examen(cargar(Path(carpeta))[0])
     RESUMEN.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     RESULTADOS.write_text(informe(s), encoding="utf-8")
     print(informe(s))

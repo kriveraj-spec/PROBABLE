@@ -942,6 +942,9 @@ def contar_consejo(s: Saber) -> list[str]:
               for x in w.values() if not x["vota"] and por[x["id"]]["papel"] == "direccion"]
     if callan:
         out.append("Escucho sin hacerles caso todavía a: " + "; ".join(callan) + ".")
+    miradas = [r for r in s.consejo if r.get("tipo") == "revision"]
+    out.append(co.frase_plazos(miradas[-1]) if miradas else
+               "El día de cada entrada miro día, semana y mes, con sus máximos y mínimos, y lo anoto antes de operar.")
     out.append(co.frase_marcador(s.consejo))
     return out
 

@@ -190,6 +190,80 @@ def decidir(voces: list[dict], w: dict[str, dict], ahora: datetime, ya: set[str]
     return out
 
 
+# ---------------------------------------------------------------- mirar todos los plazos antes de operar
+def patas(regla: dict, sentido: Callable[[str, str], int]) -> list[tuple[str, int]]:
+    """Activo y lado (1 compra, −1 vende) de cada pata. En «contra_mes», `sentido(a, b)` da el lado de `a`."""
+    if "pares" in regla:
+        cestas = [tuple(p) for p in regla["pares"]]
+    elif regla.get("sentido") == "contra_mes":
+        cestas = [tuple(regla["patas"])]
+    else:
+        return [(a, 1 if x > 0 else -1) for a, x in regla["patas"].items()]
+    return [par for a, b in cestas for s in [sentido(a, b)] for par in ((a, s), (b, -s))]
+
+
+def mirar_plazos(lados: list[tuple[str, int]], diarias: dict, momento: datetime) -> dict:
+    """Día, semana y mes de cada activo que se compra o vende, solo con velas cerradas en `momento`. Cuenta cuántas
+    lecturas van en contra y cuántas compran pegadas al máximo (o venden pegadas al mínimo). No decide nada: si debe
+    frenar lo dice LAB-EX2."""
+    from probable.temporalidades import BORDE, analizar
+    favor = contra = pegadas = con_extremo = n = 0
+    detalle: dict[str, dict] = {}
+    for a, s in lados:
+        if a not in diarias:
+            continue
+        r = analizar(diarias[a], momento, s)
+        detalle.setdefault(a, {"lado": "compra" if s > 0 else "vende", "plazos": {
+            k: {c: None if x[c] is None or math.isnan(x[c]) else round(x[c], 2)
+                for c in ("tendencia", "maximo", "minimo", "a_maximo_pct", "a_minimo_pct")} for k, x in r["plazos"].items()}})
+        favor, contra = favor + len(r["a_favor"]), contra + len(r["en_contra"])
+        n += len(r["plazos"]) - len(r["sin_datos"])
+        for x in r["plazos"].values():
+            q = x["posicion"]
+            if not math.isnan(q):
+                con_extremo += 1
+                pegadas += q >= 1 - BORDE if s > 0 else q <= BORDE
+    return {"lecturas": n, "a_favor": favor, "en_contra": contra, "con_extremo": con_extremo, "pegadas": int(pegadas),
+            "contra_tendencia": n > 0 and contra > n / 2, "en_extremo": con_extremo > 0 and pegadas > con_extremo / 2,
+            "detalle": detalle}
+
+
+def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora: datetime,
+            cierres: dict[str, time] | None = None) -> list[dict]:
+    """La mirada del día de cada entrada, anotada antes de operar y una sola vez."""
+    hoy = ahora.astimezone(NY).date().isoformat()
+    ya = {r["clave"] for r in registros if r.get("tipo") == "revision"}
+    out = []
+    for d in decisiones:
+        if d["entrada"] != hoy or d["clave"] in ya or not a_tiempo(hoy, d["hora_entra"], ahora, (cierres or {}).get(hoy, time(16, 0))):
+            continue
+
+        def sentido(a: str, b: str) -> int:
+            """Contra lo que hizo el mes, con los cierres de hasta ayer (el definitivo se fija al entrar)."""
+            m = []
+            for x in (a, b):
+                c = diarias[x].loc[[f < date.fromisoformat(hoy) for f in diarias[x].fecha]]
+                previo = c.loc[[(f.year, f.month) != (int(hoy[:4]), int(hoy[5:7])) for f in c.fecha]]
+                m.append(c.close.iloc[-1] / previo.close.iloc[-1])
+            return -1 if m[0] > m[1] else 1
+        try:
+            x = mirar_plazos(patas(d["regla"], sentido), diarias, ahora)
+        except (KeyError, IndexError, ValueError):
+            x = {"lecturas": 0}
+        out.append({"tipo": "revision", "clave": d["clave"], "pieza": d["pieza"], "accion": d["accion"], "entrada": hoy,
+                    **x, "registrada": ahora.isoformat(timespec="seconds")})
+    return out
+
+
+def frase_plazos(r: dict) -> str:
+    if not r.get("lecturas"):
+        return f"Antes de operar {r['pieza']} no pude mirar los plazos: faltaban datos."
+    t = f"Antes de operar miré día, semana y mes: {r['a_favor']} de {r['lecturas']} lecturas a favor y {r['en_contra']} en contra"
+    if r["pegadas"]:
+        t += f"; {r['pegadas']} pegadas a un máximo o mínimo"
+    return t + ". Por ahora lo anoto; no frena la operación."
+
+
 # ---------------------------------------------------------------- calificar
 def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float | None],
               costo: Callable[[str], float]) -> dict:
@@ -274,5 +348,9 @@ def informe(piezas: list[dict], w: dict[str, dict], voces: list[dict], registros
         L.append(f"| {por[k]['nombre']} | {'sí' if x['vota'] else 'no'} | {x['peso']:.0f} | {x['motivo']} |")
     L += ["", "## Lo que viene", ""] + ([f"- {f}" for f in frases(voces, w)] or
                                         ["- Nada con fecha en las próximas dos semanas: esperar."])
+    miradas = [r for r in registros if r.get("tipo") == "revision"][-5:]
+    if miradas:
+        L += ["", "## Los plazos antes de cada operación", ""] + [f"- {r['entrada']}, {por[r['pieza']]['nombre']}: {frase_plazos(r)}"
+                                                                  for r in reversed(miradas)]
     L += ["", "## ¿Sirve pesar así?", "", frase_marcador(registros), ""]
     return "\n".join(L)

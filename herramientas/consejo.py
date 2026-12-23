@@ -1,6 +1,7 @@
 """El consejo de PROBABLE (probable/consejo.py) en la nube, dentro de la tanda nocturna del experimentador.
 
     uv run python -m herramientas.consejo decidir      # de madrugada, antes de abrir: pesa, decide y anota
+    uv run python -m herramientas.consejo revisar      # el día de la entrada: mira todos los plazos y lo anota
     uv run python -m herramientas.consejo calificar    # después: califica lo anotado con precios reales
     uv run python -m herramientas.consejo pesos        # solo muestra cuánto pesa cada pieza
 
@@ -94,6 +95,35 @@ def precios_alpaca(ahora: datetime):
     return precio
 
 
+def diarias_alpaca(activos: list[str], ahora: datetime) -> dict:
+    """Barras diarias SIP ya cerradas (hasta ayer) de cada activo, para mirar día, semana y mes."""
+    import pandas as pd
+    from alpaca.data.enums import Adjustment, DataFeed
+    from alpaca.data.historical import StockHistoricalDataClient
+    from alpaca.data.requests import StockBarsRequest
+    from alpaca.data.timeframe import TimeFrame
+    cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
+    hoy = ahora.astimezone(co.NY).date()
+    b = cliente.get_stock_bars(StockBarsRequest(
+        symbol_or_symbols=activos, timeframe=TimeFrame.Day, start=ahora - timedelta(days=600),
+        end=datetime.combine(hoy, time(0), co.NY), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).data
+    return {a: pd.DataFrame([{"fecha": x.timestamp.astimezone(co.NY).date(), "high": x.high, "low": x.low, "close": x.close}
+                             for x in v]) for a, v in b.items()}
+
+
+def revisar(ahora: datetime, diarias_fn=diarias_alpaca) -> list[dict]:
+    regs = sm.leer(REGISTRO)
+    hoy = ahora.astimezone(co.NY).date()
+    tocan = [r for r in regs if r["tipo"] == "decision" and r["entrada"] == hoy.isoformat()]
+    nuevas = []
+    if tocan:
+        activos = sorted({a for r in tocan for a in (r["regla"].get("patas") or [x for p in r["regla"]["pares"] for x in p])})
+        nuevas = co.revisar(tocan, regs, diarias_fn(activos, ahora), ahora, cierres_nyse(hoy, hoy))
+        _agregar(nuevas)
+    print(f"Consejo: {len(nuevas)} revisión(es) de plazos")
+    return nuevas
+
+
 def calificar(ahora: datetime, precio_fn=precios_alpaca) -> list[dict]:
     from herramientas.lab39 import costo
     regs = sm.leer(REGISTRO)
@@ -120,11 +150,13 @@ def calificar(ahora: datetime, precio_fn=precios_alpaca) -> list[dict]:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("decidir", "calificar", "pesos"))
+    ap.add_argument("cmd", choices=("decidir", "revisar", "calificar", "pesos"))
     cmd = ap.parse_args().cmd
     ahora = datetime.now(UTC)
     if cmd == "decidir":
         decidir(ahora)
+    elif cmd == "revisar":
+        revisar(ahora)
     elif cmd == "calificar":
         calificar(ahora)
     else:
