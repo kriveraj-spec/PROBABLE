@@ -1787,5 +1787,45 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-EX1",
+    "descripcion": "Examen final del cerebro entero (consejo con pesos que aprenden + defensa de tendencia) contra solo SPY, contra la moneda y sin cada pieza, en miles de caminos",
+    "familia": "direccion",
+    "informacion": "Barras SIP 2016–2024 por bloques de meses; 9 escenarios × 3 supuestos de ventaja; retrospectivo, 2025+ sellado",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-EX2",
+    "descripcion": "Revisar día, semana y mes (tendencia y máximos/mínimos) antes de cada señal del consejo y frenarla si van en contra o si está pegada al extremo",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024; dos frenos, contra frenar la misma cantidad al azar; p < 0,025 y mejora en los dos tramos",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX2.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-EX3",
+    "descripcion": "La defensa de tendencia (medio SPY si la media 50 está bajo la 200) gana a tener siempre la misma proporción media",
+    "familia": "direccion",
+    "informacion": "Mercado total de EE. UU. diario 1926–2015 (Kenneth French); bootstrap por bloques, p < 0,05 y positiva en 2 de 3 épocas",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX3.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-EX4",
+    "descripcion": "Qué múltiplo de los tamaños del consejo se puede usar sin que duela si las ventajas son cero o van al revés",
+    "familia": "direccion",
+    "informacion": "Caminos de LAB-EX1; multiplicadores 1, 2, 3, 4 y 6; reglas de tope fijadas antes; no aporta evidencia de ventaja",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX4.md",
+    "fases": {}
   }
 ]

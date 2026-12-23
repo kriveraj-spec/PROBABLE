@@ -2,6 +2,28 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026, 15:00 Lima · Claude · Examen final del cerebro (LAB-EX1, mismo PR 249)
+
+- **Pedido de Rivera:** «simulaciones, miles de simulaciones probando y poniendo a prueba td esto». Plan subido antes de correr.
+- **Resultado:** 270.000 caminos simulados. **No aprueba:** a 3 años, US$ 12.000 quedan en US$ 17.437 (mediana) contra US$ 18.217 de solo SPY. Cae menos (16,8 % contra 19,9 %) y en las crisis protege (+US$ 1.477 en un año), pero en general queda por debajo de SPY en 73 % de los caminos.
+- **Por qué:** la defensa (bajar a medio SPY con la tendencia rota) cuesta US$ 930 de media en 3 años; las señales suman unos US$ 280. Sin defensa el cerebro le gana a SPY en 88 % de los caminos, si la ventaja es la que el consejo cree.
+- **Piezas:** aportan rebalanceo y Fed; empleo queda en cero con costos dobles; aprender dentro del camino no aporta. [Tablas](../investigacion/LAB_EX1_resultados.md).
+- **Nuevo en el consejo:** el día de cada entrada, y cada sesión mientras la operación sigue abierta, mira día, semana y mes con sus máximos y mínimos y lo anota. LAB-EX2 dirá si debe frenar (se corre tras el cierre). La mente también cuenta el footprint.
+- **La defensa con 1928–2015 (LAB-EX3):** no pasa (+0,15 pb por día contra la misma proporción fija, p 0,25). A 3 años deja US$ 557 menos (mediana, sobre US$ 12.000), pero la caída del 5 % peor baja de 55 % a 36 %. Es un cinturón, no una ganancia. **Decide Rivera** si la conserva. [Tablas](../investigacion/LAB_EX3_resultados.md).
+- **Revisar plazos (LAB-EX2):** frenar porque la tendencia va en contra **no** sirve (quita ganancia, p 0,98). Frenar cuando se compra pegado al máximo o se vende pegado al mínimo **pasa** (p 0,004; mejora en los dos tramos) y ya frena entradas del consejo. Es pequeño (+US$ 36 en 3 años) y sale casi todo de la Fed (27 de 29 frenadas); lo frenado se sigue calificando. [Tablas](../investigacion/LAB_EX2_resultados.md).
+- **Cuánto apostar (LAB-EX4):** el múltiplo más grande que cumple las reglas fijadas antes es **×4**. Mediana en 3 años US$ 18.326 frente a 18.217 de SPY y 17.437 con el tamaño de hoy; peor que SPY en 44 % de los caminos (hoy 73 %). Si las señales no valieran nada, 16.975 frente a 17.160 sin señales. Pide hasta 334 % de exposición bruta si todo coincide y no se cobró interés: sirve para el libro ficticio, no como plan para una cuenta real. Es propuesta; **decide Rivera**. [Tablas](../investigacion/LAB_EX4_resultados.md).
+- **Falta:** sumar cuentas e indicadores al examen.
+
+## 23 de diciembre de 2026, tarde · Claude · Un solo cerebro: el consejo (PR aparte, encima del 241)
+
+- **Pedido de Rivera:** que todo lo pedido hoy termine dentro de PROBABLE y que elijamos el mejor camino.
+- **Hecho:** `probable/consejo.py` junta las piezas (una por archivo en `calibraciones/piezas/`) y pesa cada una por su evidencia fuera de muestra. Votan la dirección la Fed, el rebalanceo de fin de mes y el empleo. No votan subastas, indicadores de TradingView (LAB-85 no pasó), gráficos, titulares ni ideas propias. Ojos, rango y cuentas acompañan sin votar.
+- **Se mide solo:** anota cada decisión antes de la entrada y la califica después contra hacerles caso a todas por igual. No manda órdenes ni cambia libros.
+- **Para sumar una pieza:** [Un solo cerebro](Un_solo_cerebro.md).
+- **Falta:** resultados de LAB-CM1 y de las ideas de redes; meses de decisiones calificadas para saber si pesar así sirve.
+
+## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241, sin fusionar)
+
 ## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241)
 
 - **Pedido de Rivera:** «quiero que lo sea… que se comprometa, que se vuelva algo y alguien», sin gastar dinero; «métele todo lo que puedas»; «no le pongas un límite pero claramente que sea mío»; nombre: PROBABLE. No conciencia: que actúe como alguien recién llegado que busca, innova, se adapta y sobrevive.

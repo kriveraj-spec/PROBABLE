@@ -59,6 +59,7 @@ def _de_rama(rama: str, archivo: str) -> dict:
 def sentir(s: mente.Saber) -> None:
     """Trae lo último que ven sus ojos y lo que aprenden sus cuentas simuladas, si no estaba ya en el estado."""
     s.ojos = s.ojos or _de_rama("observador", "salidas/ojos_resumen.json")
+    s.footprint = s.footprint or _de_rama("footprint", "salidas/footprint_resumen.json")
     s.cuentas = s.cuentas or _de_rama("cuentas", "salidas/cuentas/resumen.json")
 
 
@@ -78,7 +79,7 @@ def _estado_git() -> Path:
         (d / "salidas" / "investigador_hallazgos.jsonl").write_bytes(r.stdout)
     subprocess.run(["git", "fetch", "-q", "origin", "experimentador"], cwd=RAIZ, check=False, capture_output=True)
     for f in ("salidas/experimentos_mente.jsonl", "salidas/sombra_mente.jsonl", "salidas/libro_mente.jsonl",
-              "salidas/libro_mente_estado.json"):
+              "salidas/libro_mente_estado.json", "salidas/consejo.jsonl"):
         r = subprocess.run(["git", "show", f"origin/experimentador:{f}"], cwd=RAIZ, check=False, capture_output=True)
         if r.returncode == 0:
             (d / f).write_bytes(r.stdout)

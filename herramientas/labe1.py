@@ -45,7 +45,7 @@ def _bajar(url: str, ruta: Path) -> bytes:
     return ruta.read_bytes()
 
 
-def mercado_french(carpeta: Path) -> pd.Series:
+def mercado_french(carpeta: Path, inicio: pd.Timestamp = INICIO) -> pd.Series:
     """Índice acumulado del mercado total (Mkt−RF + RF), cierres diarios."""
     with zipfile.ZipFile(io.BytesIO(_bajar(FRENCH, carpeta / "french_diario.zip"))) as z:
         texto = z.read(z.namelist()[0]).decode("latin-1")
@@ -56,7 +56,7 @@ def mercado_french(carpeta: Path) -> pd.Series:
     d.index = pd.to_datetime(d.index.astype(str).str.strip(), format="%Y%m%d")
     d.columns = d.columns.str.strip()
     r = (d["Mkt-RF"] + d["RF"]) / 100
-    r = r.loc[(r.index >= INICIO) & (r.index <= CORTE)]
+    r = r.loc[(r.index >= inicio) & (r.index <= CORTE)]
     return 100 * (1 + r).cumprod()
 
 
