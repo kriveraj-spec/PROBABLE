@@ -1,0 +1,19 @@
+name: Footprint
+on:
+  push:
+    branches: [claude/footprint]
+    paths: [.github/workflows/footprint.yml]
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: bash herramientas/entorno_nube.sh
+      - run: uv run --no-sync python -m herramientas.sonda_fp
