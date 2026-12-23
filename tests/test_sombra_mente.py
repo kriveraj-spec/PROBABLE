@@ -111,3 +111,18 @@ def test_una_corrida_por_la_tarde_no_anota_la_entrada_de_ese_dia_y_lo_tardio_se_
     a[0]["registrada"] = tarde.isoformat()
     c = sm.calificar(a, set(), _mercado(ses2))
     assert c[0]["resultado"].startswith("anulada")
+
+
+def test_regla_2_mira_el_filtro_la_sesion_anterior_y_respeta_las_viejas():
+    ses = sm.sesiones_nyse(date(2026, 6, 1), date(2027, 1, 20))
+    a = _anotada(ses)
+    assert a[0]["regla"] == 2
+    m = _mercado(ses)
+    k = ses.index(date(2027, 1, 7))  # sesión de entrada
+    d = m.cierres["DIA"].to_numpy().copy()
+    d[k - 1] = 1.0  # el día anterior DIA cae bajo su media; el día de entrada vuelve arriba
+    m.cierres["DIA"] = d
+    m._cond.clear()
+    assert sm.calificar(a, set(), m)[0]["resultado"].startswith("no aplica")
+    vieja = [{k2: v for k2, v in a[0].items() if k2 != "regla"}]  # anotada con la regla 1
+    assert sm.calificar(vieja, set(), m)[0]["resultado"] in ("acierto", "fallo")

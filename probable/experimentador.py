@@ -93,6 +93,13 @@ CERCA_DE_LO_QUE_PASO = {"fomc": "LAB-44", "subasta_larga": "LAB-50", "fin_mes": 
 # Calendarios de eventos (anclas = sesiones bursátiles conocidas de antemano)
 # ---------------------------------------------------------------------------------------------------------------
 
+def _exactas(fechas, ses: list[date]) -> list[date]:
+    """Solo las fechas que son sesión. Para informes de las 8:30 (empleo, IPC) que caen en feriado bursátil (p. ej.
+    Viernes Santo): pasarlos al lunes metería el fin de semana en la señal (auditoría de Codex, PR 243)."""
+    hay = set(ses)
+    return sorted({f for f in fechas if f in hay})
+
+
 def _en_sesion(fechas, ses: list[date], hacia_atras: bool = False) -> list[date]:
     """Lleva cada fecha a una sesión: la misma si existe, si no la siguiente (o la anterior con `hacia_atras`)."""
     idx = pd.Index(ses)
@@ -125,8 +132,8 @@ def calendarios(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[date]]:
     try:
         from probable.calendario import EMPLEO, FOMC, IPC
         out["fomc"] = _en_sesion(sorted(FOMC), ses)
-        out["ipc"] = _en_sesion(sorted(IPC), ses)
-        out["empleo"] = _en_sesion(sorted(EMPLEO), ses)
+        out["ipc"] = _exactas(IPC, ses)
+        out["empleo"] = _exactas(EMPLEO, ses)
     except Exception:  # noqa: BLE001 - sin calendarios oficiales, esos eventos quedan vacíos
         out["fomc"], out["ipc"], out["empleo"] = [], [], []
     try:

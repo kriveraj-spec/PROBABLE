@@ -59,3 +59,7 @@ gratuitas, y el resto del criterio queda igual:
 - **H3 (SCCO) se cae:** no hay precios gratis de SCCO antes de 2016 que un programa pueda leer. Las pistas
   independientes se buscan en otra prueba.
 - **Descriptivo:** sin filtro, tendencia bajista, mantener 2 sesiones, 1994–2003 contra 2004–2015 y año por año.
+
+## Adenda 2 · Corrección del calendario (23-dic-2026, después de ver el resultado)
+
+La auditoría de Codex (PR 243, `investigacion/mente03/empleo.md`) encontró errores en `calibraciones/empleo_1994_2015.json`: 1997-07-09 debía ser 1997-07-03 y 2000-01-19 debía ser 2000-01-07 (el nombre del archivo de la BLS no es la fecha de publicación), y faltaba 2003-01-10. Además, 1998-11-05 se publicó a las 13:30 tras una filtración y queda excluido, y los informes en Viernes Santo ya no se llevan al lunes. La regla, los umbrales y el tramo no cambian. Como esto se hace con el resultado ya visto, el nuevo cálculo es una **corrección de robustez**, no una prueba nueva: el resultado original queda tal cual en `LAB-E1_resultado.md` y el corregido va en `LAB-E1_correccion.md`.

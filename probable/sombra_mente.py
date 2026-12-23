@@ -9,8 +9,10 @@ se pone a prueba HACIA ADELANTE, sin órdenes:
    sesiones. La regla queda congelada antes de la entrada; en la nube el archivo se sube en el commit de
    pre-registro, así la hora del commit prueba que se anotó antes.
 2. `calificar` (después): cuando ya cerró la sesión de salida, mide la señal con la misma función del experimentador
-   (entrada al cierre, salida al cierre, costos, filtros sin mirar el futuro). Si el filtro no se cumplía al cierre de
-   entrada, la señal queda como «no aplica» (abstención registrada, no se borra).
+   (entrada al cierre, salida al cierre, costos). Regla 2 (desde 23-dic, auditoría de Codex en el PR 243): el filtro
+   se mira con el cierre de la sesión ANTERIOR a la entrada, porque al decidir una entrada al cierre todavía no se
+   conoce ese cierre. Las anotaciones viejas (sin campo «regla») se califican con la regla 1 con la que se anotaron.
+   Si el filtro no se cumplía, la señal queda como «no aplica» (abstención registrada, no se borra).
 
 El archivo es de solo agregar: una línea «anotada» por señal y, más tarde, una «calificada». Nada aquí opera, toca el
 libro paper ni lo que corre en vivo. Los precios recientes solo sirven para calificar señales anotadas antes; no se
@@ -77,8 +79,8 @@ def calendarios_futuros(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[da
     macro = raiz / "calibraciones" / "macro_proximas.json"
     ev["fomc"] = ex._en_sesion(sorted(set(FOMC) | set(_leer_fechas(raiz / "calibraciones" / "fomc_proximas.json",
                                                                     "fechas"))), ses)
-    ev["ipc"] = ex._en_sesion(sorted(set(IPC) | set(_leer_fechas(macro, "ipc"))), ses)
-    ev["empleo"] = ex._en_sesion(sorted(set(EMPLEO) | set(_leer_fechas(macro, "empleo"))), ses)
+    ev["ipc"] = ex._exactas(set(IPC) | set(_leer_fechas(macro, "ipc")), ses)
+    ev["empleo"] = ex._exactas(set(EMPLEO) | set(_leer_fechas(macro, "empleo")), ses)
     sub = set(ev.get("subasta_larga", []))
     prox = raiz / "salidas" / "subastas_proximas.jsonl"
     if prox.exists():
@@ -93,6 +95,14 @@ def calendarios_futuros(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[da
 
 def clave(e: ex.Espec, evento: date) -> str:
     return f"{e.id}@{evento.isoformat()}"
+
+
+REGLA = 2  # 1: filtro con el cierre de entrada; 2: con el cierre de la sesión anterior (sin mirar el cierre de entrada)
+
+
+def filtro_en(a: dict, ent: int) -> int:
+    """Sesión con la que se evalúa el filtro de una señal anotada, según la regla con que se anotó."""
+    return ent - 1 if a.get("regla", 1) >= 2 else ent
 
 
 def antes_de_entrar(registrada: datetime, entrada: date) -> bool:
@@ -125,7 +135,7 @@ def agendar(cands: list[tuple[ex.Espec, str]], ses: list[date], eventos: dict[st
             out.append({"tipo": "anotada", "clave": k, "id": e.id, "nivel": nivel, "espec": asdict(e),
                         "descripcion": e.describir(), "evento_fecha": ev.isoformat(),
                         "entrada": ses[ent].isoformat(), "salida": ses[sal].isoformat(),
-                        "registrada": ahora.isoformat(timespec="seconds")})
+                        "registrada": ahora.isoformat(timespec="seconds"), "regla": REGLA})
     return out
 
 
@@ -150,10 +160,10 @@ def calificar(anotadas: list[dict], calificadas: set[str], m: ex.Mercado) -> lis
         if pos.get_loc(sal_f) != ent + e.dias or pos.get_loc(ev) + e.desfase - 1 != ent:
             out.append({**base, "resultado": "sesiones distintas a las anotadas"})
             continue
-        if not m.condicion(e.activo, e.filtro)[ent]:
-            out.append({**base, "resultado": "no aplica (el filtro no se cumplía al cierre de entrada)"})
+        if not m.condicion(e.activo, e.filtro)[filtro_en(a, ent)]:
+            out.append({**base, "resultado": "no aplica (el filtro no se cumplía al decidir)"})
             continue
-        g = ex.ganancias(m, e, anclas=[ev])
+        g = ex.ganancias(m, ex.Espec(**{**a["espec"], "filtro": "ninguno"}), anclas=[ev])
         if g.empty:
             out.append({**base, "resultado": "sin datos"})
             continue

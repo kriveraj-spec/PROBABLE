@@ -87,9 +87,15 @@ def mercado(carpeta: Path) -> ex.Mercado:
     return ex.Mercado(c, {ACC: costo("SPY"), BONO: costo("IEF")})
 
 
+# Informes que no se publicaron a las 8:30 (la regla supone conocerlos recién ese día): 1998-11-05 salió a las 13:30
+# tras una filtración del día 4 (auditoría de Codex, PR 243).
+EXCLUIR = {date(1998, 11, 5)}
+
+
 def fechas(m: ex.Mercado, archivo: str = "empleo_1994_2015.json", clave: str = "empleo") -> list[date]:
+    """Fechas de publicación que son sesión bursátil. Un informe en feriado (Viernes Santo) no se lleva al lunes."""
     d = json.loads((RAIZ / "calibraciones" / archivo).read_text(encoding="utf-8"))[clave]
-    return ex._en_sesion(sorted(date.fromisoformat(x) for x in d), m.ses)
+    return ex._exactas({date.fromisoformat(x) for x in d} - EXCLUIR, m.ses)
 
 
 def jobs(m: ex.Mercado) -> list[date]:
