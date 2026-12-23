@@ -518,3 +518,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
+
+### LAB-OJ1: Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)
+
+Usa velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante, con frecuencia intradía (hasta el cierre).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_OJ1.md`.
