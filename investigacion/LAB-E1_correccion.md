@@ -50,5 +50,5 @@ Pre-registro: `investigacion/LAB-E1_preregistro.md`. Acciones: mercado total (Ke
 
 - Calendario corregido según la auditoría de Codex (PR 243): 1997-07-03, 2000-01-07 y 2003-01-10; 1998-11-05 excluido (publicado a las 13:30 tras una filtración); los informes en Viernes Santo ya no pasan al lunes. Ver la adenda 2 del pre-registro.
 - Es una corrección de robustez hecha con el resultado original ya visto, no una prueba nueva. El original sigue en `LAB-E1_resultado.md` (180 eventos, 60 %, +20,2 pb).
-- Con el calendario corregido la pista se mantiene: 174 eventos, 59 % de aciertos, +21,3 pb. La revisión independiente del PR 246 obtuvo 103/174 y +19,5 pb; la diferencia es menor y no cambia el veredicto.
+- Con el calendario corregido la pista se mantiene: 174 eventos, 59 % de aciertos, +21,3 pb. Este recálculo usa la **regla 1** (tendencia medida al cierre de entrada, D−1), igual que el pre-registro. Con la **regla 2**, la que sigue la sombra desde el 23-dic (tendencia un día antes, D−2), la revisión independiente del PR 246 da 103/174 ganancias y +19,5 pb (`investigacion/revision_m03.json`), sin p calculado. Las fechas coinciden.
 - El p de H1 y H2 es de la **media** (sorteo de medias contra la base), no del porcentaje de aciertos.
