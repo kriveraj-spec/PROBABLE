@@ -12,6 +12,9 @@ on:
   schedule:
     - cron: "24 * * * *"
   workflow_dispatch:
+  push:
+    branches: [claude/footprint]
+    paths: [.github/workflows/footprint_vivo.yml]
 
 permissions:
   contents: write
