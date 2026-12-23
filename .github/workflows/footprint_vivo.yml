@@ -2,7 +2,7 @@
 # Solo LEE operaciones: no manda órdenes, no toca la cuenta paper ni `estado-paper`; escribe en la rama `footprint`.
 # Lo despierta cada corrida de «Cuenta paper» y, de respaldo, el reloj de GitHub (la cripto no cierra). Con la bolsa abierta, un turno se
 # queda mirando cada 15 min y solo pide lo nuevo; así usa pocos pedidos de la clave que comparte con la cuenta paper.
-# Para detenerlo: desactivar este workflow en la pestaña Actions.
+# Para detenerlo ahora: desactivar este workflow en la pestaña Actions.
 name: Footprint en vivo
 
 on:

@@ -99,3 +99,20 @@ def test_espera_solo_con_la_bolsa_abierta():
     assert f.espera(AHORA) == pytest.approx((16 - 7 + 0.5) * 60)  # la vela de 19:00 está lista a las 19:16:30
     assert f.espera(datetime(2026, 12, 23, 23, 0, tzinfo=UTC)) is None
     assert f.espera(datetime(2026, 12, 25, 16, 0, tzinfo=UTC)) is None
+
+
+def test_binance_en_vivo_no_pierde_ni_repite(monkeypatch):
+    """Una API de mentira con páginas de 1000: el resultado debe ser exactamente lo que hay en el tramo."""
+    from types import SimpleNamespace
+    ini = datetime(2026, 12, 23, 10, 0, tzinfo=UTC)
+    t0 = int(ini.timestamp() * 1000)
+    horas = np.sort(np.random.default_rng(0).integers(t0 - 60_000, t0 + 2_760_000, 9000))
+    todas = [{"a": i, "p": "1", "q": str(i), "f": i, "l": i, "T": int(t), "m": bool(i % 2), "M": True} for i, t in enumerate(horas)]
+
+    def get(url, params, timeout):
+        i = params["fromId"] if "fromId" in params else int(np.searchsorted(horas, params["startTime"]))
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: todas[i:i + 1000])
+    monkeypatch.setattr(op.requests, "get", get)
+    d = op.binance_vivo("X", ini, ini + timedelta(minutes=40))
+    dentro = [x["a"] for x in todas if t0 <= x["T"] < t0 + 2_400_000]
+    assert d.cantidad.astype(int).tolist() == dentro and d.t.is_monotonic_increasing

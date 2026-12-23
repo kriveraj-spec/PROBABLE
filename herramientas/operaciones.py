@@ -13,7 +13,9 @@ import os
 import threading
 import time
 import zipfile
-from datetime import UTC, date, datetime
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, date, datetime, timedelta
+from itertools import pairwise
 
 import numpy as np
 import pandas as pd
@@ -64,8 +66,18 @@ def binance_dia(simbolo: str, dia: date) -> pd.DataFrame | None:
     return d if d.t.is_monotonic_increasing else d.sort_values("t", kind="stable", ignore_index=True)
 
 
-def binance_vivo(simbolo: str, desde: datetime, hasta: datetime, paginas: int = 3000) -> pd.DataFrame:
-    """Operaciones de [desde, hasta) por la API pública, sin clave. Avanza por identificador para no perder ninguna."""
+def binance_vivo(simbolo: str, desde: datetime, hasta: datetime) -> pd.DataFrame:
+    """Operaciones de [desde, hasta) por la API pública, sin clave. Baja tramos de 15 min a la vez (8 como mucho, menos
+    de la mitad del límite de Binance): seguidas, ocho horas de Bitcoin son 500 páginas y tardan seis minutos."""
+    cortes = [desde]
+    while cortes[-1] < hasta:
+        cortes.append(min(cortes[-1] + timedelta(minutes=15), hasta))
+    with ThreadPoolExecutor(8) as ej:
+        return pd.concat(ej.map(lambda ab: _tramo_vivo(simbolo, *ab), pairwise(cortes)), ignore_index=True)
+
+
+def _tramo_vivo(simbolo: str, desde: datetime, hasta: datetime, paginas: int = 3000) -> pd.DataFrame:
+    """Un tramo, avanzando por identificador para no perder ninguna operación."""
     fin = int(hasta.timestamp() * 1000)
     filas, params = [], {"symbol": simbolo, "startTime": int(desde.timestamp() * 1000), "limit": 1000}
     for _ in range(paginas):
