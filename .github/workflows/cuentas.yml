@@ -1,0 +1,74 @@
+# Muchas cuentas simuladas moviéndose toda la sesión (pedido de Rivera, 23-dic-2026; investigacion/LAB_CM1.md).
+# Solo LEE precios y titulares: no manda órdenes, no toca la cuenta paper y no escribe en `estado-paper`. Todo queda en la
+# rama `cuentas`. Lo despierta cada corrida de «Cuenta paper» (cron-job.org) y, de respaldo, el reloj de GitHub. Un turno
+# se queda hasta el cierre; el que espera en la cola toma la posta.
+# Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Cuentas
+
+on:
+  workflow_run:
+    workflows: ["Cuenta paper"]
+    types: [requested]
+  schedule:
+    - cron: "25 13-20 * * 1-5"
+  workflow_dispatch:
+  push:  # mientras el PR está en revisión: cambiar este archivo en su rama reinicia el turno con el código nuevo
+    branches: ["claude/project-thread-5bvz8t"]
+    paths: [".github/workflows/cuentas.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cuentas
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+jobs:
+  operar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: cuentas
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Cómo iban las cuentas (rama cuentas, con historia)
+        run: |
+          E="$RUNNER_TEMP/cuentas"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/salidas/cuentas" && cd "$E"
+          if [ -d salidas/cuentas ]; then cp -r salidas/cuentas/. "$GITHUB_WORKSPACE/salidas/cuentas/"; fi
+      - name: Operar en simulación hasta el cierre
+        run: |
+          E="$RUNNER_TEMP/cuentas"; FALLOS=0; FIN=$(( $(date +%s) + 330 * 60 ))
+          while QUEDAN=$(( (FIN - $(date +%s)) / 60 )); [ "$QUEDAN" -gt 0 ] && \
+                uv run --locked --no-sync python -m herramientas.cuentas esperar --minutos "$QUEDAN"; do
+            if ! uv run --locked --no-sync python -m herramientas.cuentas mirar; then
+              FALLOS=$((FALLOS + 1)); echo "::warning::vuelta fallida ($FALLOS)"
+              if [ "$FALLOS" -ge 8 ]; then exit 1; fi
+              sleep 45; continue
+            fi
+            FALLOS=0
+            mkdir -p "$E/salidas/cuentas" "$E/coordinacion"
+            cp salidas/cuentas/* "$E/salidas/cuentas/"
+            cp coordinacion/Cuentas.md "$E/coordinacion/"
+            # Cada vuelta es un commit: su hora prueba que la razón se escribió antes del resultado.
+            ( cd "$E" && git add -A && \
+              git -c user.name=probable-cuentas -c user.email=probable-cuentas@users.noreply.github.com commit -q -m "Vuelta $(date -u +%FT%H:%MZ)" && \
+              git push -q origin "$RAMA" ) || echo "::warning::no se pudo publicar esta vuelta"
+          done
