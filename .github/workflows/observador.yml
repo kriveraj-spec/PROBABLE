@@ -13,6 +13,9 @@ on:
   schedule:
     - cron: "40 13-20 * * 1-5"
   workflow_dispatch:
+  push:  # TEMPORAL: prueba en vivo antes de fusionar; se quita al terminar
+    branches: [claude/project-thread-3mfyet]
+    paths: [.github/workflows/observador.yml]
 
 permissions:
   contents: write
