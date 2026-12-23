@@ -69,3 +69,19 @@ def test_la_revision_se_anota_el_dia_de_la_entrada_y_una_vez(tmp_path, monkeypat
     regs = sm.leer(tmp_path / "consejo.jsonl")
     assert "6 de 6 lecturas a favor" in co.informe(co.leer_piezas(), co.pesos(co.leer_piezas(), regs), [], regs, dia)
     assert co.vivido(regs) == {}
+
+
+def test_sigue_la_operacion_abierta_con_el_lado_que_tomo(tmp_path):
+    f = [d.date() for d in pd.bdate_range("2025-06-02", "2026-12-29") if d.date() != date(2026, 12, 25)]
+    sube = np.where([d <= date(2026, 12, 23) for d in f], 1.0, -5.0).cumsum() + 100
+    barras = {a: _barras(pd.Series(sube if a not in ("TLT", "IEF") else np.full(len(f), 100.0), index=f)) for a in
+              ("SPY", "QQQ", "IWM", "EFA", "TLT", "IEF")}
+    p = next(x for x in co.leer_piezas() if x["id"] == "rebalanceo_pares")
+    d = {"clave": "c", "pieza": p["id"], "accion": "APOSTAR", "regla": p["regla"], "entrada": "2026-12-23",
+         "salida": "2026-12-31", "hora_entra": "cierre"}
+    ahora = datetime(2026, 12, 29, 9, 3, tzinfo=UTC)
+    r = co.revisar([d], [], barras, ahora)
+    # hasta la entrada las acciones subían: vende acciones; después cayeron y el lado no cambia
+    assert r[0]["momento"] == "seguimiento" and r[0]["detalle"]["SPY"]["lado"] == "vende" and r[0]["va_pb"] > 0
+    assert co.revisar([d], r, barras, ahora) == [] and "Con la operación abierta" in co.frase_plazos(r[0])
+    assert co.revisar([d], [], barras, datetime(2027, 1, 4, 9, 3, tzinfo=UTC)) == []

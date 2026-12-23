@@ -8,8 +8,9 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Resultado:** 270.000 caminos simulados. **No aprueba:** a 3 años, US$ 12.000 quedan en US$ 17.437 (mediana) contra US$ 18.217 de solo SPY. Cae menos (16,8 % contra 19,9 %) y en las crisis protege (+US$ 1.477 en un año), pero en general queda por debajo de SPY en 73 % de los caminos.
 - **Por qué:** la defensa (bajar a medio SPY con la tendencia rota) cuesta US$ 930 de media en 3 años; las señales suman unos US$ 280. Sin defensa el cerebro le gana a SPY en 88 % de los caminos, si la ventaja es la que el consejo cree.
 - **Piezas:** aportan rebalanceo y Fed; empleo queda en cero con costos dobles; aprender dentro del camino no aporta. [Tablas](../investigacion/LAB_EX1_resultados.md).
-- **Nuevo en el consejo:** el día de cada entrada mira día, semana y mes con sus máximos y mínimos y lo anota. LAB-EX2 dirá si debe frenar (se corre tras el cierre). La mente también cuenta el footprint.
-- **Falta:** LAB-EX2; sumar cuentas e indicadores al examen. La defensa no se quita mirando este resultado: decidirlo pide su propia prueba con años anteriores a 2016.
+- **Nuevo en el consejo:** el día de cada entrada, y cada sesión mientras la operación sigue abierta, mira día, semana y mes con sus máximos y mínimos y lo anota. LAB-EX2 dirá si debe frenar (se corre tras el cierre). La mente también cuenta el footprint.
+- **La defensa con 1928–2015 (LAB-EX3):** no pasa (+0,15 pb por día contra la misma proporción fija, p 0,25). A 3 años deja US$ 557 menos (mediana, sobre US$ 12.000), pero la caída del 5 % peor baja de 55 % a 36 %. Es un cinturón, no una ganancia. **Decide Rivera** si la conserva. [Tablas](../investigacion/LAB_EX3_resultados.md).
+- **Falta:** LAB-EX2; sumar cuentas e indicadores al examen.
 
 ## 23 de diciembre de 2026, tarde · Claude · Un solo cerebro: el consejo (PR aparte, encima del 241)
 

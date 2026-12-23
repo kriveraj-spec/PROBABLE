@@ -1,7 +1,7 @@
 """El consejo de PROBABLE (probable/consejo.py) en la nube, dentro de la tanda nocturna del experimentador.
 
     uv run python -m herramientas.consejo decidir      # de madrugada, antes de abrir: pesa, decide y anota
-    uv run python -m herramientas.consejo revisar      # el día de la entrada: mira todos los plazos y lo anota
+    uv run python -m herramientas.consejo revisar      # al entrar y mientras sigue abierta: mira los plazos y lo anota
     uv run python -m herramientas.consejo calificar    # después: califica lo anotado con precios reales
     uv run python -m herramientas.consejo pesos        # solo muestra cuánto pesa cada pieza
 
@@ -114,9 +114,9 @@ def diarias_alpaca(activos: list[str], ahora: datetime) -> dict:
 def revisar(ahora: datetime, diarias_fn=diarias_alpaca) -> list[dict]:
     regs = sm.leer(REGISTRO)
     hoy = ahora.astimezone(co.NY).date()
-    tocan = [r for r in regs if r["tipo"] == "decision" and r["entrada"] == hoy.isoformat()]
+    tocan = [r for r in regs if r["tipo"] == "decision" and r["entrada"] <= hoy.isoformat() <= r["salida"]]
     nuevas = []
-    if tocan:
+    if tocan and cierres_nyse(hoy, hoy):  # solo en días con mercado
         activos = sorted({a for r in tocan for a in (r["regla"].get("patas") or [x for p in r["regla"]["pares"] for x in p])})
         nuevas = co.revisar(tocan, regs, diarias_fn(activos, ahora), ahora, cierres_nyse(hoy, hoy))
         _agregar(nuevas)

@@ -228,40 +228,68 @@ def mirar_plazos(lados: list[tuple[str, int]], diarias: dict, momento: datetime)
             "detalle": detalle}
 
 
+def _sentido(diarias: dict, entrada: date, hoy: date) -> Callable[[str, str], int]:
+    """Contra lo que hizo el mes hasta la entrada. Antes de entrar usa los cierres de hasta ayer (el definitivo se fija
+    con el cierre de entrada)."""
+    def lado(a: str, b: str) -> int:
+        m = []
+        for x in (a, b):
+            c = diarias[x].loc[[f <= entrada and f < hoy for f in diarias[x].fecha]]
+            previo = c.loc[[(f.year, f.month) != (entrada.year, entrada.month) for f in c.fecha]]
+            m.append(c.close.iloc[-1] / previo.close.iloc[-1])
+        return -1 if m[0] > m[1] else 1
+    return lado
+
+
+def _va_pb(lados: list[tuple[str, int]], diarias: dict, entrada: date, cestas: int) -> float | None:
+    """Cómo va, sin costos y con cierres, desde el cierre de entrada."""
+    r = 0.0
+    for a, s in lados:
+        x = diarias[a].set_index("fecha").close
+        if entrada not in x.index:
+            return None
+        r += s * (x.iloc[-1] / x[entrada] - 1)
+    return round(1e4 * r / cestas, 1)
+
+
 def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora: datetime,
             cierres: dict[str, time] | None = None) -> list[dict]:
-    """La mirada del día de cada entrada, anotada antes de operar y una sola vez."""
-    hoy = ahora.astimezone(NY).date().isoformat()
-    ya = {r["clave"] for r in registros if r.get("tipo") == "revision"}
+    """La mirada a los plazos: el día de la entrada, antes de operar, y cada sesión mientras la operación sigue abierta.
+    Una por decisión y día."""
+    hoy = ahora.astimezone(NY).date()
+    ya = {(r["clave"], r["dia"]) for r in registros if r.get("tipo") == "revision"}
     out = []
     for d in decisiones:
-        if d["entrada"] != hoy or d["clave"] in ya or not a_tiempo(hoy, d["hora_entra"], ahora, (cierres or {}).get(hoy, time(16, 0))):
+        entra = date.fromisoformat(d["entrada"])
+        if not d["entrada"] <= hoy.isoformat() <= d["salida"] or (d["clave"], hoy.isoformat()) in ya:
             continue
-
-        def sentido(a: str, b: str) -> int:
-            """Contra lo que hizo el mes, con los cierres de hasta ayer (el definitivo se fija al entrar)."""
-            m = []
-            for x in (a, b):
-                c = diarias[x].loc[[f < date.fromisoformat(hoy) for f in diarias[x].fecha]]
-                previo = c.loc[[(f.year, f.month) != (int(hoy[:4]), int(hoy[5:7])) for f in c.fecha]]
-                m.append(c.close.iloc[-1] / previo.close.iloc[-1])
-            return -1 if m[0] > m[1] else 1
+        abierta = entra < hoy
+        if not abierta and not a_tiempo(d["entrada"], d["hora_entra"], ahora, (cierres or {}).get(d["entrada"], time(16, 0))):
+            continue
         try:
-            x = mirar_plazos(patas(d["regla"], sentido), diarias, ahora)
+            lados = patas(d["regla"], _sentido(diarias, entra, hoy))
+            x = mirar_plazos(lados, diarias, ahora)
+            if abierta and d["hora_entra"] == "cierre":
+                x["va_pb"] = _va_pb(lados, diarias, entra, len(d["regla"].get("pares", [1])))
         except (KeyError, IndexError, ValueError):
             x = {"lecturas": 0}
-        out.append({"tipo": "revision", "clave": d["clave"], "pieza": d["pieza"], "accion": d["accion"], "entrada": hoy,
-                    **x, "registrada": ahora.isoformat(timespec="seconds")})
+        out.append({"tipo": "revision", "momento": "seguimiento" if abierta else "entrada", "clave": d["clave"],
+                    "pieza": d["pieza"], "accion": d["accion"], "entrada": d["entrada"], "salida": d["salida"],
+                    "dia": hoy.isoformat(), **x, "registrada": ahora.isoformat(timespec="seconds")})
     return out
 
 
 def frase_plazos(r: dict) -> str:
+    sigue = r.get("momento") == "seguimiento"
+    cuando = f"Con la operación abierta (sale el {r['salida']})" if sigue else "Antes de operar"
     if not r.get("lecturas"):
-        return f"Antes de operar {r['pieza']} no pude mirar los plazos: faltaban datos."
-    t = f"Antes de operar miré día, semana y mes: {r['a_favor']} de {r['lecturas']} lecturas a favor y {r['en_contra']} en contra"
+        return f"{cuando} no pude mirar los plazos de {r['pieza']}: faltaban datos."
+    t = f"{cuando} miré día, semana y mes: {r['a_favor']} de {r['lecturas']} lecturas a favor y {r['en_contra']} en contra"
     if r["pegadas"]:
         t += f"; {r['pegadas']} pegadas a un máximo o mínimo"
-    return t + ". Por ahora lo anoto; no frena la operación."
+    if r.get("va_pb") is not None:
+        t += f"; va {r['va_pb']:+.0f} pb sin contar costos"
+    return t + ". Por ahora lo anoto; no cambia la operación."
 
 
 # ---------------------------------------------------------------- calificar
@@ -350,7 +378,7 @@ def informe(piezas: list[dict], w: dict[str, dict], voces: list[dict], registros
                                         ["- Nada con fecha en las próximas dos semanas: esperar."])
     miradas = [r for r in registros if r.get("tipo") == "revision"][-5:]
     if miradas:
-        L += ["", "## Los plazos antes de cada operación", ""] + [f"- {r['entrada']}, {por[r['pieza']]['nombre']}: {frase_plazos(r)}"
+        L += ["", "## Los plazos antes y durante cada operación", ""] + [f"- {r['dia']}, {por[r['pieza']]['nombre']}: {frase_plazos(r)}"
                                                                   for r in reversed(miradas)]
     L += ["", "## ¿Sirve pesar así?", "", frase_marcador(registros), ""]
     return "\n".join(L)

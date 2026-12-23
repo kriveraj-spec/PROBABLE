@@ -96,7 +96,7 @@ jobs:
           uv run --locked --no-sync python -m herramientas.experimentador libro-decidir || echo "::warning::libro-decidir falló"
           # El consejo: pesa cada pieza por su evidencia y anota su decisión antes de la entrada, en el mismo commit.
           uv run --locked --no-sync python -m herramientas.consejo decidir || echo "::warning::consejo decidir falló"
-          # Y si hoy toca operar, mira día, semana y mes de cada activo y lo anota (no frena: LAB-EX2).
+          # Y si hoy toca operar o hay algo abierto, mira día, semana y mes de cada activo y lo anota (no frena: LAB-EX2).
           uv run --locked --no-sync python -m herramientas.consejo revisar || echo "::warning::consejo revisar falló"
           E="$RUNNER_TEMP/exp"
           mkdir -p "$E/salidas" "$E/coordinacion"
