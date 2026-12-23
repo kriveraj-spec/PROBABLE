@@ -61,7 +61,10 @@ def _objetar():
 def preregistrar(presupuesto: int, ahora: datetime) -> list[dict]:
     from probable import dias
     semilla = int(ahora.strftime("%Y%m%d"))
-    regs = ex.preregistrar(list(dias.UNIVERSO), _estado(), presupuesto, ahora, semilla, _objetar())
+    estado = _estado()
+    if "verif" not in estado:  # estado anterior: aprende de todo lo ya verificado antes de elegir
+        ex.reconstruir_aprendizaje(estado, _libro())
+    regs = ex.preregistrar(list(dias.UNIVERSO), estado, presupuesto, ahora, semilla, _objetar())
     PREREG.parent.mkdir(parents=True, exist_ok=True)
     PREREG.write_text(json.dumps({"preregistrado": ahora.isoformat(timespec="seconds"), "semilla": semilla,
                                   "tanda": regs}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -84,6 +87,8 @@ def mercado(carpeta: Path) -> ex.Mercado:
 def probar(carpeta: Path, ahora: datetime) -> None:
     p = json.loads(PREREG.read_text(encoding="utf-8"))
     estado = _estado()
+    if "verif" not in estado:
+        ex.reconstruir_aprendizaje(estado, _libro())
     m = mercado(carpeta)
     nuevos, estado = ex.probar(m, estado, p["tanda"], p["semilla"])
     nuevos += ex.metaanalisis(m, estado, ahora, p["semilla"])

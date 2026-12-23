@@ -350,6 +350,20 @@ def _beta(estado: dict, clave: str, rng: np.random.Generator) -> float:
     return float(rng.beta(1 + f["pasa"], 1 + f["falla"]))
 
 
+REPLICAS_TEMA = 3  # con tantos activos prometedores, el tema ya no se replica: toca probarlo fuera de muestra
+
+
+def tema(e: Espec) -> str:
+    """La idea sin el activo: mismo evento, entrada, días, jugada y filtro."""
+    return f"{e.evento}|{e.desfase}|{e.dias}|{e.modo}|{e.filtro}"
+
+
+def _beta_verif(estado: dict, clave: str, rng: np.random.Generator) -> float:
+    """Segunda etapa: de lo que pasó el diseño en esta familia, ¿cuánto aguantó en 2022–24?"""
+    f = estado.get("verif", {}).get(clave, {"ok": 0, "no": 0})
+    return float(rng.beta(1 + f["ok"], 1 + f["no"]))
+
+
 def vecinos_de(e: Espec) -> list[Espec]:
     """Variantes que cambian una sola cosa: el día de entrada (al lado), cuántos días mantener, el filtro o el activo
     (por uno hermano)."""
@@ -407,8 +421,16 @@ def elegir(candidatos: list[Espec], estado: dict, k: int, rng: np.random.Generat
     for c in pool:
         th = (_beta(estado, "evento:" + c.evento, rng) + _beta(estado, "modo:" + c.modo, rng)
               + _beta(estado, "activo:" + c.activo, rng) + _beta(estado, "filtro:" + c.filtro, rng)) / 4
+        # Aprender de lo que se cayó al verificar: familias que pasan el diseño y se caen en 2022–24 pesan menos.
+        vf = (_beta_verif(estado, "evento:" + c.evento, rng) + _beta_verif(estado, "modo:" + c.modo, rng)
+              + _beta_verif(estado, "filtro:" + c.filtro, rng)) / 3
+        th = 0.6 * th + 0.4 * vf
         rel = (0.15 * (c.activo in NUCLEO) + 0.10 * (c.evento in CERCA_DE_LO_QUE_PASO)
                + 0.10 * (c.evento in estado.get("eventos_amplios", ())))
+        n_tema = len(estado.get("temas", {}).get(tema(c), []))
+        # Replicar una idea prometedora en otro activo vale la pena hasta tener REPLICAS_TEMA; después, cada prueba
+        # más gasta nivel de LORD++ en lo mismo: mejor probar el tema fuera de muestra (lo propone la mente).
+        rel += 0.15 if 0 < n_tema < REPLICAS_TEMA else -0.20 if n_tema >= REPLICAS_TEMA else 0.0
         nov = -0.03 * min(vecinos.get((c.evento, c.activo), 0), 10)
         puntaje.append(th + rel + nov)
     orden = np.argsort(puntaje)[::-1]
@@ -435,6 +457,26 @@ def _aprender(estado: dict, e: Espec, paso: bool) -> None:
     for clave in ("evento:" + e.evento, "modo:" + e.modo, "activo:" + e.activo, "filtro:" + e.filtro):
         f = estado["familias"].setdefault(clave, {"pasa": 0, "falla": 0})
         f["pasa" if paso else "falla"] += 1
+
+
+def _aprender_verif(estado: dict, e: Espec, aguanto: bool) -> None:
+    for clave in ("evento:" + e.evento, "modo:" + e.modo, "filtro:" + e.filtro):
+        f = estado.setdefault("verif", {}).setdefault(clave, {"ok": 0, "no": 0})
+        f["ok" if aguanto else "no"] += 1
+    if aguanto:
+        activos = estado.setdefault("temas", {}).setdefault(tema(e), [])
+        if e.activo not in activos:
+            activos.append(e.activo)
+
+
+def reconstruir_aprendizaje(estado: dict, libro: list[dict]) -> dict:
+    """Rehace `verif` y `temas` desde el libro (para estados anteriores a esta versión). No cambia veredictos."""
+    estado["verif"], estado["temas"] = {}, {}
+    for r in libro:
+        if r.get("verificacion") and "espec" in r and r.get("tipo") != "amplio":
+            v = str(r.get("veredicto", ""))
+            _aprender_verif(estado, Espec(**r["espec"]), v.startswith(("PASA", "prometedora")))
+    return estado
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -487,6 +529,7 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
             reg["veredicto"] = ("PASA (candidata, sin adoptar)" if gana else
                                 "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"
                                 if bien and v["p"] < P_PROMETEDORA else "pasó el diseño, no la verificación")
+            _aprender_verif(estado, e, bien and v["p"] < P_PROMETEDORA)
         else:
             reg["veredicto"] = "descartada en el diseño"
         _aprender(estado, e, ok)
@@ -700,6 +743,13 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
                   if v else "—")
             t.append(f"| {x['descripcion']} | {d.get('z_medio', float('nan')):+.2f} | "
                      f"{100 * d.get('activos_a_favor', 0):.0f} % | {d.get('p', 1):.3f} | {vs} | {x['veredicto']} |")
+    temas = {k: v for k, v in estado.get("temas", {}).items() if len(v) >= 2}
+    if temas:
+        t += ["", "## Temas: la misma idea prometedora en varios activos", "",
+              (f"Activos parecidos se mueven juntos: un tema cuenta como UNA pista. Con {REPLICAS_TEMA} o más activos la "
+               "mente deja de replicarlo (gastaría nivel de LORD++ en lo mismo) y propone probarlo fuera de muestra."),
+              "", "| tema (evento, entrada, días, jugada, filtro) | activos |", "|---|---|"]
+        t += [f"| {k} | {', '.join(v)} |" for k, v in sorted(temas.items(), key=lambda kv: -len(kv[1]))]
     rob = estado.get("robustez", {})
     if rob:
         t += ["", "## Año por año de lo más prometedor (2016–2024, salida dentro del año)", "",

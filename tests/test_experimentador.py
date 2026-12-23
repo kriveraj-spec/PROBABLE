@@ -178,3 +178,23 @@ def test_robustez_anio_por_anio_sin_2025():
     anios = rob[e.id]["anios"]
     assert sorted(anios) == [str(y) for y in range(2016, 2025)] and all(v["n"] == 12 for v in anios.values())
     assert "Año por año" in ex.informe(libro, est, [], datetime(2026, 12, 23, tzinfo=UTC))
+
+
+def test_aprende_de_lo_que_se_cae_al_verificar_y_agrupa_temas():
+    est = ex.estado_vacio()
+    libro = []
+    for a in ("SPY", "DIA", "IWM"):
+        e = ex.Espec("empleo", a, 0, 1, "vs_TLT", "tend_arriba")
+        libro.append({"id": e.id, "espec": {**e.__dict__}, "descripcion": e.describir(), "verificacion": {"p": 0.01},
+                      "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"})
+    e = ex.Espec("opex", "QQQ", 1, 2, "corto")
+    libro.append({"id": e.id, "espec": {**e.__dict__}, "descripcion": e.describir(), "verificacion": {"p": 0.6},
+                  "veredicto": "pasó el diseño, no la verificación"})
+    ex.reconstruir_aprendizaje(est, libro)
+    assert est["temas"]["empleo|0|1|vs_TLT|tend_arriba"] == ["SPY", "DIA", "IWM"]
+    assert est["verif"]["evento:empleo"] == {"ok": 3, "no": 0} and est["verif"]["evento:opex"] == {"ok": 0, "no": 1}
+    # con el tema completo, la mente deja de replicarlo: el mismo tema en QQQ no entra entre lo elegido
+    cands = [ex.Espec("empleo", "QQQ", 0, 1, "vs_TLT", "tend_arriba"), ex.Espec("empleo", "QQQ", 0, 2, "vs_TLT", "tend_arriba")]
+    elegidos = ex.elegir(cands, est, 1, np.random.default_rng(0))
+    assert [c for c, _, _ in elegidos] == [cands[1]]
+    assert "## Temas" in ex.informe([], est, [], datetime(2026, 12, 23, tzinfo=UTC))

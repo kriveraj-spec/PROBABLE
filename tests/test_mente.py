@@ -246,3 +246,31 @@ def test_cuenta_lo_que_sigue_en_sombra(tmp_path):
     r = m.responder(m.conocer(raiz), "¿qué experimentos probaste?", AHORA)
     assert "En sombra" in r["respuesta"] and "prometedora: 1 anotadas, ninguna calificada" in r["respuesta"]
     assert "2027-01-07→2027-01-08" in r["respuesta"]
+
+
+def test_propone_probar_fuera_de_muestra_un_tema_repetido(tmp_path):
+    raiz = _raiz(tmp_path)
+    filas = []
+    for a in ("SPY", "DIA", "IWM"):
+        filas.append({"id": f"X-{a}", "preregistrado": "2026-12-23T09:03:00+00:00",
+                      "espec": {"evento": "empleo", "activo": a, "desfase": 0, "dias": 1, "modo": "vs_TLT",
+                                "filtro": "tend_arriba"},
+                      "descripcion": f"Comprar {a} contra TLT el mismo día del evento (informe de empleo)",
+                      "diseno": {"n": 70, "p": 0.002, "media_pb": 49.0},
+                      "verificacion": {"acierto": 0.67, "acierto_base": 0.53, "media_pb": 49.8, "p": 0.02},
+                      "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"})
+    (raiz / "salidas" / "experimentos_mente.jsonl").write_text("\n".join(json.dumps(f) for f in filas), encoding="utf-8")
+    props = m.proponer_temas(m.conocer(raiz))
+    t = [p for p in props if p.titulo.startswith("Probar fuera de muestra el tema")]
+    assert len(t) == 1 and "SPY, DIA, IWM" in t[0].titulo
+
+
+def test_entiende_un_saludo_y_cuenta_su_estado(tmp_path):
+    raiz = _raiz(tmp_path)
+    for q in ("PROBABLE, como estas?", "hola", "¿Qué tal, todo bien?"):
+        assert m.intencion(q) == "saludo", q
+    assert m.intencion("hola, propongo comprar oro los lunes") == "objetar"
+    r = m.responder(m.conocer(raiz), "PROBABLE, como estas?", AHORA)
+    assert r["tipo"] == "saludo"
+    assert "No tengo sentimientos" in r["respuesta"] and "Qué hago hoy" in r["respuesta"]
+    assert "No encuentro nada" not in r["respuesta"]

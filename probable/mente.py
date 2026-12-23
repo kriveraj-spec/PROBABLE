@@ -600,6 +600,44 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
              f"netos, p {v['p']:.4f}" + (" y supera el control de falsos hallazgos (LORD++)." if fuerte else
                                          "; no supera el nivel estricto, así que solo vale vigilarlo en vivo.")),
             "Claude", 0.75 if fuerte else 0.45, [x["id"]], "experimento"))
+    out += proponer_temas(s)
+    return out
+
+
+def temas_prometedores(s: Saber) -> dict[str, dict]:
+    """Agrupa lo prometedor por idea (sin el activo): si se repite en varios activos es un tema, no casualidades
+    sueltas. Son activos correlacionados, así que cuenta como UNA pista."""
+    from probable import experimentador as ex
+    out: dict[str, dict] = {}
+    for x in s.experimentos:
+        if x.get("tipo") == "amplio" or "espec" not in x:
+            continue
+        if not str(x.get("veredicto", "")).startswith(("PASA", "prometedora")):
+            continue
+        try:
+            e = ex.Espec(**x["espec"])
+        except TypeError:  # registro incompleto: no forma tema
+            continue
+        t = out.setdefault(ex.tema(e), {"activos": [], "ids": [], "ejemplo": x["descripcion"], "evento": e.evento})
+        if e.activo not in t["activos"]:
+            t["activos"].append(e.activo)
+            t["ids"].append(x["id"])
+    return out
+
+
+def proponer_temas(s: Saber) -> list[Propuesta]:
+    from probable import experimentador as ex
+    out = []
+    for t in temas_prometedores(s).values():
+        if len(t["activos"]) < ex.REPLICAS_TEMA:
+            continue
+        out.append(Propuesta(
+            f"Probar fuera de muestra el tema: {t['ejemplo'].split(' el ', 1)[-1]} ({', '.join(t['activos'])})",
+            (f"La misma idea salió prometedora en {len(t['activos'])} activos ({', '.join(t['ids'][:4])}). Seguir "
+             "replicándola en más activos gasta nivel de LORD++ en lo mismo; lo que falta es probarla en años que no "
+             "vi (antes de 2016, con índices sustitutos y fechas oficiales), pre-registrada, como LAB-E1 hizo con el "
+             "empleo."),
+            "Claude", 0.7, t["ids"][:6], "experimento"))
     return out
 
 
@@ -724,6 +762,8 @@ INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
                      r"que encontraste|metaanalisis")),
+    ("saludo", (r"^\W*(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|que hubo|habla)\b|"
+                r"como estas|como te sientes|como andas|como te va|todo bien|que haces|que cuentas|que tal estas")),
     ("quien", r"quien eres|que eres|conciencia|te conoces|presentate|eres una persona|piensas por ti"),
     ("propuestas", r"propon|que sigue|que har[ií]as|que probar|siguiente paso|ideas?\b|mejorar"),
     ("hoy", r"\bhoy\b|ahora|que hago|que hacer|manana|esta semana|proxim"),
@@ -731,6 +771,44 @@ INTENCIONES = (
     ("estado", r"como vas|como vamos|marcador|liga|paper|cuenta|resultado"),
     ("pensamientos", r"que piensas|que ves|que concluyes|reflexion|opinion"),
 )
+
+
+def charla(s: Saber, pens: list, props: list, ahora: datetime) -> list[str]:
+    """Respuesta a un saludo o charla simple: estado real en palabras sencillas (cómo voy, qué hago hoy, qué dudo).
+    Sin fingir emociones: no las tengo, pero sí un estado que puedo contar."""
+    m = marcador_acierto(s)
+    out = ["¡Hola! No tengo sentimientos, pero sí te puedo contar cómo estoy por dentro."]
+    if m["experimentos"]:
+        out.append(f"Cómo voy: llevo {m['experimentos']} experimentos propios; {m['pasan_diseno']} pasaron la primera "
+                   f"prueba, {m['pasan']} la prueba estricta y {m['prometedoras']} quedaron prometedoras.")
+        temas = sorted(temas_prometedores(s).values(), key=lambda t: -len(t["activos"]))
+        if temas and len(temas[0]["activos"]) >= 2:
+            t = temas[0]
+            out.append(f"Lo más interesante: una misma idea me sale en {len(t['activos'])} activos "
+                       f"({', '.join(t['activos'])}): {t['ejemplo']}.")
+    else:
+        out.append("Cómo voy: todavía no he corrido experimentos propios.")
+    hoy = ahora.astimezone(NY).date()
+    ev = proximos_eventos(s, hoy)
+    pend = [r for r in s.sombra if r.get("tipo") == "anotada"]
+    calif = {r.get("clave") for r in s.sombra if r.get("tipo") == "calificada"}
+    abiertas = [r for r in pend if r.get("clave") not in calif]
+    hago = ["esta noche elijo y pruebo otra tanda de experimentos a ciegas"]
+    if abiertas:
+        hago.append(f"sigo en sombra {len(abiertas)} señal(es) anotadas antes de que pasen")
+    if ev:
+        c, q, _ = ev[0]
+        hago.append(f"la próxima señal con evidencia es el {c.isoformat()} ({q})")
+    else:
+        hago.append("no hay señales con evidencia en las próximas dos semanas, así que lo correcto es esperar")
+    out.append("Qué hago hoy: " + "; ".join(hago) + ".")
+    alerta = next((t.texto for t in pens if t.tipo == "alerta"), None)
+    if alerta:
+        out.append(f"Lo que me preocupa: {alerta}")
+    elif props:
+        out.append(f"Mi duda principal: {props[0].titulo}. {props[0].porque.split('. ')[0]}.")
+    out.append("Puedes preguntarme qué probé, qué sigue o qué hacer hoy.")
+    return out
 
 
 def intencion(pregunta: str) -> str:
@@ -753,7 +831,11 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
     lineas: list[str] = []
     evidencia: list[str] = []
     confianza = "alta"
-    if tipo == "quien":
+    if tipo == "saludo":
+        lineas = charla(s, pens, props, ahora)
+        evidencia += ["salidas/experimentos_mente.jsonl", "salidas/sombra_mente.jsonl"]
+        confianza = "alta: cuento mi estado desde mis propios registros"
+    elif tipo == "quien":
         lineas = [yo["soy"], "Sé hacer: " + " ".join(yo["se_hacer"]), "No sé: " + " ".join(yo["no_se"]),
                   "Mi memoria: " + ", ".join(f"{v} {k}" for k, v in yo["memoria"].items()) + "."]
     elif tipo == "propuestas":

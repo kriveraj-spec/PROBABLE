@@ -8,6 +8,11 @@ name: Experimentador
 on:
   schedule:
     - cron: "3 9 * * *"
+  # GitHub se salta a veces los horarios programados (11 y 23 de diciembre). Respaldo: tras cada corrida de la
+  # cuenta paper (que despierta cron-job.org) se revisa si ya hubo tanda hoy; si no, corre. No toca paper.yml.
+  workflow_run:
+    workflows: ["Cuenta paper"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       presupuesto:
@@ -22,7 +27,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      correr: ${{ steps.d.outputs.correr }}
+    steps:
+      - id: d
+        env:
+          EVENTO: ${{ github.event_name }}
+          URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          if [ "$EVENTO" != "workflow_run" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          hoy=$(TZ=America/New_York date +%F)
+          git init -q t && cd t
+          if git fetch -q --depth 1 "$URL" experimentador; then
+            ultima=$(git show FETCH_HEAD:salidas/experimentos_preregistro.json | python3 -c "import json,sys,datetime,zoneinfo;t=datetime.datetime.fromisoformat(json.load(sys.stdin)['preregistrado']);print(t.astimezone(zoneinfo.ZoneInfo('America/New_York')).date())" || echo ninguna)
+          else
+            ultima=ninguna
+          fi
+          echo "Última tanda: $ultima · hoy (NY): $hoy"
+          if [ "$ultima" = "$hoy" ]; then echo "correr=false" >> "$GITHUB_OUTPUT"; else echo "correr=true" >> "$GITHUB_OUTPUT"; fi
+
   experimentar:
+    needs: decidir
+    if: needs.decidir.outputs.correr == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
