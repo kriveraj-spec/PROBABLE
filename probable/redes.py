@@ -502,10 +502,12 @@ def codigo(autor: str) -> str:
 def a_hallazgo(i: dict) -> dict:
     """La idea con la forma que ya lee la mente (`salidas/investigador_hallazgos.jsonl`)."""
     regla = f"Entrada: {i['entrada'] or 'no la dice'}. Salida: {i['salida'] or 'no la dice'}. Mercado: {i['mercado']}. Plazo: {i['plazo']}."
+    hecho = i.get("resultado", "")  # si ya se probó, manda lo que dio la prueba, no la primera impresión
+    veredicto = {"pasa": "pasa", "no_pasa": "no pasa"}[hecho] + f" ({i['prueba']})" if hecho else i["veredicto"]
     return {"doc": {"id": i["id"], "titulo": f"Idea de redes: {i['nombre']}", "resumen": regla, "publicado": i["visto"][:10],
                     "enlace": i["enlace"], "fuente": i["fuente"]},
-            "tema": "redes", "veredicto": f"idea de redes: {i['veredicto']}", "relacion": i["relacion"],
-            "util": i["veredicto"] == "nueva y comprobable", "visto": i["visto"]}
+            "tema": "redes", "veredicto": f"idea de redes: {veredicto}", "relacion": i["relacion"],
+            "util": hecho == "pasa" if hecho else i["veredicto"] == "nueva y comprobable", "visto": i["visto"]}
 
 
 # ---------------------------------------------------------------- informe

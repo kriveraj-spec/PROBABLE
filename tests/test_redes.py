@@ -171,3 +171,22 @@ def test_comandos_y_la_mente_las_encuentra(carpeta, monkeypatch):
     fuentes = json.loads(cli.FUENTES.read_text())
     assert nueva["id"] not in fuentes["cola"] and fuentes["fuentes"][nueva["autor"]]["fallaron"] == 1
     assert "**no pasa** · LAB-X" in cli.INFORME.read_text()
+
+
+def test_el_resultado_de_la_prueba_llega_a_la_mente(carpeta):
+    idea = {"id": "I-1", "nombre": "Bala", "entrada": "a", "salida": "b", "mercado": "c", "plazo": "d", "dice": "", "minuto": "",
+            "fuente": "blog", "autor": "X", "enlace": "https://x.com/a", "visto": "2026-12-23 14:30 Lima", "concepto": "",
+            "veredicto": "nueva y comprobable", "relacion": "", "prioridad": 1.0, "resultado": "", "prueba": "", "avisos": []}
+    ahora = datetime(2026, 12, 24, tzinfo=UTC)
+    cli.escribir(cli.CURADAS, [idea])
+    arxiv = {"doc": {"id": "2401.1"}, "tema": "fed", "veredicto": "nuevo", "util": True}
+    cli.escribir(cli.HALLAZGOS, [])
+    cli.tanda(ahora, 0, sin_red=True)
+    with cli.HALLAZGOS.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(arxiv) + "\n")
+    assert cli.mente._leer_jsonl(cli.HALLAZGOS)[0]["util"] is True
+    cli.resultado("I-1", "no_pasa", "LAB-R2: pierde")
+    cli.tanda(ahora, 0, sin_red=True)
+    h = cli.mente._leer_jsonl(cli.HALLAZGOS)
+    assert [x["doc"]["id"] for x in h] == ["I-1", "2401.1"] and h[1] == arxiv
+    assert h[0]["util"] is False and h[0]["veredicto"] == "idea de redes: no pasa (LAB-R2: pierde)"

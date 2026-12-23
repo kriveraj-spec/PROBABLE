@@ -58,11 +58,10 @@ def tanda(ahora: datetime, cuantas: int, sin_red: bool = False) -> list[dict]:
     FUENTES.write_text(json.dumps({"cuando": cuando, "fuentes": {a: redes.confianza(todas, a) for a in sorted({i["autor"] for i in todas})},
                                    "cola": [i["id"] for i in redes.cola(todas)]}, ensure_ascii=False, indent=1), encoding="utf-8")
     # La mente ya lee este archivo: así puede citar y objetar las ideas sin tocar su código ni la corrida en vivo.
-    ya = {h.get("doc", {}).get("id") for h in mente._leer_jsonl(HALLAZGOS)}
-    with HALLAZGOS.open("a", encoding="utf-8") as f:
-        for i in todas:
-            if i["id"] not in ya:
-                f.write(json.dumps(redes.a_hallazgo(i), ensure_ascii=False) + "\n")
+    # Las que ya estaban se rehacen en su sitio, para que un resultado nuevo reemplace a la primera impresión.
+    faltan = {i["id"]: redes.a_hallazgo(i) for i in todas}
+    antes = [faltan.pop(h.get("doc", {}).get("id"), h) for h in mente._leer_jsonl(HALLAZGOS)]
+    escribir(HALLAZGOS, [*antes, *faltan.values()])
     INFORME.write_text(redes.informe(todas, estado, notas, cuando), encoding="utf-8")
     print("\n".join(notas))
     print(f"{len(nuevas)} ideas nuevas; {len(redes.cola(todas))} en cola; informe en {INFORME.relative_to(RAIZ)}")
