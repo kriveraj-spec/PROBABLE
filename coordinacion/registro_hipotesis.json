@@ -1,1791 +1,1791 @@
 [
- {
-  "id": "G01-v1",
-  "descripcion": "Rechazo de nivel en velas de 15 min (SPY)",
-  "familia": "velas",
-  "informacion": "precio propio",
-  "frecuencia": "intradía",
-  "etiqueta": "G01-v1",
-  "documento": "investigacion/G01_v1_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.001,
-    "exceso": 0.0002,
-    "variantes": 1,
-    "potencia": 0.5,
-    "nota": "diseño prometedor",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   },
-   "validacion": {
-    "p": 0.2,
-    "exceso": 0.0001,
-    "variantes": 1,
-    "potencia": 0.5,
-    "nota": "validación SIP no confirma; IEX cambia de signo",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   }
+  {
+    "id": "G01-v1",
+    "descripcion": "Rechazo de nivel en velas de 15 min (SPY)",
+    "familia": "velas",
+    "informacion": "precio propio",
+    "frecuencia": "intradía",
+    "etiqueta": "G01-v1",
+    "documento": "investigacion/G01_v1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.001,
+        "exceso": 0.0002,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "diseño prometedor",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.2,
+        "exceso": 0.0001,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "validación SIP no confirma; IEX cambia de signo",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "G01-v2",
+    "descripcion": "G01 sin la vela de 9:30, 10 ETF",
+    "familia": "velas",
+    "informacion": "precio propio",
+    "frecuencia": "intradía",
+    "etiqueta": "G01-v2",
+    "documento": "investigacion/G01_v2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.65,
+        "exceso": -9e-05,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-1",
+    "descripcion": "24 reversiones diarias con filtros de régimen",
+    "familia": "reversión",
+    "informacion": "precio propio",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-1",
+    "documento": "investigacion/Laboratorio_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.99,
+        "exceso": 0.0,
+        "variantes": 24,
+        "potencia": 0.5,
+        "nota": "",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-2/3",
+    "descripcion": "36 variantes intradía de momentum y rupturas (Codex)",
+    "familia": "momentum intradía",
+    "informacion": "precio y volumen propios",
+    "frecuencia": "intradía",
+    "etiqueta": "PR-19",
+    "documento": "coordinacion/Impulso_revision.md",
+    "fases": {
+      "diseno": {
+        "p": 0.86,
+        "exceso": 0.00012,
+        "variantes": 36,
+        "potencia": 0.5,
+        "nota": "",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-4",
+    "descripcion": "Rotación, tendencia y calendario",
+    "familia": "baja frecuencia",
+    "informacion": "fuerza relativa y calendario",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-4",
+    "documento": "investigacion/LAB4_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.67,
+        "exceso": 0.0042,
+        "variantes": 12,
+        "potencia": 0.3,
+        "nota": "potencia baja: 58 meses",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-5-TOM",
+    "descripcion": "Cambio de mes del mercado de EE. UU. con historia larga",
+    "familia": "calendario",
+    "informacion": "calendario con historia larga (1926-2024)",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-5",
+    "documento": "investigacion/LAB5.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0005,
+        "exceso": 0.00485,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "réplica 1926–1987, p ajustado < 0,001 en ambas ventanas",
+        "umbral": 0.05,
+        "t": [
+          6.85,
+          4.57
+        ],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.138,
+        "exceso": 0.0037,
+        "variantes": 2,
+        "potencia": 0.47,
+        "nota": "la ventana −1/+3 desaparece (−0,03 %); la −4/+3 sigue (+0,37 %, p 0,046, no supera 0,0167)",
+        "umbral": 0.05,
+        "t": [
+          -0.224,
+          1.726
+        ],
+        "ncp": 1.5512092057488571
+      }
+    }
+  },
+  {
+    "id": "LAB-5-IND",
+    "descripcion": "Momentum de 10 industrias con historia larga",
+    "familia": "momentum transversal",
+    "informacion": "fuerza relativa de industrias con historia larga",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-5",
+    "documento": "investigacion/LAB5.md",
+    "fases": {
+      "diseno": {
+        "p": 0.005,
+        "exceso": 0.00224,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "IND_6_0 pasa; IND_12_1 no (p 0,056)",
+        "umbral": 0.05,
+        "t": [
+          2.9,
+          2.02
+        ],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.5,
+        "exceso": 0.00153,
+        "variantes": 1,
+        "potencia": 0.47,
+        "nota": "exceso +0,15 %, t 0,96",
+        "umbral": 0.05,
+        "t": [
+          0.962
+        ],
+        "ncp": 1.5512092057488571
+      }
+    }
+  },
+  {
+    "id": "LAB-6-TOM",
+    "descripcion": "Ventana ancha −4/+3 del cambio de mes (elegida tras LAB-5)",
+    "familia": "calendario",
+    "informacion": "calendario: ventana ancha internacional y en ETF",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-6",
+    "documento": "investigacion/LAB6.md",
+    "fases": {
+      "diseno": {
+        "p": 0.046,
+        "exceso": 0.0037,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "la validación de LAB-5 hace de diseño: la ventana se eligió después de verla",
+        "umbral": 0.05,
+        "t": [
+          1.73
+        ],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.059,
+        "exceso": 0.0035,
+        "variantes": 1,
+        "potencia": 0.45,
+        "nota": "internacional pasa (p 0,029); ETF de acciones queda en p 0,059 y no cumple el segundo criterio; placebo TLT+GLD nulo",
+        "umbral": 0.05,
+        "t": [
+          1.964,
+          1.599
+        ],
+        "ncp": 1.5188335358444716
+      }
+    }
+  },
+  {
+    "id": "LAB-7",
+    "descripcion": "Predicción mensual del mercado con VIX, prima de varianza, tasas y crédito",
+    "familia": "predicción del mercado",
+    "informacion": "volatilidad implicita y tasas de interes",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-7",
+    "documento": "investigacion/LAB7_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.206,
+        "exceso": 0.0522,
+        "variantes": 6,
+        "potencia": 0.45,
+        "nota": "mejor: VRP, R² OOS 5,2 % y t de Clark y West 1,74; la mitad de la ganancia viene de 2008-09 y 2011",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-8",
+    "descripcion": "Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos)",
+    "familia": "tendencia multiactivo",
+    "informacion": "tendencia propia de 16 mercados de varias clases de activo",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-8",
+    "documento": "investigacion/LAB8_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0005,
+        "exceso": 0.0032,
+        "variantes": 6,
+        "potencia": 0.9,
+        "nota": "réplica 1975-2009: las 6 pasan, t de 3,0 a 5,0",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.487,
+        "exceso": 0.0,
+        "variantes": 6,
+        "potencia": 0.3,
+        "nota": "2010-2024: ninguna pasa; la mejor (TSMOM_6) rinde 0,0 % anual neto y las demás pierden",
+        "umbral": 0.05,
+        "t": [
+          -1.669,
+          -0.972,
+          0.013,
+          -0.73,
+          -1.038,
+          -0.81
+        ],
+        "ncp": 1.2
+      }
+    }
+  },
+  {
+    "id": "LAB-9",
+    "descripcion": "Aprendizaje automático (ridge, boosting, bosque, ensamble) en 16 mercados",
+    "familia": "aprendizaje automático",
+    "informacion": "aprendizaje automático sobre 16 mercados multiactivo",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-9",
+    "documento": "investigacion/LAB9_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.001,
+        "exceso": 0.0029,
+        "variantes": 4,
+        "potencia": 0.7,
+        "nota": "1990-2009 fuera de muestra: pasan ridge, bosque y ensamble; el boosting no",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.589,
+        "exceso": -0.0003,
+        "variantes": 3,
+        "potencia": 0.3,
+        "nota": "2010-2024: los tres pierden; correlación 0,6-0,7 con la regla de tendencia",
+        "umbral": 0.05,
+        "t": [
+          -1.4,
+          -0.538,
+          -0.282
+        ],
+        "ncp": 1.2
+      }
+    }
+  },
+  {
+    "id": "LAB-10",
+    "descripcion": "Cartera de primas de riesgo (acciones, plazo, carry, volatilidad) contra solo acciones",
+    "familia": "primas de riesgo",
+    "informacion": "primas de riesgo de cuatro clases (acciones, plazo, carry y volatilidad)",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-10",
+    "documento": "investigacion/LAB10_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.013,
+        "exceso": 0.004,
+        "variantes": 3,
+        "potencia": 0.45,
+        "nota": "1994-2009: Sharpe 0,86-1,09 frente a 0,33 de solo acciones; las 3 pasan",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      },
+      "validacion": {
+        "p": 0.886,
+        "exceso": -0.003,
+        "variantes": 3,
+        "potencia": 0.45,
+        "nota": "2010-2024: acciones excepcionales (Sharpe 0,86); la cartera rinde 3,5 % con caída de -10 % pero no supera el Sharpe",
+        "umbral": 0.05,
+        "t": [
+          -1.196,
+          -2.009,
+          -1.603
+        ],
+        "ncp": 1.5
+      }
+    }
+  },
+  {
+    "id": "LAB-11",
+    "descripcion": "Lector de mercado propio: CNN, LSTM y boosting leen el gráfico de 60 días y deciden sube o baja en 65 mercados",
+    "familia": "lectura de gráficos",
+    "informacion": "secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting)",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-11",
+    "documento": "investigacion/LAB11_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.11,
+        "exceso": 0.0003,
+        "variantes": 8,
+        "potencia": 0.4,
+        "nota": "1995-2009: ninguna supera al mercado; mejor GBM a 5 días (t 2,0; p ajustado 0,11); acierto 51-54 %",
+        "umbral": 0.05,
+        "t": [
+          0.578,
+          1.038,
+          -0.354,
+          1.284,
+          2.002,
+          0.306,
+          -1.702,
+          -0.018
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-12",
+    "descripcion": "Réplica fuera de muestra (2010-2024) del mejor lector de LAB-11: GBM a 5 días, sin cambios",
+    "familia": "lectura de gráficos",
+    "informacion": "secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting)",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-12",
+    "documento": "investigacion/LAB12_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.993,
+        "exceso": -0.0005,
+        "variantes": 1,
+        "potencia": 0.55,
+        "nota": "Réplica 2010-2024 de GBM_h5 (registrada como única fase): 1,5 % anual frente a 13,4 % del mercado; t -2,4",
+        "umbral": 0.05,
+        "t": [
+          -2.407
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-13",
+    "descripcion": "Fábrica de tendencias: 198 reglas (momentum, cruces, rupturas) en 65 mercados diarios contra el mercado",
+    "familia": "tendencia",
+    "informacion": "tendencia diaria de 65 mercados (rejilla de 198 reglas)",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-13",
+    "documento": "investigacion/LAB13_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.563,
+        "exceso": 0.0001,
+        "variantes": 198,
+        "potencia": 0.2,
+        "nota": "1995-2009: ninguna de 198 reglas supera al mercado (mejor t 0,96); la tendencia tiene correlación -0,3 con el mercado",
+        "umbral": 0.05,
+        "t": [
+          0.9567730233261141,
+          0.8092393990279401,
+          0.7959890853495059,
+          0.7951745518875286,
+          0.7898411198413662,
+          0.7637473430340828,
+          0.7497399594334232,
+          0.7370324417386073,
+          0.7142058427355261,
+          0.699006865624856,
+          0.6854008117635062,
+          0.6790178353592508,
+          0.6485861191636699,
+          0.6345667495630953,
+          0.6291133443129863,
+          0.6159426018657451,
+          0.6077845782507847,
+          0.5833642729282986,
+          0.5820167094316478,
+          0.5782526026640168,
+          0.5620097657457913,
+          0.5599615548865938,
+          0.5597660552500673,
+          0.5439543573977484,
+          0.5347943388511315,
+          0.5117906348089024,
+          0.5089853989545825,
+          0.48047094700599635,
+          0.4753518976544586,
+          0.47439650203421846,
+          0.4626276698888378,
+          0.46199258210446775,
+          0.4561732748675529,
+          0.4535695629840189,
+          0.44209079960492575,
+          0.4383375715611951,
+          0.4379836716813467,
+          0.4376633964497792,
+          0.43366373913369866,
+          0.43329172846571684,
+          0.42367222217005907,
+          0.4213331365149747,
+          0.41813499436688756,
+          0.4178275536381131,
+          0.4071668459722291,
+          0.4004775903696305,
+          0.3911188190550426,
+          0.38857286269973057,
+          0.38595210481585623,
+          0.36823538460995553,
+          0.36432153925390093,
+          0.35864801611099323,
+          0.35591684728908624,
+          0.35059395377969704,
+          0.34422054384857925,
+          0.339780272307635,
+          0.3292996644120063,
+          0.32892539815510496,
+          0.31238540745760657,
+          0.2962494326698132,
+          0.2961908828517024,
+          0.28791300662210156,
+          0.2771483252399792,
+          0.276408869699445,
+          0.26869075136189763,
+          0.26780492682722157,
+          0.25635516553486964,
+          0.24307065914481749,
+          0.2419601331121884,
+          0.23903982024714227,
+          0.23186367435217817,
+          0.23108603517808513,
+          0.2273621445325045,
+          0.22342895029039272,
+          0.22322911050115035,
+          0.22216868602177925,
+          0.22165124984845241,
+          0.21959826078557554,
+          0.21650358925429555,
+          0.21419114181449775,
+          0.2124192397194156,
+          0.20034809763968414,
+          0.1934747527445486,
+          0.19033399492956218,
+          0.18960113250697344,
+          0.1863896969685466,
+          0.17477709961983426,
+          0.1733289444904508,
+          0.17116396274021511,
+          0.1695751265199708,
+          0.1657802066161073,
+          0.1600016454524817,
+          0.1583885447309755,
+          0.15538035725645494,
+          0.1550356986090518,
+          0.15250690198150058,
+          0.15124245584432827,
+          0.14372275508982207,
+          0.13961259928997366,
+          0.13735684877166437,
+          0.12717930222526147,
+          0.12128601211194955,
+          0.12021410654105388,
+          0.11317957168072384,
+          0.11249386427059492,
+          0.11143689023756588,
+          0.10935454078369722,
+          0.09990638250928852,
+          0.09704269394403442,
+          0.08510268543720333,
+          0.08494044924554052,
+          0.08200495350425163,
+          0.07810297106760866,
+          0.06941264258786872,
+          0.06794039709293215,
+          0.06379443942192244,
+          0.06377501462138015,
+          0.05519920617186066,
+          0.05464864822509245,
+          0.05388405898987133,
+          0.05122202138450998,
+          0.04575666564460237,
+          0.037457779545538784,
+          0.03293624775154487,
+          0.03184001380095304,
+          0.02927670473623746,
+          0.028496092621252595,
+          0.020187379913268678,
+          0.017656600334234666,
+          0.011123975595967521,
+          0.00591010892120008,
+          -0.0008377651915625809,
+          -0.0010853925582697153,
+          -0.0016180519909370164,
+          -0.005596955471449455,
+          -0.01094022026712363,
+          -0.012624411158699632,
+          -0.017780188973602108,
+          -0.029440264549569398,
+          -0.030913280752514104,
+          -0.038103680917081446,
+          -0.05462253256401063,
+          -0.06226709368504289,
+          -0.06380323915980218,
+          -0.07838172827741764,
+          -0.09170607821900811,
+          -0.12430360801506576,
+          -0.13300558722231787,
+          -0.13511628950497453,
+          -0.1356463562163404,
+          -0.15704398498946634,
+          -0.1614955307122891,
+          -0.1825572392279873,
+          -0.18288978723891008,
+          -0.18735452845387016,
+          -0.19210238971287635,
+          -0.19988713565873342,
+          -0.2052351999158878,
+          -0.2116559580913615,
+          -0.2176401307592904,
+          -0.22004743461213813,
+          -0.22088369259249718,
+          -0.23314999971369585,
+          -0.2345910436416847,
+          -0.23897561633865436,
+          -0.3019399329762053,
+          -0.30677292018031915,
+          -0.3371376879359282,
+          -0.33746955409816737,
+          -0.3561116820699559,
+          -0.3646792337774539,
+          -0.4237267043586034,
+          -0.44734523928218867,
+          -0.4779253070412004,
+          -0.5458440300156338,
+          -0.5510172027502903,
+          -0.5562671764996459,
+          -0.5625449464511374,
+          -0.6478461164221992,
+          -0.6651440614403493,
+          -0.6720136384491766,
+          -0.6884555090427978,
+          -0.7197835134987101,
+          -0.7938660870013854,
+          -0.9324824760615659,
+          -0.9480901314655144,
+          -0.9649747796241172,
+          -0.9777431576137678,
+          -0.9994770723937214,
+          -1.043100378650694,
+          -1.0465921286946422,
+          -1.0632140766877576,
+          -1.1597730046919827,
+          -1.181760378444372,
+          -1.18950165721865,
+          -1.3923229050904689,
+          -1.7574044694215998,
+          -2.040478080337047
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-14",
+    "descripcion": "Tendencia lenta de 65 mercados como complemento del mercado de EE. UU.",
+    "familia": "tendencia",
+    "informacion": "mercado de EE. UU. más tendencia lenta de 65 mercados",
+    "frecuencia": "diaria con rebalanceo mensual",
+    "etiqueta": "LAB-14",
+    "documento": "investigacion/LAB14_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.056,
+        "exceso": 0.00012,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "1995-2009: Sharpe 0,70 frente a 0,32 del mercado, p 0,056; validación no abierta",
+        "umbral": 0.05,
+        "t": [
+          1.553
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-15",
+    "descripcion": "Reversión de corto plazo: 108 reglas en 65 mercados diarios",
+    "familia": "reversion",
+    "informacion": "reversión de corto plazo de 65 mercados (rejilla de 108 reglas)",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-15",
+    "documento": "investigacion/LAB15_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.953,
+        "exceso": 8.625018194307184e-05,
+        "variantes": 108,
+        "potencia": 0.2,
+        "nota": "lote reversion: 0 de 108 reglas pasan el diseño (mejor t 0.30)",
+        "umbral": 0.05,
+        "t": [
+          0.30322371863902065,
+          0.23111660702521447,
+          -0.006573069437683704,
+          -0.05175333303439484,
+          -0.09203614240795041,
+          -0.20781480126936955,
+          -0.24958334673062796,
+          -0.3040599679898188,
+          -0.3186530043595718,
+          -0.39559130287434396,
+          -0.46269438701018195,
+          -0.48250379628940815,
+          -0.507674419834789,
+          -0.5085745649237327,
+          -0.5958820311131547,
+          -0.6350954658563189,
+          -0.6897799043800754,
+          -0.7002632620359801,
+          -0.7173358794990833,
+          -0.7749540833971829,
+          -0.8558758163104098,
+          -0.9085906676597434,
+          -1.0016023637109843,
+          -1.065903701891789,
+          -1.1582231009360289,
+          -1.1768383832643494,
+          -1.2467135493125399,
+          -1.2596215497181376,
+          -1.2701860728908096,
+          -1.294187276685281,
+          -1.3146878701775813,
+          -1.3182003698299471,
+          -1.3330507699345937,
+          -1.333330624839071,
+          -1.3760289429489885,
+          -1.4159176195786447,
+          -1.4216650145708931,
+          -1.5698980864711067,
+          -1.5961266877535218,
+          -1.6187033174711318,
+          -1.6317985333425977,
+          -1.6590618301477504,
+          -1.6616222681513464,
+          -1.676575140229016,
+          -1.8036814125556189,
+          -1.8159725445087747,
+          -1.821462498787995,
+          -1.8424177407106261,
+          -1.8580015376001922,
+          -1.865368095041763,
+          -1.8983796437592404,
+          -1.9679251933505244,
+          -1.9750029895921795,
+          -1.977581060537256,
+          -1.9832696707349482,
+          -2.149669259472113,
+          -2.1726418028441623,
+          -2.2025961158481953,
+          -2.2085660468906148,
+          -2.220461407108751,
+          -2.240017050095606,
+          -2.2503516773457055,
+          -2.2631580030494085,
+          -2.3302340769722005,
+          -2.334781465077892,
+          -2.3895861103334766,
+          -2.469634077571338,
+          -2.504980502863019,
+          -2.521027538386171,
+          -2.59521993884211,
+          -2.6134236222474354,
+          -2.6882497876316442,
+          -2.7698742857124983,
+          -2.7790392520051888,
+          -2.868160472765493,
+          -2.8819817813630446,
+          -2.882760595187611,
+          -2.8843744824883037,
+          -3.026751132142233,
+          -3.0917945211313165,
+          -3.160133635379613,
+          -3.2031538486495457,
+          -3.205148704047898,
+          -3.231298324183335,
+          -3.2465800073433178,
+          -3.273854587793237,
+          -3.350096042612337,
+          -3.363572311511486,
+          -3.3944859020676845,
+          -3.433530484540196,
+          -3.4695811449673983,
+          -3.6385707553425313,
+          -3.687142771604495,
+          -3.899811569783873,
+          -3.935883617583896,
+          -3.998267005563964,
+          -4.0349421661855995,
+          -4.293848022344671,
+          -4.4363787811875195,
+          -4.533726668489721,
+          -4.634151652912456,
+          -4.84771866591834,
+          -5.41238341939128,
+          -5.520975606008838,
+          -6.03989473043259,
+          -6.582008626556416,
+          -8.637366777008612,
+          -9.311983875138289
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-16",
+    "descripcion": "Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados",
+    "familia": "riesgo_bajo",
+    "informacion": "volatilidad y beta de 65 mercados (rejilla de 64 reglas)",
+    "frecuencia": "semanal y mensual",
+    "etiqueta": "LAB-16",
+    "documento": "investigacion/LAB16_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.5985,
+        "exceso": 0.00022360644582314145,
+        "variantes": 64,
+        "potencia": 0.2,
+        "nota": "lote riesgo_bajo: 0 de 64 reglas pasan el diseño (mejor t 0.89)",
+        "umbral": 0.05,
+        "t": [
+          0.8930119698178763,
+          0.841293514103158,
+          0.7175547033087872,
+          0.6888424985033023,
+          0.6078761787902737,
+          0.5768809492605665,
+          0.5754910328718635,
+          0.5670162552336413,
+          0.5362671351416708,
+          0.43407373680619993,
+          0.408397297481559,
+          0.3102166138860298,
+          0.283875128054668,
+          0.24370908748482817,
+          0.2417416215965209,
+          0.2384166968855421,
+          0.19213941440842727,
+          0.14322893512086707,
+          0.08716397951801276,
+          0.035166274018966624,
+          -0.03573286019956172,
+          -0.21302753901790142,
+          -0.24559993086491316,
+          -0.2895591662502213,
+          -0.29421115258092434,
+          -0.3190688094845494,
+          -0.33992905548196806,
+          -0.39742919015572725,
+          -0.4477337748987068,
+          -0.46683714474839205,
+          -0.5296001717977956,
+          -0.7385435742595616,
+          -0.8720743642602612,
+          -1.0881134548607323,
+          -1.189500408480547,
+          -1.4379803247110399,
+          -1.4465481309160635,
+          -1.473008921732676,
+          -1.4903988206690002,
+          -1.5114303557004518,
+          -1.5165727424789974,
+          -1.5800971158054005,
+          -1.5936055843112082,
+          -1.5989393862943666,
+          -1.602798566167051,
+          -1.6049475161813958,
+          -1.6235814807534297,
+          -1.6380186968448711,
+          -1.6384683411865184,
+          -1.6495564543202579,
+          -1.6929178775231217,
+          -1.695557016230306,
+          -1.7116728725892676,
+          -1.722871109273119,
+          -1.7337287793348213,
+          -1.743673884334305,
+          -1.7551664610270714,
+          -1.7835407370359566,
+          -1.7889698336623567,
+          -1.7912158666255815,
+          -1.8012629749275189,
+          -1.8243059157697208,
+          -1.897619008978332,
+          -1.996382459164082
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-17",
+    "descripcion": "Mercado de EE. UU. gestionado por volatilidad (3 variantes)",
+    "familia": "volatilidad",
+    "informacion": "volatilidad realizada del mes anterior del mercado de EE. UU.",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-17",
+    "documento": "investigacion/LAB17_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.6,
+        "exceso": 0.0001,
+        "variantes": 3,
+        "potencia": 0.25,
+        "nota": "1937-1975: ninguna variante supera al mercado a igual riesgo (mejor t 0,04)",
+        "umbral": 0.05,
+        "t": [
+          -1.228,
+          -0.935,
+          0.041
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-18",
+    "descripcion": "Cuenta del agente: tamaño por riesgo + tendencia (3 variantes)",
+    "familia": "agente",
+    "informacion": "VIX diario y media de 200 sesiones del mercado de EE. UU.",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-18",
+    "documento": "investigacion/LAB18_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.207,
+        "exceso": 0.0015,
+        "variantes": 3,
+        "potencia": 0.25,
+        "nota": "1991-2009: Sharpe 0,49-0,54 frente a 0,43 del mercado, sin significancia (mejor t 1,16)",
+        "umbral": 0.05,
+        "t": [
+          0.67,
+          1.159,
+          1.123
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-19",
+    "descripcion": "Estructura del VIX (VIX/VIX3M) para los próximos días (3 variantes)",
+    "familia": "volatilidad",
+    "informacion": "VIX/VIX3M diario (FRED)",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-19",
+    "documento": "investigacion/LAB19_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.671,
+        "exceso": 0.0001,
+        "variantes": 3,
+        "potencia": 0.2,
+        "nota": "2008-2015: ninguna supera al mercado a igual riesgo (mejor t 0,33)",
+        "umbral": 0.05,
+        "t": [
+          0.325,
+          -1.093,
+          -0.272
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-21",
+    "descripcion": "Promedio simple del simulador y la logística para P(caída > 5 % a un mes)",
+    "familia": "combinacion_riesgo",
+    "informacion": "volatilidad mensual del mercado",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-21",
+    "documento": "investigacion/LAB21_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.836,
+        "exceso": -0.000405,
+        "variantes": 1,
+        "potencia": 0.2,
+        "nota": "Promedio sim+log Brier 0,08613 frente a 0,08573 del simulador; correlación 0,92",
+        "umbral": 0.05,
+        "t": [
+          -0.9
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-22",
+    "descripcion": "Diferencial de crédito Baa-Aaa añadido a la volatilidad para P(caída > 5 % a un mes)",
+    "familia": "credito_riesgo",
+    "informacion": "diferencial Baa-Aaa (FRED), volatilidad mensual",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-22",
+    "documento": "investigacion/LAB22_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.44,
+        "exceso": 0.000167,
+        "variantes": 2,
+        "potencia": 0.2,
+        "nota": "Brier base 0,08647; nivel 0,08681; cambio 0,08631 (p 0,44)",
+        "umbral": 0.05,
+        "t": [
+          -0.9,
+          0.15
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-23",
+    "descripcion": "Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente",
+    "familia": "ejecucion",
+    "informacion": "SPY diario con apertura y cierre, VIX",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-23",
+    "documento": "investigacion/LAB23_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0302,
+        "exceso": 0.00076,
+        "variantes": 1,
+        "potencia": 0.3,
+        "nota": "CVaR 5% semanal -2,52% (apertura) frente a -2,59% (cierre); rend. anual 7,05% frente a 7,01%",
+        "umbral": 0.05,
+        "t": [
+          1.9
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-24",
+    "descripcion": "Ensanchar el rango de acciones individuales en las ventanas con reporte de resultados",
+    "familia": "eventos",
+    "informacion": "cierres diarios de 5 acciones y fechas de 8-K ítem 2.02 (EDGAR)",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-24",
+    "documento": "investigacion/LAB24_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.2492,
+        "exceso": 0.001092,
+        "variantes": 1,
+        "potencia": 0.3,
+        "nota": "Winkler medio A 0,15801, B 0,15692; cobertura en ventanas de reporte 75,7% (A) frente a 93,7% (B)",
+        "umbral": 0.05,
+        "t": [
+          0.68
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-25",
+    "descripcion": "Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios",
+    "familia": "volatilidad",
+    "informacion": "barras de 15 minutos y cierres diarios de 16 activos",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-25",
+    "documento": "investigacion/LAB25_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0003,
+        "exceso": 0.000434,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Winkler medio 1 sesión A 0,06805, B 0,06761 (−0,6 %); mejora en 13 de 16 activos; cobertura 89,4% frente a 89,1%",
+        "umbral": 0.05,
+        "t": [
+          3.4
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-26",
+    "descripcion": "Impulso intradía: el signo de la noche y la primera media hora predice la última media hora de SPY",
+    "familia": "intradia",
+    "informacion": "barras de 15 minutos de SPY",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-26",
+    "documento": "investigacion/LAB26_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9673,
+        "exceso": -0.000243,
+        "variantes": 1,
+        "potencia": 0.3,
+        "nota": "SPY 2022-2024: acierto del signo 50,0%, bruto -0,07 pb/día, neto -2,43 pb/día; 2016-2021 corr +0,09 pero acierto 47%",
+        "umbral": 0.05,
+        "t": [
+          -1.8
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-27",
+    "descripcion": "Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %",
+    "familia": "eventos",
+    "informacion": "fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY",
+    "frecuencia": "eventos",
+    "etiqueta": "LAB-27",
+    "documento": "investigacion/LAB27_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.1042,
+        "exceso": 0.0043,
+        "variantes": 1,
+        "potencia": 0.4,
+        "nota": "2022-2024: 412 eventos, CAR neto firmado +0,43% (IC -0,24 a +1,05); tras caídas -0,94%, tras subidas +0,05%; 2016-2021 +0,04%",
+        "umbral": 0.05,
+        "t": [
+          1.3
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-28",
+    "descripcion": "Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09",
+    "familia": "eventos",
+    "informacion": "fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY",
+    "frecuencia": "eventos",
+    "etiqueta": "LAB-28",
+    "documento": "coordinacion/Reportes_vivo.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-29",
+    "descripcion": "Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada",
+    "familia": "volatilidad",
+    "informacion": "varianza realizada diaria de barras de 15 minutos de 16 activos",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-29",
+    "documento": "investigacion/LAB29_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.3488,
+        "exceso": 6.8e-05,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Winkler A 0,06761, B 0,06755 (−0,1 %); 9 de 16 activos mejoran; cobertura 89,1 % frente a 89,0 %",
+        "umbral": 0.05,
+        "t": [
+          0.4
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-30",
+    "descripcion": "Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones",
+    "familia": "volatilidad",
+    "informacion": "VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-30",
+    "documento": "investigacion/LAB30_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0,
+        "exceso": 0.000915,
+        "variantes": 1,
+        "potencia": 0.9,
+        "nota": "Winkler A (VIX) 0,05317, B (mezcla) 0,05226 (−1,7 %); 7 de 8 ETF mejoran; cobertura 88,5 % frente a 88,4 %, más pareja entre ETF",
+        "umbral": 0.05,
+        "t": [
+          4.0
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-31",
+    "descripcion": "Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD",
+    "familia": "volatilidad",
+    "informacion": "barras de 15 minutos de BTC/USD y ETH/USD",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-31",
+    "documento": "investigacion/LAB31_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9,
+        "exceso": -0.002977,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A 0,13212, B 0,13510 (+2,3 %, peor); peor en BTC y ETH, también a 2 horas; cobertura 89,0 % en ambos",
+        "umbral": 0.05,
+        "t": [
+          -1.3
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-32",
+    "descripcion": "Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones",
+    "familia": "volatilidad",
+    "informacion": "VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-32",
+    "documento": "investigacion/LAB32_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0003,
+        "exceso": 0.002309,
+        "variantes": 1,
+        "potencia": 0.9,
+        "nota": "H1 pasa: Winkler A 0,12011, B 0,11780 (−1,9 %), 7 de 8 ETF; pero cobertura de B 86,999 % < 87 % pre-registrado: no se adopta. A cubre 86,7 %",
+        "umbral": 0.05,
+        "t": [
+          3.4
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-33",
+    "descripcion": "Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)",
+    "familia": "calibracion",
+    "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-33",
+    "documento": "investigacion/LAB33_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.3658,
+        "exceso": 0.000372,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A 0,11458, B 0,11421 (−0,3 %); cobertura 87,6 % frente a 87,8 %; mejora XLK (75,5 → 82,4 %) pero empeora otros",
+        "umbral": 0.05,
+        "t": [
+          0.4
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-34",
+    "descripcion": "Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)",
+    "familia": "busqueda_autonoma",
+    "informacion": "barras de 15 minutos de 16 activos y VIX diario",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-34",
+    "documento": "investigacion/LAB34_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.955,
+        "exceso": 9.6e-06,
+        "variantes": 9254,
+        "potencia": 0.5,
+        "nota": "9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955)",
+        "umbral": 0.05,
+        "t": [
+          1.3
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-35",
+    "descripcion": "Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)",
+    "familia": "calibracion",
+    "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-35",
+    "documento": "investigacion/LAB35_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.8055,
+        "exceso": -0.000318,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Winkler A (escala aprendida) 0,11289, B (ACI) 0,11321; cobertura 89,2 % frente a 89,1 %. La escala aprendida ya corrige la falta de cobertura (sin ella, 87,6 % en LAB-33)",
+        "umbral": 0.05,
+        "t": [
+          -0.9
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-36",
+    "descripcion": "Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo",
+    "familia": "volatilidad",
+    "informacion": "barras de 15 minutos SIP y VIX diario de 8 ETF de acciones",
+    "frecuencia": "diaria (horizonte de 5 sesiones)",
+    "etiqueta": "LAB-36",
+    "documento": "investigacion/LAB36_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.183,
+        "exceso": 0.000432,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Con la escala aprendida en ambos: Winkler A 0,11750, B 0,11707 (−0,4 %), cobertura 89,7 % los dos. La corrección absorbe casi toda la ventaja de la mezcla (−1,9 % sin ella, LAB-32)",
+        "umbral": 0.05,
+        "t": [
+          0.9
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-42-CODEX-v1",
+    "descripcion": "Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42",
+    "familia": "dirección prospectiva",
+    "informacion": "Diario prospectivo de 15 minutos de LAB-42 y predicciones externas selladas de codex-v1",
+    "frecuencia": "intradía a dos horas",
+    "etiqueta": "LAB-42-CODEX-v1",
+    "documento": "investigacion/LAB42_Codex_v1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-43",
+    "descripcion": "Rincones de dirección a 2 horas por activo, hora y movimiento del día; la tabla congelada compite en vivo en LAB-42 como rincones-v1",
+    "familia": "dirección prospectiva",
+    "informacion": "Barras SIP de 15 minutos de 16 activos, 2016–2024",
+    "frecuencia": "intradía a dos horas",
+    "etiqueta": "",
+    "documento": "investigacion/LAB43.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-44",
+    "descripcion": "Días FOMC: ensanchar el rango de 2 horas que cruza el anuncio de las 14:00 (H1) y deriva previa al anuncio (H2)",
+    "familia": "eventos",
+    "informacion": "Calendario de la Reserva Federal verificado y barras SIP de 15 minutos de 16 activos, 2016–2024",
+    "frecuencia": "intradía a dos horas y 24 horas",
+    "etiqueta": "",
+    "documento": "investigacion/LAB44.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-45",
+    "descripcion": "Calendario del mercado: semana de vencimiento de opciones, semana siguiente y víspera de feriado",
+    "familia": "eventos",
+    "informacion": "Calendario del NYSE y cierres diarios SIP de 4 índices, 2016–2024",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB45.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-44b",
+    "descripcion": "Rango de 2 horas en días FOMC con cuantiles que aprenden de las reuniones anteriores",
+    "familia": "eventos",
+    "informacion": "Calendario FOMC y barras SIP de 15 min, 16 activos, 2016–2024",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB44b.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-46",
+    "descripcion": "Prima por anuncio en los días del informe de empleo y del IPC (8:30)",
+    "familia": "eventos",
+    "informacion": "Fechas de publicación de la BLS y cierres diarios SIP de 4 índices, 2016–2024",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB46.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-47",
+    "descripcion": "Noticias leídas por Claude como rasgos (activo, signo, intensidad) y regla congelada noticias-v1 en la liga",
+    "familia": "noticias",
+    "informacion": "Titulares de Alpaca y comunicados de la Fed, en vivo desde 2026-12-14",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB47.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-48",
+    "descripcion": "Modo a presión: forzado-v1 siempre vota sube o baja con probabilidad congelada (deriva, Fed, noticias)",
+    "familia": "direccion-en-vivo",
+    "informacion": "Diario intradía en vivo, calendario FOMC y rasgos de noticias",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB48.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-49",
+    "descripcion": "Modo a presión como vida real: logístico en línea y mezclador de expertos sin memoria, siempre sube o baja, miles de simulaciones",
+    "familia": "direccion-en-vivo",
+    "informacion": "Barras SIP de 15 min, 16 activos, 2016–2024",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB49.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-50",
+    "descripcion": "Subastas del Tesoro a 10/20/30 años: TLT baja antes y se recupera después",
+    "familia": "eventos",
+    "informacion": "Fechas de subasta de fiscaldata.treasury.gov y cierres diarios SIP de TLT, 2016–2024",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB50.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-51",
+    "descripcion": "Prima por anuncio de resultados: subida en los 5 días previos y en la ventana del anuncio",
+    "familia": "eventos",
+    "informacion": "Fechas de 8-K 2.02 (EDGAR) y cierres diarios ajustados de Alpaca de 60 empresas, 2016–2024",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB51.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-50b",
+    "descripcion": "Competidor congelado subastas-v1: TLT baja en las 5 sesiones previas a subastas largas ya anunciadas",
+    "familia": "eventos",
+    "informacion": "Subastas anunciadas en fiscaldata.treasury.gov y diario intradía en vivo",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB50b.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-52",
+    "descripcion": "La cripto de la noche (BTC 16:00→9:45) anticipa QQQ/SPY de 9:45 a 11:45",
+    "familia": "intermercado",
+    "informacion": "Barras de 15 min de BTC/ETH (Alpaca) y SIP de acciones, 2021–2024",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB52.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-T1",
+    "descripcion": "Mano caliente: copiar en la liga al competidor con mejor neto de las 20 sesiones previas si su t ≥ 1,645",
+    "familia": "traders",
+    "informacion": "Resultados de la propia liga de dirección en vivo (desde 2026-12-14)",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_T1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-T2",
+    "descripcion": "Liquidez de la Fed (Druckenmiller): la semana tras subir la liquidez neta o los activos de la Fed rinde más",
+    "familia": "traders",
+    "informacion": "FRED WALCL, WDTGAL, RRPONTSYD y cierres diarios SIP de 4 índices, 2016–2024",
+    "frecuencia": "semanal",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_T2.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-53",
+    "descripcion": "Miles de escenarios diarios con justificación (10 familias × 10 activos × 3 horizontes × 1.000 caminos) calificados solos contra lo real",
+    "familia": "direccion-en-vivo",
+    "informacion": "Pronóstico diario en vivo, calendario FOMC, subastas y noticias, desde 2026-12-14",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB53.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-T8",
+    "descripcion": "Decisor integral: todas las señales validadas + costo + noticias como veto + 1/4 de Kelly + freno por racha",
+    "familia": "traders",
+    "informacion": "Señales validadas (LAB-44, LAB-50), rango vigente, noticias LAB-47 y diario de la liga; ensayo con SIP 2016–2024",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_T8.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-T3",
+    "descripcion": "Índice COT (Williams/Briese): tras especuladores muy cortos la semana rinde más que tras muy largos (SPY, TLT, GLD)",
+    "familia": "traders",
+    "informacion": "Informes COT de la CFTC 2012–2024 y cierres diarios SIP 2016–2024",
+    "frecuencia": "semanal",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_T3.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-54",
+    "descripcion": "Autoaprendiz: siempre dice sube o baja a 2 h con rasgos de velas y volumen, y corrige sus pesos con cada ventana vencida",
+    "familia": "direccion-en-vivo",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB54.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-55",
+    "descripcion": "Autoaprendiz v2: un paso por hora de vencimiento, paso menor y tasa base lenta (tras el fallo de v1)",
+    "familia": "direccion-en-vivo",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga, ya vista con v1); en vivo desde 2026-12-17",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB55.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-56",
+    "descripcion": "Análisis técnico de gráficos (soportes, líneas, figuras, Fibonacci, Gann, RSI/MACD/Bollinger): reglas del manual y rasgos del autoaprendiz v3",
+    "familia": "velas",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB56.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-57",
+    "descripcion": "explorador-v1: muestreo de Thompson sobre ideas simples (rasgos de velas, volumen, noticias y gráficos, y mezclas nuevas al azar) que aprende de todas",
+    "familia": "velas",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB57.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-58",
+    "descripcion": "Diagnóstico de por qué pierde explorador-v1 y explorador-v2 (acierto neto de costos, previa contra rachas de suerte, creencias por condición del mercado, memoria de errores)",
+    "familia": "velas",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB58.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-59",
+    "descripcion": "cerebro-v1: un solo cerebro con 69 observaciones (gráfico de 15 min, velas y volumen, gráfico diario, otros mercados, eventos) que decide esperar o sube/baja a 2 h, al cierre, a mañana o a 5 días, y aprende de cada resultado",
+    "familia": "velas",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
+    "frecuencia": "intradía y días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB59.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-60",
+    "descripcion": "cerebro-v2: el cerebro integrado se autocalibra (aprende cuánto de su predicción se cumple, β por plazo) y solo entra cuando el límite bajo de β es > 0; inclinación a 2 h calibrada",
+    "familia": "velas",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
+    "frecuencia": "intradía y días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB60.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-61",
+    "descripcion": "cerebro-v3: jurado de rasgos. Cada rasgo (gráficos, velas, volumen, diario, otros mercados, Fed) se califica solo por plazo y solo votan los que ya demostraron acertar; el voto común pasa por la autocalibración de v2",
+    "familia": "velas",
+    "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
+    "frecuencia": "intradía y días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB61.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-62",
+    "descripcion": "Metaetiquetado dentro del cerebro: la víspera de la Fed y las subastas del Tesoro proponen; el cerebro decide si entra y con cuánta fuerza según el contexto (tendencia, volatilidad, último evento)",
+    "familia": "eventos",
+    "informacion": "SIP 15 min 2016–2024 (TLT y 4 índices), fechas FOMC y subastas; 2022–2024 se juzga",
+    "frecuencia": "eventos (1–5 días)",
+    "etiqueta": "",
+    "documento": "investigacion/LAB62.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-63",
+    "descripcion": "Venta en corto del día (FINRA, sorpresa del cociente corto/total frente a 60 sesiones) anticipa 1 y 5 sesiones en 16 activos",
+    "familia": "informacion_externa",
+    "informacion": "FINRA CNMSshvol ago-2018–2024 + SIP 2016–2024; 2022–2024 se juzga",
+    "frecuencia": "días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB63.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-64",
+    "descripcion": "Gimnasio a ciegas: el cerebro integrado vive miles de vidas en mundos remuestreados de 2016–2021, aprende entre vidas qué forma de aprender rinde (Thompson sobre 216 configuraciones) y qué rasgos tienen signo estable; se verifica una vez en 2022–2024 en orden de reloj",
+    "familia": "cerebro",
+    "informacion": "SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga",
+    "frecuencia": "2 h a 5 días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB64.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-64b",
+    "descripcion": "Gimnasio a ciegas que solo premia la dirección: nota de cada vida = pb por oportunidad sobre «siempre sube» en el mismo plazo; rasgos que no varían no pueden ser robustos",
+    "familia": "cerebro",
+    "informacion": "SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga",
+    "frecuencia": "2 h a 5 días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB64b.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-65",
+    "descripcion": "Gimnasio a ciegas en días–semanas (1 día a 1 mes) con 78 activos a la vez y 17 rasgos diarios (impulso, reversión, puestos entre activos, volumen, mercado); nota sobre «siempre sube»",
+    "familia": "cerebro",
+    "informacion": "Barras diarias SIP 2016–2024 de 78 activos; gimnasio solo 2016–2021; 2022–2024 se juzga",
+    "frecuencia": "1 a 20 días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB65.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-66",
+    "descripcion": "Seguidor de tendencia con salida móvil (ruptura de canal 20/55 + stop candelabro 2/3 ATR, opción 3 escalas) en 78 activos diarios; contra cero y contra placebo con entradas al azar y mismas salidas",
+    "familia": "tendencia",
+    "informacion": "Barras diarias SIP 2015–2024 de 78 activos; elige en 2016–2021; 2022–2024 se juzga",
+    "frecuencia": "días a semanas",
+    "etiqueta": "",
+    "documento": "investigacion/LAB66.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-67",
+    "descripcion": "Impulso intradía con zona de ruido (Zarattini, Aziz y Barbon 2024): ruptura de la zona por hora del día (14 sesiones), stop con borde o VWAP, cierre a las 16:00; parámetros del artículo",
+    "familia": "tendencia",
+    "informacion": "Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga",
+    "frecuencia": "intradía (horas)",
+    "etiqueta": "",
+    "documento": "investigacion/LAB67.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-68",
+    "descripcion": "Ruptura del rango de apertura (primera vela de 15 min, stop en su extremo, objetivo 10R o cierre) en QQQ y en «acciones en juego» con volumen relativo ≥ 1,5",
+    "familia": "tendencia",
+    "informacion": "Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga",
+    "frecuencia": "intradía (horas)",
+    "etiqueta": "",
+    "documento": "investigacion/LAB68.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-69",
+    "descripcion": "Ruptura de canal 20/55 con stop 3 ATR (LAB-66) filtrada por tendencia limpia (eficiencia de Kaufman ≥ 0,3; R² 60 sesiones ≥ 0,5) o calma (ATR20 ≤ promedio de 100); contra cero y contra placebo",
+    "familia": "tendencia",
+    "informacion": "Barras diarias SIP 2015–2024 de 79 activos; elige en 2016–2021; 2022–2024 se juzga",
+    "frecuencia": "días a semanas",
+    "etiqueta": "",
+    "documento": "investigacion/LAB69.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-70",
+    "descripcion": "Evolución de estrategias: población de 200 combinaciones de 27 piezas (gráficos, impulso, puestos, reversión, calendario) y 5 filtros; compiten en mundos barajados de 2016–2021, se cruzan y mutan; decide el grupo de las 20 mejores; nota sobre «siempre comprado»",
+    "familia": "cerebro",
+    "informacion": "Barras diarias SIP 2015–2024 de 79 activos; 2016–2021 aprende; 2022–2024 se juzga (primera corrida)",
+    "frecuencia": "1 día",
+    "etiqueta": "",
+    "documento": "investigacion/LAB70.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-71",
+    "descripcion": "Más eventos con fecha conocida: IEF antes de subastas de notas a 2/3/5/7 años, TLT los 3 últimos días del mes, SPY en semanas pares del ciclo de la Fed",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024 (IEF, TLT, SPY) + fechas de subastas de fiscaldata; 2022–2024 juzga con Holm, 2016–2021 misma dirección",
+    "frecuencia": "1 día",
+    "etiqueta": "",
+    "documento": "investigacion/LAB71.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-72",
+    "descripcion": "Gráficos a 1 minuto: 10 reglas clásicas × 1/5/15 min y modelo de gradiente con 17 rasgos de gráfico/volumen; entrada en la vela siguiente, netos de spread",
+    "familia": "direccion",
+    "informacion": "Velas de 1 minuto SIP 2016–2024 de SPY, QQQ, IWM, NVDA, AAPL, MSFT, TSLA, AMD; 2022–2024 juzga",
+    "frecuencia": "1–15 minutos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB72.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-73",
+    "descripcion": "«Hasta dónde toca»: 7 figuras de gráfico (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop, contra placebo con el mismo objetivo y stop",
+    "familia": "direccion",
+    "informacion": "Velas de 1 y 5 minutos SIP 2016–2024 de 8 activos líquidos y diarias de 79 activos; 2022–2024 juzga",
+    "frecuencia": "1 minuto a 20 días",
+    "etiqueta": "",
+    "documento": "investigacion/LAB73.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-74",
+    "descripcion": "Rebalanceo de fin de mes: si en el mes SPY le ganó a TLT, en las 5 sesiones finales SPY rinde menos que TLT (y al revés)",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024 (SPY, TLT); calendario de fin de mes; 2022–2024 juzga",
+    "frecuencia": "5 días al mes",
+    "etiqueta": "",
+    "documento": "investigacion/LAB74.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-75",
+    "descripcion": "Flujos obligados: corto USO/UNG en el roll del S&P GSCI (días 5–9 de bolsa) y rebalanceo de fin de mes en 4 pares acciones−bonos; más cuenta simulada en US$ (12.000 con margen, 100 sin margen)",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024 (SPY, TLT, IEF, QQQ, IWM, EFA, USO, UNG); 2022–2024 juzga, Holm sobre 3",
+    "frecuencia": "5 días al mes",
+    "etiqueta": "",
+    "documento": "investigacion/LAB75.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-76",
+    "descripcion": "FLUJOS-01 (protocolo de Codex): 6 flujos obligados — ETF apalancados, S&P trimestral, Russell de junio, traspaso VX, pensiones trimestrales, reembolso del Tesoro — y auditoría adversaria de las 3 señales que pasaron",
+    "familia": "direccion",
+    "informacion": "Barras SIP 15 min y diarias 2016–2024, UPRO/SPXU sin ajustar, liquidaciones VX de Cboe, fechas de reembolso del Tesoro; 2022–2024 juzga, Holm sobre 6",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/FLUJOS_01_PRE.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-77",
+    "descripcion": "Gráficos activo por activo: figura elegida por activo con 2016–21 (7 figuras de lineas), juzgada en 2022–24 contra placebo",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga",
+    "frecuencia": "varias por mes",
+    "etiqueta": "",
+    "documento": "investigacion/LAB77.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-SUB1",
+    "descripcion": "¿La subasta larga del Tesoro figuraba en un calendario tentativo público (primera captura de la Wayback Machine) a T−5? Repite LAB-50 H1 marcando solo las subastas conocidas",
+    "familia": "direccion",
+    "informacion": "PDF Tentative Auction Schedule del Tesoro vía Wayback CDX, subastas de fiscaldata, barras SIP de TLT 2016–2024; juicio 2022–2024, cobertura mínima 80 %",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_SUB1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-78",
+    "descripcion": "Replay ciego diario: 24 estrategias de gráficos (Ichimoku, Heikin-Ashi, Supertrend, Gann, etc.) en 79 activos y un jurado que pesa por acierto reciente; 2016–21 elige, 2022–24 verifica",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB78.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-79",
+    "descripcion": "Aprender cuándo apostar: modelo de árboles reentrenado cada año solo con el pasado estima P(sube mañana) en 79 activos; apuesta solo si se aleja de 50 % más que un umbral elegido en 2018–21; 2022–24 verifica acierto contra el esperado sin elegir días",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB79.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-FD1",
+    "descripcion": "Seis fechas nuevas con flujo obligado o anuncio: cobertura de divisas a fin de mes, pago de dividendos, inventario semanal de gas, efectivo de fin de mes, rebalanceo entre países e informe WASDE",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_FD1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-OJ1",
+    "descripcion": "Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)",
+    "familia": "volatilidad",
+    "informacion": "velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante",
+    "frecuencia": "intradía (hasta el cierre)",
+    "etiqueta": "LAB-OJ1",
+    "documento": "investigacion/LAB_OJ1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.00025,
+        "exceso": 0.0016,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra",
+        "umbral": 0.05,
+        "t": [
+          3.48
+        ],
+        "ncp": 0.0
+      }
+    }
   }
- },
- {
-  "id": "G01-v2",
-  "descripcion": "G01 sin la vela de 9:30, 10 ETF",
-  "familia": "velas",
-  "informacion": "precio propio",
-  "frecuencia": "intradía",
-  "etiqueta": "G01-v2",
-  "documento": "investigacion/G01_v2_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.65,
-    "exceso": -9e-05,
-    "variantes": 1,
-    "potencia": 0.5,
-    "nota": "",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-1",
-  "descripcion": "24 reversiones diarias con filtros de régimen",
-  "familia": "reversión",
-  "informacion": "precio propio",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-1",
-  "documento": "investigacion/Laboratorio_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.99,
-    "exceso": 0.0,
-    "variantes": 24,
-    "potencia": 0.5,
-    "nota": "",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-2/3",
-  "descripcion": "36 variantes intradía de momentum y rupturas (Codex)",
-  "familia": "momentum intradía",
-  "informacion": "precio y volumen propios",
-  "frecuencia": "intradía",
-  "etiqueta": "PR-19",
-  "documento": "coordinacion/Impulso_revision.md",
-  "fases": {
-   "diseno": {
-    "p": 0.86,
-    "exceso": 0.00012,
-    "variantes": 36,
-    "potencia": 0.5,
-    "nota": "",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-4",
-  "descripcion": "Rotación, tendencia y calendario",
-  "familia": "baja frecuencia",
-  "informacion": "fuerza relativa y calendario",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-4",
-  "documento": "investigacion/LAB4_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.67,
-    "exceso": 0.0042,
-    "variantes": 12,
-    "potencia": 0.3,
-    "nota": "potencia baja: 58 meses",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-5-TOM",
-  "descripcion": "Cambio de mes del mercado de EE. UU. con historia larga",
-  "familia": "calendario",
-  "informacion": "calendario con historia larga (1926-2024)",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-5",
-  "documento": "investigacion/LAB5.md",
-  "fases": {
-   "diseno": {
-    "p": 0.0005,
-    "exceso": 0.00485,
-    "variantes": 2,
-    "potencia": 0.5,
-    "nota": "réplica 1926–1987, p ajustado < 0,001 en ambas ventanas",
-    "umbral": 0.05,
-    "t": [
-     6.85,
-     4.57
-    ],
-    "ncp": 0.0
-   },
-   "validacion": {
-    "p": 0.138,
-    "exceso": 0.0037,
-    "variantes": 2,
-    "potencia": 0.47,
-    "nota": "la ventana −1/+3 desaparece (−0,03 %); la −4/+3 sigue (+0,37 %, p 0,046, no supera 0,0167)",
-    "umbral": 0.05,
-    "t": [
-     -0.224,
-     1.726
-    ],
-    "ncp": 1.5512092057488571
-   }
-  }
- },
- {
-  "id": "LAB-5-IND",
-  "descripcion": "Momentum de 10 industrias con historia larga",
-  "familia": "momentum transversal",
-  "informacion": "fuerza relativa de industrias con historia larga",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-5",
-  "documento": "investigacion/LAB5.md",
-  "fases": {
-   "diseno": {
-    "p": 0.005,
-    "exceso": 0.00224,
-    "variantes": 2,
-    "potencia": 0.5,
-    "nota": "IND_6_0 pasa; IND_12_1 no (p 0,056)",
-    "umbral": 0.05,
-    "t": [
-     2.9,
-     2.02
-    ],
-    "ncp": 0.0
-   },
-   "validacion": {
-    "p": 0.5,
-    "exceso": 0.00153,
-    "variantes": 1,
-    "potencia": 0.47,
-    "nota": "exceso +0,15 %, t 0,96",
-    "umbral": 0.05,
-    "t": [
-     0.962
-    ],
-    "ncp": 1.5512092057488571
-   }
-  }
- },
- {
-  "id": "LAB-6-TOM",
-  "descripcion": "Ventana ancha −4/+3 del cambio de mes (elegida tras LAB-5)",
-  "familia": "calendario",
-  "informacion": "calendario: ventana ancha internacional y en ETF",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-6",
-  "documento": "investigacion/LAB6.md",
-  "fases": {
-   "diseno": {
-    "p": 0.046,
-    "exceso": 0.0037,
-    "variantes": 1,
-    "potencia": 0.5,
-    "nota": "la validación de LAB-5 hace de diseño: la ventana se eligió después de verla",
-    "umbral": 0.05,
-    "t": [
-     1.73
-    ],
-    "ncp": 0.0
-   },
-   "validacion": {
-    "p": 0.059,
-    "exceso": 0.0035,
-    "variantes": 1,
-    "potencia": 0.45,
-    "nota": "internacional pasa (p 0,029); ETF de acciones queda en p 0,059 y no cumple el segundo criterio; placebo TLT+GLD nulo",
-    "umbral": 0.05,
-    "t": [
-     1.964,
-     1.599
-    ],
-    "ncp": 1.5188335358444716
-   }
-  }
- },
- {
-  "id": "LAB-7",
-  "descripcion": "Predicción mensual del mercado con VIX, prima de varianza, tasas y crédito",
-  "familia": "predicción del mercado",
-  "informacion": "volatilidad implicita y tasas de interes",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-7",
-  "documento": "investigacion/LAB7_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.206,
-    "exceso": 0.0522,
-    "variantes": 6,
-    "potencia": 0.45,
-    "nota": "mejor: VRP, R² OOS 5,2 % y t de Clark y West 1,74; la mitad de la ganancia viene de 2008-09 y 2011",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-8",
-  "descripcion": "Seguimiento de tendencia en 16 mercados (acciones, divisas, petróleo, bonos)",
-  "familia": "tendencia multiactivo",
-  "informacion": "tendencia propia de 16 mercados de varias clases de activo",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-8",
-  "documento": "investigacion/LAB8_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.0005,
-    "exceso": 0.0032,
-    "variantes": 6,
-    "potencia": 0.9,
-    "nota": "réplica 1975-2009: las 6 pasan, t de 3,0 a 5,0",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   },
-   "validacion": {
-    "p": 0.487,
-    "exceso": 0.0,
-    "variantes": 6,
-    "potencia": 0.3,
-    "nota": "2010-2024: ninguna pasa; la mejor (TSMOM_6) rinde 0,0 % anual neto y las demás pierden",
-    "umbral": 0.05,
-    "t": [
-     -1.669,
-     -0.972,
-     0.013,
-     -0.73,
-     -1.038,
-     -0.81
-    ],
-    "ncp": 1.2
-   }
-  }
- },
- {
-  "id": "LAB-9",
-  "descripcion": "Aprendizaje automático (ridge, boosting, bosque, ensamble) en 16 mercados",
-  "familia": "aprendizaje automático",
-  "informacion": "aprendizaje automático sobre 16 mercados multiactivo",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-9",
-  "documento": "investigacion/LAB9_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.001,
-    "exceso": 0.0029,
-    "variantes": 4,
-    "potencia": 0.7,
-    "nota": "1990-2009 fuera de muestra: pasan ridge, bosque y ensamble; el boosting no",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   },
-   "validacion": {
-    "p": 0.589,
-    "exceso": -0.0003,
-    "variantes": 3,
-    "potencia": 0.3,
-    "nota": "2010-2024: los tres pierden; correlación 0,6-0,7 con la regla de tendencia",
-    "umbral": 0.05,
-    "t": [
-     -1.4,
-     -0.538,
-     -0.282
-    ],
-    "ncp": 1.2
-   }
-  }
- },
- {
-  "id": "LAB-10",
-  "descripcion": "Cartera de primas de riesgo (acciones, plazo, carry, volatilidad) contra solo acciones",
-  "familia": "primas de riesgo",
-  "informacion": "primas de riesgo de cuatro clases (acciones, plazo, carry y volatilidad)",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-10",
-  "documento": "investigacion/LAB10_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.013,
-    "exceso": 0.004,
-    "variantes": 3,
-    "potencia": 0.45,
-    "nota": "1994-2009: Sharpe 0,86-1,09 frente a 0,33 de solo acciones; las 3 pasan",
-    "umbral": 0.05,
-    "t": [],
-    "ncp": 0.0
-   },
-   "validacion": {
-    "p": 0.886,
-    "exceso": -0.003,
-    "variantes": 3,
-    "potencia": 0.45,
-    "nota": "2010-2024: acciones excepcionales (Sharpe 0,86); la cartera rinde 3,5 % con caída de -10 % pero no supera el Sharpe",
-    "umbral": 0.05,
-    "t": [
-     -1.196,
-     -2.009,
-     -1.603
-    ],
-    "ncp": 1.5
-   }
-  }
- },
- {
-  "id": "LAB-11",
-  "descripcion": "Lector de mercado propio: CNN, LSTM y boosting leen el gráfico de 60 días y deciden sube o baja en 65 mercados",
-  "familia": "lectura de gráficos",
-  "informacion": "secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting)",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-11",
-  "documento": "investigacion/LAB11_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.11,
-    "exceso": 0.0003,
-    "variantes": 8,
-    "potencia": 0.4,
-    "nota": "1995-2009: ninguna supera al mercado; mejor GBM a 5 días (t 2,0; p ajustado 0,11); acierto 51-54 %",
-    "umbral": 0.05,
-    "t": [
-     0.578,
-     1.038,
-     -0.354,
-     1.284,
-     2.002,
-     0.306,
-     -1.702,
-     -0.018
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-12",
-  "descripcion": "Réplica fuera de muestra (2010-2024) del mejor lector de LAB-11: GBM a 5 días, sin cambios",
-  "familia": "lectura de gráficos",
-  "informacion": "secuencia de precios diarios de 65 mercados (lectura de gráficos con redes neuronales y boosting)",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-12",
-  "documento": "investigacion/LAB12_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.993,
-    "exceso": -0.0005,
-    "variantes": 1,
-    "potencia": 0.55,
-    "nota": "Réplica 2010-2024 de GBM_h5 (registrada como única fase): 1,5 % anual frente a 13,4 % del mercado; t -2,4",
-    "umbral": 0.05,
-    "t": [
-     -2.407
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-13",
-  "descripcion": "Fábrica de tendencias: 198 reglas (momentum, cruces, rupturas) en 65 mercados diarios contra el mercado",
-  "familia": "tendencia",
-  "informacion": "tendencia diaria de 65 mercados (rejilla de 198 reglas)",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-13",
-  "documento": "investigacion/LAB13_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.563,
-    "exceso": 0.0001,
-    "variantes": 198,
-    "potencia": 0.2,
-    "nota": "1995-2009: ninguna de 198 reglas supera al mercado (mejor t 0,96); la tendencia tiene correlación -0,3 con el mercado",
-    "umbral": 0.05,
-    "t": [
-     0.9567730233261141,
-     0.8092393990279401,
-     0.7959890853495059,
-     0.7951745518875286,
-     0.7898411198413662,
-     0.7637473430340828,
-     0.7497399594334232,
-     0.7370324417386073,
-     0.7142058427355261,
-     0.699006865624856,
-     0.6854008117635062,
-     0.6790178353592508,
-     0.6485861191636699,
-     0.6345667495630953,
-     0.6291133443129863,
-     0.6159426018657451,
-     0.6077845782507847,
-     0.5833642729282986,
-     0.5820167094316478,
-     0.5782526026640168,
-     0.5620097657457913,
-     0.5599615548865938,
-     0.5597660552500673,
-     0.5439543573977484,
-     0.5347943388511315,
-     0.5117906348089024,
-     0.5089853989545825,
-     0.48047094700599635,
-     0.4753518976544586,
-     0.47439650203421846,
-     0.4626276698888378,
-     0.46199258210446775,
-     0.4561732748675529,
-     0.4535695629840189,
-     0.44209079960492575,
-     0.4383375715611951,
-     0.4379836716813467,
-     0.4376633964497792,
-     0.43366373913369866,
-     0.43329172846571684,
-     0.42367222217005907,
-     0.4213331365149747,
-     0.41813499436688756,
-     0.4178275536381131,
-     0.4071668459722291,
-     0.4004775903696305,
-     0.3911188190550426,
-     0.38857286269973057,
-     0.38595210481585623,
-     0.36823538460995553,
-     0.36432153925390093,
-     0.35864801611099323,
-     0.35591684728908624,
-     0.35059395377969704,
-     0.34422054384857925,
-     0.339780272307635,
-     0.3292996644120063,
-     0.32892539815510496,
-     0.31238540745760657,
-     0.2962494326698132,
-     0.2961908828517024,
-     0.28791300662210156,
-     0.2771483252399792,
-     0.276408869699445,
-     0.26869075136189763,
-     0.26780492682722157,
-     0.25635516553486964,
-     0.24307065914481749,
-     0.2419601331121884,
-     0.23903982024714227,
-     0.23186367435217817,
-     0.23108603517808513,
-     0.2273621445325045,
-     0.22342895029039272,
-     0.22322911050115035,
-     0.22216868602177925,
-     0.22165124984845241,
-     0.21959826078557554,
-     0.21650358925429555,
-     0.21419114181449775,
-     0.2124192397194156,
-     0.20034809763968414,
-     0.1934747527445486,
-     0.19033399492956218,
-     0.18960113250697344,
-     0.1863896969685466,
-     0.17477709961983426,
-     0.1733289444904508,
-     0.17116396274021511,
-     0.1695751265199708,
-     0.1657802066161073,
-     0.1600016454524817,
-     0.1583885447309755,
-     0.15538035725645494,
-     0.1550356986090518,
-     0.15250690198150058,
-     0.15124245584432827,
-     0.14372275508982207,
-     0.13961259928997366,
-     0.13735684877166437,
-     0.12717930222526147,
-     0.12128601211194955,
-     0.12021410654105388,
-     0.11317957168072384,
-     0.11249386427059492,
-     0.11143689023756588,
-     0.10935454078369722,
-     0.09990638250928852,
-     0.09704269394403442,
-     0.08510268543720333,
-     0.08494044924554052,
-     0.08200495350425163,
-     0.07810297106760866,
-     0.06941264258786872,
-     0.06794039709293215,
-     0.06379443942192244,
-     0.06377501462138015,
-     0.05519920617186066,
-     0.05464864822509245,
-     0.05388405898987133,
-     0.05122202138450998,
-     0.04575666564460237,
-     0.037457779545538784,
-     0.03293624775154487,
-     0.03184001380095304,
-     0.02927670473623746,
-     0.028496092621252595,
-     0.020187379913268678,
-     0.017656600334234666,
-     0.011123975595967521,
-     0.00591010892120008,
-     -0.0008377651915625809,
-     -0.0010853925582697153,
-     -0.0016180519909370164,
-     -0.005596955471449455,
-     -0.01094022026712363,
-     -0.012624411158699632,
-     -0.017780188973602108,
-     -0.029440264549569398,
-     -0.030913280752514104,
-     -0.038103680917081446,
-     -0.05462253256401063,
-     -0.06226709368504289,
-     -0.06380323915980218,
-     -0.07838172827741764,
-     -0.09170607821900811,
-     -0.12430360801506576,
-     -0.13300558722231787,
-     -0.13511628950497453,
-     -0.1356463562163404,
-     -0.15704398498946634,
-     -0.1614955307122891,
-     -0.1825572392279873,
-     -0.18288978723891008,
-     -0.18735452845387016,
-     -0.19210238971287635,
-     -0.19988713565873342,
-     -0.2052351999158878,
-     -0.2116559580913615,
-     -0.2176401307592904,
-     -0.22004743461213813,
-     -0.22088369259249718,
-     -0.23314999971369585,
-     -0.2345910436416847,
-     -0.23897561633865436,
-     -0.3019399329762053,
-     -0.30677292018031915,
-     -0.3371376879359282,
-     -0.33746955409816737,
-     -0.3561116820699559,
-     -0.3646792337774539,
-     -0.4237267043586034,
-     -0.44734523928218867,
-     -0.4779253070412004,
-     -0.5458440300156338,
-     -0.5510172027502903,
-     -0.5562671764996459,
-     -0.5625449464511374,
-     -0.6478461164221992,
-     -0.6651440614403493,
-     -0.6720136384491766,
-     -0.6884555090427978,
-     -0.7197835134987101,
-     -0.7938660870013854,
-     -0.9324824760615659,
-     -0.9480901314655144,
-     -0.9649747796241172,
-     -0.9777431576137678,
-     -0.9994770723937214,
-     -1.043100378650694,
-     -1.0465921286946422,
-     -1.0632140766877576,
-     -1.1597730046919827,
-     -1.181760378444372,
-     -1.18950165721865,
-     -1.3923229050904689,
-     -1.7574044694215998,
-     -2.040478080337047
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-14",
-  "descripcion": "Tendencia lenta de 65 mercados como complemento del mercado de EE. UU.",
-  "familia": "tendencia",
-  "informacion": "mercado de EE. UU. más tendencia lenta de 65 mercados",
-  "frecuencia": "diaria con rebalanceo mensual",
-  "etiqueta": "LAB-14",
-  "documento": "investigacion/LAB14_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.056,
-    "exceso": 0.00012,
-    "variantes": 1,
-    "potencia": 0.5,
-    "nota": "1995-2009: Sharpe 0,70 frente a 0,32 del mercado, p 0,056; validación no abierta",
-    "umbral": 0.05,
-    "t": [
-     1.553
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-15",
-  "descripcion": "Reversión de corto plazo: 108 reglas en 65 mercados diarios",
-  "familia": "reversion",
-  "informacion": "reversión de corto plazo de 65 mercados (rejilla de 108 reglas)",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-15",
-  "documento": "investigacion/LAB15_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.953,
-    "exceso": 8.625018194307184e-05,
-    "variantes": 108,
-    "potencia": 0.2,
-    "nota": "lote reversion: 0 de 108 reglas pasan el diseño (mejor t 0.30)",
-    "umbral": 0.05,
-    "t": [
-     0.30322371863902065,
-     0.23111660702521447,
-     -0.006573069437683704,
-     -0.05175333303439484,
-     -0.09203614240795041,
-     -0.20781480126936955,
-     -0.24958334673062796,
-     -0.3040599679898188,
-     -0.3186530043595718,
-     -0.39559130287434396,
-     -0.46269438701018195,
-     -0.48250379628940815,
-     -0.507674419834789,
-     -0.5085745649237327,
-     -0.5958820311131547,
-     -0.6350954658563189,
-     -0.6897799043800754,
-     -0.7002632620359801,
-     -0.7173358794990833,
-     -0.7749540833971829,
-     -0.8558758163104098,
-     -0.9085906676597434,
-     -1.0016023637109843,
-     -1.065903701891789,
-     -1.1582231009360289,
-     -1.1768383832643494,
-     -1.2467135493125399,
-     -1.2596215497181376,
-     -1.2701860728908096,
-     -1.294187276685281,
-     -1.3146878701775813,
-     -1.3182003698299471,
-     -1.3330507699345937,
-     -1.333330624839071,
-     -1.3760289429489885,
-     -1.4159176195786447,
-     -1.4216650145708931,
-     -1.5698980864711067,
-     -1.5961266877535218,
-     -1.6187033174711318,
-     -1.6317985333425977,
-     -1.6590618301477504,
-     -1.6616222681513464,
-     -1.676575140229016,
-     -1.8036814125556189,
-     -1.8159725445087747,
-     -1.821462498787995,
-     -1.8424177407106261,
-     -1.8580015376001922,
-     -1.865368095041763,
-     -1.8983796437592404,
-     -1.9679251933505244,
-     -1.9750029895921795,
-     -1.977581060537256,
-     -1.9832696707349482,
-     -2.149669259472113,
-     -2.1726418028441623,
-     -2.2025961158481953,
-     -2.2085660468906148,
-     -2.220461407108751,
-     -2.240017050095606,
-     -2.2503516773457055,
-     -2.2631580030494085,
-     -2.3302340769722005,
-     -2.334781465077892,
-     -2.3895861103334766,
-     -2.469634077571338,
-     -2.504980502863019,
-     -2.521027538386171,
-     -2.59521993884211,
-     -2.6134236222474354,
-     -2.6882497876316442,
-     -2.7698742857124983,
-     -2.7790392520051888,
-     -2.868160472765493,
-     -2.8819817813630446,
-     -2.882760595187611,
-     -2.8843744824883037,
-     -3.026751132142233,
-     -3.0917945211313165,
-     -3.160133635379613,
-     -3.2031538486495457,
-     -3.205148704047898,
-     -3.231298324183335,
-     -3.2465800073433178,
-     -3.273854587793237,
-     -3.350096042612337,
-     -3.363572311511486,
-     -3.3944859020676845,
-     -3.433530484540196,
-     -3.4695811449673983,
-     -3.6385707553425313,
-     -3.687142771604495,
-     -3.899811569783873,
-     -3.935883617583896,
-     -3.998267005563964,
-     -4.0349421661855995,
-     -4.293848022344671,
-     -4.4363787811875195,
-     -4.533726668489721,
-     -4.634151652912456,
-     -4.84771866591834,
-     -5.41238341939128,
-     -5.520975606008838,
-     -6.03989473043259,
-     -6.582008626556416,
-     -8.637366777008612,
-     -9.311983875138289
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-16",
-  "descripcion": "Bajo riesgo: 64 reglas de volatilidad y beta en 65 mercados",
-  "familia": "riesgo_bajo",
-  "informacion": "volatilidad y beta de 65 mercados (rejilla de 64 reglas)",
-  "frecuencia": "semanal y mensual",
-  "etiqueta": "LAB-16",
-  "documento": "investigacion/LAB16_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.5985,
-    "exceso": 0.00022360644582314145,
-    "variantes": 64,
-    "potencia": 0.2,
-    "nota": "lote riesgo_bajo: 0 de 64 reglas pasan el diseño (mejor t 0.89)",
-    "umbral": 0.05,
-    "t": [
-     0.8930119698178763,
-     0.841293514103158,
-     0.7175547033087872,
-     0.6888424985033023,
-     0.6078761787902737,
-     0.5768809492605665,
-     0.5754910328718635,
-     0.5670162552336413,
-     0.5362671351416708,
-     0.43407373680619993,
-     0.408397297481559,
-     0.3102166138860298,
-     0.283875128054668,
-     0.24370908748482817,
-     0.2417416215965209,
-     0.2384166968855421,
-     0.19213941440842727,
-     0.14322893512086707,
-     0.08716397951801276,
-     0.035166274018966624,
-     -0.03573286019956172,
-     -0.21302753901790142,
-     -0.24559993086491316,
-     -0.2895591662502213,
-     -0.29421115258092434,
-     -0.3190688094845494,
-     -0.33992905548196806,
-     -0.39742919015572725,
-     -0.4477337748987068,
-     -0.46683714474839205,
-     -0.5296001717977956,
-     -0.7385435742595616,
-     -0.8720743642602612,
-     -1.0881134548607323,
-     -1.189500408480547,
-     -1.4379803247110399,
-     -1.4465481309160635,
-     -1.473008921732676,
-     -1.4903988206690002,
-     -1.5114303557004518,
-     -1.5165727424789974,
-     -1.5800971158054005,
-     -1.5936055843112082,
-     -1.5989393862943666,
-     -1.602798566167051,
-     -1.6049475161813958,
-     -1.6235814807534297,
-     -1.6380186968448711,
-     -1.6384683411865184,
-     -1.6495564543202579,
-     -1.6929178775231217,
-     -1.695557016230306,
-     -1.7116728725892676,
-     -1.722871109273119,
-     -1.7337287793348213,
-     -1.743673884334305,
-     -1.7551664610270714,
-     -1.7835407370359566,
-     -1.7889698336623567,
-     -1.7912158666255815,
-     -1.8012629749275189,
-     -1.8243059157697208,
-     -1.897619008978332,
-     -1.996382459164082
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-17",
-  "descripcion": "Mercado de EE. UU. gestionado por volatilidad (3 variantes)",
-  "familia": "volatilidad",
-  "informacion": "volatilidad realizada del mes anterior del mercado de EE. UU.",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-17",
-  "documento": "investigacion/LAB17_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.6,
-    "exceso": 0.0001,
-    "variantes": 3,
-    "potencia": 0.25,
-    "nota": "1937-1975: ninguna variante supera al mercado a igual riesgo (mejor t 0,04)",
-    "umbral": 0.05,
-    "t": [
-     -1.228,
-     -0.935,
-     0.041
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-18",
-  "descripcion": "Cuenta del agente: tamaño por riesgo + tendencia (3 variantes)",
-  "familia": "agente",
-  "informacion": "VIX diario y media de 200 sesiones del mercado de EE. UU.",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-18",
-  "documento": "investigacion/LAB18_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.207,
-    "exceso": 0.0015,
-    "variantes": 3,
-    "potencia": 0.25,
-    "nota": "1991-2009: Sharpe 0,49-0,54 frente a 0,43 del mercado, sin significancia (mejor t 1,16)",
-    "umbral": 0.05,
-    "t": [
-     0.67,
-     1.159,
-     1.123
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-19",
-  "descripcion": "Estructura del VIX (VIX/VIX3M) para los próximos días (3 variantes)",
-  "familia": "volatilidad",
-  "informacion": "VIX/VIX3M diario (FRED)",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-19",
-  "documento": "investigacion/LAB19_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.671,
-    "exceso": 0.0001,
-    "variantes": 3,
-    "potencia": 0.2,
-    "nota": "2008-2015: ninguna supera al mercado a igual riesgo (mejor t 0,33)",
-    "umbral": 0.05,
-    "t": [
-     0.325,
-     -1.093,
-     -0.272
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-21",
-  "descripcion": "Promedio simple del simulador y la logística para P(caída > 5 % a un mes)",
-  "familia": "combinacion_riesgo",
-  "informacion": "volatilidad mensual del mercado",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-21",
-  "documento": "investigacion/LAB21_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.836,
-    "exceso": -0.000405,
-    "variantes": 1,
-    "potencia": 0.2,
-    "nota": "Promedio sim+log Brier 0,08613 frente a 0,08573 del simulador; correlación 0,92",
-    "umbral": 0.05,
-    "t": [
-     -0.9
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-22",
-  "descripcion": "Diferencial de crédito Baa-Aaa añadido a la volatilidad para P(caída > 5 % a un mes)",
-  "familia": "credito_riesgo",
-  "informacion": "diferencial Baa-Aaa (FRED), volatilidad mensual",
-  "frecuencia": "mensual",
-  "etiqueta": "LAB-22",
-  "documento": "investigacion/LAB22_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.44,
-    "exceso": 0.000167,
-    "variantes": 2,
-    "potencia": 0.2,
-    "nota": "Brier base 0,08647; nivel 0,08681; cambio 0,08631 (p 0,44)",
-    "umbral": 0.05,
-    "t": [
-     -0.9,
-     0.15
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-23",
-  "descripcion": "Ejecutar las decisiones a la apertura siguiente en vez del cierre siguiente",
-  "familia": "ejecucion",
-  "informacion": "SPY diario con apertura y cierre, VIX",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-23",
-  "documento": "investigacion/LAB23_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.0302,
-    "exceso": 0.00076,
-    "variantes": 1,
-    "potencia": 0.3,
-    "nota": "CVaR 5% semanal -2,52% (apertura) frente a -2,59% (cierre); rend. anual 7,05% frente a 7,01%",
-    "umbral": 0.05,
-    "t": [
-     1.9
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-24",
-  "descripcion": "Ensanchar el rango de acciones individuales en las ventanas con reporte de resultados",
-  "familia": "eventos",
-  "informacion": "cierres diarios de 5 acciones y fechas de 8-K ítem 2.02 (EDGAR)",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-24",
-  "documento": "investigacion/LAB24_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.2492,
-    "exceso": 0.001092,
-    "variantes": 1,
-    "potencia": 0.3,
-    "nota": "Winkler medio A 0,15801, B 0,15692; cobertura en ventanas de reporte 75,7% (A) frente a 93,7% (B)",
-    "umbral": 0.05,
-    "t": [
-     0.68
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-25",
-  "descripcion": "Escala de riesgo con volatilidad realizada de barras de 15 minutos en vez de cierres diarios",
-  "familia": "volatilidad",
-  "informacion": "barras de 15 minutos y cierres diarios de 16 activos",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-25",
-  "documento": "investigacion/LAB25_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.0003,
-    "exceso": 0.000434,
-    "variantes": 1,
-    "potencia": 0.8,
-    "nota": "Winkler medio 1 sesión A 0,06805, B 0,06761 (−0,6 %); mejora en 13 de 16 activos; cobertura 89,4% frente a 89,1%",
-    "umbral": 0.05,
-    "t": [
-     3.4
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-26",
-  "descripcion": "Impulso intradía: el signo de la noche y la primera media hora predice la última media hora de SPY",
-  "familia": "intradia",
-  "informacion": "barras de 15 minutos de SPY",
-  "frecuencia": "intradía",
-  "etiqueta": "LAB-26",
-  "documento": "investigacion/LAB26_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.9673,
-    "exceso": -0.000243,
-    "variantes": 1,
-    "potencia": 0.3,
-    "nota": "SPY 2022-2024: acierto del signo 50,0%, bruto -0,07 pb/día, neto -2,43 pb/día; 2016-2021 corr +0,09 pero acierto 47%",
-    "umbral": 0.05,
-    "t": [
-     -1.8
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-27",
-  "descripcion": "Deriva tras la reacción al reporte de resultados: abrir 20 días en la dirección de una reacción mayor a 3 %",
-  "familia": "eventos",
-  "informacion": "fechas de 8-K ítem 2.02 (EDGAR) y reacción del precio de 60 empresas grandes frente a SPY",
-  "frecuencia": "eventos",
-  "etiqueta": "LAB-27",
-  "documento": "investigacion/LAB27_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.1042,
-    "exceso": 0.0043,
-    "variantes": 1,
-    "potencia": 0.4,
-    "nota": "2022-2024: 412 eventos, CAR neto firmado +0,43% (IC -0,24 a +1,05); tras caídas -0,94%, tras subidas +0,05%; 2016-2021 +0,04%",
-    "umbral": 0.05,
-    "t": [
-     1.3
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-28",
-  "descripcion": "Deriva tras reportes (regla de LAB-27 sin cambios) evaluada solo con reportes futuros desde 2026-12-09",
-  "familia": "eventos",
-  "informacion": "fechas de 8-K ítem 2.02 (EDGAR) y precios en vivo de 59 empresas grandes frente a SPY",
-  "frecuencia": "eventos",
-  "etiqueta": "LAB-28",
-  "documento": "coordinacion/Reportes_vivo.md",
-  "fases": {}
- },
- {
-  "id": "LAB-29",
-  "descripcion": "Volatilidad HAR logarítmica (día, semana, mes) frente a la media exponencial de la varianza realizada",
-  "familia": "volatilidad",
-  "informacion": "varianza realizada diaria de barras de 15 minutos de 16 activos",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-29",
-  "documento": "investigacion/LAB29_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.3488,
-    "exceso": 6.8e-05,
-    "variantes": 1,
-    "potencia": 0.5,
-    "nota": "Winkler A 0,06761, B 0,06755 (−0,1 %); 9 de 16 activos mejoran; cobertura 89,1 % frente a 89,0 %",
-    "umbral": 0.05,
-    "t": [
-     0.4
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-30",
-  "descripcion": "Mezcla 50/50 del VIX y la volatilidad realizada de 15 minutos frente a solo el VIX en 8 ETF de acciones",
-  "familia": "volatilidad",
-  "informacion": "VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-30",
-  "documento": "investigacion/LAB30_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.0,
-    "exceso": 0.000915,
-    "variantes": 1,
-    "potencia": 0.9,
-    "nota": "Winkler A (VIX) 0,05317, B (mezcla) 0,05226 (−1,7 %); 7 de 8 ETF mejoran; cobertura 88,5 % frente a 88,4 %, más pareja entre ETF",
-    "umbral": 0.05,
-    "t": [
-     4.0
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-31",
-  "descripcion": "Volatilidad realizada de 15 minutos frente a la de cierres diarios en BTC/USD y ETH/USD",
-  "familia": "volatilidad",
-  "informacion": "barras de 15 minutos de BTC/USD y ETH/USD",
-  "frecuencia": "diaria",
-  "etiqueta": "LAB-31",
-  "documento": "investigacion/LAB31_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.9,
-    "exceso": -0.002977,
-    "variantes": 1,
-    "potencia": 0.6,
-    "nota": "Winkler A 0,13212, B 0,13510 (+2,3 %, peor); peor en BTC y ETH, también a 2 horas; cobertura 89,0 % en ambos",
-    "umbral": 0.05,
-    "t": [
-     -1.3
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-32",
-  "descripcion": "Mezcla 50/50 del VIX y la realizada frente a solo el VIX en el rango a 5 sesiones de 8 ETF de acciones",
-  "familia": "volatilidad",
-  "informacion": "VIX diario (FRED) y varianza realizada de barras de 15 minutos de 8 ETF",
-  "frecuencia": "diaria (horizonte de 5 sesiones)",
-  "etiqueta": "LAB-32",
-  "documento": "investigacion/LAB32_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.0003,
-    "exceso": 0.002309,
-    "variantes": 1,
-    "potencia": 0.9,
-    "nota": "H1 pasa: Winkler A 0,12011, B 0,11780 (−1,9 %), 7 de 8 ETF; pero cobertura de B 86,999 % < 87 % pre-registrado: no se adopta. A cubre 86,7 %",
-    "umbral": 0.05,
-    "t": [
-     3.4
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-33",
-  "descripcion": "Cuantiles del rango calibrados con los últimos 750 z cerrados frente a una calibración fija (pronóstico diario, 5 sesiones)",
-  "familia": "calibracion",
-  "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
-  "frecuencia": "diaria (horizonte de 5 sesiones)",
-  "etiqueta": "LAB-33",
-  "documento": "investigacion/LAB33_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.3658,
-    "exceso": 0.000372,
-    "variantes": 1,
-    "potencia": 0.6,
-    "nota": "Winkler A 0,11458, B 0,11421 (−0,3 %); cobertura 87,6 % frente a 87,8 %; mejora XLK (75,5 → 82,4 %) pero empeora otros",
-    "umbral": 0.05,
-    "t": [
-     0.4
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-34",
-  "descripcion": "Búsqueda autónoma de miles de reglas intradía que aprende de sus errores (entrenar 2016–19, validar 2020–21, probar 2022–24 una vez)",
-  "familia": "busqueda_autonoma",
-  "informacion": "barras de 15 minutos de 16 activos y VIX diario",
-  "frecuencia": "intradía",
-  "etiqueta": "LAB-34",
-  "documento": "investigacion/LAB34_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.955,
-    "exceso": 9.6e-06,
-    "variantes": 9254,
-    "potencia": 0.5,
-    "nota": "9254 reglas en 3 rondas; Reality Check en validación p 0,158; 0 de 10 elegidas pasan Holm en 2022-2024 (mejor p Holm 0,955)",
-    "umbral": 0.05,
-    "t": [
-     1.3
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-35",
-  "descripcion": "Rango que corrige su nivel tras cada acierto o fallo (ACI) frente a la escala aprendida vigente (10 activos, 5 sesiones)",
-  "familia": "calibracion",
-  "informacion": "cierres diarios (Stooq) y VIX (FRED) de los 10 activos del pronóstico diario",
-  "frecuencia": "diaria (horizonte de 5 sesiones)",
-  "etiqueta": "LAB-35",
-  "documento": "investigacion/LAB35_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.8055,
-    "exceso": -0.000318,
-    "variantes": 1,
-    "potencia": 0.6,
-    "nota": "Winkler A (escala aprendida) 0,11289, B (ACI) 0,11321; cobertura 89,2 % frente a 89,1 %. La escala aprendida ya corrige la falta de cobertura (sin ella, 87,6 % en LAB-33)",
-    "umbral": 0.05,
-    "t": [
-     -0.9
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-36",
-  "descripcion": "Mezcla VIX + realizada frente a solo el VIX a 5 sesiones en 8 ETF, ambos con la escala aprendida como en vivo",
-  "familia": "volatilidad",
-  "informacion": "barras de 15 minutos SIP y VIX diario de 8 ETF de acciones",
-  "frecuencia": "diaria (horizonte de 5 sesiones)",
-  "etiqueta": "LAB-36",
-  "documento": "investigacion/LAB36_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.183,
-    "exceso": 0.000432,
-    "variantes": 1,
-    "potencia": 0.6,
-    "nota": "Con la escala aprendida en ambos: Winkler A 0,11750, B 0,11707 (−0,4 %), cobertura 89,7 % los dos. La corrección absorbe casi toda la ventaja de la mezcla (−1,9 % sin ella, LAB-32)",
-    "umbral": 0.05,
-    "t": [
-     0.9
-    ],
-    "ncp": 0.0
-   }
-  }
- },
- {
-  "id": "LAB-42-CODEX-v1",
-  "descripcion": "Dirección condicional en sombra a dos horas. Solo prospectiva en LAB-42",
-  "familia": "dirección prospectiva",
-  "informacion": "Diario prospectivo de 15 minutos de LAB-42 y predicciones externas selladas de codex-v1",
-  "frecuencia": "intradía a dos horas",
-  "etiqueta": "LAB-42-CODEX-v1",
-  "documento": "investigacion/LAB42_Codex_v1.md",
-  "fases": {}
- },
- {
-  "id": "LAB-43",
-  "descripcion": "Rincones de dirección a 2 horas por activo, hora y movimiento del día; la tabla congelada compite en vivo en LAB-42 como rincones-v1",
-  "familia": "dirección prospectiva",
-  "informacion": "Barras SIP de 15 minutos de 16 activos, 2016–2024",
-  "frecuencia": "intradía a dos horas",
-  "etiqueta": "",
-  "documento": "investigacion/LAB43.md",
-  "fases": {}
- },
- {
-  "id": "LAB-44",
-  "descripcion": "Días FOMC: ensanchar el rango de 2 horas que cruza el anuncio de las 14:00 (H1) y deriva previa al anuncio (H2)",
-  "familia": "eventos",
-  "informacion": "Calendario de la Reserva Federal verificado y barras SIP de 15 minutos de 16 activos, 2016–2024",
-  "frecuencia": "intradía a dos horas y 24 horas",
-  "etiqueta": "",
-  "documento": "investigacion/LAB44.md",
-  "fases": {}
- },
- {
-  "id": "LAB-45",
-  "descripcion": "Calendario del mercado: semana de vencimiento de opciones, semana siguiente y víspera de feriado",
-  "familia": "eventos",
-  "informacion": "Calendario del NYSE y cierres diarios SIP de 4 índices, 2016–2024",
-  "frecuencia": "diaria",
-  "etiqueta": "",
-  "documento": "investigacion/LAB45.md",
-  "fases": {}
- },
- {
-  "id": "LAB-44b",
-  "descripcion": "Rango de 2 horas en días FOMC con cuantiles que aprenden de las reuniones anteriores",
-  "familia": "eventos",
-  "informacion": "Calendario FOMC y barras SIP de 15 min, 16 activos, 2016–2024",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB44b.md",
-  "fases": {}
- },
- {
-  "id": "LAB-46",
-  "descripcion": "Prima por anuncio en los días del informe de empleo y del IPC (8:30)",
-  "familia": "eventos",
-  "informacion": "Fechas de publicación de la BLS y cierres diarios SIP de 4 índices, 2016–2024",
-  "frecuencia": "diaria",
-  "etiqueta": "",
-  "documento": "investigacion/LAB46.md",
-  "fases": {}
- },
- {
-  "id": "LAB-47",
-  "descripcion": "Noticias leídas por Claude como rasgos (activo, signo, intensidad) y regla congelada noticias-v1 en la liga",
-  "familia": "noticias",
-  "informacion": "Titulares de Alpaca y comunicados de la Fed, en vivo desde 2026-12-14",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB47.md",
-  "fases": {}
- },
- {
-  "id": "LAB-48",
-  "descripcion": "Modo a presión: forzado-v1 siempre vota sube o baja con probabilidad congelada (deriva, Fed, noticias)",
-  "familia": "direccion-en-vivo",
-  "informacion": "Diario intradía en vivo, calendario FOMC y rasgos de noticias",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB48.md",
-  "fases": {}
- },
- {
-  "id": "LAB-49",
-  "descripcion": "Modo a presión como vida real: logístico en línea y mezclador de expertos sin memoria, siempre sube o baja, miles de simulaciones",
-  "familia": "direccion-en-vivo",
-  "informacion": "Barras SIP de 15 min, 16 activos, 2016–2024",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB49.md",
-  "fases": {}
- },
- {
-  "id": "LAB-50",
-  "descripcion": "Subastas del Tesoro a 10/20/30 años: TLT baja antes y se recupera después",
-  "familia": "eventos",
-  "informacion": "Fechas de subasta de fiscaldata.treasury.gov y cierres diarios SIP de TLT, 2016–2024",
-  "frecuencia": "diaria",
-  "etiqueta": "",
-  "documento": "investigacion/LAB50.md",
-  "fases": {}
- },
- {
-  "id": "LAB-51",
-  "descripcion": "Prima por anuncio de resultados: subida en los 5 días previos y en la ventana del anuncio",
-  "familia": "eventos",
-  "informacion": "Fechas de 8-K 2.02 (EDGAR) y cierres diarios ajustados de Alpaca de 60 empresas, 2016–2024",
-  "frecuencia": "diaria",
-  "etiqueta": "",
-  "documento": "investigacion/LAB51.md",
-  "fases": {}
- },
- {
-  "id": "LAB-50b",
-  "descripcion": "Competidor congelado subastas-v1: TLT baja en las 5 sesiones previas a subastas largas ya anunciadas",
-  "familia": "eventos",
-  "informacion": "Subastas anunciadas en fiscaldata.treasury.gov y diario intradía en vivo",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB50b.md",
-  "fases": {}
- },
- {
-  "id": "LAB-52",
-  "descripcion": "La cripto de la noche (BTC 16:00→9:45) anticipa QQQ/SPY de 9:45 a 11:45",
-  "familia": "intermercado",
-  "informacion": "Barras de 15 min de BTC/ETH (Alpaca) y SIP de acciones, 2021–2024",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB52.md",
-  "fases": {}
- },
- {
-  "id": "LAB-T1",
-  "descripcion": "Mano caliente: copiar en la liga al competidor con mejor neto de las 20 sesiones previas si su t ≥ 1,645",
-  "familia": "traders",
-  "informacion": "Resultados de la propia liga de dirección en vivo (desde 2026-12-14)",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB_T1.md",
-  "fases": {}
- },
- {
-  "id": "LAB-T2",
-  "descripcion": "Liquidez de la Fed (Druckenmiller): la semana tras subir la liquidez neta o los activos de la Fed rinde más",
-  "familia": "traders",
-  "informacion": "FRED WALCL, WDTGAL, RRPONTSYD y cierres diarios SIP de 4 índices, 2016–2024",
-  "frecuencia": "semanal",
-  "etiqueta": "",
-  "documento": "investigacion/LAB_T2.md",
-  "fases": {}
- },
- {
-  "id": "LAB-53",
-  "descripcion": "Miles de escenarios diarios con justificación (10 familias × 10 activos × 3 horizontes × 1.000 caminos) calificados solos contra lo real",
-  "familia": "direccion-en-vivo",
-  "informacion": "Pronóstico diario en vivo, calendario FOMC, subastas y noticias, desde 2026-12-14",
-  "frecuencia": "diaria",
-  "etiqueta": "",
-  "documento": "investigacion/LAB53.md",
-  "fases": {}
- },
- {
-  "id": "LAB-T8",
-  "descripcion": "Decisor integral: todas las señales validadas + costo + noticias como veto + 1/4 de Kelly + freno por racha",
-  "familia": "traders",
-  "informacion": "Señales validadas (LAB-44, LAB-50), rango vigente, noticias LAB-47 y diario de la liga; ensayo con SIP 2016–2024",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB_T8.md",
-  "fases": {}
- },
- {
-  "id": "LAB-T3",
-  "descripcion": "Índice COT (Williams/Briese): tras especuladores muy cortos la semana rinde más que tras muy largos (SPY, TLT, GLD)",
-  "familia": "traders",
-  "informacion": "Informes COT de la CFTC 2012–2024 y cierres diarios SIP 2016–2024",
-  "frecuencia": "semanal",
-  "etiqueta": "",
-  "documento": "investigacion/LAB_T3.md",
-  "fases": {}
- },
- {
-  "id": "LAB-54",
-  "descripcion": "Autoaprendiz: siempre dice sube o baja a 2 h con rasgos de velas y volumen, y corrige sus pesos con cada ventana vencida",
-  "familia": "direccion-en-vivo",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB54.md",
-  "fases": {}
- },
- {
-  "id": "LAB-55",
-  "descripcion": "Autoaprendiz v2: un paso por hora de vencimiento, paso menor y tasa base lenta (tras el fallo de v1)",
-  "familia": "direccion-en-vivo",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga, ya vista con v1); en vivo desde 2026-12-17",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB55.md",
-  "fases": {}
- },
- {
-  "id": "LAB-56",
-  "descripcion": "Análisis técnico de gráficos (soportes, líneas, figuras, Fibonacci, Gann, RSI/MACD/Bollinger): reglas del manual y rasgos del autoaprendiz v3",
-  "familia": "velas",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB56.md",
-  "fases": {}
- },
- {
-  "id": "LAB-57",
-  "descripcion": "explorador-v1: muestreo de Thompson sobre ideas simples (rasgos de velas, volumen, noticias y gráficos, y mezclas nuevas al azar) que aprende de todas",
-  "familia": "velas",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB57.md",
-  "fases": {}
- },
- {
-  "id": "LAB-58",
-  "descripcion": "Diagnóstico de por qué pierde explorador-v1 y explorador-v2 (acierto neto de costos, previa contra rachas de suerte, creencias por condición del mercado, memoria de errores)",
-  "familia": "velas",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
-  "frecuencia": "intradía",
-  "etiqueta": "",
-  "documento": "investigacion/LAB58.md",
-  "fases": {}
- },
- {
-  "id": "LAB-59",
-  "descripcion": "cerebro-v1: un solo cerebro con 69 observaciones (gráfico de 15 min, velas y volumen, gráfico diario, otros mercados, eventos) que decide esperar o sube/baja a 2 h, al cierre, a mañana o a 5 días, y aprende de cada resultado",
-  "familia": "velas",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
-  "frecuencia": "intradía y días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB59.md",
-  "fases": {}
- },
- {
-  "id": "LAB-60",
-  "descripcion": "cerebro-v2: el cerebro integrado se autocalibra (aprende cuánto de su predicción se cumple, β por plazo) y solo entra cuando el límite bajo de β es > 0; inclinación a 2 h calibrada",
-  "familia": "velas",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
-  "frecuencia": "intradía y días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB60.md",
-  "fases": {}
- },
- {
-  "id": "LAB-61",
-  "descripcion": "cerebro-v3: jurado de rasgos. Cada rasgo (gráficos, velas, volumen, diario, otros mercados, Fed) se califica solo por plazo y solo votan los que ya demostraron acertar; el voto común pasa por la autocalibración de v2",
-  "familia": "velas",
-  "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
-  "frecuencia": "intradía y días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB61.md",
-  "fases": {}
- },
- {
-  "id": "LAB-62",
-  "descripcion": "Metaetiquetado dentro del cerebro: la víspera de la Fed y las subastas del Tesoro proponen; el cerebro decide si entra y con cuánta fuerza según el contexto (tendencia, volatilidad, último evento)",
-  "familia": "eventos",
-  "informacion": "SIP 15 min 2016–2024 (TLT y 4 índices), fechas FOMC y subastas; 2022–2024 se juzga",
-  "frecuencia": "eventos (1–5 días)",
-  "etiqueta": "",
-  "documento": "investigacion/LAB62.md",
-  "fases": {}
- },
- {
-  "id": "LAB-63",
-  "descripcion": "Venta en corto del día (FINRA, sorpresa del cociente corto/total frente a 60 sesiones) anticipa 1 y 5 sesiones en 16 activos",
-  "familia": "informacion_externa",
-  "informacion": "FINRA CNMSshvol ago-2018–2024 + SIP 2016–2024; 2022–2024 se juzga",
-  "frecuencia": "días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB63.md",
-  "fases": {}
- },
- {
-  "id": "LAB-64",
-  "descripcion": "Gimnasio a ciegas: el cerebro integrado vive miles de vidas en mundos remuestreados de 2016–2021, aprende entre vidas qué forma de aprender rinde (Thompson sobre 216 configuraciones) y qué rasgos tienen signo estable; se verifica una vez en 2022–2024 en orden de reloj",
-  "familia": "cerebro",
-  "informacion": "SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga",
-  "frecuencia": "2 h a 5 días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB64.md",
-  "fases": {}
- },
- {
-  "id": "LAB-64b",
-  "descripcion": "Gimnasio a ciegas que solo premia la dirección: nota de cada vida = pb por oportunidad sobre «siempre sube» en el mismo plazo; rasgos que no varían no pueden ser robustos",
-  "familia": "cerebro",
-  "informacion": "SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga",
-  "frecuencia": "2 h a 5 días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB64b.md",
-  "fases": {}
- },
- {
-  "id": "LAB-65",
-  "descripcion": "Gimnasio a ciegas en días–semanas (1 día a 1 mes) con 78 activos a la vez y 17 rasgos diarios (impulso, reversión, puestos entre activos, volumen, mercado); nota sobre «siempre sube»",
-  "familia": "cerebro",
-  "informacion": "Barras diarias SIP 2016–2024 de 78 activos; gimnasio solo 2016–2021; 2022–2024 se juzga",
-  "frecuencia": "1 a 20 días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB65.md",
-  "fases": {}
- },
- {
-  "id": "LAB-66",
-  "descripcion": "Seguidor de tendencia con salida móvil (ruptura de canal 20/55 + stop candelabro 2/3 ATR, opción 3 escalas) en 78 activos diarios; contra cero y contra placebo con entradas al azar y mismas salidas",
-  "familia": "tendencia",
-  "informacion": "Barras diarias SIP 2015–2024 de 78 activos; elige en 2016–2021; 2022–2024 se juzga",
-  "frecuencia": "días a semanas",
-  "etiqueta": "",
-  "documento": "investigacion/LAB66.md",
-  "fases": {}
- },
- {
-  "id": "LAB-67",
-  "descripcion": "Impulso intradía con zona de ruido (Zarattini, Aziz y Barbon 2024): ruptura de la zona por hora del día (14 sesiones), stop con borde o VWAP, cierre a las 16:00; parámetros del artículo",
-  "familia": "tendencia",
-  "informacion": "Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga",
-  "frecuencia": "intradía (horas)",
-  "etiqueta": "",
-  "documento": "investigacion/LAB67.md",
-  "fases": {}
- },
- {
-  "id": "LAB-68",
-  "descripcion": "Ruptura del rango de apertura (primera vela de 15 min, stop en su extremo, objetivo 10R o cierre) en QQQ y en «acciones en juego» con volumen relativo ≥ 1,5",
-  "familia": "tendencia",
-  "informacion": "Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga",
-  "frecuencia": "intradía (horas)",
-  "etiqueta": "",
-  "documento": "investigacion/LAB68.md",
-  "fases": {}
- },
- {
-  "id": "LAB-69",
-  "descripcion": "Ruptura de canal 20/55 con stop 3 ATR (LAB-66) filtrada por tendencia limpia (eficiencia de Kaufman ≥ 0,3; R² 60 sesiones ≥ 0,5) o calma (ATR20 ≤ promedio de 100); contra cero y contra placebo",
-  "familia": "tendencia",
-  "informacion": "Barras diarias SIP 2015–2024 de 79 activos; elige en 2016–2021; 2022–2024 se juzga",
-  "frecuencia": "días a semanas",
-  "etiqueta": "",
-  "documento": "investigacion/LAB69.md",
-  "fases": {}
- },
- {
-  "id": "LAB-70",
-  "descripcion": "Evolución de estrategias: población de 200 combinaciones de 27 piezas (gráficos, impulso, puestos, reversión, calendario) y 5 filtros; compiten en mundos barajados de 2016–2021, se cruzan y mutan; decide el grupo de las 20 mejores; nota sobre «siempre comprado»",
-  "familia": "cerebro",
-  "informacion": "Barras diarias SIP 2015–2024 de 79 activos; 2016–2021 aprende; 2022–2024 se juzga (primera corrida)",
-  "frecuencia": "1 día",
-  "etiqueta": "",
-  "documento": "investigacion/LAB70.md",
-  "fases": {}
- },
- {
-  "id": "LAB-71",
-  "descripcion": "Más eventos con fecha conocida: IEF antes de subastas de notas a 2/3/5/7 años, TLT los 3 últimos días del mes, SPY en semanas pares del ciclo de la Fed",
-  "familia": "direccion",
-  "informacion": "Barras diarias SIP 2016–2024 (IEF, TLT, SPY) + fechas de subastas de fiscaldata; 2022–2024 juzga con Holm, 2016–2021 misma dirección",
-  "frecuencia": "1 día",
-  "etiqueta": "",
-  "documento": "investigacion/LAB71.md",
-  "fases": {}
- },
- {
-  "id": "LAB-72",
-  "descripcion": "Gráficos a 1 minuto: 10 reglas clásicas × 1/5/15 min y modelo de gradiente con 17 rasgos de gráfico/volumen; entrada en la vela siguiente, netos de spread",
-  "familia": "direccion",
-  "informacion": "Velas de 1 minuto SIP 2016–2024 de SPY, QQQ, IWM, NVDA, AAPL, MSFT, TSLA, AMD; 2022–2024 juzga",
-  "frecuencia": "1–15 minutos",
-  "etiqueta": "",
-  "documento": "investigacion/LAB72.md",
-  "fases": {}
- },
- {
-  "id": "LAB-73",
-  "descripcion": "«Hasta dónde toca»: 7 figuras de gráfico (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop, contra placebo con el mismo objetivo y stop",
-  "familia": "direccion",
-  "informacion": "Velas de 1 y 5 minutos SIP 2016–2024 de 8 activos líquidos y diarias de 79 activos; 2022–2024 juzga",
-  "frecuencia": "1 minuto a 20 días",
-  "etiqueta": "",
-  "documento": "investigacion/LAB73.md",
-  "fases": {}
- },
- {
-  "id": "LAB-74",
-  "descripcion": "Rebalanceo de fin de mes: si en el mes SPY le ganó a TLT, en las 5 sesiones finales SPY rinde menos que TLT (y al revés)",
-  "familia": "direccion",
-  "informacion": "Barras diarias SIP 2016–2024 (SPY, TLT); calendario de fin de mes; 2022–2024 juzga",
-  "frecuencia": "5 días al mes",
-  "etiqueta": "",
-  "documento": "investigacion/LAB74.md",
-  "fases": {}
- },
- {
-  "id": "LAB-75",
-  "descripcion": "Flujos obligados: corto USO/UNG en el roll del S&P GSCI (días 5–9 de bolsa) y rebalanceo de fin de mes en 4 pares acciones−bonos; más cuenta simulada en US$ (12.000 con margen, 100 sin margen)",
-  "familia": "direccion",
-  "informacion": "Barras diarias SIP 2016–2024 (SPY, TLT, IEF, QQQ, IWM, EFA, USO, UNG); 2022–2024 juzga, Holm sobre 3",
-  "frecuencia": "5 días al mes",
-  "etiqueta": "",
-  "documento": "investigacion/LAB75.md",
-  "fases": {}
- },
- {
-  "id": "LAB-76",
-  "descripcion": "FLUJOS-01 (protocolo de Codex): 6 flujos obligados — ETF apalancados, S&P trimestral, Russell de junio, traspaso VX, pensiones trimestrales, reembolso del Tesoro — y auditoría adversaria de las 3 señales que pasaron",
-  "familia": "direccion",
-  "informacion": "Barras SIP 15 min y diarias 2016–2024, UPRO/SPXU sin ajustar, liquidaciones VX de Cboe, fechas de reembolso del Tesoro; 2022–2024 juzga, Holm sobre 6",
-  "frecuencia": "eventos",
-  "etiqueta": "",
-  "documento": "investigacion/FLUJOS_01_PRE.md",
-  "fases": {}
- },
- {
-  "id": "LAB-77",
-  "descripcion": "Gráficos activo por activo: figura elegida por activo con 2016–21 (7 figuras de lineas), juzgada en 2022–24 contra placebo",
-  "familia": "direccion",
-  "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga",
-  "frecuencia": "varias por mes",
-  "etiqueta": "",
-  "documento": "investigacion/LAB77.md",
-  "fases": {}
- },
- {
-  "id": "LAB-SUB1",
-  "descripcion": "¿La subasta larga del Tesoro figuraba en un calendario tentativo público (primera captura de la Wayback Machine) a T−5? Repite LAB-50 H1 marcando solo las subastas conocidas",
-  "familia": "direccion",
-  "informacion": "PDF Tentative Auction Schedule del Tesoro vía Wayback CDX, subastas de fiscaldata, barras SIP de TLT 2016–2024; juicio 2022–2024, cobertura mínima 80 %",
-  "frecuencia": "eventos",
-  "etiqueta": "",
-  "documento": "investigacion/LAB_SUB1.md",
-  "fases": {}
- },
- {
-  "id": "LAB-78",
-  "descripcion": "Replay ciego diario: 24 estrategias de gráficos (Ichimoku, Heikin-Ashi, Supertrend, Gann, etc.) en 79 activos y un jurado que pesa por acierto reciente; 2016–21 elige, 2022–24 verifica",
-  "familia": "direccion",
-  "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica",
-  "frecuencia": "diaria",
-  "etiqueta": "",
-  "documento": "investigacion/LAB78.md",
-  "fases": {}
- },
- {
-  "id": "LAB-79",
-  "descripcion": "Aprender cuándo apostar: modelo de árboles reentrenado cada año solo con el pasado estima P(sube mañana) en 79 activos; apuesta solo si se aleja de 50 % más que un umbral elegido en 2018–21; 2022–24 verifica acierto contra el esperado sin elegir días",
-  "familia": "direccion",
-  "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica",
-  "frecuencia": "diaria",
-  "etiqueta": "",
-  "documento": "investigacion/LAB79.md",
-  "fases": {}
- },
- {
-  "id": "LAB-FD1",
-  "descripcion": "Seis fechas nuevas con flujo obligado o anuncio: cobertura de divisas a fin de mes, pago de dividendos, inventario semanal de gas, efectivo de fin de mes, rebalanceo entre países e informe WASDE",
-  "familia": "direccion",
-  "informacion": "Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6",
-  "frecuencia": "eventos",
-  "etiqueta": "",
-  "documento": "investigacion/LAB_FD1.md",
-  "fases": {}
- },
- {
-  "id": "LAB-OJ1",
-  "descripcion": "Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)",
-  "familia": "volatilidad",
-  "informacion": "velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante",
-  "frecuencia": "intradía (hasta el cierre)",
-  "etiqueta": "LAB-OJ1",
-  "documento": "investigacion/LAB_OJ1_resultados.md",
-  "fases": {
-   "diseno": {
-    "p": 0.00025,
-    "exceso": 0.0016,
-    "variantes": 1,
-    "potencia": 0.8,
-    "nota": "No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra",
-    "umbral": 0.05,
-    "t": [
-     3.48
-    ],
-    "ncp": 0.0
-   }
-  }
- }
 ]
