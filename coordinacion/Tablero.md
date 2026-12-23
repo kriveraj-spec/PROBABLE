@@ -10,6 +10,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Falta:** probar la conexión real con Google. No toca órdenes, límites ni `paper.yml`.
 - **Pendiente de Rivera:** guardar `GEMINI_API_KEY` y `YOUTUBE_API_KEY` como secretos de GitHub (gratis, sin tarjeta) y revisar el PR 250.
 
+## 23 de diciembre de 2026 · Claude · Órdenes que chocaban en la cuenta paper
+
+- **Qué pasó:** en la primera entrada del rebalanceo de fin de mes Alpaca rechazó 3 de 10 órdenes. La cuenta es una sola para todos los libros: no acepta una compra con una venta viva del mismo símbolo ni vender en corto por encima de lo que haya en largo. QQQ−TLT no entró y EFA−TLT quedó solo con EFA (15 acciones). SPY−TLT, IWM−TLT y SPY−IEF se enviaron completos.
+- **Arreglo (PR para revisión, sin fusionar):** `herramientas/orden_neta.py` parte la orden al cruzar de largo a corto; `paper_rebalanceo` suma las patas y manda una orden por símbolo, TLT al final; `paper_subastas` usa lo mismo para su corto. Un cierre rechazado se reintenta en vez de cortar la corrida, y el precio de salida se completa aunque llegue tarde.
+- **Regla fijada antes de ver resultados:** un par incompleto no cuenta en el marcador, gane o pierda, y su pata suelta se cierra en la corrida siguiente. Al fusionar, eso vende los 15 EFA.
+- **Probado:** una cuenta de mentira con las reglas de Alpaca y las posiciones del 23-dic; ahí entran los cinco pares y al cerrar quedan intactas las posiciones de los otros libros. Falta verlo contra Alpaca.
+
 ## 22 de diciembre de 2026 · Claude · Guía de Opus 5.6 aplicada a cómo PROBABLE usa a Claude
 
 - **Hecho** ([detalle y porqués](Claude_en_PROBABLE.md)): tabla de números calculados por código para las apuestas de Claude, versión guardada en cada apuesta, entorno de la nube en segundos (`herramientas/entorno_nube.sh`), pruebas en paralelo (`herramientas/pruebas_rapidas.sh`), textos de las dos tareas diarias en `coordinacion/rutinas/` y tablero anterior al 13-dic en el [archivo](../archivo/Tablero_hasta_2026-12-13.md).
