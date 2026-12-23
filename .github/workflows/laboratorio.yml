@@ -67,7 +67,12 @@ jobs:
         run: |
           git config user.name probable-laboratorio
           git config user.email probable-laboratorio@users.noreply.github.com
-          git checkout -b "laboratorio-${{ env.LAB }}"
+          # La rama de resultados sale de main: así no arrastra cambios de flujos del PR, que GitHub no deja subir desde aquí.
+          mkdir -p "$RUNNER_TEMP/res/salidas" && cp -r investigacion calibraciones "$RUNNER_TEMP/res/"
+          cp salidas/fomc_verificadas.json salidas/macro_verificadas.json "$RUNNER_TEMP/res/salidas/" 2>/dev/null || true
+          git fetch -q --depth 1 origin main
+          git checkout -q -f -B "laboratorio-${{ env.LAB }}" FETCH_HEAD
+          mkdir -p salidas && cp -r "$RUNNER_TEMP/res/." .
           git add investigacion/ calibraciones/
           git add -f salidas/fomc_verificadas.json 2>/dev/null || true
           git add -f salidas/macro_verificadas.json 2>/dev/null || true
