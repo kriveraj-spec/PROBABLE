@@ -74,7 +74,10 @@ class Saber:
     libro: dict = field(default_factory=dict)  # su libro de dinero ficticio (probable/libro_mente.py)
     libro_registros: list[dict] = field(default_factory=list)
     ojos: dict = field(default_factory=dict)  # lo que ve el observador de gráficos (rama observador, PR 244)
+    footprint: dict = field(default_factory=dict)  # quién empuja dentro de cada vela (rama footprint, PR 251)
     cuentas: dict = field(default_factory=dict)  # cuentas simuladas que aprenden por razón (rama cuentas, PR 248)
+    piezas: list[dict] = field(default_factory=list)  # las piezas del consejo (calibraciones/piezas)
+    consejo: list[dict] = field(default_factory=list)  # lo que el consejo decidió antes y cómo salió
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -127,7 +130,11 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
+    s.footprint = _leer_json(estado / "salidas" / "footprint_resumen.json", {})
     s.cuentas = _leer_json(estado / "salidas" / "cuentas" / "resumen.json", {})
+    s.consejo = _leer_jsonl(estado / "salidas" / "consejo.jsonl")
+    from probable import consejo
+    s.piezas = consejo.leer_piezas(raiz)
     fomc = _leer_json(raiz / "calibraciones" / "fomc_proximas.json", {}).get("fechas", [])
     s.fomc = sorted(date.fromisoformat(d) for d in fomc)
     s.subastas = sorted({date.fromisoformat(x["fecha"]) for x in _leer_jsonl(estado / "salidas" / "subastas_proximas.jsonl")
@@ -476,6 +483,14 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
     for cuando, que, base in proximos_eventos(s, hoy):
         p.append(Pensamiento("observo", f"Se acerca {que}: empieza el {cuando.isoformat()}. Es una de mis señales "
                              f"con evidencia ({base}).", [base]))
+    if s.piezas:
+        from probable import consejo as co
+        w = co.pesos(s.piezas, s.consejo)
+        votan = sorted((k for k in w if w[k]["vota"]), key=lambda k: -w[k]["peso"])
+        nombre = {x["id"]: x["nombre"] for x in s.piezas}
+        p.append(Pensamiento("concluyo", f"De mis {len(s.piezas)} piezas, {len(votan)} se ganaron votar la dirección: "
+                             + "; ".join(f"{nombre[k]} ({w[k]['peso']:.0f} pb)" for k in votan)
+                             + f". {co.frase_marcador(s.consejo)}", ["calibraciones/piezas"]))
     if s.cuentas:
         p.append(Pensamiento("observo", lectura_razones(s), ["salidas/cuentas/resumen.json"]))
     utiles = [h for h in s.hallazgos if h.get("util")]
@@ -774,8 +789,12 @@ INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
                r"tu diario|tu energia|tus ideas promovidas|que operaste")),
+    ("consejo", (r"tienes en cuenta|(cuanto|que|cual) .*pes[ao]|le haces caso|haces caso|en que te basas|consejo|"
+                 r"todo junto|juntas todo|tradingview|indicador")),
     ("cuentas", (r"(las|tus|esas|estas|cuantas|muchas) cuentas|cuentas (simuladas|nuevas)|cual cuenta|que cuenta |"
                  r"break ?-?even|punto de quiebre|(que|cual|cuales) (razon|razones)\b|razon(es)? .*(funcion|gana|sirv)")),
+    ("footprint", (r"foot ?print|quien (empuja|manda|domina|compra|vende)|compradores|vendedores|\bdelta\b|"
+                   r"presion (de )?(compra|venta)|order ?flow|flujo de ordenes")),
     ("ojos", (r"que ves en|que ves ahora|los graficos|el grafico|que llama la atencion|tus ojos|que miras|"
               r"como se ve el mercado|que esta pasando en el mercado")),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
@@ -896,6 +915,68 @@ def contar_cuentas(s: Saber, ahora: datetime) -> list[str]:
     return out
 
 
+def voces_proximas(s: Saber, hoy: date, dias: int = 14) -> list[dict]:
+    """Entradas con fecha conocida de las piezas del consejo en los próximos `dias`."""
+    from probable import consejo as co
+    from probable import sombra_mente as sm
+    ses = sesiones((hoy - timedelta(days=70)).replace(day=1), hoy + timedelta(days=75))
+    ev = sm.calendarios_futuros(ses)
+    ev["subasta_larga"] = sorted(set(ev.get("subasta_larga", [])) | {d for d in s.subastas if d in ses})
+    return co.agenda(s.piezas, ses, ev, hoy, hoy + timedelta(days=dias))
+
+
+def contar_consejo(s: Saber) -> list[str]:
+    """A qué le hago caso, cuánto y por qué."""
+    if not s.piezas:
+        return ["Todavía no tengo las piezas de mi consejo en este estado."]
+    from probable import consejo as co
+    w = co.pesos(s.piezas, s.consejo)
+    por = {p["id"]: p for p in s.piezas}
+    votan = sorted((x for x in w.values() if x["vota"]), key=lambda x: -x["peso"])
+    out = ["Junto todas mis piezas, pero cada una pesa por lo que demostró con datos que no había visto, no por ser nueva."]
+    if votan:
+        out.append("Para decidir si algo sube o baja les hago caso a:")
+        out += [f"- {por[x['id']]['nombre']}: peso {x['peso']:.0f} pb. {x['motivo'][:1].upper() + x['motivo'][1:]}." for x in votan]
+    for papel, titulo in (("extremos", "Para ver hasta dónde puede llegar el día uso"),
+                          ("riesgo", "Para medir el riesgo uso"), ("memoria", "Para contrastar mis razones uso")):
+        n = [p["nombre"] for p in s.piezas if p["papel"] == papel]
+        if n:
+            out.append(f"{titulo} {', '.join(n)}.")
+    callan = [f"{por[x['id']]['nombre']} ({'sin prueba terminada' if por[x['id']].get('paso') is None else por[x['id']]['lab']})"
+              for x in w.values() if not x["vota"] and por[x["id"]]["papel"] == "direccion"]
+    if callan:
+        out.append("Escucho sin hacerles caso todavía a: " + "; ".join(callan) + ".")
+    miradas = [r for r in s.consejo if r.get("tipo") == "revision"]
+    out.append(co.frase_plazos(miradas[-1]) if miradas else
+               "Antes de cada operación, y cada día mientras sigue abierta, miro día, semana y mes con sus máximos y mínimos y lo anoto.")
+    out.append(co.frase_marcador(s.consejo))
+    return out
+
+
+def juntar(s: Saber, ahora: datetime) -> list[str]:
+    """Qué hacer hoy con todo junto: lo que vota, lo que viene y lo que dicen mis ojos y mis cuentas ahora mismo."""
+    from probable import consejo as co
+    hoy = ahora.astimezone(NY).date()
+    w, voces = co.pesos(s.piezas, s.consejo), voces_proximas(s, hoy)
+    votos = [v for v in voces if w[v["pieza"]]["vota"]]
+    de_hoy = [v for v in votos if v["entrada"] == hoy.isoformat()]
+    if de_hoy:
+        manda = max(de_hoy, key=lambda v: w[v["pieza"]]["peso"])
+        out = [f"Hoy sí hay algo que pesa: {manda['nombre']}. En simulación, entra {_hora(manda['hora_entra'])} y sale el {manda['salida']}."]
+    else:
+        prox = f" Lo próximo que pesa es el {votos[0]['entrada']}: {votos[0]['nombre']}." if votos else ""
+        out = [f"Hoy no hay nada con evidencia para entrar: lo correcto es esperar.{prox}"]
+    out += [f"- {f}" for f in co.frases(voces, w)]
+    edad = _edad_min(s.ojos, ahora) if s.ojos else None
+    if edad is not None and edad <= 60 and (s.ojos.get("conjunto") or {}).get("frase"):
+        out.append(f"Mis ojos ahora (no dicen si sube o baja): {s.ojos['conjunto']['frase']}")
+    return out
+
+
+def _hora(h: str) -> str:
+    return "al cierre" if h == "cierre" else f"a las {h} de Nueva York"
+
+
 def contar_ojos(s: Saber, pregunta: str = "") -> list[str]:
     """Lo que vio el observador de gráficos en la última vela (lectura de máximos, mínimos y rango; no dirección)."""
     o = s.ojos
@@ -918,6 +999,30 @@ def contar_ojos(s: Saber, pregunta: str = "") -> list[str]:
     if o.get("marcador_frase"):
         out.append(o["marcador_frase"])
     out.append("Es lectura de máximos, mínimos y rango, no una señal de dirección.")
+    return out
+
+
+def contar_footprint(s: Saber, pregunta: str, ahora: datetime) -> list[str]:
+    """Quién empujó en la última vela de cada activo. Siempre con su veredicto: describe, no anticipa."""
+    f = s.footprint
+    miradas = {a: x for a, x in (f.get("miradas") or {}).items() if (x or {}).get("frase")}
+    if not miradas:
+        return ["Todavía no puedo ver el footprint: su lector aún no ha corrido o no pude leerlo."]
+    q = pregunta.upper()
+    pedidos = [a for a, x in miradas.items() if re.search(rf"\b({re.escape(a)}|{re.escape(a.removesuffix('USDT'))}|"
+                                                          rf"{re.escape(str(x.get('nombre', a)).upper())})\b", q)]
+    out = []
+    for a in pedidos or list(miradas):
+        x = miradas[a]
+        edad = _edad_min({"cuando": x.get("cierre_vela")}, ahora)
+        cuando = ("no sé de qué hora es" if edad is None else
+                  datetime.fromisoformat(x["cierre_vela"]).astimezone(LIMA).strftime("vela de las %H:%M de Lima")
+                  + (f" del {x['cierre_vela'][:10]}, no es de este momento" if edad > 60 else ""))
+        out.append(f"{x.get('nombre', a)} ({cuando}): {x['frase'] if pedidos else (x.get('frases') or [x['frase']])[0]}")
+    for av in (f.get("avisos") or [])[:3]:
+        out.append(f"Aviso: {av if isinstance(av, str) else av.get('texto', av)}")
+    out += [x for x in (f.get("veredicto"), f.get("marcador_frase")) if x]
+    out.append("Me dice quién empujó, no hacia dónde irá: no lo uso para decidir si algo sube o baja.")
     return out
 
 
@@ -996,18 +1101,30 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         hoy = ahora.astimezone(NY).date()
         ev = proximos_eventos(s, hoy)
         lineas.append("Base: SPY en la cuenta paper como siempre (mitad si la tendencia larga se rompe).")
-        lineas += [f"- {c.isoformat()}: {q} ({b})." for c, q, b in ev] or [("- Ninguna señal con evidencia en los "
-                                                                            "próximos 14 días: esperar.")]
+        if s.piezas:
+            lineas += juntar(s, ahora)
+            evidencia.append("calibraciones/piezas")
+        else:
+            lineas += [f"- {c.isoformat()}: {q} ({b})." for c, q, b in ev] or [("- Ninguna señal con evidencia en los "
+                                                                                "próximos 14 días: esperar.")]
         if s.cuentas:
             lineas.append(lectura_razones(s))
             evidencia.append("salidas/cuentas/resumen.json (rama cuentas)")
         lineas += [f"Ojo: {t.texto}" for t in pens if t.tipo == "alerta"]
         evidencia += [b for _, _, b in ev]
         confianza = "media: el detalle de cada orden está en coordinacion/Probable_real.md"
+    elif tipo == "consejo":
+        lineas += contar_consejo(s)
+        evidencia += ["calibraciones/piezas", "salidas/consejo.jsonl (rama experimentador)"]
+        confianza = "media: los pesos salen de pruebas pasadas; falta ver si pesar así gana en vivo"
     elif tipo == "cuentas":
         lineas += contar_cuentas(s, ahora)
         evidencia.append("salidas/cuentas/resumen.json (rama cuentas)")
         confianza = "baja mientras haya pocas sesiones: es simulación y aún no demuestra ventaja"
+    elif tipo == "footprint":
+        lineas += contar_footprint(s, pregunta, ahora)
+        evidencia.append("salidas/footprint_resumen.json (rama footprint)")
+        confianza = "media: describe quién empujó, no predice dirección"
     elif tipo == "ojos":
         lineas += contar_ojos(s, pregunta)
         evidencia.append("salidas/ojos_resumen.json (rama observador)")

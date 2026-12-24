@@ -2,6 +2,53 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
+
+- **Pedido de Rivera:** por qué solo hay una señal, si no deberían ser varias, en varios mercados y activos, también de horas. Se probaron cinco causas distintas entre sí con reglas subidas antes de ver resultados ([protocolo](../investigacion/LAB_MM1.md), [resultados](../investigacion/LAB_MM1_resultados.md)).
+- **Resultado:** ninguna pasa en 2022–24. Países de noche −3,9 pb por evento, volatilidad +6,2, cripto +32,9 por semana sobre su subida media, petróleo y gas +5,6, parejas +6,8; el menor p es 0,21. Volatilidad, inventarios y parejas además pierden en 2016–21.
+- **Lo menos malo:** la tendencia semanal en BTC/ETH/LTC es positiva en los dos tramos, pero su error típico (42 pb) es mayor que la ganancia. No se adopta ni se ajusta con estos años.
+- **Lección:** L-MM1. No toca órdenes ni nada en vivo.
+
+## 23 de diciembre de 2026 · Claude · Las señales juntas en una cuenta simulada (LAB-84, descriptivo)
+
+- **Pedido de Rivera:** «sigue con el desarrollo… mucho más en todo». Se midió qué hace la suma de las señales que pasaron, como en el libro paper ([resultados](../investigacion/LAB84_resultados.md)). Retrospectivo: 2022–24 no es independiente porque las señales se eligieron mirándolo; no cambia el criterio para proponer dinero real.
+- **US$ 12.000, tamaños del libro paper:** todo junto termina en US$ 21.301 en 2022–24 frente a US$ 15.472 de SPY (caída máxima 11 % frente a 25 %), y en 2016–21 US$ 37.267 frente a 31.342 (29 % frente a 34 %). Cada señal suma en los dos tramos.
+- **Lo que hay que vigilar:** el rebalanceo SPY−TLT y los 4 pares son casi la misma apuesta (correlación 0,87): agregar pares sube el tamaño, no diversifica. Con todo junto, TLT llegó a pesar 75 % del capital. Las subastas y el rebalanceo casi nunca chocan (6 días en 6 años).
+- **Igual riesgo por señal** (Fed 100 %, subastas 34 %, pares 8 %, fijado con 2016–21): 2022–24 mejor (US$ 23.113, caída 10 %), 2016–21 igual. No se adopta: la diferencia depende de 2022–24.
+- **Siguiente:** proponer a Rivera un tope de TLT neto (p. ej. 50 %) en el libro paper si lo aprueba; seguir la primera entrada del rebalanceo hoy.
+
+## 22 de diciembre de 2026, noche · Claude · Plan para subir el acierto y rebalanceo en el cerebro
+
+- **Plan** (pedido de Rivera: «haz un plan de lo que falta por probar y sigue con ello»): 1) usar bien las 3 señales que pasaron; 2) datos gratis que no salgan del precio (Codex propone 3; si en una semana no llegan, Claude elige una); 3) fechas nuevas en el experimentador (hilo de la mente); 4) medir en vivo cada semana y mes; desde el 1-feb-2027, criterio ya fijado para proponer dinero real.
+- **Descartado antes de correr:** reversión semanal entre 49 acciones relativa a SPY (LAB-80 propuesto): el filtro C7 la rechaza por potencia (efecto esperado ~0,15 %/semana < detectable con 6 años).
+- **Hecho:** la sección «Eventos con ventaja» del cerebro (`herramientas/eventos_vivo.py`) ya muestra el rebalanceo de fin de mes con su dirección, que solo se decide con el cierre del día de la señal. Prueba nueva en `tests/test_cerebro_eventos.py`.
+- **Primera fuente fuera del precio (elegida por Claude, para que Codex no la repita): compras de directivos, formulario 4 de la SEC (LAB-81).** Pasa el filtro C7. Opción `lab81`. **Resultado: no pasa** (22.281 compras operables; 2022–24 le gana al control el 50,3 %, +0,14 % neto p 0,28; contra SPY −0,79 %, p 0,91) (L74). Codex puede proponer otras dos.
+- **Segunda fuente fuera del precio: cómo salió cada subasta del Tesoro (cobertura y operadores primarios, LAB-82).** Se publica a las 13:00 y se apuesta desde las 13:15. Opción `lab82`. **Resultado: no pasa** (736 subastas; 2022–24 −6,5 pb, acierto 48,8 %, p 0,94) (L75).
+- **Tercera fuente fuera del precio: picos de visitas a Wikipedia por empresa del S&P 500 (LAB-83).** Opción `lab83`. **Resultado: no pasa** (3.518 picos; 2022–24 acierto 51,6 % pero −1,01 % por evento, p 0,87) (L76). La primera corrida se anuló antes del veredicto porque Wikimedia bloqueó la descarga (429).
+- **Siguiente:** revisar la primera entrada del rebalanceo (23-dic) y la primera corrida de `graficos_diario`.
+
+## 23 de diciembre de 2026, 15:00 Lima · Claude · Examen final del cerebro (LAB-EX1, mismo PR 249)
+
+- **Pedido de Rivera:** «simulaciones, miles de simulaciones probando y poniendo a prueba td esto». Plan subido antes de correr.
+- **Resultado:** 270.000 caminos simulados. **No aprueba:** a 3 años, US$ 12.000 quedan en US$ 17.437 (mediana) contra US$ 18.217 de solo SPY. Cae menos (16,8 % contra 19,9 %) y en las crisis protege (+US$ 1.477 en un año), pero en general queda por debajo de SPY en 73 % de los caminos.
+- **Por qué:** la defensa (bajar a medio SPY con la tendencia rota) cuesta US$ 930 de media en 3 años; las señales suman unos US$ 280. Sin defensa el cerebro le gana a SPY en 88 % de los caminos, si la ventaja es la que el consejo cree.
+- **Piezas:** aportan rebalanceo y Fed; empleo queda en cero con costos dobles; aprender dentro del camino no aporta. [Tablas](../investigacion/LAB_EX1_resultados.md).
+- **Nuevo en el consejo:** el día de cada entrada, y cada sesión mientras la operación sigue abierta, mira día, semana y mes con sus máximos y mínimos y lo anota. LAB-EX2 dirá si debe frenar (se corre tras el cierre). La mente también cuenta el footprint.
+- **La defensa con 1928–2015 (LAB-EX3):** no pasa (+0,15 pb por día contra la misma proporción fija, p 0,25). A 3 años deja US$ 557 menos (mediana, sobre US$ 12.000), pero la caída del 5 % peor baja de 55 % a 36 %. Es un cinturón, no una ganancia. **Decide Rivera** si la conserva. [Tablas](../investigacion/LAB_EX3_resultados.md).
+- **Revisar plazos (LAB-EX2):** frenar porque la tendencia va en contra **no** sirve (quita ganancia, p 0,98). Frenar cuando se compra pegado al máximo o se vende pegado al mínimo **pasa** (p 0,004; mejora en los dos tramos) y ya frena entradas del consejo. Es pequeño (+US$ 36 en 3 años) y sale casi todo de la Fed (27 de 29 frenadas); lo frenado se sigue calificando. [Tablas](../investigacion/LAB_EX2_resultados.md).
+- **Cuánto apostar (LAB-EX4):** el múltiplo más grande que cumple las reglas fijadas antes es **×4**. Mediana en 3 años US$ 18.326 frente a 18.217 de SPY y 17.437 con el tamaño de hoy; peor que SPY en 44 % de los caminos (hoy 73 %). Si las señales no valieran nada, 16.975 frente a 17.160 sin señales. Pide hasta 334 % de exposición bruta si todo coincide y no se cobró interés: sirve para el libro ficticio, no como plan para una cuenta real. Es propuesta; **decide Rivera**. [Tablas](../investigacion/LAB_EX4_resultados.md).
+- **Falta:** sumar cuentas e indicadores al examen.
+
+## 23 de diciembre de 2026, tarde · Claude · Un solo cerebro: el consejo (PR aparte, encima del 241)
+
+- **Pedido de Rivera:** que todo lo pedido hoy termine dentro de PROBABLE y que elijamos el mejor camino.
+- **Hecho:** `probable/consejo.py` junta las piezas (una por archivo en `calibraciones/piezas/`) y pesa cada una por su evidencia fuera de muestra. Votan la dirección la Fed, el rebalanceo de fin de mes y el empleo. No votan subastas, indicadores de TradingView (LAB-85 no pasó), gráficos, titulares ni ideas propias. Ojos, rango y cuentas acompañan sin votar.
+- **Se mide solo:** anota cada decisión antes de la entrada y la califica después contra hacerles caso a todas por igual. No manda órdenes ni cambia libros.
+- **Para sumar una pieza:** [Un solo cerebro](Un_solo_cerebro.md).
+- **Falta:** resultados de LAB-CM1 y de las ideas de redes; meses de decisiones calificadas para saber si pesar así sirve.
+
+## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241, sin fusionar)
+
 ## 23 de diciembre de 2026 · Claude · PROBABLE con libro propio, energía y diario (PR 241)
 
 - **Pedido de Rivera:** «quiero que lo sea… que se comprometa, que se vuelva algo y alguien», sin gastar dinero; «métele todo lo que puedas»; «no le pongas un límite pero claramente que sea mío»; nombre: PROBABLE. No conciencia: que actúe como alguien recién llegado que busca, innova, se adapta y sobrevive.
