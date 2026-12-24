@@ -614,3 +614,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Velas de 1 minuto SIP de 8 activos y barras diarias de 79, 2016–2024; 2022–2024 juzga, Holm sobre 3, con frecuencia intradía y diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R2.md`.
+
+### LAB-R3: POC intacto («naked POC»), idea de redes que mandó Rivera: ¿el precio con más volumen de una sesión, si no se tocó en la siguiente, atrae al precio más que otro precio igual de lejos?
+
+Usa Velas de 1 minuto SIP de 8 activos, 2016–2024; 2022–2024 juzga, Holm sobre 2, con frecuencia 1 a 5 sesiones.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R3.md`.
