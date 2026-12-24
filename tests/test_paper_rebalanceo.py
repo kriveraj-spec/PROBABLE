@@ -1,5 +1,6 @@
 from datetime import date, datetime
 
+import pandas as pd
 import pytest
 from alpaca_falso import AlpacaFalso
 
@@ -167,3 +168,10 @@ def test_cierre_que_cruza_a_corto_deja_abierta_la_fraccion():
     pr.paso(cli, datetime(2027, 1, 4, 9, 35, tzinfo=NY), True, [], PRECIOS, BASE)
     assert pr.abiertas() == {} and cli.pos["TLT"] == 2.5
     assert not pr.resultados(pr.leer()).tardia.any()
+
+
+def test_la_base_es_el_cierre_del_mes_anterior_aunque_alpaca_devuelva_el_dia_1():
+    dias = pd.to_datetime(["2026-11-27 05:00", "2026-11-30 05:00", "2026-12-01 05:00"], utc=True)  # 00:00 NY
+    b = pd.concat([pd.DataFrame({"symbol": s, "timestamp": dias, "close": c})
+                   for s, c in (("SPY", [1.0, 2.0, 3.0]), ("TLT", [4.0, 5.0, 6.0]))])
+    assert pr.base_mes(b, date(2026, 12, 1)) == {"SPY": 2.0, "TLT": 5.0}

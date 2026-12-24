@@ -277,6 +277,13 @@ def informe(ops: list[dict]) -> str:
     return "\n".join([*lineas, ""])
 
 
+def base_mes(barras: pd.DataFrame, ini: date) -> dict[str, float]:
+    """Último cierre ANTERIOR al día `ini` por símbolo. Alpaca incluye el extremo `end`: la barra diaria del día 1 lleva
+    la hora 00:00 NY y entraba como base (23-dic-2026), así que se filtra por fecha y no por posición."""
+    b = barras.loc[pd.to_datetime(barras.timestamp, utc=True).dt.tz_convert(NY).dt.date < ini].sort_values("timestamp")
+    return {s: float(g.close.iloc[-1]) for s, g in b.groupby("symbol")}
+
+
 def main(argv: list[str] | None = None) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__)
@@ -310,7 +317,7 @@ def main(argv: list[str] | None = None) -> None:
                                               start=datetime.combine(ini - timedelta(days=10), hora(0), NY),
                                               end=datetime.combine(ini, hora(0), NY), feed=DataFeed.SIP,
                                               adjustment=Adjustment.ALL)).df.reset_index()
-    base = {s: float(g.sort_values("timestamp").close.iloc[-1]) for s, g in b.groupby("symbol")}
+    base = base_mes(b, ini)
     for h in paso(cli, ahora, args.enviar, planes, precios, base):
         print(h)
     if args.enviar:
