@@ -1,183 +1,181 @@
 {
  "version": "footprint-v1",
- "generado": "2026-12-24T15:16:30.492088+00:00",
+ "generado": "2026-12-24T15:31:30.503526+00:00",
  "vota": false,
  "veredicto": "No anticipa la dirección: en 2022–2024, con Bitcoin y Ether, añadir el footprint no mejoró la predicción a 15 minutos ni a 1 hora, y operar con él acertó 49 % y no pagó los costes. Solo mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota. En acciones aún no se ha medido.",
  "miradas": {
   "BTCUSDT": {
    "nombre": "Bitcoin",
-   "cierre_vela": "2026-12-24T15:15:00+00:00",
-   "precio": 49880.91,
-   "frase": "Hay 4 niveles seguidos donde las compras triplican a las ventas, desde US$ 49,460. En la vela mandaron los compradores: delta 463 de 1 522 (+30 %). El precio con más volumen fue US$ 49,090.",
+   "cierre_vela": "2026-12-24T15:30:00+00:00",
+   "precio": 49559.5,
+   "frase": "En la vela mandaron los vendedores: delta -132 de 1 241 (-11 %). El precio con más volumen fue US$ 49,410. En las últimas 16 velas dominan los compradores (+9 % del volumen).",
    "frases": [
-    "Hay 4 niveles seguidos donde las compras triplican a las ventas, desde US$ 49,460.",
-    "En la vela mandaron los compradores: delta 463 de 1 522 (+30 %).",
-    "El precio con más volumen fue US$ 49,090.",
-    "En las últimas 16 velas dominan los compradores (+12 % del volumen)."
+    "En la vela mandaron los vendedores: delta -132 de 1 241 (-11 %).",
+    "El precio con más volumen fue US$ 49,410.",
+    "En las últimas 16 velas dominan los compradores (+9 % del volumen)."
    ],
    "completo": true,
    "retraso_min": 0,
    "lado": "exacto",
    "lecturas": {
-    "delta_rel": 0.3044,
-    "cvd_corta": 0.1727,
-    "cvd_larga": 0.1157,
-    "vuelta": -0.0016,
-    "absorcion": 0.0468,
-    "deseq": 0.2174,
-    "apilados": 1.0,
+    "delta_rel": -0.1063,
+    "cvd_corta": 0.135,
+    "cvd_larga": 0.0856,
+    "vuelta": 0.114,
+    "absorcion": 0.0716,
+    "deseq": -0.05,
+    "apilados": 0.0,
     "divergencia": 0.0,
-    "poc_pos": -0.4153,
-    "sin_terminar": -0.9072,
-    "grandes": 0.3008,
-    "cierre_pos": 0.9699
+    "poc_pos": -0.1142,
+    "sin_terminar": 0.147,
+    "grandes": -0.0115,
+    "cierre_pos": 0.5763
    },
    "punto_control": 48250.0,
    "valor": [
-    47940.0,
-    48720.0
+    47760.0,
+    48800.0
    ],
-   "delta_total_%": 7.2
+   "delta_total_%": 5.5
   },
   "ETHUSDT": {
    "nombre": "Ether",
-   "cierre_vela": "2026-12-24T15:15:00+00:00",
-   "precio": 1600.09,
-   "frase": "Hay 5 niveles seguidos donde las compras triplican a las ventas, desde US$ 1,581.00. En la vela mandaron los compradores: delta 16 mil de 32 mil (+50 %). El precio con más volumen fue US$ 1,600.50.",
+   "cierre_vela": "2026-12-24T15:30:00+00:00",
+   "precio": 1594.09,
+   "frase": "En la vela casi parejo: delta -465 de 13 mil (-4 %). El precio con más volumen fue US$ 1,583.50. En las últimas 16 velas dominan los compradores (+20 % del volumen).",
    "frases": [
-    "Hay 5 niveles seguidos donde las compras triplican a las ventas, desde US$ 1,581.00.",
-    "En la vela mandaron los compradores: delta 16 mil de 32 mil (+50 %).",
-    "El precio con más volumen fue US$ 1,600.50.",
-    "En las últimas 16 velas dominan los compradores (+23 % del volumen)."
+    "En la vela casi parejo: delta -465 de 13 mil (-4 %).",
+    "El precio con más volumen fue US$ 1,583.50.",
+    "En las últimas 16 velas dominan los compradores (+20 % del volumen)."
    ],
    "completo": true,
    "retraso_min": 0,
    "lado": "exacto",
    "lecturas": {
-    "delta_rel": 0.5004,
-    "cvd_corta": 0.3165,
-    "cvd_larga": 0.2282,
-    "vuelta": -0.0023,
-    "absorcion": 0.0102,
-    "deseq": 0.3333,
-    "apilados": 1.0,
+    "delta_rel": -0.0365,
+    "cvd_corta": 0.2754,
+    "cvd_larga": 0.2035,
+    "vuelta": 0.0397,
+    "absorcion": 0.1192,
+    "deseq": -0.037,
+    "apilados": 0.0,
     "divergencia": 0.0,
-    "poc_pos": 0.393,
-    "sin_terminar": 0.2478,
-    "grandes": 0.3575,
-    "cierre_pos": 0.879
+    "poc_pos": -0.1362,
+    "sin_terminar": 0.0884,
+    "grandes": 0.0258,
+    "cierre_pos": 0.7706
    },
    "punto_control": 1569.5,
    "valor": [
-    1557.0,
-    1577.0
+    1560.0,
+    1581.0
    ],
-   "delta_total_%": 13.5
+   "delta_total_%": 11.9
   },
   "SPY": {
    "nombre": "SPY",
-   "cierre_vela": "2026-12-24T15:00:00+00:00",
-   "precio": 738.7851,
-   "frase": "En la vela mandaron los vendedores: delta -135 mil de 1.3 M (-10 %), y aun así el precio subió. El precio con más volumen fue US$ 738.75. En las últimas 2 velas dominan los vendedores (-8 % del volumen).",
+   "cierre_vela": "2026-12-24T15:15:00+00:00",
+   "precio": 739.885,
+   "frase": "En la vela casi parejo: delta -17 mil de 1.2 M (-1 %). El precio con más volumen fue US$ 739.30. En las últimas 3 velas dominan los vendedores (-7 % del volumen).",
    "frases": [
-    "En la vela mandaron los vendedores: delta -135 mil de 1.3 M (-10 %), y aun así el precio subió.",
-    "El precio con más volumen fue US$ 738.75.",
-    "En las últimas 2 velas dominan los vendedores (-8 % del volumen)."
+    "En la vela casi parejo: delta -17 mil de 1.2 M (-1 %).",
+    "El precio con más volumen fue US$ 739.30.",
+    "En las últimas 3 velas dominan los vendedores (-7 % del volumen)."
    ],
    "completo": true,
    "retraso_min": 16,
    "lado": "estimado (regla del tick, cerca de 80 % de acierto)",
    "lecturas": {
-    "delta_rel": -0.101,
-    "cvd_corta": -0.0811,
-    "cvd_larga": -0.0811,
-    "vuelta": 0.0154,
-    "absorcion": -0.0083,
-    "deseq": 0.25,
-    "apilados": 0.0,
-    "divergencia": 0.0,
-    "poc_pos": 0.4782,
-    "sin_terminar": 0.8831,
-    "grandes": 0.0312,
-    "cierre_pos": 0.9815
-   },
-   "punto_control": 738.75,
-   "valor": [
-    737.0,
-    739.0
-   ],
-   "delta_total_%": -8.1
-  },
-  "QQQ": {
-   "nombre": "QQQ",
-   "cierre_vela": "2026-12-24T15:00:00+00:00",
-   "precio": 682.22,
-   "frase": "En la vela mandaron los vendedores: delta -91 mil de 1.1 M (-9 %), y aun así el precio subió. El precio con más volumen fue US$ 681.70. En las últimas 2 velas dominan los vendedores (-4 % del volumen).",
-   "frases": [
-    "En la vela mandaron los vendedores: delta -91 mil de 1.1 M (-9 %), y aun así el precio subió.",
-    "El precio con más volumen fue US$ 681.70.",
-    "En las últimas 2 velas dominan los vendedores (-4 % del volumen)."
-   ],
-   "completo": true,
-   "retraso_min": 16,
-   "lado": "estimado (regla del tick, cerca de 80 % de acierto)",
-   "lecturas": {
-    "delta_rel": -0.0858,
-    "cvd_corta": -0.0445,
-    "cvd_larga": -0.0445,
-    "vuelta": 0.0057,
-    "absorcion": 0.0431,
-    "deseq": -0.1111,
-    "apilados": 0.0,
-    "divergencia": 0.0,
-    "poc_pos": -0.125,
-    "sin_terminar": 0.3064,
-    "grandes": -0.0281,
-    "cierre_pos": 0.6845
-   },
-   "punto_control": 681.9000000000001,
-   "valor": [
-    680.6,
-    682.4000000000001
-   ],
-   "delta_total_%": -4.5
-  },
-  "NVDA": {
-   "nombre": "NVDA",
-   "cierre_vela": "2026-12-24T15:00:00+00:00",
-   "precio": 142.7977,
-   "frase": "En la vela casi parejo: delta -423 mil de 11.8 M (-4 %). El precio con más volumen fue US$ 142.70. En las últimas 2 velas dominan los vendedores (-6 % del volumen).",
-   "frases": [
-    "En la vela casi parejo: delta -423 mil de 11.8 M (-4 %).",
-    "El precio con más volumen fue US$ 142.70.",
-    "En las últimas 2 velas dominan los vendedores (-6 % del volumen)."
-   ],
-   "completo": true,
-   "retraso_min": 16,
-   "lado": "estimado (regla del tick, cerca de 80 % de acierto)",
-   "lecturas": {
-    "delta_rel": -0.0359,
-    "cvd_corta": -0.0614,
-    "cvd_larga": -0.0614,
-    "vuelta": -0.0121,
-    "absorcion": -0.026,
+    "delta_rel": -0.0148,
+    "cvd_corta": -0.0662,
+    "cvd_larga": -0.0662,
+    "vuelta": 0.0243,
+    "absorcion": 0.0586,
     "deseq": 0.0,
     "apilados": 0.0,
     "divergencia": 0.0,
-    "poc_pos": 0.028,
-    "sin_terminar": 0.9785,
-    "grandes": -0.0132,
-    "cierre_pos": 0.5989
+    "poc_pos": 0.0685,
+    "sin_terminar": 0.1312,
+    "grandes": 0.0743,
+    "cierre_pos": 0.9692
    },
-   "punto_control": 142.7,
+   "punto_control": 738.7,
    "valor": [
-    141.6,
+    737.6,
+    739.8000000000001
+   ],
+   "delta_total_%": -6.6
+  },
+  "QQQ": {
+   "nombre": "QQQ",
+   "cierre_vela": "2026-12-24T15:15:00+00:00",
+   "precio": 683.15,
+   "frase": "En la vela casi parejo: delta 1 896 de 952 mil (+0 %). El precio con más volumen fue US$ 682.30. En las últimas 3 velas dominan los vendedores (-3 % del volumen).",
+   "frases": [
+    "En la vela casi parejo: delta 1 896 de 952 mil (+0 %).",
+    "El precio con más volumen fue US$ 682.30.",
+    "En las últimas 3 velas dominan los vendedores (-3 % del volumen)."
+   ],
+   "completo": true,
+   "retraso_min": 16,
+   "lado": "estimado (regla del tick, cerca de 80 % de acierto)",
+   "lecturas": {
+    "delta_rel": 0.002,
+    "cvd_corta": -0.0328,
+    "cvd_larga": -0.0328,
+    "vuelta": 0.033,
+    "absorcion": 0.0432,
+    "deseq": 0.1111,
+    "apilados": 0.0,
+    "divergencia": 0.0,
+    "poc_pos": -0.0939,
+    "sin_terminar": -0.1021,
+    "grandes": 0.0245,
+    "cierre_pos": 0.9212
+   },
+   "punto_control": 682.3000000000001,
+   "valor": [
+    681.0,
+    682.8000000000001
+   ],
+   "delta_total_%": -3.3
+  },
+  "NVDA": {
+   "nombre": "NVDA",
+   "cierre_vela": "2026-12-24T15:15:00+00:00",
+   "precio": 142.968,
+   "frase": "En la vela casi parejo: delta -153 mil de 6.8 M (-2 %). El precio con más volumen fue US$ 142.65. En las últimas 3 velas dominan los vendedores (-5 % del volumen).",
+   "frases": [
+    "En la vela casi parejo: delta -153 mil de 6.8 M (-2 %).",
+    "El precio con más volumen fue US$ 142.65.",
+    "En las últimas 3 velas dominan los vendedores (-5 % del volumen)."
+   ],
+   "completo": true,
+   "retraso_min": 16,
+   "lado": "estimado (regla del tick, cerca de 80 % de acierto)",
+   "lecturas": {
+    "delta_rel": -0.0224,
+    "cvd_corta": -0.0535,
+    "cvd_larga": -0.0535,
+    "vuelta": 0.0095,
+    "absorcion": 0.0742,
+    "deseq": 0.0,
+    "apilados": 0.0,
+    "divergencia": 0.0,
+    "poc_pos": -0.1528,
+    "sin_terminar": -0.2499,
+    "grandes": 0.0005,
+    "cierre_pos": 0.7889
+   },
+   "punto_control": 142.75000000000003,
+   "valor": [
+    141.70000000000002,
     143.2
    ],
-   "delta_total_%": -6.1
+   "delta_total_%": -5.3
   }
  },
  "avisos": [],
  "marcador_frase": "Una hora después de ver cada patrón: absorción: 3 veces, 33 % a favor, -37.2 pb de media; zona de desequilibrios: 1 veces, 0 % a favor, -7.9 pb de media; divergencia: 2 veces, 0 % a favor, -55.6 pb de media. Sin descontar costes.",
- "frase": "Bitcoin: Hay 4 niveles seguidos donde las compras triplican a las ventas, desde US$ 49,460. Ether: Hay 5 niveles seguidos donde las compras triplican a las ventas, desde US$ 1,581.00. SPY: En la vela mandaron los vendedores: delta -135 mil de 1.3 M (-10 %), y aun así el precio subió."
+ "frase": "Bitcoin: En la vela mandaron los vendedores: delta -132 de 1 241 (-11 %). Ether: En la vela casi parejo: delta -465 de 13 mil (-4 %). SPY: En la vela casi parejo: delta -17 mil de 1.2 M (-1 %)."
 }
