@@ -1,49 +1,49 @@
-# Las cuentas de PROBABLE · 24-12 10:35 de Lima (simulación)
+# Las cuentas de PROBABLE · 24-12 10:40 de Lima (simulación)
 
 Generado por `herramientas/cuentas.py`. Cada cuenta empezó con US$ 1.000 simulados. Miran 14 gráficos cada 5 minutos con precios reales. No se manda ninguna orden.
 
 
-29 cuentas, 48 movimientos hoy. 12 de 17 cuentas que ya operaron van sobre su break even. La mejor es «giro» (US$ +8.19 sobre 1.000). La que está más cerca de pasarlo es «tendencia-4-7s» (le faltan US$ 0.08).
+29 cuentas, 55 movimientos hoy. 12 de 17 cuentas que ya operaron van sobre su break even. La mejor es «tendencia» (US$ +7.03 sobre 1.000). La que está más cerca de pasarlo es «tendencia-4-7s» (le faltan US$ 0.27).
 
-Ahora mismo: SPY subiendo, media sesión. Todas las cuentas activas juntas: US$ +73.02 antes de costos, US$ 8.60 de costos, **US$ +64.42** al final. Las que tiran una moneda van en promedio US$ -1.19.
+Ahora mismo: SPY subiendo, media sesión. Todas las cuentas activas juntas: US$ +61.37 antes de costos, US$ 8.94 de costos, **US$ +52.43** al final. Las que tiran una moneda van en promedio US$ -1.35.
 
 ## Marcador
 
 | cuenta | gana o pierde US$ | antes de costos | costos | SPY en ese tiempo | movimientos | acierto | tiene ahora |
 |---|---:|---:|---:|---:|---:|---:|---|
-| mantener-spy | **+9.82** | +9.94 | 0.12 | +9.94 | 1 | – | compra SPY |
-| giro | **+8.19** | +8.74 | 0.55 | +9.94 | 9 | 100 % de 3 | compra SPY, compra QQQ, compra NVDA |
-| tendencia | **+8.16** | +9.03 | 0.88 | +9.94 | 11 | 75 % de 4 | compra IWM, compra SPY, compra NVDA |
-| fuerza-7t | **+7.15** | +7.65 | 0.50 | +10.07 | 5 | 100 % de 2 | compra NVDA |
-| tendencia-7t | **+6.26** | +7.15 | 0.89 | +10.07 | 11 | 75 % de 4 | compra IWM, compra SPY, compra NVDA |
-| giro-7t | **+6.15** | +6.70 | 0.55 | +10.07 | 9 | 100 % de 3 | compra SPY, compra QQQ, compra NVDA |
-| giro-7s | **+5.40** | +5.94 | 0.55 | +9.79 | 9 | 100 % de 3 | compra SPY, compra QQQ, compra NVDA |
-| fuerza-2 | **+4.96** | +5.87 | 0.90 | +9.83 | 9 | 67 % de 3 | corto TSLA, corto FCX, compra NVDA |
-| cerebro-7t | **+4.95** | +5.29 | 0.34 | +10.07 | 4 | 100 % de 1 | compra SPY, compra NVDA |
-| tendencia-7s | **+4.42** | +5.31 | 0.89 | +9.79 | 12 | 60 % de 5 | compra IWM, compra SPY, compra NVDA |
-| cerebro-7s | **+4.19** | +4.53 | 0.34 | +9.79 | 4 | 100 % de 1 | compra SPY, compra NVDA |
-| fuerza-7s | **+3.56** | +4.06 | 0.50 | +9.79 | 6 | 100 % de 3 | compra NVDA |
-| fuerza | **+3.14** | +4.05 | 0.90 | +9.94 | 9 | 67 % de 3 | corto TSLA, corto MSFT, compra NVDA |
-| azar-3 | **+1.08** | +2.54 | 1.46 | +9.94 | 18 | 62 % de 8 | corto IWM, compra DIA |
-| rebote | **+0.00** | +0.00 | 0.00 | +9.94 | 0 | – | nada |
-| noticias | **+0.00** | +0.00 | 0.00 | +9.94 | 0 | – | nada |
-| rebote-7t | **+0.00** | +0.00 | 0.00 | +10.07 | 0 | – | nada |
-| noticias-7t | **+0.00** | +0.00 | 0.00 | +10.07 | 0 | – | nada |
-| tendencia-1 | **+0.00** | +0.00 | 0.00 | +10.07 | 0 | – | nada |
-| rebote-7s | **+0.00** | +0.00 | 0.00 | +9.79 | 0 | – | nada |
-| noticias-7s | **+0.00** | +0.00 | 0.00 | +9.79 | 0 | – | nada |
-| ruptura-3 | **+0.00** | +0.00 | 0.00 | +1.70 | 0 | – | nada |
-| tendencia-4-7s | **-0.08** | +0.00 | 0.08 | +0.36 | 2 | – | compra DIA, compra SPY |
-| ruptura | **-0.32** | -0.23 | 0.09 | +9.94 | 2 | 0 % de 1 | nada |
-| ruptura-7t | **-0.32** | -0.23 | 0.09 | +10.07 | 2 | 0 % de 1 | nada |
-| ruptura-7s | **-0.32** | -0.23 | 0.09 | +9.79 | 2 | 0 % de 1 | nada |
-| cerebro | **-1.07** | -0.61 | 0.46 | +9.94 | 7 | 50 % de 2 | compra SPY, compra NVDA, compra QQQ |
-| azar-1 | **-2.01** | -0.89 | 1.12 | +9.94 | 14 | 0 % de 6 | compra AAPL, compra GLD |
-| azar-2 | **-2.64** | -1.42 | 1.22 | +9.94 | 15 | 43 % de 7 | corto SPY |
+| mantener-spy | **+9.47** | +9.59 | 0.12 | +9.59 | 1 | – | compra SPY |
+| tendencia | **+7.03** | +8.05 | 1.02 | +9.59 | 13 | 60 % de 5 | compra IWM, compra SPY, compra DIA |
+| giro | **+7.02** | +7.57 | 0.55 | +9.59 | 9 | 100 % de 3 | compra SPY, compra QQQ, compra NVDA |
+| fuerza-7t | **+6.34** | +6.84 | 0.50 | +9.72 | 5 | 100 % de 2 | compra NVDA |
+| tendencia-7t | **+5.18** | +6.17 | 0.99 | +9.72 | 12 | 60 % de 5 | compra IWM, compra SPY |
+| giro-7t | **+4.99** | +5.53 | 0.55 | +9.72 | 9 | 100 % de 3 | compra SPY, compra QQQ, compra NVDA |
+| fuerza-2 | **+4.78** | +5.68 | 0.90 | +9.48 | 9 | 67 % de 3 | corto TSLA, corto FCX, compra NVDA |
+| giro-7s | **+4.23** | +4.78 | 0.55 | +9.44 | 9 | 100 % de 3 | compra SPY, compra QQQ, compra NVDA |
+| cerebro-7t | **+4.02** | +4.36 | 0.34 | +9.72 | 4 | 100 % de 1 | compra SPY, compra NVDA |
+| tendencia-7s | **+3.35** | +4.34 | 0.99 | +9.44 | 13 | 50 % de 6 | compra IWM, compra SPY |
+| cerebro-7s | **+3.27** | +3.61 | 0.34 | +9.44 | 4 | 100 % de 1 | compra SPY, compra NVDA |
+| fuerza | **+2.93** | +3.84 | 0.90 | +9.59 | 9 | 67 % de 3 | corto TSLA, corto MSFT, compra NVDA |
+| fuerza-7s | **+2.75** | +3.25 | 0.50 | +9.44 | 6 | 100 % de 3 | compra NVDA |
+| azar-3 | **+0.87** | +2.51 | 1.65 | +9.59 | 21 | 60 % de 10 | compra TSLA |
+| rebote | **+0.00** | +0.00 | 0.00 | +9.59 | 0 | – | nada |
+| noticias | **+0.00** | +0.00 | 0.00 | +9.59 | 0 | – | nada |
+| rebote-7t | **+0.00** | +0.00 | 0.00 | +9.72 | 0 | – | nada |
+| noticias-7t | **+0.00** | +0.00 | 0.00 | +9.72 | 0 | – | nada |
+| tendencia-1 | **+0.00** | +0.00 | 0.00 | +9.72 | 0 | – | nada |
+| rebote-7s | **+0.00** | +0.00 | 0.00 | +9.44 | 0 | – | nada |
+| noticias-7s | **+0.00** | +0.00 | 0.00 | +9.44 | 0 | – | nada |
+| ruptura-3 | **+0.00** | +0.00 | 0.00 | +1.35 | 0 | – | nada |
+| tendencia-4-7s | **-0.27** | -0.19 | 0.08 | +0.01 | 2 | – | compra DIA, compra SPY |
+| ruptura | **-0.32** | -0.23 | 0.09 | +9.59 | 2 | 0 % de 1 | nada |
+| ruptura-7t | **-0.32** | -0.23 | 0.09 | +9.72 | 2 | 0 % de 1 | nada |
+| ruptura-7s | **-0.32** | -0.23 | 0.09 | +9.44 | 2 | 0 % de 1 | nada |
+| cerebro | **-2.23** | -1.77 | 0.46 | +9.59 | 7 | 50 % de 2 | compra SPY, compra NVDA, compra QQQ |
+| azar-1 | **-2.38** | -1.27 | 1.12 | +9.59 | 14 | 0 % de 6 | compra AAPL, compra GLD |
+| azar-2 | **-2.53** | -1.31 | 1.22 | +9.59 | 15 | 43 % de 7 | corto SPY |
 
 ## ¿Sirve revisar todas las temporalidades antes de entrar?
 
-Las 7 cuentas «-7t» solo entran si al menos 4 de 7 temporalidades (mes, semana, día, 4 h, 1 h, 15 min, 5 min) van a favor y el precio no está pegado al máximo o mínimo. Van US$ +24.19 en 11 operaciones; las mismas cuentas sin obedecerla, US$ +18.10 en 13. Las «-7s» además repiten el análisis con la operación abierta y reducen, salen o se dan la vuelta: US$ +17.25 en 13.
+Las 7 cuentas «-7t» solo entran si al menos 4 de 7 temporalidades (mes, semana, día, 4 h, 1 h, 15 min, 5 min) van a favor y el precio no está pegado al máximo o mínimo. Van US$ +20.21 en 12 operaciones; las mismas cuentas sin obedecerla, US$ +14.43 en 14. Las «-7s» además repiten el análisis con la operación abierta y reducen, salen o se dan la vuelta: US$ +13.28 en 14.
 
 ## Noticias de la última hora
 
@@ -53,70 +53,75 @@ Leyó 1 titulares; 0 tocan a los 14 activos.
 
 | cuenta | operación | entró | va (pb, sin costos) | a favor al entrar → ahora | el seguimiento dice |
 |---|---|---|---:|:-:|---|
-| giro | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| giro | compra QQQ a 681.55 | 09:45 | +21 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| giro | compra NVDA a 142.12 | 09:45 | +35 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
 | tendencia | compra IWM a 268.36 | 09:45 | +8 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| tendencia | compra NVDA a 142.12 | 09:45 | +35 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-7t | compra NVDA a 142.83 | 10:00 | -15 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| tendencia | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| tendencia | compra DIA a 504.09 | 10:40 | +0 | – → – | recién abierta |
+| giro | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| giro | compra QQQ a 681.55 | 09:45 | +13 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| giro | compra NVDA a 142.12 | 09:45 | +6 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-7t | compra NVDA a 142.83 | 10:00 | -44 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
 | tendencia-7t | compra IWM a 268.36 | 09:45 | +8 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-7t | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| tendencia-7t | compra NVDA a 143.08 | 09:50 | -32 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| giro-7t | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| giro-7t | compra QQQ a 681.55 | 09:45 | +21 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| giro-7t | compra NVDA a 143.08 | 09:50 | -32 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| giro-7s | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| giro-7s | compra QQQ a 681.55 | 09:45 | +21 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| giro-7s | compra NVDA a 143.08 | 09:50 | -32 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-2 | corto TSLA a 395.63 | 10:15 | +13 | 0 → 0 | voltear: 5 de 7 temporalidades se pusieron en contra (al entrar a favor eran 0) |
-| fuerza-2 | corto FCX a 51.41 | 10:15 | +20 | 2 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 2) |
-| fuerza-2 | compra NVDA a 142.97 | 10:15 | -24 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| cerebro-7t | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| cerebro-7t | compra NVDA a 142.83 | 10:00 | -15 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| tendencia-7t | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| giro-7t | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| giro-7t | compra QQQ a 681.55 | 09:45 | +13 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| giro-7t | compra NVDA a 143.08 | 09:50 | -61 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-2 | corto TSLA a 395.63 | 10:15 | +25 | 0 → 1 | voltear: 5 de 7 temporalidades se pusieron en contra (al entrar a favor eran 0) |
+| fuerza-2 | corto FCX a 51.41 | 10:15 | +28 | 2 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 2) |
+| fuerza-2 | compra NVDA a 142.97 | 10:15 | -54 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| giro-7s | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| giro-7s | compra QQQ a 681.55 | 09:45 | +13 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| giro-7s | compra NVDA a 143.08 | 09:50 | -61 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| cerebro-7t | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| cerebro-7t | compra NVDA a 142.83 | 10:00 | -44 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
 | tendencia-7s | compra IWM a 268.36 | 09:45 | +8 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-7s | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| tendencia-7s | compra NVDA a 143.08 | 09:50 | -32 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| cerebro-7s | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| cerebro-7s | compra NVDA a 142.83 | 10:00 | -15 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-7s | compra NVDA a 142.83 | 10:00 | -15 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza | corto TSLA a 395.07 | 10:00 | -1 | 0 → 0 | voltear: 5 de 7 temporalidades se pusieron en contra (al entrar a favor eran 0) |
-| fuerza | corto MSFT a 463.14 | 10:00 | -24 | 1 → 1 | voltear: 5 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1) |
-| fuerza | compra NVDA a 142.83 | 10:00 | -15 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| azar-3 | corto IWM a 268.39 | 10:05 | -6 | 1 → 1 | salir: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1) |
-| azar-3 | compra DIA a 503.78 | 10:25 | +8 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| tendencia-4-7s | compra DIA a 504.20 | 10:35 | +0 | – → – | recién abierta |
-| tendencia-4-7s | compra SPY a 740.02 | 10:35 | +0 | – → – | recién abierta |
-| cerebro | compra SPY a 738.63 | 09:45 | +19 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
-| cerebro | compra NVDA a 142.83 | 10:00 | -15 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| cerebro | compra QQQ a 682.90 | 10:35 | +0 | – → – | recién abierta |
-| azar-1 | compra AAPL a 343.32 | 09:45 | +36 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| azar-1 | compra GLD a 333.94 | 10:25 | -16 | 3 → 2 | voltear: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 3) |
-| azar-2 | corto SPY a 739.27 | 10:05 | -10 | 1 → 1 | voltear: 6 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1) |
+| tendencia-7s | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| cerebro-7s | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| cerebro-7s | compra NVDA a 142.83 | 10:00 | -44 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza | corto TSLA a 395.07 | 10:00 | +11 | 0 → 1 | voltear: 5 de 7 temporalidades se pusieron en contra (al entrar a favor eran 0) |
+| fuerza | corto MSFT a 463.14 | 10:00 | -17 | 1 → 1 | voltear: 6 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1) |
+| fuerza | compra NVDA a 142.83 | 10:00 | -44 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-7s | compra NVDA a 142.83 | 10:00 | -44 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| azar-3 | compra TSLA a 394.51 | 10:40 | +0 | – → – | recién abierta |
+| tendencia-4-7s | compra DIA a 504.20 | 10:35 | -2 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| tendencia-4-7s | compra SPY a 740.02 | 10:35 | -4 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| cerebro | compra SPY a 738.63 | 09:45 | +15 | 6 → 6 | mantener: 6 de 7 temporalidades siguen a favor (al entrar eran 6) |
+| cerebro | compra NVDA a 142.83 | 10:00 | -44 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| cerebro | compra QQQ a 682.90 | 10:35 | -7 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| azar-1 | compra AAPL a 343.32 | 09:45 | +30 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| azar-1 | compra GLD a 333.94 | 10:25 | -22 | 3 → 2 | voltear: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 3) |
+| azar-2 | corto SPY a 739.27 | 10:05 | -6 | 1 → 1 | salir: 6 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1) |
 
 Solo las cuentas «-7s» obedecen el seguimiento; en las demás queda escrito para comparar.
 
 | activo | precio | mes | semana | día | 4 h | 1 h | 15 min | 5 min | mínimo de hoy | máximo de hoy | ¿comprar? | ¿vender? |
 |---|---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---:|---|---|
-| SPY | 740.05 | ↑ | ↓ | ↑ | ↑ | ↑ | ↑ | ↑ | 736.31 | 740.13 | la revisión lo aprueba | no |
-| QQQ | 683.01 | → | → | ↑ | ↑ | ↑ | ↑ | ↑ | 678.80 | 683.25 | no | no |
+| SPY | 739.71 | ↑ | ↓ | ↑ | ↑ | ↑ | ↑ | ↑ | 736.31 | 740.14 | no | no |
+| QQQ | 682.43 | → | → | ↑ | ↑ | ↑ | ↑ | → | 678.80 | 683.25 | no | no |
 | IWM | 268.56 | → | ↓ | → | ↑ | ↑ | ↑ | ↑ | 266.73 | 268.74 | no | no |
-| DIA | 504.20 | ↑ | ↓ | → | ↑ | ↑ | ↑ | ↑ | 502.13 | 504.20 | la revisión lo aprueba | no |
-| XLK | 168.22 | → | → | ↑ | ↑ | ↑ | ↑ | ↑ | 166.86 | 168.25 | no | no |
-| SMH | 453.40 | → | ↓ | ↑ | → | ↑ | ↑ | → | 449.62 | 454.33 | no | no |
-| NVDA | 142.62 | ↓ | ↓ | ↑ | ↑ | ↑ | ↑ | → | 139.90 | 143.34 | la revisión lo aprueba | no |
-| AAPL | 344.55 | ↑ | → | → | ↑ | ↑ | ↑ | ↑ | 342.67 | 344.84 | no | no |
-| MSFT | 464.25 | ↑ | ↓ | ↑ | ↑ | ↑ | ↑ | → | 462.63 | 465.69 | la revisión lo aprueba | no |
-| AMD | 490.62 | → | → | ↑ | → | ↑ | ↑ | ↑ | 482.24 | 492.14 | la revisión lo aprueba | no |
-| TSLA | 395.12 | → | ↑ | ↑ | ↑ | ↑ | ↑ | → | 394.30 | 399.26 | la revisión lo aprueba | no |
-| GLD | 333.41 | ↓ | ↓ | ↓ | ↓ | ↑ | ↑ | → | 332.51 | 334.10 | no | la revisión lo aprueba |
+| DIA | 504.09 | ↑ | ↓ | → | ↑ | ↑ | ↑ | ↑ | 502.13 | 504.24 | no | no |
+| XLK | 168.01 | → | → | ↑ | ↑ | ↑ | ↑ | → | 166.86 | 168.25 | no | no |
+| SMH | 452.03 | → | ↓ | ↑ | → | ↑ | ↑ | ↓ | 449.62 | 454.33 | no | no |
+| NVDA | 142.21 | ↓ | ↓ | ↑ | ↑ | ↑ | ↑ | ↓ | 139.90 | 143.34 | la revisión lo aprueba | no |
+| AAPL | 344.36 | ↑ | → | → | ↑ | ↑ | ↑ | → | 342.67 | 344.84 | la revisión lo aprueba | no |
+| MSFT | 463.93 | ↑ | ↓ | ↑ | ↑ | ↑ | ↑ | ↑ | 462.63 | 465.69 | la revisión lo aprueba | no |
+| AMD | 488.96 | → | → | ↑ | → | ↑ | ↑ | ↓ | 482.24 | 492.14 | no | no |
+| TSLA | 394.65 | → | ↑ | ↑ | ↑ | ↑ | ↑ | ↓ | 394.30 | 399.26 | la revisión lo aprueba | no |
+| GLD | 333.20 | ↓ | ↓ | ↓ | ↓ | ↑ | ↑ | → | 332.51 | 334.10 | no | la revisión lo aprueba |
 | TLT | 79.78 | ↓ | → | ↓ | ↓ | ↓ | ↑ | → | 79.73 | 79.86 | no | la revisión lo aprueba |
-| FCX | 51.30 | ↓ | ↓ | → | ↑ | ↑ | → | ↓ | 51.26 | 51.75 | no | no |
+| FCX | 51.26 | ↓ | ↓ | → | ↑ | ↑ | → | ↓ | 51.25 | 51.75 | no | no |
 
 «La revisión lo aprueba» no es una recomendación: solo dice que las temporalidades no se contradicen.
 
 ## Lo último que hicieron
 
+- 10:40 · **tendencia-7s** sale de NVDA a 142.16: US$ -2.34 tras costos, falló. La tendencia se rompió (cruzó el VWAP o las medias).
+- 10:40 · **tendencia-7t** sale de NVDA a 142.16: US$ -2.35 tras costos, falló. La tendencia se rompió (cruzó el VWAP o las medias).
+- 10:40 · **azar-3** compra TSLA a 394.51. Razón: moneda al aire. Revisión: 5 de 7 temporalidades a favor (semana, día, 4 h, 1 h, 15 min), en contra 5 min; está al 7 % entre el mínimo 394.30 y el máximo 399.26 de hoy.
+- 10:40 · **azar-3** sale de DIA a 504.09: US$ +0.12 tras costos, acertó el mercado. Moneda al aire.
+- 10:40 · **azar-3** sale de IWM a 268.50: US$ -0.23 tras costos, falló. Moneda al aire.
+- 10:40 · **tendencia** compra DIA a 504.09. Razón: tendencia alcista: media rápida sobre la lenta y precio sobre el VWAP. Revisión: 5 de 7 temporalidades a favor (mes, 4 h, 1 h, 15 min, 5 min), en contra semana; está al 93 % entre el mínimo 502.13 y el máximo 504.24 de hoy; ojo: compra pegado al máximo de 4 h, 1 h, 15 min, 5 min, hoy sin romperlo.
+- 10:40 · **tendencia** sale de NVDA a 142.16: US$ -0.11 tras costos, acertó la dirección, pero el costo se la comió. La tendencia se rompió (cruzó el VWAP o las medias).
+- 10:40 · **azar-2** seguimiento SPY: salir: 6 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1).
 - 10:35 · **tendencia-4-7s** compra SPY a 740.02. Razón: tendencia alcista: media rápida sobre la lenta y precio sobre el VWAP. Revisión: 6 de 7 temporalidades a favor (mes, día, 4 h, 1 h, 15 min, 5 min), en contra semana; está al 98 % entre el mínimo 736.31 y el máximo 740.13 de hoy.
 - 10:35 · **tendencia-4-7s** compra DIA a 504.20. Razón: tendencia alcista: media rápida sobre la lenta y precio sobre el VWAP. Revisión: 5 de 7 temporalidades a favor (mes, 4 h, 1 h, 15 min, 5 min), en contra semana; está al 100 % entre el mínimo 502.13 y el máximo 504.20 de hoy.
 - 10:35 · **azar-3** sale de AMD a 490.62: US$ +1.09 tras costos, ganó porque se movió todo el mercado. Moneda al aire.
@@ -124,20 +129,14 @@ Solo las cuentas «-7s» obedecen el seguimiento; en las demás queda escrito pa
 - 10:35 · **azar-3** seguimiento AMD: mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4).
 - 10:35 · **azar-2** seguimiento SPY: voltear: 6 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1).
 - 10:30 · **tendencia-4-7s** nace: hija de tendencia-7s (z 0.46, stop 0.61).
-- 10:30 · **cerebro** no pudo DIA: sin precio fresco.
-- 10:30 · **cerebro** sale de AMD a 489.26: US$ -1.41 tras costos, falló. Dejó de estar entre los extremos de la carrera.
-- 10:30 · **azar-3** seguimiento AMD: reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 4).
-- 10:30 · **azar-1** seguimiento GLD: voltear: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 3).
-- 10:30 · **cerebro** seguimiento AMD: reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 4).
-- 10:25 · **azar-3** compra DIA a 503.78. Razón: moneda al aire. Revisión: 5 de 7 temporalidades a favor (mes, 4 h, 1 h, 15 min, 5 min), en contra semana; está al 88 % entre el mínimo 502.13 y el máximo 504.00 de hoy; ojo: compra pegado al máximo de 4 h, 1 h, 15 min, 5 min sin romperlo.
-- 10:25 · **azar-2** sale de MSFT a 463.30: US$ +0.23 tras costos, acertó por su razón. Moneda al aire.
-- 10:25 · **azar-1** compra GLD a 333.94. Razón: moneda al aire. Revisión: 3 de 7 temporalidades a favor (1 h, 15 min, 5 min), en contra mes, semana, día, 4 h; está al 90 % entre el mínimo 332.51 y el máximo 334.10 de hoy; ojo: compra pegado al máximo de 1 h, 15 min, 5 min, hoy sin romperlo.
 
 ## ¿Sus razones eran ciertas? (hoy)
 
-- Falló: 2
+- Falló: 5
 - Acertó por su razón: 1
 - Ganó porque se movió todo el mercado: 1
+- Acertó la dirección, pero el costo se la comió: 1
+- Acertó el mercado: 1
 
 ## Qué razón funciona en qué situación
 
