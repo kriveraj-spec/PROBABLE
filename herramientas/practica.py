@@ -256,7 +256,9 @@ def calificar(filas: list[dict], d: pr.Datos, terminadas: set[str]) -> list[tupl
                 sale = d.ap[s + n, b + 1]
                 if not np.isfinite(sale).any() and d.fechas[s + n] not in terminadas:
                     continue
-            ret = np.array([sale[col[r["activo"]]] / r["precio"] - 1 if r["activo"] in col else np.nan for r in rs])
+            # Si hubo un split o un dividendo, Alpaca reajusta la historia: el cierre de la víspera, guardado al predecir, dice cuánto.
+            ajuste = [cierre[s - 1, col[r["activo"]]] / r["ayer"] if s and r["activo"] in col else np.nan for r in rs]
+            ret = np.array([sale[col[r["activo"]]] / (r["precio"] * k) - 1 if r["activo"] in col else np.nan for r, k in zip(rs, ajuste, strict=True)])
             rel = pr._menos_grupo(ret[None], _grupo(tuple(r["activo"] for r in rs)))[0]
             for r, x, z in zip(rs, ret, rel, strict=True):
                 r["real"][plazo] = [None if not np.isfinite(q) or q == 0 else int(np.sign(q)) for q in (x, z)]
@@ -363,9 +365,10 @@ def vivo(ahora: datetime | None = None) -> bool:
         p = maestro.predecir(x)
         d2 = reintentar(lambda: h._pedir("/v2/stocks/trades/latest", {"symbols": ",".join(VIVO), "feed": "iex"}))
         precio = {a: float(q["p"]) for a, q in d2.get("trades", {}).items() if ahora - pd.Timestamp(q["t"]) <= TARDE}
+        ayer = pr._ultimo(d.ci)[-2]
         for i, a in enumerate(VIVO):
             if np.isfinite(x[i]).all() and a in precio:
-                filas.append({"fecha": hoy, "hora": toca, "escrito": datetime.now(UTC).isoformat(timespec="seconds"), "activo": a, "precio": precio[a],
+                filas.append({"fecha": hoy, "hora": toca, "escrito": datetime.now(UTC).isoformat(timespec="seconds"), "activo": a, "precio": precio[a], "ayer": float(ayer[i]),
                               "p": np.round(p[i], 4).tolist(), "x": np.round(x[i], 2).tolist(), "real": {}})
     h.SALIDA.mkdir(parents=True, exist_ok=True)
     PREDICCIONES.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in filas), encoding="utf-8")

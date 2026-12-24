@@ -130,9 +130,14 @@ def test_en_vivo_predice_una_vez_califica_y_aprende(tmp_path, monkeypatch):
     assert set(r["real"]) == {"1 hora", "cierre"}
     dia = b.loc[(b.symbol == "JPM") & (b.t.str[:10] == "2024-05-01")]
     assert r["real"]["cierre"][0] == np.sign(dia.c.iloc[-1] / r["precio"] - 1)
+    # Un split de 2 por 1 al día siguiente: Alpaca reajusta la historia y la etiqueta no cambia.
+    parte = b.symbol.eq("JPM")
+    b.loc[parte, ["o", "h", "l", "c"]] /= 2
     en("2024-05-02 16:01")
     r = next(r for r in hp._leer(hp.PREDICCIONES) if r["activo"] == "JPM" and r["hora"] == "10:30")
     assert set(r["real"]) == {"1 hora", "cierre", "1 día"}
+    sale = b.loc[parte & (b.t == pd.Timestamp("2024-05-02 10:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")), "o"]
+    assert r["real"]["1 día"][0] == np.sign(sale.item() / (r["precio"] / 2) - 1)
     e = json.loads(hp.ESTADO.read_text())
     assert e["maestro"]["sesiones"][0][0] == 2 and e["maestro"]["sesiones"][3][0] == 0  # 10:30 y 12:30 vencen en vueltas distintas
     assert "Por herramienta" in hp.INFORME.read_text()
