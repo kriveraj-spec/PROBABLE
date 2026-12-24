@@ -9,6 +9,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Antes de mirar datos:** [protocolo](../investigacion/LAB_PR1.md) con diez pruebas y corrección de Holm, juzgadas en 2022–2024.
 - **Resultado: no pasa ninguna de las diez.** «Sube o baja» acierta 51 a 53 % en 2022–2024, igual o menos que decir siempre «sube», y no mejora con los años. Elegir la herramienta que mejor venía acertando tampoco sirve (correlación +0,08 entre periodos). [Tablas](../investigacion/LAB_PR1_resultados.md).
 - **La pista:** qué activo le gana a su grupo a una hora (+0,60 puntos, p 0,007) y al cierre (+0,66, p 0,011), positivo los nueve años. Se juzga aparte en 44 acciones nuevas y con costos: [LAB-PR2](../investigacion/LAB_PR2.md).
+- **LAB-CM5, no pasa:** comprar una vez al día las 4 más fuertes de la primera hora, en 31 acciones no miradas antes, no elige mejor que la media (−0,55 pb, p 0,73) y pierde 4,4 pb por sesión tras costos. La pista de LAB-CM4 no se repite. Lección L-CM3.
 - **Pendiente:** LAB-PR2 y revisión de Rivera. Al fusionar, practica en las mismas vueltas de «Cuentas» y deja su marcador en `coordinacion/Practica.md` de la rama `cuentas`. Footprint y ojos se pueden sumar después (el footprint no tiene historia gratuita).
 
 ## 23 de diciembre de 2026 · Claude · Gráficos footprint (PR 251, activado con el sí de Rivera)
