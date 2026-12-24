@@ -602,3 +602,15 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa fuerza relativa de la primera hora de 31 acciones grandes de 2015 frente a SPY, velas de 30 minutos, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM5.md`.
+
+### LAB-R1: Cuatro ideas enseñadas en YouTube y blogs: cierre pegado al mínimo del día (IBS), martes de rebote, barrido de liquidez (CRT / Turtle Soup) y «Oops» de Larry Williams
+
+Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga, Holm sobre 4, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R1.md`.
+
+### LAB-R2: Tres ideas más de redes: «bala de plata» de ICT (barrido + hueco de valor de 10 a 11 NY, velas de 1 minuto), Smash Day de Larry Williams y lunes de caída en acciones con tendencia
+
+Usa Velas de 1 minuto SIP de 8 activos y barras diarias de 79, 2016–2024; 2022–2024 juzga, Holm sobre 3, con frecuencia intradía y diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R2.md`.
