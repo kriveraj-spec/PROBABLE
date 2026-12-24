@@ -163,7 +163,7 @@ def test_labpr2_cobra_y_encuentra_lo_plantado():
     assert x[0] == pytest.approx(1e4 * 0.01 * (p[-5:].mean() - p[:5].mean()) / 2)
     R[0, 0, np.argmax(P[0, 0, :n, 1, 1]), 1] = np.nan
     assert 0 < l2.cobrar(P, R, 1)[0] < x[0]  # la elegida sin precio de salida no se cambia por otra
-    assert len(set(l2.NUEVAS)) == n == 44 and not set(l2.NUEVAS) & set(hp.VIVO)
+    assert len(set(l2.NUEVAS)) == n == 44 and not set(l2.NUEVAS) & {*hp.HISTORIA, *hp.DE_HOY}
 
 
 def test_labpr2_tabla_completa():

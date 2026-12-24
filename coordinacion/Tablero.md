@@ -5,12 +5,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 ## 23 de diciembre de 2026, noche · Claude · PROBABLE practica predicciones en muchos activos y plazos (LAB-PR1)
 
 - **Pedido de Rivera:** que practique con todo (activos, horas y días, índices, teoría de gráficos), siempre probando y mejorando.
-- **Hecho:** `probable/practica.py` y `herramientas/practica.py`. Tres veces por sesión predice 62 activos a 1 hora, cierre, 1, 3 y 5 días: si sube y si le gana a su grupo. 35 herramientas de gráficos en dos temporalidades predicen por su cuenta y un modelo aprende en línea a cuáles hacer caso. No abre operaciones.
+- **Hecho:** `probable/practica.py` y `herramientas/practica.py`. Tres veces por sesión predice 106 activos a 1 hora, cierre, 1, 3 y 5 días: si sube y si le gana a su grupo. 35 herramientas de gráficos en dos temporalidades predicen por su cuenta y un modelo aprende en línea a cuáles hacer caso. No abre operaciones.
 - **Antes de mirar datos:** [protocolo](../investigacion/LAB_PR1.md) con diez pruebas y corrección de Holm, juzgadas en 2022–2024.
 - **Resultado: no pasa ninguna de las diez.** «Sube o baja» acierta 51 a 53 % en 2022–2024, igual o menos que decir siempre «sube», y no mejora con los años. Elegir la herramienta que mejor venía acertando tampoco sirve (correlación +0,08 entre periodos). [Tablas](../investigacion/LAB_PR1_resultados.md).
 - **La pista:** qué activo le gana a su grupo a una hora (+0,60 puntos, p 0,007) y al cierre (+0,66, p 0,011), positivo los nueve años. Se juzga aparte en 44 acciones nuevas y con costos: [LAB-PR2](../investigacion/LAB_PR2.md).
 - **LAB-CM5, no pasa:** comprar una vez al día las 4 más fuertes de la primera hora, en 31 acciones no miradas antes, no elige mejor que la media (−0,55 pb, p 0,73) y pierde 4,4 pb por sesión tras costos. La pista de LAB-CM4 no se repite. Lección L-CM3.
-- **Pendiente:** LAB-PR2 y revisión de Rivera. Al fusionar, practica en las mismas vueltas de «Cuentas» y deja su marcador en `coordinacion/Practica.md` de la rama `cuentas`. Footprint y ojos se pueden sumar después (el footprint no tiene historia gratuita).
+- **LAB-PR2: acertar se repite, cobrarlo no.** En 44 acciones nuevas acierta quién le gana a su grupo +0,57 puntos a una hora y +1,17 al cierre (p < 0,001, los ocho años). Vale 1,2 pb por operación antes de costos y operar cuesta 5. [Tablas](../investigacion/LAB_PR2_resultados.md). Lección L-PR2.
+- **LAB-CM1 a CM3 repetidas** con el arreglo del tamaño (revisión de Codex): cambian centésimas, mismos veredictos. Ya están la memoria histórica y el neto diario por cuenta en `calibraciones/examen/`.
+- **Pendiente:** revisión de Rivera del PR 255. Al fusionar, practica en las mismas vueltas de «Cuentas» y deja su marcador en `coordinacion/Practica.md` de la rama `cuentas`. Footprint y ojos se pueden sumar después (el footprint no tiene historia gratuita).
 
 ## 23 de diciembre de 2026 · Claude · Gráficos footprint (PR 251, activado con el sí de Rivera)
 

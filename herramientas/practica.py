@@ -29,7 +29,10 @@ INFORME = h.RAIZ / "coordinacion" / "Practica.md"
 HISTORIA = (*pr.ACCIONES, *pr.FONDOS)
 # En vivo se añaden las que más se mueven hoy. En la historia no están: se sabe que subieron mucho y engañarían la medida.
 DE_HOY = ("NVDA", "AAPL", "MSFT", "AMD", "TSLA", "META", "NFLX", "AVGO", "FCX", "SCCO")
-VIVO = (*pr.ACCIONES, *DE_HOY, *pr.FONDOS, "SMH")
+# Otras grandes del S&P 500 a fines de 2015, de memoria y sin mirar rendimientos. Fuera: las ya vistas y las que cambiaron de símbolo.
+NUEVAS = ("MO", "PM", "BA", "HON", "UNP", "MCD", "SBUX", "NKE", "LLY", "ABBV", "ABT", "BMY", "MDT", "USB", "GS", "MS", "AXP", "BLK", "AIG", "TXN", "QCOM",
+          "ADBE", "CRM", "CVS", "LOW", "COST", "TGT", "CAT", "LMT", "UPS", "COP", "EOG", "OXY", "DUK", "SO", "NEE", "ACN", "MA", "TMO", "MDLZ", "CL", "F", "GM", "SPG")
+VIVO = (*pr.ACCIONES, *NUEVAS, *DE_HOY, *pr.FONDOS, "SMH")
 TARDE = timedelta(minutes=20)
 
 
@@ -363,7 +366,7 @@ def vivo(ahora: datetime | None = None) -> bool:
         for i, a in enumerate(VIVO):
             if np.isfinite(x[i]).all() and a in precio:
                 filas.append({"fecha": hoy, "hora": toca, "escrito": datetime.now(UTC).isoformat(timespec="seconds"), "activo": a, "precio": precio[a],
-                              "p": np.round(p[i], 4).tolist(), "x": np.round(x[i], 4).tolist(), "real": {}})
+                              "p": np.round(p[i], 4).tolist(), "x": np.round(x[i], 2).tolist(), "real": {}})
     h.SALIDA.mkdir(parents=True, exist_ok=True)
     PREDICCIONES.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in filas), encoding="utf-8")
     ESTADO.write_text(json.dumps({"calificado": hoy if cerrado else e.get("calificado"), "maestro": maestro.estado()}), encoding="utf-8")

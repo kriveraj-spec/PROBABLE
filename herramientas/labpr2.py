@@ -12,9 +12,7 @@ from herramientas import cuentas as h
 from herramientas import practica as hp
 from probable import practica as pr
 
-# Otras grandes del S&P 500 a fines de 2015, de memoria y sin mirar rendimientos. Fuera: las ya vistas y las que cambiaron de símbolo.
-NUEVAS = ("MO", "PM", "BA", "HON", "UNP", "MCD", "SBUX", "NKE", "LLY", "ABBV", "ABT", "BMY", "MDT", "USB", "GS", "MS", "AXP", "BLK", "AIG", "TXN", "QCOM",
-          "ADBE", "CRM", "CVS", "LOW", "COST", "TGT", "CAT", "LMT", "UPS", "COP", "EOG", "OXY", "DUK", "SO", "NEE", "ACN", "MA", "TMO", "MDLZ", "CL", "F", "GM", "SPG")
+NUEVAS = hp.NUEVAS
 ACTIVOS = (*NUEVAS, "SPY")  # SPY solo como medida del mercado; no se juzga
 DESDE = "2017-01-01"  # 2016 es de aprendizaje
 PLAZOS = ("1 hora", "cierre")
