@@ -2,6 +2,20 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026, noche · Claude · El «naked POC» que mandó Rivera (LAB-R3)
+
+- **Hecho:** el lector de redes está en main y corre cada noche (faltan las claves de Google para YouTube). La idea del POC intacto se probó en 8 activos, minuto a minuto, contra otros precios igual de lejos.
+- **Resultado** ([detalle](../investigacion/LAB_R3_resultados.md)): no pasa. En 2022–24 el precio vuelve al POC intacto el 56,3 % de las veces y a otro precio igual de lejos el 57,1 %. Ir hacia él pierde 9,6 pb con costos.
+- **Límite:** es la sesión regular de fondos y acciones, no el futuro del Nasdaq (NQ), que opera casi todo el día.
+
+## 23 de diciembre de 2026 · Claude · Gráficos footprint (PR 251, activado con el sí de Rivera)
+
+- **Pedido de Rivera:** que PROBABLE sepa hacer, convertir y analizar gráficos footprint (cuánto se compró y cuánto se vendió con apuro en cada precio).
+- **Datos gratis comprobados:** cripto completa y con el lado exacto (Binance). Acciones completas con 15 min de retraso (SIP) y lado estimado; en tiempo real solo IEX, 2,4 % del volumen de SPY en la muestra. El footprint de acciones, por tanto, llega tarde.
+- **Medido** ([LAB-FP1](../investigacion/LAB_FP1_resultados.md), todas las operaciones de BTC y ETH, juzgado en 2022–24): no anticipa la dirección a 15 min ni a 1 hora y no paga costes. Mejora 0,4 % la estimación de cuánto se moverá la próxima hora.
+- **Hecho:** `probable/footprint.py` (construir y leer), `herramientas/footprint.py` (`mirar`, `dibujar`, `convertir`, `contar`) y `footprint_vivo.yml`. Deja `coordinacion/Footprint.md` y `salidas/footprint_resumen.json` en la rama `footprint`, y la pieza `calibraciones/piezas/footprint.json` para el cerebro único (no vota). No manda órdenes, no toca `paper.yml` ni `estado-paper`, y no pide nada a Alpaca en los últimos 35 min de la sesión.
+- **Pendiente:** ver su primera sesión con la bolsa abierta. Falta medirlo en acciones: con las lecturas que se guardan en vivo, o bajando historia de SPY cuando la clave de Alpaca esté libre (unas tres horas para 150 sesiones).
+
 ## 23 de diciembre de 2026 · Claude · PROBABLE aprende de YouTube, Instagram y Facebook
 
 - **Pedido de Rivera:** que PROBABLE esté siempre atento a las redes, recopile lo que enseñan los traders, lo desarrolle y lo implemente.
@@ -92,13 +106,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **LAB-E2, ¿la misma prima los días del IPC? (pista independiente, pre-registrada):** NO PASA. 172 eventos, 53 % contra 50 %, −6,6 pb, p 0,51; tampoco lejos del empleo ni en ninguna mitad. La prima no es «de cualquier anuncio»: es propia del informe de empleo (o de la Fed, que ya estaba). Detalle: `investigacion/LAB-E2_resultado.md`.
 - **Pendiente:** hacen falta muchas señales para concluir algo (DIA/TLT da ~12 al año). La sombra empieza a correr cada noche solo cuando se fusione este PR. Fuentes nuevas del PR 239 (formulario 4 y resultados de subastas) quedan como posibles eventos o filtros.
 
-## 23 de diciembre de 2026 · Claude · Ojos sobre los gráficos (PR 244, espera la revisión de Rivera)
+## 23 de diciembre de 2026 · Claude · Ojos sobre los gráficos (PR 244, activado con el sí de Rivera)
 
 - **Pedido de Rivera:** que PROBABLE mire muchos gráficos como una persona (detalles, mínimo y máximo del día, cómo va) y prediga mejor.
 - **Medido** ([LAB-OJ1](../investigacion/LAB_OJ1_resultados.md), 79 activos, juzgado en 2022–24): acierta si el máximo o el mínimo del día ya se hizo en 81 % de las miradas, frente a 68 % de mirar solo la hora; 93 % cuando está seguro. Los detalles del gráfico suman muy poco sobre la distancia al extremo. No es señal de compra o venta.
 - **Hecho:** `probable/observador.py`, `herramientas/observador.py` y `.github/workflows/observador.yml`. Mira 79 gráficos en cada vela de 15 min, cuenta qué ve y qué cambió, junta todos, predice el máximo y el mínimo finales y se califica al cierre contra una base simple. Todo queda en la rama `observador` (`coordinacion/Ojos.md`). No manda órdenes y no toca `paper.yml` ni `estado-paper`.
 - **Mente:** el PR 241 ya sabe leer `salidas/ojos_resumen.json`.
-- **Pendiente:** al fusionar, el observador se despierta solo con cada corrida de «Cuenta paper». Revisar sus notas tras 20 sesiones.
+- **Pendiente:** el observador se despierta solo con cada corrida de «Cuenta paper». Revisar sus notas tras 20 sesiones.
 
 ## 23 de diciembre de 2026 · Claude · Órdenes que chocaban en la cuenta paper
 

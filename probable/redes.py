@@ -73,7 +73,7 @@ CONCEPTOS: dict[str, tuple[str, str]] = {
     "bala de plata (ICT)": (r"silver bullet|bala de plata", "LAB-R2"),
     "hueco de valor (FVG)": (r"fair value gap|\bfvg\b|\bimbalance", ""),
     "Smash Day de Larry Williams": (r"smash day", "LAB-R2"),
-    "POC intacto": (r"naked poc|virgin poc|poc (intacto|virgen)", ""),
+    "POC intacto": (r"naked poc|virgin poc|poc (intacto|virgen)", "LAB-R3"),
     "bloque de órdenes": (r"order block|bloques? de [oó]rdenes", ""),
     "barrido de liquidez": (r"liquidity (sweep|grab)|barrido|toma de liquidez|turtle soup|\bcrt\b|candle range theory|stop hunt",
                             "LAB-R1"),
