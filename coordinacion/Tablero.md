@@ -9,6 +9,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Lo menos malo:** la tendencia semanal en BTC/ETH/LTC es positiva en los dos tramos, pero su error típico (42 pb) es mayor que la ganancia. No se adopta ni se ajusta con estos años.
 - **Lección:** L-MM1. No toca órdenes ni nada en vivo.
 
+## 23 de diciembre de 2026 · Claude · PROBABLE aprende de YouTube, Instagram y Facebook
+
+- **Pedido de Rivera:** que PROBABLE esté siempre atento a las redes, recopile lo que enseñan los traders, lo desarrolle y lo implemente.
+- **Hecho** ([guía](Aprender_de_redes.md)): `probable/redes.py` y `herramientas/redes.py`, dentro del investigador nocturno. Busca videos y blogs, saca la regla, la cruza con lo ya probado, la pone en cola y califica a cada fuente según cómo salieron sus ideas. Instagram y Facebook no permiten lectura automática: entran pegando el texto.
+- **Probado:** siete ideas en 2022–24, con costos. [LAB-R1](../investigacion/LAB_R1_resultados.md): IBS, martes de rebote, barrido y Oops. [LAB-R2](../investigacion/LAB_R2_resultados.md): bala de plata, Smash Day y lunes de caída. Ninguna pasa. Quedan en la memoria de errores y como piezas sin peso en `calibraciones/piezas/redes_*.json`.
+- **Falta:** probar la conexión real con Google. No toca órdenes, límites ni `paper.yml`.
+- **Pendiente de Rivera:** guardar `GEMINI_API_KEY` y `YOUTUBE_API_KEY` como secretos de GitHub (gratis, sin tarjeta) y revisar el PR 250.
+
 ## 23 de diciembre de 2026 · Claude · Muchas cuentas simuladas que se mueven toda la sesión
 
 - **Pedido de Rivera:** varias cuentas moviéndose a cada rato, atentas a gráficos y noticias, que comparen sus razones con lo que pasó, revisen todas las temporalidades antes de entrar y sigan el análisis con la operación abierta.
