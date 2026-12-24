@@ -1,4 +1,4 @@
-# Las cuentas de PROBABLE · 24-12 12:55 de Lima (simulación)
+# Las cuentas de PROBABLE · 24-12 13:00 de Lima (simulación)
 
 Generado por `herramientas/cuentas.py`. Cada cuenta empezó con US$ 1.000 simulados. Miran 14 gráficos cada 5 minutos con precios reales. No se manda ninguna orden.
 
@@ -11,38 +11,38 @@ Ahora mismo: SPY subiendo, última hora y media. Todas las cuentas activas junta
 
 | cuenta | gana o pierde US$ | antes de costos | costos | SPY en ese tiempo | movimientos | acierto | tiene ahora |
 |---|---:|---:|---:|---:|---:|---:|---|
-| mantener-spy | **+8.69** | +8.81 | 0.12 | +8.81 | 1 | – | compra SPY |
-| tendencia | **+6.51** | +7.66 | 1.15 | +8.81 | 16 | 62 % de 8 | nada |
-| azar-3 | **+6.06** | +8.78 | 2.71 | +8.81 | 34 | 47 % de 17 | nada |
-| tendencia-7t | **+4.50** | +5.67 | 1.16 | +8.94 | 16 | 62 % de 8 | nada |
-| giro-7s | **+4.33** | +5.26 | 0.93 | +8.66 | 17 | 60 % de 10 | nada |
-| fuerza-7t | **+4.27** | +4.96 | 0.69 | +8.94 | 8 | 50 % de 4 | nada |
-| fuerza-2 | **+3.91** | +5.11 | 1.20 | +8.70 | 12 | 67 % de 6 | nada |
-| fuerza-7s | **+3.72** | +4.61 | 0.89 | +8.66 | 13 | 50 % de 8 | nada |
-| giro | **+3.70** | +4.43 | 0.73 | +8.81 | 12 | 67 % de 6 | nada |
-| tendencia-7s | **+2.82** | +3.98 | 1.16 | +8.66 | 18 | 60 % de 10 | nada |
-| cerebro-7s | **+2.78** | +3.55 | 0.77 | +8.66 | 13 | 38 % de 8 | nada |
-| giro-7t | **+1.68** | +2.41 | 0.73 | +8.94 | 12 | 67 % de 6 | nada |
-| cerebro-7t | **+0.04** | +0.61 | 0.57 | +8.94 | 8 | 50 % de 4 | nada |
-| fuerza | **+0.03** | +1.23 | 1.20 | +8.81 | 12 | 50 % de 6 | nada |
-| rebote | **+0.00** | +0.00 | 0.00 | +8.81 | 0 | – | nada |
-| noticias | **+0.00** | +0.00 | 0.00 | +8.81 | 0 | – | nada |
-| rebote-7t | **+0.00** | +0.00 | 0.00 | +8.94 | 0 | – | nada |
-| noticias-7t | **+0.00** | +0.00 | 0.00 | +8.94 | 0 | – | nada |
-| tendencia-1 | **+0.00** | +0.00 | 0.00 | +8.94 | 0 | – | nada |
-| rebote-7s | **+0.00** | +0.00 | 0.00 | +8.66 | 0 | – | nada |
-| noticias-7s | **+0.00** | +0.00 | 0.00 | +8.66 | 0 | – | nada |
-| giro-7-7s | **+0.00** | +0.00 | 0.00 | -0.98 | 0 | – | nada |
-| tendencia-6-7s | **-0.18** | -0.08 | 0.09 | -1.49 | 2 | 0 % de 1 | nada |
-| ruptura-3 | **-0.19** | -0.02 | 0.17 | +0.58 | 4 | 0 % de 2 | nada |
-| ruptura | **-0.42** | -0.25 | 0.17 | +8.81 | 4 | 0 % de 2 | nada |
-| ruptura-7t | **-0.42** | -0.25 | 0.17 | +8.94 | 4 | 0 % de 2 | nada |
-| ruptura-7s | **-0.42** | -0.25 | 0.17 | +8.66 | 4 | 0 % de 2 | nada |
-| fuerza-5 | **-1.36** | -0.76 | 0.60 | -1.03 | 6 | 67 % de 3 | nada |
-| tendencia-4-7s | **-1.90** | -1.44 | 0.46 | -0.76 | 9 | 20 % de 5 | nada |
-| azar-2 | **-3.40** | -1.26 | 2.14 | +8.81 | 26 | 38 % de 13 | nada |
-| azar-1 | **-4.84** | -2.08 | 2.76 | +8.81 | 32 | 19 % de 16 | nada |
-| cerebro | **-5.51** | -4.87 | 0.64 | +8.81 | 10 | 40 % de 5 | nada |
+| mantener-spy | **+9.90** | +10.02 | 0.12 | +10.02 | 1 | – | compra SPY |
+| tendencia | **+6.51** | +7.66 | 1.15 | +10.02 | 16 | 62 % de 8 | nada |
+| azar-3 | **+6.06** | +8.78 | 2.71 | +10.02 | 34 | 47 % de 17 | nada |
+| tendencia-7t | **+4.50** | +5.67 | 1.16 | +10.15 | 16 | 62 % de 8 | nada |
+| giro-7s | **+4.33** | +5.26 | 0.93 | +9.87 | 17 | 60 % de 10 | nada |
+| fuerza-7t | **+4.27** | +4.96 | 0.69 | +10.15 | 8 | 50 % de 4 | nada |
+| fuerza-2 | **+3.91** | +5.11 | 1.20 | +9.91 | 12 | 67 % de 6 | nada |
+| fuerza-7s | **+3.72** | +4.61 | 0.89 | +9.87 | 13 | 50 % de 8 | nada |
+| giro | **+3.70** | +4.43 | 0.73 | +10.02 | 12 | 67 % de 6 | nada |
+| tendencia-7s | **+2.82** | +3.98 | 1.16 | +9.87 | 18 | 60 % de 10 | nada |
+| cerebro-7s | **+2.78** | +3.55 | 0.77 | +9.87 | 13 | 38 % de 8 | nada |
+| giro-7t | **+1.68** | +2.41 | 0.73 | +10.15 | 12 | 67 % de 6 | nada |
+| cerebro-7t | **+0.04** | +0.61 | 0.57 | +10.15 | 8 | 50 % de 4 | nada |
+| fuerza | **+0.03** | +1.23 | 1.20 | +10.02 | 12 | 50 % de 6 | nada |
+| rebote | **+0.00** | +0.00 | 0.00 | +10.02 | 0 | – | nada |
+| noticias | **+0.00** | +0.00 | 0.00 | +10.02 | 0 | – | nada |
+| rebote-7t | **+0.00** | +0.00 | 0.00 | +10.15 | 0 | – | nada |
+| noticias-7t | **+0.00** | +0.00 | 0.00 | +10.15 | 0 | – | nada |
+| tendencia-1 | **+0.00** | +0.00 | 0.00 | +10.15 | 0 | – | nada |
+| rebote-7s | **+0.00** | +0.00 | 0.00 | +9.87 | 0 | – | nada |
+| noticias-7s | **+0.00** | +0.00 | 0.00 | +9.87 | 0 | – | nada |
+| giro-7-7s | **+0.00** | +0.00 | 0.00 | +0.22 | 0 | – | nada |
+| tendencia-6-7s | **-0.18** | -0.08 | 0.09 | -0.30 | 2 | 0 % de 1 | nada |
+| ruptura-3 | **-0.19** | -0.02 | 0.17 | +1.78 | 4 | 0 % de 2 | nada |
+| ruptura | **-0.42** | -0.25 | 0.17 | +10.02 | 4 | 0 % de 2 | nada |
+| ruptura-7t | **-0.42** | -0.25 | 0.17 | +10.15 | 4 | 0 % de 2 | nada |
+| ruptura-7s | **-0.42** | -0.25 | 0.17 | +9.87 | 4 | 0 % de 2 | nada |
+| fuerza-5 | **-1.36** | -0.76 | 0.60 | +0.16 | 6 | 67 % de 3 | nada |
+| tendencia-4-7s | **-1.90** | -1.44 | 0.46 | +0.44 | 9 | 20 % de 5 | nada |
+| azar-2 | **-3.40** | -1.26 | 2.14 | +10.02 | 26 | 38 % de 13 | nada |
+| azar-1 | **-4.84** | -2.08 | 2.76 | +10.02 | 32 | 19 % de 16 | nada |
+| cerebro | **-5.51** | -4.87 | 0.64 | +10.02 | 10 | 40 % de 5 | nada |
 
 ## ¿Sirve revisar todas las temporalidades antes de entrar?
 
@@ -54,20 +54,20 @@ Leyó 21 titulares; 0 tocan a los 14 activos.
 
 | activo | precio | mes | semana | día | 4 h | 1 h | 15 min | 5 min | mínimo de hoy | máximo de hoy | ¿comprar? | ¿vender? |
 |---|---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---:|---|---|
-| SPY | 739.51 | ↑ | ↓ | ↑ | ↑ | ↑ | ↓ | ↓ | 736.31 | 740.46 | no | no |
-| QQQ | 680.70 | → | → | ↑ | ↑ | ↑ | ↓ | ↓ | 678.80 | 683.45 | no | no |
-| IWM | 268.13 | → | ↓ | → | ↑ | ↑ | ↓ | ↓ | 266.73 | 268.86 | no | no |
-| DIA | 504.13 | ↑ | ↓ | → | ↑ | ↑ | ↑ | ↓ | 502.13 | 504.75 | no | no |
-| XLK | 167.31 | → | → | ↑ | ↑ | ↑ | ↓ | ↓ | 166.86 | 168.25 | no | no |
-| SMH | 448.14 | → | ↓ | ↑ | → | ↑ | ↓ | ↓ | 447.73 | 454.33 | no | no |
-| NVDA | 141.72 | ↓ | ↓ | ↑ | ↑ | ↑ | ↓ | ↓ | 139.90 | 143.56 | no | la revisión lo aprueba |
-| AAPL | 345.38 | ↑ | → | → | ↑ | ↑ | ↓ | ↑ | 342.67 | 345.44 | la revisión lo aprueba | no |
-| MSFT | 465.37 | ↑ | ↓ | ↑ | ↑ | ↑ | ↑ | ↑ | 462.63 | 465.69 | no | no |
-| AMD | 480.73 | → | → | ↑ | → | ↑ | ↓ | ↓ | 480.59 | 492.14 | no | no |
-| TSLA | 394.33 | → | ↑ | ↑ | ↑ | ↑ | ↓ | ↓ | 393.08 | 399.26 | la revisión lo aprueba | no |
-| GLD | 332.25 | ↓ | ↓ | ↓ | ↓ | ↑ | ↓ | ↓ | 332.14 | 334.10 | no | la revisión lo aprueba |
-| TLT | 79.70 | ↓ | → | ↓ | ↓ | ↓ | ↓ | ↑ | 79.67 | 79.86 | no | la revisión lo aprueba |
-| FCX | 51.17 | ↓ | ↓ | → | ↑ | ↑ | ↓ | ↓ | 51.14 | 51.75 | no | la revisión lo aprueba |
+| SPY | 740.08 | ↑ | ↓ | ↑ | ↑ | ↑ | ↑ | → | 736.31 | 740.46 | no | no |
+| QQQ | 680.77 | → | → | ↑ | ↑ | ↑ | ↓ | ↓ | 678.80 | 683.45 | no | no |
+| IWM | 268.02 | → | ↓ | → | ↑ | ↑ | ↓ | ↓ | 266.73 | 268.86 | no | no |
+| DIA | 504.51 | ↑ | ↓ | → | ↑ | ↑ | ↑ | → | 502.13 | 504.75 | no | no |
+| XLK | 167.52 | → | → | ↑ | ↑ | ↑ | ↓ | ↓ | 166.86 | 168.25 | no | no |
+| SMH | 448.71 | → | ↓ | ↑ | ↓ | ↑ | ↓ | ↓ | 445.79 | 454.33 | no | la revisión lo aprueba |
+| NVDA | 141.85 | ↓ | ↓ | ↑ | ↑ | ↑ | ↓ | ↓ | 139.90 | 143.56 | no | la revisión lo aprueba |
+| AAPL | 345.83 | ↑ | → | → | ↑ | ↑ | ↑ | ↑ | 342.67 | 345.83 | la revisión lo aprueba | no |
+| MSFT | 466.79 | ↑ | ↓ | ↑ | ↑ | ↑ | ↑ | ↑ | 462.63 | 466.82 | la revisión lo aprueba | no |
+| AMD | 481.58 | → | → | ↑ | ↓ | → | ↓ | ↓ | 478.12 | 492.14 | no | no |
+| TSLA | 393.40 | → | ↑ | ↑ | ↑ | → | ↓ | ↓ | 393.08 | 399.26 | no | no |
+| GLD | 332.43 | ↓ | ↓ | ↓ | → | ↑ | ↓ | ↓ | 332.14 | 334.10 | no | la revisión lo aprueba |
+| TLT | 79.68 | ↓ | → | ↓ | ↓ | ↓ | ↓ | ↓ | 79.67 | 79.86 | no | no |
+| FCX | 51.20 | ↓ | ↓ | → | ↑ | ↑ | ↓ | ↓ | 51.09 | 51.75 | no | la revisión lo aprueba |
 
 «La revisión lo aprueba» no es una recomendación: solo dice que las temporalidades no se contradicen.
 
