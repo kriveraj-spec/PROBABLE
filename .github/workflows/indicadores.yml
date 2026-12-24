@@ -1,0 +1,59 @@
+# Indicadores de TradingView en sombra (pedido de Rivera, 23-dic-2026): tras el cierre anota qué dicen seis indicadores
+# en 79 activos y los califica con el tiempo. Solo LEE precios: no manda órdenes, no toca la cuenta paper y no escribe en
+# `estado-paper`; todo queda en la rama `indicadores`, con un commit por día que prueba cuándo se anotó cada aviso.
+# Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Indicadores
+
+on:
+  schedule:
+    - cron: "20 22 * * 1-5" # 17:20 en Nueva York en invierno, 18:20 en verano
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: indicadores
+  cancel-in-progress: false
+
+jobs:
+  anotar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: indicadores
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Lo ya anotado (rama indicadores, con historia)
+        run: |
+          E="$RUNNER_TEMP/ind"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/salidas" && cd "$E"
+          if [ -d salidas ]; then cp -r salidas/. "$GITHUB_WORKSPACE/salidas/"; fi
+      - name: Anotar y calificar
+        run: uv run --locked --no-sync python -m herramientas.indicadores_vivo anotar
+      - name: Guardar
+        run: |
+          E="$RUNNER_TEMP/ind"; mkdir -p "$E/salidas" "$E/coordinacion"
+          cp salidas/indicadores_tv.json salidas/indicadores_tv.jsonl "$E/salidas/"
+          cp coordinacion/Indicadores.md "$E/coordinacion/"
+          cd "$E" && git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name=probable-indicadores -c user.email=probable-indicadores@users.noreply.github.com commit -q -m "Cierre anotado $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"

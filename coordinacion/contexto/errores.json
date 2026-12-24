@@ -988,6 +988,151 @@
     "tendencia en contra"
    ],
    "referencia": "investigacion/LAB_EX2_resultados.md"
+  },
+  {
+   "id": "LAB-81",
+   "que": "compras en bolsa de directivos y consejeros (formulario 4 de la SEC, 2016–2024): comprar la acción de la apertura siguiente a la presentación durante 5 o 21 sesiones",
+   "resultado": "no_pasa",
+   "causas": [
+    "efecto_publicado_desaparecido",
+    "costo"
+   ],
+   "porque": "48.581 eventos, 22.281 operables. Frente a otras acciones con compras le gana el 50,2 % (2016–21) y el 50,3 % (2022–24, +0,14 % neto, p 0,28); frente a SPY pierde −0,79 % por evento (p 0,91). Solo 2016 y 2018 se parecen a lo publicado; 2020 −2,5 %. En acciones operables (≥ US$5 y ≥ US$2 M diarios) el efecto ya no se ve.",
+   "rasgos": [
+    "compras de directivos",
+    "formulario 4",
+    "SEC",
+    "insider",
+    "dato fuera del precio"
+   ],
+   "referencia": "L74"
+  },
+  {
+   "id": "LAB-82",
+   "que": "cómo salió cada subasta del Tesoro (cobertura y parte de los operadores primarios): contra el bono si salió floja, a favor si salió fuerte, desde las 13:15 hasta el cierre del mismo día o del siguiente (TLT, IEF)",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costo"
+   ],
+   "porque": "736 subastas nominales 2016–2024. Diseño: mismo día −4,9 pb (46,6 %), día siguiente −2,5 pb (52,0 %). 2022–24: −6,5 pb por subasta (p 0,94), acierto 48,8 %; TLT −6,3 e IEF −6,7. El resultado de la subasta se descuenta en minutos; no deja tendencia para el resto del día.",
+   "rasgos": [
+    "subastas del Tesoro",
+    "cobertura",
+    "bid to cover",
+    "operadores primarios",
+    "fiscaldata",
+    "dato fuera del precio"
+   ],
+   "referencia": "L75"
+  },
+  {
+   "id": "LAB-83",
+   "que": "picos de visitas a Wikipedia (el triple de lo normal) por empresa del S&P 500: comprar o vender desde la segunda sesión después del pico, 5 o 20 sesiones, frente a otras acciones del índice",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "colas"
+   ],
+   "porque": "3.518 picos en 497 empresas. Diseño 2016–21: todas las variantes entre −0,13 % y +0,01 %; elegida vender 20 sesiones. 2022–24: acierto 51,6 % pero neto −1,01 % por evento (p 0,87): 2024 −3,5 %, las acciones con más atención siguieron subiendo fuerte. Acertar más veces no paga si las pérdidas son más grandes que las ganancias. La primera corrida se anuló por bloqueo de descarga (429).",
+   "rasgos": [
+    "Wikipedia",
+    "visitas",
+    "atención",
+    "dato fuera del precio"
+   ],
+   "referencia": "L76"
+  },
+  {
+   "id": "LAB-85",
+   "que": "seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull Suite) en velas de 15 minutos (16 activos) y diarias (79), con stop obligatorio y riesgo de 0,5 % por operación, como pide una guía para hacer robots de MetaTrader",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "El mejor de 2016–21 (Chandelier Exit diario, Sharpe +0,08) queda en +0,03 pb/día en 2022–24 (p 0,42), con Sharpe 0,09 frente a 0,57 de «siempre comprado». Los otros 11 perdían ya en 2016–21. Aciertan entre 17 y 39 % de las operaciones. El stop no mejora la misma señal (Sharpe −0,07, p 0,82) ni el tamaño por riesgo (−0,11, p 0,90); en las 24 estrategias diarias tampoco (+0,01 y −0,17).",
+   "rasgos": [
+    "TradingView",
+    "Pine",
+    "Supertrend",
+    "UT Bot",
+    "Chandelier Exit",
+    "Squeeze Momentum",
+    "WaveTrend",
+    "Hull",
+    "stop obligatorio",
+    "riesgo por operación",
+    "MetaTrader"
+   ],
+   "referencia": "L-TV1"
+  },
+  {
+   "id": "LAB-CM1",
+   "que": "muchas cuentas simuladas que operan toda la sesión en velas de 5 minutos (tendencia, rebote, ruptura, giro, fuerza relativa) y un cerebro que elige razones según su memoria por situación",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo",
+    "ruido"
+   ],
+   "porque": "Ninguna de 6 cuentas con datos gana dinero en 2022–24 (753 sesiones): entre −0,9 y −9,4 pb por sesión, contra +3,9 de SPY sin tocar. Los estilos que operan ganan 1,8 a 3,4 pb por operación antes de costos (la moneda, −0,3), pero ida y vuelta cuesta 3,6 a 5,2. La memoria de razones no arregla el costo. Noticias no se probó: la fuente gratuita no tiene titulares de 2024.",
+   "rasgos": [
+    "muchas operaciones",
+    "5 minutos",
+    "varias cuentas",
+    "memoria de razones",
+    "intradía"
+   ],
+   "referencia": "L-CM1"
+  },
+  {
+   "id": "LAB-CM2",
+   "que": "revisar 7 temporalidades (mes a 5 minutos) y sus máximos y mínimos antes de entrar, y operar solo si al menos 4 van a favor",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costo"
+   ],
+   "porque": "Las aprobadas pierden 1,55 pb por operación y las rechazadas 2,30: diferencia +0,75 pb, p 0,32. Más temporalidades a favor no da más ganancia (con 6 de 7: −4,9 pb; con 0 de 7: +2,9). Varias cuentas pierden menos porque operan menos, no porque elijan mejor.",
+   "rasgos": [
+    "temporalidades",
+    "varios plazos",
+    "máximos y mínimos",
+    "filtro de entrada"
+   ],
+   "referencia": "L-CM1"
+  },
+  {
+   "id": "LAB-CM3",
+   "que": "repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta cuando cambian",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo"
+   ],
+   "porque": "Empeora: −1,53 pb por sesión frente a dejar correr (IC 90 % −2,45 a −0,69), porque hace de 27 a 103 % más movimientos y paga más costos. Tampoco reduce la peor caída, salvo un poco en rebote.",
+   "rasgos": [
+    "seguimiento",
+    "reducir posición",
+    "darse la vuelta",
+    "temporalidades"
+   ],
+   "referencia": "L-CM1"
+  },
+  {
+   "id": "LAB-CM4",
+   "que": "comprar intradía los 2 activos más fuertes del día frente a SPY (la mejor razón de 2022–24), juzgada en 2016–2021",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo"
+   ],
+   "porque": "Elegir sí suma: +6,2 pb por sesión antes de costos frente a la media de los mismos 14 activos (p < 0,001, positivo los seis años). Pero la cuenta termina en −0,3 pb por sesión (p 0,55; US$ 1.000 quedan en 872 y SPY en 2.731) porque hace 4,6 operaciones por sesión y el costo se come la ventaja.",
+   "rasgos": [
+    "fuerza relativa",
+    "intradía",
+    "los más fuertes del día",
+    "momentum"
+   ],
+   "referencia": "L-CM2"
   }
  ]
 }
