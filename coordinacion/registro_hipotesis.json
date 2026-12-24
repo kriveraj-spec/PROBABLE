@@ -1939,6 +1939,29 @@
     "fases": {}
   },
   {
+    "id": "LAB-FP1",
+    "descripcion": "Leer el footprint (compra y venta agresiva por precio) de BTC y ETH en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora con costes",
+    "familia": "microestructura",
+    "informacion": "volumen de compra y de venta agresiva por nivel de precio (footprint) de BTC y ETH",
+    "frecuencia": "intradía (15 min a 1 hora)",
+    "etiqueta": "LAB-FP1",
+    "documento": "investigacion/LAB_FP1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9978,
+        "exceso": 0.0,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "No anticipa la dirección: en 2022–2024, con Bitcoin y Ether, añadir el footprint no mejoró la predicción a 15 minutos ni a 1 hora, y operar con él acertó 49 % y no pagó los costes. Solo mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota. En acciones aún no se ha medido.",
+        "umbral": 0.05,
+        "t": [
+          -2.85
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
     "id": "LAB-MM1",
     "descripcion": "Cinco señales de corto plazo en mercados distintos: fondos de países de noche contra el movimiento de SPY, prima de volatilidad (corto VIXY cubierto), tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario y 24 parejas de activos parecidos",
     "familia": "direccion",

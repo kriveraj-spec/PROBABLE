@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 37 hipótesis (9757 variantes en diseño) y 32 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 38 hipótesis (9758 variantes en diseño) y 33 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -614,6 +614,12 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Velas de 1 minuto SIP de 8 activos y barras diarias de 79, 2016–2024; 2022–2024 juzga, Holm sobre 3, con frecuencia intradía y diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R2.md`.
+
+### LAB-FP1: Leer el footprint (compra y venta agresiva por precio) de BTC y ETH en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora con costes
+
+Usa volumen de compra y de venta agresiva por nivel de precio (footprint) de BTC y ETH, con frecuencia intradía (15 min a 1 hora).
+En diseño no la superó: p = 0.998 (umbral 0.05), exceso medio +0.000 %, 1 variante(s). No anticipa la dirección: en 2022–2024, con Bitcoin y Ether, añadir el footprint no mejoró la predicción a 15 minutos ni a 1 hora, y operar con él acertó 49 % y no pagó los costes. Solo mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota. En acciones aún no se ha medido..
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_FP1_resultados.md`.
 
 ### LAB-MM1: Cinco señales de corto plazo en mercados distintos: fondos de países de noche contra el movimiento de SPY, prima de volatilidad (corto VIXY cubierto), tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario y 24 parejas de activos parecidos
 
