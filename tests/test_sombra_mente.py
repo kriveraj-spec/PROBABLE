@@ -71,6 +71,18 @@ def test_no_califica_antes_de_que_cierre_la_salida_y_respeta_el_filtro():
     assert c[0]["resultado"].startswith("no aplica")
 
 
+def test_la_que_sale_antes_de_su_evento_espera_a_que_exista_y_se_califica():
+    ses = sm.sesiones_nyse(date(2026, 6, 1), date(2027, 1, 20))
+    antes = ex.Espec("empleo", "DIA", -1, 1, "vs_TLT", "ninguno")
+    a = sm.agendar([(antes, "prometedora")], ses, sm.calendarios_futuros(ses), date(2027, 1, 4),
+                   datetime(2027, 1, 4, 9, 3, tzinfo=UTC), set())
+    assert a[0]["salida"] < a[0]["evento_fecha"]
+    m = _mercado(ses)
+    hasta_salida = ex.Mercado(m.cierres.loc[[d for d in ses if d.isoformat() <= a[0]["salida"]]], {"DIA": 1e-4, "TLT": 1e-4})
+    assert sm.calificar(a, set(), hasta_salida) == []  # antes quedaba «sin datos» para siempre
+    assert sm.calificar(a, set(), m)[0]["resultado"] == "acierto"
+
+
 def test_marcador_y_seccion():
     ses = sm.sesiones_nyse(date(2026, 6, 1), date(2027, 1, 20))
     a = _anotada(ses)

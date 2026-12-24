@@ -104,3 +104,10 @@ def test_flujo_completo_por_la_herramienta(tmp_path, monkeypatch):
     assert cierre[0]["pnl_usd"] == 4.0 and any(e["tipo"] == "energia" for e in cierre)
     est = json.loads((tmp_path / "estado.json").read_text(encoding="utf-8"))
     assert est["valor"] == 10004.0 and est["energia"] == 57
+    # repetir la corrida el mismo día, sin nada nuevo, no le da más energía ni le cambia el tamaño
+    with (tmp_path / "libro.jsonl").open("a", encoding="utf-8") as f:
+        for _ in range(6):
+            f.write(json.dumps({"tipo": "cierre", "resultado": "acierto", "pnl_usd": 10.0}) + "\n")
+    assert he.libro_cerrar(datetime(2027, 1, 9, 15, 0, tzinfo=UTC)) == []
+    otra = json.loads((tmp_path / "estado.json").read_text(encoding="utf-8"))
+    assert otra["energia"] == 57 and otra["tamano_pct"] == est["tamano_pct"]

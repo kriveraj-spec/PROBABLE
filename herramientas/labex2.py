@@ -17,7 +17,6 @@ import numpy as np
 import pandas as pd
 
 from herramientas import labex1 as ex
-from herramientas.lab74 import meses
 from probable import consejo as co
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -28,11 +27,9 @@ FRENOS = {"A · tendencia en contra": "contra_tendencia", "B · pegado al extrem
 SORTEOS, ALFA = 10_000, 0.05 / 2
 
 
-def operaciones(h: ex.Historia, c: pd.DataFrame, diarias: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def operaciones(h: ex.Historia, diarias: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Una fila por operación 2016–2024 de las piezas que mandan, con lo que mostraban los plazos antes de entrar."""
     regla = {p["id"]: p["regla"] for p in co.leer_piezas() if p.get("regla")}
-    lado = {(a, b): {m.mes: -1 if m.mtd > 0 else 1 for m in meses(c[[a, b]].rename(columns={a: "SPY", b: "TLT"})).itertuples()}
-            for a, b in map(tuple, regla["rebalanceo_pares"]["pares"])}
     filas = []
     for p in PIEZAS:
         g = regla[p]
@@ -44,7 +41,8 @@ def operaciones(h: ex.Historia, c: pd.DataFrame, diarias: dict[str, pd.DataFrame
             entra = h.dias[i]
             # Las 13:30 del día de entrada: la barra diaria de ese día todavía no ha cerrado y no se usa.
             ahora = datetime.combine(entra, time(13, 30), co.NY)
-            x = co.mirar_plazos(co.patas(g, lambda a, b, s=sale: lado[a, b][s]), diarias, ahora)
+            # El sentido del rebalanceo sale de los cierres de hasta ayer, como en vivo (`consejo.revisar`).
+            x = co.mirar_plazos(co.patas(g, co._sentido(diarias, entra, entra)), diarias, ahora)
             neto = h.u[p][i + 1:j + 1].sum() / h.n[p][j] - h.costos[p] - h.base_pb[p] / 1e4
             filas.append({"pieza": p, "sale": sale, "dia": int(j), "neto_pb": 1e4 * neto} | {k: x[k] for k in (
                 "lecturas", "a_favor", "en_contra", "pegadas", "con_extremo", *FRENOS.values())})
@@ -108,8 +106,8 @@ def informe(s: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def estudio(h: ex.Historia, c: pd.DataFrame, diarias: dict[str, pd.DataFrame], caminos: int = ex.CAMINOS) -> dict:
-    o = operaciones(h, c, diarias)
+def estudio(h: ex.Historia, diarias: dict[str, pd.DataFrame], caminos: int = ex.CAMINOS) -> dict:
+    o = operaciones(h, diarias)
     w = co.pesos(co.leer_piezas(), [])
     tam = {p: co.TAMANO_MAX * (w[p]["peso"] / w[p]["espero_pb"]) * (2 * w[p]["prob"] - 1) for p in PIEZAS}
     return {"caminos": caminos, "frenos": {k: probar(o, col, tam) for k, col in FRENOS.items()}, "examen": en_el_examen(h, o, caminos)}
@@ -120,11 +118,11 @@ def main(carpeta: str) -> None:
     from herramientas import lab65
 
     d = Path(carpeta)
-    h, c = ex.cargar(d)
+    h, _ = ex.cargar(d)
     b = lab65.barras(d)
     b = b.assign(fecha=pd.to_datetime(b.timestamp, utc=True).dt.tz_convert("America/New_York").dt.date)
     diarias = {a: b.loc[b.symbol == a, ["fecha", "high", "low", "close"]] for a in ("SPY", "QQQ", "IWM", "DIA", "EFA", "TLT", "IEF")}
-    s = estudio(h, c, diarias)
+    s = estudio(h, diarias)
     RESUMEN.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     RESULTADOS.write_text(informe(s), encoding="utf-8")
     print(informe(s))
