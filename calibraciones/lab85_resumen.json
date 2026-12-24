@@ -1,0 +1,207 @@
+{
+ "elegida": "chandelier · diario",
+ "beta": -0.031228097285625634,
+ "neto": {
+  "media": 3.342514929728015e-06,
+  "p": 0.41625,
+  "ic90": [
+   -2.4042873901785478e-05,
+   3.145255783703816e-05
+  ],
+  "n": 753,
+  "sigma": 0.0006232922482551224
+ },
+ "alfa": {
+  "media": 1.4389633139897544e-05,
+  "p": 0.24425,
+  "ic90": [
+   -1.7298797955325675e-05,
+   4.74988220657228e-05
+  ],
+  "n": 753,
+  "sigma": 0.0006397676105910675
+ },
+ "pasa_h1": false,
+ "h2": {
+  "sharpe_extra": -0.06740134902724836,
+  "p": 0.82225,
+  "gana": 6,
+  "de": 12,
+  "pasa": false
+ },
+ "h3": {
+  "sharpe_extra": -0.11377311216859039,
+  "p": 0.898,
+  "gana": 5,
+  "de": 12,
+  "pasa": false
+ },
+ "candidatos": {
+  "supertrend · 15 min": {
+   "sharpe_2016_21": -0.53,
+   "sharpe_2022_24": 0.21,
+   "pb_dia_2022_24": 0.38,
+   "operaciones": 9015,
+   "acierto_%": 35.6,
+   "pb_por_operacion": 0.8
+  },
+  "ut_bot · 15 min": {
+   "sharpe_2016_21": -3.47,
+   "sharpe_2022_24": -2.56,
+   "pb_dia_2022_24": -9.98,
+   "operaciones": 36355,
+   "acierto_%": 29.5,
+   "pb_por_operacion": -3.6
+  },
+  "chandelier · 15 min": {
+   "sharpe_2016_21": -0.99,
+   "sharpe_2022_24": -0.07,
+   "pb_dia_2022_24": -0.19,
+   "operaciones": 12396,
+   "acierto_%": 28.7,
+   "pb_por_operacion": -0.4
+  },
+  "squeeze · 15 min": {
+   "sharpe_2016_21": -0.33,
+   "sharpe_2022_24": 0.04,
+   "pb_dia_2022_24": 0.07,
+   "operaciones": 6477,
+   "acierto_%": 30.2,
+   "pb_por_operacion": -1.9
+  },
+  "wavetrend · 15 min": {
+   "sharpe_2016_21": -0.61,
+   "sharpe_2022_24": -1.23,
+   "pb_dia_2022_24": -2.71,
+   "operaciones": 6962,
+   "acierto_%": 16.6,
+   "pb_por_operacion": -4.2
+  },
+  "hull · 15 min": {
+   "sharpe_2016_21": -0.49,
+   "sharpe_2022_24": -0.63,
+   "pb_dia_2022_24": -1.52,
+   "operaciones": 13860,
+   "acierto_%": 31.2,
+   "pb_por_operacion": -3.6
+  },
+  "supertrend · diario": {
+   "sharpe_2016_21": -0.08,
+   "sharpe_2022_24": -0.01,
+   "pb_dia_2022_24": -0.0,
+   "operaciones": 1955,
+   "acierto_%": 38.9,
+   "pb_por_operacion": 12.2
+  },
+  "ut_bot · diario": {
+   "sharpe_2016_21": -0.17,
+   "sharpe_2022_24": 0.05,
+   "pb_dia_2022_24": 0.03,
+   "operaciones": 8187,
+   "acierto_%": 32.9,
+   "pb_por_operacion": 1.4
+  },
+  "chandelier · diario": {
+   "sharpe_2016_21": 0.08,
+   "sharpe_2022_24": 0.09,
+   "pb_dia_2022_24": 0.03,
+   "operaciones": 2480,
+   "acierto_%": 31.9,
+   "pb_por_operacion": 13.3
+  },
+  "squeeze · diario": {
+   "sharpe_2016_21": -0.04,
+   "sharpe_2022_24": -0.97,
+   "pb_dia_2022_24": -0.18,
+   "operaciones": 1260,
+   "acierto_%": 32.3,
+   "pb_por_operacion": -94.2
+  },
+  "wavetrend · diario": {
+   "sharpe_2016_21": -0.16,
+   "sharpe_2022_24": 0.14,
+   "pb_dia_2022_24": 0.05,
+   "operaciones": 1493,
+   "acierto_%": 18.5,
+   "pb_por_operacion": -8.7
+  },
+  "hull · diario": {
+   "sharpe_2016_21": -0.09,
+   "sharpe_2022_24": 0.05,
+   "pb_dia_2022_24": 0.02,
+   "operaciones": 2811,
+   "acierto_%": 36.5,
+   "pb_por_operacion": 14.2
+  }
+ },
+ "propias_stop": {
+  "sharpe_extra": 0.005352703807439776,
+  "p": 0.48475,
+  "gana": 14,
+  "de": 24
+ },
+ "propias_tamano": {
+  "sharpe_extra": -0.17445093609627493,
+  "p": 0.97625,
+  "gana": 4,
+  "de": 24
+ },
+ "eventos": [
+  {
+   "senal": "Rebalanceo SPY−TLT",
+   "tramo": "2016–21",
+   "eventos": 71,
+   "sin_pb": 58.5,
+   "con_pb": 22.3
+  },
+  {
+   "senal": "Rebalanceo SPY−TLT",
+   "tramo": "2022–24",
+   "eventos": 36,
+   "sin_pb": 83.2,
+   "con_pb": 57.6
+  },
+  {
+   "senal": "Rebalanceo, 4 pares",
+   "tramo": "2016–21",
+   "eventos": 71,
+   "sin_pb": 49.5,
+   "con_pb": 22.3
+  },
+  {
+   "senal": "Rebalanceo, 4 pares",
+   "tramo": "2022–24",
+   "eventos": 36,
+   "sin_pb": 67.9,
+   "con_pb": 36.4
+  },
+  {
+   "senal": "TLT antes de subastas",
+   "tramo": "2016–21",
+   "eventos": 116,
+   "sin_pb": 12.2,
+   "con_pb": -13.1
+  },
+  {
+   "senal": "TLT antes de subastas",
+   "tramo": "2022–24",
+   "eventos": 51,
+   "sin_pb": 69.1,
+   "con_pb": 52.3
+  },
+  {
+   "senal": "Víspera de la Fed",
+   "tramo": "2016–21",
+   "eventos": 47,
+   "sin_pb": 10.8,
+   "con_pb": 9.9
+  },
+  {
+   "senal": "Víspera de la Fed",
+   "tramo": "2022–24",
+   "eventos": 24,
+   "sin_pb": 40.6,
+   "con_pb": 37.7
+  }
+ ]
+}

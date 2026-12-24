@@ -1829,6 +1829,46 @@
     "fases": {}
   },
   {
+    "id": "LAB-81",
+    "descripcion": "Compras en bolsa de directivos y consejeros (formulario 4 de la SEC): ¿la acción le gana a SPY y a otras acciones con compras en las 1–4 semanas siguientes?",
+    "familia": "direccion",
+    "informacion": "Conjuntos trimestrales de la SEC 2016–2024 (dato que no sale del precio) y barras diarias SIP; plazo 5 o 21 sesiones elegido en 2016–21, 2022–24 juzga",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB81.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-82",
+    "descripcion": "Cómo salió cada subasta del Tesoro (cobertura y parte de operadores primarios): contra el bono si salió floja, a favor si salió fuerte, desde las 13:15 hasta el cierre del mismo día o del siguiente",
+    "familia": "direccion",
+    "informacion": "API fiscaldata del Tesoro 2015–2024 (dato fuera del precio) y velas de 15 min SIP de TLT e IEF; 2016–21 elige la salida, 2022–24 juzga",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB82.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-83",
+    "descripcion": "Picos de visitas a Wikipedia (el triple de lo normal) por empresa del S&P 500: ¿la acción le gana o pierde frente a otras del índice en las 1–4 semanas siguientes?",
+    "familia": "direccion",
+    "informacion": "API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras diarias SIP; plazo y dirección elegidos en 2016–21, 2022–24 juzga",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB83.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-85",
+    "descripcion": "Seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull) en 15 min y diario con las reglas de una guía de robots: stop obligatorio y riesgo de 0,5 % por operación, contra la misma señal sin ellas y contra «siempre comprado»",
+    "familia": "direccion",
+    "informacion": "Barras SIP de 15 min (16 activos) y diarias (79 activos) 2016–2024 con seis indicadores de TradingView y reglas de stop y riesgo",
+    "frecuencia": "15 min y diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB85.md",
+    "fases": {}
+  },
+  {
     "id": "LAB-CM1",
     "descripcion": "Muchas cuentas simuladas que se mueven toda la sesión: seis estilos de gráficos y noticias en velas de 5 min y un cerebro que elige razones según su memoria por situación",
     "familia": "momentum intradía",
