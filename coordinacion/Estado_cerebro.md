@@ -572,3 +572,33 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Barras SIP de 15 min (16 activos) y diarias (79 activos) 2016–2024 con seis indicadores de TradingView y reglas de stop y riesgo, con frecuencia 15 min y diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB85.md`.
+
+### LAB-CM1: Muchas cuentas simuladas que se mueven toda la sesión: seis estilos de gráficos y noticias en velas de 5 min y un cerebro que elige razones según su memoria por situación
+
+Usa velas de 5 minutos de 14 activos y titulares, con memoria de razones por situación, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM1.md`.
+
+### LAB-CM2: Revisar 7 temporalidades y sus máximos y mínimos antes de cada entrada: ¿las aprobadas van mejor que las rechazadas?
+
+Usa tendencia y extremos de 7 temporalidades (mes a 5 minutos) de 14 activos, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM2.md`.
+
+### LAB-CM3: Repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta: ¿mejora frente a dejar correr?
+
+Usa tendencia y extremos de 7 temporalidades repetidos mientras la operación está abierta, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM3.md`.
+
+### LAB-CM4: Comprar intradía los 2 activos más fuertes del día frente a SPY, elegida en 2022–2024 y juzgada en 2016–2021
+
+Usa fuerza relativa intradía de 14 activos frente a SPY en velas de 5 minutos, 2016-2021, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM4.md`.
+
+### LAB-CM5: Comprar una vez por sesión las 4 acciones más fuertes de la primera hora frente a SPY, entre 31 grandes de 2015, y vender antes del cierre
+
+Usa fuerza relativa de la primera hora de 31 acciones grandes de 2015 frente a SPY, velas de 30 minutos, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM5.md`.
