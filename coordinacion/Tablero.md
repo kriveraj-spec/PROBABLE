@@ -9,6 +9,16 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Lo menos malo:** la tendencia semanal en BTC/ETH/LTC es positiva en los dos tramos, pero su error típico (42 pb) es mayor que la ganancia. No se adopta ni se ajusta con estos años.
 - **Lección:** L-MM1. No toca órdenes ni nada en vivo.
 
+## 23 de diciembre de 2026 · Claude · Muchas cuentas simuladas que se mueven toda la sesión
+
+- **Pedido de Rivera:** varias cuentas moviéndose a cada rato, atentas a gráficos y noticias, que comparen sus razones con lo que pasó, revisen todas las temporalidades antes de entrar y sigan el análisis con la operación abierta.
+- **Hecho (PR 248, activado por Rivera el 23-dic a las 6:37 p. m.):** `probable/cuentas.py`, `probable/temporalidades.py`, `herramientas/cuentas.py` y `cuentas.yml`. Libros virtuales de US$ 1.000, sin órdenes, sin tocar `paper.yml` ni `estado-paper`. Marcador en `coordinacion/Cuentas.md` de la rama `cuentas`.
+- **Primera tarde en vivo (2:06 a 4:00 p. m.):** 27 cuentas y 113 movimientos. Una tarde de subida no demuestra nada.
+- **Con historia 2022–2024, no pasa nada:** ninguna cuenta gana tras costos (LAB-CM1); la revisión de temporalidades no separa buenas de malas (LAB-CM2, p 0,32); el seguimiento empeora 1,53 pb por sesión (LAB-CM3). Lección L-CM1.
+- **Noticias:** sin historia gratuita; solo se puede juzgar en vivo.
+- **LAB-CM4 (2016–2021), no pasa pero deja una pista:** «comprar los más fuertes del día» elige bien (+6,2 pb por sesión antes de costos, p < 0,001, los seis años), y el costo de 4,6 operaciones por sesión se lo come (−0,3 pb netos). Lección L-CM2. Siguiente idea: la misma razón con muchas menos operaciones, en acciones no usadas hasta ahora.
+- **Desde el 24-dic** las cuentas arrancan solas cada día de mercado.
+
 ## 23 de diciembre de 2026 · Claude · Indicadores de TradingView y las reglas de una guía de robots (LAB-85)
 
 - **Pedido de Rivera:** integrar lo que sirva de la guía «De TradingView a MetaTrader» y probarlo con todo lo de PROBABLE.

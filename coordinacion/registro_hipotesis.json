@@ -1869,6 +1869,56 @@
     "fases": {}
   },
   {
+    "id": "LAB-CM1",
+    "descripcion": "Muchas cuentas simuladas que se mueven toda la sesión: seis estilos de gráficos y noticias en velas de 5 min y un cerebro que elige razones según su memoria por situación",
+    "familia": "momentum intradía",
+    "informacion": "velas de 5 minutos de 14 activos y titulares, con memoria de razones por situación",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM1",
+    "documento": "investigacion/LAB_CM1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM2",
+    "descripcion": "Revisar 7 temporalidades y sus máximos y mínimos antes de cada entrada: ¿las aprobadas van mejor que las rechazadas?",
+    "familia": "momentum intradía",
+    "informacion": "tendencia y extremos de 7 temporalidades (mes a 5 minutos) de 14 activos",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM2",
+    "documento": "investigacion/LAB_CM2.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM3",
+    "descripcion": "Repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta: ¿mejora frente a dejar correr?",
+    "familia": "momentum intradía",
+    "informacion": "tendencia y extremos de 7 temporalidades repetidos mientras la operación está abierta",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM3",
+    "documento": "investigacion/LAB_CM3.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM4",
+    "descripcion": "Comprar intradía los 2 activos más fuertes del día frente a SPY, elegida en 2022–2024 y juzgada en 2016–2021",
+    "familia": "momentum intradía",
+    "informacion": "fuerza relativa intradía de 14 activos frente a SPY en velas de 5 minutos, 2016-2021",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM4",
+    "documento": "investigacion/LAB_CM4.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM5",
+    "descripcion": "Comprar una vez por sesión las 4 acciones más fuertes de la primera hora frente a SPY, entre 31 grandes de 2015, y vender antes del cierre",
+    "familia": "momentum intradía",
+    "informacion": "fuerza relativa de la primera hora de 31 acciones grandes de 2015 frente a SPY, velas de 30 minutos",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-CM5",
+    "documento": "investigacion/LAB_CM5.md",
+    "fases": {}
+  },
+  {
     "id": "LAB-MM1",
     "descripcion": "Cinco señales de corto plazo en mercados distintos: fondos de países de noche contra el movimiento de SPY, prima de volatilidad (corto VIXY cubierto), tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario y 24 parejas de activos parecidos",
     "familia": "direccion",

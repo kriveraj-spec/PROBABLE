@@ -1068,6 +1068,73 @@
    "referencia": "L-TV1"
   },
   {
+   "id": "LAB-CM1",
+   "que": "muchas cuentas simuladas que operan toda la sesión en velas de 5 minutos (tendencia, rebote, ruptura, giro, fuerza relativa) y un cerebro que elige razones según su memoria por situación",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo",
+    "ruido"
+   ],
+   "porque": "Ninguna de 6 cuentas con datos gana dinero en 2022–24 (753 sesiones): entre −0,9 y −9,4 pb por sesión, contra +3,9 de SPY sin tocar. Los estilos que operan ganan 1,8 a 3,4 pb por operación antes de costos (la moneda, −0,3), pero ida y vuelta cuesta 3,6 a 5,2. La memoria de razones no arregla el costo. Noticias no se probó: la fuente gratuita no tiene titulares de 2024.",
+   "rasgos": [
+    "muchas operaciones",
+    "5 minutos",
+    "varias cuentas",
+    "memoria de razones",
+    "intradía"
+   ],
+   "referencia": "L-CM1"
+  },
+  {
+   "id": "LAB-CM2",
+   "que": "revisar 7 temporalidades (mes a 5 minutos) y sus máximos y mínimos antes de entrar, y operar solo si al menos 4 van a favor",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costo"
+   ],
+   "porque": "Las aprobadas pierden 1,55 pb por operación y las rechazadas 2,30: diferencia +0,75 pb, p 0,32. Más temporalidades a favor no da más ganancia (con 6 de 7: −4,9 pb; con 0 de 7: +2,9). Varias cuentas pierden menos porque operan menos, no porque elijan mejor.",
+   "rasgos": [
+    "temporalidades",
+    "varios plazos",
+    "máximos y mínimos",
+    "filtro de entrada"
+   ],
+   "referencia": "L-CM1"
+  },
+  {
+   "id": "LAB-CM3",
+   "que": "repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta cuando cambian",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo"
+   ],
+   "porque": "Empeora: −1,53 pb por sesión frente a dejar correr (IC 90 % −2,45 a −0,69), porque hace de 27 a 103 % más movimientos y paga más costos. Tampoco reduce la peor caída, salvo un poco en rebote.",
+   "rasgos": [
+    "seguimiento",
+    "reducir posición",
+    "darse la vuelta",
+    "temporalidades"
+   ],
+   "referencia": "L-CM1"
+  },
+  {
+   "id": "LAB-CM4",
+   "que": "comprar intradía los 2 activos más fuertes del día frente a SPY (la mejor razón de 2022–24), juzgada en 2016–2021",
+   "resultado": "no_pasa",
+   "causas": [
+    "costo"
+   ],
+   "porque": "Elegir sí suma: +6,2 pb por sesión antes de costos frente a la media de los mismos 14 activos (p < 0,001, positivo los seis años). Pero la cuenta termina en −0,3 pb por sesión (p 0,55; US$ 1.000 quedan en 872 y SPY en 2.731) porque hace 4,6 operaciones por sesión y el costo se come la ventaja.",
+   "rasgos": [
+    "fuerza relativa",
+    "intradía",
+    "los más fuertes del día",
+    "momentum"
+   ],
+   "referencia": "L-CM2"
+  },
+  {
    "id": "LAB-MM1",
    "que": "cinco señales de horas a una semana en mercados distintos: 12 fondos de países de noche contra el movimiento de SPY, corto VIXY cubierto con SPY, tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario de la EIA y 24 parejas de activos parecidos",
    "resultado": "no_pasa",
