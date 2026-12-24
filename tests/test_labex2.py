@@ -20,7 +20,7 @@ def test_mira_antes_de_entrar_y_sin_el_cierre_del_dia(h):  # noqa: F811
     x, c = h
     c = c.assign(DIA=c.SPY)
     diarias = {a: _barras(c[a]) for a in c}
-    o = e2.operaciones(x, c, diarias)
+    o = e2.operaciones(x, diarias)
     assert set(o.pieza) == set(e2.PIEZAS) and len(o) == sum(x.n[p].sum() for p in e2.PIEZAS)
     q = o.loc[o.pieza == "rebalanceo_pares"].iloc[60]
     i = q.dia - 5
@@ -30,6 +30,13 @@ def test_mira_antes_de_entrar_y_sin_el_cierre_del_dia(h):  # noqa: F811
     ahora = datetime.combine(x.dias[i], datetime.min.time().replace(hour=13), co.NY)
     a, b = (co.mirar_plazos(list(lado.items()), {"SPY": _barras(z.SPY)}, ahora) for z in (c, tocado))
     assert a == b and a["lecturas"] == 3
+    # tampoco la cambia que el cierre de entrada dé vuelta al mes: el sentido se decide con los cierres de hasta ayer
+    vuelta = c.copy()
+    vuelta.loc[vuelta.index[i], ["TLT", "IEF"]] *= 5
+    vuelta.loc[vuelta.index[i], ["SPY", "QQQ", "IWM", "EFA"]] /= 5
+    r = e2.operaciones(x, {z: _barras(vuelta[z]) for z in vuelta})
+    lee = ["lecturas", "a_favor", "en_contra", "pegadas", "con_extremo", *e2.FRENOS.values()]
+    assert r.loc[q.name, lee].tolist() == q[lee].tolist()
     assert o.loc[o.pieza == "rebalanceo_pares", "neto_pb"].mean() == pytest.approx(
         1e4 * (x.u["rebalanceo_pares"].sum() / x.n["rebalanceo_pares"].sum() - x.costos["rebalanceo_pares"]))
 
@@ -47,7 +54,7 @@ def test_detecta_un_freno_que_sirve_y_no_uno_al_azar():
 def test_estudio_completo(h):  # noqa: F811
     x, c = h
     c = c.assign(DIA=c.SPY)
-    s = e2.estudio(x, c, {a: _barras(c[a]) for a in c}, 40)
+    s = e2.estudio(x, {a: _barras(c[a]) for a in c}, 40)
     t = e2.informe(s)
     assert "¿pasa?" in t and "nan" not in t and s["examen"]["general"]["cerebro"]["dif_media_us"] == 0
     assert ex.PIEZAS  # las piezas que no se frenan siguen igual
