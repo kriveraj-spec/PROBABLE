@@ -6,6 +6,7 @@ Uso: uv run python -m herramientas.practica vivo            (en la sesión: 10:3
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -190,10 +191,15 @@ def historia(carpeta: Path) -> None:
     carpeta.mkdir(parents=True, exist_ok=True)
     ruta = carpeta / "practica_30m.parquet"
     if not ruta.exists():
-        partes = []
-        for y in range(INICIO.year, FIN.year + 1):
-            partes.append(bajar(HISTORIA, datetime(y, 1, 1), datetime(y, 12, 31, 23), "sip", 0.5))
-            print(f"{datetime.now(UTC):%H:%M} velas {y}: {len(partes[-1]):,}", flush=True)
+        def tramo(q: tuple[int, int]) -> pd.DataFrame:
+            y, k = q
+            x = bajar(HISTORIA[k::3], datetime(y, 1, 1), datetime(y, 12, 31, 23), "sip", 0.5)
+            print(f"{datetime.now(UTC):%H:%M} velas {y}, grupo {k + 1} de 3: {len(x):,}", flush=True)
+            return x
+
+        # Alpaca tarda unos 10 s por página de 30 minutos; tres a la vez siguen siendo menos de una petición por segundo.
+        with ThreadPoolExecutor(3) as ex:
+            partes = list(ex.map(tramo, [(y, k) for y in range(INICIO.year, FIN.year + 1) for k in range(3)]))
         pd.concat(partes, ignore_index=True).to_parquet(ruta, index=False)
     d = datos(pd.read_parquet(ruta), h.sesiones(INICIO, FIN), HISTORIA)
     X = pr.rasgos(d)
