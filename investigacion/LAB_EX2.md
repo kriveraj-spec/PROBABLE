@@ -23,3 +23,10 @@ de comprar o vender y hacer el trade». Código: `herramientas/labex2.py`, opci�
 
 Aviso previo: son unas 230 operaciones; solo un efecto grande se vería. El rebalanceo va, por diseño, contra lo que
 hizo el mes, así que el freno A puede quitarle justo lo que lo hace funcionar.
+
+## Adenda 1 (23-dic-2026, después de la primera corrida y antes de la segunda)
+
+La revisión automática del PR 249 encontró un error: en el rebalanceo, el lado que se compra se decidía con el cierre
+del mismo día de entrada, un dato que a las 13:30 todavía no existe. En vivo el consejo usa los cierres de hasta ayer.
+Se corrige el código para que sea igual al vivo y se repite la corrida con el mismo plan, las mismas reglas y la misma
+semilla. **Vale la segunda corrida, dé lo que dé**; si el freno B ya no pasa, se quita del consejo.
