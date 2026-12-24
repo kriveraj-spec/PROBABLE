@@ -69,7 +69,7 @@ def test_decide_antes_una_sola_vez_y_no_cuenta_dos_veces_la_misma_causa():
     voces, ya = _agenda(date(2026, 12, 21)), set()
     temprano = datetime(2026, 12, 23, 9, 3, tzinfo=UTC)
     d = {x["pieza"]: x for x in co.decidir(voces, w, temprano, ya)}
-    assert d["rebalanceo_pares"]["accion"] == "APOSTAR" and 0 < d["rebalanceo_pares"]["tamano"] <= co.TAMANO_MAX
+    assert d["rebalanceo_pares"]["accion"] == "APOSTAR" and co.TAMANO_MAX < d["rebalanceo_pares"]["tamano"] <= co.MULTIPLO * co.TAMANO_MAX
     assert d["rebalanceo"]["accion"] == "ESCUCHAR" and "dos veces" in d["rebalanceo"]["motivo"]
     assert sum("Le hago caso" in f for f in co.frases(voces, w)) == 1
     assert co.decidir(voces, w, temprano, ya) == []
@@ -135,4 +135,8 @@ def test_la_mente_usa_el_consejo():
     assert "lo correcto es esperar" in j and "2027-01-07" in j
     j = "\n".join(m.juntar(s, datetime(2027, 1, 7, 15, 0, tzinfo=UTC)))
     assert "Hoy sí hay algo que pesa" in j
+    freno = {"tipo": "revision", "clave": "empleo@2027-01-08", "pieza": "empleo", "accion": "APOSTAR", "dia": "2027-01-07",
+             "momento": "entrada", "lecturas": 6, "a_favor": 6, "en_contra": 0, "con_extremo": 4, "pegadas": 4, "frena": True}
+    j = "\n".join(m.juntar(m.Saber(piezas=co.leer_piezas(), consejo=[freno]), datetime(2027, 1, 7, 15, 0, tzinfo=UTC)))
+    assert "no entro" in j and "Hoy sí hay algo que pesa" not in j and "2027-01-07 al cierre: acciones" not in j
     assert any("se ganaron votar" in p.texto for p in m.pensar(s, AHORA))

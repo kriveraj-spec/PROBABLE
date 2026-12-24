@@ -4,12 +4,12 @@ Generado por `herramientas/labex2.py` con el plan `investigacion/LAB_EX2.md`. Re
 
 | freno | frenadas | mejora (pb de cuenta, suma) | frenar al azar | 2016–21 | 2022–24 | p | ¿pasa? |
 |---|---:|---:|---:|---:|---:|---:|---|
-| A · tendencia en contra | 67 de 253 | -670 | -388 | -349 | -322 | 0.9848 | no |
+| A · tendencia en contra | 62 de 253 | -530 | -356 | -225 | -305 | 0.9083 | no |
 | B · pegado al extremo | 29 de 253 | +86 | -103 | +52 | +34 | 0.0039 | sí |
 
 | freno | señal | frenadas | neto de las frenadas (pb) | neto del resto (pb) |
 |---|---|---:|---:|---:|
-| A · tendencia en contra | rebalanceo_pares | 55 de 107 | +85.7 | +25.1 |
+| A · tendencia en contra | rebalanceo_pares | 50 de 107 | +69.4 | +44.8 |
 | A · tendencia en contra | fed | 9 de 71 | +73.8 | +6.8 |
 | A · tendencia en contra | empleo | 3 de 75 | -95.7 | +48.9 |
 | B · pegado al extremo | rebalanceo_pares | 0 de 107 | — | +56.3 |
@@ -21,8 +21,8 @@ Generado por `herramientas/labex2.py` con el plan `investigacion/LAB_EX2.md`. Re
 | escenario | cerebro | dif. media US$ | caída mediana % | acierto % |
 |---|---|---:|---:|---:|
 | general | cerebro | +0 | 16.8 | 55 |
-| general | A · tendencia en contra | -211 | 17.4 | 52 |
+| general | A · tendencia en contra | -152 | 17.3 | 54 |
 | general | B · pegado al extremo | +36 | 16.8 | 57 |
 | costos dobles | cerebro | +0 | 16.9 | 54 |
-| costos dobles | A · tendencia en contra | -178 | 17.4 | 52 |
+| costos dobles | A · tendencia en contra | -123 | 17.3 | 53 |
 | costos dobles | B · pegado al extremo | +45 | 16.9 | 56 |

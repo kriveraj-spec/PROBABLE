@@ -959,14 +959,18 @@ def juntar(s: Saber, ahora: datetime) -> list[str]:
     hoy = ahora.astimezone(NY).date()
     w, voces = co.pesos(s.piezas, s.consejo), voces_proximas(s, hoy)
     votos = [v for v in voces if w[v["pieza"]]["vota"]]
-    de_hoy = [v for v in votos if v["entrada"] == hoy.isoformat()]
-    if de_hoy:
+    frenadas = {r["clave"] for r in s.consejo if r.get("tipo") == "revision" and r.get("frena")}
+    de_hoy = [v for v in votos if v["entrada"] == hoy.isoformat() and v["clave"] not in frenadas]
+    paro = [v for v in votos if v["entrada"] == hoy.isoformat() and v["clave"] in frenadas]
+    if paro and not de_hoy:
+        out = [f"Hoy tocaba {paro[0]['nombre']}, pero no entro: sería perseguir el precio en su extremo."]
+    elif de_hoy:
         manda = max(de_hoy, key=lambda v: w[v["pieza"]]["peso"])
         out = [f"Hoy sí hay algo que pesa: {manda['nombre']}. En simulación, entra {_hora(manda['hora_entra'])} y sale el {manda['salida']}."]
     else:
         prox = f" Lo próximo que pesa es el {votos[0]['entrada']}: {votos[0]['nombre']}." if votos else ""
         out = [f"Hoy no hay nada con evidencia para entrar: lo correcto es esperar.{prox}"]
-    out += [f"- {f}" for f in co.frases(voces, w)]
+    out += [f"- {f}" for v, f in zip(voces, co.frases(voces, w), strict=True) if v["clave"] not in frenadas]
     edad = _edad_min(s.ojos, ahora) if s.ojos else None
     if edad is not None and edad <= 60 and (s.ojos.get("conjunto") or {}).get("frase"):
         out.append(f"Mis ojos ahora (no dicen si sube o baja): {s.ojos['conjunto']['frase']}")

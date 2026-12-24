@@ -43,6 +43,7 @@ VOTA_DESDE = 0.80
 VIVO_MIN = 20
 ALFA = 0.05
 TAMANO_MAX = 0.25  # del libro simulado del consejo, para una pieza sin dudas y con certeza total
+MULTIPLO = 4  # Rivera, 24-dic-2026: apostar 4 veces más por señal, solo en el libro ficticio (propuesta de LAB-EX4)
 MARGEN_MIN = 30  # minutos antes de la entrada
 PAPELES = ("direccion", "extremos", "riesgo", "memoria")
 _Z = NormalDist()
@@ -181,7 +182,7 @@ def decidir(voces: list[dict], w: dict[str, dict], ahora: datetime, ya: set[str]
         manda = mejor.get((v["grupo"], v["evento"]))
         apuesta = x["vota"] and manda == v["pieza"]
         # Proporcional a lo que queda del peso tras las dudas y a cuánto supera la moneda.
-        tam = TAMANO_MAX * (x["peso"] / x["espero_pb"]) * (2 * x["prob"] - 1) if apuesta else 0.0
+        tam = MULTIPLO * TAMANO_MAX * (x["peso"] / x["espero_pb"]) * (2 * x["prob"] - 1) if apuesta else 0.0
         motivo = x["motivo"] if apuesta or not x["vota"] else f"misma causa que «{manda}», que pesa más: no la cuento dos veces"
         out.append({"tipo": "decision", "version": VERSION, **v, "accion": "APOSTAR" if apuesta else "ESCUCHAR",
                     "tamano": round(tam, 4), "prob": x["prob"], "peso": x["peso"], "motivo": motivo,

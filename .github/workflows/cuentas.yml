@@ -5,6 +5,7 @@
 # Antes de cada entrada se revisan 7 temporalidades y sus máximos y mínimos (investigacion/LAB_CM2.md), y se repite el
 # análisis en cada vela mientras la operación está abierta (investigacion/LAB_CM3.md).
 # Los titulares se leen todos y se reconoce por el texto a qué activos tocan (nota final de LAB_CM1.md).
+# En las mismas vueltas PROBABLE practica predicciones en 106 activos y 5 plazos (investigacion/LAB_PR1.md).
 # Para detenerlo: desactivar este workflow en la pestaña Actions.
 name: Cuentas
 
@@ -58,6 +59,15 @@ jobs:
       - name: Operar en simulación hasta el cierre
         run: |
           E="$RUNNER_TEMP/cuentas"; FALLOS=0; FIN=$(( $(date +%s) + 330 * 60 ))
+          publicar() {
+            mkdir -p "$E/salidas/cuentas" "$E/coordinacion"
+            cp salidas/cuentas/* "$E/salidas/cuentas/" || true
+            for f in Cuentas Practica; do if [ -f "coordinacion/$f.md" ]; then cp "coordinacion/$f.md" "$E/coordinacion/"; fi; done
+            # Cada vuelta es un commit: su hora prueba que la razón se escribió antes del resultado.
+            ( cd "$E" && git add -A && { git diff --cached --quiet && exit 0; true; } && \
+              git -c user.name=probable-cuentas -c user.email=probable-cuentas@users.noreply.github.com commit -q -m "Vuelta $(date -u +%FT%H:%MZ)" && \
+              git push -q origin "$RAMA" ) || echo "::warning::no se pudo publicar esta vuelta"
+          }
           while QUEDAN=$(( (FIN - $(date +%s)) / 60 )); [ "$QUEDAN" -gt 0 ] && \
                 uv run --locked --no-sync python -m herramientas.cuentas esperar --minutos "$QUEDAN"; do
             if ! uv run --locked --no-sync python -m herramientas.cuentas mirar; then
@@ -66,11 +76,9 @@ jobs:
               sleep 45; continue
             fi
             FALLOS=0
-            mkdir -p "$E/salidas/cuentas" "$E/coordinacion"
-            cp salidas/cuentas/* "$E/salidas/cuentas/"
-            cp coordinacion/Cuentas.md "$E/coordinacion/"
-            # Cada vuelta es un commit: su hora prueba que la razón se escribió antes del resultado.
-            ( cd "$E" && git add -A && \
-              git -c user.name=probable-cuentas -c user.email=probable-cuentas@users.noreply.github.com commit -q -m "Vuelta $(date -u +%FT%H:%MZ)" && \
-              git push -q origin "$RAMA" ) || echo "::warning::no se pudo publicar esta vuelta"
+            # Práctica de predicciones (investigacion/LAB_PR1.md): actúa sola a las 10:30, 12:30, 14:30 y al cierre. Si falla, las cuentas siguen.
+            uv run --locked --no-sync python -m herramientas.practica vivo || echo "::warning::la práctica falló en esta vuelta"
+            publicar
           done
+          uv run --locked --no-sync python -m herramientas.practica vivo || echo "::warning::no se pudo calificar la práctica al cierre"
+          publicar

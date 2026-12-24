@@ -13,7 +13,7 @@ on:
       lab:
         description: "Estudio a correr"
         type: choice
-        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, lab64b, lab65, lab66, lab67, lab67b, lab68, lab69, lab70, lab71, lab72, lab73, lab74, lab75, lab76, lab77, lab78, lab79, lab85, lab81, lab82, lab83, lab84, labsub1, labfd1, labe1, labe2, labex1, labex2, labex3, labex4, laboj1, labfp1, labcm1, labcm2, labcm3, labcm4, labcm5, calendario, labr1, labr2, labr3]
+        options: [lab43, lab44, lab44b, lab45, lab46, lab49, lab50, lab51, lab52, labt2, labt3, labt8, lab54, lab55, lab56, lab57, lab58, lab59, lab60, lab61, lab62, lab63, lab64, lab64b, lab65, lab66, lab67, lab67b, lab68, lab69, lab70, lab71, lab72, lab73, lab74, lab75, lab76, lab77, lab78, lab79, lab85, lab81, lab82, lab83, lab84, labsub1, labfd1, labe1, labe2, labex1, labex2, labex3, labex4, laboj1, labfp1, labcm1, labcm2, labcm3, labcm4, labcm5, calendario, labr1, labr2, labpr1, labpr2, labr3]
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ permissions:
 jobs:
   lab:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.lab == 'laboj1' && 200 || 90 }}
+    timeout-minutes: ${{ inputs.lab == 'laboj1' && 200 || 150 }}
     env:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -38,7 +38,7 @@ jobs:
         if: env.LAB == 'calendario'
         run: uv run --locked --no-sync python -m herramientas.verificar_fomc --proximas
       - name: Barras SIP 2016–2024
-        if: env.LAB != 'calendario' && env.LAB != 'labfp1' && env.LAB != 'labr1' && env.LAB != 'labr2' && env.LAB != 'labr3' && env.LAB != 'labcm1' && env.LAB != 'labfd1' && env.LAB != 'lab65' && env.LAB != 'lab66' && env.LAB != 'lab69' && env.LAB != 'lab70' && env.LAB != 'lab71' && env.LAB != 'lab72' && env.LAB != 'lab73' && env.LAB != 'lab74' && env.LAB != 'lab75' && env.LAB != 'lab77' && env.LAB != 'lab78' && env.LAB != 'lab79' && env.LAB != 'lab81' && env.LAB != 'lab82' && env.LAB != 'lab83' && env.LAB != 'labe1' && env.LAB != 'labe2' && env.LAB != 'labex3' && env.LAB != 'laboj1'
+        if: env.LAB != 'calendario' && env.LAB != 'labpr1' && env.LAB != 'labpr2' && env.LAB != 'labcm5' && env.LAB != 'labcm4' && env.LAB != 'labcm3' && env.LAB != 'labcm2' && env.LAB != 'labfp1' && env.LAB != 'labr1' && env.LAB != 'labr2' && env.LAB != 'labr3' && env.LAB != 'labcm1' && env.LAB != 'labfd1' && env.LAB != 'lab65' && env.LAB != 'lab66' && env.LAB != 'lab69' && env.LAB != 'lab70' && env.LAB != 'lab71' && env.LAB != 'lab72' && env.LAB != 'lab73' && env.LAB != 'lab74' && env.LAB != 'lab75' && env.LAB != 'lab77' && env.LAB != 'lab78' && env.LAB != 'lab79' && env.LAB != 'lab81' && env.LAB != 'lab82' && env.LAB != 'lab83' && env.LAB != 'labe1' && env.LAB != 'labe2' && env.LAB != 'labex3' && env.LAB != 'laboj1'
         run: |
           uv run --locked --no-sync python -m herramientas.descargar_barras --feeds sip --simbolos \
             SPY QQQ IWM DIA XLE XLF XLK XLV TLT GLD CPER FCX SCCO NVDA AAPL MSFT
