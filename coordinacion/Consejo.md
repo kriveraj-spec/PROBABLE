@@ -31,6 +31,11 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 
 - 2027-01-07 al cierre: acciones contra bonos el día del informe de empleo, con el mercado al alza, hasta el 2027-01-08. Le hago caso: espero +18 pb tras encoger (más de 99 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246).
 
+## Los plazos antes y durante cada operación
+
+- 2026-12-24, rebalanceo de fin de mes en 4 pares: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 5 de 24 lecturas a favor y 10 en contra; va +0 pb sin contar costos.
+- 2026-12-24, rebalanceo de fin de mes: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 1 de 6 lecturas a favor y 4 en contra; va +0 pb sin contar costos.
+
 ## ¿Sirve pesar así?
 
 Todavía no hay decisiones calificadas: aún no sé si pesar así sirve.
