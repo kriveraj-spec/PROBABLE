@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-24 08:04 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-24 11:19 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -17,6 +17,7 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 | indicadores de TradingView (Supertrend, UT Bot, Chandelier, Squeeze, WaveTrend, Hull) | no | 0 | no pasó su prueba (LAB-85); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | titulares del día | no | 0 | todavía no tiene una prueba terminada; la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | mis ojos: máximos, mínimos y rango del día en 79 gráficos | no | 0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
+| mi práctica: qué acción le ganará a su grupo en las próximas horas | no | 0 | no pasó su prueba (LAB-PR2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | hasta dónde se puede mover en 2 horas | no | 0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
 | bala de plata de ICT, de redes | no | 0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | barrido de liquidez (CRT / Turtle Soup), de YouTube | no | 0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
