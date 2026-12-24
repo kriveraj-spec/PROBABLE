@@ -33,7 +33,7 @@ MEDIDAS = ("constante", "día", "día vs grupo", "última hora", "última hora v
           "20 días", "20 días vs grupo", "lugar en 20 días", "tendencias a favor", "SPY hoy", "día vs grupo en la tarde")
 FIGURAS = tuple(f for f in lineas.FIGURAS if f != "vwap")
 TRADINGVIEW = tuple(i for i in indicadores_tv.INDICADORES if i not in estrategias_diarias.ESTRATEGIAS)
-GRAFICOS = (*estrategias_diarias.ESTRATEGIAS, *FIGURAS, *TRADINGVIEW)
+GRAFICOS = (*estrategias_diarias.ESTRATEGIAS, *(f"figura {f}" for f in FIGURAS), *TRADINGVIEW)
 HERRAMIENTAS = tuple(f"{m} · {g}" for m in ("30 min", "diario") for g in GRAFICOS)
 RASGOS = (*MEDIDAS, *HERRAMIENTAS)
 DUDA = 250.0  # en sesiones: cuánto hay que ver para creerse un patrón (un año, porque son muchos a la vez)

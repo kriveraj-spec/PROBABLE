@@ -165,7 +165,10 @@ def tabla_herramientas(d: pr.Datos, X: np.ndarray, Y: np.ndarray) -> str:
     HERRAMIENTAS.write_text(json.dumps({"rasgos": list(pr.RASGOS), "activos": list(d.activos), "plazos": list(pr.PLAZOS), "preguntas": list(pr.PREGUNTAS),
                                         "columnas": ["opinó", "acertó", "acertaba decir siempre sí"], "2016-2021": antes.astype(int).tolist(),
                                         "2022-2024": luego.astype(int).tolist()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return texto_herramientas(antes, luego)
 
+
+def texto_herramientas(antes: np.ndarray, luego: np.ndarray) -> str:
     def ventaja(t: np.ndarray) -> np.ndarray:  # puntos sobre decir siempre lo mismo en esos mismos momentos
         n, ok, si = t[..., 0], t[..., 1], t[..., 2]
         with np.errstate(all="ignore"):
@@ -175,13 +178,14 @@ def tabla_herramientas(d: pr.Datos, X: np.ndarray, Y: np.ndarray) -> str:
     v = np.isfinite(a) & np.isfinite(b)
     mejores = v & (a >= np.nanquantile(np.where(v, a, np.nan), 0.9))
     L = ["", "## Cada herramienta por su cuenta (descriptivo)", "",
-         f"Son {len(pr.RASGOS) - 1} herramientas y medidas × {len(d.activos)} activos × {len(pr.PLAZOS)} plazos × 2 preguntas. Detalle en `calibraciones/practica_herramientas.json`.", "",
+         f"Son {len(pr.RASGOS) - 1} herramientas y medidas × {antes.shape[1]} activos × {len(pr.PLAZOS)} plazos × 2 preguntas. Detalle en `calibraciones/practica_herramientas.json`.", "",
          (f"**¿Lo que funcionó sigue funcionando?** El 10 % de combinaciones con mejor acierto en 2016–2021 ({mejores.sum():,}) sacaba {a[mejores].mean():+.1f} puntos sobre decir siempre lo mismo; en 2022–2024 sacó {b[mejores].mean():+.1f}. "
          f"Todas las demás, {b[v & ~mejores].mean():+.1f}. Correlación entre los dos periodos: {np.corrcoef(a[v], b[v])[0, 1]:+.2f}."), "",
          "Puntos de acierto sobre decir siempre lo mismo, sumando activos: 2016–2021 → 2022–2024. Negativo: peor que no pensar.", "",
          "| herramienta | " + " | ".join(f"{'sube' if q == 'sube' else 'gana'} {p}" for p in pr.PLAZOS for q in pr.PREGUNTAS) + " |", "|---|" + "---:|" * 10]
     A, B = ventaja(antes.sum(1)), ventaja(luego.sum(1))
-    for k in np.argsort(-np.nan_to_num(np.nanmean(np.where(np.isfinite(B), B, np.nan)[1:], axis=(1, 2)), nan=-99)) + 1:
+    media = np.where(np.isfinite(B), B, 0).sum((1, 2)) / np.maximum(np.isfinite(B).sum((1, 2)), 1)
+    for k in np.argsort(-np.where(np.isfinite(B).any((1, 2)), media, -99)[1:]) + 1:
         L.append(f"| {pr.RASGOS[k]} | " + " | ".join("–" if not np.isfinite(A[k, i, q] + B[k, i, q]) else f"{A[k, i, q]:+.1f} → {B[k, i, q]:+.1f}" for i in range(5) for q in range(2)) + " |")
     return "\n".join(L) + "\n"
 
@@ -189,19 +193,7 @@ def tabla_herramientas(d: pr.Datos, X: np.ndarray, Y: np.ndarray) -> str:
 def historia(carpeta: Path) -> None:
     load_dotenv(h.RAIZ / ".env")
     carpeta.mkdir(parents=True, exist_ok=True)
-    ruta = carpeta / "practica_30m.parquet"
-    if not ruta.exists():
-        def tramo(q: tuple[int, int]) -> pd.DataFrame:
-            y, k = q
-            x = bajar(HISTORIA[k::3], datetime(y, 1, 1), datetime(y, 12, 31, 23), "sip", 0.5)
-            print(f"{datetime.now(UTC):%H:%M} velas {y}, grupo {k + 1} de 3: {len(x):,}", flush=True)
-            return x
-
-        # Alpaca tarda unos 10 s por página de 30 minutos; tres a la vez siguen siendo menos de una petición por segundo.
-        with ThreadPoolExecutor(3) as ex:
-            partes = list(ex.map(tramo, [(y, k) for y in range(INICIO.year, FIN.year + 1) for k in range(3)]))
-        pd.concat(partes, ignore_index=True).to_parquet(ruta, index=False)
-    d = datos(pd.read_parquet(ruta), h.sesiones(INICIO, FIN), HISTORIA)
+    d = datos(bajar_historia(carpeta / "practica_30m.parquet", HISTORIA), h.sesiones(INICIO, FIN), HISTORIA)
     X = pr.rasgos(d)
     Y = pr.verdad(d, pr.resultados(d))
     P, m = pr.practicar(X, Y)
@@ -209,6 +201,21 @@ def historia(carpeta: Path) -> None:
     MEMORIA.write_text(json.dumps(m.estado()), encoding="utf-8")
     RESULTADOS.write_text(tabla(d, X, P, Y), encoding="utf-8")
     print(RESULTADOS.read_text(encoding="utf-8"))
+
+
+def bajar_historia(ruta: Path, activos: tuple[str, ...]) -> pd.DataFrame:
+    if not ruta.exists():
+        def tramo(q: tuple[int, int]) -> pd.DataFrame:
+            y, k = q
+            x = bajar(activos[k::3], datetime(y, 1, 1), datetime(y, 12, 31, 23), "sip", 0.5)
+            print(f"{datetime.now(UTC):%H:%M} velas {y}, grupo {k + 1} de 3: {len(x):,}", flush=True)
+            return x
+
+        # Alpaca tarda unos 10 s por página de 30 minutos; tres a la vez siguen siendo menos de una petición por segundo.
+        with ThreadPoolExecutor(3) as ex:
+            partes = list(ex.map(tramo, [(y, k) for y in range(INICIO.year, FIN.year + 1) for k in range(3)]))
+        pd.concat(partes, ignore_index=True).to_parquet(ruta, index=False)
+    return pd.read_parquet(ruta)
 
 
 # ---------------------------------------------------------------- en vivo

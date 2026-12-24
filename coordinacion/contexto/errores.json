@@ -1176,6 +1176,24 @@
     "lunes de caída"
    ],
    "referencia": "L-R2"
+  },
+  {
+   "id": "LAB-PR1",
+   "que": "practicar a ciegas predicciones de sube/baja y de ganarle al grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea de 35 herramientas de gráficos en dos temporalidades",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "deriva"
+   ],
+   "porque": "3,4 millones de predicciones. En 2022–24 «sube o baja» acierta 51 a 53 %, igual o menos que decir siempre sube. «Le gana a su grupo» queda cerca a una hora (+0,60 puntos, p 0,007 con umbral 0,005) y al cierre (+0,66, p 0,011), positivo los nueve años, pero no pasa con diez pruebas. Las herramientas que mejor iban en 2016–21 no siguieron yendo mejor (correlación +0,08) y el acierto no subió con los años de práctica.",
+   "rasgos": [
+    "muchas herramientas",
+    "aprendizaje en línea",
+    "horas a días",
+    "sube o baja",
+    "indicadores"
+   ],
+   "referencia": "L-PR1"
   }
  ]
 }

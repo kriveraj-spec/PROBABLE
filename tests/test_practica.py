@@ -147,3 +147,31 @@ def test_tabla_de_la_historia(tmp_path, monkeypatch):
     P, _ = pr.practicar(X, Y)
     t = hp.tabla(d, X, P, Y)
     assert "Veredicto" in t and "¿Lo que funcionó sigue funcionando?" in t and " nan" not in t
+
+
+def test_labpr2_cobra_y_encuentra_lo_plantado():
+    from herramientas import labpr2 as l2
+
+    rng = np.random.default_rng(2)
+    n = len(l2.NUEVAS)
+    P = np.full((120, 3, n + 1, 5, 2), 0.5)
+    R = np.zeros((120, 3, n + 1, 5))
+    P[:, 0, :n, 1, 1] = rng.uniform(0.4, 0.6, (120, n))
+    R[:, 0, :n, 1] = 0.01 * (P[:, 0, :n, 1, 1] - 0.5)  # 1 % por punto entero de probabilidad
+    x = l2.cobrar(P, R, 1)
+    p = np.sort(P[0, 0, :n, 1, 1])
+    assert x[0] == pytest.approx(1e4 * 0.01 * (p[-5:].mean() - p[:5].mean()) / 2)
+    R[0, 0, np.argmax(P[0, 0, :n, 1, 1]), 1] = np.nan
+    assert 0 < l2.cobrar(P, R, 1)[0] < x[0]  # la elegida sin precio de salida no se cambia por otra
+    assert len(set(l2.NUEVAS)) == n == 44 and not set(l2.NUEVAS) & set(hp.VIVO)
+
+
+def test_labpr2_tabla_completa():
+    from herramientas import labpr2 as l2
+
+    s = hc.sesiones(date(2016, 9, 1), date(2017, 4, 28))
+    d = hp.datos(_barras(s, l2.ACTIVOS), s, l2.ACTIVOS)
+    X, R = pr.rasgos(d), pr.resultados(d)
+    Y = pr.verdad(d, R)
+    t = l2.tabla(d, pr.practicar(X, Y)[0], Y, R)
+    assert "no pasa ninguna" in t and "nan" not in t
