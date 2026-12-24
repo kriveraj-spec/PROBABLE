@@ -566,3 +566,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras diarias SIP; plazo y dirección elegidos en 2016–21, 2022–24 juzga, con frecuencia eventos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB83.md`.
+
+### LAB-85: Seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull) en 15 min y diario con las reglas de una guía de robots: stop obligatorio y riesgo de 0,5 % por operación, contra la misma señal sin ellas y contra «siempre comprado»
+
+Usa Barras SIP de 15 min (16 activos) y diarias (79 activos) 2016–2024 con seis indicadores de TradingView y reglas de stop y riesgo, con frecuencia 15 min y diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB85.md`.

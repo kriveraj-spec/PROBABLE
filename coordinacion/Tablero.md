@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · Indicadores de TradingView y las reglas de una guía de robots (LAB-85)
+
+- **Pedido de Rivera:** integrar lo que sirva de la guía «De TradingView a MetaTrader» y probarlo con todo lo de PROBABLE.
+- **Hecho:** fórmulas de Pine (`probable/pine.py`), seis indicadores populares (`probable/indicadores_tv.py`), las reglas de la guía (`probable/reglas_tv.py`), un comparador señal por señal (`herramientas/comparar_tv.py`) y [cómo traer otro indicador](Indicadores_TradingView.md).
+- **Resultado:** [**no pasa**](../investigacion/LAB85_resultados.md). El mejor de 12, elegido con 2016–21, queda en +0,03 pb/día en 2022–24 (p 0,42), con el tamaño ya corregido tras la revisión de Codex. El stop y el riesgo de 0,5 % no mejoran la misma señal.
+- **Con lo que ya funciona:** un stop de 10 sesiones le quita ganancia a las señales de fin de mes, subastas y víspera de la Fed en los dos tramos. Es retrospectivo y descriptivo; la recomendación es no añadirlo. No cambia órdenes ni lo que corre en vivo.
+- **Dentro de PROBABLE, en sombra:** `herramientas/indicadores_vivo.py` anota y califica cada cierre lo que dicen los seis en 79 activos, y deja `salidas/indicadores_tv.json` para la mente (rama `indicadores`). Rivera aprobó activarlo el 23-dic (PR 247).
+- **Falta:** comparar las fórmulas con avisos exportados de un TradingView real. Hasta ahora se comprobaron con cálculos a mano y una segunda versión del Supertrend.
+- **Siguiente:** si Rivera trae el código de un indicador, se traduce, se compara y se prueba con un protocolo nuevo.
+
 ## 23 de diciembre de 2026 · Claude · Las señales juntas en una cuenta simulada (LAB-84, descriptivo)
 
 - **Pedido de Rivera:** «sigue con el desarrollo… mucho más en todo». Se midió qué hace la suma de las señales que pasaron, como en el libro paper ([resultados](../investigacion/LAB84_resultados.md)). Retrospectivo: 2022–24 no es independiente porque las señales se eligieron mirándolo; no cambia el criterio para proponer dinero real.
