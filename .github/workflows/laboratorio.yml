@@ -36,7 +36,7 @@ jobs:
         run: uv sync --locked --no-install-package torch
       - name: Próximas reuniones de la Fed (opción calendario)
         if: env.LAB == 'calendario'
-        run: uv run --locked --no-sync python -m herramientas.verificar_fomc --proximas
+        run: uv run --locked --no-sync python -m herramientas.diag_tmp
       - name: Barras SIP 2016–2024
         if: env.LAB != 'calendario' && env.LAB != 'labpr1' && env.LAB != 'labpr2' && env.LAB != 'labcm5' && env.LAB != 'labcm4' && env.LAB != 'labcm3' && env.LAB != 'labcm2' && env.LAB != 'labfp1' && env.LAB != 'labr1' && env.LAB != 'labr2' && env.LAB != 'labcm1' && env.LAB != 'labfd1' && env.LAB != 'lab65' && env.LAB != 'lab66' && env.LAB != 'lab69' && env.LAB != 'lab70' && env.LAB != 'lab71' && env.LAB != 'lab72' && env.LAB != 'lab73' && env.LAB != 'lab74' && env.LAB != 'lab75' && env.LAB != 'lab77' && env.LAB != 'lab78' && env.LAB != 'lab79' && env.LAB != 'lab81' && env.LAB != 'lab82' && env.LAB != 'lab83' && env.LAB != 'labe1' && env.LAB != 'labe2' && env.LAB != 'labex3' && env.LAB != 'laboj1'
         run: |
@@ -63,18 +63,3 @@ jobs:
         env:
           GIMNASIO_MINUTOS: "25"
         run: uv run --locked --no-sync python -m herramientas.${{ env.LAB }} datos
-      - name: Subir resultados agregados
-        run: |
-          git config user.name probable-laboratorio
-          git config user.email probable-laboratorio@users.noreply.github.com
-          # La rama de resultados sale de main: así no arrastra cambios de flujos del PR, que GitHub no deja subir desde aquí.
-          mkdir -p "$RUNNER_TEMP/res/salidas" && cp -r investigacion calibraciones "$RUNNER_TEMP/res/"
-          cp salidas/fomc_verificadas.json salidas/macro_verificadas.json "$RUNNER_TEMP/res/salidas/" 2>/dev/null || true
-          git fetch -q --depth 1 origin main
-          git checkout -q -f -B "laboratorio-${{ env.LAB }}" FETCH_HEAD
-          mkdir -p salidas && cp -r "$RUNNER_TEMP/res/." .
-          git add investigacion/ calibraciones/
-          git add -f salidas/fomc_verificadas.json 2>/dev/null || true
-          git add -f salidas/macro_verificadas.json 2>/dev/null || true
-          git commit -qm "Resultados de ${{ env.LAB }} (corrida ${{ github.run_id }})"
-          git push -f origin "laboratorio-${{ env.LAB }}"
