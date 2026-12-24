@@ -142,14 +142,88 @@
     "modo": "corto",
     "filtro": "tend_arriba"
    }
+  },
+  "X-dd0894deec": {
+   "estado": "promovida",
+   "desde": "2026-12-24T13:04:05+00:00",
+   "motivo": "prometedora en 2022–24 y gana en 8 de 9 años",
+   "nivel": "prometedora",
+   "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "SBUX",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_TLT",
+    "filtro": "tend_arriba"
+   }
+  },
+  "X-7500d9eb5a": {
+   "estado": "promovida",
+   "desde": "2026-12-24T13:04:05+00:00",
+   "motivo": "prometedora en 2022–24 y gana en 7 de 9 años",
+   "nivel": "prometedora",
+   "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "SBUX",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "tend_arriba"
+   }
+  },
+  "X-9f69688aa8": {
+   "estado": "promovida",
+   "desde": "2026-12-24T13:04:05+00:00",
+   "motivo": "prometedora en 2022–24 y gana en 8 de 9 años",
+   "nivel": "prometedora",
+   "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "SBUX",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "tend_arriba"
+   }
+  },
+  "X-09e5396f12": {
+   "estado": "promovida",
+   "desde": "2026-12-24T13:04:05+00:00",
+   "motivo": "prometedora en 2022–24 y gana en 9 de 9 años",
+   "nivel": "prometedora",
+   "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 3 sesión(es)",
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "DIS",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "revierte5",
+    "filtro": "ninguno"
+   }
   }
  },
- "abiertas": {},
+ "abiertas": {
+  "X-09e5396f12@2026-12-31": {
+   "tipo": "orden",
+   "clave": "X-09e5396f12@2026-12-31",
+   "id": "X-09e5396f12",
+   "registrada": "2026-12-24T13:04:05+00:00",
+   "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 3 sesión(es)",
+   "entrada": "2026-12-31",
+   "salida": "2027-01-06",
+   "tamano_usd": 1000.0,
+   "tamano_pct": 0.1,
+   "compromiso": "Me comprometo: Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 3 sesión(es). Entro al cierre del 2026-12-31 con US$1,000 ficticios y salgo al cierre del 2027-01-06. Lo hago porque prometedora en 2022–24 y gana en 9 de 9 años."
+  }
+ },
  "cerradas": 0,
  "aciertos": 0,
  "energia": 50.0,
  "noches": [
-  "2026-12-23"
+  "2026-12-23",
+  "2026-12-24"
  ],
  "faltas": []
 }
