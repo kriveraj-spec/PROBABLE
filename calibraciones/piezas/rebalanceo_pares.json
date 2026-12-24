@@ -1,0 +1,42 @@
+{
+ "id": "rebalanceo_pares",
+ "nombre": "rebalanceo de fin de mes en 4 pares",
+ "grupo": "fin de mes",
+ "papel": "direccion",
+ "lab": "LAB-75 T3",
+ "paso": true,
+ "evidencia": {
+  "media_pb": 67.9,
+  "p": 0.004,
+  "n": 36,
+  "tramo": "2022–2024",
+  "nota": "media de QQQ, IWM y EFA contra TLT y SPY contra IEF; 2016–21 +49,5 pb"
+ },
+ "dudas": [
+  "no se repite en Europa ni en Japón (auditoría MENTE-03)"
+ ],
+ "regla": {
+  "evento": "fin_mes",
+  "entra": -5,
+  "sale": 0,
+  "pares": [
+   [
+    "QQQ",
+    "TLT"
+   ],
+   [
+    "IWM",
+    "TLT"
+   ],
+   [
+    "EFA",
+    "TLT"
+   ],
+   [
+    "SPY",
+    "IEF"
+   ]
+  ],
+  "sentido": "contra_mes"
+ }
+}
