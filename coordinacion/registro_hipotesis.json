@@ -1960,5 +1960,25 @@
         "ncp": 0.0
       }
     }
+  },
+  {
+    "id": "LAB-PR1",
+    "descripcion": "Practicar a ciegas predicciones de sube/baja y de ganarle a su grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea a qué herramientas de gráficos hacer caso",
+    "familia": "direccion",
+    "informacion": "velas de 30 minutos y diarias de 51 activos, 35 herramientas de gráficos en dos temporalidades y 15 medidas del precio",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_PR1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-PR2",
+    "descripcion": "Qué acción le gana a su grupo a una hora y al cierre, con el método de LAB-PR1 congelado, en 44 acciones nuevas y cobrándolo con costos",
+    "familia": "direccion",
+    "informacion": "velas de 30 minutos y diarias de 44 acciones no usadas antes",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_PR2.md",
+    "fases": {}
   }
 ]

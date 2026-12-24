@@ -2,6 +2,7 @@
 Uso: uv run python -m herramientas.labcm5 CARPETA"""
 
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from pathlib import Path
 
@@ -101,10 +102,13 @@ def main(carpeta: Path) -> None:
     carpeta.mkdir(parents=True, exist_ok=True)
     ruta = carpeta / "cm5_30m.parquet"
     if not ruta.exists():
-        partes = []
-        for y in range(INICIO.year, FIN.year + 1):
-            partes.append(barras(datetime(y, 1, 1), datetime(y, 12, 31, 23)))
-            print(f"velas {y}: {len(partes[-1]):,}", flush=True)
+        def ano(y: int) -> pd.DataFrame:
+            x = barras(datetime(y, 1, 1), datetime(y, 12, 31, 23))
+            print(f"velas {y}: {len(x):,}", flush=True)
+            return x
+
+        with ThreadPoolExecutor(3) as ex:  # cada página tarda muchos segundos en llegar
+            partes = list(ex.map(ano, range(INICIO.year, FIN.year + 1)))
         pd.concat(partes, ignore_index=True).to_parquet(ruta, index=False)
     RESULTADOS.write_text(tabla(precios(pd.read_parquet(ruta), h.sesiones(INICIO, FIN))), encoding="utf-8")
     print(RESULTADOS.read_text(encoding="utf-8"))

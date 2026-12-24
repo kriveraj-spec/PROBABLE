@@ -24,10 +24,10 @@ Generado por `herramientas/cuentas.py historia`. Costos incluidos.
 
 | estilo | aprobadas: operaciones | neto (pb) | rechazadas: operaciones | neto (pb) | US$ 1.000 sin revisión | con revisión |
 |---|---:|---:|---:|---:|---:|---:|
-| tendencia | 3,032 | -1.91 | 4,859 | -3.21 | 467 | 748 |
+| tendencia | 3,032 | -1.91 | 4,859 | -3.21 | 466 | 747 |
 | rebote | 32 | -39.95 | 97 | -7.91 | 933 | 959 |
 | ruptura | 3,439 | -0.90 | 2,120 | -4.29 | 651 | 904 |
-| giro | 2,443 | -0.97 | 5,736 | -1.09 | 713 | 942 |
-| fuerza | 1,246 | -2.60 | 2,893 | -1.51 | 750 | 633 |
+| giro | 2,443 | -0.97 | 5,736 | -1.09 | 712 | 943 |
+| fuerza | 1,246 | -2.60 | 2,893 | -1.51 | 748 | 632 |
 | noticias | – | – | – | – | 1,000 | 1,000 |
-| cerebro | – | – | – | – | 714 | 671 |
+| cerebro | – | – | – | – | 715 | 671 |
