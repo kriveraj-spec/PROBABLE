@@ -567,6 +567,12 @@ Usa API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras dia
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB83.md`.
 
+### LAB-85: Seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull) en 15 min y diario con las reglas de una guía de robots: stop obligatorio y riesgo de 0,5 % por operación, contra la misma señal sin ellas y contra «siempre comprado»
+
+Usa Barras SIP de 15 min (16 activos) y diarias (79 activos) 2016–2024 con seis indicadores de TradingView y reglas de stop y riesgo, con frecuencia 15 min y diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB85.md`.
+
 ### LAB-MM1: Cinco señales de corto plazo en mercados distintos: fondos de países de noche contra el movimiento de SPY, prima de volatilidad (corto VIXY cubierto), tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario y 24 parejas de activos parecidos
 
 Usa Barras SIP de 15 minutos y diarias 2016–2024, VIX y VIX3M de Cboe, cierres diarios de Coinbase; 2022–2024 juzga, Holm sobre 5, con frecuencia horas a una semana.
