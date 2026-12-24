@@ -1766,6 +1766,159 @@
     "fases": {}
   },
   {
+    "id": "LAB-OJ1",
+    "descripcion": "Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)",
+    "familia": "volatilidad",
+    "informacion": "velas SIP de 15 minutos de 79 activos: extremos de la sesión y rango restante",
+    "frecuencia": "intradía (hasta el cierre)",
+    "etiqueta": "LAB-OJ1",
+    "documento": "investigacion/LAB_OJ1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.00025,
+        "exceso": 0.0016,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "No es dirección. H2 (detalles del gráfico frente a hora + distancia) pasa con mejora pequeña: Brier 0,1315 a 0,1299 (1,2 %), acierto 80,8 a 81,0 %. H1 y H3 pasan. p < 1/4000. Solo en sombra",
+        "umbral": 0.05,
+        "t": [
+          3.48
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-EX1",
+    "descripcion": "Examen final del cerebro entero (consejo con pesos que aprenden + defensa de tendencia) contra solo SPY, contra la moneda y sin cada pieza, en miles de caminos",
+    "familia": "direccion",
+    "informacion": "Barras SIP 2016–2024 por bloques de meses; 9 escenarios × 3 supuestos de ventaja; retrospectivo, 2025+ sellado",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-EX2",
+    "descripcion": "Revisar día, semana y mes (tendencia y máximos/mínimos) antes de cada señal del consejo y frenarla si van en contra o si está pegada al extremo",
+    "familia": "direccion",
+    "informacion": "Barras diarias SIP 2016–2024; dos frenos, contra frenar la misma cantidad al azar; p < 0,025 y mejora en los dos tramos",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX2.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-EX3",
+    "descripcion": "La defensa de tendencia (medio SPY si la media 50 está bajo la 200) gana a tener siempre la misma proporción media",
+    "familia": "direccion",
+    "informacion": "Mercado total de EE. UU. diario 1926–2015 (Kenneth French); bootstrap por bloques, p < 0,05 y positiva en 2 de 3 épocas",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX3.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-EX4",
+    "descripcion": "Qué múltiplo de los tamaños del consejo se puede usar sin que duela si las ventajas son cero o van al revés",
+    "familia": "direccion",
+    "informacion": "Caminos de LAB-EX1; multiplicadores 1, 2, 3, 4 y 6; reglas de tope fijadas antes; no aporta evidencia de ventaja",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_EX4.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-81",
+    "descripcion": "Compras en bolsa de directivos y consejeros (formulario 4 de la SEC): ¿la acción le gana a SPY y a otras acciones con compras en las 1–4 semanas siguientes?",
+    "familia": "direccion",
+    "informacion": "Conjuntos trimestrales de la SEC 2016–2024 (dato que no sale del precio) y barras diarias SIP; plazo 5 o 21 sesiones elegido en 2016–21, 2022–24 juzga",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB81.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-82",
+    "descripcion": "Cómo salió cada subasta del Tesoro (cobertura y parte de operadores primarios): contra el bono si salió floja, a favor si salió fuerte, desde las 13:15 hasta el cierre del mismo día o del siguiente",
+    "familia": "direccion",
+    "informacion": "API fiscaldata del Tesoro 2015–2024 (dato fuera del precio) y velas de 15 min SIP de TLT e IEF; 2016–21 elige la salida, 2022–24 juzga",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB82.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-83",
+    "descripcion": "Picos de visitas a Wikipedia (el triple de lo normal) por empresa del S&P 500: ¿la acción le gana o pierde frente a otras del índice en las 1–4 semanas siguientes?",
+    "familia": "direccion",
+    "informacion": "API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras diarias SIP; plazo y dirección elegidos en 2016–21, 2022–24 juzga",
+    "frecuencia": "eventos",
+    "etiqueta": "",
+    "documento": "investigacion/LAB83.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-85",
+    "descripcion": "Seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull) en 15 min y diario con las reglas de una guía de robots: stop obligatorio y riesgo de 0,5 % por operación, contra la misma señal sin ellas y contra «siempre comprado»",
+    "familia": "direccion",
+    "informacion": "Barras SIP de 15 min (16 activos) y diarias (79 activos) 2016–2024 con seis indicadores de TradingView y reglas de stop y riesgo",
+    "frecuencia": "15 min y diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB85.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM1",
+    "descripcion": "Muchas cuentas simuladas que se mueven toda la sesión: seis estilos de gráficos y noticias en velas de 5 min y un cerebro que elige razones según su memoria por situación",
+    "familia": "momentum intradía",
+    "informacion": "velas de 5 minutos de 14 activos y titulares, con memoria de razones por situación",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM1",
+    "documento": "investigacion/LAB_CM1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM2",
+    "descripcion": "Revisar 7 temporalidades y sus máximos y mínimos antes de cada entrada: ¿las aprobadas van mejor que las rechazadas?",
+    "familia": "momentum intradía",
+    "informacion": "tendencia y extremos de 7 temporalidades (mes a 5 minutos) de 14 activos",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM2",
+    "documento": "investigacion/LAB_CM2.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM3",
+    "descripcion": "Repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta: ¿mejora frente a dejar correr?",
+    "familia": "momentum intradía",
+    "informacion": "tendencia y extremos de 7 temporalidades repetidos mientras la operación está abierta",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM3",
+    "documento": "investigacion/LAB_CM3.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM4",
+    "descripcion": "Comprar intradía los 2 activos más fuertes del día frente a SPY, elegida en 2022–2024 y juzgada en 2016–2021",
+    "familia": "momentum intradía",
+    "informacion": "fuerza relativa intradía de 14 activos frente a SPY en velas de 5 minutos, 2016-2021",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-CM4",
+    "documento": "investigacion/LAB_CM4.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CM5",
+    "descripcion": "Comprar una vez por sesión las 4 acciones más fuertes de la primera hora frente a SPY, entre 31 grandes de 2015, y vender antes del cierre",
+    "familia": "momentum intradía",
+    "informacion": "fuerza relativa de la primera hora de 31 acciones grandes de 2015 frente a SPY, velas de 30 minutos",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-CM5",
+    "documento": "investigacion/LAB_CM5.md",
+    "fases": {}
+  },
+  {
     "id": "LAB-R1",
     "descripcion": "Cuatro ideas enseñadas en YouTube y blogs: cierre pegado al mínimo del día (IBS), martes de rebote, barrido de liquidez (CRT / Turtle Soup) y «Oops» de Larry Williams",
     "familia": "reversión",
