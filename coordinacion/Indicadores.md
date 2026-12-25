@@ -1,23 +1,23 @@
 # Indicadores de TradingView en PROBABLE (sombra)
 
-Cierre del 2026-12-23. 79 activos. No manda órdenes ni vota: en la historia ninguno de estos indicadores dejó ventaja tras costos ([LAB-85](../investigacion/LAB85_resultados.md)), así que un aviso no es motivo para entrar.
+Cierre del 2026-12-24. 79 activos. No manda órdenes ni vota: en la historia ninguno de estos indicadores dejó ventaja tras costos ([LAB-85](../investigacion/LAB85_resultados.md)), así que un aviso no es motivo para entrar.
 
 ## Qué dice cada uno hoy
 
 | activo | supertrend | ut_bot | chandelier | squeeze | wavetrend | hull |
 |---|---|---|---|---|---|---|
-| SPY | sube | sube | sube | baja | sube | sube (nuevo) |
+| SPY | sube | sube | sube | baja | sube | sube |
 | QQQ | baja | sube | sube | sube | sube | sube |
 | IWM | baja | sube | baja | sube | sube | baja |
-| DIA | baja | sube | sube (nuevo) | baja | sube | baja |
-| TLT | sube | baja | sube | sube | sube | baja |
+| DIA | sube (nuevo) | sube | sube | baja | sube | baja |
+| TLT | sube | baja | baja (nuevo) | sube | sube | baja |
 | GLD | sube | baja | baja | baja | sube | baja |
-| USO | sube | baja (nuevo) | sube | baja | baja | sube |
-| NVDA | baja | sube | baja | baja | sube | sube (nuevo) |
+| USO | sube | baja | sube | baja | baja | sube |
+| NVDA | baja | sube | baja | baja | sube | sube |
 | AAPL | baja | sube | baja | baja | baja | baja |
-| MSFT | baja | sube | baja | baja | sube | baja |
-| FCX | baja | sube | baja | sube | sube | sube |
-| SCCO | baja | sube | baja | sube | sube | sube (nuevo) |
+| MSFT | baja | sube | sube (nuevo) | baja | sube | baja |
+| FCX | baja | sube | baja | sube (nuevo) | sube | sube |
+| SCCO | baja | sube | baja | sube | sube | sube |
 
 ## Marcador en vivo desde el 2026-12-24
 
