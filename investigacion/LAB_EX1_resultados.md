@@ -1,5 +1,9 @@
 # LAB-EX1 · examen final del cerebro
 
+> Copiado del registro de la corrida 51418680427 (GitHub no dejó subir la rama de resultados porque el PR cambia otro
+> flujo; el flujo ya está corregido). Cuadra con LAB-84: solo SPY 15.472 y 31.342; tamaños del libro real 21.300 y 37.257
+> (allí 21.301 y 37.267). Falta sumar LAB-EX2 y las piezas de otros hilos.
+
 Generado por `herramientas/labex1.py` con el plan `investigacion/LAB_EX1.md`. 10,000 caminos por combinación, 270,000 en total. US$ 12,000 ficticios. Retrospectivo: las señales se eligieron con estos mismos años.
 
 **Veredicto: NO APRUEBA.**
@@ -138,32 +142,3 @@ Ojos, footprint y rango de 2 h no votan dirección: aporte cero por construcció
 | fed | 24 | +35.0 | 67 | 0.0145 |
 | empleo | 23 | +28.0 | 61 | 0.2327 |
 | subastas | 51 | +70.3 | 64 | 0.0398 |
-
-## Piezas de otros hilos (25 % del capital encima del cerebro, tal como salieron)
-
-| pieza | meses que cubre | dif. media con el cerebro solo, 36 meses US$ | gana al cerebro solo | caída mediana con / sin % |
-|---|---|---:|---|---:|
-| cuentas_azar | 2022-01 a 2024-12 | -7,192 | no | 32.5 / 17.2 |
-| cuentas_cerebro-7s | 2022-01 a 2024-12 | -2,216 | no | 18.4 / 17.2 |
-| cuentas_cerebro-7t | 2022-01 a 2024-12 | -1,660 | no | 17.6 / 17.2 |
-| cuentas_cerebro | 2022-01 a 2024-12 | -1,477 | no | 16.9 / 17.2 |
-| cuentas_fuerza-7s | 2022-01 a 2024-12 | -2,532 | no | 19.6 / 17.2 |
-| cuentas_fuerza-7t | 2022-01 a 2024-12 | -1,860 | no | 19.0 / 17.2 |
-| cuentas_fuerza | 2022-01 a 2024-12 | -1,345 | no | 17.7 / 17.2 |
-| cuentas_giro-7s | 2022-01 a 2024-12 | -904 | no | 18.1 / 17.2 |
-| cuentas_giro-7t | 2022-01 a 2024-12 | -461 | no | 17.6 / 17.2 |
-| cuentas_giro | 2022-01 a 2024-12 | -1,626 | no | 19.2 / 17.2 |
-| cuentas_noticias-7s | 2024-01 a 2024-12 | +0 | no | 8.9 / 8.9 |
-| cuentas_noticias-7t | 2024-01 a 2024-12 | +0 | no | 8.9 / 8.9 |
-| cuentas_noticias | 2024-01 a 2024-12 | +0 | no | 8.9 / 8.9 |
-| cuentas_rebote-7s | 2022-01 a 2024-12 | -161 | no | 17.3 / 17.2 |
-| cuentas_rebote-7t | 2022-01 a 2024-12 | -167 | no | 17.3 / 17.2 |
-| cuentas_rebote | 2022-01 a 2024-12 | -314 | no | 17.5 / 17.2 |
-| cuentas_ruptura-7s | 2022-01 a 2024-12 | -1,010 | no | 18.4 / 17.2 |
-| cuentas_ruptura-7t | 2022-01 a 2024-12 | -479 | no | 17.6 / 17.2 |
-| cuentas_ruptura | 2022-01 a 2024-12 | -1,760 | no | 19.5 / 17.2 |
-| cuentas_tendencia-7s | 2022-01 a 2024-12 | -1,745 | no | 18.1 / 17.2 |
-| cuentas_tendencia-7t | 2022-01 a 2024-12 | -1,307 | no | 17.6 / 17.2 |
-| cuentas_tendencia | 2022-01 a 2024-12 | -2,984 | no | 19.9 / 17.2 |
-| indicadores_tv | 2016-01 a 2024-12 | +19 | sí | 16.8 / 16.8 |
-| indicadores_tv_media | 2016-01 a 2024-12 | -467 | no | 17.0 / 16.8 |

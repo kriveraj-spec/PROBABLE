@@ -69,13 +69,3 @@ creemos, el diseño la cobra después de costos y sin más riesgo», no «la ven
 quitarla baja la media final en *general* y en *costos dobles* con ventaja encogida y, además, su media en la historia
 real es positiva en los dos tramos. No se cambian pesos, tamaños ni piezas mirando este resultado: lo que falle se
 propone aparte y con su propio pre-registro.
-
-## Adenda (23-dic-2026, noche, antes de la segunda corrida)
-
-Se repite el examen con las piezas que faltaban: 22 cuentas simuladas (2022–2024, rama del PR 255) y los indicadores de
-TradingView (2016–2024). El veredicto del cerebro no cambia: usa los mismos caminos y la misma semilla; esto solo llena
-la tabla de piezas de otros hilos. Reglas para leerla, fijadas ahora:
-
-- Las cuentas ya reprobaron sus propias pruebas (LAB-CM1 a CM5), así que nada de aquí las hace votar.
-- Con 22 cuentas en los mismos tres años, alguna saldrá mejor por suerte. La vara son las cuentas que operan **al azar**
-  (`cuentas_azar*`): una pieza solo es una pista si suma más que todas ellas y más que el cerebro solo.
