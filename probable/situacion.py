@@ -12,16 +12,28 @@ pronósticos) y devuelve líneas; `herramientas/situacion.py` hace la lectura y 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 LIMA = ZoneInfo("America/Lima")
 TOLERANCIA = 0.01  # acciones: diferencias menores son redondeo de fracciones
-VIGENCIA_DIARIO = timedelta(days=4)  # el pronóstico diario va un día atrás (el VIX de FRED llega al día siguiente)
+NY = ZoneInfo("America/New_York")
+SESIONES_PERDIDAS = 3  # sesiones terminadas sin pronóstico nuevo que bloquean las entradas
 
 
 def lima(t: datetime) -> str:
     return t.astimezone(LIMA).strftime("%d-%m %H:%M")
+
+
+def vencido(ultimo: str | None, ahora: datetime) -> bool:
+    """¿El pronóstico diario se quedó atrás? Se cuenta en sesiones de bolsa, no en días: con «4 días» el del jueves
+    24-dic salía vencido el lunes 28, que es la sesión siguiente."""
+    if ultimo is None:
+        return True
+    import pandas_market_calendars as mcal
+    hoy = ahora.astimezone(NY).date()
+    ses = mcal.get_calendar("NYSE").schedule(ultimo, hoy).index if ultimo <= hoy.isoformat() else []
+    return sum(date.fromisoformat(ultimo) < d.date() < hoy for d in ses) >= SESIONES_PERDIDAS
 
 
 @dataclass
@@ -51,7 +63,7 @@ def evaluar(ahora: datetime, posiciones: dict[str, dict], libros: dict, ops_hora
     `pendientes`: símbolos con órdenes propias aún sin ejecutar."""
     avisos: list[str] = []
     ultimo = max((p["fecha"] for p in pronos_1d.values()), default=None)
-    if ultimo is None or ahora - datetime.fromisoformat(ultimo).replace(tzinfo=ahora.tzinfo) > VIGENCIA_DIARIO:
+    if vencido(ultimo, ahora):
         avisos.append(f"Pronóstico a 1 día vencido (último: {ultimo or 'ninguno'}): entradas bloqueadas.")
 
     abiertas_h = [o for o in ops_horas if "salida_id" not in o

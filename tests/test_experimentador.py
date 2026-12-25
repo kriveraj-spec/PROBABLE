@@ -198,3 +198,23 @@ def test_aprende_de_lo_que_se_cae_al_verificar_y_agrupa_temas():
     elegidos = ex.elegir(cands, est, 1, np.random.default_rng(0))
     assert [c for c, _, _ in elegidos] == [cands[1]]
     assert "## Temas" in ex.informe([], est, [], datetime(2026, 12, 23, tzinfo=UTC))
+
+
+def test_el_filtro_y_el_sentido_se_deciden_con_el_cierre_anterior_a_la_entrada():
+    """En vivo se decide antes del cierre al que se entra: ese cierre no puede cambiar ni el filtro ni el sentido."""
+    m = _mercado()
+    ancla = ex.ganancias(m, ex.Espec("fin_mes", "AAA", 0, 1, "largo")).index[30]
+    ent = m.ses.index(ancla) - 1
+    for modo, filtro in (("largo", "tend_arriba"), ("largo", "tend_abajo"), ("sigue5", "ninguno"), ("revierte5", "ninguno")):
+        e = ex.Espec("fin_mes", "AAA", 0, 1, modo, filtro)
+        antes = ex.ganancias(m, e, anclas=[ancla])
+        for k in (0.5, 2.0):
+            m2 = _mercado()
+            m2.cierres.iloc[ent, m2.cierres.columns.get_loc("AAA")] *= k
+            m2._cond.clear()
+            g = ex.ganancias(m2, e, anclas=[ancla])
+            assert len(g) == len(antes)
+            if modo != "largo":
+                r = m2.cierres["AAA"].iloc[ent + 1] / m2.cierres["AAA"].iloc[ent] - 1
+                r0 = m.cierres["AAA"].iloc[ent + 1] / m.cierres["AAA"].iloc[ent] - 1
+                assert np.sign(antes.iloc[0] + 2e-4) * np.sign(r0) == np.sign(g.iloc[0] + 2e-4) * np.sign(r)

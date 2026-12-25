@@ -1,0 +1,1680 @@
+{
+ "libros": {
+  "mantener_spy": {
+   "publicado": 2.11,
+   "copia": 2.11,
+   "real": 3.44,
+   "sin_salto": 3.44
+  },
+  "sesenta_cuarenta": {
+   "publicado": 0.62,
+   "copia": 0.62,
+   "real": 1.55,
+   "sin_salto": 1.52
+  },
+  "igual_peso": {
+   "publicado": -0.17,
+   "copia": -0.17,
+   "real": 1.08,
+   "sin_salto": 1.06
+  },
+  "vol_objetivo": {
+   "publicado": 3.04,
+   "copia": 3.49,
+   "real": 3.79,
+   "sin_salto": 3.86
+  },
+  "cambio_de_mes": {
+   "publicado": -0.02,
+   "copia": -0.02,
+   "real": -0.02,
+   "sin_salto": -0.02
+  },
+  "agente": {
+   "publicado": 3.98,
+   "copia": 3.69,
+   "real": 4.44,
+   "sin_salto": 4.43
+  },
+  "reportes": {
+   "publicado": 0.0,
+   "copia": 0.0,
+   "real": 0.0,
+   "sin_salto": 0.0
+  },
+  "momento_vivo": {
+   "publicado": 0.0,
+   "copia": 0.0,
+   "real": 0.0,
+   "sin_salto": 0.0
+  },
+  "tendencia_viva": {
+   "publicado": 0.0,
+   "copia": 0.0,
+   "real": 0.0,
+   "sin_salto": 0.0
+  },
+  "aleatorio": {
+   "publicado": -2.18,
+   "copia": -2.18,
+   "real": 0.6,
+   "sin_salto": 0.59
+  },
+  "rebote_1d": {
+   "publicado": -1.0,
+   "copia": -1.0,
+   "real": -0.04,
+   "sin_salto": -0.35
+  },
+  "impulso_1d": {
+   "publicado": 7.81,
+   "copia": 7.81,
+   "real": 8.09,
+   "sin_salto": 8.03
+  },
+  "azar_1d": {
+   "publicado": -3.7,
+   "copia": -3.7,
+   "real": 0.67,
+   "sin_salto": -0.81
+  }
+ },
+ "calificaciones": {
+  "rango a 1 sesiones": {
+   "n": 88,
+   "antes_%": 84.1,
+   "ahora_%": 84.1,
+   "cambian": 0
+  },
+  "rango a 2 sesiones": {
+   "n": 80,
+   "antes_%": 81.2,
+   "ahora_%": 80.0,
+   "cambian": 1
+  },
+  "rango a 5 sesiones": {
+   "n": 56,
+   "antes_%": 64.3,
+   "ahora_%": 60.7,
+   "cambian": 2
+  },
+  "escenarios (dirección)": {
+   "n": 1440,
+   "antes_%": 53.7,
+   "ahora_%": 54.0,
+   "cambian": 10
+  }
+ },
+ "empleo": {
+  "LAB-E1 · retraso 0": {
+   "h1": {
+    "n": 174,
+    "media_pb": 21.28,
+    "acierto": 0.592,
+    "acierto_base": 0.4973,
+    "media_base_pb": -6.22,
+    "p": 0.0003
+   },
+   "h1_pasa": true,
+   "h2": {
+    "n": 174,
+    "media_pb": 21.28,
+    "acierto": 0.592,
+    "acierto_base": 0.4648,
+    "media_base_pb": -9.94,
+    "p": 5e-05
+   },
+   "h2_pasa": true,
+   "robusta": true
+  },
+  "LAB-E2 · retraso 0": {
+   "h1": {
+    "n": 172,
+    "media_pb": -6.59,
+    "acierto": 0.5291,
+    "acierto_base": 0.4973,
+    "media_base_pb": -6.22,
+    "p": 0.51077
+   },
+   "h1_pasa": false,
+   "h2": {
+    "n": 171,
+    "media_pb": -6.96,
+    "acierto": 0.5263,
+    "acierto_base": 0.4973,
+    "media_base_pb": -6.22,
+    "p": 0.53847
+   },
+   "h2_pasa": false,
+   "robusta": false
+  },
+  "LAB-E1 · retraso 1": {
+   "h1": {
+    "n": 174,
+    "media_pb": 19.53,
+    "acierto": 0.592,
+    "acierto_base": 0.495,
+    "media_base_pb": -6.76,
+    "p": 0.00055
+   },
+   "h1_pasa": true,
+   "h2": {
+    "n": 174,
+    "media_pb": 19.53,
+    "acierto": 0.592,
+    "acierto_base": 0.4632,
+    "media_base_pb": -9.96,
+    "p": 5e-05
+   },
+   "h2_pasa": true,
+   "robusta": true
+  },
+  "LAB-E2 · retraso 1": {
+   "h1": {
+    "n": 169,
+    "media_pb": -6.9,
+    "acierto": 0.5207,
+    "acierto_base": 0.495,
+    "media_base_pb": -6.76,
+    "p": 0.50102
+   },
+   "h1_pasa": false,
+   "h2": {
+    "n": 168,
+    "media_pb": -7.29,
+    "acierto": 0.5179,
+    "acierto_base": 0.495,
+    "media_base_pb": -6.76,
+    "p": 0.52587
+   },
+   "h2_pasa": false,
+   "robusta": false
+  }
+ },
+ "mente": [
+  {
+   "idea": "Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 53,
+    "acierto": 67.9,
+    "pb": 47.4,
+    "p": 0.0019
+   },
+   "verificacion_0": {
+    "n": 20,
+    "acierto": 65.0,
+    "pb": 42.9,
+    "p": 0.0576
+   },
+   "diseno_1": {
+    "n": 51,
+    "acierto": 68.6,
+    "pb": 48.5,
+    "p": 0.0015
+   },
+   "verificacion_1": {
+    "n": 25,
+    "acierto": 72.0,
+    "pb": 61.5,
+    "p": 0.0042
+   }
+  },
+  {
+   "idea": "Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 53,
+    "acierto": 64.2,
+    "pb": 60.1,
+    "p": 0.0078
+   },
+   "verificacion_0": {
+    "n": 20,
+    "acierto": 65.0,
+    "pb": 76.5,
+    "p": 0.0244
+   },
+   "diseno_1": {
+    "n": 51,
+    "acierto": 62.7,
+    "pb": 47.9,
+    "p": 0.024
+   },
+   "verificacion_1": {
+    "n": 25,
+    "acierto": 60.0,
+    "pb": 65.4,
+    "p": 0.0372
+   }
+  },
+  {
+   "idea": "Comprar SPY contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 55,
+    "acierto": 72.7,
+    "pb": 44.2,
+    "p": 0.002
+   },
+   "verificacion_0": {
+    "n": 22,
+    "acierto": 63.6,
+    "pb": 51.8,
+    "p": 0.021
+   },
+   "diseno_1": {
+    "n": 52,
+    "acierto": 75.0,
+    "pb": 49.7,
+    "p": 0.001
+   },
+   "verificacion_1": {
+    "n": 23,
+    "acierto": 60.9,
+    "pb": 28.0,
+    "p": 0.1372
+   }
+  },
+  {
+   "idea": "Comprar IWM contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 49,
+    "acierto": 67.3,
+    "pb": 52.5,
+    "p": 0.0059
+   },
+   "verificacion_0": {
+    "n": 17,
+    "acierto": 82.4,
+    "pb": 77.4,
+    "p": 0.0158
+   },
+   "diseno_1": {
+    "n": 46,
+    "acierto": 73.9,
+    "pb": 70.0,
+    "p": 0.0008
+   },
+   "verificacion_1": {
+    "n": 20,
+    "acierto": 70.0,
+    "pb": 3.4,
+    "p": 0.4069
+   }
+  },
+  {
+   "idea": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 34,
+    "acierto": 55.9,
+    "pb": 97.5,
+    "p": 0.0013
+   },
+   "verificacion_0": {
+    "n": 10,
+    "acierto": 70.0,
+    "pb": 189.9,
+    "p": 0.0273
+   },
+   "diseno_1": {
+    "n": 35,
+    "acierto": 54.3,
+    "pb": 86.8,
+    "p": 0.0027
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 58.3,
+    "pb": 105.5,
+    "p": 0.1472
+   }
+  },
+  {
+   "idea": "Comprar SCCO contra SPY el mismo día del evento (informe de empleo (8:30 NY)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 33,
+    "acierto": 72.7,
+    "pb": 86.6,
+    "p": 0.0021
+   },
+   "verificacion_0": {
+    "n": 26,
+    "acierto": 61.5,
+    "pb": 92.1,
+    "p": 0.0158
+   },
+   "diseno_1": {
+    "n": 33,
+    "acierto": 66.7,
+    "pb": 64.7,
+    "p": 0.0084
+   },
+   "verificacion_1": {
+    "n": 26,
+    "acierto": 61.5,
+    "pb": 93.0,
+    "p": 0.0177
+   }
+  },
+  {
+   "idea": "Comprar SPY contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 55,
+    "acierto": 69.1,
+    "pb": 59.0,
+    "p": 0.0051
+   },
+   "verificacion_0": {
+    "n": 22,
+    "acierto": 68.2,
+    "pb": 65.0,
+    "p": 0.0479
+   },
+   "diseno_1": {
+    "n": 52,
+    "acierto": 67.3,
+    "pb": 55.7,
+    "p": 0.0102
+   },
+   "verificacion_1": {
+    "n": 23,
+    "acierto": 65.2,
+    "pb": 39.1,
+    "p": 0.2016
+   }
+  },
+  {
+   "idea": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 34,
+    "acierto": 64.7,
+    "pb": 49.6,
+    "p": 0.0054
+   },
+   "verificacion_0": {
+    "n": 10,
+    "acierto": 60.0,
+    "pb": 99.3,
+    "p": 0.0308
+   },
+   "diseno_1": {
+    "n": 35,
+    "acierto": 65.7,
+    "pb": 52.5,
+    "p": 0.0058
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 50.0,
+    "pb": 37.1,
+    "p": 0.2337
+   }
+  },
+  {
+   "idea": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 34,
+    "acierto": 55.9,
+    "pb": 64.2,
+    "p": 0.0044
+   },
+   "verificacion_0": {
+    "n": 10,
+    "acierto": 70.0,
+    "pb": 189.4,
+    "p": 0.0045
+   },
+   "diseno_1": {
+    "n": 35,
+    "acierto": 57.1,
+    "pb": 62.0,
+    "p": 0.0057
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 66.7,
+    "pb": 126.8,
+    "p": 0.0331
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 125,
+    "acierto": 57.6,
+    "pb": 30.7,
+    "p": 0.0062
+   },
+   "verificacion_0": {
+    "n": 65,
+    "acierto": 67.7,
+    "pb": 37.7,
+    "p": 0.0082
+   },
+   "diseno_1": {
+    "n": 127,
+    "acierto": 57.5,
+    "pb": 34.3,
+    "p": 0.009
+   },
+   "verificacion_1": {
+    "n": 60,
+    "acierto": 70.0,
+    "pb": 34.1,
+    "p": 0.0318
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 125,
+    "acierto": 55.2,
+    "pb": 56.5,
+    "p": 0.0029
+   },
+   "verificacion_0": {
+    "n": 65,
+    "acierto": 64.6,
+    "pb": 66.7,
+    "p": 0.0037
+   },
+   "diseno_1": {
+    "n": 127,
+    "acierto": 53.5,
+    "pb": 57.2,
+    "p": 0.0054
+   },
+   "verificacion_1": {
+    "n": 60,
+    "acierto": 63.3,
+    "pb": 49.4,
+    "p": 0.0459
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 125,
+    "acierto": 58.4,
+    "pb": 95.3,
+    "p": 0.0064
+   },
+   "verificacion_0": {
+    "n": 65,
+    "acierto": 63.1,
+    "pb": 66.5,
+    "p": 0.0447
+   },
+   "diseno_1": {
+    "n": 127,
+    "acierto": 56.7,
+    "pb": 86.5,
+    "p": 0.0168
+   },
+   "verificacion_1": {
+    "n": 60,
+    "acierto": 61.7,
+    "pb": 76.6,
+    "p": 0.0487
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 3 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 71,
+    "acierto": 71.8,
+    "pb": 92.6,
+    "p": 0.0016
+   },
+   "verificacion_0": {
+    "n": 35,
+    "acierto": 60.0,
+    "pb": 88.2,
+    "p": 0.0254
+   },
+   "diseno_1": {
+    "n": 71,
+    "acierto": 66.2,
+    "pb": 72.4,
+    "p": 0.0132
+   },
+   "verificacion_1": {
+    "n": 35,
+    "acierto": 54.3,
+    "pb": 23.0,
+    "p": 0.1682
+   }
+  },
+  {
+   "idea": "Comprar CVX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "prometedora",
+   "diseno_0": {
+    "n": 113,
+    "acierto": 61.9,
+    "pb": 53.0,
+    "p": 0.0002
+   },
+   "verificacion_0": {
+    "n": 76,
+    "acierto": 61.8,
+    "pb": 54.2,
+    "p": 0.02
+   },
+   "diseno_1": {
+    "n": 117,
+    "acierto": 61.5,
+    "pb": 48.4,
+    "p": 0.0007
+   },
+   "verificacion_1": {
+    "n": 77,
+    "acierto": 61.0,
+    "pb": 42.9,
+    "p": 0.0386
+   }
+  },
+  {
+   "idea": "Seguir el movimiento de 5 sesiones de GOOGL 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 216,
+    "acierto": 53.2,
+    "pb": 31.3,
+    "p": 0.002
+   },
+   "verificacion_0": {
+    "n": 132,
+    "acierto": 42.4,
+    "pb": -51.1,
+    "p": 0.7544
+   },
+   "diseno_1": {
+    "n": 216,
+    "acierto": 48.6,
+    "pb": 2.6,
+    "p": 0.0846
+   },
+   "verificacion_1": {
+    "n": 132,
+    "acierto": 49.2,
+    "pb": 1.3,
+    "p": 0.2367
+   }
+  },
+  {
+   "idea": "Vender XLB el mismo día del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 35,
+    "acierto": 68.6,
+    "pb": 63.7,
+    "p": 0.0105
+   },
+   "verificacion_0": {
+    "n": 12,
+    "acierto": 66.7,
+    "pb": 54.2,
+    "p": 0.332
+   },
+   "diseno_1": {
+    "n": 36,
+    "acierto": 69.4,
+    "pb": 74.0,
+    "p": 0.0059
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 58.3,
+    "pb": -21.0,
+    "p": 0.7294
+   }
+  },
+  {
+   "idea": "Seguir el movimiento de 5 sesiones de MSFT 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 20,
+    "acierto": 75.0,
+    "pb": 97.4,
+    "p": 0.0092
+   },
+   "verificacion_0": {
+    "n": 6,
+    "acierto": 66.7,
+    "pb": -48.6,
+    "p": 0.6598
+   },
+   "diseno_1": {
+    "n": 18,
+    "acierto": 61.1,
+    "pb": 11.8,
+    "p": 0.3648
+   },
+   "verificacion_1": {
+    "n": 6,
+    "acierto": 83.3,
+    "pb": 56.6,
+    "p": 0.2419
+   }
+  },
+  {
+   "idea": "Seguir el movimiento de 5 sesiones de MSFT 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 24,
+    "acierto": 75.0,
+    "pb": 117.4,
+    "p": 0.0016
+   },
+   "verificacion_0": {
+    "n": 12,
+    "acierto": 33.3,
+    "pb": -129.2,
+    "p": 0.9462
+   },
+   "diseno_1": {
+    "n": 24,
+    "acierto": 62.5,
+    "pb": 35.1,
+    "p": 0.1466
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 50.0,
+    "pb": -51.6,
+    "p": 0.7091
+   }
+  },
+  {
+   "idea": "Vender XLB 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 19,
+    "acierto": 63.2,
+    "pb": 111.3,
+    "p": 0.0117
+   },
+   "verificacion_0": {
+    "n": 12,
+    "acierto": 41.7,
+    "pb": 7.6,
+    "p": 0.5928
+   },
+   "diseno_1": {
+    "n": 18,
+    "acierto": 61.1,
+    "pb": 110.1,
+    "p": 0.0138
+   },
+   "verificacion_1": {
+    "n": 13,
+    "acierto": 46.2,
+    "pb": 14.1,
+    "p": 0.5563
+   }
+  },
+  {
+   "idea": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 34,
+    "acierto": 55.9,
+    "pb": 34.3,
+    "p": 0.0046
+   },
+   "verificacion_0": {
+    "n": 10,
+    "acierto": 60.0,
+    "pb": 33.7,
+    "p": 0.1502
+   },
+   "diseno_1": {
+    "n": 35,
+    "acierto": 54.3,
+    "pb": 28.8,
+    "p": 0.0138
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 50.0,
+    "pb": 6.6,
+    "p": 0.4142
+   }
+  },
+  {
+   "idea": "Comprar IWM contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 49,
+    "acierto": 69.4,
+    "pb": 85.8,
+    "p": 0.0027
+   },
+   "verificacion_0": {
+    "n": 17,
+    "acierto": 76.5,
+    "pb": 81.4,
+    "p": 0.0566
+   },
+   "diseno_1": {
+    "n": 46,
+    "acierto": 76.1,
+    "pb": 94.1,
+    "p": 0.0011
+   },
+   "verificacion_1": {
+    "n": 20,
+    "acierto": 70.0,
+    "pb": 5.5,
+    "p": 0.4312
+   }
+  },
+  {
+   "idea": "Vender XLB 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 19,
+    "acierto": 68.4,
+    "pb": 42.3,
+    "p": 0.0088
+   },
+   "verificacion_0": {
+    "n": 12,
+    "acierto": 25.0,
+    "pb": -25.8,
+    "p": 0.8463
+   },
+   "diseno_1": {
+    "n": 18,
+    "acierto": 66.7,
+    "pb": 39.3,
+    "p": 0.0208
+   },
+   "verificacion_1": {
+    "n": 13,
+    "acierto": 23.1,
+    "pb": -24.7,
+    "p": 0.8186
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) antes del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 33,
+    "acierto": 63.6,
+    "pb": 116.4,
+    "p": 0.0084
+   },
+   "verificacion_0": {
+    "n": 13,
+    "acierto": 53.8,
+    "pb": -61.1,
+    "p": 0.4282
+   },
+   "diseno_1": {
+    "n": 34,
+    "acierto": 67.6,
+    "pb": 145.8,
+    "p": 0.0009
+   },
+   "verificacion_1": {
+    "n": 11,
+    "acierto": 72.7,
+    "pb": 34.2,
+    "p": 0.204
+   }
+  },
+  {
+   "idea": "Comprar AAPL contra TLT 1 sesión(es) después del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 47,
+    "acierto": 66.0,
+    "pb": 78.6,
+    "p": 0.0021
+   },
+   "verificacion_0": {
+    "n": 22,
+    "acierto": 40.9,
+    "pb": -53.5,
+    "p": 0.9066
+   },
+   "diseno_1": {
+    "n": 49,
+    "acierto": 67.3,
+    "pb": 81.3,
+    "p": 0.0017
+   },
+   "verificacion_1": {
+    "n": 23,
+    "acierto": 39.1,
+    "pb": -44.1,
+    "p": 0.8584
+   }
+  },
+  {
+   "idea": "Comprar AAPL contra TLT 1 sesión(es) después del evento (último día hábil del mes), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 25,
+    "acierto": 80.0,
+    "pb": 125.4,
+    "p": 0.0001
+   },
+   "verificacion_0": {
+    "n": 16,
+    "acierto": 43.8,
+    "pb": -19.2,
+    "p": 0.7454
+   },
+   "diseno_1": {
+    "n": 24,
+    "acierto": 70.8,
+    "pb": 105.7,
+    "p": 0.001
+   },
+   "verificacion_1": {
+    "n": 14,
+    "acierto": 42.9,
+    "pb": -40.6,
+    "p": 0.8426
+   }
+  },
+  {
+   "idea": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 22,
+    "acierto": 68.2,
+    "pb": 92.3,
+    "p": 0.0056
+   },
+   "verificacion_0": {
+    "n": 11,
+    "acierto": 45.5,
+    "pb": 10.1,
+    "p": 0.2979
+   },
+   "diseno_1": {
+    "n": 21,
+    "acierto": 71.4,
+    "pb": 98.8,
+    "p": 0.0055
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 41.7,
+    "pb": 0.9,
+    "p": 0.3731
+   }
+  },
+  {
+   "idea": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 22,
+    "acierto": 63.6,
+    "pb": 104.2,
+    "p": 0.008
+   },
+   "verificacion_0": {
+    "n": 11,
+    "acierto": 54.5,
+    "pb": 63.3,
+    "p": 0.1098
+   },
+   "diseno_1": {
+    "n": 21,
+    "acierto": 61.9,
+    "pb": 100.4,
+    "p": 0.0112
+   },
+   "verificacion_1": {
+    "n": 12,
+    "acierto": 50.0,
+    "pb": 37.3,
+    "p": 0.1903
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 35,
+    "acierto": 68.6,
+    "pb": 114.9,
+    "p": 0.0083
+   },
+   "verificacion_0": {
+    "n": 15,
+    "acierto": 66.7,
+    "pb": 24.8,
+    "p": 0.1576
+   },
+   "diseno_1": {
+    "n": 33,
+    "acierto": 69.7,
+    "pb": 85.3,
+    "p": 0.03
+   },
+   "verificacion_1": {
+    "n": 13,
+    "acierto": 53.8,
+    "pb": -46.2,
+    "p": 0.4085
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) antes del evento (último día hábil del mes), y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 71,
+    "acierto": 63.4,
+    "pb": 112.5,
+    "p": 0.0035
+   },
+   "verificacion_0": {
+    "n": 35,
+    "acierto": 57.1,
+    "pb": 47.6,
+    "p": 0.0882
+   },
+   "diseno_1": {
+    "n": 71,
+    "acierto": 63.4,
+    "pb": 125.6,
+    "p": 0.002
+   },
+   "verificacion_1": {
+    "n": 35,
+    "acierto": 62.9,
+    "pb": 44.8,
+    "p": 0.1072
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 71,
+    "acierto": 73.2,
+    "pb": 114.2,
+    "p": 0.0031
+   },
+   "verificacion_0": {
+    "n": 35,
+    "acierto": 57.1,
+    "pb": 4.2,
+    "p": 0.2255
+   },
+   "diseno_1": {
+    "n": 71,
+    "acierto": 70.4,
+    "pb": 103.6,
+    "p": 0.0106
+   },
+   "verificacion_1": {
+    "n": 35,
+    "acierto": 57.1,
+    "pb": 35.6,
+    "p": 0.1327
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 34,
+    "acierto": 70.6,
+    "pb": 124.1,
+    "p": 0.0053
+   },
+   "verificacion_0": {
+    "n": 13,
+    "acierto": 61.5,
+    "pb": 59.8,
+    "p": 0.1092
+   },
+   "diseno_1": {
+    "n": 35,
+    "acierto": 60.0,
+    "pb": 59.3,
+    "p": 0.0785
+   },
+   "verificacion_1": {
+    "n": 15,
+    "acierto": 60.0,
+    "pb": 18.0,
+    "p": 0.1998
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 35,
+    "acierto": 62.9,
+    "pb": 68.7,
+    "p": 0.0101
+   },
+   "verificacion_0": {
+    "n": 15,
+    "acierto": 40.0,
+    "pb": -57.0,
+    "p": 0.6001
+   },
+   "diseno_1": {
+    "n": 33,
+    "acierto": 63.6,
+    "pb": 55.0,
+    "p": 0.0347
+   },
+   "verificacion_1": {
+    "n": 13,
+    "acierto": 53.8,
+    "pb": -30.9,
+    "p": 0.4627
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 45,
+    "acierto": 77.8,
+    "pb": 139.2,
+    "p": 0.0081
+   },
+   "verificacion_0": {
+    "n": 25,
+    "acierto": 44.0,
+    "pb": -49.1,
+    "p": 0.3946
+   },
+   "diseno_1": {
+    "n": 44,
+    "acierto": 72.7,
+    "pb": 132.8,
+    "p": 0.0146
+   },
+   "verificacion_1": {
+    "n": 25,
+    "acierto": 48.0,
+    "pb": 27.5,
+    "p": 0.151
+   }
+  },
+  {
+   "idea": "Vender XLY el mismo día del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 23,
+    "acierto": 56.5,
+    "pb": 112.6,
+    "p": 0.0046
+   },
+   "verificacion_0": {
+    "n": 19,
+    "acierto": 47.4,
+    "pb": -11.8,
+    "p": 0.4901
+   },
+   "diseno_1": {
+    "n": 21,
+    "acierto": 57.1,
+    "pb": 121.6,
+    "p": 0.0045
+   },
+   "verificacion_1": {
+    "n": 19,
+    "acierto": 47.4,
+    "pb": -11.8,
+    "p": 0.4873
+   }
+  },
+  {
+   "idea": "Comprar XBI contra TLT 1 sesión(es) después del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 37,
+    "acierto": 78.4,
+    "pb": 96.0,
+    "p": 0.0009
+   },
+   "verificacion_0": {
+    "n": 18,
+    "acierto": 50.0,
+    "pb": -1.6,
+    "p": 0.3808
+   },
+   "diseno_1": {
+    "n": 38,
+    "acierto": 73.7,
+    "pb": 90.9,
+    "p": 0.001
+   },
+   "verificacion_1": {
+    "n": 16,
+    "acierto": 50.0,
+    "pb": -9.4,
+    "p": 0.5253
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 121,
+    "acierto": 60.3,
+    "pb": 100.5,
+    "p": 0.0016
+   },
+   "verificacion_0": {
+    "n": 80,
+    "acierto": 55.0,
+    "pb": -3.8,
+    "p": 0.6734
+   },
+   "diseno_1": {
+    "n": 121,
+    "acierto": 61.2,
+    "pb": 103.2,
+    "p": 0.0009
+   },
+   "verificacion_1": {
+    "n": 79,
+    "acierto": 53.2,
+    "pb": -13.7,
+    "p": 0.7243
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 121,
+    "acierto": 60.3,
+    "pb": 74.9,
+    "p": 0.003
+   },
+   "verificacion_0": {
+    "n": 80,
+    "acierto": 57.5,
+    "pb": -2.0,
+    "p": 0.6104
+   },
+   "diseno_1": {
+    "n": 121,
+    "acierto": 60.3,
+    "pb": 75.2,
+    "p": 0.0025
+   },
+   "verificacion_1": {
+    "n": 79,
+    "acierto": 54.4,
+    "pb": -15.3,
+    "p": 0.7158
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 125,
+    "acierto": 60.0,
+    "pb": 85.8,
+    "p": 0.0008
+   },
+   "verificacion_0": {
+    "n": 65,
+    "acierto": 55.4,
+    "pb": 32.0,
+    "p": 0.1124
+   },
+   "diseno_1": {
+    "n": 127,
+    "acierto": 58.3,
+    "pb": 82.0,
+    "p": 0.002
+   },
+   "verificacion_1": {
+    "n": 60,
+    "acierto": 55.0,
+    "pb": 27.4,
+    "p": 0.1932
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 71,
+    "acierto": 70.4,
+    "pb": 132.4,
+    "p": 0.001
+   },
+   "verificacion_0": {
+    "n": 35,
+    "acierto": 57.1,
+    "pb": 28.6,
+    "p": 0.1341
+   },
+   "diseno_1": {
+    "n": 71,
+    "acierto": 62.0,
+    "pb": 87.9,
+    "p": 0.0245
+   },
+   "verificacion_1": {
+    "n": 35,
+    "acierto": 57.1,
+    "pb": 30.7,
+    "p": 0.1508
+   }
+  },
+  {
+   "idea": "Vender XLY 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 21,
+    "acierto": 61.9,
+    "pb": 150.3,
+    "p": 0.0012
+   },
+   "verificacion_0": {
+    "n": 20,
+    "acierto": 45.0,
+    "pb": 17.4,
+    "p": 0.3223
+   },
+   "diseno_1": {
+    "n": 23,
+    "acierto": 56.5,
+    "pb": 134.6,
+    "p": 0.0014
+   },
+   "verificacion_1": {
+    "n": 19,
+    "acierto": 47.4,
+    "pb": 20.9,
+    "p": 0.3036
+   }
+  },
+  {
+   "idea": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 71,
+    "acierto": 63.4,
+    "pb": 55.4,
+    "p": 0.0082
+   },
+   "verificacion_0": {
+    "n": 35,
+    "acierto": 54.3,
+    "pb": 35.5,
+    "p": 0.1172
+   },
+   "diseno_1": {
+    "n": 71,
+    "acierto": 57.7,
+    "pb": 30.6,
+    "p": 0.1031
+   },
+   "verificacion_1": {
+    "n": 35,
+    "acierto": 42.9,
+    "pb": -0.8,
+    "p": 0.3586
+   }
+  },
+  {
+   "idea": "Vender XLY 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 21,
+    "acierto": 66.7,
+    "pb": 142.0,
+    "p": 0.0005
+   },
+   "verificacion_0": {
+    "n": 20,
+    "acierto": 45.0,
+    "pb": 21.7,
+    "p": 0.2781
+   },
+   "diseno_1": {
+    "n": 23,
+    "acierto": 65.2,
+    "pb": 130.6,
+    "p": 0.0008
+   },
+   "verificacion_1": {
+    "n": 19,
+    "acierto": 47.4,
+    "pb": 23.7,
+    "p": 0.2671
+   }
+  },
+  {
+   "idea": "Vender IBM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 25,
+    "acierto": 48.0,
+    "pb": 92.1,
+    "p": 0.0114
+   },
+   "verificacion_0": {
+    "n": 14,
+    "acierto": 57.1,
+    "pb": -13.0,
+    "p": 0.5003
+   },
+   "diseno_1": {
+    "n": 28,
+    "acierto": 46.4,
+    "pb": 83.8,
+    "p": 0.0133
+   },
+   "verificacion_1": {
+    "n": 13,
+    "acierto": 53.8,
+    "pb": -43.0,
+    "p": 0.6388
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 130,
+    "acierto": 56.9,
+    "pb": 51.5,
+    "p": 0.0049
+   },
+   "verificacion_0": {
+    "n": 65,
+    "acierto": 53.8,
+    "pb": -30.2,
+    "p": 0.6801
+   },
+   "diseno_1": {
+    "n": 125,
+    "acierto": 56.8,
+    "pb": 46.2,
+    "p": 0.0216
+   },
+   "verificacion_1": {
+    "n": 65,
+    "acierto": 55.4,
+    "pb": -14.5,
+    "p": 0.5789
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 127,
+    "acierto": 63.0,
+    "pb": 90.0,
+    "p": 0.0093
+   },
+   "verificacion_0": {
+    "n": 62,
+    "acierto": 43.5,
+    "pb": 13.3,
+    "p": 0.3107
+   },
+   "diseno_1": {
+    "n": 127,
+    "acierto": 63.0,
+    "pb": 102.7,
+    "p": 0.0042
+   },
+   "verificacion_1": {
+    "n": 65,
+    "acierto": 44.6,
+    "pb": 26.2,
+    "p": 0.2589
+   }
+  },
+  {
+   "idea": "Vender IBM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 25,
+    "acierto": 64.0,
+    "pb": 129.1,
+    "p": 0.0056
+   },
+   "verificacion_0": {
+    "n": 14,
+    "acierto": 50.0,
+    "pb": -9.7,
+    "p": 0.4058
+   },
+   "diseno_1": {
+    "n": 28,
+    "acierto": 60.7,
+    "pb": 116.5,
+    "p": 0.0057
+   },
+   "verificacion_1": {
+    "n": 13,
+    "acierto": 46.2,
+    "pb": -43.1,
+    "p": 0.5296
+   }
+  },
+  {
+   "idea": "Vender XLE 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 28,
+    "acierto": 60.7,
+    "pb": 120.3,
+    "p": 0.0016
+   },
+   "verificacion_0": {
+    "n": 12,
+    "acierto": 41.7,
+    "pb": 77.5,
+    "p": 0.1087
+   },
+   "diseno_1": {
+    "n": 27,
+    "acierto": 55.6,
+    "pb": 120.0,
+    "p": 0.002
+   },
+   "verificacion_1": {
+    "n": 14,
+    "acierto": 42.9,
+    "pb": 113.3,
+    "p": 0.0391
+   }
+  },
+  {
+   "idea": "Vender MSFT 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 42,
+    "acierto": 57.1,
+    "pb": 55.1,
+    "p": 0.0049
+   },
+   "verificacion_0": {
+    "n": 15,
+    "acierto": 26.7,
+    "pb": -94.2,
+    "p": 0.9215
+   },
+   "diseno_1": {
+    "n": 41,
+    "acierto": 56.1,
+    "pb": 48.3,
+    "p": 0.0059
+   },
+   "verificacion_1": {
+    "n": 13,
+    "acierto": 23.1,
+    "pb": -86.9,
+    "p": 0.8726
+   }
+  },
+  {
+   "idea": "Vender MSFT 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 24,
+    "acierto": 62.5,
+    "pb": 123.9,
+    "p": 0.0016
+   },
+   "verificacion_0": {
+    "n": 18,
+    "acierto": 33.3,
+    "pb": -58.2,
+    "p": 0.7302
+   },
+   "diseno_1": {
+    "n": 20,
+    "acierto": 60.0,
+    "pb": 111.6,
+    "p": 0.0048
+   },
+   "verificacion_1": {
+    "n": 18,
+    "acierto": 33.3,
+    "pb": -58.2,
+    "p": 0.7348
+   }
+  },
+  {
+   "idea": "Comprar SBUX contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
+   "nivel": "pasó el diseño",
+   "diseno_0": {
+    "n": 123,
+    "acierto": 65.0,
+    "pb": 114.2,
+    "p": 0.0074
+   },
+   "verificacion_0": {
+    "n": 77,
+    "acierto": 50.6,
+    "pb": 37.7,
+    "p": 0.4346
+   },
+   "diseno_1": {
+    "n": 124,
+    "acierto": 65.3,
+    "pb": 116.3,
+    "p": 0.0071
+   },
+   "verificacion_1": {
+    "n": 74,
+    "acierto": 50.0,
+    "pb": 30.7,
+    "p": 0.4296
+   }
+  },
+  {
+   "idea": "Vender XLY 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pista",
+   "diseno_0": {
+    "n": 37,
+    "acierto": 51.4,
+    "pb": 41.7,
+    "p": 0.0039
+   },
+   "verificacion_0": {
+    "n": 12,
+    "acierto": 33.3,
+    "pb": -73.0,
+    "p": 0.8868
+   },
+   "diseno_1": {
+    "n": 36,
+    "acierto": 50.0,
+    "pb": 36.5,
+    "p": 0.0042
+   },
+   "verificacion_1": {
+    "n": 14,
+    "acierto": 35.7,
+    "pb": -87.1,
+    "p": 0.9354
+   }
+  },
+  {
+   "idea": "Vender XLY 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "nivel": "pista",
+   "diseno_0": {
+    "n": 37,
+    "acierto": 45.9,
+    "pb": 45.3,
+    "p": 0.0044
+   },
+   "verificacion_0": {
+    "n": 12,
+    "acierto": 25.0,
+    "pb": -86.6,
+    "p": 0.8717
+   },
+   "diseno_1": {
+    "n": 36,
+    "acierto": 44.4,
+    "pb": 36.4,
+    "p": 0.0114
+   },
+   "verificacion_1": {
+    "n": 14,
+    "acierto": 28.6,
+    "pb": -89.7,
+    "p": 0.8923
+   }
+  },
+  {
+   "idea": "Comprar VNQ 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "nivel": "pista",
+   "diseno_0": {
+    "n": 48,
+    "acierto": 66.7,
+    "pb": 51.7,
+    "p": 0.004
+   },
+   "verificacion_0": {
+    "n": 17,
+    "acierto": 52.9,
+    "pb": 5.9,
+    "p": 0.3166
+   },
+   "diseno_1": {
+    "n": 50,
+    "acierto": 64.0,
+    "pb": 43.5,
+    "p": 0.0144
+   },
+   "verificacion_1": {
+    "n": 18,
+    "acierto": 55.6,
+    "pb": 25.8,
+    "p": 0.1872
+   }
+  }
+ ]
+}

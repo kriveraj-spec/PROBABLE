@@ -90,8 +90,10 @@ def validar(t: pd.DataFrame, fin_calibracion: str, inicio_prueba: str, fin_prueb
     }
 
 
-def calificar(p: dict, cierre_final: float) -> dict:
-    r = cierre_final / p["cierre"] - 1
+def calificar(p: dict, cierre_final: float, cierre_inicial: float | None = None) -> dict:
+    """`cierre_inicial`: el cierre de partida leído hoy de la misma serie que el final. Hace falta porque la serie se
+    reajusta: tras un dividendo o una división, el guardado en el pronóstico ya no es comparable."""
+    r = cierre_final / (cierre_inicial or p["cierre"]) - 1
     return {"r": r, "dentro": p["p05"] <= r <= p["p95"], "subio": r > 0, "cayo": r < CAIDA,
             "brier_caida": (p["p_caida"] - float(r < CAIDA)) ** 2,
             "brier_sube": (p["p_sube"] - float(r > 0)) ** 2}

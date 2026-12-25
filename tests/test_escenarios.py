@@ -54,3 +54,16 @@ def test_regimen_usa_el_vix_de_los_indices_no_la_vol_de_tlt():
     cierres = pd.DataFrame({"SPY": [100.0, 101.0], "TLT": [100.0, 99.0]}, index=pd.to_datetime(["2026-12-14", "2026-12-15"]))
     texto = "\n".join(escenarios.resumen(escenarios.calificar(filas, cierres)))
     assert "VIX ≥ 20" in texto and "VIX < 20" not in texto
+
+
+def test_el_dividendo_no_se_califica_como_caida():
+    """El cierre guardado (100) no lleva el dividendo de 1 que la serie descuenta después: el rendimiento real es 0."""
+    from herramientas import pronostico_diario as pdx
+    idx = pd.to_datetime(["2026-12-14", "2026-12-15"])
+    cierres = pd.DataFrame({"TLT": [99.0, 99.0]}, index=idx)
+    e = {"fecha": "2026-12-14", "activo": "TLT", "h": 1, "cierre": 100.0, "creado_en": "2026-12-14T22:00:00+00:00",
+         "q": [0.0] * len(escenarios.Q), "p_sube": 0.5}
+    assert escenarios.calificar([e], cierres)[0]["real"] == 0
+    p = {"fecha": "2026-12-14", "activo": "TLT", "h": 1, "cierre": 100.0, "p05": -0.005, "p95": 0.005, "p_caida": 0.1, "p_sube": 0.5}
+    pdx.actualizar([p], cierres, pd.Series(dtype=float), {})
+    assert p["resultado"]["r"] == 0 and p["resultado"]["dentro"]
