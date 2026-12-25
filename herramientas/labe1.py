@@ -29,6 +29,7 @@ TRAMO = (date(1994, 1, 1), date(2016, 1, 1))
 MITADES = ((date(1994, 1, 1), date(2004, 1, 1)), (date(2004, 1, 1), date(2016, 1, 1)))
 INICIO, CORTE = pd.Timestamp("1993-01-01"), pd.Timestamp("2015-12-31")
 SORTEOS = 20000
+RETRASO = 0  # como se corrió: el filtro usa el mismo cierre al que se entra. `labaud1` lo repite con 1, como en vivo
 N_MIN, MARGEN, P_H1, P_H2 = 40, 0.03, 0.01, 0.05
 FRENCH = ("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
           "F-F_Research_Data_Factors_daily_CSV.zip")
@@ -105,7 +106,7 @@ def jobs(m: ex.Mercado) -> list[date]:
 def serie(m: ex.Mercado, anclas: list[date], filtro: str = "tend_arriba", dias: int = 1,
           tramo: tuple[date, date] = TRAMO) -> pd.Series:
     e = ex.Espec("empleo", ACC, 0, dias, "vs_TLT", filtro)
-    return ex._tramo(ex.ganancias(m, e, anclas=anclas), tramo, m, e)
+    return ex._tramo(ex.ganancias(m, e, anclas=anclas, retraso=RETRASO), tramo, m, e)
 
 
 def contraste(ev: pd.Series, base: pd.Series, rng: np.random.Generator) -> dict:

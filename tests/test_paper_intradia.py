@@ -84,10 +84,10 @@ def test_corta_se_cierra_al_cierre_desde_las_15(tmp_path, monkeypatch):
     monkeypatch.setattr(pi, "DIARIO", tmp_path / "d.jsonl")
     monkeypatch.setattr(pi, "RESUMEN", tmp_path / "r.md")
     cli = Falso()
-    hechos = pi.paso(cli, datetime(2026, 12, 10, 14, 5, tzinfo=pi.NY), True,
+    hechos = pi.paso(cli, datetime(2026, 12, 10, 14, 10, tzinfo=pi.NY), True,
                      barras={"SPY": barras([700.0, 696.0])}, prev={"SPY": 699.0})
     assert any("abre rebote_15m" in h for h in hechos)
-    assert not any("cierra al cierre rebote_15m" in h for h in hechos)  # vence 15:05: lo cierra la corrida siguiente
+    assert not any("cierra al cierre rebote_15m" in h for h in hechos)  # vence 15:10: lo cierra la corrida siguiente
     assert "red al cierre rebote_15m SPY" in hechos and "CLS" in cli.ordenes[-1][3]  # red de seguridad
     n = len(cli.ordenes)
     hechos = pi.paso(cli, datetime(2026, 12, 10, 15, 2, tzinfo=pi.NY), True, barras={}, prev={})
@@ -220,3 +220,21 @@ def test_sin_cls_cierre_anticipado(tmp_path, monkeypatch):
     hechos = pi.paso(cli, datetime(2026, 12, 24, 12, 35, tzinfo=pi.NY), True, barras={}, prev={})
     assert "cierra dia_completo SPY" in hechos and not any("CLS" in o[3] for o in cli.ordenes)
     assert pi.abiertas() == {}
+
+
+def test_sin_cls_sale_en_su_corrida_aunque_llegue_unos_segundos_antes(tmp_path, monkeypatch):
+    """18 al 24-dic: la corrida llegaba segundos antes del vencimiento, no vendía, y salía 30 min tarde fuera de la tabla."""
+    monkeypatch.setattr(pi, "DIARIO", tmp_path / "d.jsonl")
+    monkeypatch.setattr(pi, "RESUMEN", tmp_path / "r.md")
+    cli = Falso()
+    pi.paso(cli, datetime(2026, 12, 10, 14, 5, 40, tzinfo=pi.NY), True, barras={"SPY": barras([700.0, 696.0])}, prev={"SPY": 699.0})
+    hechos = pi.paso(cli, datetime(2026, 12, 10, 15, 5, 20, tzinfo=pi.NY), True, barras={}, prev={})
+    assert "cierra rebote_15m SPY" in hechos and not any(pi.tardia(o) for o in pi.leer())
+
+
+def test_un_dia_de_cierre_anticipado_espera_siete_revisiones(tmp_path, monkeypatch):
+    monkeypatch.setattr(pi, "LATIDOS", tmp_path / "l.json")
+    assert pi.esperadas("2026-12-23") == 13 and pi.esperadas("2026-12-24") == 7
+    for h in range(7):
+        pi.latido(datetime(2026, 12, 24, 9, 35, tzinfo=pi.NY) + pi.timedelta(minutes=30 * h))
+    assert pi.aviso_latidos("2026-12-28") is None

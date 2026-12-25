@@ -2,6 +2,21 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · Revisión general de errores
+
+- **Pedido de Rivera:** revisar todos los errores habidos y por haber. Se leyó lo que opera, decide o informa cifras y se comparó con lo que se probó con historia. Cifras: [LAB-AUD1](../investigacion/LAB_AUD1_resultados.md), solo lectura. Repite lo publicado con dos decimales de % en todos los libros salvo los dos que usan el VIX o el pronóstico, así que la corrección es fiable.
+- **Cambian los libros de la cuenta paper (9 al 24-dic).** Se anotaba la compra al cierre en que se decidió, pero la orden se llena a la apertura siguiente, y no se contaban dividendos. SPY pasa de +2,11 a +3,44 %; `impulso_1d` de +7,81 a +8,09; `agente` de +3,98 a +4,73. La ventaja sobre SPY baja: `impulso_1d` de 5,70 a 4,65 puntos, `agente` de 1,87 a 1,29, y `vol_objetivo` deja de ganarle (de +0,93 a −0,10). Al fusionar, el marcador se rehace una vez y guarda lo publicado en `historia_publicada`.
+- **El 17-dic los 13 libros perdieron el día:** Alpaca rechazó una orden de SPY y la corrida murió dos veces sin guardar. Ahora un rechazo se anota y se sigue.
+- **Cambian las ideas de la mente.** Su historia miraba el filtro con el mismo cierre al que entra; en vivo solo se conoce el anterior. Con la regla correcta, 6 de las 14 «prometedoras» siguen bajo los dos umbrales de p. DIA contra TLT el día del empleo mejora (72 %, p 0,004 en 2022–24); SPY e IWM contra TLT ya no pasan ahí.
+- **No cambian:** LAB-E1 (empleo 1994–2015: +19,5 pb, p 0,0006, sigue robusta), LAB-E2 (sigue sin pasar), Fed (LAB-44), subastas (LAB-50 y LAB-SUB1) y rebalanceo (LAB-74), que en vivo coinciden con su laboratorio. Pronósticos: 3 de 224 cambian de acierto por dividendos.
+- **Fed (primera orden el 19-ene):** un rechazo habría tumbado la corrida y podía duplicar compras. Ahora usa órdenes netas, guarda antes y después de cada orden y reintenta en la ventana. Regla fijada antes de operar: la cesta con menos de 4 índices se vende pero no cuenta. Subastas tampoco se corta ya con un rechazo.
+- **Horas:** la revisión llegaba segundos antes del vencimiento y salía 30 minutos tarde (5 de 14 operaciones fuera de la tabla). Hay 5 minutos de holgura.
+- **Medias de 50 y 200 de la base:** entraba la barra a medias de hoy, el mismo fallo del PR 260. No cambió ninguna decisión.
+- **Informes:** PROBABLE real compara también con SPY comprado al mismo precio (el criterio no se tocó), avisa que las subastas están en revisión y muestra aparte los pares mal entrados. La semana dice desde qué cierre mide. El 24-dic ya no cuenta como falla del despertador. Situación daba por vencido el pronóstico tras un feriado largo y habría bloqueado entradas el 28-dic.
+- **Sin arreglar, menor:** las entradas de 15:30 a 16:00 no se ejecutan en cierres de las 13:00. No toca ninguna fecha próxima.
+- **Alcance:** los laboratorios que ya decían «no pasa» no se auditaron línea por línea.
+- **Pendiente:** revisión de Rivera. Conviene fusionar antes del lunes 28 a las 18:15 NY (los libros solo corrigen la última sesión hecha con el código viejo) y sin falta antes del 19-ene. El hilo de la mente decide qué hace con las 8 ideas que ya no pasan.
+
 ## 24 de diciembre de 2026 · Claude · Dos pares del rebalanceo entraron al revés
 
 - **Error:** `paper_rebalanceo` medía el mes desde el cierre del 1-dic y no del 30-nov, porque Alpaca incluye la barra del día final de la consulta. SPY−TLT dio −82 pb y era +163; SPY−IEF dio −105 y era +67. Los dos entraron largos en SPY y cortos en bonos cuando la regla pedía lo contrario. IWM−TLT salió bien (−91). `rebalanceo_vivo`, el laboratorio y `eventos_vivo` filtran por fecha y no tenían el error.

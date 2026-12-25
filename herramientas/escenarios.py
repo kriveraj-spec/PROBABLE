@@ -114,7 +114,8 @@ def calificar(diario: list[dict], cierres: pd.DataFrame) -> list[dict]:
         fin = cierres[e["activo"]].iloc[i]
         if not np.isfinite(fin):
             continue
-        r = float(fin / e["cierre"] - 1)
+        inicio = cierres[e["activo"]].iloc[i - e["h"]]  # misma serie que `fin`: el guardado no lleva los dividendos de después
+        r = float(fin / (inicio if np.isfinite(inicio) else e["cierre"]) - 1)
         e["real"], e["perdida"], e["acierta"] = r, pinball(e["q"], r), bool((e["p_sube"] >= 0.5) == (r > 0))
     return diario
 

@@ -109,3 +109,16 @@ def test_marcador_de_decisiones():
     tabla = si.marcador(d)
     assert "| ESPERAR | 2 | +5.0 | 50 % |" in tabla and "| ENTRAR | 1 | +10.0 | 100 % |" in tabla
     assert "¿Acierta?" in si.redactar(AHORA, [], [], [], tabla)
+
+
+def test_vencido_cuenta_sesiones_y_no_feriados():
+    lunes = datetime(2026, 12, 28, 15, tzinfo=UTC)
+    assert not si.vencido("2026-12-24", lunes)  # la sesión anterior: el 25 fue feriado y luego fin de semana
+    assert not si.vencido("2026-12-22", lunes)
+    assert si.vencido("2026-12-21", lunes) and si.vencido(None, lunes)
+
+
+def test_proxima_diaria_es_a_las_1815_de_nueva_york():
+    from herramientas.situacion import proxima_diaria
+    assert proxima_diaria(datetime(2026, 12, 24, 22, tzinfo=UTC)) == datetime(2026, 12, 24, 23, 15, tzinfo=UTC)
+    assert proxima_diaria(datetime(2026, 12, 26, 1, tzinfo=UTC)) == datetime(2026, 12, 28, 23, 15, tzinfo=UTC)
