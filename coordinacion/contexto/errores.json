@@ -1484,7 +1484,7 @@
     "regimen",
     "sin_replica"
    ],
-   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y obligar cinco sesiones al mes en QQQ pierde en ambos tramos. Recalculado con precios de Alpaca, salvo QQQ. No dar voto.",
+   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y llevar QQQ cinco sesiones al mes, obligado o solo cuando convence, pierde contra SPY en ambos tramos. Recalculado con precios de Alpaca, salvo la versión obligada. No dar voto.",
    "rasgos": [
     "refugios correlacionados",
     "veto conjunto GLD TLT"
@@ -1517,6 +1517,21 @@
     "certeza"
    ],
    "referencia": "L-CAL1"
+  },
+  {
+   "id": "LAB-CX1",
+   "que": "Salir de acciones a letras del Tesoro cuando acciones y bonos caen juntos a 20 sesiones, con y sin oro, en 1962–2015",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "sin_replica"
+   ],
+   "porque": "En 54 años elegir esos días no supera al azar (p 0,18 sin oro y 0,28 con mineras de oro) y salir cuesta 3,4 % y 2,0 % acumulado. Ayudó en 1962–79 y en 2022, y perdió o no sumó desde 1980. En 2008 los bonos subieron y la alarma casi no sonó. Pista vista después de medir, sin probar: quizá solo sirva con inflación en subida.",
+   "rasgos": [
+    "acciones y bonos caen juntos",
+    "salida a efectivo"
+   ],
+   "referencia": "L-CX1"
   }
  ]
 }
