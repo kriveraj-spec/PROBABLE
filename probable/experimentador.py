@@ -308,39 +308,63 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None, retraso: i
     return g[np.isfinite(g.to_numpy())]
 
 
-def _tramo(g: pd.Series, r: tuple[date, date], m: Mercado | None = None, e: Espec | None = None) -> pd.Series:
-    """Eventos del tramo. Con `m` y `e` exige además que la SALIDA caiga dentro del tramo: así ningún precio de
-    2022–24 entra al diseño (ni de 2025+ a la verificación)."""
+def _tramo(g: pd.Series, r: tuple[date, date], m: Mercado | None = None, e: Espec | None = None,
+           entrada_dentro: bool = True) -> pd.Series:
+    """Eventos del tramo. Con `m` y `e` exige además que la ENTRADA y la SALIDA caigan dentro del tramo: así ningún
+    precio de 2022–24 entra al diseño (ni de 2025+ a la verificación), y la verificación no reusa días de 2021."""
     ok = (g.index >= r[0]) & (g.index < r[1])
     if m is not None and e is not None and len(g):
-        i = pd.Index(m.ses).get_indexer(list(g.index)) + e.desfase - 1 + e.dias
-        salida = np.array([m.ses[k] if 0 <= k < len(m.ses) else date.max for k in i])
+        i = pd.Index(m.ses).get_indexer(list(g.index)) + e.desfase - 1
+        entrada = np.array([m.ses[k] if 0 <= k < len(m.ses) else date.min for k in i])
+        salida = np.array([m.ses[k] if 0 <= k < len(m.ses) else date.max for k in i + e.dias])
         ok &= salida < r[1]
+        if entrada_dentro:
+            ok &= entrada >= r[0]
     return g[ok]
 
 
+SORTEOS_TOPE = 20_000_000
+
+
+def p_azar(igual_o_mas, sorteos: int, nivel: float | None = None) -> float:
+    """p de un placebo: `igual_o_mas(k)` sortea k veces y cuenta cuántas igualan o superan lo observado.
+
+    El p más chico posible es 1/(sorteos + 1): con 40.000 no se puede bajar de 2,5e-5, y LORD++ pide menos que eso desde
+    la prueba 42 (hallazgo de Codex, PR 240). Con `nivel` se sigue sorteando, en tandas iguales, hasta tener 20 veces la
+    resolución que ese nivel necesita. Se detiene antes solo cuando ya es imposible pasar: parar no cambia el veredicto."""
+    meta = sorteos if nivel is None else min(max(sorteos, math.ceil(20 / max(nivel, 1e-12))), SORTEOS_TOPE)
+    hechos = cuenta = 0
+    while hechos < meta:
+        k = min(sorteos, meta - hechos)
+        cuenta += int(igual_o_mas(k))
+        hechos += k
+        if nivel is not None and 1 + cuenta > nivel * (meta + 1):
+            break
+    return (1 + cuenta) / (hechos + 1)
+
+
 def placebo(m: Mercado, e: Espec, g: pd.Series, rango: tuple[date, date], rng: np.random.Generator,
-            sorteos: int = SORTEOS_PLACEBO) -> dict:
+            sorteos: int = SORTEOS_PLACEBO, nivel: float | None = None) -> dict:
     """La misma regla en días cualquiera del tramo: acierto de base y p de que la media del evento salga por azar."""
     todos = [d for d in m.ses if rango[0] <= d < rango[1]]
     base = _tramo(ganancias(m, e, anclas=todos), rango, m, e).to_numpy()
     n = len(g)
     if n == 0 or len(base) < 2 * n:
         return {"acierto_base": float("nan"), "p": 1.0}
-    medias = base[rng.integers(0, len(base), (sorteos, n))].mean(1)
-    p = (1 + np.sum(medias >= g.mean())) / (sorteos + 1)
-    return {"acierto_base": float((base > 0).mean()), "p": float(p)}
+    p = p_azar(lambda k: np.sum(base[rng.integers(0, len(base), (k, n))].mean(1) >= g.mean()), sorteos, nivel)
+    return {"acierto_base": float((base > 0).mean()), "p": p}
 
 
 def medir(m: Mercado, e: Espec, rango: tuple[date, date], rng: np.random.Generator,
-          sorteos: int = SORTEOS_PLACEBO) -> dict:
+          sorteos: int = SORTEOS_PLACEBO, nivel: float | None = None) -> dict:
+    """Con `nivel` (el que LORD++ le da a esta prueba) sortea lo suficiente para poder compararse con él. p va sin redondear."""
     g = _tramo(ganancias(m, e), rango, m, e)
     if len(g) == 0:
         return {"n": 0}
-    pl = placebo(m, e, g, rango, rng, sorteos)
+    pl = placebo(m, e, g, rango, rng, sorteos, nivel)
     return {"n": len(g), "media_pb": round(1e4 * float(g.mean()), 2),
             "acierto": round(float((g > 0).mean()), 4), "acierto_base": round(pl["acierto_base"], 4),
-            "p": round(pl["p"], 4), "g": g}
+            "p": pl["p"], "g": g}
 
 
 def pasa_diseno(d: dict) -> tuple[bool, str]:
@@ -561,7 +585,7 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
             lord["pruebas"] += 1
             t = lord["pruebas"]
             a = nivel_lord(t, lord["rechazos"])
-            v = medir(m, e, VERIFICACION, rng, SORTEOS_VERIFICACION)
+            v = medir(m, e, VERIFICACION, rng, SORTEOS_VERIFICACION, nivel=a)
             bien = v.get("n", 0) >= 6 and v["media_pb"] > 0 and v["acierto"] > v["acierto_base"]
             gana = bien and v["p"] <= a
             if gana:
@@ -588,7 +612,7 @@ def por_anio(m: Mercado, e: Espec) -> dict:
     g = ganancias(m, e)
     out = {}
     for y in range(DISENO[0].year, VERIFICACION[1].year):
-        x = _tramo(g, (date(y, 1, 1), date(y + 1, 1, 1)), m, e)
+        x = _tramo(g, (date(y, 1, 1), date(y + 1, 1, 1)), m, e, entrada_dentro=False)  # solo describe el año
         if len(x):
             out[str(y)] = {"n": len(x), "acierto": round(100 * float((x > 0).mean()), 1),
                            "media_pb": round(1e4 * float(x.mean()), 1)}
@@ -680,7 +704,7 @@ def _desc_amplio(evento: str, desfase: int, dias: int) -> str:
 
 
 def amplitud(m: Mercado, entradas: np.ndarray, dias: int, rango: tuple[date, date], rng: np.random.Generator,
-             sorteos: int = SORTEOS_META) -> dict:
+             sorteos: int = SORTEOS_META, nivel: float | None = None) -> dict:
     """Estadístico de amplitud: media entre activos de z = (media en el evento − media en días cualquiera) / error.
     Su p sale de sortear conjuntos de días cualquiera del mismo tamaño, con TODOS los activos a la vez, así la
     correlación entre activos queda dentro del placebo."""
@@ -707,16 +731,22 @@ def amplitud(m: Mercado, entradas: np.ndarray, dias: int, rango: tuple[date, dat
         return np.nanmean(z, -1)
 
     obs = float(estad(np.array([pos[k] for k in entradas])))
-    nul = estad(rng.integers(0, len(base_idx), (sorteos, n)))
-    p_val = (1 + np.sum(np.abs(nul) >= abs(obs))) / (sorteos + 1)
-    p_dir = (1 + np.sum(nul * np.sign(obs) >= abs(obs))) / (sorteos + 1)
+    dos_lados = []
+
+    def sortear(k: int) -> int:
+        nul = estad(rng.integers(0, len(base_idx), (k, n)))
+        dos_lados.append((int(np.sum(np.abs(nul) >= abs(obs))), k))
+        return int(np.sum(nul * np.sign(obs) >= abs(obs)))
+
+    p_dir = p_azar(sortear, sorteos, nivel)
+    p_val = (1 + sum(c for c, _ in dos_lados)) / (sum(k for _, k in dos_lados) + 1)
     with np.errstate(all="ignore"):
         ev_mu = np.nanmean(r[[pos[k] for k in entradas]], 0)
     validos = np.isfinite(ev_mu) & np.isfinite(mu)  # activos sin datos no cuentan ni a favor ni en contra
     if not validos.any():
         return {"n": int(n)}
     a_favor = (ev_mu[validos] > mu[validos]) if obs > 0 else (ev_mu[validos] < mu[validos])
-    return {"n": int(n), "z_medio": round(obs, 3), "p": round(float(p_val), 4), "p_direccion": round(float(p_dir), 4),
+    return {"n": int(n), "z_medio": round(obs, 3), "p": p_val, "p_direccion": p_dir,
             "activos_a_favor": round(float(a_favor.mean()), 3), "activos": int(validos.sum()),
             "sentido": "sube" if obs > 0 else "baja"}
 
@@ -749,7 +779,7 @@ def metaanalisis(m: Mercado, estado: dict, ahora: datetime, semilla: int) -> lis
                     lord["pruebas"] += 1
                     t = lord["pruebas"]
                     a = nivel_lord(t, lord["rechazos"])
-                    v = amplitud(m, ent, h, VERIFICACION, rng, SORTEOS_VERIFICACION // 10)
+                    v = amplitud(m, ent, h, VERIFICACION, rng, SORTEOS_VERIFICACION // 10, nivel=a)
                     gana = v.get("n", 0) >= 6 and v.get("sentido") == d["sentido"] and v["p_direccion"] <= a
                     if gana:
                         lord["rechazos"].append(t)

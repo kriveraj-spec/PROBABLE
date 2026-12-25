@@ -37,6 +37,7 @@ SOMBRA = RAIZ / "salidas" / "sombra_mente.jsonl"
 LIBRO_P = RAIZ / "salidas" / "libro_mente.jsonl"
 ESTADO_P = RAIZ / "salidas" / "libro_mente_estado.json"
 DIARIO = RAIZ / "coordinacion" / "Diario_PROBABLE.md"
+CUADERNO = RAIZ / "coordinacion" / "Lo_que_se.md"
 LAB_ML1 = RAIZ / "calibraciones" / "labml1.json"
 NY = ZoneInfo("America/New_York")
 
@@ -93,6 +94,20 @@ def _anotar_p(filas: list[dict]) -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
+def _estudiar(est: dict, ahora: datetime) -> str:
+    """Lee lo que se sumó al proyecto desde anoche, repasa un tema y reescribe su cuaderno. Leer no cambia ningún peso."""
+    try:
+        from probable import escuela, mente
+        s = mente.conocer(RAIZ, RAIZ)
+        frase = escuela.noche(est, s, ahora.astimezone(NY).date(), RAIZ)
+        CUADERNO.parent.mkdir(parents=True, exist_ok=True)
+        CUADERNO.write_text(escuela.cuaderno(s, RAIZ), encoding="utf-8")
+        return frase
+    except Exception as e:  # noqa: BLE001 - estudiar nunca debe impedir que decida su libro
+        print(f"::warning::no pude estudiar: {type(e).__name__}: {e}")
+        return ""
+
+
 def libro_decidir(ahora: datetime) -> list[dict]:
     """De madrugada, tras anotar la sombra: revisa sus ideas, decide sus órdenes simuladas y escribe su diario."""
     est = _estado_p(ahora)
@@ -108,6 +123,7 @@ def libro_decidir(ahora: datetime) -> list[dict]:
     anotadas = [r for r in regs if r["tipo"] == "anotada" and r["clave"] not in decididas]
     eventos += lm.decidir(est, anotadas, ahora)
     est["aprendi"] = lm.aprendizaje(_libro(), _larga(_estado())["ideas"], regs, ahora.astimezone(NY).date().isoformat())
+    est["estudie"] = _estudiar(est, ahora)
     eventos.append(lm.diario(est, eventos, ahora))
     _anotar_p(eventos)
     lm.guardar(ESTADO_P, est)

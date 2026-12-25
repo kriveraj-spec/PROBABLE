@@ -273,8 +273,9 @@ def diario(est: dict, eventos: list[dict], ahora: datetime) -> dict:
         t.append("Hoy no entro a nada: " + (f"tengo {promovidas} idea(s) promovida(s), pero ninguna da señal en "
                                                   "los próximos días. Esperar también es decidir."
                                                   if promovidas else "todavía no tengo ideas que pasen mis reglas."))
-    if est.get("aprendi"):
-        t.append(est.pop("aprendi"))
+    for k in ("estudie", "aprendi"):
+        if est.get(k):
+            t.append(est.pop(k))
     acierto = f"{100 * est['aciertos'] / est['cerradas']:.0f} %" if est["cerradas"] else "sin órdenes cerradas"
     t.append(f"Voy en US${est['valor']:,.2f} de US${CAPITAL:,.0f} (acierto {acierto}; {len(est['abiertas'])} "
              f"compromiso(s) abiertos; arriesgo {100 * est['tamano_pct']:.0f} % por orden; energía "

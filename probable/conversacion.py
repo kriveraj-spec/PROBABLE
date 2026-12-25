@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from probable import mente
+from probable import escuela, mente
 from probable.memoria_larga import APODOS
 
 NOMBRES = {
@@ -216,7 +216,14 @@ INTENCIONES = (
     ("libro", r"cuanto dinero|cuanta plata|cuanto (tienes|has ganado|has perdido|perdiste)|por que perdiste|vas ganando|vas perdiendo"),
 )
 _FECHA = re.compile(r"cuando (es|son|sale|toca|hay|sera|viene)|que fechas|proxim[ao]s? (fed|subasta|empleo|ipc|inflacion|fecha)")
-_SOBRE = re.compile(r"\b(sub\w+|baj\w+|compr\w+|vend\w+|opinas|piensas|crees|ves|va a|como (va|esta)|entro|sirve)\b")
+_SOBRE = re.compile(r"\b(sabes|sub\w+|baj\w+|compr\w+|vend\w+|opinas|piensas|crees|ves|va a|como (va|esta)|entro|sirve)\b")
+
+
+_CLASE = re.compile(r"que (mas )?sabes (de|del|sobre|acerca)\b|ensename|(cuentame|hablame|dime) (de|del|sobre|lo que sabes)\b|"
+                    r"que (aprendiste|has aprendido|aprendimos|estudiaste|hemos (probado|hecho)) (de|del|sobre|con|en)\b|"
+                    r"(clase|leccion|resumen) (de|del|sobre)\b|repasa")
+_TODO = re.compile(r"todo lo que (sabes|has aprendido|aprendiste|hemos)|que has aprendido\W*$|que temas (sabes|conoces|estudi)|"
+                   r"que sabes\W*$|que hemos (desarrollado|hecho)|que tanto sabes")
 
 
 def intencion(pregunta: str) -> str | None:
@@ -224,6 +231,10 @@ def intencion(pregunta: str) -> str | None:
     q = _norm(pregunta)
     if explicar(pregunta):
         return "explicar"
+    if _CLASE.search(q) and escuela.temas_de(pregunta):
+        return "clase"
+    if _TODO.search(q):
+        return "todo"
     if _FECHA.search(q):
         return "fechas"
     for nombre, patron in INTENCIONES:
@@ -238,6 +249,12 @@ def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime) -> tupl
     """(líneas, evidencia, confianza) o None si ese tipo lo contesta la mente misma."""
     if tipo == "gracias":
         return ["A ti. Sigo trabajando: esta noche elijo y pruebo otra tanda de ideas."], [], "alta"
+    if tipo == "clase":
+        lineas, evidencia = escuela.clase(s, pregunta)
+        return lineas, evidencia, "alta: cuento mis propias pruebas y lo que dejaron"
+    if tipo == "todo":
+        return escuela.programa(s), ["coordinacion/registro_hipotesis.json", "coordinacion/contexto/errores.json",
+                                     "coordinacion/contexto/lecciones.md"], "alta: es el índice de mi memoria"
     if tipo == "explicar":
         return explicar(pregunta), [], "alta: es una definición"
     if tipo == "fechas":

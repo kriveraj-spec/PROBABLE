@@ -1285,6 +1285,96 @@
     "eventos"
    ],
    "referencia": "L-RT1"
+  },
+  {
+   "id": "LAB-28",
+   "que": "deriva tras reportes, solo con reportes futuros",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Se juzga en vivo con reportes desde el 9-dic-2026; todavía no hay casos suficientes para un veredicto.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "coordinacion/Reportes_vivo.md"
+  },
+  {
+   "id": "LAB-42-CODEX-v1",
+   "que": "regla de dirección a dos horas de Codex, congelada",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Compite en la liga en vivo; su veredicto sale de ahí y todavía no hay sesiones suficientes.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB42_Codex_v1.md"
+  },
+  {
+   "id": "LAB-44b",
+   "que": "rango de 2 horas el día de la Fed que aprende de las reuniones anteriores",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "Pasa para el rango, no para la dirección: cubre 85,5 % de las ventanas del anuncio y el rango normal 57,7 % (49 reuniones, p menor que 0,0001).",
+   "rasgos": [
+    "fed",
+    "rango"
+   ],
+   "referencia": "investigacion/LAB44b_resultados.md",
+   "paso_en": "rango"
+  },
+  {
+   "id": "LAB-47",
+   "que": "noticias leídas por Claude con regla congelada noticias-v1",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Solo se puede juzgar hacia adelante; compite en la liga en vivo y todavía no hay sesiones suficientes.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB47.md"
+  },
+  {
+   "id": "LAB-48",
+   "que": "modo a presión: votar siempre sube o baja (forzado-v1)",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Compite en la liga en vivo para medir cuánto cuesta no poder esperar; todavía sin veredicto.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB48.md"
+  },
+  {
+   "id": "LAB-50b",
+   "que": "bonos antes de subastas largas, regla congelada subastas-v1 en vivo",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Sigue en la liga solo como observación: LAB-SUB1 ya mostró que la señal no pasa cuando se exige que la fecha fuera pública.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB50b.md"
+  },
+  {
+   "id": "LAB-T1",
+   "que": "mano caliente: copiar al competidor que viene ganando",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Compite en la liga en vivo; necesita 20 sesiones previas para empezar a copiar.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB_T1.md"
+  },
+  {
+   "id": "LAB-53",
+   "que": "miles de escenarios diarios con su justificación, comparados con lo real",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Se califica solo cada día en la nube; es un registro que crece, no una señal con veredicto.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB53.md"
   }
  ]
 }

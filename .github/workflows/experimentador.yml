@@ -103,6 +103,7 @@ jobs:
           cp salidas/experimentos_preregistro.json "$E/salidas/"
           cp salidas/sombra_mente.jsonl salidas/libro_mente.jsonl salidas/libro_mente_estado.json "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Diario_PROBABLE.md "$E/coordinacion/" 2>/dev/null || true
+          cp coordinacion/Lo_que_se.md "$E/coordinacion/" 2>/dev/null || true
           cp salidas/consejo.jsonl "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Consejo.md "$E/coordinacion/" 2>/dev/null || true
           cd "$E"
@@ -127,6 +128,7 @@ jobs:
           cp salidas/experimentador_estado.json salidas/experimentos_mente.jsonl "$E/salidas/"
           cp salidas/sombra_mente.jsonl salidas/libro_mente.jsonl salidas/libro_mente_estado.json "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Diario_PROBABLE.md "$E/coordinacion/" 2>/dev/null || true
+          cp coordinacion/Lo_que_se.md "$E/coordinacion/" 2>/dev/null || true
           cp salidas/consejo.jsonl "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Consejo.md "$E/coordinacion/" 2>/dev/null || true
           cp coordinacion/Experimentos.md "$E/coordinacion/"

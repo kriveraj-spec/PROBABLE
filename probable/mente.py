@@ -110,7 +110,7 @@ def _lecciones(ruta: Path) -> list[Hecho]:
     except OSError:
         return out
     for x in lineas:
-        m = re.match(r"\|\s*(L\d+)\s*\|\s*(.+?)\s*\|\s*(.*?)\s*\|\s*$", x)
+        m = re.match(r"\|\s*(L(?:\d+|-[A-Z0-9]+))\s*\|\s*(.+?)\s*\|\s*(.*?)\s*\|\s*$", x)
         if m:
             out.append(Hecho(m[1], "leccion", m[2], f"coordinacion/contexto/lecciones.md#{m[1]}", fecha="",
                              resultado=re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", m[3])))
@@ -159,7 +159,9 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
         if not valor:
             s.faltan.append(nombre)
 
-    resultado_de = {e["id"]: e.get("resultado", "") for e in s.errores.get("errores", [])}
+    resultado_de = {p["lab"].split()[0]: "pasa" if p["paso"] else "no_pasa" for p in s.piezas
+                    if p.get("lab") and p.get("paso") is not None}  # pruebas que solo guardó el consejo
+    resultado_de |= {e["id"]: e.get("resultado", "") for e in s.errores.get("errores", [])}
     for h in s.registro:
         fases = h.get("fases", {})
         resumen = "; ".join(f"{f}: p {v.get('p')}" + (f" ({v['nota']})" if v.get("nota") else "")
@@ -285,7 +287,7 @@ def familias(s: Saber) -> dict[str, dict]:
         f = (h.get("familia") or "otra").lower()
         r = resultado.get(h["id"])
         d = out.setdefault(f, {"probadas": 0, "pasaron": 0, "fallaron": 0, "ids": []})
-        if r is None and not h.get("fases"):
+        if (r is None and not h.get("fases")) or r == "pendiente":  # sin veredicto no cuenta como probada
             continue
         d["probadas"] += 1
         d["ids"].append(h["id"])
@@ -623,19 +625,20 @@ def flujos_probados(s: Saber) -> dict[str, str]:
 
 def ya_probado(s: Saber, idea: str, cobertura: float = 0.5) -> str | None:
     """Id del intento fallido que cubre la idea (≥ `cobertura` de sus palabras clave), o None."""
-    q = set(fichas(idea))
-    if not q:
-        return None
+    return next((h.id for h in parecidos(s, idea, cobertura) if h.resultado in RESULTADOS_MALOS), None)
+
+
+def parecidos(s: Saber, idea: str, cobertura: float = 0.5, k: int = 10) -> list[Hecho]:
+    """Lo que de verdad trata de lo mismo: cubre al menos `cobertura` de las palabras de la idea, y las raras pesan más
+    («acciones» sale en todas partes; «footprint», no)."""
+    q = set(fichas(re.sub(IDS, " ", _norm(idea))))
     gdf = Counter(w for h in s.hechos for w in set(fichas(h.texto + " " + h.resultado)))
     n = max(len(s.hechos), 1)
-    peso = {w: math.log((n + 1) / (1 + gdf[w])) for w in q}  # palabras raras pesan más
+    peso = {w: math.log((n + 1) / (1 + gdf[w])) for w in q}
     total = sum(peso.values()) or 1.0
-    for _, h in buscar(s, idea, k=10):
-        if h.resultado in RESULTADOS_MALOS:
-            comun = q & set(fichas(h.texto + " " + h.resultado))
-            if sum(peso[w] for w in comun) >= cobertura * total:
-                return h.id
-    return None
+    ids = _ids(idea)
+    return [h for _, h in buscar(s, idea, k=k) if h.id.upper() in ids
+            or q and sum(peso[w] for w in q & set(fichas(h.texto + " " + h.resultado))) >= cobertura * total]
 
 
 @dataclass
@@ -869,10 +872,16 @@ def fichas(t: str) -> list[str]:
     return [w[:5] for w in re.findall(r"[a-z0-9]+", _norm(t)) if w not in VACIAS and len(w) > 2]
 
 
+IDS = r"\b(?:lab-?\d+[a-z]?|lab-[a-z]+\d+|l-[a-z]+\d+|l\d+)\b"  # LAB-74, LAB-EX4, L-TV1, L52
+
+
+def _ids(t: str) -> set[str]:
+    return {re.sub(r"^LAB-?", "LAB-", m.upper()) for m in re.findall(IDS, _norm(t))}
+
+
 def buscar(s: Saber, pregunta: str, k: int = 6) -> list[tuple[float, Hecho]]:
-    patron = r"\b(?:lab-?\d+[a-z]?|l\d+)\b"
-    ids = {re.sub(r"^LAB-?", "LAB-", m.upper()) for m in re.findall(patron, _norm(pregunta))}
-    q = Counter(fichas(re.sub(patron, " ", _norm(pregunta))))
+    ids = _ids(pregunta)
+    q = Counter(fichas(re.sub(IDS, " ", _norm(pregunta))))
     if not q and not ids:
         return []
     gdf = Counter(w for h in s.hechos for w in set(fichas(h.texto + " " + h.resultado)))
@@ -1201,7 +1210,7 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
     lineas: list[str] = []
     evidencia: list[str] = []
     confianza = "alta"
-    from probable import conversacion
+    from probable import conversacion, escuela
     persona = conversacion.contestar(s, tipo, pregunta, ahora)
     if persona:
         lineas, evidencia, confianza = list(persona[0]), list(persona[1]), persona[2]
@@ -1271,9 +1280,7 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += [f"[{t.tipo}] {t.texto}" for t in pens]
         evidencia += [e for t in pens for e in t.evidencia][:10]
     if tipo == "objetar":
-        hallados = [(sc, h) for sc, h in buscar(s, pregunta, k=8)]
-        q = set(fichas(pregunta))
-        cerca = [h for sc, h in hallados if sc >= 50 or len(q & set(fichas(h.texto + " " + h.resultado))) >= max(1, 0.5 * len(q))]
+        cerca = parecidos(s, pregunta)
         malos = list(dict.fromkeys(h.id for h in cerca if h.resultado in RESULTADOS_MALOS))
         buenos = list(dict.fromkeys(h.id for h in cerca if (h.resultado == "pasa" or h.id in PASARON) and h.id not in superadas(s)))
         fam = familias(s)
@@ -1293,17 +1300,27 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
             lineas.append("No tengo evidencia en contra ni a favor: es terreno nuevo para mí. Antes de correrlo, "
                           "llena coordinacion/Plantilla_hipotesis.md y pásalo por el filtro de propuestas (C7).")
             confianza = "baja"
-        evidencia += malos + buenos
+        record, reglas = escuela.antecedentes(s, pregunta)
+        lineas += record
+        evidencia += malos + buenos + reglas
     if tipo == "buscar" or not lineas:
         hallados = buscar(s, pregunta)
-        if not hallados:
+        leido = escuela.consultar(pregunta, k=2)
+        exactos = [(sc, h) for sc, h in hallados if h.id.upper() in _ids(pregunta)]
+        if not hallados and not leido:
             return {"pregunta": pregunta, "tipo": tipo, "respuesta": "No encuentro nada sobre eso en mi memoria. "
                     "No lo he probado o no quedó escrito; no voy a inventar.", "evidencia": [], "confianza": "ninguna",
                     "limites": LIMITES}
-        q = set(fichas(re.sub(r"\b(?:lab-?\d+[a-z]?|l\d+)\b", " ", _norm(pregunta))))
+        q = set(fichas(re.sub(IDS, " ", _norm(pregunta))))
         fuertes = [(sc, h) for sc, h in hallados if sc >= 50 or not q
                    or len(q & set(fichas(h.texto + " " + h.resultado))) >= max(1, 0.6 * len(q))]
-        if not fuertes:
+        if exactos:  # preguntó por una prueba o una regla por su nombre: solo esa
+            hallados = fuertes = exactos
+        if not fuertes and leido:  # no lo probé, pero está escrito
+            lineas.append("No es algo que haya probado con números, pero lo leí en los documentos del proyecto:")
+            hallados = []
+            confianza = "media: lo leí, no lo medí"
+        elif not fuertes:
             lineas.append("No tengo nada que trate eso directamente. Lo más cercano en mi memoria (coincidencia débil, "
                           "no lo tomes como que ya lo probé):")
             confianza = "baja"
@@ -1311,11 +1328,15 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         buenos = [h for _, h in fuertes if (h.resultado == "pasa" or h.id in PASARON) and h.id not in superadas(s)]
         if buenos:
             lineas.append("Eso toca algo que sí pasó: " + "; ".join(f"{h.id} ({h.texto[:120]})" for h in buenos[:2]))
-        if malos:
+        if malos and not exactos:
             lineas.append("Ya probé algo parecido y no funcionó: " + ", ".join(dict.fromkeys(h.id for h in malos)) + ".")
         lineas += [f"- {h.id} [{h.tema}]: {h.texto[:280]}" + (f" → {h.resultado[:120]}" if h.resultado else "")
                    for _, h in hallados[:4]]
         evidencia += [h.id for _, h in hallados]
+        if leido and fuertes:
+            lineas.append("Y en los documentos dice:")
+        lineas += [f"- {'(antiguo) ' if p.viejo else ''}{escuela._corta(p.texto, 300)}" for _, p in leido]
+        evidencia += [p.doc for _, p in leido]
         if fuertes:
             confianza = "media: búsqueda por palabras en mi memoria, revisa las fuentes"
     return {"pregunta": pregunta, "tipo": tipo, "respuesta": "\n".join(lineas), "evidencia": list(dict.fromkeys(evidencia)),

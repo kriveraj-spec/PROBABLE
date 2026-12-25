@@ -85,7 +85,7 @@ def test_flujo_completo_por_la_herramienta(tmp_path, monkeypatch):
 
     from herramientas import experimentador as he
     for nombre, ruta in (("SOMBRA", "sombra.jsonl"), ("LIBRO_P", "libro.jsonl"), ("ESTADO_P", "estado.json"),
-                         ("DIARIO", "Diario.md"), ("PREREG", "prereg.json"), ("LIBRO", "exp.jsonl"),
+                         ("DIARIO", "Diario.md"), ("CUADERNO", "Lo_que_se.md"), ("PREREG", "prereg.json"), ("LIBRO", "exp.jsonl"),
                          ("ESTADO", "exp_estado.json")):
         monkeypatch.setattr(he, nombre, tmp_path / ruta)
     (tmp_path / "exp.jsonl").write_text(json.dumps(
@@ -94,7 +94,9 @@ def test_flujo_completo_por_la_herramienta(tmp_path, monkeypatch):
     (tmp_path / "sombra.jsonl").write_text(json.dumps(_anotada()), encoding="utf-8")
     ev = he.libro_decidir(AHORA)
     assert [e["tipo"] for e in ev] == ["promocion", "orden", "diario"]
-    assert "Me comprometo" in (tmp_path / "Diario.md").read_text(encoding="utf-8")
+    diario = (tmp_path / "Diario.md").read_text(encoding="utf-8")
+    assert "Me comprometo" in diario and "Estudié todo" in diario
+    assert "## La Fed" in (tmp_path / "Lo_que_se.md").read_text(encoding="utf-8")
     assert he.libro_decidir(AHORA)[-1]["tipo"] == "diario"  # no repite la orden
     with (tmp_path / "sombra.jsonl").open("a", encoding="utf-8") as f:
         f.write("\n" + json.dumps({"tipo": "calificada", "clave": _anotada()["clave"], "id": E.id,
