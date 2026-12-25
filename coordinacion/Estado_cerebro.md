@@ -632,3 +632,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa velas de 30 minutos y diarias de 44 acciones no usadas antes, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR2.md`.
+
+### LAB-ML1: Memoria larga: volver a juzgar en 1994–2015 las ideas de la mente que pasaron el diseño y buscar ahí una idea por fecha con flujo obligado, comprobada en 2016–24
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro, fechas de la Fed, el Tesoro y la BLS, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_ML1.md`.

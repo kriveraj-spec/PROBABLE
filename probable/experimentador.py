@@ -64,7 +64,25 @@ EVENTOS = {
     "empleo": "informe de empleo (8:30 NY)",
     "vispera_feriado": "sesión antes de un feriado bursátil",
     "post_feriado": "sesión después de un feriado bursátil",
+    # Fechas con flujo obligado que la mente proponía sin que nadie las probara (25-dic-2026, LAB-ML1).
+    "cupones": "pago de cupones del Tesoro (15 de feb, may, ago y nov)",
+    "quincena": "aportes quincenales a planes de jubilación (día 15)",
+    "dividendo_spy": "pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)",
+    "opex_trimestral": "vencimiento trimestral de futuros y opciones",
+    "silencio": "inicio del silencio de recompras (10 sesiones antes del fin de trimestre)",
 }
+# Una vez al año: en 2016–21 hay 6 casos y el diseño pide 18, así que solo se prueban con la memoria larga.
+EVENTOS_ANUALES = {
+    "fin_japon": "cierre del año fiscal japonés (último día hábil de marzo)",
+    "fin_anio": "último día hábil del año",
+}
+SOLO_MEMORIA_LARGA = {"russell", *EVENTOS_ANUALES}
+
+
+def nombre_evento(ev: str) -> str:
+    return EVENTOS.get(ev) or EVENTOS_ANUALES[ev]
+
+
 DESFASES = (-5, -3, -2, -1, 0, 1)
 DIAS = (1, 2, 3, 5)
 MODOS = {
@@ -122,6 +140,14 @@ def calendarios(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[date]]:
         "inicio_mes": sorted(mes.min()),
     }
     out["fin_trimestre"] = [d for d in out["fin_mes"] if d.month in (3, 6, 9, 12)]
+    out["dividendo_spy"] = [d for d in out["fin_mes"] if d.month in (1, 4, 7, 10)]
+    out["fin_japon"] = [d for d in out["fin_mes"] if d.month == 3]
+    out["fin_anio"] = [d for d in out["fin_mes"] if d.month == 12]
+    lugar = {d: i for i, d in enumerate(ses)}
+    out["silencio"] = [ses[lugar[d] - 10] for d in out["fin_trimestre"] if lugar[d] >= 10]
+    dias15 = [date(k // 100, k % 100, 15) for k in sorted({d.year * 100 + d.month for d in ses})]
+    out["quincena"] = _en_sesion(dias15, ses, hacia_atras=True)  # la nómina se adelanta si cae en día no hábil
+    out["cupones"] = _en_sesion([d for d in dias15 if d.month in (2, 5, 8, 11)], ses)  # el Tesoro paga el siguiente
     viernes3 = []
     for k in sorted({d.year * 100 + d.month for d in ses}):
         y, m = divmod(k, 100)
@@ -129,6 +155,7 @@ def calendarios(ses: list[date], raiz: Path = RAIZ) -> dict[str, list[date]]:
         v = primero + pd.Timedelta(days=(4 - primero.weekday()) % 7 + 14)
         viernes3.append(v.date() if hasattr(v, "date") else v)
     out["opex"] = _en_sesion(viernes3, ses, hacia_atras=True)
+    out["opex_trimestral"] = [d for d in out["opex"] if d.month in (3, 6, 9, 12)]
     try:
         from probable.calendario import EMPLEO, FOMC, IPC
         out["fomc"] = _en_sesion(sorted(FOMC), ses)
@@ -186,12 +213,14 @@ class Espec:
                "vs_TLT": f"Comprar {a} contra TLT", "revierte5": f"Ir contra el movimiento de 5 sesiones de {a}",
                "sigue5": f"Seguir el movimiento de 5 sesiones de {a}"}[self.modo]
         si = f", solo si {FILTROS[self.filtro]}" if self.filtro != "ninguno" else ""
-        return f"{que} {cuando} ({EVENTOS[self.evento]}){si}, y mantener {self.dias} sesión(es)"
+        return f"{que} {cuando} ({nombre_evento(self.evento)}){si}, y mantener {self.dias} sesión(es)"
 
 
 def gramatica(activos: list[str]) -> list[Espec]:
     out = []
     for ev in EVENTOS:
+        if ev in SOLO_MEMORIA_LARGA:
+            continue
         for a in activos:
             for o in DESFASES:
                 for h in DIAS:
@@ -593,7 +622,7 @@ P_META = 0.01
 def _desc_amplio(evento: str, desfase: int, dias: int) -> str:
     cuando = ("el mismo día" if desfase == 0 else
               f"{abs(desfase)} sesión(es) {'antes' if desfase < 0 else 'después'}")
-    return f"Todos los activos a la vez, {cuando} del evento ({EVENTOS[evento]}), mantener {dias} sesión(es)"
+    return f"Todos los activos a la vez, {cuando} del evento ({nombre_evento(evento)}), mantener {dias} sesión(es)"
 
 
 def amplitud(m: Mercado, entradas: np.ndarray, dias: int, rango: tuple[date, date], rng: np.random.Generator,
@@ -647,6 +676,8 @@ def metaanalisis(m: Mercado, estado: dict, ahora: datetime, semilla: int) -> lis
     pos = pd.Index(m.ses)
     out = []
     for ev, anclas in m.eventos.items():
+        if ev in SOLO_MEMORIA_LARGA:
+            continue
         i = pos.get_indexer(anclas)
         i = i[i >= 0]
         for o in DESFASES:
