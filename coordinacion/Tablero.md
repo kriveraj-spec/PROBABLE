@@ -11,6 +11,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **No cambia:** órdenes, límites, pesos del consejo ni `paper.yml`. Los pedidos ocupan lugar en la tanda, no la agrandan.
 - **Pendiente:** revisión de Rivera. Los pedidos solo llegan a la noche cuando `pedidos_mente.jsonl` está en `main`.
 
+## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
+
+- **Pedido de Rivera:** por qué solo hay una señal, si no deberían ser varias, en varios mercados y activos, también de horas. Se probaron cinco causas distintas entre sí con reglas subidas antes de ver resultados ([protocolo](../investigacion/LAB_MM1.md), [resultados](../investigacion/LAB_MM1_resultados.md)).
+- **Resultado:** ninguna pasa en 2022–24. Países de noche −3,9 pb por evento, volatilidad +6,2, cripto +32,9 por semana sobre su subida media, petróleo y gas +5,6, parejas +6,8; el menor p es 0,21. Volatilidad, inventarios y parejas además pierden en 2016–21.
+- **Lo menos malo:** la tendencia semanal en BTC/ETH/LTC es positiva en los dos tramos, pero su error típico (42 pb) es mayor que la ganancia. No se adopta ni se ajusta con estos años.
+- **Lección:** L-MM1. No toca órdenes ni nada en vivo.
+
 ## 25 de diciembre de 2026 · Claude · La escuela: PROBABLE sabe todo lo que hemos desarrollado
 
 - **Pedido de Rivera:** meterle todos los conocimientos «como si fuera una clase», sin que sea un examen, y que aprenda.
@@ -81,6 +88,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Error:** `paper_rebalanceo` medía el mes desde el cierre del 1-dic y no del 30-nov, porque Alpaca incluye la barra del día final de la consulta. SPY−TLT dio −82 pb y era +163; SPY−IEF dio −105 y era +67. Los dos entraron largos en SPY y cortos en bonos cuando la regla pedía lo contrario. IWM−TLT salió bien (−91). `rebalanceo_vivo`, el laboratorio y `eventos_vivo` filtran por fecha y no tenían el error.
 - **Arreglo (PR para revisión):** `base_mes` filtra por fecha. Los dos pares se cierran en la primera corrida tras fusionar y quedan fuera del marcador, aunque al 24-dic iban ganando US$ 47 simulados. No se abren al revés tarde: sería otra regla. La señal correcta de diciembre se califica igual en `Rebalanceo.md`, sin órdenes.
 - **Marcador:** el SPY de comparación arranca en el cierre del 18-dic (727,39) y la base compró el 21 a las 15:35 (730,97). Eso explica toda la diferencia de US$ 59,81. El criterio no se tocó.
+
+## 23 de diciembre de 2026, noche · Claude · El «naked POC» que mandó Rivera (LAB-R3)
+
+- **Hecho:** el lector de redes está en main y corre cada noche (faltan las claves de Google para YouTube). La idea del POC intacto se probó en 8 activos, minuto a minuto, contra otros precios igual de lejos.
+- **Resultado** ([detalle](../investigacion/LAB_R3_resultados.md)): no pasa. En 2022–24 el precio vuelve al POC intacto el 56,3 % de las veces y a otro precio igual de lejos el 57,1 %. Ir hacia él pierde 9,6 pb con costos.
+- **Límite:** es la sesión regular de fondos y acciones, no el futuro del Nasdaq (NQ), que opera casi todo el día.
 
 ## 23 de diciembre de 2026, noche · Claude · PROBABLE practica predicciones en muchos activos y plazos (LAB-PR1)
 
