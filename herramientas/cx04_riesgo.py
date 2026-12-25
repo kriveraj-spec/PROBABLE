@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -44,7 +45,7 @@ def negociar(antes,objetivo,c=COSTE):
     return cambio/(1+c*objetivo*np.sign(cambio))
 
 
-def cartera(r,w,c=COSTE):
+def cartera(r,w,c=COSTE,*,liquidar=True):
     """Pesos tras costes, forma (..., días). No hace falta aproximar la rotación."""
     r=np.asarray(r,dtype=float)
     w=np.asarray(w,dtype=float)
@@ -57,8 +58,46 @@ def cartera(r,w,c=COSTE):
     antes[...,1:]=deriva[...,:-1]
     giro=np.abs(negociar(antes,w,c))
     pasos=np.log1p(-c*giro)+np.log1p(bruto)
-    pasos[...,-1]+=np.log1p(-c*deriva[...,-1])
+    if liquidar:
+        pasos[...,-1]+=np.log1p(-c*deriva[...,-1])
     return pasos
+
+
+NIVELES=np.arange(5)/4
+
+
+def sombras(r):
+    """Cinco historiales diarios. El último día del archivo no lleva coste especial."""
+    w=np.broadcast_to(NIVELES[:,None],(5,len(r)))
+    neto=cartera(np.asarray(r),w,liquidar=False)
+    return (neto-2*np.maximum(0.,-np.expm1(neto)-.01)).T
+
+
+def grupos(q):
+    return np.where(q.isna(),-1,np.searchsorted([.01,.02],q))
+
+
+def elegir(r,q):
+    """Diario de K. La información que vence hoy no afecta a la elección en curso."""
+    if not r.index.equals(q.index) or r.iloc[1:].isna().any():
+        raise ValueError("Historias incompatibles")
+    utilidad=sombras(r.iloc[1:])
+    memoria=[deque(maxlen=126) for _ in range(3)]
+    contexto=grupos(q)
+    objetivos=dimensionar(q).to_numpy(copy=True)
+    n=np.zeros(len(q),dtype=int)
+    for t,grupo in enumerate(contexto):
+        # La primera fila de r carece de retorno. La fila j de utilidad corresponde a r[j+1].
+        if t>=3 and contexto[t-2]>=0:
+            memoria[contexto[t-2]].append(utilidad[t-3])
+        if grupo<0:
+            continue
+        casos=memoria[grupo]
+        n[t]=len(casos)
+        if n[t]>=20:
+            valor=np.mean(casos,axis=0)-COSTE*np.abs(NIVELES-objetivos[t-1])
+            objetivos[t]=NIVELES[np.argmax(valor)]
+    return pd.DataFrame({"r":r,"q":q,"w":objetivos,"grupo":contexto,"recuerdos":n})
 
 
 def mantener(r,peso):
@@ -173,6 +212,15 @@ def medir(df,peso,k):
     supera=True
     if k==10:
         extra.update(ventanas=int(completa.sum()),pausas=int(sum(w<1)))
+    if k==11:
+        h=cartera(r,dimensionar(df.q).to_numpy())
+        extra["relativo_h"]=float(100*np.expm1(a.sum()-h.sum()))
+        extra["grupos"]={}
+        for g,t in df.groupby("grupo"):
+            espera=t.w.eq(0)
+            extra["grupos"][str(g)]={"dias":len(t),"peso_pct":float(t.w.mean()*100),
+                "esperas":int(espera.sum()),"evito":int((espera&t.r.lt(0)).sum()),
+                "sin_memoria":int(t.recuerdos.lt(20).sum())}
     if k==9:
         h=dimensionar(df.q).to_numpy()
         sin_veto=cartera(r,h)
@@ -199,6 +247,8 @@ def preparar(spy,k):
         raise ValueError("Serie o tramo inválido")
     r=spy.pct_change(fill_method=None)
     q=aprender(r)
+    if k==11:
+        return elegir(r,q)
     w=dimensionar(q)
     if k==9:
         w=w.mask(vetar(r,q),0.)
@@ -238,6 +288,6 @@ def laboratorio(datos,k):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("datos",type=Path)
-    p.add_argument("turno",type=int,choices=[8,9,10])
+    p.add_argument("turno",type=int,choices=[8,9,10,11])
     args=p.parse_args()
     print(json.dumps(laboratorio(args.datos,args.turno),indent=2,allow_nan=False))

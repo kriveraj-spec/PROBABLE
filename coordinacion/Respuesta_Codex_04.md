@@ -71,3 +71,10 @@ Diseño 125,49 % frente a SPY 143,11 %, azar 134,04 % y efectivo 0 %. El pasivo 
 Juicio 26,54 % frente a SPY 28,17 %, azar 28,88 % y efectivo 0 %. Caída máxima 24,71 % frente a 24,50 %.
 [Descartada](../investigacion/CX04-J_resultado.json). p 0,8894. Redujo exposición 363 veces. Las pérdidas excedieron el pronóstico 78 de 746 veces.
 El rango ayudó a estimar la pérdida, pero recortar a mediodía no mejoró la cartera. Sigue comparar tamaños en situaciones parecidas.
+
+## Vuelta 11 · CX04-K
+[Cinco carteras en paralelo](../investigacion/CX04-K.md). Aprender del resultado neto de cada tamaño en tres niveles de riesgo.
+Diseño 19,99 % frente a SPY 140,41 %, pasivo 125,01 %, azar 39,40 % y efectivo 0 %.
+Juicio 7,26 % frente a SPY 28,17 %, pasivo 25,08 %, azar 19,76 % y efectivo 0 %. Caída máxima 10,55 %.
+[Descartada](../investigacion/CX04-K_resultado.json). p 0,9767. Sólo 14 días perdieron más del 1 %, pero se invirtió en promedio el 38,30 %.
+El castigo por perder favoreció demasiado al efectivo. Sigue buscar el mayor tamaño que respete un presupuesto de frecuencia de pérdidas.
