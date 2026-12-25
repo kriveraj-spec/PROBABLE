@@ -95,16 +95,46 @@ def resumen(y):
     return [float(100 * (v[-1] - 1)), float(100 * (1 - v / np.maximum.accumulate(v)).max())]
 
 
-def medir(x, k):
-    w = posiciones(x, k)
+def analogos(x, archivo):
+    """El calendario es conocido. Ninguna consulta incluye su propio resultado."""
+    w=np.ones(len(x)-1,dtype=int)
+    meses=x.index.to_period("M")
+    inicios=np.flatnonzero(~meses.duplicated())
+    diario=[]
+    for i in inicios[2:]:
+        anterior=inicios[meses[inicios].get_loc(meses[i])-1]
+        clave=tuple((x.iloc[i-1]>x.iloc[anterior-1]).tolist())
+        previos=archivo.setdefault(clave,[])
+        if previos and previos[-1][0]>=x.index[i]:
+            raise ValueError("El recuerdo pertenece al presente o al futuro")
+        valores=[a for _,a in previos]
+        acepta=bool(len(valores)>=3 and np.median(valores)>0 and sum(valores)>0)
+        fin=np.flatnonzero(meses==meses[i])[-1]
+        if acepta:
+            w[i:fin]=0
+        # Calificación posterior al último cierre, disponible en el siguiente ciclo.
+        ahorro=float(np.log(x.spy.iloc[i]/x.spy.iloc[fin])+2*np.log1p(-.000118))
+        diario.append({"entrada":str(x.index[i].date()),"previos":len(valores),
+                       "acepta":acepta,"positivo":ahorro>0})
+        previos.append((x.index[fin],ahorro))
+    return w, {"consultas":len(diario),"sin_tres":sum(d["previos"]<3 for d in diario),
+               "vetos":sum(d["acepta"] for d in diario),
+               "favorables":sum(d["acepta"] and d["positivo"] for d in diario)}
+
+
+def medir(x, k, archivo=None):
     extra={}
-    if k==3:
-        _, diario=memoria(alerta(x)[0].to_numpy(),x.spy.to_numpy())
+    if k==4:
+        w,extra=analogos(x,archivo)
+    elif k==3:
+        w, diario=memoria(alerta(x)[0].to_numpy(),x.spy.to_numpy())
         for elegido,nombre in [(True,"aceptados"),(False,"ignorados")]:
             episodios=[d for d in diario if d["aceptar"]==elegido]
             cerrados=[d["ahorro"] for d in episodios if "ahorro" in d]
             extra[nombre]={"n":len(episodios),"cerrados":len(cerrados),
                            "positivos":sum(z>0 for z in cerrados)}
+    else:
+        w=posiciones(x,k)
     r = x.spy.pct_change().to_numpy()[1:]
     base = np.ones_like(w)
     a, b = libro(w, r), libro(base, r)
@@ -131,7 +161,8 @@ def medir(x, k):
 
 
 def vuelta(x, k):
-    a, b = [medir(x.loc[i:j], k) for i, j in [("2016", "2021"), ("2022", "2024")]]
+    archivo={}
+    a, b = [medir(x.loc[i:j], k,archivo) for i, j in [("2016", "2021"), ("2022", "2024")]]
     alfa = 0.05 / (k * (k + 1))
     return {
         "diseno": a,

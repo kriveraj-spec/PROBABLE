@@ -20,3 +20,10 @@ Diseño 126,27 % frente a SPY 163,64 %, azar 142,78 % y efectivo 0 %. Ahorró en
 Juicio 45,43 % frente a SPY 28,17 %, azar 18,69 % y efectivo 0 %. Caída máxima 17,36 % frente a 24,50 %.
 Descartada. Ahorró en 11 de 16 salidas, pero p 0,1144 supera 0,00417 y sin cinco días pierde 6,92 % relativo.
 Recordar rachas recientes no distinguió bien el peligro en diseño. Sigue comparar meses con un contexto similar.
+
+## Vuelta 4 · CX04-D
+[Meses parecidos](../investigacion/CX04-D.md). Consultar qué pasó después del mismo patrón en acciones, oro y deuda.
+Diseño 139,35 % frente a SPY 163,64 %, azar 149,31 % y efectivo 0 %. Ninguna de las tres salidas ahorró dinero.
+Juicio 25,24 % frente a SPY 28,17 %, azar 25,91 % y efectivo 0 %. Ambos cayeron hasta 24,50 %.
+Descartada. Una sola salida en 34 consultas y resultó perjudicial. p 0,5572 frente a 0,0025.
+El contexto dio pocas ocasiones para aprender. Sigue comparar dos activos en lugar de renunciar a toda la exposición.
