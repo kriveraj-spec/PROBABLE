@@ -1,0 +1,69 @@
+"""La medida de la certeza: usa la cuenta real del consejo, no mira el futuro y reconoce promesas honestas y exageradas."""
+
+from datetime import date
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from herramientas import labcal1 as lab
+from probable import certeza as ce
+from probable import consejo as co
+from probable import experimentador as ex
+
+
+def test_es_la_misma_cuenta_del_consejo():
+    for media, error in ((83.2, 37.9), (30.0, 12.0), (5.0, 20.0)):
+        w = co.pesar({"id": "x", "papel": "direccion", "paso": True, "lab": "L", "evidencia": {"media_pb": media, "error_pb": error}})
+        mu, _, prob = ce.creer(media, error)
+        assert w["espero_pb"] == pytest.approx(mu, abs=0.06) and w["prob"] == pytest.approx(prob, abs=0.001)
+
+
+def _inventados(verdad_sd: float, n=6000, semilla=0) -> pd.DataFrame:
+    """Reglas con ventaja verdadera N(0, verdad_sd): si es la previa de 20 pb, la certeza es honesta por construcción."""
+    rng = np.random.default_rng(semilla)
+    v, e = rng.normal(0, verdad_sd, n), np.full(n, 20.0)
+    d = pd.DataFrame({"causa": rng.choice([f"c{i}" for i in range(9)], n), "inicio": rng.choice(list(ce.INICIOS), n),
+                      "media": v + rng.normal(0, e), "error": e, "futuro": v + rng.normal(0, e), "error_futuro": e, "elegida": True})
+    return d.assign(evento=d.causa).loc[d.media / d.error > 1.645]
+
+
+def test_reconoce_promesas_honestas_y_exageradas():
+    honesta, falsa = ce.medir(_inventados(20.0), "una"), ce.medir(_inventados(4.0), "una")
+    assert abs(honesta["dif_acierto"][0]) < 0.04 and honesta["veredicto"] != "exagera"
+    assert falsa["veredicto"] == "exagera" and falsa["dif_pb"][2] < 0
+    p = ce.previa_mejor(_inventados(4.0, 20000))
+    assert p["tau"] <= 5 and p["mejora"]
+
+
+@pytest.fixture(scope="module")
+def mercado():
+    ses = [d.date() for d in pd.bdate_range("1993-06-01", "2016-06-30")]
+    rng = np.random.default_rng(1)
+    m = ex.Mercado(pd.DataFrame({"SPY": 1.0, "TLT": 1.0}, index=ses), {"SPY": 0.0, "TLT": 0.0})
+    meses = pd.Series(ses, index=[f"{d:%Y-%m}" for d in ses]).groupby(level=0).last().tolist()
+    m.eventos = {"fin_mes": meses, "opex": meses[:]}
+    r = rng.normal(0, 0.005, (len(ses), 2))
+    r[pd.Index(ses).get_indexer(meses), 0] += 0.004
+    m.cierres = pd.DataFrame((1 + r).cumprod(0), index=ses, columns=["SPY", "TLT"])
+    return m
+
+
+def test_encuentra_el_efecto_y_lo_que_cree_no_depende_del_futuro(mercado, monkeypatch):
+    monkeypatch.setattr(ex, "DIAS", (1,))
+    d = ce.casos(mercado, ("SPY",), range(1994, 1996))
+    q = d.loc[(d.evento == "fin_mes") & (d.modo == "largo") & (d.desfase == 0) & (d.filtro == "ninguno")]
+    assert len(q) == 2 and q.elegida.all() and (q.futuro > 20).all() and q.media.between(25, 55).all()
+    otro = ex.Mercado(mercado.cierres.copy(), mercado.costos)
+    otro.eventos = mercado.eventos
+    k = [x >= date(2003, 1, 1) for x in otro.ses]
+    otro.cierres.loc[k] = otro.cierres.loc[k].to_numpy()[::-1]
+    a, b = (ce.casos(z, ("SPY",), range(1994, 1995)).set_index(["evento", "modo", "desfase", "filtro"]) for z in (mercado, otro))
+    igual = a.index.intersection(b.index)
+    assert len(igual) and np.allclose(a.loc[igual, ["media", "error"]], b.loc[igual, ["media", "error"]])
+
+
+def test_estudio_e_informe_completos(mercado, monkeypatch):
+    monkeypatch.setattr(ex, "DIAS", (1,))
+    t = lab.informe(ce.estudio(mercado, ("SPY",)))
+    assert "Una idea" in t and "veredicto" in t and "nan" not in t

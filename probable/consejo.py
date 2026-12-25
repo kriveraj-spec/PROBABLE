@@ -253,6 +253,13 @@ def _va_pb(lados: list[tuple[str, int]], diarias: dict, entrada: date, cestas: i
     return round(1e4 * r / cestas, 1)
 
 
+def lados_definitivos(clave: str, registros: list[dict]) -> list[tuple[str, int]] | None:
+    """Las patas que quedaron fijadas con el cierre de entrada, si ya se anotaron. Desde ahí se habla, se sigue y se
+    califica siempre esa misma apuesta: un ajuste posterior de los precios no la da vuelta."""
+    return next(([(a, s) for a, s in r["lados"]] for r in registros
+                 if r.get("tipo") == "revision" and r.get("clave") == clave and r.get("definitivo") and r.get("lados")), None)
+
+
 def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora: datetime,
             cierres: dict[str, time] | None = None) -> list[dict]:
     """La mirada a los plazos: el día de la entrada, antes de operar, y cada sesión mientras la operación sigue abierta.
@@ -268,10 +275,15 @@ def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora:
         if not abierta and not a_tiempo(d["entrada"], d["hora_entra"], ahora, (cierres or {}).get(d["entrada"], time(16, 0))):
             continue
         try:
-            lados = patas(d["regla"], _sentido(diarias, entra, hoy))
+            lados = lados_definitivos(d["clave"], registros) or patas(d["regla"], _sentido(diarias, entra, hoy))
             x = mirar_plazos(lados, diarias, ahora)
             if abierta and d["hora_entra"] == "cierre":
                 x["va_pb"] = _va_pb(lados, diarias, entra, len(d["regla"].get("pares", [1])))
+            x["lados"], x["definitivo"] = [list(p) for p in lados], abierta
+            previa = next((z["lados"] for z in registros if z.get("tipo") == "revision" and z["clave"] == d["clave"]
+                           and z.get("lados") and not z.get("definitivo")), None)
+            if abierta and previa and [list(p) for p in previa] != x["lados"]:
+                x["cambio_de_lado"] = True
         except (KeyError, IndexError, ValueError):
             x = {"lecturas": 0}
         out.append({"tipo": "revision", "momento": "seguimiento" if abierta else "entrada", "clave": d["clave"],
@@ -288,6 +300,8 @@ def frase_plazos(r: dict) -> str:
     t = f"{cuando} miré día, semana y mes: {r['a_favor']} de {r['lecturas']} lecturas a favor y {r['en_contra']} en contra"
     if r["pegadas"]:
         t += f"; {r['pegadas']} pegadas a un máximo o mínimo"
+    if r.get("cambio_de_lado"):
+        t += "; el cierre de entrada dio vuelta al mes, así que el lado no es el que miré antes de entrar"
     if r.get("va_pb") is not None:
         t += f"; va {r['va_pb']:+.0f} pb sin contar costos"
     if r.get("frena"):
@@ -307,7 +321,7 @@ def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float
               costo: Callable[[str], float]) -> dict:
     """Resultado neto (pb) de una decisión con precios reales. `precio(activo, sesión, hora)` devuelve None si falta.
     El filtro usa la sesión anterior a la entrada. El rebalanceo fija su sentido con el cierre de entrada, como en
-    su laboratorio."""
+    su laboratorio; si ese lado ya quedó anotado (`d["lados"]`), se califica ese."""
     base = {"tipo": "calificada", "clave": d["clave"], "pieza": d["pieza"], "accion": d["accion"], "tamano": d["tamano"]}
     g, ent, sal = d["regla"], date.fromisoformat(d["entrada"]), date.fromisoformat(d["salida"])
     if ent not in ses or sal not in ses:
@@ -321,22 +335,22 @@ def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float
         if not c[-1] > sum(c) / 50:
             return {**base, "resultado": "no aplica (el filtro no se cumplía al decidir)"}
     cestas = [{a: 1, b: -1} for a, b in g["pares"]] if "pares" in g else [g["patas"]]
-    netos = []
-    for patas in cestas:
+    netos, anotados = [], d.get("lados")
+    for k, patas in enumerate(cestas):
         r = mes = 0.0
         for a, s in patas.items():
             p0, p1 = precio(a, ent, d["hora_entra"]), precio(a, sal, d["hora_sale"])
             if not p0 or not p1:
                 return {**base, "resultado": "sin datos"}
             r += s * (p1 / p0 - 1)
-            if g.get("sentido") == "contra_mes":
+            if g.get("sentido") == "contra_mes" and not anotados:
                 previo = [x for x in ses[:i] if (x.year, x.month) != (ent.year, ent.month)]
                 pm = precio(a, previo[-1], "cierre") if previo else None
                 if not pm:
                     return {**base, "resultado": "sin datos"}
                 mes += s * (p0 / pm - 1)
         if g.get("sentido") == "contra_mes":
-            r *= -1 if mes > 0 else 1
+            r *= anotados[2 * k][1] if anotados else -1 if mes > 0 else 1
         netos.append(r - sum(abs(s) * costo(a) for a, s in patas.items()))
     # `base_pb`: lo que el índice da en un día cualquiera; la pieza solo se lleva lo que agrega.
     neto = 1e4 * sum(netos) / len(netos) - g.get("base_pb", 0.0)

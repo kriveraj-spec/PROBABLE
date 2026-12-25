@@ -662,3 +662,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa Cuota adjudicada a intermediarios primarios en la adjudicación competitiva del Tesoro, con frecuencia eventos.
 En diseño no la superó: p = 0.986 (umbral 0.05), exceso medio +0.038 %, 1 variante(s). P de diferencia pareada de acierto en diseño por signos mensuales, 62/143 frente a 78/143. Exceso monetario sobre cero. Potencia predeterminada del registro, sin estimar. Juicio de falsación en Respuesta_Codex_02.md, sin habilitar fases posteriores..
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PD1.md`.
+
+### LAB-CAL1: Calibración de la certeza del consejo: elegir 6 años, comprobar 3 y ver si los 3 siguientes cumplen lo prometido, en 11 ventanas entre 1994 y 2015
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CAL1.md`.
