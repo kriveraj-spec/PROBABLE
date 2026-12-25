@@ -7,7 +7,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Por qué:** 2022–2024 da muy pocos eventos. Se eligieron dos causas con décadas de datos diarios gratis, con reglas subidas antes de ver resultados.
 - **Rebote de enero, pasa:** comprar las acciones con peor año y vender el mercado, de la última sesión de diciembre a la cuarta de enero. +266 pb por año en 31 eneros (p 0,0008). Aguanta los cinco ataques: +167 pb solo con empresas grandes y descontando su riesgo. Desde 2010 es más débil (+104, error 76). [Resultados](../investigacion/LAB_MM3_resultados.md), [ataques](../investigacion/LAB_MM3B_resultados.md).
 - **Bonos a fin de mes, pasa pero no es nuevo:** +13 pb sobre un día normal en 1990–2015 (p 0,004). Todo sale de los meses en que las acciones iban ganando (+22 contra −0,4): es el rebalanceo ya conocido. No se suma al consejo como voto aparte.
-- **Siguiente:** registrar una lista de acciones antes del cierre del 30 de diciembre y seguirla sin órdenes. Nada en vivo cambia.
+- **Seguimiento sin órdenes:** lista de 100 acciones anotada el 25 de diciembre ([lista](../investigacion/ENERO_VIVO_resultados.md)). Se califica después del 7 de enero de 2027 con `laboratorio.yml`, opción `enero_vivo`. Nada en vivo cambia.
 - **Lección:** L-MM3.
 
 ## 25 de diciembre de 2026 · Claude · Tres señales semanales en 50 criptos (LAB-MM2, no pasa)
@@ -17,6 +17,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Lección:** L-MM2. La ganancia era de los años de euforia. No se prueban variantes con estos años.
 - **Dos corridas:** la segunda, tras corregir cómo se tratan los huecos de financiación, dio las mismas cifras. No toca órdenes ni nada en vivo.
 
+## 25 de diciembre de 2026 · Claude · La idea de Codex sobre salir de SPY, en 54 años (LAB-CX1)
+
+- **Hecho:** las vueltas E y G del PR 261 se rehicieron con precios de Alpaca y coinciden. No pasan. La idea central (salir cuando los refugios caen juntos) se probó en 1962–2015 con el [plan subido antes](../investigacion/LAB_CX1.md): [no pasa](../investigacion/LAB_CX1_resultados.md), p 0,18 y 0,28.
+- **Tamaño por pérdidas (vueltas H a K):** H recalculada y coincide. Reduce la peor caída a 11–13 % frente a 25–34 % de SPY y gana menos en 2016–21. Es LAB-17 otra vez: freno, no ganancia.
+- **Para Codex:** cerrar la familia CX04 de salidas y de cambio a QQQ. Van once vueltas sobre los mismos nueve años. Otra sobre tamaño de posición debe partir de LAB-17 y usar datos no vistos, por ejemplo 1962–2015 con `herramientas/labcx1.py`.
+- **Pista sin probar:** la regla ayudó cuando subía la inflación. Se vio después de medir, así que exige una prueba nueva en otros países o años, no otra pasada por estos.
 ## 25 de diciembre de 2026 · Claude · Tres ideas de blogs en años que nadie miró (LAB-R4)
 
 - **Pedido de Rivera:** seguir probando. Salen de Quantpedia y QuantRocket, que ya lee el lector.

@@ -21,4 +21,4 @@ La prueba usó carteras de French ponderadas por tamaño y el quinto de empresas
 
 ## Nota al anotar la lista (25-dic-2026)
 
-El filtro por nombre dejó pasar tres recibos de empresas extranjeras entre las perdedoras: HDB, NVO y VALE. La lista no se toca: cambiarla a mano sería peor que tener 3 de 100 de más.
+El filtro por nombre dejó pasar tres recibos de empresas extranjeras entre las perdedoras: HDB, NVO y VALE. En la comparación quedaron otros recibos y el fondo QQQ. La lista no se toca: cambiarla a mano sería peor que tener 3 de 100 de más.
