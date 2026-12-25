@@ -675,6 +675,18 @@ Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CAL2.md`.
 
+### LAB-R3: POC intacto («naked POC»), idea de redes que mandó Rivera: ¿el precio con más volumen de una sesión, si no se tocó en la siguiente, atrae al precio más que otro precio igual de lejos?
+
+Usa Velas de 1 minuto SIP de 8 activos, 2016–2024; 2022–2024 juzga, Holm sobre 2, con frecuencia 1 a 5 sesiones.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R3.md`.
+
+### LAB-R4: Tres ideas de blogs juzgadas en años que sus autores no miraron: mes de resultados según el trimestre anterior (1935–1992), correlaciones entre industrias que se aceleran (1927–1998) y vender el hueco a la baja en acciones (2022–2024)
+
+Usa Mercado y 10 industrias de Kenneth French, diarios; barras diarias SIP de 48 acciones; Holm sobre 3, con frecuencia diaria y mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R4.md`.
+
 ### LAB-CX1: Salir a letras cuando acciones y bonos caen juntos (idea de Codex, CX04-B) probado en 1962–2015, con y sin oro
 
 Usa mercado, letras y mineras de oro de Kenneth French; rendimiento a 10 años del H.15 de la Fed, con frecuencia diaria.
