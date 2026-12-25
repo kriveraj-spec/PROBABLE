@@ -27,3 +27,10 @@ Diseño 139,35 % frente a SPY 163,64 %, azar 149,31 % y efectivo 0 %. Ninguna de
 Juicio 25,24 % frente a SPY 28,17 %, azar 25,91 % y efectivo 0 %. Ambos cayeron hasta 24,50 %.
 Descartada. Una sola salida en 34 consultas y resultó perjudicial. p 0,5572 frente a 0,0025.
 El contexto dio pocas ocasiones para aprender. Sigue comparar dos activos en lugar de renunciar a toda la exposición.
+
+## Vuelta 5 · CX04-E
+[Debate mensual](../investigacion/CX04-E.md). QQQ tiene que superar al SPY sin sus dos mejores días y con riesgo limitado.
+Diseño 197,01 % frente a SPY 163,64 %, azar 191,81 %, QQQ 281,22 % y efectivo 0 %.
+Juicio 36,84 % frente a SPY 28,17 %, azar 28,19 %, QQQ 29,79 % y efectivo 0 %. Misma caída que SPY, 24,50 %.
+Descartada. p 0,0944 frente a 0,00167. Sólo hubo un bloque de 62 sesiones en QQQ. Quitarlo borra toda la ventaja.
+Los cinco mejores días ya no explican todo, pero un único cambio de activo sí. Sigue comparar con una cuota fija de QQQ.

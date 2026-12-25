@@ -24,10 +24,10 @@ def cortar(f):
     raise ValueError("Historia truncada")
 
 
-def leer(d):
+def leer(d, k=1):
     calendario = mc.get_calendar("NYSE").valid_days("2016-01-01", "2024-12-31").tz_localize(None)
     panel = {}
-    for a in ("spy", "gld", "tlt"):
+    for a in ("spy", "gld", "tlt") + (("qqq",) if k==5 else ()):
         with (d / "stooq" / f"{a}_us_d.csv").open("rb") as f:
             x = pd.read_csv(
                 io.BytesIO(b"".join(cortar(f))), parse_dates=["Date"], index_col="Date"
@@ -81,12 +81,39 @@ def posiciones(x, k):
     raise ValueError(k)
 
 
+def debate(x):
+    """Posiciones 1 SPY, 2 QQQ. El argumento y la objeción sólo ven cierres anteriores."""
+    w=np.ones(len(x)-1,dtype=int)
+    r=x[["spy","qqq"]].pct_change(fill_method=None).to_numpy()
+    meses=x.index.to_period("M")
+    estado=1
+    friccion=-2*(np.log1p(-.000118)+np.log1p(-.0003))
+    cuentas={"consultas":0,"propuestas":0,"rechazos_riesgo":0}
+    for i in range(64,len(w)):
+        if meses[i]!=meses[i-1]:
+            datos=r[i-63:i]
+            exceso=np.log1p(datos[:,1])-np.log1p(datos[:,0])
+            propone=bool(np.sort(exceso)[:-2].sum()>friccion)
+            a,b=np.sqrt(np.mean(np.minimum(datos,0)**2,axis=0))
+            objeta=bool(b>1.25*a)
+            cuentas["consultas"]+=1
+            cuentas["propuestas"]+=int(propone)
+            cuentas["rechazos_riesgo"]+=int(propone and objeta)
+            estado=2 if propone and not objeta else 1
+        w[i]=estado
+    return w,cuentas
+
+
 def libro(w, r, m=1):
-    # 0 efectivo, 1 SPY. Cerrar ambas puntas incluso en giros aleatorios.
+    # Código 0 para efectivo. Comprar y vender cada pata una única vez.
     antes = np.r_[0, w[:-1]]
-    coste = m * 0.000118
-    pasos = np.log1p(w * r) + np.abs(w - antes) * np.log1p(-coste)
-    pasos[-1] += w[-1] * np.log1p(-coste)
+    coste = np.log1p(-m*np.array([0,.000118,.0003]))
+    if r.ndim==1:
+        bruto=w*r
+    else:
+        bruto=r[np.arange(len(w)),w-1]
+    pasos=np.log1p(bruto)+(antes!=w)*(coste[antes]+coste[w])
+    pasos[-1]+=coste[w[-1]]
     return pasos
 
 
@@ -101,8 +128,7 @@ def analogos(x, archivo):
     meses=x.index.to_period("M")
     inicios=np.flatnonzero(~meses.duplicated())
     diario=[]
-    for i in inicios[2:]:
-        anterior=inicios[meses[inicios].get_loc(meses[i])-1]
+    for anterior,i in zip(inicios[1:-1],inicios[2:]):
         clave=tuple((x.iloc[i-1]>x.iloc[anterior-1]).tolist())
         previos=archivo.setdefault(clave,[])
         if previos and previos[-1][0]>=x.index[i]:
@@ -124,7 +150,9 @@ def analogos(x, archivo):
 
 def medir(x, k, archivo=None):
     extra={}
-    if k==4:
+    if k==5:
+        w,extra=debate(x)
+    elif k==4:
         w,extra=analogos(x,archivo)
     elif k==3:
         w, diario=memoria(alerta(x)[0].to_numpy(),x.spy.to_numpy())
@@ -136,6 +164,9 @@ def medir(x, k, archivo=None):
     else:
         w=posiciones(x,k)
     r = x.spy.pct_change().to_numpy()[1:]
+    if k==5:
+        r=x[["spy","qqq"]].pct_change(fill_method=None).to_numpy()[1:]
+        extra.update(qqq=resumen(libro(np.full_like(w,2),r)), cambios=int(np.count_nonzero(np.diff(w))), en_qqq=int(sum(w==2)))
     base = np.ones_like(w)
     a, b = libro(w, r), libro(base, r)
     giros = np.array([libro(np.roll(w, i), r).sum() for i in range(len(w))])
@@ -177,4 +208,4 @@ if __name__ == "__main__":
     p.add_argument("datos", type=Path)
     p.add_argument("k", type=int)
     args = p.parse_args()
-    print(json.dumps(vuelta(leer(args.datos), args.k), allow_nan=False))
+    print(json.dumps(vuelta(leer(args.datos,args.k), args.k), allow_nan=False))
