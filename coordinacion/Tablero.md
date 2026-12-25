@@ -79,6 +79,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Arreglo (PR para revisión):** `base_mes` filtra por fecha. Los dos pares se cierran en la primera corrida tras fusionar y quedan fuera del marcador, aunque al 24-dic iban ganando US$ 47 simulados. No se abren al revés tarde: sería otra regla. La señal correcta de diciembre se califica igual en `Rebalanceo.md`, sin órdenes.
 - **Marcador:** el SPY de comparación arranca en el cierre del 18-dic (727,39) y la base compró el 21 a las 15:35 (730,97). Eso explica toda la diferencia de US$ 59,81. El criterio no se tocó.
 
+## 23 de diciembre de 2026, noche · Claude · El «naked POC» que mandó Rivera (LAB-R3)
+
+- **Hecho:** el lector de redes está en main y corre cada noche (faltan las claves de Google para YouTube). La idea del POC intacto se probó en 8 activos, minuto a minuto, contra otros precios igual de lejos.
+- **Resultado** ([detalle](../investigacion/LAB_R3_resultados.md)): no pasa. En 2022–24 el precio vuelve al POC intacto el 56,3 % de las veces y a otro precio igual de lejos el 57,1 %. Ir hacia él pierde 9,6 pb con costos.
+- **Límite:** es la sesión regular de fondos y acciones, no el futuro del Nasdaq (NQ), que opera casi todo el día.
+
 ## 23 de diciembre de 2026, noche · Claude · PROBABLE practica predicciones en muchos activos y plazos (LAB-PR1)
 
 - **Pedido de Rivera:** que practique con todo (activos, horas y días, índices, teoría de gráficos), siempre probando y mejorando.
@@ -155,7 +161,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **La defensa con 1928–2015 (LAB-EX3):** no pasa (+0,15 pb por día contra la misma proporción fija, p 0,25). A 3 años deja US$ 557 menos (mediana, sobre US$ 12.000), pero la caída del 5 % peor baja de 55 % a 36 %. Es un cinturón, no una ganancia. **Decide Rivera** si la conserva. [Tablas](../investigacion/LAB_EX3_resultados.md).
 - **Revisar plazos (LAB-EX2):** frenar porque la tendencia va en contra **no** sirve (quita ganancia, p 0,91). Frenar cuando se compra pegado al máximo o se vende pegado al mínimo **pasa** (p 0,004; mejora en los dos tramos) y ya frena entradas del consejo. Es pequeño (+US$ 36 en 3 años) y sale casi todo de la Fed (27 de 29 frenadas); lo frenado se sigue calificando. La primera corrida decidía el lado del rebalanceo con el cierre del día de entrada; corregido y repetido (PR 254), el freno por extremos da lo mismo. [Tablas](../investigacion/LAB_EX2_resultados.md).
 - **Cuánto apostar (LAB-EX4):** el múltiplo más grande que cumple las reglas fijadas antes es **×4**. Mediana en 3 años US$ 18.326 frente a 18.217 de SPY y 17.437 con el tamaño de hoy; peor que SPY en 44 % de los caminos (hoy 73 %). Si las señales no valieran nada, 16.975 frente a 17.160 sin señales. Pide hasta 334 % de exposición bruta si todo coincide y no se cobró interés: sirve para el libro ficticio, no como plan para una cuenta real. **Rivera eligió ×4 el 24-dic**: rige en las decisiones nuevas del consejo (`MULTIPLO`), las ya anotadas no cambian. Las pruebas LAB-EX1 a EX4 siguen midiendo desde el tamaño base. [Tablas](../investigacion/LAB_EX4_resultados.md).
-- **Falta:** sumar cuentas e indicadores al examen.
+- **Cuentas e indicadores en el examen (24-dic):** el veredicto se repite idéntico. De las 22 cuentas simuladas ninguna suma: quitan entre US$ 161 y 2.984 en 3 años, las de noticias no operaron en 2024 y la de azar quita 7.192. Los indicadores de TradingView dan +US$ 19, que es ruido (LAB-85 no pasó). Nada de esto vota.
 
 ## 23 de diciembre de 2026, tarde · Claude · Un solo cerebro: el consejo (PR aparte, encima del 241)
 
