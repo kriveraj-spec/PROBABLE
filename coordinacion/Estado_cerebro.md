@@ -717,6 +717,12 @@ Usa Rendimientos mensuales por sector y país de Jensen, Kelly y Pedersen; una s
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SR1.md`.
 
+### LAB-PR3: Operar solo cuando lo esperado frente al grupo supera el costo, aprendiendo el tamaño del movimiento, en 54 acciones movidas nuevas
+
+Usa velas de 30 minutos y diarias de 54 acciones movidas no usadas antes, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR3.md`.
+
 ### LAB-RB1: Rebalanceo por umbral: vender acciones contra bonos cuando una cartera 60/40 se desvía, cualquier día
 
 Usa desviación diaria de carteras 60/40 simuladas con 26 umbrales, con frecuencia diaria.

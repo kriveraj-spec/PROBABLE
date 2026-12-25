@@ -8,6 +8,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Resultado:** [no pasa](../investigacion/LAB_RB1_resultados.md). Neto +1,6 pb al día en 1997–2015 y +2,0 en 2016–24 (p 0,11); sin el fin de mes, +0,4 y +1,4 (p 0,27 y 0,18). Casi todo viene de las crisis y desde marzo de 2023 pierde. El fin de mes sigue siendo la única parte útil.
 - **Pista sin valor de prueba:** con desviación de más de 1 % acertó 62 % en los dos tramos (181 y 55 días), pero es uno de cuatro grupos mirados. Hacen falta datos que nadie haya visto.
 
+## 25 de diciembre de 2026 · Claude · Operar solo donde esté segura (LAB-PR3, queda en tablas)
+
+- **Pedido de Rivera:** «solo donde esté segura, pero igual pruebe y pruebe».
+- **Prueba:** [protocolo](../investigacion/LAB_PR3.md) subido antes de bajar datos. 54 acciones movidas nuevas, aprendiendo cuánto le ganará cada una a su grupo y operando solo si espera más que el costo (8 pb).
+- **[Resultado](../investigacion/LAB_PR3_resultados.md) (2017–2024):** acertar se repite (+0,71 puntos, p < 0,001). Cobrarlo no pasa: las 360 operaciones en que se sentía segura quedaron en +0,3 pb tras costos (de −36 a +37, p 0,46), contra −8,5 de operar siempre. Desde 2021 solo hubo 14, así que no alcanza para concluir que gane ni que pierda. El umbral de 12 pb da +10, pero son 52 operaciones y el protocolo prohíbe elegirlo después.
+- **Corregido por la revisión de Codex:** la primera corrida promediaba por día y daba −14; el protocolo pide por operación.
+- **Decisión fijada en el protocolo:** se deja de buscar cómo cobrar sola la lectura de gráficos en horas. La práctica diaria sigue, para medir en vivo y escoger entre compras que igual se harían.
+- **Pendiente:** el lunes 28 comprobar que cuentas y práctica arrancan con el código nuevo (probado el 25 con la memoria real y precios inventados).
+
 ## 25 de diciembre de 2026 · Claude · La pista de los sectores, en otros países (LAB-SR1)
 
 - **Hecho:** la rotación de sectores de LAB-R5, con la regla ya fijada, en once países fuera de EE. UU. (Países Bajos no tiene suficientes empresas por sector). Los datos empiezan en 1999, así que la primera mitad es 2000–2009.
