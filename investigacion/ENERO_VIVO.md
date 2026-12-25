@@ -18,3 +18,7 @@ La prueba usó carteras de French ponderadas por tamaño y el quinto de empresas
 - Lo esperado es cerca de +100 a +170 pb, con una dispersión de unos 330 pb. **Un enero no confirma ni descarta nada:** aunque la señal sea cierta, pierde en uno de cada tres.
 - Se repite cada año con las mismas reglas. Con cinco eneros se compara el promedio con lo esperado.
 - No se propone dinero real por el resultado de un solo enero.
+
+## Nota al anotar la lista (25-dic-2026)
+
+El filtro por nombre dejó pasar tres recibos de empresas extranjeras entre las perdedoras: HDB, NVO y VALE. La lista no se toca: cambiarla a mano sería peor que tener 3 de 100 de más.
