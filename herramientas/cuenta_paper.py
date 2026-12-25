@@ -177,8 +177,8 @@ def corregir_historia(libros: dict, correccion: dict) -> dict:
     contaban dividendos. Guarda lo que se publicó en `historia_publicada`. No toca las acciones ni manda órdenes."""
     for n, dif in correccion["libros"].items():
         lb = libros.get(n)
-        if not lb or not dif or "historia_publicada" in lb:
-            continue
+        if not lb or not dif or "historia_publicada" in lb or max(dif) not in dict(lb["historia"]):
+            continue  # ya corregido, o un libro nuevo que no operó en esas fechas
         ultimo = dif[max(dif)]
         lb["historia_publicada"] = [list(x) for x in lb["historia"]]
         lb["historia"] = [[d, round(v + dif.get(d, ultimo if d > max(dif) else 0.0), 2)] for d, v in lb["historia"]]
