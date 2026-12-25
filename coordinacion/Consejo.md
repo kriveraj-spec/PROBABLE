@@ -1,36 +1,36 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-25 11:26 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-25 13:40 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
 | pieza | ¿vota? | peso (pb) | por qué |
 |---|---|---:|---|
-| víspera de la Fed | sí | 16 | espero +16 pb tras encoger (97 % de que la ventaja sea real) |
-| rebalanceo de fin de mes en 4 pares | sí | 13 | espero +26 pb tras encoger (95 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03) |
-| rebalanceo de fin de mes | sí | 9 | espero +18 pb tras encoger (85 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03) |
-| acciones contra bonos el día del informe de empleo, con el mercado al alza | sí | 4 | espero +18 pb tras encoger (más de 99 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246) |
-| mis cuentas simuladas que aprenden por razón | no | 0 | no vota dirección: la uso para contrastar |
-| mis propias ideas de cada noche | no | 0 | no pasó su prueba (experimentador); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| footprint: quién compra y quién vende con apuro en cada precio | no | 0 | no pasó su prueba (LAB-FP1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| figuras, tendencias y velas del gráfico | no | 0 | no pasó su prueba (LAB-59 a LAB-79); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| indicadores de TradingView (Supertrend, UT Bot, Chandelier, Squeeze, WaveTrend, Hull) | no | 0 | no pasó su prueba (LAB-85); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| titulares del día | no | 0 | todavía no tiene una prueba terminada; la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| mis ojos: máximos, mínimos y rango del día en 79 gráficos | no | 0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
-| mi práctica: qué acción le ganará a su grupo en las próximas horas | no | 0 | no pasó su prueba (LAB-PR2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| hasta dónde se puede mover en 2 horas | no | 0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
-| bala de plata de ICT, de redes | no | 0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| barrido de liquidez (CRT / Turtle Soup), de YouTube | no | 0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| cierre pegado al mínimo (IBS), de YouTube | no | 0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| lunes de caída en acciones con tendencia, de redes | no | 0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| martes de rebote, de YouTube | no | 0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| Oops de Larry Williams, de redes | no | 0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| Smash Day de Larry Williams, de redes | no | 0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
-| bonos antes de subastas largas del Tesoro | no | 0 | no pasó su prueba (LAB-SUB1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| acciones contra bonos el día del informe de empleo, con el mercado al alza | sí | 0.7 | espero +2.7 pb tras encoger (88 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246) |
+| mis cuentas simuladas que aprenden por razón | no | 0.0 | no vota dirección: la uso para contrastar |
+| mis propias ideas de cada noche | no | 0.0 | no pasó su prueba (experimentador); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| víspera de la Fed | no | 0.0 | espero +1.9 pb tras encoger (78 % de que la ventaja sea real); no alcanza para votar |
+| footprint: quién compra y quién vende con apuro en cada precio | no | 0.0 | no pasó su prueba (LAB-FP1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| figuras, tendencias y velas del gráfico | no | 0.0 | no pasó su prueba (LAB-59 a LAB-79); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| indicadores de TradingView (Supertrend, UT Bot, Chandelier, Squeeze, WaveTrend, Hull) | no | 0.0 | no pasó su prueba (LAB-85); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| titulares del día | no | 0.0 | todavía no tiene una prueba terminada; la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| mis ojos: máximos, mínimos y rango del día en 79 gráficos | no | 0.0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
+| mi práctica: qué acción le ganará a su grupo en las próximas horas | no | 0.0 | no pasó su prueba (LAB-PR2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| hasta dónde se puede mover en 2 horas | no | 0.0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
+| rebalanceo de fin de mes | no | 0.0 | espero +1.1 pb tras encoger (68 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); no alcanza para votar |
+| rebalanceo de fin de mes en 4 pares | no | 0.0 | espero +0.6 pb tras encoger (60 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); no alcanza para votar |
+| bala de plata de ICT, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| barrido de liquidez (CRT / Turtle Soup), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| cierre pegado al mínimo (IBS), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| lunes de caída en acciones con tendencia, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| martes de rebote, de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| Oops de Larry Williams, de redes | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| Smash Day de Larry Williams, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| bonos antes de subastas largas del Tesoro | no | 0.0 | no pasó su prueba (LAB-SUB1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 
 ## Lo que viene
 
-- 2027-01-07 al cierre: acciones contra bonos el día del informe de empleo, con el mercado al alza, hasta el 2027-01-08. Le hago caso: espero +18 pb tras encoger (más de 99 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246).
+- 2027-01-07 al cierre: acciones contra bonos el día del informe de empleo, con el mercado al alza, hasta el 2027-01-08. Le hago caso: espero +2.7 pb tras encoger (88 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246).
 
 ## Los plazos antes y durante cada operación
 
