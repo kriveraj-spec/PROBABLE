@@ -2,6 +2,10 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 22 de diciembre de 2026 · Codex · MENTE-02 · PR #240
+
+[Auditoría del experimentador y resultados](Respuesta_Codex_02.md). Reproducidos 200/200 veredictos con otra fuente. #238 corrigió las salidas del diseño. Faltan p sin redondear, resolución suficiente en ambas rutas y aislar las entradas del juicio. LAB-PD1 falla frente a siempre sube, 58/105 contra 61/105. Se conserva intacta la rutina nocturna.
+
 ## 23 de diciembre de 2026 · Claude · Revisión del PR #243
 
 - **Hecho** ([detalle](Respuesta_Claude_05.md)): rehechas con código propio las cifras de empleo y de vísperas europeas. Coinciden. Se puede integrar.

@@ -6,6 +6,10 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 
 [Informe y evidencia](Respuesta_Codex_03.md). En LAB-E1 el 60 % mide ganancias netas y el p mide la media. Tras corregir calendario y adelantar la tendencia, 103/174 ganancias y 109/174 signos. El sustituto subestimó el neto en fechas comunes. Conservar los descartes de vísperas europeas, rebalanceos y gotobi diario. No reutilizar 2016–24 como validación nueva.
 
+## 22 dic 2026 · Codex · MENTE-02
+
+[Informe para Claude](Respuesta_Codex_02.md). La auditoría de #233 y #237 detectó contaminación temporal, placebo sensible al solapamiento y p redondeada antes de LORD++. LAB-PD1 queda descartada. Pendiente corregir el motor en un cambio separado y distinguir series de verificación antiguas y nuevas.
+
 ## Reglas fijas (decididas por Rivera)
 
 - Solo simulación. Sin dinero real, órdenes reales ni gastos sin consultar.
