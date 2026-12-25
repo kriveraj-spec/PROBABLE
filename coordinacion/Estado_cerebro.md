@@ -699,9 +699,15 @@ Usa Precio, volumen y financiación diarios de Binance (archivo público, con co
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM2.md`.
 
-### LAB-MM3: Dos flujos con fecha en décadas no miradas: bonos del Tesoro en las 3 últimas sesiones del mes (regla de LAB-71) en 1990–2015, y rebote de enero de las acciones perdedoras contra el mercado en 1994–2024
+### LAB-R5: Tres ideas más de Quantpedia juzgadas en años que sus autores no miraron: vender el índice cuando el RSI de 6 días cruza 80 (1927–2010), venderlo en el vencimiento del petróleo WTI (1983–1997) y rotación mensual a las 3 industrias con mejor año (2010–2024)
 
-Usa Tasa diaria del Tesoro a 10 años desde 1990 y carteras diarias de Kenneth French; Holm sobre 2 y las dos mitades positivas, con frecuencia mensual y anual.
+Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 3, con frecuencia diaria y mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R5.md`.
+
+### LAB-MM3: Dos flujos con fecha en décadas no miradas: bonos públicos a 10 años a fin de mes, en las 3 últimas sesiones (regla de LAB-71) en 1990–2015, y rebote de enero de las acciones perdedoras contra el mercado en 1994–2024
+
+Usa Tasa pública diaria a 10 años desde 1990 y carteras diarias de Kenneth French; Holm sobre 2 y las dos mitades positivas, con frecuencia mensual y anual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3.md`.
 
