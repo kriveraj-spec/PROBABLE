@@ -140,3 +140,21 @@ def test_fechas_nuevas_de_flujo_obligado():
 def test_lo_anual_no_gasta_pruebas_de_noche():
     evs = {e.evento for e in ex.gramatica(["SPY"])}
     assert not evs & ex.SOLO_MEMORIA_LARGA and {"cupones", "quincena", "silencio"} <= evs
+
+
+def test_un_corte_de_red_se_reintenta_y_un_rechazo_no(tmp_path, monkeypatch):
+    import io
+    import urllib.error
+    pasos = [ConnectionResetError(104, "corte"), io.BytesIO(b"datos")]
+
+    def abrir(*_, **__):
+        x = pasos.pop(0)
+        if isinstance(x, Exception):
+            raise x
+        return x
+    monkeypatch.setattr(ml.urllib.request, "urlopen", abrir)
+    assert ml._bajar("https://x", tmp_path / "a", (0,)) == b"datos"
+    pasos[:] = [urllib.error.HTTPError("https://x", 403, "no", {}, None), io.BytesIO(b"datos")]
+    with pytest.raises(urllib.error.HTTPError):
+        ml._bajar("https://x", tmp_path / "b", (0,))
+    assert len(pasos) == 1 and not (tmp_path / "b").exists()

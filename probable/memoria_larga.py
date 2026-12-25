@@ -9,10 +9,13 @@ sola p (Fisher) y se comparan con el mismo LORD++ al 5 %. Protocolo: investigaci
 from __future__ import annotations
 
 import copy
+import http.client
 import io
 import json
 import math
 import re
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from datetime import date
@@ -60,11 +63,22 @@ _TESORO = ("https://home.treasury.gov/resource-center/data-chart-center/interest
 
 
 # ---------------------------------------------------------------- datos
-def _bajar(url: str, ruta: Path) -> bytes:
+def _bajar(url: str, ruta: Path, esperas: tuple[int, ...] = (5, 20, 60)) -> bytes:
+    """Baja una vez y guarda. Un corte de red se reintenta; un rechazo del servidor (HTTPError) se respeta."""
     if not ruta.exists():
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r:
-            ruta.parent.mkdir(parents=True, exist_ok=True)
-            ruta.write_bytes(r.read())
+        for espera in (*esperas, None):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r:
+                    datos = r.read()
+                break
+            except urllib.error.HTTPError:
+                raise
+            except (OSError, http.client.IncompleteRead):
+                if espera is None:
+                    raise
+                time.sleep(espera)
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_bytes(datos)
     return ruta.read_bytes()
 
 
