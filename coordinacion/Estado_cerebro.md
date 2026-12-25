@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 38 hipótesis (9758 variantes en diseño) y 33 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 40 hipótesis (9764 variantes en diseño) y 35 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -632,3 +632,15 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa velas de 30 minutos y diarias de 44 acciones no usadas antes, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR2.md`.
+
+### LAB-M03: Dos vísperas monetarias europeas, dos rebalanceos regionales y pagos gotobi en Japón. Auditoría separada de LAB-E1
+
+Usa Vencimientos comerciales japoneses en múltiplos de cinco y dirección diaria USD/JPY, con frecuencia eventos.
+En diseño no la superó: p = 0.534 (umbral 0.05), exceso medio +0.023 %, 5 variante(s). Gotobi, única innovación. Holm sobre cinco contrastes de dirección, neto económico sobre cero y potencia por defecto sin estimar. Ningún pase de diseño por Holm. Juicio de falsación previamente previsto en Respuesta_Codex_03.md..
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_M03.md`.
+
+### LAB-PD1: Cuota primaria adjudicada en bonos nominales frente a seis subastas previas del mismo plazo y dirección de TLT entre las 14 y 16 NY
+
+Usa Cuota adjudicada a intermediarios primarios en la adjudicación competitiva del Tesoro, con frecuencia eventos.
+En diseño no la superó: p = 0.986 (umbral 0.05), exceso medio +0.038 %, 1 variante(s). P de diferencia pareada de acierto en diseño por signos mensuales, 62/143 frente a 78/143. Exceso monetario sobre cero. Potencia predeterminada del registro, sin estimar. Juicio de falsación en Respuesta_Codex_02.md, sin habilitar fases posteriores..
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PD1.md`.

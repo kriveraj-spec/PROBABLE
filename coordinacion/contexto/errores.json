@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-23",
+ "actualizado": "2026-12-25",
  "causas": {
   "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
   "ruido": "No hay señal: acierta como una moneda.",
@@ -1297,7 +1297,7 @@
     "operacion",
     "informacion_repetida"
    ],
-   "porque": "#233 corta por ancla. #238 corrigió las salidas del diseño, pero admite entradas de juicio previas. Se decide con el mismo cierre y se redondea p antes de LORD++ incluso en el metaanálisis. Con ventanas solapadas el placebo iid de #233 rechazó 73 de 500 simulaciones sin señal al 5 %. No interpretar el marcador neto como acierto de dirección.",
+   "porque": "#233 corta por ancla. #238 corrigió las salidas del diseño, pero admite entradas de juicio previas. Se decide con el mismo cierre y se redondea p antes de LORD++ incluso en el metaanálisis. Con ventanas solapadas el placebo iid de #233 rechazó 73 de 500 simulaciones sin señal al 5 %. No interpretar el marcador neto como acierto de dirección. Revisión de Claude (25-dic): el nivel exigido desde la prueba 42 es menor que el p mínimo posible (1/40.001). Van 64 pruebas y ninguna habría cambiado de veredicto (mejor p 0,0039).",
    "rasgos": [],
    "referencia": "L-M02"
   },
@@ -1316,6 +1316,21 @@
     "inventario de duración"
    ],
    "referencia": "L-PD1"
+  },
+  {
+   "id": "CX04",
+   "que": "Salir de SPY a efectivo cuando oro y bonos caen juntos a 20 sesiones (solo, con SPY cayendo, con memoria de cinco salidas o con meses parecidos), y cambiar de SPY a QQQ por liderazgo",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "sin_replica"
+   ],
+   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y obligar cinco sesiones al mes en QQQ pierde en ambos tramos. Recalculado con precios de Alpaca, salvo QQQ. No dar voto.",
+   "rasgos": [
+    "refugios correlacionados",
+    "veto conjunto GLD TLT"
+   ],
+   "referencia": "L-CX04"
   }
  ]
 }

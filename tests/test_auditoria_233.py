@@ -89,7 +89,8 @@ def test_feriado_inferido_por_hueco_y_subasta_fuera_de_rango(tmp_path, monkeypat
     idx.remove(date(2021, 2, 10))
     c = ex.calendarios(idx, raiz=tmp_path)
     assert date(2021, 2, 9) in c["vispera_feriado"]
-    assert c["subasta_larga"] == [idx[0]]
+    # La auditoría halló que esta subasta de 2016 se movía a 2021; main ya lo corrigió (PR 241) y debe seguir vacío.
+    assert c["subasta_larga"] == []
 
 
 def test_costes_por_pata_empate_y_tasa_de_acierto_neto():
