@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 38 hipótesis (9758 variantes en diseño) y 33 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 40 hipótesis (9764 variantes en diseño) y 35 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -620,3 +620,57 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa volumen de compra y de venta agresiva por nivel de precio (footprint) de BTC y ETH, con frecuencia intradía (15 min a 1 hora).
 En diseño no la superó: p = 0.998 (umbral 0.05), exceso medio +0.000 %, 1 variante(s). No anticipa la dirección: en 2022–2024, con Bitcoin y Ether, añadir el footprint no mejoró la predicción a 15 minutos ni a 1 hora, y operar con él acertó 49 % y no pagó los costes. Solo mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota. En acciones aún no se ha medido..
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_FP1_resultados.md`.
+
+### LAB-PR1: Practicar a ciegas predicciones de sube/baja y de ganarle a su grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea a qué herramientas de gráficos hacer caso
+
+Usa velas de 30 minutos y diarias de 51 activos, 35 herramientas de gráficos en dos temporalidades y 15 medidas del precio, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR1.md`.
+
+### LAB-PR2: Qué acción le gana a su grupo a una hora y al cierre, con el método de LAB-PR1 congelado, en 44 acciones nuevas y cobrándolo con costos
+
+Usa velas de 30 minutos y diarias de 44 acciones no usadas antes, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR2.md`.
+
+### LAB-ML1: Memoria larga: volver a juzgar en 1994–2015 las ideas de la mente que pasaron el diseño y buscar ahí una idea por fecha con flujo obligado, comprobada en 2016–24
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro, fechas de la Fed, el Tesoro y la BLS, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_ML1.md`.
+
+### LAB-RT1: Retador: siete ataques fijos (años viejos, costos dobles, sin suerte, fecha corrida, épocas, sin crisis, sin muletas) a las señales que votan y a las ideas confirmadas
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; barras diarias SIP 2016–2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_RT1.md`.
+
+### LAB-RT2: Retar la víspera de la Fed con siete ataques: velas de 15 minutos en 2016–24 y cierre a cierre con sustitutos en 1994–2015
+
+Usa velas de 15 minutos SIP de SPY, QQQ, IWM y DIA 2016–2024; industrias y mercado de Kenneth French 1994–2015, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_RT2.md`.
+
+### LAB-M03: Dos vísperas monetarias europeas, dos rebalanceos regionales y pagos gotobi en Japón. Auditoría separada de LAB-E1
+
+Usa Vencimientos comerciales japoneses en múltiplos de cinco y dirección diaria USD/JPY, con frecuencia eventos.
+En diseño no la superó: p = 0.534 (umbral 0.05), exceso medio +0.023 %, 5 variante(s). Gotobi, única innovación. Holm sobre cinco contrastes de dirección, neto económico sobre cero y potencia por defecto sin estimar. Ningún pase de diseño por Holm. Juicio de falsación previamente previsto en Respuesta_Codex_03.md..
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_M03.md`.
+
+### LAB-PD1: Cuota primaria adjudicada en bonos nominales frente a seis subastas previas del mismo plazo y dirección de TLT entre las 14 y 16 NY
+
+Usa Cuota adjudicada a intermediarios primarios en la adjudicación competitiva del Tesoro, con frecuencia eventos.
+En diseño no la superó: p = 0.986 (umbral 0.05), exceso medio +0.038 %, 1 variante(s). P de diferencia pareada de acierto en diseño por signos mensuales, 62/143 frente a 78/143. Exceso monetario sobre cero. Potencia predeterminada del registro, sin estimar. Juicio de falsación en Respuesta_Codex_02.md, sin habilitar fases posteriores..
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PD1.md`.
+
+### LAB-CAL1: Calibración de la certeza del consejo: elegir 6 años, comprobar 3 y ver si los 3 siguientes cumplen lo prometido, en 11 ventanas entre 1994 y 2015
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CAL1.md`.
+
+### LAB-CAL2: Qué votaría y cuánto apostaría el consejo con la certeza corregida (previa de 2,5 pb y evidencia de 1994–2015); descriptivo, no aplica cambios
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CAL2.md`.

@@ -95,3 +95,11 @@ def test_vela_vacia_y_desorden():
     assert np.isnan(l.delta_rel.iloc[1]) and fp.frases(l) == ["No hubo operaciones en esta vela."]
     with pytest.raises(ValueError):
         armar([(5, 10, 1, 1), (1, 10, 1, 1)])
+
+
+def test_recien_abierta_la_bolsa_no_habla_de_tendencia():
+    def hay(n):
+        return any("dominan" in f for f in fp.frases(fp.lecturas(fp.construir(
+            np.datetime64("2026-01-02T00:00") + np.arange(n) * np.timedelta64(15, "m"), np.full(n, 100.0), np.full(n, 5.0),
+            np.ones(n, int), 1.0, np.datetime64("2026-01-02T00:00"), n, 15))))
+    assert not hay(3) and hay(4)

@@ -22,14 +22,16 @@ def _juicio_cobertura(n: int, c: float | None) -> str:
         return "sin pronósticos calificados"
     if n < 40:
         return f"{100 * c:.0f} % en {n} (muestra chica: aún no dice mucho)"
-    estado = "cumple" if c >= PROMESA - 0.03 else ("demasiado estrecho" if c < PROMESA - 0.03 else "")
+    estado = ("demasiado estrecho" if c < PROMESA - 0.03 else
+              "más ancho de lo necesario" if c > PROMESA + 0.03 else "cumple")
     return f"{100 * c:.0f} % en {n} ({estado} frente al {100 * PROMESA:.0f} % prometido)"
 
 
-def redactar(ahora: datetime, sesiones: list[str], latidos: dict[str, list[str]], esperadas: int,
+def redactar(ahora: datetime, sesiones: list[str], latidos: dict[str, list[str]], esperadas,
              ops_horas: list[dict], tardia, diario_2h: list[dict], diario_1d: list[dict], libros: dict, liga: dict,
              n: int = 5) -> str:
-    """`sesiones`: fechas de sesión NYSE ya terminadas o en curso (ISO), en orden."""
+    """`sesiones`: fechas de sesión NYSE ya terminadas o en curso (ISO), en orden. `esperadas(fecha)`: revisiones que
+    tocaban ese día (menos en los cierres de las 13:00)."""
     fechas = sesiones[-n:]
     f = set(fechas)
     lineas = [f"# La semana en una página ({fechas[0] if fechas else '—'} a {fechas[-1] if fechas else '—'})", "",
@@ -37,9 +39,9 @@ def redactar(ahora: datetime, sesiones: list[str], latidos: dict[str, list[str]]
               "## 1. ¿Funcionó? (fiabilidad)", ""]
     medidas = [d for d in fechas if latidos and d >= min(latidos)]  # antes del primer registro no se sabe
     if medidas:
-        malas = [d for d in medidas if len(set(latidos.get(d, []))) < esperadas - 3]
+        malas = [d for d in medidas if len(set(latidos.get(d, []))) < esperadas(d) - 3]
         lineas.append("- Revisiones de horas por sesión: " + ", ".join(
-            f"{d}: {len(set(latidos.get(d, [])))}/{esperadas}" for d in medidas) + ".")
+            f"{d}: {len(set(latidos.get(d, [])))}/{esperadas(d)}" for d in medidas) + ".")
         lineas.append(f"- Sesiones con el despertador fallando: {len(malas)}." if malas else "- El despertador funcionó todas las sesiones.")
     else:
         lineas.append("- Aún no hay registro de revisiones (empieza con la primera sesión tras el 13-dic).")
@@ -77,6 +79,13 @@ def redactar(ahora: datetime, sesiones: list[str], latidos: dict[str, list[str]]
         prev = [x for x in lb.get("historia", []) if fechas and x[0] < fechas[0]]
         base = prev[-1][1] if prev else (h[0][1] if h else None)
         return (h[-1][1] / base - 1) if h and base else None
+    ref_h = [x[0] for x in libros.get("mantener_spy", {}).get("historia", [])]
+    previos = [d for d in ref_h if fechas and d < fechas[0]]
+    if previos:
+        antes = [d for d in sesiones if previos[-1] < d < fechas[0]]
+        lineas += [f"Cambio desde el cierre del {previos[-1]}" + (
+            f" (los libros no se actualizaron el {', '.join(antes)}: incluye también {'esa sesión' if len(antes) == 1 else 'esas sesiones'})."
+            if antes else "."), ""]
     filas = sorted(((k, cambio(v)) for k, v in libros.items()), key=lambda x: 9 if x[1] is None else -x[1])
     ref = {k: c for k, c in filas}
     for k, c in filas:

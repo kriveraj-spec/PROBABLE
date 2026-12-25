@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from herramientas import cuenta_paper as cp
+from herramientas import orden_neta
 from herramientas.lab4 import RAIZ
 from probable import calendario
 
@@ -68,7 +69,7 @@ def abiertas(ops: list[dict] | None = None) -> dict[str, float]:
     """Acciones aún abiertas por símbolo (para que la cuenta diaria y Situación no las tomen por descuadre)."""
     total: dict[str, float] = {}
     for o in ops if ops is not None else leer():
-        if o.get("cantidad") and "salida_id" not in o:
+        if o.get("cantidad") and o.get("entrada_id") and "salida_id" not in o:
             total[o["simbolo"]] = total.get(o["simbolo"], 0.0) + o["cantidad"]
     return total
 
@@ -82,48 +83,104 @@ def _orden(cli, simbolo: str, cantidad: float, compra: bool) -> str:
     return str(r.id)
 
 
-def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precios: dict[str, float]) -> list[str]:
-    """Una revisión: entra, sale o completa precios. Devuelve lo hecho (texto)."""
-    ny = ahora.astimezone(NY)
-    hoy, t = ny.date(), ny.time()
-    ops, hecho = leer(), []
-    for o in ops:  # salidas (también si una corrida faltó: sale en la siguiente, marcada tardía)
+def sin_precio(o: dict) -> bool:
+    return bool((o.get("entrada_id") and o.get("precio_entrada") is None)
+                or (o.get("salida_id") and o.get("precio_salida") is None))
+
+
+def completas(ops: list[dict]) -> list[dict]:
+    """Operaciones de cestas que entraron con los cuatro índices: las únicas que miden lo que probó LAB-44.
+    Regla fijada el 25-dic-2026, antes de la primera operación (la primera entra el 19-ene-2027)."""
+    dentro: dict[tuple[str, str], set[str]] = {}
+    for o in ops:
+        if o.get("entrada_id"):
+            dentro.setdefault((o["estrategia"], o["fecha"]), set()).add(o["simbolo"])
+    return [o for o in ops if dentro.get((o["estrategia"], o["fecha"])) == set(SIMBOLOS)]
+
+
+def _salir(cli, ny: datetime, enviar: bool, ops: list[dict]) -> list[str]:
+    """Vende lo vencido (si una corrida faltó, en la siguiente, marcado tardío). Un rechazo no corta las demás."""
+    hoy, t, hecho = ny.date(), ny.time(), []
+    for o in list(ops):
         if "salida_id" in o or not o.get("entrada_id"):
             continue
-        if (hoy == date.fromisoformat(o["salida_prevista"]) and t >= SALIDA) or hoy > date.fromisoformat(o["salida_prevista"]):
-            if enviar:
-                o["salida_id"] = _orden(cli, o["simbolo"], o["cantidad"], compra=False)
-            o["salida_hora"] = ny.isoformat()
-            o["tardia"] = hoy > date.fromisoformat(o["salida_prevista"]) or t >= calendario.HORA_FOMC
-            hecho.append(f"vende {o['cantidad']} {o['simbolo']} ({o['estrategia']})")
-    for p in planes:  # entradas
-        if hoy != p["entrada"] or not ENTRADA <= t < ENTRADA_FIN:
+        prevista = date.fromisoformat(o["salida_prevista"])
+        if not ((hoy == prevista and t >= SALIDA) or hoy > prevista):
             continue
-        if any(o["estrategia"] == p["estrategia"] and o["fecha"] == hoy.isoformat() for o in ops):
-            continue
-        for s in SIMBOLOS:
-            if not precios.get(s):
+        if enviar:
+            try:
+                ids, hechas = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), o["simbolo"], -o["cantidad"])
+            except Exception as e:  # noqa: BLE001 — sigue abierta y se reintenta en la próxima corrida
+                hecho.append(f"venta rechazada {o['simbolo']}: {str(e)[:200]}")
                 continue
-            q = round(CAPITAL / len(SIMBOLOS) / precios[s], 3)
-            o = {"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "reunion": p["reunion"].isoformat(),
-                 "simbolo": s, "cantidad": q, "senal_precio": precios[s], "entrada_hora": ny.isoformat(),
-                 "salida_prevista": p["salida"].isoformat()}
+            falta = round(o["cantidad"] - abs(hechas), 9)
+            if falta > 1e-6:  # si otro libro está corto, la fracción no se puede vender: queda abierta aparte
+                ops.append({**o, "cantidad": falta, "residuo": True})
+                o["cantidad"] = round(abs(hechas), 9)
+            o["salida_id"] = ids
+        o["salida_hora"] = ny.isoformat()
+        o["tardia"] = not o.get("residuo") and (hoy > prevista or t >= calendario.HORA_FOMC)
+        if enviar:
+            guardar(ops)  # la orden aceptada se guarda antes de cualquier otra llamada que pueda fallar
+        hecho.append(f"vende {o['cantidad']} {o['simbolo']} ({o['estrategia']})")
+    return hecho
+
+
+def _entrar(cli, ny: datetime, enviar: bool, planes: list[dict], precios: dict[str, float], ops: list[dict]) -> list[str]:
+    """Compra la cesta de hoy. Lo que Alpaca rechace se reintenta mientras dure la ventana (14:00–15:30)."""
+    hoy, hecho = ny.date(), []
+    if not ENTRADA <= ny.time() < ENTRADA_FIN:
+        return hecho
+    for p in planes:
+        if hoy != p["entrada"]:
+            continue
+        ya = {o["simbolo"]: o for o in ops if o["estrategia"] == p["estrategia"] and o["fecha"] == hoy.isoformat()}
+        for s in SIMBOLOS:
+            o = ya.get(s)
+            if not precios.get(s) or (o and (o.get("entrada_id") or not o.get("error"))):
+                continue  # sin precio, ya comprada, o quedó a medias sin saber si la orden salió: no se repite
+            if o is None:
+                o = {"fecha": hoy.isoformat(), "estrategia": p["estrategia"], "reunion": p["reunion"].isoformat(),
+                     "simbolo": s, "salida_prevista": p["salida"].isoformat()}
+                ops.append(o)
+            o.pop("error", None)
+            o |= {"cantidad": round(CAPITAL / len(SIMBOLOS) / precios[s], 3), "senal_precio": precios[s],
+                  "entrada_hora": ny.isoformat()}
             if enviar:
-                o["entrada_id"] = _orden(cli, s, q, compra=True)
-            ops.append(o)
-            hecho.append(f"compra {q} {s} ({p['estrategia']})")
+                guardar(ops)  # antes de mandar: si la corrida muere a medias, no se compra dos veces
+                try:
+                    o["entrada_id"], hechas = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), s, o["cantidad"])
+                    o["cantidad"] = abs(hechas)
+                except Exception as e:  # noqa: BLE001 — se anota y se sigue con los demás índices
+                    o["error"] = str(e)[:300]
+                    hecho.append(f"compra rechazada {s}: {str(e)[:200]}")
+                guardar(ops)
+            if not o.get("error"):
+                hecho.append(f"compra {o['cantidad']} {s} ({p['estrategia']})")
+    return hecho
+
+
+def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precios: dict[str, float]) -> list[str]:
+    """Una revisión: sale, entra o completa precios. Devuelve lo hecho (texto).
+
+    La cuenta es una sola para todos los libros: cada orden pasa por `orden_neta` (parte la que cruza cero)."""
+    ny = ahora.astimezone(NY)
+    ops = leer()
+    hecho = _salir(cli, ny, enviar, ops) + _entrar(cli, ny, enviar, planes, precios, ops)
     for o in ops:  # precios reales de ejecución
         for clave, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):
             if o.get(pid) and o.get(clave) is None:
-                r = cli.get_order_by_id(o[pid])
-                o[clave] = float(r.filled_avg_price) if r.filled_avg_price else None
+                try:
+                    o[clave] = orden_neta.precio(cli, o[pid])
+                except Exception as e:  # noqa: BLE001 — se reintenta en la próxima corrida
+                    hecho.append(f"precio de {o[pid]} aún no disponible ({e})")
     if enviar:
         guardar(ops)
     return hecho
 
 
 def informe(ops: list[dict]) -> str:
-    filas = []
+    filas, ops = [], completas(ops)
     for (e, f), g in pd.DataFrame(ops).groupby(["estrategia", "reunion"]) if ops else []:
         g = g.dropna(subset=["precio_entrada", "precio_salida"]) if "precio_salida" in g else g.iloc[0:0]
         if g.empty:
@@ -162,7 +219,7 @@ def main(argv: list[str] | None = None) -> None:
         print("Sin calendario de la Fed.")
         return
     planes = plan(fomc, sesiones(min(fomc) - timedelta(days=20), max(fomc)))
-    pendiente = any(o.get("entrada_id") and "salida_id" not in o for o in leer())
+    pendiente = any((o.get("entrada_id") and "salida_id" not in o) or sin_precio(o) for o in leer())
     if not pendiente and not any(p["entrada"] == ahora.date() for p in planes):
         print("Hoy no toca nada.")
         return

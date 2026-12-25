@@ -82,7 +82,7 @@ def precios_alpaca(ahora: datetime):
         b = cliente.get_stock_bars(StockBarsRequest(
             symbol_or_symbols=a, timeframe=TimeFrame.Day, start=ahora - timedelta(days=200),
             end=datetime.combine(hoy, time(0), co.NY), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).data.get(a, [])
-        return {x.timestamp.astimezone(co.NY).date(): x.close for x in b}
+        return {d: x.close for x in b if (d := x.timestamp.astimezone(co.NY).date()) < hoy}  # `end` es inclusivo
 
     def precio(a: str, d: date, hora: str) -> float | None:
         if hora == "cierre":
@@ -108,7 +108,7 @@ def diarias_alpaca(activos: list[str], ahora: datetime) -> dict:
         symbol_or_symbols=activos, timeframe=TimeFrame.Day, start=ahora - timedelta(days=600),
         end=datetime.combine(hoy, time(0), co.NY), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).data
     return {a: pd.DataFrame([{"fecha": x.timestamp.astimezone(co.NY).date(), "high": x.high, "low": x.low, "close": x.close}
-                             for x in v]) for a, v in b.items()}
+                             for x in v if x.timestamp.astimezone(co.NY).date() < hoy]) for a, v in b.items()}
 
 
 def revisar(ahora: datetime, diarias_fn=diarias_alpaca) -> list[dict]:
@@ -135,7 +135,7 @@ def calificar(ahora: datetime, precio_fn=precios_alpaca) -> list[dict]:
     if listas:
         ses = sm.sesiones_nyse(min(date.fromisoformat(r["entrada"]) for r in listas) - timedelta(days=100), hoy)
         precio = precio_fn(ahora)
-        nuevas = [{**co.calificar(co.aplicar_freno(r, regs), ses, precio, costo), "calificada_en": hoy.isoformat()} for r in listas]
+        nuevas = [{**co.calificar({**co.aplicar_freno(r, regs), "lados": co.lados_definitivos(r["clave"], regs)}, ses, precio, costo), "calificada_en": hoy.isoformat()} for r in listas]
         # Sin datos se reintenta otra noche, hasta 10 días después de la salida.
         nuevas = [n for n, r in zip(nuevas, listas, strict=True)
                   if n["resultado"] != "sin datos" or (hoy - date.fromisoformat(r["salida"])).days > 10]

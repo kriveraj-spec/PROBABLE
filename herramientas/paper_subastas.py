@@ -99,9 +99,14 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precio: float |
             continue
         prevista = date.fromisoformat(o["salida_prevista"])
         if (hoy == prevista and t >= CIERRE) or hoy > prevista:
+            if enviar:
+                try:
+                    o["salida_id"], _ = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), SIMBOLO, o["cantidad"])
+                except Exception as e:  # noqa: BLE001 — sigue abierta y se reintenta en la próxima corrida
+                    hecho.append(f"recompra rechazada {SIMBOLO}: {str(e)[:200]}")
+                    continue
             o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista
             if enviar:
-                o["salida_id"], _ = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), SIMBOLO, o["cantidad"])
                 guardar(ops)  # la orden aceptada se guarda antes de cualquier otra llamada que pueda fallar
             hecho.append(f"recompra {o['cantidad']} {SIMBOLO} ({o['estrategia']})")
     for p in planes:  # ventas en corto
@@ -116,9 +121,16 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precio: float |
         ops.append(o)
         if enviar and q > 0:
             # La cuenta es una sola: si otro libro tiene TLT en largo, el corto va en dos órdenes (ver orden_neta).
-            o["entrada_id"], hechas = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), SIMBOLO, -q)
-            o["cantidad"] = abs(hechas)
+            guardar(ops)  # antes de mandar: si la corrida muere a medias, no se vende dos veces
+            try:
+                o["entrada_id"], hechas = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), SIMBOLO, -q)
+                o["cantidad"] = abs(hechas)
+            except Exception as e:  # noqa: BLE001 — Alpaca puede rechazar: se anota, sin `entrada_id` no cuenta
+                o["error"] = str(e)[:300]
             guardar(ops)
+            if o.get("error"):
+                hecho.append(f"venta en corto rechazada {SIMBOLO}: {o['error'][:200]}")
+                continue
         hecho.append(f"vende en corto {q} {SIMBOLO} ({p['estrategia']})")
     for o in ops:
         for clave, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):

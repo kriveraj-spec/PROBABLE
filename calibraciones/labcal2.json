@@ -1,0 +1,306 @@
+{
+ "piezas": [
+  {
+   "id": "empleo",
+   "nombre": "acciones contra bonos el día del informe de empleo, con el mercado al alza",
+   "vieja": null,
+   "hoy": {
+    "espero_pb": 17.8,
+    "certeza": 0.999,
+    "vota": true,
+    "tamano": 0.249
+   },
+   "solo_previa": {
+    "espero_pb": 2.7,
+    "certeza": 0.88,
+    "vota": true,
+    "tamano": 0.19
+   },
+   "corregida": {
+    "espero_pb": 2.7,
+    "certeza": 0.88,
+    "vota": true,
+    "tamano": 0.19
+   }
+  },
+  {
+   "id": "fed",
+   "nombre": "víspera de la Fed",
+   "vieja": {
+    "media_pb": 32.7,
+    "error_pb": 18.9,
+    "n": 176
+   },
+   "hoy": {
+    "espero_pb": 15.7,
+    "certeza": 0.972,
+    "vota": true,
+    "tamano": 0.944
+   },
+   "solo_previa": {
+    "espero_pb": 1.4,
+    "certeza": 0.712,
+    "vota": false,
+    "tamano": 0.0
+   },
+   "corregida": {
+    "espero_pb": 1.8,
+    "certeza": 0.781,
+    "vota": false,
+    "tamano": 0.0
+   }
+  },
+  {
+   "id": "rebalanceo",
+   "nombre": "rebalanceo de fin de mes",
+   "vieja": {
+    "media_pb": 37.3,
+    "error_pb": 17.2,
+    "n": 264
+   },
+   "hoy": {
+    "espero_pb": 18.1,
+    "certeza": 0.848,
+    "vota": true,
+    "tamano": 0.348
+   },
+   "solo_previa": {
+    "espero_pb": 0.4,
+    "certeza": 0.558,
+    "vota": false,
+    "tamano": 0.0
+   },
+   "corregida": {
+    "espero_pb": 1.1,
+    "certeza": 0.676,
+    "vota": false,
+    "tamano": 0.0
+   }
+  },
+  {
+   "id": "rebalanceo_pares",
+   "nombre": "rebalanceo de fin de mes en 4 pares",
+   "vieja": null,
+   "hoy": {
+    "espero_pb": 25.7,
+    "certeza": 0.949,
+    "vota": true,
+    "tamano": 0.449
+   },
+   "solo_previa": {
+    "espero_pb": 0.6,
+    "certeza": 0.602,
+    "vota": false,
+    "tamano": 0.0
+   },
+   "corregida": {
+    "espero_pb": 0.6,
+    "certeza": 0.602,
+    "vota": false,
+    "tamano": 0.0
+   }
+  }
+ ],
+ "comprobacion": {
+  "hoy": {
+   "reglas": 7070,
+   "casos": 44,
+   "causas": 11,
+   "veredicto": "exagera",
+   "certeza": 0.821,
+   "promete": 0.698,
+   "cumple": 0.461,
+   "espero": 16.245,
+   "futuro": -2.752,
+   "dif_acierto": [
+    -0.237,
+    -0.287,
+    -0.188
+   ],
+   "dif_pb": [
+    -19.0,
+    -23.6,
+    -14.4
+   ],
+   "por_causa": {
+    "cambio de mes": {
+     "casos": 4,
+     "promete": 0.682,
+     "cumple": 0.503,
+     "espero": 15.5,
+     "futuro": -0.5
+    },
+    "cupones": {
+     "casos": 4,
+     "promete": 0.713,
+     "cumple": 0.447,
+     "espero": 17.6,
+     "futuro": -2.5
+    },
+    "dividendo_spy": {
+     "casos": 4,
+     "promete": 0.669,
+     "cumple": 0.492,
+     "espero": 16.2,
+     "futuro": -1.6
+    },
+    "empleo": {
+     "casos": 4,
+     "promete": 0.695,
+     "cumple": 0.459,
+     "espero": 15.6,
+     "futuro": -1.9
+    },
+    "feriados": {
+     "casos": 4,
+     "promete": 0.703,
+     "cumple": 0.537,
+     "espero": 15.9,
+     "futuro": 2.0
+    },
+    "fomc": {
+     "casos": 4,
+     "promete": 0.69,
+     "cumple": 0.423,
+     "espero": 16.4,
+     "futuro": -9.4
+    },
+    "ipc": {
+     "casos": 4,
+     "promete": 0.708,
+     "cumple": 0.401,
+     "espero": 15.7,
+     "futuro": -8.3
+    },
+    "opciones": {
+     "casos": 4,
+     "promete": 0.696,
+     "cumple": 0.457,
+     "espero": 16.4,
+     "futuro": -2.2
+    },
+    "quincena": {
+     "casos": 4,
+     "promete": 0.698,
+     "cumple": 0.377,
+     "espero": 15.3,
+     "futuro": -11.0
+    },
+    "silencio": {
+     "casos": 4,
+     "promete": 0.685,
+     "cumple": 0.579,
+     "espero": 17.3,
+     "futuro": 14.3
+    },
+    "subasta_larga": {
+     "casos": 4,
+     "promete": 0.745,
+     "cumple": 0.4,
+     "espero": 16.8,
+     "futuro": -9.1
+    }
+   }
+  },
+  "corregida": {
+   "reglas": 7070,
+   "casos": 44,
+   "causas": 11,
+   "veredicto": "exagera",
+   "certeza": 0.567,
+   "promete": 0.509,
+   "cumple": 0.461,
+   "espero": 0.423,
+   "futuro": -2.752,
+   "dif_acierto": [
+    -0.048,
+    -0.09,
+    -0.005
+   ],
+   "dif_pb": [
+    -3.2,
+    -8.0,
+    1.6
+   ],
+   "por_causa": {
+    "cambio de mes": {
+     "casos": 4,
+     "promete": 0.508,
+     "cumple": 0.503,
+     "espero": 0.4,
+     "futuro": -0.5
+    },
+    "cupones": {
+     "casos": 4,
+     "promete": 0.51,
+     "cumple": 0.447,
+     "espero": 0.5,
+     "futuro": -2.5
+    },
+    "dividendo_spy": {
+     "casos": 4,
+     "promete": 0.507,
+     "cumple": 0.492,
+     "espero": 0.4,
+     "futuro": -1.6
+    },
+    "empleo": {
+     "casos": 4,
+     "promete": 0.509,
+     "cumple": 0.459,
+     "espero": 0.4,
+     "futuro": -1.9
+    },
+    "feriados": {
+     "casos": 4,
+     "promete": 0.51,
+     "cumple": 0.537,
+     "espero": 0.4,
+     "futuro": 2.0
+    },
+    "fomc": {
+     "casos": 4,
+     "promete": 0.508,
+     "cumple": 0.423,
+     "espero": 0.4,
+     "futuro": -9.4
+    },
+    "ipc": {
+     "casos": 4,
+     "promete": 0.51,
+     "cumple": 0.401,
+     "espero": 0.4,
+     "futuro": -8.3
+    },
+    "opciones": {
+     "casos": 4,
+     "promete": 0.508,
+     "cumple": 0.457,
+     "espero": 0.4,
+     "futuro": -2.2
+    },
+    "quincena": {
+     "casos": 4,
+     "promete": 0.511,
+     "cumple": 0.377,
+     "espero": 0.4,
+     "futuro": -11.0
+    },
+    "silencio": {
+     "casos": 4,
+     "promete": 0.506,
+     "cumple": 0.579,
+     "espero": 0.4,
+     "futuro": 14.3
+    },
+    "subasta_larga": {
+     "casos": 4,
+     "promete": 0.514,
+     "cumple": 0.4,
+     "espero": 0.5,
+     "futuro": -9.1
+    }
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-25",
  "causas": {
   "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
   "ruido": "No hay señal: acierta como una moneda.",
@@ -1176,6 +1176,347 @@
     "lunes de caída"
    ],
    "referencia": "L-R2"
+  },
+  {
+   "id": "LAB-CM5",
+   "que": "comprar una vez por sesión las 4 acciones más fuertes de la primera hora frente a SPY, entre 31 grandes de 2015, y vender media hora antes del cierre (2016–2024)",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costo"
+   ],
+   "porque": "En acciones que no se habían mirado, elegir las más fuertes no suma nada: −0,55 pb por sesión frente a la media de las 31 (p 0,73). Tras costos pierde 4,4 pb por sesión (p 1,00; US$ 1.000 quedan en 362). La ventaja de LAB-CM4 no se repite fuera de sus 14 activos, casi todos fondos y tecnología.",
+   "rasgos": [
+    "fuerza relativa",
+    "intradía",
+    "los más fuertes del día",
+    "momentum",
+    "una operación al día"
+   ],
+   "referencia": "L-CM3"
+  },
+  {
+   "id": "LAB-PR1",
+   "que": "practicar a ciegas predicciones de sube/baja y de ganarle al grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea de 35 herramientas de gráficos en dos temporalidades",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "deriva"
+   ],
+   "porque": "3,4 millones de predicciones. En 2022–24 «sube o baja» acierta 51 a 53 %, igual o menos que decir siempre sube. «Le gana a su grupo» queda cerca a una hora (+0,60 puntos, p 0,007 con umbral 0,005) y al cierre (+0,66, p 0,011), positivo los nueve años, pero no pasa con diez pruebas. Las herramientas que mejor iban en 2016–21 no siguieron yendo mejor (correlación +0,08) y el acierto no subió con los años de práctica.",
+   "rasgos": [
+    "muchas herramientas",
+    "aprendizaje en línea",
+    "horas a días",
+    "sube o baja",
+    "indicadores"
+   ],
+   "referencia": "L-PR1"
+  },
+  {
+   "id": "LAB-PR2",
+   "que": "qué acción le gana a su grupo a una hora y al cierre, con el método de LAB-PR1 congelado, en 44 acciones nuevas (2017–2024), y cobrarlo comprando 5 y vendiendo en corto 5",
+   "resultado": "mixto",
+   "causas": [
+    "costos"
+   ],
+   "porque": "Acertar sí se repite: +0,57 puntos a una hora y +1,17 al cierre sobre decir siempre lo mismo (p < 0,001; 51,2 % al cierre, 52,9 % en el 20 % más seguro), positivo los ocho años. Pero vale 1,2 pb por operación antes de costos y operar cuesta unos 5: pierde 3,8 pb por operación. En 2023–24 la ventaja fue menor.",
+   "rasgos": [
+    "relativo al grupo",
+    "intradía",
+    "aprendizaje en línea",
+    "muchas herramientas"
+   ],
+   "referencia": "L-PR2"
+  },
+  {
+   "id": "LAB-SUB1",
+   "que": "TLT antes de subastas largas, solo con las que ya eran públicas 5 sesiones antes",
+   "resultado": "no_pasa",
+   "causas": [
+    "muestra_pequena",
+    "sin_replica"
+   ],
+   "porque": "En 2022–24 TLT rindió 8,9 pb menos por día que el resto, pero puede ser azar (p 0,142). En 2016–21 solo se pudo comprobar que el 25 % de las fechas ya era público. Deja sin sustento a LAB-50.",
+   "rasgos": [
+    "fecha pública",
+    "eventos",
+    "bonos"
+   ],
+   "referencia": "L-SUB1"
+  },
+  {
+   "id": "LAB-EX4",
+   "que": "cuánto apostar en cada señal del consejo (×1 a ×6), 10.000 caminos por combinación",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "×4 es el mayor tamaño que aguanta también si la ventaja es cero o va al revés. Con la ventaja encogida, aun así termina peor que SPY en 44 % de los caminos. Solo en el libro ficticio.",
+   "rasgos": [
+    "tamaño",
+    "simulación"
+   ],
+   "referencia": "investigacion/LAB_EX4_resultados.md"
+  },
+  {
+   "id": "LAB-ML1",
+   "que": "volver a juzgar en 1994–2015 las ideas propias que pasaron el diseño y buscar ahí una idea por fecha con flujo obligado",
+   "resultado": "mixto",
+   "causas": [
+    "sin_replica",
+    "sobreajuste",
+    "operacion"
+   ],
+   "porque": "Tercera corrida, la única válida: las dos primeras decidían el filtro con el cierre al que se entra. De 64 ideas se confirman 2, que son la misma señal de empleo ya conocida (SPY y DIA contra TLT); 20 no pasan el diseño al corregir, 12 se caen en 1994–2015, 25 no alcanzan y 5 no tienen sustituto. De 17 fechas buscadas en lo viejo pasa una nueva, los cupones del Tesoro, muy justa y con sustituto; con el TLT real gana solo 12 pb. Va a la sombra.",
+   "rasgos": [
+    "eventos",
+    "historia larga",
+    "sustitutos"
+   ],
+   "referencia": "L-ML1"
+  },
+  {
+   "id": "LAB-RT1",
+   "que": "siete ataques fijos a las señales que votan y a las ideas confirmadas",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "Las señales de empleo y de rebalanceo contra TLT aguantan los siete ataques. El rebalanceo en cuatro pares depende de sus mejores casos: sin el mejor 5 % queda en −2,1 pb. La idea de los cupones aguanta 6 de 7: pierde en 2004–08 y en 2014–18. Los ataques no son independientes ni suben el peso de nada.",
+   "rasgos": [
+    "robustez",
+    "eventos"
+   ],
+   "referencia": "L-RT1"
+  },
+  {
+   "id": "LAB-RT2",
+   "que": "siete ataques fijos a la víspera de la Fed",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "La víspera de la Fed aguanta los siete ataques en 247 reuniones: +34,8 pb en 1994–2015, medida de cierre a cierre, y +20,9 pb en 2016–24 en su ventana real. Desplazada 8 sesiones no gana casi nada. En 2012–2015, después del estudio que la publicó, +26,9 pb en 32 reuniones. Es robustez de una señal ya conocida (LAB-44), no una señal nueva, y no sube su peso.",
+   "rasgos": [
+    "robustez",
+    "eventos"
+   ],
+   "referencia": "L-RT2"
+  },
+  {
+   "id": "LAB-28",
+   "que": "deriva tras reportes, solo con reportes futuros",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Se juzga en vivo con reportes desde el 9-dic-2026; todavía no hay casos suficientes para un veredicto.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "coordinacion/Reportes_vivo.md"
+  },
+  {
+   "id": "LAB-42-CODEX-v1",
+   "que": "regla de dirección a dos horas de Codex, congelada",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Compite en la liga en vivo; su veredicto sale de ahí y todavía no hay sesiones suficientes.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB42_Codex_v1.md"
+  },
+  {
+   "id": "LAB-44b",
+   "que": "rango de 2 horas el día de la Fed que aprende de las reuniones anteriores",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "Pasa para el rango, no para la dirección: cubre 85,5 % de las ventanas del anuncio y el rango normal 57,7 % (49 reuniones, p menor que 0,0001).",
+   "rasgos": [
+    "fed",
+    "rango"
+   ],
+   "referencia": "investigacion/LAB44b_resultados.md",
+   "paso_en": "rango"
+  },
+  {
+   "id": "LAB-47",
+   "que": "noticias leídas por Claude con regla congelada noticias-v1",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Solo se puede juzgar hacia adelante; compite en la liga en vivo y todavía no hay sesiones suficientes.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB47.md"
+  },
+  {
+   "id": "LAB-48",
+   "que": "modo a presión: votar siempre sube o baja (forzado-v1)",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Compite en la liga en vivo para medir cuánto cuesta no poder esperar; todavía sin veredicto.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB48.md"
+  },
+  {
+   "id": "LAB-50b",
+   "que": "bonos antes de subastas largas, regla congelada subastas-v1 en vivo",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Sigue en la liga solo como observación: LAB-SUB1 ya mostró que la señal no pasa cuando se exige que la fecha fuera pública.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB50b.md"
+  },
+  {
+   "id": "LAB-T1",
+   "que": "mano caliente: copiar al competidor que viene ganando",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Compite en la liga en vivo; necesita 20 sesiones previas para empezar a copiar.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB_T1.md"
+  },
+  {
+   "id": "LAB-53",
+   "que": "miles de escenarios diarios con su justificación, comparados con lo real",
+   "resultado": "pendiente",
+   "causas": [],
+   "porque": "Se califica solo cada día en la nube; es un registro que crece, no una señal con veredicto.",
+   "rasgos": [
+    "en vivo"
+   ],
+   "referencia": "investigacion/LAB53.md"
+  },
+  {
+   "id": "AUD-E1",
+   "que": "Limitaciones de LAB-E1 y la calificación al cierre de entrada",
+   "resultado": "falla",
+   "causas": [
+    "operacion",
+    "retraso_datos"
+   ],
+   "porque": "Se reproduce 108/180 netos. Dos fechas erróneas, una omitida, siete anuncios movidos al lunes y decisión al mismo cierre. El primer intento de auditoría exigió por error 50 sesiones NYSE completas incluso en festivos de bonos. Corregido a 50 observaciones comunes. La pista subsiste con calendario corregido y filtro D−2. Evitar equiparar p de media y acierto.",
+   "rasgos": [],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "M03-BC",
+   "que": "Víspera de anuncios del BCE y Banco de Inglaterra en acciones europeas en dólares",
+   "resultado": "mixto",
+   "causas": [
+    "muestra_pequena",
+    "informacion_repetida"
+   ],
+   "porque": "En juicio 15/24 cada uno, Holm 0,626 y 0,683. Cuatro aciertos compartidos, quedan 11/20 cada uno sin solape. Sin confirmación. Revisión de Claude: 16 de 24 vísperas del BoE y 6 de 24 del BCE son día de la Fed. Sin ellas, 13/25 y −0,1 pb en 2022–24 (días sin repetir). No es una réplica independiente, y con 24 casos no se descarta un efecto menor. Separar siempre la Fed.",
+   "rasgos": [
+    "BCE",
+    "BoE",
+    "víspera monetaria europea"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "M03-FM",
+   "que": "Rebalanceo de fin de mes entre acciones y bono local a diez años en Europa y Japón",
+   "resultado": "no_pasa",
+   "causas": [
+    "deriva",
+    "sin_replica"
+   ],
+   "porque": "Medias negativas de diseño. En juicio 21/36 y 16/34, frente a 22/36 y 24/34 siempre largo en el diferencial, Holm 1.",
+   "rasgos": [
+    "fin de mes Europa",
+    "fin de mes Japón",
+    "JGB"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "LAB-M03",
+   "que": "Presión de compra de dólares por importadores en fechas gotobi con referencia diaria del BCE",
+   "resultado": "no_pasa",
+   "causas": [
+    "sin_replica",
+    "costos"
+   ],
+   "porque": "En juicio 101/190 frente a 59,56 % de control. −4,06 pb, Holm 1. No inferir comportamiento a minutos del fixing.",
+   "rasgos": [
+    "gotobi",
+    "pagos japoneses",
+    "USDJPY diario"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "AUD-233",
+   "que": "Auditoría del experimentador autónomo de eventos de PR 233 y 237",
+   "resultado": "falla",
+   "causas": [
+    "operacion",
+    "informacion_repetida"
+   ],
+   "porque": "#233 corta por ancla. #238 corrigió las salidas del diseño, pero admite entradas de juicio previas. Se decide con el mismo cierre y se redondea p antes de LORD++ incluso en el metaanálisis. Con ventanas solapadas el placebo iid de #233 rechazó 73 de 500 simulaciones sin señal al 5 %. No interpretar el marcador neto como acierto de dirección. Revisión de Claude (25-dic): el nivel exigido desde la prueba 42 es menor que el p mínimo posible (1/40.001). Van 64 pruebas y ninguna habría cambiado de veredicto (mejor p 0,0039).",
+   "rasgos": [],
+   "referencia": "L-M02"
+  },
+  {
+   "id": "LAB-PD1",
+   "que": "Cuota competitiva adjudicada a intermediarios primarios del Tesoro frente a su mediana previa de seis subastas del mismo plazo, TLT de 14 a 16 NY",
+   "resultado": "no_pasa",
+   "causas": [
+    "deriva",
+    "costos"
+   ],
+   "porque": "Diseño 62/143 frente a 78/143. En 2022–24 acierta 58/105 frente a 61/105 de siempre sube, p 0,7410. +0,019 pb netos y −2,80 al duplicar costes. No confundir con LAB-50, que usa fechas anteriores a subastas.",
+   "rasgos": [
+    "adjudicaciones competitivas",
+    "primary dealers",
+    "inventario de duración"
+   ],
+   "referencia": "L-PD1"
+  },
+  {
+   "id": "CX04",
+   "que": "Salir de SPY a efectivo cuando oro y bonos caen juntos a 20 sesiones (solo, con SPY cayendo, con memoria de cinco salidas o con meses parecidos), y cambiar de SPY a QQQ por liderazgo",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "sin_replica"
+   ],
+   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y obligar cinco sesiones al mes en QQQ pierde en ambos tramos. Recalculado con precios de Alpaca, salvo QQQ. No dar voto.",
+   "rasgos": [
+    "refugios correlacionados",
+    "veto conjunto GLD TLT"
+   ],
+   "referencia": "L-CX04"
+  },
+  {
+   "id": "LAB-CAL1",
+   "que": "si la certeza del consejo (previa de 20 pb) se cumple tres años después, en 11 ventanas entre 1994 y 2015",
+   "resultado": "no_pasa",
+   "causas": [
+    "sobreajuste",
+    "ruido"
+   ],
+   "porque": "Exagera. En ideas que pasaron una sola comprobación con p < 0,05 (121 casos) prometía 74 % de futuros positivos y salieron 46 %; esperaba +20,1 pb y dieron −3,0. En las elegidas entre miles (58 casos) prometía 77 % y salieron 53 %; esperaba +22,9 pb y dieron +4,8. Sin la Fed ni el empleo sale igual. Una previa de 2,5 pb describe mejor lo que pasó, también en las ventanas que no se usaron para elegirla. Mide la cuenta, no a cada señal: las que votan pasaron más pruebas que estas.",
+   "rasgos": [
+    "calibración",
+    "certeza"
+   ],
+   "referencia": "L-CAL1"
+  },
+  {
+   "id": "LAB-CAL2",
+   "que": "qué votaría el consejo con la certeza corregida (previa de 2,5 pb y evidencia de 1994–2015)",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "Aplicado al consejo el 25-dic-2026 (versión 2). Con la cuenta corregida solo vota el empleo (88 %). La víspera de la Fed queda en 78 % y el rebalanceo en 68 % (60 % en 4 pares), bajo el 80 % que hace falta. En las ventanas viejas la diferencia entre lo prometido y lo real baja de 24 puntos a unos 5 (intervalo de −9,0 a −0,5): todavía exagera un poco. La previa sale de reglas de calendario cualquiera y puede ser muy dura con una señal que tiene motivo económico.",
+   "rasgos": [
+    "calibración",
+    "certeza"
+   ],
+   "referencia": "L-CAL1"
   }
  ]
 }

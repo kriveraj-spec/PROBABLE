@@ -60,6 +60,13 @@ def exposicion(cierres: np.ndarray) -> tuple[float, str]:
     return DEFENSA, f"tendencia larga rota (media 50 {m50:.2f} < media 200 {m200:.2f}): base a la mitad"
 
 
+def cerradas(barras, hoy) -> np.ndarray:
+    """Cierres de sesiones anteriores a `hoy` (hora de Nueva York). Alpaca incluye el extremo `end` y la barra diaria lleva
+    fecha 00:00 NY: sin este filtro entraba la barra a medias de hoy en las medias (mismo fallo que el PR 260)."""
+    dias = barras.index.get_level_values("timestamp").tz_convert(NY).date
+    return barras.close.to_numpy(dtype=float)[dias < hoy]
+
+
 def paso(cli, ahora: datetime, enviar: bool, precio: float, cierres: np.ndarray) -> list[str]:
     ny = ahora.astimezone(NY)
     hoy, t = ny.date(), ny.time()
@@ -135,8 +142,8 @@ def main(argv: list[str] | None = None) -> None:
     b = datos.get_stock_bars(StockBarsRequest(symbol_or_symbols=SIMBOLO, timeframe=TimeFrame.Day,
                                               start=datetime.combine(hoy - timedelta(days=420), hora(0), NY),
                                               end=datetime.combine(hoy, hora(0), NY), feed=DataFeed.SIP,
-                                              adjustment=Adjustment.ALL)).df  # solo sesiones cerradas (hasta ayer)
-    for h in paso(cli, ahora, args.enviar, precio, b.close.to_numpy(dtype=float)):
+                                              adjustment=Adjustment.ALL)).df
+    for h in paso(cli, ahora, args.enviar, precio, cerradas(b, hoy)):
         print(h)
 
 

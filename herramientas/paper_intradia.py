@@ -52,6 +52,9 @@ PAUSA = 120  # segundos entre revisiones en bucle
 # horas se deja también una venta «al cierre» (MOC) en Alpaca: si no llega ninguna corrida, la posición igual
 # sale ese día. Cuando sí llega la corrida del vencimiento, se cancela esa red y se vende a mercado.
 TOLERANCIA_SALIDA = timedelta(minutes=20)  # una salida más tarde que esto ya no mide la estrategia: es «tardía»
+# Las corridas llegan cada 30 min pero no al segundo: sin esta holgura, una revisión 10 s antes de la hora de salida no
+# vendía y la siguiente salía 30 min tarde, fuera de la tabla (5 de 14 operaciones del 18 al 24-dic-2026).
+HOLGURA = timedelta(minutes=5)
 LATIDOS = RAIZ / "salidas" / "paper_latidos.json"  # horas de cada corrida con mercado abierto (por día)
 ESPERADAS = 13  # corridas por sesión con el despertador cada 30 min (9:35 a 15:35 de Nueva York)
 
@@ -229,7 +232,13 @@ def latido(ahora: datetime) -> None:
     LATIDOS.write_text(json.dumps(d), encoding="utf-8")
 
 
-def aviso_latidos(hoy: str, minimo: int = ESPERADAS - 3) -> str | None:
+def esperadas(dia: str) -> int:
+    """Corridas esperadas ese día: cada 30 min de 9:35 al cierre real (7 en los cierres de las 13:00)."""
+    fin = _cierre_mercado(datetime.fromisoformat(dia).date())
+    return min(ESPERADAS, int((fin.hour * 60 + fin.minute - (9 * 60 + 35)) // 30) + 1)
+
+
+def aviso_latidos(hoy: str, margen: int = 3) -> str | None:
     """Aviso si la última sesión con registro (anterior a `hoy`) tuvo muy pocas corridas de horas."""
     if not LATIDOS.exists():
         return None
@@ -238,9 +247,9 @@ def aviso_latidos(hoy: str, minimo: int = ESPERADAS - 3) -> str | None:
         return None
     dia = max(d)
     n = len(set(d[dia]))
-    if n >= minimo:
+    if n >= esperadas(dia) - margen:
         return None
-    return (f"El {dia} solo hubo {n} de {ESPERADAS} revisiones de horas ({', '.join(sorted(set(d[dia])))} NY): "
+    return (f"El {dia} solo hubo {n} de {esperadas(dia)} revisiones de horas ({', '.join(sorted(set(d[dia])))} NY): "
             "el despertador de la nube falló; las salidas de horas quedaron a cargo de la red al cierre.")
 
 
@@ -292,7 +301,7 @@ def paso(cli, ahora: datetime, enviar: bool, barras=None, prev=None) -> list[str
             # Ya no se puede cancelar la red (o no hubo corrida a tiempo): la salida es la red.
             red_es_salida(o, "red" if ahora >= vence + TOLERANCIA_SALIDA else "al_cierre")
             hechos.append(f"sale con la red al cierre {o['estrategia']} {o['simbolo']}")
-        elif ahora >= vence or ahora.time() >= _limite(ahora) or o["fecha"] != hoy:
+        elif ahora >= vence - HOLGURA or ahora.time() >= _limite(ahora) or o["fecha"] != hoy:
             if o.get("red_id"):
                 quitar = _quitar_red(cli, o["red_id"], enviar)
                 if quitar != "cancelada":  # ya se ejecutó o sigue retenida: esa es la salida
@@ -390,8 +399,8 @@ def _pie(ops: list[dict]) -> list[str]:
     if LATIDOS.exists():
         d = json.loads(LATIDOS.read_text(encoding="utf-8"))
         ult = sorted(d)[-5:]
-        pie.append("Revisiones con mercado abierto (se esperan " + str(ESPERADAS) + " por sesión): "
-                   + ", ".join(f"{k}: {len(set(d[k]))}" for k in ult) + ".")
+        pie.append("Revisiones con mercado abierto (hechas de esperadas): "
+                   + ", ".join(f"{k}: {len(set(d[k]))} de {esperadas(k)}" for k in ult) + ".")
     return [y for x in pie for y in (x, "")]
 
 

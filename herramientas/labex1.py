@@ -141,7 +141,7 @@ def construir(c: pd.DataFrame, ev: pd.DataFrame, empleo: list[date]) -> Historia
 
 def ajuste(h: Historia, ventaja: str, dentro: np.ndarray) -> dict[str, float]:
     """Cuánto sumar a cada operación para que su media neta (sobre el índice) sea la supuesta."""
-    w = co.pesos(co.leer_piezas(), [])
+    w = co.pesos(co.leer_piezas(), [], **co.PRIMERA)
     out = {}
     for p in PIEZAS:
         n = h.n[p][dentro].sum()
@@ -161,7 +161,7 @@ def tamanos(pieza: dict, n: np.ndarray, media: np.ndarray, error: np.ndarray) ->
     m0, e0 = pieza["evidencia"]["media_pb"], co.error_pb(pieza["evidencia"])
     vive = (n >= 5) & np.isfinite(error) & (error > 0)
     e2 = np.where(vive, np.where(vive, error, 1.0) ** -2.0, 0.0)
-    prec = 1 / co.TAU**2 + e0**-2 + e2
+    prec = 1 / co.TAU_INICIAL**2 + e0**-2 + e2
     esp = (m0 / e0**2 + np.where(vive, media, 0.0) * e2) / prec
     prob = ndtr(esp * np.sqrt(prec))
     corte = 0.5 ** len(pieza.get("dudas") or [])

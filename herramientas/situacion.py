@@ -36,11 +36,11 @@ def ultimos(diario: list[dict], clave: str, filtro=lambda p: True) -> dict[str, 
 
 
 def proxima_diaria(ahora: datetime) -> datetime:
-    """La corrida diaria de paper.yml es a las 21:30 UTC de lunes a viernes."""
-    t = ahora.replace(hour=21, minute=30, second=0, microsecond=0)
+    """La corrida diaria de paper.yml la lanza cron-job.org a las 18:15 de Nueva York, de lunes a viernes."""
+    t = ahora.astimezone(paper_intradia.NY).replace(hour=18, minute=15, second=0, microsecond=0)
     while t <= ahora or t.weekday() >= 5:
         t += timedelta(days=1)
-    return t
+    return t.astimezone(UTC)
 
 
 def linea_liga() -> str:
