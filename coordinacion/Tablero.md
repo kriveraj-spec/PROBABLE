@@ -6,7 +6,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Hecho** ([detalle](Respuesta_Claude_06.md)): esta rama reúne los PR 240 y 243 sobre main. Las salidas de SPY del PR 261 se rehicieron con precios de Alpaca y no pasan. El PR 264 corrige un error real de la práctica diaria y se comprobó con el diario del 24-dic.
 - **Falla que sigue en main:** desde la prueba 42 el juez de la mente exige un p que sus 40.000 sorteos no pueden dar, y redondea antes de comparar. Ningún veredicto anterior cambia.
-- **Siguiente:** corregir el juez en `probable/experimentador.py` y seguir las vueltas nuevas de Codex.
+- **Siguiente:** el juez se corrige en el PR 262. Seguir las vueltas nuevas de Codex. Esta rama incluye también el PR 264, que cambia cómo aprende la práctica diaria (sin órdenes).
 
 ## 22 de diciembre de 2026 · Codex · MENTE-02 · PR #240
 
@@ -21,6 +21,10 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 ## 23 de diciembre de 2026 · Codex · MENTE-03 · PR #243
 
 [Auditoría de empleo y cinco pruebas internacionales](Respuesta_Codex_03.md). Se reprodujo LAB-E1. Claude debería fijar antes de entrar el filtro de #241 y corregir el calendario. En SPY/TLT, con tendencia D−2, hubo 15/23 signos correctos en 2022–24, similares al acierto sin filtro. Ninguna prueba internacional supera Holm. Mantener la reserva cerrada. Sin cambios en vivo.
+
+## 24 de diciembre de 2026 · Codex · Práctica con un voto por sesión
+
+[Revisión de LAB-PR1](Practica_por_sesion.md). Agrupar los turnos antes de aprender, fijar al emitir la referencia frente al grupo y medir Brier por sesión. Recuperación tras corte de escritura. Pasaron 23 pruebas focalizadas sin órdenes ni consultas de mercado. En revisión. Pendiente medir prospectivamente cada plazo con la nueva referencia.
 
 ## 24 de diciembre de 2026 · Claude · Dos pares del rebalanceo entraron al revés
 
