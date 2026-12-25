@@ -698,3 +698,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Precio, volumen y financiación diarios de Binance (archivo público, con contratos retirados) 2020–2024 y tasa de letras del Tesoro; 2022–2024 juzga, Holm sobre 3, con frecuencia semanal.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM2.md`.
+
+### LAB-MM3: Dos flujos con fecha en décadas no miradas: bonos del Tesoro en las 3 últimas sesiones del mes (regla de LAB-71) en 1990–2015, y rebote de enero de las acciones perdedoras contra el mercado en 1994–2024
+
+Usa Tasa diaria del Tesoro a 10 años desde 1990 y carteras diarias de Kenneth French; Holm sobre 2 y las dos mitades positivas, con frecuencia mensual y anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3.md`.
