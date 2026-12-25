@@ -1,11 +1,13 @@
 from datetime import date, datetime
 
+import pandas as pd
 import pytest
 from alpaca_falso import AlpacaFalso
 
 from herramientas import paper_rebalanceo as pr
 
 NY = pr.NY
+MAL_ENTRADOS = pr.MAL_ENTRADOS
 
 
 def Falso(fallar=()):
@@ -15,6 +17,7 @@ def Falso(fallar=()):
 @pytest.fixture(autouse=True)
 def diario(tmp_path, monkeypatch):
     monkeypatch.setattr(pr, "DIARIO", tmp_path / "r.jsonl")
+    monkeypatch.setattr(pr, "MAL_ENTRADOS", set())  # las pruebas usan el 23-dic como fecha cualquiera
 
 
 def _solo(planes, estrategia="rebalanceo_fin_mes"):
@@ -167,3 +170,23 @@ def test_cierre_que_cruza_a_corto_deja_abierta_la_fraccion():
     pr.paso(cli, datetime(2027, 1, 4, 9, 35, tzinfo=NY), True, [], PRECIOS, BASE)
     assert pr.abiertas() == {} and cli.pos["TLT"] == 2.5
     assert not pr.resultados(pr.leer()).tardia.any()
+
+
+def test_la_base_es_el_cierre_del_mes_anterior_aunque_alpaca_devuelva_el_dia_1():
+    dias = pd.to_datetime(["2026-11-27 05:00", "2026-11-30 05:00", "2026-12-01 05:00"], utc=True)  # 00:00 NY
+    b = pd.concat([pd.DataFrame({"symbol": s, "timestamp": dias, "close": c})
+                   for s, c in (("SPY", [1.0, 2.0, 3.0]), ("TLT", [4.0, 5.0, 6.0]))])
+    assert pr.base_mes(b, date(2026, 12, 1)) == {"SPY": 2.0, "TLT": 5.0}
+
+
+def test_pares_que_entraron_al_reves_se_cierran_y_no_cuentan(monkeypatch):
+    monkeypatch.setattr(pr, "MAL_ENTRADOS", MAL_ENTRADOS)
+    comun = {"fecha": "2026-12-23", "salida_prevista": "2026-12-31", "precio_entrada": 100.0, "entrada_id": "x"}
+    pr.guardar([{**comun, "estrategia": e, "par": par, "simbolo": s, "lado": lado, "cantidad": q} for e, par, s, lado, q in (
+        ("rebalanceo_fin_mes", "SPY−TLT", "TLT", -1, 37), ("rebalanceo_fin_mes", "SPY−TLT", "SPY", 1, 4),
+        ("rebalanceo_pares", "IWM−TLT", "TLT", -1, 18), ("rebalanceo_pares", "IWM−TLT", "IWM", 1, 5),
+        ("rebalanceo_pares", "SPY−IEF", "IEF", -1, 16), ("rebalanceo_pares", "SPY−IEF", "SPY", 1, 2))])
+    cli = AlpacaFalso({"SPY": 22.416, "TLT": 6.6, "IEF": -16, "IWM": 5}, PRECIOS)
+    pr.paso(cli, datetime(2026, 12, 28, 9, 35, tzinfo=NY), True, [], PRECIOS, BASE)
+    assert pr.abiertas() == {"TLT": -18, "IWM": 5}
+    assert pr.resultados(pr.leer()).empty and pr.informe(pr.leer()).count("Entró al revés") == 2

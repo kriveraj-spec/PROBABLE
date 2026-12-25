@@ -115,9 +115,20 @@ def incompletos(ops: list[dict]) -> set[tuple[str, str, str]]:
     return {clave(o) for o in ops if not o.get("entrada_id")}
 
 
+# 23-dic-2026: la base del mes salió del cierre del 1-dic y no del 30-nov (ver `base_mes`), y estos dos pares entraron al
+# revés de lo que manda la regla (con la base correcta: SPY−TLT +163 pb, SPY−IEF +67 pb). IWM−TLT sí iba bien. No miden
+# la señal: se cierran y no cuentan, aunque al 24-dic iban ganando.
+MAL_ENTRADOS = {("2026-12-23", "rebalanceo_fin_mes", "SPY−TLT"), ("2026-12-23", "rebalanceo_pares", "SPY−IEF")}
+
+
+def excluidos(ops: list[dict]) -> set[tuple[str, str, str]]:
+    """Pares que se cierran cuanto antes y no cuentan en el marcador: incompletos o entrados con la señal mal calculada."""
+    return incompletos(ops) | (MAL_ENTRADOS & {clave(o) for o in ops})
+
+
 def completas(ops: list[dict]) -> list[dict]:
-    """Patas de pares que entraron enteros: las únicas que cuentan en el marcador."""
-    malos = incompletos(ops)
+    """Patas de pares que entraron enteros y bien calculados: las únicas que cuentan en el marcador."""
+    malos = excluidos(ops)
     return [o for o in ops if clave(o) not in malos]
 
 
@@ -132,7 +143,7 @@ def prevista(o: dict) -> date:
 
 def _cerrar(cli, ny: datetime, enviar: bool, ops: list[dict]) -> list[str]:
     """Cierra lo vencido y las patas sueltas de pares incompletos, con una orden neta por símbolo."""
-    hoy, hecho, malos = ny.date(), [], incompletos(ops)
+    hoy, hecho, malos = ny.date(), [], excluidos(ops)
     por_simbolo: dict[str, list[dict]] = {}
     for o in ops:
         if "salida_id" in o or not o.get("entrada_id"):
@@ -158,7 +169,7 @@ def _cerrar(cli, ny: datetime, enviar: bool, ops: list[dict]) -> list[str]:
             o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista(o) and not o.get("residuo")
             if enviar:
                 o["salida_id"] = ids
-            hecho.append(f"cierra {o['cantidad']} {s} ({o['estrategia']}{', par incompleto' if clave(o) in malos else ''})")
+            hecho.append(f"cierra {o['cantidad']} {s} ({o['estrategia']}{', fuera del marcador' if clave(o) in malos else ''})")
         if enviar:
             guardar(ops)
     return hecho
@@ -265,16 +276,23 @@ def informe(ops: list[dict]) -> str:
     for o in abiertas_:
         lineas.append(f"- Abierta: {'largo' if o['lado'] > 0 else 'corto'} {o['cantidad']} {o['simbolo']} ({o['estrategia']}) "
                       f"hasta el {o['salida_prevista']}.")
-    for f, e, par in sorted(incompletos(ops)):
+    for f, e, par in sorted(excluidos(ops)):
         patas = [o for o in ops if clave(o) == (f, e, par)]
         usd = sum(o["lado"] * o["cantidad"] * (o["precio_salida"] - o["precio_entrada"]) for o in patas
                   if o.get("precio_entrada") and o.get("precio_salida"))
-        lineas.append(f"- Par incompleto, fuera del marcador: {par} ({e}, {f}); pata suelta: US$ {usd:+,.2f} ya cerrados.")
+        lineas.append(f"- {'Entró al revés' if (f, e, par) in MAL_ENTRADOS else 'Par incompleto'}, fuera del marcador: {par} ({e}, {f}): US$ {usd:+,.2f} ya cerrados.")
     if r.empty:
         return "\n".join([*lineas, "", "Aún sin operaciones cerradas.", ""])
     lineas += ["", "| estrategia | entrada | US$ | tardía |", "|---|---|---:|---|"]
     lineas += [f"| {x.estrategia} | {x.fecha} | {x.usd:+,.2f} | {'sí' if x.tardia else 'no'} |" for x in r.itertuples()]
     return "\n".join([*lineas, ""])
+
+
+def base_mes(barras: pd.DataFrame, ini: date) -> dict[str, float]:
+    """Último cierre ANTERIOR al día `ini` por símbolo. Alpaca incluye el extremo `end`: la barra diaria del día 1 lleva
+    la hora 00:00 NY y entraba como base (23-dic-2026), así que se filtra por fecha y no por posición."""
+    b = barras.loc[pd.to_datetime(barras.timestamp, utc=True).dt.tz_convert(NY).dt.date < ini].sort_values("timestamp")
+    return {s: float(g.close.iloc[-1]) for s, g in b.groupby("symbol")}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -310,7 +328,7 @@ def main(argv: list[str] | None = None) -> None:
                                               start=datetime.combine(ini - timedelta(days=10), hora(0), NY),
                                               end=datetime.combine(ini, hora(0), NY), feed=DataFeed.SIP,
                                               adjustment=Adjustment.ALL)).df.reset_index()
-    base = {s: float(g.sort_values("timestamp").close.iloc[-1]) for s, g in b.groupby("symbol")}
+    base = base_mes(b, ini)
     for h in paso(cli, ahora, args.enviar, planes, precios, base):
         print(h)
     if args.enviar:
