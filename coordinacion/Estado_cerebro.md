@@ -632,3 +632,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa velas de 30 minutos y diarias de 44 acciones no usadas antes, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR2.md`.
+
+### LAB-RB1: Rebalanceo por umbral: vender acciones contra bonos cuando una cartera 60/40 se desvía, cualquier día
+
+Usa desviación diaria de carteras 60/40 simuladas con 26 umbrales, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_RB1.md`.

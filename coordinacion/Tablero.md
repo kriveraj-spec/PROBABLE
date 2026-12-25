@@ -2,6 +2,10 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · LAB-RB1: el rebalanceo de todos los días (en curso)
+
+- **Idea:** los fondos no solo rebalancean a fin de mes; también cuando su cartera se desvía. Harvey, Mazzoleni y Melone (2025) miden unos 16 pb al día siguiente. Protocolo escrito antes de ver datos: [LAB_RB1](../investigacion/LAB_RB1.md). Se mide con costos y sin los días de LAB-74. No toca órdenes ni lo que corre en vivo.
+
 ## 25 de diciembre de 2026 · Claude · Revisión general de errores
 
 - **Pedido de Rivera:** revisar todos los errores habidos y por haber. Se leyó lo que opera, decide o informa cifras y se comparó con lo que se probó con historia. Cifras: [LAB-AUD1](../investigacion/LAB_AUD1_resultados.md), solo lectura. Repite lo publicado con dos decimales de % en todos los libros salvo los dos que usan el VIX o el pronóstico, así que la corrección es fiable.
