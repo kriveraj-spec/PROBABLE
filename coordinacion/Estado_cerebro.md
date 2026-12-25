@@ -716,3 +716,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Rendimientos mensuales por sector y país de Jensen, Kelly y Pedersen; una sola prueba, con frecuencia mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SR1.md`.
+
+### LAB-PR3: Operar solo cuando lo esperado frente al grupo supera el costo, aprendiendo el tamaño del movimiento, en 54 acciones movidas nuevas
+
+Usa velas de 30 minutos y diarias de 54 acciones movidas no usadas antes, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR3.md`.
