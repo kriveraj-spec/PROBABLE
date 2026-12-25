@@ -5,10 +5,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 ## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
 
 - **Pedido de Rivera:** probar, retar e innovar con el cerebro sin parar.
-- **Memoria larga (LAB-ML1):** 64 ideas propias vueltas a juzgar en 1994–2015: 4 confirmadas (el empleo en SPY y DIA contra TLT cuenta como una sola señal, ya conocida; SBUX y CVX antes de subastas, débiles), 16 se caen, 1 eco, 27 no alcanzan, 16 sin sustituto. De 17 fechas buscadas en lo viejo no pasa ninguna. [Tablas](../investigacion/LAB_ML1_resultados.md).
-- **Retador (LAB-RT1):** siete ataques a siete señales. Seis aguantan todo. El rebalanceo en cuatro pares queda en −2,1 pb sin su mejor 5 % de casos. Ningún peso cambia. La víspera de la Fed no se pudo atacar porque entra o sale a una hora del día. [Tablas](../investigacion/LAB_RT1_resultados.md).
+- **Memoria larga (LAB-ML1), tercera corrida.** Las dos primeras decidían el filtro con el cierre al que se entra (hallazgo de LAB-AUD1) y no valen. Con la regla corregida, de 64 ideas se confirman 2, que son la misma señal de empleo ya conocida. 20 ya no pasan el diseño, 12 se caen en 1994–2015, 25 no alcanzan y 5 no tienen sustituto. SBUX y CVX antes de subastas dejan de estar confirmadas. [Tablas](../investigacion/LAB_ML1_resultados.md).
+- **Una pista nueva, débil:** ir contra los últimos 5 días de TLT antes del pago de cupones del Tesoro. Pasa muy justa (p 0,0029 contra 0,0031) con el sustituto; con el TLT real gana 12 pb en 17 casos y pierde en dos de seis épocas. Solo se anota en sombra, sin dinero ficticio. Primera fecha: 16 de febrero de 2027 (el 15 es feriado).
+- **Retador (LAB-RT1):** empleo y rebalanceo contra TLT aguantan los siete ataques. El rebalanceo en cuatro pares queda en −2,1 pb sin su mejor 5 % de casos. [Tablas](../investigacion/LAB_RT1_resultados.md).
+- **Veredictos viejos:** el libro de experimentos no se reescribe. La primera noche tras fusionar se vuelven a medir los que usaban la regla vieja y la corrección se aplica al leer. Solo puede bajar de nivel. Así salen de su libro las ideas que ya no llegan.
 - **Mente:** cada noche usa las dos cosas para retirar ideas; ya no sostiene LAB-50, que LAB-SUB1 tumbó; suelta lecturas que nadie toma en siete reflexiones; cuenta qué aprendió. Un examen de 36 preguntas quedó como prueba automática.
-- **No cambia:** `paper.yml`, órdenes, límites ni pesos del consejo. El 2025 en adelante sigue sellado.
+- **No cambia (parte de la mente):** `paper.yml`, órdenes, límites ni pesos del consejo. La rama incluye el PR 263, que va primero. El 2025 en adelante sigue sellado.
 - **Pendiente:** revisión de Rivera del PR. Primera señal en vivo de la mente: empleo, 7 al 8 de enero.
 
 ## 25 de diciembre de 2026 · Claude · Revisión general de errores

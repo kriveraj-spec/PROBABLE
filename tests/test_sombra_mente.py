@@ -94,7 +94,8 @@ def test_marcador_y_seccion():
     assert "Seguimiento en sombra" in sm.seccion(regs) and "| prometedora | 1 | 1 | 1 (100 %) | 0 | 0 |" in sm.seccion(regs)
 
 
-def test_candidatos_por_nivel():
+def test_candidatos_por_nivel(monkeypatch):
+    monkeypatch.setattr(sm, "halladas_en_lo_viejo", list)
     libro = [{"espec": {"evento": "empleo", "activo": "DIA", "desfase": 0, "dias": 1, "modo": "vs_TLT",
                         "filtro": "tend_arriba"}, "verificacion": {"p": 0.03},
               "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)"},

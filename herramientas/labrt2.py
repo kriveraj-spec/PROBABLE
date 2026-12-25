@@ -65,7 +65,7 @@ def main() -> None:
     datos = Path(sys.argv[1] if len(sys.argv) > 1 else "datos")
     partes = []
     for f in sorted(datos.glob("*_15m_sip_*.parquet")):
-        if f.name.split("_")[0] in INDICES:
+        if f.name.split("_")[0].upper() in INDICES:
             partes.append(previa(leer_rango(f, FIN)))
     x = retar(ml.mercado(datos / "memoria_larga"), mercado_de_visperas(pd.concat(partes, ignore_index=True)))
     SALIDA.write_text(json.dumps([x], ensure_ascii=False, indent=1), encoding="utf-8")

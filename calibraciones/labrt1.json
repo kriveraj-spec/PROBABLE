@@ -200,83 +200,119 @@
   }
  },
  {
-  "id": "X-dd0894deec",
-  "nombre": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-  "casos": 445,
-  "neto_pb": 25.8,
-  "p_viejos": 0.0002999850007499625,
-  "neto_viejo_pb": 19.7,
-  "neto_nuevo_pb": 34.2,
+  "id": "X-83279c6d73",
+  "nombre": "Comprar XLF contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+  "casos": 243,
+  "neto_pb": 44.1,
+  "p_viejos": 9.99950002499875e-05,
+  "neto_viejo_pb": 37.6,
+  "neto_nuevo_pb": 61.3,
   "resistencia": 7,
   "ataques": {
    "viejos": {
     "aguanta": true,
-    "que": "258 casos en 1994–2015: +19.7 pb netos, p 0.0003"
+    "que": "177 casos en 1994–2015: +37.6 pb netos, p 0.0001"
    },
    "costos": {
     "aguanta": true,
-    "que": "con costos dobles, +10.8 pb en 1994–2015 y +25.4 pb en 2016–24"
+    "que": "con costos dobles, +29.7 pb en 1994–2015 y +53.4 pb en 2016–24"
    },
    "suerte": {
     "aguanta": true,
-    "que": "sin sus 23 mejores casos: +5.1 pb"
+    "que": "sin sus 13 mejores casos: +25.5 pb"
    },
    "corrida": {
     "aguanta": true,
-    "que": "en su fecha +25.8 pb; 8 sesiones antes -3.6 y después -4.8"
+    "que": "en su fecha +44.1 pb; 8 sesiones antes -7.0 y después -11.9"
    },
    "epocas": {
     "aguanta": true,
-    "que": "gana en 6 de 6: 1994–1998 +11, 1999–2003 +11, 2004–2008 +31, 2009–2013 +28, 2014–2018 +11, 2019–2024 +36"
+    "que": "gana en 6 de 6: 1994–1998 +27, 1999–2003 +25, 2004–2008 +24, 2009–2013 +76, 2014–2018 +39, 2019–2024 +67"
    },
    "crisis": {
     "aguanta": true,
-    "que": "sin 2008, 2009 ni 2020: +14.1 pb"
+    "que": "sin 2008, 2009 ni 2020: +36.0 pb"
    },
    "muletas": {
     "aguanta": true,
-    "que": "sin el filtro: +9.5 pb en 736 casos"
+    "que": "sin el filtro: +15.4 pb en 362 casos"
    }
+  },
+  "eco": {
+   "viejo": {
+    "n": 176,
+    "media_pb": 38.79,
+    "acierto": 0.6591,
+    "acierto_base": 0.4837,
+    "p": 0.0001
+   },
+   "reciente": {
+    "n": 23,
+    "media_pb": 74.68,
+    "acierto": 0.6957,
+    "acierto_base": 0.5275,
+    "p": 0.0053
+   },
+   "p_conjunta": 8.188706080112129e-06,
+   "propia": true
   }
  },
  {
-  "id": "X-9137d46e07",
-  "nombre": "Comprar CVX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-  "casos": 425,
-  "neto_pb": 30.4,
-  "p_viejos": 0.00359982000899955,
-  "neto_viejo_pb": 17.2,
-  "neto_nuevo_pb": 46.2,
-  "resistencia": 7,
+  "id": "X-fd650d51db",
+  "nombre": "Ir contra el movimiento de 5 sesiones de TLT 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+  "casos": 54,
+  "neto_pb": 31.5,
+  "p_viejos": 0.00119994000299985,
+  "neto_viejo_pb": 40.5,
+  "neto_nuevo_pb": 12.1,
+  "resistencia": 6,
   "ataques": {
    "viejos": {
     "aguanta": true,
-    "que": "231 casos en 1994–2015: +17.2 pb netos, p 0.0036"
+    "que": "37 casos en 1994–2015: +40.5 pb netos, p 0.0012"
    },
    "costos": {
     "aguanta": true,
-    "que": "con costos dobles, +8.4 pb en 1994–2015 y +37.4 pb en 2016–24"
+    "que": "con costos dobles, +37.6 pb en 1994–2015 y +9.3 pb en 2016–24"
    },
    "suerte": {
     "aguanta": true,
-    "que": "sin sus 22 mejores casos: +10.2 pb"
+    "que": "sin sus 3 mejores casos: +17.4 pb"
    },
    "corrida": {
     "aguanta": true,
-    "que": "en su fecha +30.4 pb; 8 sesiones antes -4.3 y después -10.6"
+    "que": "en su fecha +31.5 pb; 8 sesiones antes -11.0 y después -9.7"
    },
    "epocas": {
-    "aguanta": true,
-    "que": "gana en 5 de 6: 1994–1998 -13, 1999–2003 +55, 2004–2008 +9, 2009–2013 +25, 2014–2018 +8, 2019–2024 +60"
+    "aguanta": false,
+    "que": "gana en 4 de 6: 1994–1998 +31, 1999–2003 +98, 2004–2008 -14, 2009–2013 +50, 2014–2018 -32, 2019–2024 +36"
    },
    "crisis": {
     "aguanta": true,
-    "que": "sin 2008, 2009 ni 2020: +21.9 pb"
+    "que": "sin 2008, 2009 ni 2020: +27.1 pb"
    },
    "muletas": {
     "aguanta": true,
-    "que": "sin el filtro: +16.7 pb en 736 casos"
+    "que": "vendiendo +34.1 pb (16); comprando +30.5 pb (38); sin el filtro +7.1 pb (124)"
    }
+  },
+  "eco": {
+   "viejo": {
+    "n": 33,
+    "media_pb": 38.44,
+    "acierto": 0.7576,
+    "acierto_base": 0.5143,
+    "p": 0.003
+   },
+   "reciente": {
+    "n": 8,
+    "media_pb": 26.24,
+    "acierto": 0.5,
+    "acierto_base": 0.4513,
+    "p": 0.2167
+   },
+   "p_conjunta": 0.005420783672926079,
+   "propia": true
   }
  }
 ]

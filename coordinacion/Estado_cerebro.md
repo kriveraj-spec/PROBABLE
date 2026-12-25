@@ -644,3 +644,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; barras diarias SIP 2016–2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_RT1.md`.
+
+### LAB-RT2: Retar la víspera de la Fed con siete ataques: velas de 15 minutos en 2016–24 y cierre a cierre con sustitutos en 1994–2015
+
+Usa velas de 15 minutos SIP de SPY, QQQ, IWM y DIA 2016–2024; industrias y mercado de Kenneth French 1994–2015, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_RT2.md`.

@@ -9,8 +9,12 @@ Pre-registro: `investigacion/LAB_RT1.md`. Generado por `herramientas/labrt1.py`.
 | rebalanceo de fin de mes en 4 pares | 371 | +26.1 pb | +53.3 pb | 6 de 7 |
 | Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 251 | +23.0 pb | +52.8 pb | 7 de 7 |
 | Comprar SPY contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 250 | +23.2 pb | +43.1 pb | 7 de 7 |
-| Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 445 | +19.7 pb | +34.2 pb | 7 de 7 |
-| Comprar CVX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 425 | +17.2 pb | +46.2 pb | 7 de 7 |
+| Comprar XLF contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 243 | +37.6 pb | +61.3 pb | 7 de 7 |
+| Ir contra el movimiento de 5 sesiones de TLT 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es) | 54 | +40.5 pb | +12.1 pb | 6 de 7 |
+
+**Comprar XLF contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)**, sin días de la Fed ni del empleo: +38.8 pb en 176 casos viejos y +74.7 pb en 23 de 2022–24, p conjunta 0.0000: es señal propia.
+
+**Ir contra el movimiento de 5 sesiones de TLT 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)**, sin días de la Fed ni del empleo: +38.4 pb en 33 casos viejos y +26.2 pb en 8 de 2022–24, p conjunta 0.0054: es señal propia.
 
 ## acciones contra bonos el día del informe de empleo, con el mercado al alza
 
@@ -62,22 +66,22 @@ Pre-registro: `investigacion/LAB_RT1.md`. Generado por `herramientas/labrt1.py`.
 - Aguanta · sin las crisis: sin 2008, 2009 ni 2020: +27.9 pb.
 - Aguanta · sin muletas: sin el filtro: +13.4 pb en 362 casos.
 
-## Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)
+## Comprar XLF contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)
 
-- Aguanta · años viejos: 258 casos en 1994–2015: +19.7 pb netos, p 0.0003.
-- Aguanta · costos dobles: con costos dobles, +10.8 pb en 1994–2015 y +25.4 pb en 2016–24.
-- Aguanta · sin su suerte: sin sus 23 mejores casos: +5.1 pb.
-- Aguanta · fecha corrida: en su fecha +25.8 pb; 8 sesiones antes -3.6 y después -4.8.
-- Aguanta · todas las épocas: gana en 6 de 6: 1994–1998 +11, 1999–2003 +11, 2004–2008 +31, 2009–2013 +28, 2014–2018 +11, 2019–2024 +36.
-- Aguanta · sin las crisis: sin 2008, 2009 ni 2020: +14.1 pb.
-- Aguanta · sin muletas: sin el filtro: +9.5 pb en 736 casos.
+- Aguanta · años viejos: 177 casos en 1994–2015: +37.6 pb netos, p 0.0001.
+- Aguanta · costos dobles: con costos dobles, +29.7 pb en 1994–2015 y +53.4 pb en 2016–24.
+- Aguanta · sin su suerte: sin sus 13 mejores casos: +25.5 pb.
+- Aguanta · fecha corrida: en su fecha +44.1 pb; 8 sesiones antes -7.0 y después -11.9.
+- Aguanta · todas las épocas: gana en 6 de 6: 1994–1998 +27, 1999–2003 +25, 2004–2008 +24, 2009–2013 +76, 2014–2018 +39, 2019–2024 +67.
+- Aguanta · sin las crisis: sin 2008, 2009 ni 2020: +36.0 pb.
+- Aguanta · sin muletas: sin el filtro: +15.4 pb en 362 casos.
 
-## Comprar CVX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)
+## Ir contra el movimiento de 5 sesiones de TLT 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)
 
-- Aguanta · años viejos: 231 casos en 1994–2015: +17.2 pb netos, p 0.0036.
-- Aguanta · costos dobles: con costos dobles, +8.4 pb en 1994–2015 y +37.4 pb en 2016–24.
-- Aguanta · sin su suerte: sin sus 22 mejores casos: +10.2 pb.
-- Aguanta · fecha corrida: en su fecha +30.4 pb; 8 sesiones antes -4.3 y después -10.6.
-- Aguanta · todas las épocas: gana en 5 de 6: 1994–1998 -13, 1999–2003 +55, 2004–2008 +9, 2009–2013 +25, 2014–2018 +8, 2019–2024 +60.
-- Aguanta · sin las crisis: sin 2008, 2009 ni 2020: +21.9 pb.
-- Aguanta · sin muletas: sin el filtro: +16.7 pb en 736 casos.
+- Aguanta · años viejos: 37 casos en 1994–2015: +40.5 pb netos, p 0.0012.
+- Aguanta · costos dobles: con costos dobles, +37.6 pb en 1994–2015 y +9.3 pb en 2016–24.
+- Aguanta · sin su suerte: sin sus 3 mejores casos: +17.4 pb.
+- Aguanta · fecha corrida: en su fecha +31.5 pb; 8 sesiones antes -11.0 y después -9.7.
+- **Se rompe** · todas las épocas: gana en 4 de 6: 1994–1998 +31, 1999–2003 +98, 2004–2008 -14, 2009–2013 +50, 2014–2018 -32, 2019–2024 +36.
+- Aguanta · sin las crisis: sin 2008, 2009 ni 2020: +27.1 pb.
+- Aguanta · sin muletas: vendiendo +34.1 pb (16); comprando +30.5 pb (38); sin el filtro +7.1 pb (124).
