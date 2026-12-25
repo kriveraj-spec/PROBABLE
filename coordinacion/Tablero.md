@@ -73,6 +73,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Arreglo (PR para revisión):** `base_mes` filtra por fecha. Los dos pares se cierran en la primera corrida tras fusionar y quedan fuera del marcador, aunque al 24-dic iban ganando US$ 47 simulados. No se abren al revés tarde: sería otra regla. La señal correcta de diciembre se califica igual en `Rebalanceo.md`, sin órdenes.
 - **Marcador:** el SPY de comparación arranca en el cierre del 18-dic (727,39) y la base compró el 21 a las 15:35 (730,97). Eso explica toda la diferencia de US$ 59,81. El criterio no se tocó.
 
+## 23 de diciembre de 2026, noche · Claude · El «naked POC» que mandó Rivera (LAB-R3)
+
+- **Hecho:** el lector de redes está en main y corre cada noche (faltan las claves de Google para YouTube). La idea del POC intacto se probó en 8 activos, minuto a minuto, contra otros precios igual de lejos.
+- **Resultado** ([detalle](../investigacion/LAB_R3_resultados.md)): no pasa. En 2022–24 el precio vuelve al POC intacto el 56,3 % de las veces y a otro precio igual de lejos el 57,1 %. Ir hacia él pierde 9,6 pb con costos.
+- **Límite:** es la sesión regular de fondos y acciones, no el futuro del Nasdaq (NQ), que opera casi todo el día.
+
 ## 23 de diciembre de 2026, noche · Claude · PROBABLE practica predicciones en muchos activos y plazos (LAB-PR1)
 
 - **Pedido de Rivera:** que practique con todo (activos, horas y días, índices, teoría de gráficos), siempre probando y mejorando.
