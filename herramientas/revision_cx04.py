@@ -1,9 +1,10 @@
-"""Revisión de Claude del PR 261 (CX04, laboratorio de Codex): rehace con código propio las vueltas A a E y G.
+"""Revisión de Claude del PR 261 (CX04, laboratorio de Codex): rehace con código propio las vueltas A a E, G y H.
 
     uv run python -m herramientas.revision_cx04 datos
 
 Reglas en investigacion/CX04*.md de esa rama: cuándo pasar de SPY a efectivo mirando si oro (GLD) y bonos (TLT) caen
-juntos (A a D) y cuándo cambiar SPY por QQQ (E y G). Precios de Alpaca (SIP, ajustados) en vez de Stooq. Añade dos lecturas que el informe no trae: los nueve años
+juntos (A a D) y cuándo cambiar SPY por QQQ (E y G), y
+cuánto SPY tener según sus pérdidas recientes (H). Precios de Alpaca (SIP, ajustados) en vez de Stooq. Añade dos lecturas que el informe no trae: los nueve años
 seguidos, y una cartera fija de SPY con la misma exposición media (si gana igual, la regla no eligió bien los días).
 Es un diagnóstico sobre años ya vistos: no elige reglas ni habilita nada. Corre en laboratorio.yml (opción
 `revision_cx04`). No lee precios de 2025 en adelante ni opera. Escribe investigacion/revision_cx04.json.
@@ -156,6 +157,32 @@ def p_calendarios(q: np.ndarray, opciones: list[range], r: np.ndarray, rq: np.nd
     return float((1 + (sumas >= hecho - 1e-12).sum()) / (tope + 1)), tope
 
 
+def tamanos(r: np.ndarray) -> np.ndarray:
+    """Vuelta H: peso para el retorno t con datos hasta t−2 (NaN mientras no haya 63 pérdidas normalizadas)."""
+    w, z = np.full(len(r), np.nan), np.full(len(r), np.nan)
+    for t in range(21, len(r)):
+        s = np.sqrt(np.mean(r[t - 21:t - 1] ** 2))
+        previas = z[:t - 1][~np.isnan(z[:t - 1])][-126:]
+        if len(previas) >= 63:
+            q = max(0.0, float(np.quantile(previas, 0.9))) * s
+            w[t] = max(f for f in (0, 0.25, 0.5, 0.75, 1) if f * q <= 0.01)
+        z[t] = -r[t] / s
+    return w
+
+
+def cuenta_con_deriva(w: np.ndarray, r: np.ndarray) -> np.ndarray:
+    """Riqueza que vuelve cada cierre al peso objetivo y paga solo lo negociado (la deriva también se corrige)."""
+    v, tiene, out = 1.0, 0.0, [1.0]
+    for x, ret in zip(w, r, strict=True):
+        v *= 1 - LADO * abs(x - tiene)
+        g = 1 + x * ret
+        v *= g
+        tiene = x * (1 + ret) / g
+        out.append(v)
+    out[-1] *= 1 - LADO * tiene
+    return np.array(out)
+
+
 def main() -> None:
     c = precios()
     out: dict = {}
@@ -196,6 +223,17 @@ def main() -> None:
         todo[k] = {**lectura(cuenta(w, r)), "dias_fuera": int((w == 0).sum()),
                    "misma_exposicion_fija": lectura(cuenta(np.full(len(r), w.mean()), r))}
     out["2016-2024 seguidos"] = todo
+    w, dias = tamanos(r), c.index[1:]
+    validos = np.flatnonzero(~np.isnan(w))
+    # Como en CX04-H: 63 decisiones para calibrar y una de margen; el juicio no cruza el cambio de año.
+    inicio = {"2016": dias[validos[64]], "2022": dias[dias >= "2022-01-01"][1]}
+    for a, z in TRAMOS:
+        k = (dias >= inicio[a]) & (dias <= f"{z}-12-31")
+        out[f"H {a}-{z}"] = {"desde": str(inicio[a].date()), "sesiones": int(k.sum()),
+                             "exposicion_pct": round(100 * float(w[k].mean()), 1),
+                             "H": lectura(cuenta_con_deriva(w[k], r[k])),
+                             "SPY": lectura(cuenta_con_deriva(np.ones(k.sum()), r[k])),
+                             "misma_exposicion_fija": lectura(cuenta_con_deriva(np.full(k.sum(), w[k].mean()), r[k]))}
     texto = json.dumps(out, ensure_ascii=False, indent=1)
     (RAIZ / "investigacion" / "revision_cx04.json").write_text(texto + "\n", encoding="utf-8")
     print(texto)
