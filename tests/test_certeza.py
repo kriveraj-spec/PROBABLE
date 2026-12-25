@@ -10,6 +10,8 @@ from herramientas import labcal1 as lab
 from probable import certeza as ce
 from probable import consejo as co
 from probable import experimentador as ex
+from probable import mente
+from probable.conversacion import senales
 
 
 def test_es_la_misma_cuenta_del_consejo():
@@ -67,3 +69,12 @@ def test_estudio_e_informe_completos(mercado, monkeypatch):
     monkeypatch.setattr(ex, "DIAS", (1,))
     t = lab.informe(ce.estudio(mercado, ("SPY",)))
     assert "Una idea" in t and "veredicto" in t and "nan" not in t
+
+
+def test_la_mente_confiesa_que_exagera_solo_si_se_midio():
+    x = {"una": {"veredicto": "exagera", "casos": 121, "promete": 0.74, "cumple": 0.46}}
+    s = mente.Saber(piezas=co.leer_piezas(), certeza=x)
+    assert mente.intencion("¿exageras tu certeza?") == "senales"
+    for t in ("\n".join(senales(s)), "\n".join(mente.contar_consejo(s))):
+        assert "exagero" in t and "74 de cada 100" in t and "ganaron 46" in t
+    assert "exagero" not in "\n".join(senales(mente.Saber(piezas=co.leer_piezas())))

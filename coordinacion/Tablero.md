@@ -13,7 +13,9 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **También incluye el PR 264:** la práctica diaria (predicciones sin dinero) aprende una sola vez por sesión. Cambia cómo aprende la práctica en vivo cuando se fusione.
 - **Orden para fusionar:** 263 y luego 262. El 262 ya trae 240, 243, 246 y 264.
 - **LAB-RT2:** la víspera de la Fed aguanta los siete ataques en 247 reuniones (+34,8 pb en 1994–2015 de cierre a cierre, +20,9 en 2016–24 en su ventana real). No sube su peso. [Tablas](../investigacion/LAB_RT2_resultados.md).
-- **Pendiente:** guardar las patas emitidas por el consejo para que el seguimiento hable siempre de la misma apuesta.
+- **La misma apuesta siempre:** el consejo guarda qué lado tomó al fijarse el cierre de entrada. Con ese lado sigue y califica, y avisa si no es el que miró antes de entrar.
+- **LAB-CAL1, la mente exagera su certeza:** en 1994–2015, donde prometía 74 % de futuros positivos salieron 46 % (121 casos con una sola comprobación) y donde prometía 77 % salieron 53 % (58 casos elegidos entre miles). Ahora lo dice cuando habla de su certeza. No cambia pesos ni tamaños. [Tablas](../investigacion/LAB_CAL1_resultados.md).
+- **Decide Rivera:** si se corrige la cuenta del consejo. Con una previa de 2,5 pb y la evidencia que hoy tienen las piezas, solo votaría el empleo.
 
 ## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
 

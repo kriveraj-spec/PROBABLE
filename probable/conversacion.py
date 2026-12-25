@@ -78,9 +78,10 @@ def senales(s: mente.Saber) -> list[str]:
         out.append("Estas son las únicas señales a las que hoy les hago caso para decir si algo sube o baja:")
         for x in votan:
             r = retos.get(x["id"])
-            out.append(f"- {por[x['id']]['nombre']}: creo en un {100 * x['prob']:.0f} % que de verdad sirve; espero unos "
+            out.append(f"- {por[x['id']]['nombre']}: mi cuenta da {co._pct(x['prob'])} de que de verdad sirva; espero unos "
                        f"{x['peso']:.0f} pb por vez (100 pb = 1 %)."
                        + (f" Intenté romperla y aguantó {r['resistencia']} de {len(r['ataques'])} ataques." if r else ""))
+        out += [f] if (f := mente.frase_certeza(s)) else []
     temas = mente.confirmadas_por_tema(s)
     out += [f"- Encontrada por mí, en observación: {que[:1].lower() + que[1:]}." for que in temas]
     for k, p in mente.superadas(s).items():
@@ -211,7 +212,7 @@ INTENCIONES = (
     ("equivocada", r"te equivocaste|te equivocas|(tu )?peor error|estas? equivocad|que (mal|mala) hiciste|cambiaste de opinion"),
     ("me_falta", r"te falta|que necesitas|como te ayudo|puedo ayudarte|para ser mejor"),
     ("que_tan_buena", r"que tan (buen|segur\w+ eres|precis|confiable)|cuanto aciertas|tu acierto|porcentaje de acierto|aciertas"),
-    ("senales", r"(que|cuales|cual|tus) .*senal|en que (crees|confias)|tan segur\w+ estas|confias en|que sabes hacer"),
+    ("senales", r"(que|cuales|cual|tus) .*senal|en que (crees|confias)|tan segur\w+ estas|confias en|que sabes hacer|tu certeza|exageras|(cuanto|que tanto) te (creo|puedo creer)"),
     ("quien", r"(estas|eres) viv[ao]|eres (como|un|una) |eres ultron|quien te (creo|hizo|programo)|de quien eres|cual es tu (objetivo|meta|mision)|para que (sirves|existes)|tienes limites"),
     ("libro", r"cuanto dinero|cuanta plata|cuanto (tienes|has ganado|has perdido|perdiste)|por que perdiste|vas ganando|vas perdiendo"),
 )

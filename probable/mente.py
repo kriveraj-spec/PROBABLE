@@ -81,6 +81,7 @@ class Saber:
     larga: dict = field(default_factory=dict)  # sus ideas juzgadas con 1994–2015 (probable/memoria_larga.py)
     buscadas: list[dict] = field(default_factory=list)  # la mejor idea vieja de cada fecha, comprobada en 2016–24
     retos: list[dict] = field(default_factory=list)  # ataques a sus propias señales (probable/retador.py)
+    certeza: dict = field(default_factory=dict)  # si su certeza se cumple (LAB-CAL1, probable/certeza.py)
     rangos: dict = field(default_factory=dict)  # último rango probable por activo y número de sesiones
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
@@ -134,6 +135,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.larga = (_leer_json(estado / "salidas" / "experimentador_estado.json", {}).get("larga") or lab.get("larga")
                or {}).get("ideas", {})
     s.retos = [x for n in ("labrt1", "labrt2") for x in _leer_json(raiz / "calibraciones" / f"{n}.json", [])]
+    s.certeza = _leer_json(raiz / "calibraciones" / "labcal1.json", {})
     for x in _leer_jsonl(estado / "salidas" / "pronosticos.jsonl"):
         if x.get("activo") and x.get("h") and x.get("cierre"):
             s.rangos.setdefault(x["activo"], {})[x["h"]] = x
@@ -1041,6 +1043,16 @@ def voces_proximas(s: Saber, hoy: date, dias: int = 14) -> list[dict]:
     return co.agenda(s.piezas, ses, ev, hoy, hoy + timedelta(days=dias))
 
 
+def frase_certeza(s: Saber) -> str:
+    """Qué tan en serio tomar los porcentajes que digo: lo que midió LAB-CAL1, o nada si no está."""
+    x = s.certeza.get("una") or {}
+    if x.get("veredicto") != "exagera":
+        return ""
+    return (f"Ojo con mi certeza: exagero. Repetí mi cuenta parado en años viejos con {x['casos']} casos de ideas que pasaron una sola "
+            f"comprobación, y donde prometía que {100 * x['promete']:.0f} de cada 100 seguirían ganando, ganaron "
+            f"{100 * x['cumple']:.0f}. Me fío más de lo que aguantó en muchos años distintos que de mi porcentaje.")
+
+
 def contar_consejo(s: Saber) -> list[str]:
     """A qué le hago caso, cuánto y por qué."""
     if not s.piezas:
@@ -1053,6 +1065,7 @@ def contar_consejo(s: Saber) -> list[str]:
     if votan:
         out.append("Para decidir si algo sube o baja les hago caso a:")
         out += [f"- {por[x['id']]['nombre']}: peso {x['peso']:.0f} pb. {x['motivo'][:1].upper() + x['motivo'][1:]}." for x in votan]
+        out += [f] if (f := frase_certeza(s)) else []
     for papel, titulo in (("extremos", "Para ver hasta dónde puede llegar el día uso"),
                           ("riesgo", "Para medir el riesgo uso"), ("memoria", "Para contrastar mis razones uso")):
         n = [p["nombre"] for p in s.piezas if p["papel"] == papel]
