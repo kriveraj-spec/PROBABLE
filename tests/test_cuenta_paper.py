@@ -150,3 +150,9 @@ def test_la_historia_se_corrige_una_sola_vez_y_guarda_lo_publicado():
         cp.corregir_historia(libros, dif)
     assert libros["x"]["historia"] == [["2026-12-23", 101.0], ["2026-12-24", 108.0], ["2026-12-28", 118.0]]
     assert libros["x"]["efectivo"] == 3.0 and libros["x"]["historia_publicada"][1] == ["2026-12-24", 110.0]
+
+
+def test_un_libro_nuevo_no_recibe_la_correccion_de_diciembre():
+    libros = {"x": {"efectivo": 5.0, "acciones": {}, "historia": [["2026-12-28", 6000.0]]}}
+    cp.corregir_historia(libros, {"libros": {"x": {"2026-12-24": 79.33}}})
+    assert libros["x"]["efectivo"] == 5.0 and "historia_publicada" not in libros["x"]

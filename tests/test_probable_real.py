@@ -56,3 +56,15 @@ def test_los_pares_mal_entrados_se_ven_aparte(monkeypatch):
     assert prl.por_cerrar() == ["SPY−TLT"] and prl.fuera_del_marcador() == (0, 0.0)
     monkeypatch.setattr(prl.paper_rebalanceo, "leer", lambda: [{**pata, "salida_id": "y", "precio_salida": 735.2}])
     assert prl.por_cerrar() == [] and prl.fuera_del_marcador() == (1, 8.0) and prl.operaciones().empty
+
+
+def test_la_cesta_de_la_fed_incompleta_no_entra_en_el_marcador(monkeypatch):
+    ops = [{"estrategia": "fomc_previa", "reunion": "2027-01-27", "fecha": "2027-01-26", "simbolo": s, "cantidad": 3.0,
+            "entrada_id": "a", "salida_id": "b", "precio_entrada": 100.0, "precio_salida": 101.0,
+            "salida_prevista": "2027-01-27"} for s in prl.paper_fomc.SIMBOLOS]
+    for libro in (prl.paper_subastas, prl.paper_rebalanceo):
+        monkeypatch.setattr(libro, "leer", list)
+    monkeypatch.setattr(prl.paper_fomc, "leer", lambda: ops)
+    assert list(prl.operaciones().usd) == [12.0]
+    monkeypatch.setattr(prl.paper_fomc, "leer", lambda: ops[:3])
+    assert prl.operaciones().empty

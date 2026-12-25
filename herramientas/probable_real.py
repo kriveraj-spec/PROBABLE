@@ -56,7 +56,7 @@ CRITERIO = {
 def operaciones() -> pd.DataFrame:
     """Dólares por ventana cerrada de los tres libros: libro, estrategia, real/placebo, fecha de salida."""
     filas = []
-    for o in paper_fomc.leer():
+    for o in paper_fomc.completas(paper_fomc.leer()):  # sin cestas a las que les faltó un índice
         if o.get("precio_entrada") and o.get("precio_salida"):
             filas.append({"libro": "fomc", "estrategia": o["estrategia"], "clave": o["reunion"],
                           "usd": o["cantidad"] * (o["precio_salida"] - o["precio_entrada"]), "tardia": bool(o.get("tardia")),
