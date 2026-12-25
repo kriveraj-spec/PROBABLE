@@ -37,3 +37,17 @@ def test_meses_parecidos_necesitan_tres_casos():
     x = pd.Series(np.linspace(200, 100, len(d)), index=d)
     w = rc.con_meses(pd.DataFrame({"GLD": x, "SPY": x, "TLT": x}), {})
     assert w[d.get_loc("2020-05-29")] == 1 and w[d.get_loc("2020-06-02")] == 0
+
+
+def test_tamano_no_mira_la_vispera_y_baja_tras_un_susto():
+    r = np.random.default_rng(2).normal(0, 0.004, 400)
+    malo = r.copy()
+    malo[299:] = -0.05
+    a, b = rc.tamanos(r), rc.tamanos(malo)
+    assert np.array_equal(a[:301], b[:301], equal_nan=True)  # el peso del día 300 solo usa hasta el 298
+    assert b[310] < a[310]
+
+
+def test_deriva_con_peso_entero_es_comprar_y_mantener():
+    r = np.array([0.1, -0.05, 0.02])
+    assert np.isclose(rc.cuenta_con_deriva(np.ones(3), r)[-1], np.prod(1 + r) * (1 - rc.LADO) ** 2)
