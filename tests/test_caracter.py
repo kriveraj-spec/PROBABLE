@@ -128,6 +128,9 @@ def test_los_pedidos_van_primero_en_la_tanda_con_el_mismo_juez(tmp_path):
     tanda = ex.preregistrar(["SPY", "QQQ"], estado, 10, AHORA, 1, None, pend)
     assert tanda[0]["id"] == e.id and "rivera" in tanda[0]["porque"]
     assert len(tanda) == len({x["id"] for x in tanda}) == 10
+    dos = [*pend, (ex.Espec("ipc", "SPY", 0, 1, "largo"), "otra")]
+    assert [x["id"] for x in ex.preregistrar(["SPY"], estado, 1, AHORA, 1, None, dos)] == [e.id]  # no agranda la tanda
+    assert ex.preregistrar(["SPY"], estado, 0, AHORA, 1, None, dos) == []
     estado["probados"] = [e.id]
     assert ha.pendientes(tmp_path, estado, dias.UNIVERSO) == []
 
