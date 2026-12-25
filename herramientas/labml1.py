@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from herramientas.verificar_fomc import BASE, MESES, texto
@@ -31,7 +31,8 @@ def fomc_del_anio(t: str, anio: int) -> list[date]:
     for m in _REUNION.finditer(t):
         if int(m[5]) == anio:
             out.add(date(anio, MESES.index(m[3] or m[1]) + 1, int(m[4] or m[2])))
-    return sorted(out)
+    # Dos días seguidos con su propio título (15 y 16 de septiembre de 2003) son una sola reunión: queda el último.
+    return [d for d in sorted(out) if d + timedelta(days=1) not in out]
 
 
 def fechas_viejas(carpeta: Path) -> dict:
@@ -42,12 +43,16 @@ def fechas_viejas(carpeta: Path) -> dict:
         fomc += r
         if len(r) != 8:
             dudas.append(f"{y}: {len(r)} reuniones de la Fed (se esperan 8)")
-    q = ("?fields=auction_date,security_type,original_security_term&filter=auction_date:gte:1994-01-01,"
-         "auction_date:lt:2016-01-01,security_type:in:(Note,Bond)&page%5Bsize%5D=5000")
-    filas = json.loads(ml._bajar(API + q, carpeta / "subastas_viejas.json"))["data"]
-    sub = [d.isoformat() for d in filtrar(filas)]
+    q = ("?fields=auction_date,announcemt_date,security_type,original_security_term&filter=auction_date:gte:1994-01-01,"
+         "auction_date:lt:2025-01-01,security_type:in:(Note,Bond)&page%5Bsize%5D=5000")
+    filas = json.loads(ml._bajar(API + q, carpeta / "subastas_1994_2024.json"))["data"]
+    sub = [d.isoformat() for d in filtrar(filas) if d < date(2016, 1, 1)]
+    anuncio: dict[str, str] = {}
+    for x in filas:  # con dos subastas largas el mismo día vale la que se anunció primero
+        if filtrar([x]) and x.get("announcemt_date") not in (None, "", "null"):
+            anuncio[x["auction_date"]] = min(x["announcemt_date"], anuncio.get(x["auction_date"], "9999"))
     return {"fuentes": [BASE + "fomchistoricalAAAA.htm", API], "consultado": datetime.now(UTC).date().isoformat(),
-            "dudas": dudas, "fomc": [d.isoformat() for d in fomc], "subasta_larga": sub}
+            "dudas": dudas, "fomc": [d.isoformat() for d in fomc], "subasta_larga": sub, "anuncio_subasta": dict(sorted(anuncio.items()))}
 
 
 def _pb(d: dict | None) -> str:
@@ -59,7 +64,7 @@ def _pb(d: dict | None) -> str:
 
 def informe(a: list[dict], reciente: dict[str, dict], b: list[dict], parec: dict[str, float], fechas: dict) -> str:
     conf = [x for x in a if x["veredicto"] == "confirmada"]
-    cuenta = {k: sum(x["veredicto"] == k for x in a) for k in ("confirmada", "no alcanza", "se cae", "sin sustituto")}
+    cuenta = {k: sum(x["veredicto"] == k for x in a) for k in ("confirmada", "eco", "no alcanza", "se cae", "sin sustituto")}
     t = ["# LAB-ML1 · Resultados de la memoria larga", "",
          "Pre-registro: `investigacion/LAB_ML1.md`. Generado por `herramientas/labml1.py`.", "",
          f"Fechas viejas: {len(fechas['fomc'])} reuniones de la Fed y {len(fechas['subasta_larga'])} días con subasta larga"
@@ -70,6 +75,13 @@ def informe(a: list[dict], reciente: dict[str, dict], b: list[dict], parec: dict
     for x in sorted(a, key=lambda x: x["p_conjunta"]):
         t.append(f"| {x['id']} {x['descripcion']} | {x['sustituto']} | {_pb(reciente[x['id']])} | {_pb(x['viejo'])} | "
                  f"{x['p_conjunta']:.5f} | {x['nivel']:.5f} | {x['veredicto']} |")
+    con_eco = [x for x in a if x.get("eco")]
+    if con_eco:
+        t += ["", "### ¿Señal propia o eco del empleo y de la Fed?", "",
+              "Las que iban a confirmarse, medidas sin esos días (y, en subastas, solo con las ya anunciadas al entrar).", "",
+              "| idea | 2022–24 | 1994–2015 | p conjunta | queda como |", "|---|---|---|---:|---|"]
+        t += [f"| {x['id']} {x['descripcion']} | {_pb(x['eco']['reciente'])} | {_pb(x['eco']['viejo'])} | "
+              f"{x['eco']['p_conjunta']:.5f} | {x['veredicto']} |" for x in con_eco]
     pasan = [x for x in b if x["pasa"]]
     t += ["", "## Parte B · Buscar en 1994–2015 y comprobar en 2016–24", "",
           f"**Pasan: {len(pasan)} de {len(b)} fechas** (nuevas: {sum(not x['ya_conocido'] for x in pasan)}).", "",
@@ -92,10 +104,11 @@ def main() -> None:
     ml.FECHAS.write_text(json.dumps(fechas, ensure_ascii=False, indent=1), encoding="utf-8")
     print(fechas["dudas"], len(fechas["fomc"]), len(fechas["subasta_larga"]))
     m = ml.mercado(carpeta)
-    parec = ml.parecido(m, he.mercado(datos))
+    real = he.mercado(datos)
+    parec = ml.parecido(m, real)
     libro = [r for r in he._libro() if r.get("preregistrado", "") <= HASTA]
     estado: dict = {}
-    a = ml.revisar(libro, estado, m, parec, SEMILLA)
+    a = ml.revisar(libro, estado, m, parec, SEMILLA, real)
     b = ml.descubrir(m, SEMILLA)
     CONJUNTA.write_text(json.dumps({"larga": estado["larga"], "parecido": parec, "descubrir": b}, ensure_ascii=False,
                                    indent=1), encoding="utf-8")

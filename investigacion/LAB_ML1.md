@@ -47,3 +47,22 @@ o cuyo sustituto se movió distinto a él en 2016–24 (correlación diaria meno
 
 Debilidades: los mercados cambiaron en 22 años; los costos de hoy son menores que los de entonces; los sustitutos no son
 operables; las ideas parecidas no son pruebas independientes.
+
+## Adenda 1 (25-dic-2026, después de la primera corrida y antes de la segunda)
+
+La primera corrida confirmó 5 de 64: dos del informe de empleo (ya conocidas por LAB-E1) y tres que compran acciones
+contra bonos tres sesiones antes de una subasta larga. Al revisarlas apareció una duda: la subasta larga suele ser en
+miércoles y tres sesiones antes es viernes, el día del informe de empleo. En 128 de 386 fechas viejas (33 %) y 28 de 132
+de 2022–24 (21 %) caen el mismo día. Pueden ser **ecos** del empleo, no una señal nueva. Además LAB-SUB1 ya enseñó que hay
+que exigir que la subasta estuviera anunciada al entrar.
+
+Regla que se agrega, que **solo puede quitar** confirmaciones:
+
+- A cada idea confirmada se la vuelve a medir, en las dos muestras, sin los casos cuya tenencia incluye un día de la Fed o
+  de empleo (salvo que ese sea su propio evento) y, si es de subastas, solo con las anunciadas hasta el día de entrada
+  (`announcemt_date` del Tesoro).
+- Sigue confirmada si gana neto en las dos y la p conjunta de esa medición es menor que 0,05. Si no, queda como «eco».
+- Un eco no suma nivel a LORD++: para las siguientes cuenta como no rechazada.
+- En la lista de la Fed, dos fechas seguidas (15 y 16 de septiembre de 2003) son una sola reunión: queda la última.
+
+**Vale la segunda corrida, dé lo que dé.** La parte B no cambia (0 de 17 pasan).

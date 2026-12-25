@@ -1,6 +1,6 @@
 """Memoria larga de la mente (LAB-ML1): sustitutos, p conjunta, LORD++ y búsqueda en lo viejo."""
 
-from datetime import date
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
@@ -52,6 +52,11 @@ def test_fechas_fed_ignora_llamadas():
     assert labml1.fomc_del_anio(t, 1994) == [date(1994, 2, 1), date(1994, 2, 4), date(1994, 3, 22)]
 
 
+def test_fechas_fed_dos_dias_seguidos_son_una_reunion():
+    t = "September 15 Meeting - 2003 September 16 Meeting - 2003"
+    assert labml1.fomc_del_anio(t, 2003) == [date(2003, 9, 16)]
+
+
 def test_juzgar_mismo_nivel_lord_y_exige_ganar_en_las_dos():
     v = {"n": 200, "media_pb": 20.0, "acierto": 0.6, "acierto_base": 0.5, "p": 1e-5}
     r = {"n": 20, "media_pb": 50.0, "acierto": 0.6, "acierto_base": 0.5, "p": 0.02}
@@ -73,6 +78,29 @@ def test_revisar_encuentra_lo_real_no_repite_y_exige_parecido():
     assert n[0]["veredicto"] == "confirmada" and n[0]["viejo"]["n"] > 250
     assert ml.revisar([r], estado, m, {"SPY": 0.99}, 1) == []
     assert ml.revisar([r], {}, m, {"SPY": 0.3}, 1)[0]["veredicto"] == "sin sustituto"
+
+
+def test_un_eco_del_empleo_no_se_confirma():
+    """El empuje está solo el día del empleo; la idea de subastas gana porque a veces cae en ese día."""
+    m = _mercado()
+    pos = {d: i for i, d in enumerate(m.ses)}
+    empleo = [d for d in m.eventos["empleo"] if d in pos and pos[d] + 3 < len(m.ses)]
+    r = m.cierres.pct_change().fillna(0)
+    r.loc[empleo, "SPY"] += 0.012
+    m2 = ex.Mercado((1 + r).cumprod(), m.costos)
+    sub = sorted({m.ses[pos[d] + 3] for d in empleo[::2]} | {m.ses[pos[d] + 9] for d in empleo[1::2] if pos[d] + 9 < len(m.ses)})
+    m2.eventos = {**m.eventos, "subasta_larga": sub}
+    e = ex.Espec("subasta_larga", "SPY", -3, 1, "largo")
+    anuncios = {d.isoformat(): (d - timedelta(days=10)).isoformat() for d in sub}
+    v = {"n": 40, "media_pb": 50.0, "acierto": 0.7, "acierto_base": 0.5, "p": 0.001, "prueba": 1}
+    fila = {"id": e.id, "espec": ex.asdict(e), "descripcion": e.describir(), "verificacion": v}
+    est: dict = {}
+    n = ml.revisar([fila], est, m2, {"SPY": 0.99}, 1, m2, anuncios)
+    assert n[0]["veredicto"] == "eco" and est["larga"]["rechazos"] == []
+    assert ml.revisar([fila], {}, m2, {"SPY": 0.99}, 1)[0]["veredicto"] == "confirmada"  # sin la prueba habría pasado
+    quedan = ml.sin_ecos(m2, e, anuncios)
+    assert quedan and not {m.ses[pos[d] - 3] for d in quedan} & set(empleo)
+    assert ml.sin_ecos(m2, e, {}) == []  # sin fecha de anuncio no se da por pública
 
 
 def test_descubrir_halla_el_efecto_y_no_mira_2016_al_elegir():

@@ -8,6 +8,7 @@ sola p (Fisher) y se comparan con el mismo LORD++ al 5 %. Protocolo: investigaci
 
 from __future__ import annotations
 
+import copy
 import io
 import json
 import math
@@ -169,15 +170,58 @@ def _gana(d: dict) -> bool:
     return d["media_pb"] > 0 and d["acierto"] > d["acierto_base"]
 
 
-def juzgar(viejo: dict | None, reciente: dict, t: int, rechazos: list[int]) -> dict:
-    """Veredicto de la prueba número t. Mismo nivel LORD++ que la mente usa siempre; agrega a `rechazos` si pasa."""
+CAUSAS_CONOCIDAS = ("fomc", "empleo")  # días que ya se sabe que mueven: una idea nueva no puede vivir solo de ellos
+
+
+def anuncios_subasta(raiz: Path = RAIZ) -> dict[str, str]:
+    """Fecha de cada subasta larga → el día en que el Tesoro la anunció."""
+    try:
+        return json.loads((raiz / "calibraciones" / FECHAS.name).read_text(encoding="utf-8")).get("anuncio_subasta", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def sin_ecos(m: ex.Mercado, e: ex.Espec, anuncios: dict[str, str]) -> list[date]:
+    """Las fechas de la idea sin las que caen encima de otra causa conocida ni las que aún no eran públicas al entrar."""
+    pos = {d: i for i, d in enumerate(m.ses)}
+    otras = {pos[d] for k in CAUSAS_CONOCIDAS if k != e.evento for d in m.eventos.get(k, []) if d in pos}
+    out = []
+    for d in m.eventos[e.evento]:
+        ent = pos.get(d, -1) + e.desfase - 1
+        if d not in pos or ent < 0 or otras & set(range(ent + 1, ent + e.dias + 1)):
+            continue
+        if e.evento == "subasta_larga" and anuncios.get(d.isoformat(), "9999") > m.ses[ent].isoformat():
+            continue
+        out.append(d)
+    return out
+
+
+def prueba_eco(e: ex.Espec, viejo: ex.Mercado, real: ex.Mercado, anuncios: dict[str, str],
+               rng: np.random.Generator) -> dict:
+    """¿La idea sigue ganando cuando se le quitan los días de la Fed y del empleo? (LAB-ML1, adenda 1)"""
+    partes = {}
+    for nombre, m, tramo in (("viejo", viejo, VIEJO), ("reciente", real, ex.VERIFICACION)):
+        m2 = copy.copy(m)
+        m2.eventos = {**m.eventos, e.evento: sin_ecos(m, e, anuncios)}
+        partes[nombre] = {k: v for k, v in ex.medir(m2, e, tramo, rng, SORTEOS).items() if k != "g"}
+    hay = all(x.get("n", 0) >= 6 for x in partes.values())
+    p = fisher(partes["viejo"]["p"], partes["reciente"]["p"]) if hay else 1.0
+    return {**partes, "p_conjunta": p,
+            "propia": bool(hay and p < 0.05 and all(x["media_pb"] > 0 for x in partes.values()))}
+
+
+def juzgar(viejo: dict | None, reciente: dict, t: int, rechazos: list[int], eco=None) -> dict:
+    """Veredicto de la prueba número t. Mismo nivel LORD++ que la mente usa siempre; agrega a `rechazos` si pasa.
+    `eco()` se llama solo si iba a pasar, y puede quitarle la confirmación."""
     p = fisher(viejo["p"], reciente["p"]) if viejo else reciente["p"]
     nivel = ex.nivel_lord(t, rechazos)
     ok = bool(viejo and _gana(viejo) and reciente.get("n", 0) >= 6 and _gana(reciente) and p <= nivel)
-    if ok:
+    x = eco() if ok and eco else None
+    es_eco = bool(x and not x["propia"])
+    if ok and not es_eco:
         rechazos.append(t)
-    return {"viejo": viejo, "p_conjunta": p, "nivel": nivel, "prueba": t,
-            "veredicto": "confirmada" if ok else "sin sustituto" if viejo is None else
+    return {"viejo": viejo, "p_conjunta": p, "nivel": nivel, "prueba": t, "eco": x,
+            "veredicto": "eco" if es_eco else "confirmada" if ok else "sin sustituto" if viejo is None else
             "se cae" if viejo["p"] > 0.5 else "no alcanza"}
 
 
@@ -188,7 +232,8 @@ def pendientes(libro: list[dict]) -> list[dict]:
     return sorted(x, key=lambda r: r["verificacion"]["prueba"])
 
 
-def revisar(libro: list[dict], estado: dict, m: ex.Mercado, parec: dict[str, float], semilla: int) -> list[dict]:
+def revisar(libro: list[dict], estado: dict, m: ex.Mercado, parec: dict[str, float], semilla: int,
+            real: ex.Mercado | None = None, anuncios: dict[str, str] | None = None) -> list[dict]:
     """Juzga con memoria larga lo que todavía no se juzgó. Guarda en `estado['larga']` y devuelve lo nuevo."""
     larga = estado.setdefault("larga", {"pruebas": 0, "rechazos": [], "ideas": {}})
     nuevas = []
@@ -196,9 +241,11 @@ def revisar(libro: list[dict], estado: dict, m: ex.Mercado, parec: dict[str, flo
         if r["id"] in larga["ideas"]:
             continue
         e = ex.Espec(**r["espec"])
-        rng = np.random.default_rng([semilla, int(e.id[2:], 16)])
+        rng = np.random.default_rng([semilla, int(e.id.split("-")[1], 16)])
         larga["pruebas"] += 1
-        j = juzgar(medir_viejo(m, e, parec, rng), r["verificacion"], larga["pruebas"], larga["rechazos"])
+        j = juzgar(medir_viejo(m, e, parec, rng), r["verificacion"], larga["pruebas"], larga["rechazos"],
+                   None if real is None else
+                   lambda e=e, rng=rng: prueba_eco(e, m, real, anuncios_subasta() if anuncios is None else anuncios, rng))
         j["descripcion"], j["sustituto"] = r["descripcion"], " ".join(APODOS.get(e.activo, ("—", ""))).strip()
         larga["ideas"][r["id"]] = j
         nuevas.append({"id": r["id"], **j})
