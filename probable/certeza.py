@@ -182,6 +182,11 @@ def cuenta(evidencias: list[tuple[float, float]], tau: float, dudas: int) -> dic
     return {"espero_pb": round(float(mu), 1), "certeza": round(float(prob), 3), "vota": vota, "tamano": round(float(tam), 3)}
 
 
+def _completa(m: ex.Mercado, s) -> bool:
+    from probable import retador as rt
+    return not rt.sin_datos(m, s)
+
+
 def comparar(m: ex.Mercado, piezas: list[dict], senales: dict) -> list[dict]:
     out = []
     for p in piezas:
@@ -191,7 +196,7 @@ def comparar(m: ex.Mercado, piezas: list[dict], senales: dict) -> list[dict]:
         hoy = [(ev["media_pb"], co.error_pb(ev))]
         x = {"id": p["id"], "nombre": p["nombre"], "vieja": None}
         suma = hoy
-        if p["id"] not in YA_ES_VIEJA and p["id"] in senales:
+        if p["id"] not in YA_ES_VIEJA and p["id"] in senales and _completa(m, senales[p["id"]]):
             media, error, n = evidencia_vieja(m, senales[p["id"]])
             error *= OTRA_VENTANA.get(p["id"], 1.0)
             x["vieja"] = {"media_pb": round(media, 1), "error_pb": round(error, 1), "n": n}

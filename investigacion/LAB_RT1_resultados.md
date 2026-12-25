@@ -38,6 +38,8 @@ Pre-registro: `investigacion/LAB_RT1.md`. Generado por `herramientas/labrt1.py`.
 
 ## rebalanceo de fin de mes en 4 pares
 
+Ojo: en 1994–2015 no hay datos de EFA/TLT. Esos años miden una canasta más chica, no la señal original.
+
 - Aguanta · años viejos: 264 casos en 1994–2015: +26.1 pb netos, p 0.0196.
 - Aguanta · costos dobles: con costos dobles, +19.7 pb en 1994–2015 y +46.3 pb en 2016–24.
 - **Se rompe** · sin su suerte: sin sus 19 mejores casos: -2.1 pb.

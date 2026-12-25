@@ -53,6 +53,9 @@ def informe(rs: list[dict]) -> str:
                        f"{r['eco']['p_conjunta']:.4f}: {'es señal propia' if r['eco']['propia'] else 'no se sostiene sola'}.")]
     for r in rs:
         t += ["", f"## {r['nombre']}", ""]
+        if r.get("faltan_viejos"):
+            t += [(f"Ojo: en 1994–2015 no hay datos de {', '.join(r['faltan_viejos'])}. Esos años miden una canasta más chica, "
+                   "no la señal original."), ""]
         t += [f"- {'Aguanta' if x['aguanta'] else '**Se rompe**'} · {rt.ATAQUES[k]}: {x['que']}." for k, x in r["ataques"].items()]
     return "\n".join(t) + "\n"
 

@@ -8,7 +8,7 @@ Código: `probable/consejo.py` (reglas) y `herramientas/consejo.py` (nube). Corr
 
 | papel | qué hace | hoy |
 |---|---|---|
-| `direccion` | puede votar sube o baja | empleo vota; Fed (78 %) y rebalanceo (2 versiones, 68 %) pasaron su prueba y se siguen sin apostar; subastas, indicadores de TradingView, gráficos, titulares e ideas propias no |
+| `direccion` | puede votar sube o baja | empleo vota; Fed (78 %) y rebalanceo (68 %, y 60 % en 4 pares) pasaron su prueba y se siguen sin apostar; subastas, indicadores de TradingView, gráficos, titulares e ideas propias no |
 | `extremos` | dice hasta dónde puede llegar el día | ojos (LAB-OJ1) |
 | `riesgo` | dice cuánto se puede mover | rango de 2 horas (LAB-38) |
 | `memoria` | contrasta razones | cuentas simuladas (LAB-CM1) |

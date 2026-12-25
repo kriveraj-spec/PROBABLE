@@ -38,7 +38,7 @@ def informe(s: dict) -> str:
          "| señal | años viejos | " + " | ".join(CUENTAS.values()) + " |", "|---|---|---|---|---|"]
     for p in s["piezas"]:
         v = p["vieja"]
-        t.append(f"| {p['nombre']} | {f'{v["media_pb"]:+.1f} ± {v["error_pb"]:.1f} pb en {v["n"]}' if v else 'ya incluidos'} | "
+        t.append(f"| {p['nombre']} | {f'{v["media_pb"]:+.1f} ± {v["error_pb"]:.1f} pb en {v["n"]}' if v else 'ya incluidos' if p['id'] in ce.YA_ES_VIEJA else 'faltan datos de la canasta'} | "
                  + " | ".join(_celda(p[k]) for k in CUENTAS) + " |")
     t += ["", "La apuesta es la parte del libro ficticio. De una misma causa solo cuenta la que más pesa.", "",
           "## ¿Deja de exagerar?", ""]

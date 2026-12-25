@@ -142,6 +142,8 @@ def revisar_ideas(est: dict, cands: list[tuple[ex.Espec, str]], sombra: dict[str
             continue
         if idea or nivel not in PROMOVER:
             continue
+        if (larga or {}).get(e.id, {}).get("resistencia", RESISTENCIA_MIN) < RESISTENCIA_MIN:
+            continue  # la rompió el retador: no entra al libro ni por una noche
         rob = robustez.get(e.id)
         if rob and rob["a_favor"] < ANIOS_MIN:
             continue

@@ -67,6 +67,11 @@ def de_espec(e: ex.Espec) -> Senal | None:
                  "fijo", -1 if e.modo == "corto" else 1, e.filtro, e.activo)
 
 
+def sin_datos(m: ex.Mercado, s: Senal) -> list[str]:
+    """Pares de la canasta que `m` no puede medir: sin ellos se mide una canasta más chica, no la señal original."""
+    return [f"{a}/{b}" if b else a for a, b in s.pares if a not in m.cierres or (b and b not in m.cierres)]
+
+
 def casos(m: ex.Mercado, s: Senal, anclas: list[date], corrida: int = 0) -> pd.DataFrame:
     """Una fila por caso: fecha, resultado antes de costos, costo y lado. El lado y el filtro solo usan el cierre de la
     sesión anterior a la entrada."""
@@ -160,7 +165,8 @@ def atacar(s: Senal, viejo: ex.Mercado, real: ex.Mercado, semilla: int = 2026122
         poner("muletas", True, "no usa filtro ni cambia de lado")
     return {"id": s.id, "nombre": s.nombre, "casos": len(d), "neto_pb": round(_neto(d), 1), "p_viejos": p,
             "neto_viejo_pb": round(_neto(v), 1), "neto_nuevo_pb": round(_neto(n), 1),
-            "resistencia": sum(x["aguanta"] for x in out.values()), "ataques": out}
+            "resistencia": sum(x["aguanta"] for x in out.values()), "ataques": out,
+            **({"faltan_viejos": f} if (f := sin_datos(viejo, s)) else {})}
 
 
 def frase(r: dict) -> str:

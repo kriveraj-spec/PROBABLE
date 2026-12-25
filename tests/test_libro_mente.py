@@ -126,6 +126,9 @@ def test_retira_lo_que_su_memoria_larga_o_el_retador_tumban():
     est = lm.estado_vacio(AHORA)
     lm.revisar_ideas(est, [(E, "prometedora")], {}, {}, AHORA)
     assert lm.revisar_ideas(est, [], {}, {}, AHORA, {E.id: {"veredicto": "confirmada", "resistencia": 4}}) == []
+    nueva = lm.estado_vacio(AHORA)  # una idea nueva que ya se rompió no entra ni por una noche
+    assert lm.revisar_ideas(nueva, [(E, "candidata")], {}, {}, AHORA, {E.id: {"veredicto": "confirmada", "resistencia": 3}}) == []
+    assert nueva["ideas"] == {}
 
 
 def test_cuenta_que_aprendio_aunque_nada_pase():

@@ -94,6 +94,10 @@ def test_la_cuenta_de_hoy_da_lo_mismo_que_el_consejo_y_corregirla_solo_baja():
     s = {p["id"]: x for p in piezas if (x := lab2.FED if p["id"] == "fed" else rt.de_pieza(p))}
     r = {x["id"]: x for x in ce.comparar(m, piezas, s)}
     assert set(r) == {"fed", "empleo", "rebalanceo", "rebalanceo_pares"} and r["empleo"]["vieja"] is None
+    assert r["rebalanceo_pares"]["vieja"]
+    sin_efa = ml.armar(c.drop(columns="EFA"), {})  # con una pata menos es otra canasta: no cuenta como evidencia
+    assert rt.sin_datos(sin_efa, s["rebalanceo_pares"]) == ["EFA/TLT"]
+    assert next(x for x in ce.comparar(sin_efa, piezas, s) if x["id"] == "rebalanceo_pares")["vieja"] is None
     for k, x in r.items():
         assert x["hoy"]["vota"] == w1[k]["vota"] and x["hoy"]["certeza"] == pytest.approx(w1[k]["prob"], abs=0.001)
         assert x["solo_previa"]["tamano"] <= x["hoy"]["tamano"]

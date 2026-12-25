@@ -25,3 +25,9 @@ previa, así que esto comprueba la cuenta; no es evidencia nueva.
 
 Limitación: la previa sale de reglas de calendario cualquiera. Una señal con un motivo económico y publicada antes puede
 merecer una previa menos dura, y eso no se puede medir con estas reglas.
+
+## Adenda (25-dic-2026, después de correr)
+
+Codex encontró que en 1994–2015 no hay sustituto para EFA, así que el rebalanceo en 4 pares se midió con 3. Esa evidencia es de otra
+canasta y se quitó: su certeza corregida baja de 68 % a 60 %. Ninguna señal cambia de votar a no votar. En LAB-RT1 el mismo hueco
+quedó señalado en el informe.
