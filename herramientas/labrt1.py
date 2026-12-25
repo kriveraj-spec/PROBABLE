@@ -22,7 +22,7 @@ SALIDA = RAIZ / "calibraciones" / "labrt1.json"
 
 
 def senales() -> list[rt.Senal]:
-    w = co.pesos(co.leer_piezas(), [])
+    w = co.pesos(co.leer_piezas(), [], **co.PRIMERA)
     out = [rt.de_pieza(p) for p in co.leer_piezas() if w[p["id"]]["vota"]]
     # Lo confirmado por la memoria larga: su regla sale del registro de LAB-ML1.
     ml1 = json.loads(he.LAB_ML1.read_text(encoding="utf-8"))

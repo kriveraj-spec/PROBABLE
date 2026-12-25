@@ -11,11 +11,11 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Aprende sola:** lee el repositorio en vivo. Cada noche anota en su diario qué documento nuevo estudió, repasa un tema y reescribe su cuaderno `Lo_que_se.md` en la rama `experimentador`. Leer no cambia ningún voto ni peso.
 - **ChatGPT:** la rama incluye el PR 246, que reúne el 240 y el 243. Su hallazgo del juez nocturno era cierto: con 40.000 sorteos nada podía pasar desde la prueba 42 salvo por redondeo. Ahora p va sin redondear y los sorteos alcanzan el nivel de cada turno. La entrada del juicio también debe caer en 2022–24. Los veredictos ya dados no se tocan.
 - **También incluye el PR 264:** la práctica diaria (predicciones sin dinero) aprende una sola vez por sesión. Cambia cómo aprende la práctica en vivo cuando se fusione.
-- **Orden para fusionar:** 263 y luego 262. El 262 ya trae 240, 243, 246 y 264.
+- **Fusión:** el 263 entró el 25-dic; el 262 trae 240, 243, 246 y 264.
 - **LAB-RT2:** la víspera de la Fed aguanta los siete ataques en 247 reuniones (+34,8 pb en 1994–2015 de cierre a cierre, +20,9 en 2016–24 en su ventana real). No sube su peso. [Tablas](../investigacion/LAB_RT2_resultados.md).
 - **La misma apuesta siempre:** el consejo guarda qué lado tomó al fijarse el cierre de entrada. Con ese lado sigue y califica, y avisa si no es el que miró antes de entrar.
-- **LAB-CAL1, la mente exagera su certeza:** en 1994–2015, donde prometía 74 % de futuros positivos salieron 46 % (121 casos con una sola comprobación) y donde prometía 77 % salieron 53 % (58 casos elegidos entre miles). Ahora lo dice cuando habla de su certeza. No cambia pesos ni tamaños. [Tablas](../investigacion/LAB_CAL1_resultados.md).
-- **Decide Rivera:** si se corrige la cuenta del consejo. LAB-CAL2 lo calculó sin aplicarlo: con previa de 2,5 pb y sumando 1994–2015 solo votaría el empleo; la Fed queda en 78 % y el rebalanceo en 68 % (hace falta 80 %). Corregida, todavía exagera unos 5 puntos en vez de 24. [Tablas](../investigacion/LAB_CAL2_resultados.md).
+- **LAB-CAL1, la mente exagera su certeza:** en 1994–2015, donde prometía 74 % de futuros positivos salieron 46 % (121 casos con una sola comprobación) y donde prometía 77 % salieron 53 % (58 casos elegidos entre miles). Lo dice cuando habla de su certeza. [Tablas](../investigacion/LAB_CAL1_resultados.md).
+- **Certeza corregida (versión 2 del consejo):** previa de 2,5 pb y evidencia de 1994–2015. Vota solo el empleo; la Fed (78 %) y el rebalanceo (68 %) se anotan y califican sin apostar. La exageración baja de 24 a unos 5 puntos. Solo cambia el libro ficticio de la mente; la apuesta de rebalanceo ya anotada para el 31 de diciembre sigue igual. [Tablas](../investigacion/LAB_CAL2_resultados.md).
 
 ## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
 

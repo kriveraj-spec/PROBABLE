@@ -1,5 +1,6 @@
 """La medida de la certeza: usa la cuenta real del consejo, no mira el futuro y reconoce promesas honestas y exageradas."""
 
+import json
 from datetime import date
 
 import numpy as np
@@ -20,7 +21,7 @@ from probable.conversacion import senales
 def test_es_la_misma_cuenta_del_consejo():
     for media, error in ((83.2, 37.9), (30.0, 12.0), (5.0, 20.0)):
         w = co.pesar({"id": "x", "papel": "direccion", "paso": True, "lab": "L", "evidencia": {"media_pb": media, "error_pb": error}})
-        mu, _, prob = ce.creer(media, error)
+        mu, _, prob = ce.creer(media, error, co.TAU)
         assert w["espero_pb"] == pytest.approx(mu, abs=0.06) and w["prob"] == pytest.approx(prob, abs=0.001)
 
 
@@ -75,16 +76,16 @@ def test_estudio_e_informe_completos(mercado, monkeypatch):
 
 
 def test_la_mente_confiesa_que_exagera_solo_si_se_midio():
-    x = {"una": {"veredicto": "exagera", "casos": 121, "promete": 0.74, "cumple": 0.46}}
+    x = {"una": {"veredicto": "exagera", "casos": 121, "promete": 0.74, "cumple": 0.46}, "corregida": {"promete": 0.51, "cumple": 0.46}}
     s = mente.Saber(piezas=co.leer_piezas(), certeza=x)
     assert mente.intencion("¿exageras tu certeza?") == "senales"
     for t in ("\n".join(senales(s)), "\n".join(mente.contar_consejo(s))):
-        assert "exagero" in t and "74 de cada 100" in t and "ganaron 46" in t
-    assert "exagero" not in "\n".join(senales(mente.Saber(piezas=co.leer_piezas())))
+        assert "exageraba" in t and "más desconfiada" in t and "todavía exagero un poco" in t and "74 de cada 100" in t and "ganaron 46" in t
+    assert "exageraba" not in "\n".join(senales(mente.Saber(piezas=co.leer_piezas())))
 
 
 def test_la_cuenta_de_hoy_da_lo_mismo_que_el_consejo_y_corregirla_solo_baja():
-    w = co.pesos(co.leer_piezas(), [])
+    w1, w = co.pesos(co.leer_piezas(), [], **co.PRIMERA), co.pesos(co.leer_piezas(), [])
     ses = [d.date() for d in pd.bdate_range("1993-06-01", "2016-06-30")]
     rng = np.random.default_rng(5)
     c = pd.DataFrame((1 + rng.normal(0, 0.005, (len(ses), 7))).cumprod(0), index=ses, columns=["SPY", "TLT", "QQQ", "IWM", "DIA", "IEF", "EFA"])
@@ -94,7 +95,7 @@ def test_la_cuenta_de_hoy_da_lo_mismo_que_el_consejo_y_corregirla_solo_baja():
     r = {x["id"]: x for x in ce.comparar(m, piezas, s)}
     assert set(r) == {"fed", "empleo", "rebalanceo", "rebalanceo_pares"} and r["empleo"]["vieja"] is None
     for k, x in r.items():
-        assert x["hoy"]["vota"] == w[k]["vota"] and x["hoy"]["certeza"] == pytest.approx(w[k]["prob"], abs=0.001)
+        assert x["hoy"]["vota"] == w1[k]["vota"] and x["hoy"]["certeza"] == pytest.approx(w1[k]["prob"], abs=0.001)
         assert x["solo_previa"]["tamano"] <= x["hoy"]["tamano"]
     una, dos = ce.cuenta([(20.0, 9.0)], 2.5, 0), ce.cuenta([(20.0, 9.0), (30.0, 9.0)], 2.5, 0)
     assert dos["certeza"] > una["certeza"]
@@ -102,3 +103,6 @@ def test_la_cuenta_de_hoy_da_lo_mismo_que_el_consejo_y_corregirla_solo_baja():
     pct = ce.medir(d, "una", 2.5, 0.0)
     nota = {"hoy": pct, "corregida": pct}
     assert "¿Deja de exagerar?" in lab2.informe({"piezas": list(r.values()), "comprobacion": nota})
+    guardado = json.loads(lab2.SALIDA.read_text(encoding="utf-8"))["piezas"]
+    for x in guardado:  # lo que calculó el laboratorio es lo que hoy usa el consejo
+        assert x["corregida"]["certeza"] == pytest.approx(w[x["id"]]["prob"], abs=0.002) and x["corregida"]["vota"] == w[x["id"]]["vota"]

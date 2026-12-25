@@ -79,8 +79,11 @@ def senales(s: mente.Saber) -> list[str]:
         for x in votan:
             r = retos.get(x["id"])
             out.append(f"- {por[x['id']]['nombre']}: mi cuenta da {co._pct(x['prob'])} de que de verdad sirva; espero unos "
-                       f"{x['peso']:.0f} pb por vez (100 pb = 1 %)."
+                       f"{x['espero_pb']:.1f} pb por vez (100 pb = 1 %)."
                        + (f" Intenté romperla y aguantó {r['resistencia']} de {len(r['ataques'])} ataques." if r else ""))
+    if cerca := mente.casi(s.piezas, w) if w else []:
+        out.append("Estas pasaron su prueba, pero mi certeza no llega al 80 %: las sigo sin apostar. " + "; ".join(cerca) + ".")
+    if votan:
         out += [f] if (f := mente.frase_certeza(s)) else []
     temas = mente.confirmadas_por_tema(s)
     out += [f"- Encontrada por mí, en observación: {que[:1].lower() + que[1:]}." for que in temas]

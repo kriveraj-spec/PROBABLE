@@ -25,7 +25,7 @@ def estudio(m) -> dict:
     senales = {p["id"]: s for p in piezas if (s := FED if p["id"] == "fed" else rt.de_pieza(p))}
     d = ce.casos(m, inicios=ce.PRUEBA)
     return {"piezas": ce.comparar(m, piezas, senales),
-            "comprobacion": {k: ce.medir(d, "una", t, 0.0) for k, t in (("hoy", co.TAU), ("corregida", ce.PREVIA_CORREGIDA))}}
+            "comprobacion": {k: ce.medir(d, "una", t, 0.0) for k, t in (("hoy", co.TAU_INICIAL), ("corregida", ce.PREVIA_CORREGIDA))}}
 
 
 def _celda(x: dict) -> str:
