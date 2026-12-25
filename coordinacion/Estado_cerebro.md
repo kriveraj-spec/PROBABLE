@@ -704,3 +704,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 3, con frecuencia diaria y mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R5.md`.
+
+### LAB-SR1: Rotación de sectores en doce países fuera de EE. UU.: cada mes, los 3 sectores con mejor año contra todos los del país por igual, 1995–2024
+
+Usa Rendimientos mensuales por sector y país de Jensen, Kelly y Pedersen; una sola prueba, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SR1.md`.
