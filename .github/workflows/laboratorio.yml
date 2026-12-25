@@ -80,7 +80,7 @@ jobs:
         env:
           GIMNASIO_MINUTOS: "25"
           SONDEO: ${{ inputs.sondeo }}
-          PAUSA_ALPACA: "0.6"
+          PAUSA_ALPACA: "0.75"
         run: uv run --locked --no-sync python -m herramientas.${{ env.LAB }} datos
       - name: Guardar lo leído (opción labfp2)
         if: always() && env.LAB == 'labfp2'

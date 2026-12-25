@@ -33,7 +33,9 @@ COLUMNAS = ["id", "precio", "cantidad", "primera", "ultima", "t", "vendedor", "m
 # apertura/cierre oficial repetido, a plazo, derivada, reportada tarde…).
 FUERA = set("BCGHLMNPQRTUVWZ479")
 PAUSA = 1.0  # 60 pedidos por minuto: la cuenta paper y otros programas usan la misma clave (límite 200 entre todos)
-_turno, _ultimo = threading.Lock(), [0.0]
+_turno, _ultimo, _callado = threading.Lock(), [0.0], [0.0]
+PACIENCIA = 0  # avisos 429 que se esperan por pedido (los laboratorios largos lo suben)
+LIMITES = [0]
 PEDIDOS = [0]  # cuántos pedidos a Alpaca van en este proceso
 
 
@@ -99,6 +101,22 @@ def _tramo_vivo(simbolo: str, desde: datetime, hasta: datetime, paginas: int = 3
                          "lado": np.where(d.m.astype(bool), -1, 1).astype(np.int8)})
 
 
+def consultar(url: str, **kw) -> requests.Response:
+    """La clave se comparte con la cuenta paper. Si Alpaca avisa que se pasó el límite (429) y `PACIENCIA` lo permite,
+    todos los hilos callan un minuto antes de seguir; en vivo (PACIENCIA 0) el aviso sube como error, igual que antes."""
+    for i in range(PACIENCIA + 1):
+        inicio = time.monotonic()
+        r = requests.get(url, **kw)
+        if r.status_code != 429 or i == PACIENCIA:
+            return r
+        with _turno:
+            if _callado[0] < inicio:  # si otro hilo ya esperó después de este pedido, no se espera dos veces
+                LIMITES[0] += 1
+                time.sleep(60.0)
+                _callado[0] = _ultimo[0] = time.monotonic()
+    return r
+
+
 def _alpaca(simbolo: str, que: str, desde: datetime, hasta: datetime, feed: str) -> list[dict]:
     filas, pagina = [], None
     while True:
@@ -107,7 +125,7 @@ def _alpaca(simbolo: str, que: str, desde: datetime, hasta: datetime, feed: str)
                 time.sleep(max(0.0, _ultimo[0] + PAUSA - time.monotonic()))
                 _ultimo[0] = time.monotonic()
                 PEDIDOS[0] += 1
-            r = requests.get(ALPACA.format(s=simbolo, que=que), timeout=60, params={
+            r = consultar(ALPACA.format(s=simbolo, que=que), timeout=60, params={
                 "start": desde.astimezone(UTC).isoformat().replace("+00:00", "Z"),
                 "end": hasta.astimezone(UTC).isoformat().replace("+00:00", "Z"), "feed": feed, "limit": 10000,
                 **({"page_token": pagina} if pagina else {})},

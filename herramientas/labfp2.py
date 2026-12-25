@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pandas_market_calendars as mcal
+import requests
 from dotenv import load_dotenv
 
 from herramientas import operaciones as op
@@ -89,7 +90,12 @@ def bajar(bs: dict[str, pd.DataFrame], elegidas: list, carpeta: Path, hasta: flo
         b, dias = bs[a], bs[a].index.unique(0)
         previa = b.loc[dias[dias.get_loc(dia) - 1]]
         abre = b.loc[(dia, 0), "abre"]
-        d = op.acciones(a, abre.to_pydatetime(), (abre + pd.Timedelta(hours=6.5, microseconds=-1)).to_pydatetime())
+        try:
+            d = op.acciones(a, abre.to_pydatetime(),
+                            (abre + pd.Timedelta(hours=6.5, microseconds=-1)).to_pydatetime())
+        except requests.RequestException as e:  # una sesión caída queda para la corrida siguiente; no tumba el resto
+            print(f"{a} {dia:%Y-%m-%d}: {type(e).__name__}", flush=True)
+            return "falta"
         l = lecturas_sesion(d, abre, float(((previa.high - previa.low) / previa.close).median()))
         l.assign(operaciones=len(d)).to_parquet(ruta)
         return "nueva"
@@ -99,7 +105,7 @@ def bajar(bs: dict[str, pd.DataFrame], elegidas: list, carpeta: Path, hasta: flo
         for i, x in enumerate(ej.map(una, tareas)):
             cuenta[x] = cuenta.get(x, 0) + 1
             if i % 30 == 29:
-                print(f"{i + 1}/{len(tareas)} {cuenta} pedidos {op.PEDIDOS[0]:,}", flush=True)
+                print(f"{i + 1}/{len(tareas)} {cuenta} pedidos {op.PEDIDOS[0]:,} esperas {op.LIMITES[0]}", flush=True)
     if cuenta.get("falta"):
         print(f"FALTAN {cuenta['falta']} de {len(tareas)}: volver a correr.", flush=True)
         return {}
@@ -259,6 +265,7 @@ def escribir(e: pd.DataFrame, modelos: dict, datos: dict[str, pd.DataFrame]) -> 
 def main(carpeta: Path) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     load_dotenv(RAIZ / ".env")
+    op.PACIENCIA = 20
     op.PAUSA = float(os.environ.get("PAUSA_ALPACA", op.PAUSA))
     hasta = time.monotonic() + 60 * float(os.environ.get("MINUTOS", "320"))
     bs = {a: velas(pd.read_parquet(next(carpeta.glob(f"{a.lower()}_15m_sip_2016*.parquet")))) for a in ACTIVOS}

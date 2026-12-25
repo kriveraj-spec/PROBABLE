@@ -3,6 +3,7 @@ import pandas as pd
 import pytest
 
 from herramientas import labfp2 as lab
+from herramientas import operaciones as op
 
 
 def barras(dias=60, semilla=1):
@@ -87,3 +88,29 @@ def test_muestra_repartida_y_sin_datos_sellados():
     m = lab.muestra(dias, 300)
     assert len(m) == len(set(m)) == 600 and sum(d < pd.Timestamp(lab.CORTE) for d in m) == 300
     assert {d.year for d in m[:60]} == set(range(2016, 2025)) and max(m).year == 2024
+
+
+def test_espera_cuando_alpaca_avisa_del_limite(monkeypatch):
+    class R:
+        def __init__(self, c):
+            self.status_code = c
+    codigos, sueno = [429, 429, 200], []
+    monkeypatch.setattr(op.requests, "get", lambda *a, **k: R(codigos.pop(0)))
+    monkeypatch.setattr(op.time, "sleep", sueno.append)
+    monkeypatch.setattr(op, "PACIENCIA", 5)
+    assert op.consultar("x").status_code == 200 and sueno == [60.0, 60.0]
+    codigos[:] = [429]
+    monkeypatch.setattr(op, "PACIENCIA", 0)  # en vivo no se espera: el aviso sube como siempre
+    assert op.consultar("x").status_code == 429 and len(sueno) == 2
+
+
+def test_una_sesion_caida_no_tumba_el_resto(monkeypatch, tmp_path):
+    dias = pd.to_datetime(["2024-01-02", "2024-01-03"])
+    b = pd.concat({d: pd.DataFrame({"abre": pd.Timestamp(d, tz="UTC") + pd.Timedelta(hours=14.5), "high": 101.0,
+                                    "low": 99.0, "close": 100.0}, index=range(26)) for d in dias}, names=["dia", "k"])
+
+    def cae(*a):
+        raise op.requests.HTTPError("429")
+    monkeypatch.setattr(op, "acciones", cae)
+    assert lab.bajar({a: b for a in lab.ACTIVOS}, [dias[1]], tmp_path, float("inf")) == {}
+    assert not list(tmp_path.iterdir())
