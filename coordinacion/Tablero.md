@@ -10,6 +10,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Decisión fijada en el protocolo:** se deja de buscar cómo cobrar sola la lectura de gráficos en horas. La práctica diaria sigue, para medir en vivo y escoger entre compras que igual se harían.
 - **Pendiente:** el lunes 28 comprobar que cuentas y práctica arrancan con el código nuevo (probado el 25 con la memoria real y precios inventados).
 
+## 25 de diciembre de 2026 · Claude · Tres ideas de blogs en años que nadie miró (LAB-R4)
+
+- **Pedido de Rivera:** seguir probando. Salen de Quantpedia y QuantRocket, que ya lee el lector.
+- **Resultado** ([detalle](../investigacion/LAB_R4_resultados.md)): ninguna pasa. Vender el hueco a la baja ganaba 35 pb por día en 2016–21 y pierde en 2022–24. El mes de resultados y las correlaciones que se aceleran no aparecen antes de los años de su autor.
+- **Método que queda:** las reglas de índices se juzgan en 1927–1992 con la biblioteca de French. Van once ideas de redes probadas y ninguna pasa.
+
 ## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
 
 - **Pedido de Rivera:** por qué solo hay una señal, si no deberían ser varias, en varios mercados y activos, también de horas. Se probaron cinco causas distintas entre sí con reglas subidas antes de ver resultados ([protocolo](../investigacion/LAB_MM1.md), [resultados](../investigacion/LAB_MM1_resultados.md)).

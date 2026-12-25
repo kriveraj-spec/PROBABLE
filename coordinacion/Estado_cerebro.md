@@ -699,6 +699,12 @@ Usa Precio, volumen y financiación diarios de Binance (archivo público, con co
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM2.md`.
 
+### LAB-R5: Tres ideas más de Quantpedia juzgadas en años que sus autores no miraron: vender el índice cuando el RSI de 6 días cruza 80 (1927–2010), venderlo en el vencimiento del petróleo WTI (1983–1997) y rotación mensual a las 3 industrias con mejor año (2010–2024)
+
+Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 3, con frecuencia diaria y mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R5.md`.
+
 ### LAB-PR3: Operar solo cuando lo esperado frente al grupo supera el costo, aprendiendo el tamaño del movimiento, en 54 acciones movidas nuevas
 
 Usa velas de 30 minutos y diarias de 54 acciones movidas no usadas antes, con frecuencia intradía.
