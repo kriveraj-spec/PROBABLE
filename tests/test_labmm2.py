@@ -77,6 +77,16 @@ def test_contrato_retirado_sale_al_ultimo_precio():
     assert r.iloc[0] == pytest.approx(1 / c.at[a, "M05USDT"] - 1)
 
 
+def test_financiacion_incompleta_cuenta_como_dato_faltante():
+    c, _, f = _panel()
+    a, z = date(2022, 3, 6), date(2022, 3, 13)
+    f.loc[date(2022, 3, 10), "M05USDT"] = np.nan  # hueco con el contrato vivo
+    c.loc[c.index > date(2022, 3, 9), "M06USDT"] = np.nan  # retirado: sin pago ese día ni después
+    f.loc[f.index >= date(2022, 3, 9), "M06USDT"] = np.nan
+    _, g = mm.semana(c, f, a, z, ["M05USDT", "M06USDT", "M07USDT"])
+    assert np.isnan(g["M05USDT"]) and g["M06USDT"] == 0 and g["M07USDT"] == 0
+
+
 def test_c3_neutral_cobra_sobre_la_letra_y_se_queda_fuera_si_no_compensa():
     c, _, f = _panel()
     letra = pd.Series({date(2021, 12, 31): 0.02})

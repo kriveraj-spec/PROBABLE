@@ -44,3 +44,7 @@ Objeción: «C3 no puede perder». Respuesta: en estos datos casi no puede, y po
 Objeción: «El diseño tiene solo dos años y fueron de euforia». Respuesta: cierto. Los perpetuos empezaron a tener muchas monedas en 2020. Por eso manda 2022–2024, que incluye una caída grande.
 
 Objeción: «Vender monedas pequeñas puede ser imposible o carísimo en un pánico». Respuesta: cierto; se limita a las 50 de más volumen y se informa el resultado con costo doble y la peor semana.
+
+## Fe de errata (25-dic-2026, después de la primera corrida)
+
+La revisión de Codex en el PR 253 encontró que a una posición con algunos días sin dato de financiación se le sumaban solo los días presentes y contaba como completa. Ahora una semana con un hueco cuenta como dato faltante, salvo el día en que el contrato se retira. El arreglo se escribió antes de mirar los resultados. Se repite la corrida con las mismas reglas. Primera corrida, neto semanal y p de 2022–2024: C1 −24,5 (0,83); C2 +26,5 (0,21); C3 +0,7 (0,35).

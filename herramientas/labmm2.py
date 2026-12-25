@@ -69,10 +69,14 @@ def cartera(nota: pd.Series) -> pd.Series:
 
 
 def semana(c: pd.DataFrame, f: pd.DataFrame, a: date, z: date, nombres: list[str]) -> tuple[pd.Series, pd.Series]:
-    """Del cierre `a` al cierre `z`: precio (el último disponible si el contrato se retira) y financiación pagada."""
+    """Del cierre `a` al cierre `z`: precio (el último disponible si el contrato se retira) y financiación pagada,
+    vacía si falta algún día en que el contrato cotizó."""
     p = c.loc[[d for d in c.index if a <= d <= z], nombres]
     g = f.loc[[d for d in f.index if a < d <= z], nombres]
-    return p.ffill().iloc[-1] / p.iloc[0] - 1, g.sum(min_count=1)
+    activo = p.iloc[1:].notna()
+    exigido = activo & (activo.shift(-1, fill_value=False) | activo.iloc[-1])  # el día del retiro puede no tener pago
+    pago = g.sum().where(~(exigido & g.reindex(activo.index).isna()).any())
+    return p.ffill().iloc[-1] / p.iloc[0] - 1, pago
 
 
 def cruzada(c: pd.DataFrame, v: pd.DataFrame, f: pd.DataFrame, puntaje) -> pd.DataFrame:
