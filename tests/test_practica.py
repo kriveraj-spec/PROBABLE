@@ -210,6 +210,20 @@ def test_labpr3_espera_sin_mirar_el_futuro_y_opera_solo_si_paga():
     assert n[0] == 2 and pb[0] == pytest.approx(50)  # tantas compras como cortos; la que no tiene salida cuenta cero
 
 
+def test_labpr3_cada_operacion_pesa_igual():
+    from herramientas import labpr3 as l3
+
+    pb, n = np.full(2000, np.nan), np.zeros(2000, int)
+    pb[100], n[100] = -28.0, 2
+    pb[900], n[900] = 2.0, 30
+    x, p, lo, hi = l3.por_operacion(np.random.default_rng(1), (pb, n))
+    assert x == pytest.approx(0.125) and lo < 0 < hi and p > 0.2  # por sesión daría −13
+    rng = np.random.default_rng(2)
+    pb, n = rng.normal(5, 20, 2000), rng.integers(1, 30, 2000)
+    x, p, lo, hi = l3.por_operacion(rng, (pb, n), (pb - 5, np.full(2000, 30)))
+    assert p < 0.01 and lo > 0 and x == pytest.approx(np.average(pb, weights=n) - pb.mean() + 5)
+
+
 def test_labpr3_tabla_completa():
     from herramientas import labpr3 as l3
 

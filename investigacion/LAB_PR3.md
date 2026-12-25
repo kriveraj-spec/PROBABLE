@@ -28,6 +28,8 @@ Con menos de 100 sesiones operadas, H2 y H3 no se juzgan y cuentan como no pasad
 
 Si H2 pasa, entra en sombra a la práctica diaria y se mide en vivo. No autoriza órdenes ni dinero. Si no pasa, la lectura de gráficos en horas queda como ayuda para escoger entre compras que igual se harían, y se deja de buscar cómo cobrarla sola.
 
+**Corrección del 25-dic, después de la primera corrida.** El protocolo pide ganancia *por operación* y el código promediaba primero cada sesión, así que una operación de un día tranquilo pesaba más que una de un día con muchas; además, los bloques juntaban sesiones operadas separadas por semanas. Lo halló la revisión de Codex. Ahora cada operación pesa igual y los bloques son de sesiones seguidas del calendario. No cambian los activos, el modelo, el umbral ni el costo. La primera corrida daba −14,1 pb por sesión operada (p 0,79) en H2 y −4,4 (p 0,62) en H3; el informe conserva la media por sesión en una columna.
+
 ## Adenda C7
 
 Objeción: «los días son los mismos de LAB-PR1 y PR2». Respuesta: cierto. Lo nuevo son las acciones y lo que se aprende. La pregunta quita el movimiento común del grupo, pero sectores enteros (aerolíneas, petróleo, chips) sí se mueven juntos; el bootstrap por sesión lo recoge. Si pasa, faltan años nuevos: los da la práctica en vivo.

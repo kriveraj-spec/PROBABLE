@@ -82,28 +82,46 @@ def operar(E: np.ndarray, rel: np.ndarray, umbral: float | None) -> tuple[np.nda
     return pb, n, esp
 
 
+def por_operacion(rng: np.random.Generator, *lados: tuple[np.ndarray, np.ndarray], bloque: int = 5, veces: int = 5000) -> tuple[float, float, float, float]:
+    """Media por operación (o diferencia entre dos reglas), p unilateral de que sea mayor que 0 e intervalo de 90 %.
+
+    Cada lado es (pb medio de la sesión, operaciones). Cada operación pesa igual y los bloques son de sesiones seguidas del calendario, con las que no operaron."""
+    T = len(lados[0][0])
+    idx = ((rng.integers(0, T, (veces, T // bloque + 1))[:, :, None] + np.arange(bloque)) % T).reshape(veces, -1)[:, :T]
+    media, b = 0.0, np.zeros(veces)
+    for signo, (pb, n) in zip((1, -1), lados, strict=False):
+        total = np.where(n > 0, np.nan_to_num(pb) * n, 0.0)
+        media += signo * total.sum() / n.sum()
+        k = n[idx].sum(1)
+        b += signo * total[idx].sum(1) / np.where(k > 0, k, np.nan)
+    b = b[np.isfinite(b)]
+    return float(media), float(((b - media) >= media).mean()), float(np.quantile(b, 0.05)), float(np.quantile(b, 0.95))
+
+
 def tabla(d: pr.Datos, P: np.ndarray, Y: np.ndarray, E: np.ndarray, rel: np.ndarray) -> str:
     rng, f, n = np.random.default_rng(h.SEMILLA), np.array(d.fechas), len(MOVIDAS)
     juicio = f >= DESDE
     m = hp.medir(d, P[:, :, :n], Y[:, :, :n])["cierre", "gana"]
     E, rel = E[:, :, :n], rel[:, :, :n]
     pb, ops, _ = operar(E, rel, COSTO_PB)
-    todo, _, _ = operar(E, rel, None)
-    casos = {"acierta qué acción le gana a su grupo al cierre": (100 * hp._media_sesion(m["hit"] - m["base"]), "puntos"),
-             "gana operando solo si espera más que el costo": (pb - COSTO_PB, "pb por operación"),
-             "esperar rinde más que operar siempre": (pb - todo, "pb por operación")}
+    todo, siempre, _ = operar(E, rel, None)
+    siempre = np.where(ops > 0, siempre, 0)  # los mismos días
+    acierto = 100 * hp._media_sesion(m["hit"] - m["base"])
+    H1, H2, H3 = "acierta qué acción le gana a su grupo al cierre", "gana operando solo si espera más que el costo", "esperar rinde más que operar siempre"
     L = ["# LAB-PR3 · operar solo donde lo esperado supera el costo, en 54 acciones movidas (2017–2024)", "", "Generado por `herramientas/labpr3.py`.", "",
-         "| prueba | sesiones | media por sesión | IC 90 % | p |", "|---|---:|---:|---|---:|"]
-    ps = {}
-    for k, (x, u) in casos.items():
-        z = x[juicio & np.isfinite(x)]
-        if len(z) < 100:  # fijado en el protocolo: con menos no se juzga
+         "| prueba | sesiones | media | IC 90 % | p |", "|---|---:|---:|---|---:|"]
+    z = acierto[juicio & np.isfinite(acierto)]
+    p, lo, hi = h._p(z, rng)
+    ps = {H1: p}
+    L.append(f"| {H1} | {len(z):,} | {z.mean():+.2f} puntos por sesión | {lo:+.2f} a {hi:+.2f} | {p:.4f} |")
+    dias = int((ops[juicio] > 0).sum())
+    for k, lados in ((H2, ((pb - COSTO_PB, ops),)), (H3, ((pb, ops), (todo, siempre)))):
+        if dias < 100:  # fijado en el protocolo: con menos no se juzga
             ps[k] = 1.0
-            L.append(f"| {k} | {len(z)} | muy pocas | – | – |")
+            L.append(f"| {k} | {dias} | muy pocas | – | – |")
             continue
-        p, lo, hi = h._p(z, rng)
-        ps[k] = p
-        L.append(f"| {k} | {len(z):,} | {z.mean():+.2f} {u} | {lo:+.2f} a {hi:+.2f} | {p:.4f} |")
+        x, ps[k], lo, hi = por_operacion(rng, *((a[juicio], n[juicio]) for a, n in lados))
+        L.append(f"| {k} | {dias:,} | {x:+.2f} pb por operación | {lo:+.2f} a {hi:+.2f} | {ps[k]:.4f} |")
     pasa = []
     for i, k in enumerate(sorted(ps, key=ps.get)):
         if ps[k] > 0.05 / (len(ps) - i):
@@ -114,18 +132,19 @@ def tabla(d: pr.Datos, P: np.ndarray, Y: np.ndarray, E: np.ndarray, rel: np.ndar
           (f"Acierto al cierre: {100 * np.nanmean(hit):.1f} % en {int(m['n'][juicio].sum()):,} predicciones (siempre lo mismo, {100 * np.nanmean(base):.1f} %); "
           f"en el 20 % más seguro, {100 * np.nanmean(np.where(top, hit, np.nan)):.1f} % (siempre lo mismo, {100 * np.nanmean(np.where(top, base, np.nan)):.1f} %)."), "",
           f"## ¿Mientras más segura, mejor? (antes de costos; ida y vuelta cuesta {COSTO_PB:.0f} pb)", "",
-          "| opera si espera más de | operaciones | sesiones | esperaba (pb) | ganó (pb) | tras costos (pb) |", "|---|---:|---:|---:|---:|---:|"]
+          "Cada operación pesa igual. La última columna promedia primero cada sesión.", "",
+          "| opera si espera más de | operaciones | sesiones | esperaba (pb) | ganó (pb) | tras costos (pb) | tras costos, por sesión (pb) |", "|---|---:|---:|---:|---:|---:|---:|"]
     for u in (None, *UMBRALES):
         a, k, e = (x[juicio] for x in operar(E, rel, u))
         v = np.isfinite(a)
         nombre = "siempre 5 y 5" if u is None else f"{u:.0f} pb"
-        L.append(f"| {nombre} | {k.sum():,} | {v.sum():,} | " + (f"{e[v].mean():+.1f} | {a[v].mean():+.1f} | {a[v].mean() - COSTO_PB:+.1f} |" if v.any() else "– | – | – |"))
+        L.append(f"| {nombre} | {k.sum():,} | {v.sum():,} | " + (f"{np.average(e[v], weights=k[v]):+.1f} | {np.average(a[v], weights=k[v]):+.1f} | {np.average(a[v], weights=k[v]) - COSTO_PB:+.1f} | {a[v].mean() - COSTO_PB:+.1f} |"
+                                                                              if v.any() else "– | – | – | – |"))
     L += ["", "## Por año", "", "| año | acierto (puntos) | operaciones | tras costos (pb por operación) |", "|---|---:|---:|---:|"]
-    acierto = casos["acierta qué acción le gana a su grupo al cierre"][0]
     for y in sorted({z[:4] for z in f[juicio]}):
         v = np.char.startswith(f, y)
         o = v & np.isfinite(pb)
-        L.append(f"| {y} | {np.nanmean(acierto[v]):+.1f} | {ops[v].sum():,} | " + (f"{(pb[o] - COSTO_PB).mean():+.1f} |" if o.any() else "– |"))
+        L.append(f"| {y} | {np.nanmean(acierto[v]):+.1f} | {ops[v].sum():,} | " + (f"{np.average(pb[o], weights=ops[o]) - COSTO_PB:+.1f} |" if o.any() else "– |"))
     faltan = [a for i, a in enumerate(MOVIDAS) if not np.isfinite(d.ci[:, :, i]).any()]
     L += ["", f"Acciones sin ninguna vela en la fuente: {', '.join(faltan) or 'ninguna'}."]
     return "\n".join(L) + "\n"
