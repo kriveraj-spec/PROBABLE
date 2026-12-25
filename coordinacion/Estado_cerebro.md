@@ -687,6 +687,18 @@ Usa Mercado y 10 industrias de Kenneth French, diarios; barras diarias SIP de 48
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R4.md`.
 
+### LAB-MM1: Cinco señales de corto plazo en mercados distintos: fondos de países de noche contra el movimiento de SPY, prima de volatilidad (corto VIXY cubierto), tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario y 24 parejas de activos parecidos
+
+Usa Barras SIP de 15 minutos y diarias 2016–2024, VIX y VIX3M de Cboe, cierres diarios de Coinbase; 2022–2024 juzga, Holm sobre 5, con frecuencia horas a una semana.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM1.md`.
+
+### LAB-MM2: Tres señales semanales en contratos perpetuos de cripto: fuerza relativa de 3 semanas entre las 50 de más volumen, financiación barata contra cara, y cobrar la financiación de BTC y ETH con contado comprado y perpetuo vendido
+
+Usa Precio, volumen y financiación diarios de Binance (archivo público, con contratos retirados) 2020–2024 y tasa de letras del Tesoro; 2022–2024 juzga, Holm sobre 3, con frecuencia semanal.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM2.md`.
+
 ### LAB-FP2: Leer el footprint de SPY, QQQ y NVDA (lado estimado) en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora que entra una vela tarde, con costes
 
 Usa volumen de compra y de venta agresiva por nivel de precio (footprint) de SPY, QQQ y NVDA, lado estimado, con frecuencia intradía (15 min a 1 hora).
