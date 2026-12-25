@@ -2,9 +2,11 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
-## 25 de diciembre de 2026 · Claude · LAB-RB1: el rebalanceo de todos los días (en curso)
+## 25 de diciembre de 2026 · Claude · LAB-RB1: el rebalanceo de todos los días no pasa
 
-- **Idea:** los fondos no solo rebalancean a fin de mes; también cuando su cartera se desvía. Harvey, Mazzoleni y Melone (2025) miden unos 16 pb al día siguiente. Protocolo escrito antes de ver datos: [LAB_RB1](../investigacion/LAB_RB1.md). Se mide con costos y sin los días de LAB-74. No toca órdenes ni lo que corre en vivo.
+- **Idea:** los fondos no solo rebalancean a fin de mes; también cuando su cartera se desvía. Harvey, Mazzoleni y Melone (2025) miden unos 16 pb al día siguiente. Protocolo escrito antes de ver datos: [LAB_RB1](../investigacion/LAB_RB1.md). Se midió con costos y sin los días de LAB-74. No toca órdenes ni lo que corre en vivo.
+- **Resultado:** [no pasa](../investigacion/LAB_RB1_resultados.md). Neto +1,6 pb al día en 1997–2015 y +2,0 en 2016–24 (p 0,11); sin el fin de mes, +0,4 y +1,4 (p 0,27 y 0,18). Casi todo viene de las crisis y desde marzo de 2023 pierde. El fin de mes sigue siendo la única parte útil.
+- **Pista sin valor de prueba:** con desviación de más de 1 % acertó 62 % en los dos tramos (181 y 55 días), pero es uno de cuatro grupos mirados. Hacen falta datos que nadie haya visto.
 
 ## 25 de diciembre de 2026 · Claude · Revisión general de errores
 

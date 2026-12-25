@@ -1987,8 +1987,17 @@
     "familia": "direccion",
     "informacion": "desviación diaria de carteras 60/40 simuladas con 26 umbrales",
     "frecuencia": "diaria",
-    "etiqueta": "",
-    "documento": "investigacion/LAB_RB1.md",
-    "fases": {}
+    "etiqueta": "LAB-RB1",
+    "documento": "investigacion/LAB_RB1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.274,
+        "exceso": 4.3e-05,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "H2, sin fin de mes, 1997–2015. No pasa: en 2016–24 p 0,18. H1 (todos los días) p 0,024 y 0,11; tampoco pasa.",
+        "umbral": 0.05
+      }
+    }
   }
 ]
