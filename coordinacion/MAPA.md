@@ -157,6 +157,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.dibujo_footprint` · Dibuja un footprint para leerlo a ojo: una columna por vela, una fila por precio y, en cada casilla, lo vendido con apuro a la izquierda y lo comprado con apuro…
 - MOD `herramientas.direccion_adaptativa` · CMD `uv run python -m herramientas.direccion_adaptativa` · Ensayo cronológico del filtro direccional, sin conexión al bróker.
 - MOD `herramientas.direccion_dos_horas` · CMD `uv run python -m herramientas.direccion_dos_horas` · Simula largo, corto o efectivo en las mismas ventanas de dos horas del PR 84.
+- MOD `herramientas.enero_vivo` · CMD `uv run python -m herramientas.enero_vivo` · Rebote de enero en vivo, sin órdenes (protocolo en investigacion/ENERO_VIVO.md). La primera corrida anota la lista de acciones; solo vale si ocurre antes del ci…
 - MOD `herramientas.entrenar_entradas` · CMD `uv run python -m herramientas.entrenar_entradas` · Entrenamiento histórico y reproducción de decisiones, sin conexión al bróker.
 - MOD `herramientas.entrenar_riesgo` · CMD `uv run python -m herramientas.entrenar_riesgo` · Entrenamiento progresivo del riesgo de caída. Ejecutar con --muestra-sp500 o con datos locales.
 - MOD `herramientas.entrenar_sp500` · CMD `uv run python -m herramientas.entrenar_sp500` · Entrenamiento reproducible. Ejecutar desde este directorio con el entorno de PROBABLE.
