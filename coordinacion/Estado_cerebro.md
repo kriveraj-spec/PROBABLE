@@ -705,6 +705,12 @@ Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 3, con frecue
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R5.md`.
 
+### LAB-CX1: Salir a letras cuando acciones y bonos caen juntos (idea de Codex, CX04-B) probado en 1962–2015, con y sin oro
+
+Usa mercado, letras y mineras de oro de Kenneth French; rendimiento a 10 años del H.15 de la Fed, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CX1.md`.
+
 ### LAB-FP2: Leer el footprint de SPY, QQQ y NVDA (lado estimado) en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora que entra una vela tarde, con costes
 
 Usa volumen de compra y de venta agresiva por nivel de precio (footprint) de SPY, QQQ y NVDA, lado estimado, con frecuencia intradía (15 min a 1 hora).
