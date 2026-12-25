@@ -64,3 +64,10 @@ Diseño 50,46 % frente a SPY 140,41 %, pasivo 122,18 %, azar 94,29 % y efectivo 
 Juicio 23,39 % frente a SPY 28,17 %, pasivo 24,51 %, azar 32,94 % y efectivo 0 %. Caída máxima 12,10 %.
 [Descartada](../investigacion/CX04-I_resultado.json). p 0,8013. De 95 días fuera sólo 44 fueron caídas de SPY.
 Evitó 12 pérdidas diarias de más del 1 % frente a H, pero perdió rendimiento y aumentó la caída máxima. Sigue limitar la pausa a dos horas.
+
+## Vuelta 10 · CX04-J
+[Tamaño de 11:45 a 13:45](../investigacion/CX04-J.md) con la escala de LAB-38 observada hasta las 11:15, hora de Nueva York.
+Diseño 125,49 % frente a SPY 143,11 %, azar 134,04 % y efectivo 0 %. El pasivo coincidió con SPY.
+Juicio 26,54 % frente a SPY 28,17 %, azar 28,88 % y efectivo 0 %. Caída máxima 24,71 % frente a 24,50 %.
+[Descartada](../investigacion/CX04-J_resultado.json). p 0,8894. Redujo exposición 363 veces. Las pérdidas excedieron el pronóstico 78 de 746 veces.
+El rango ayudó a estimar la pérdida, pero recortar a mediodía no mejoró la cartera. Sigue comparar tamaños en situaciones parecidas.

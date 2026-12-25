@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pandas_market_calendars as mc
 
 from herramientas.cx04 import leer, presupuesto
 
@@ -83,19 +84,72 @@ def periodo(w):
     raise ValueError("Vector vacío")
 
 
-def azar(anios,r,w,k,observado):
+def sesiones(datos):
+    from herramientas.integridad_sip import leer_rango,sesion_historica
+    b=leer_rango(datos/"spy_15m_sip_20160101_20250101.parquet","2025-01-01")
+    if set(b.symbol)!={"SPY"}:
+        raise ValueError("Símbolo inesperado")
+    s=sesion_historica(b,"2025-01-01")
+    h=mc.get_calendar("NYSE").schedule("2016-01-01","2024-12-31")
+    n=(h.market_close-h.market_open)//pd.Timedelta(minutes=15)
+    g=s.groupby("fecha")
+    if not g.size().equals(n) or not np.array_equal(g.cumcount(),s.franja):
+        raise ValueError("Calendario incompleto o barras desordenadas")
+    return s
+
+
+def dos_horas(s,spy):
+    from probable import intradia
+    from herramientas.lab25 import realizada
+    perfil=intradia.perfil(s[s.fecha<"2016-04-01"])
+    previa=realizada(s)[1].shift()/100
+    rv=intradia.rv_sesion(s).loc[s.franja.eq(6)]
+    rv.index=s.loc[s.franja.eq(6),"fecha"]
+    precios=s.pivot(index="fecha",columns="franja",values="close")
+    if not precios.index.equals(spy.index) or not rv.index.equals(spy.index):
+        raise ValueError("Sesiones SIP distintas de SPY")
+    completa=precios[25].notna()
+    sigma=intradia.sigma_en_curso(previa.reindex(spy.index),rv,perfil.loc[:6].sum())
+    escala=pd.Series(sigma,index=spy.index)*math.sqrt(perfil.loc[9:16].sum()/252)
+    intra=(precios[16]/precios[8]-1).where(completa,0.)
+    validas=completa&(spy.index>="2016-04-01")
+    pasado=(-intra/escala.where(escala>0))[validas].shift()
+    q=escala*pasado.rolling(126,min_periods=63).quantile(.9).clip(lower=0)
+    w=dimensionar(q,.004).where(completa,1.)
+    return pd.DataFrame({"r":spy.pct_change(fill_method=None),"q":q,"w":w,
+                         "intra":intra,"completa":completa})
+
+
+def pausa(r,intra,w,c=COSTE):
+    if (not np.isfinite(intra).all() or (intra<=-1).any()
+        or not ((w>=0)&(w<=1)).all()):
+        raise ValueError("Ventana o tamaño inválidos")
+    despues=w*(1+intra)/(1+w*intra)
+    pasos=np.log1p(r)-np.log1p(intra)+np.log1p(w*intra)
+    pasos+=np.log1p(-c*np.abs(negociar(1.,w,c)))
+    pasos+=np.log1p(-c*np.abs(negociar(despues,1.,c)))
+    pasos[...,0]-=np.log1p(c)
+    pasos[...,-1]+=np.log1p(-c)
+    return pasos
+
+
+def azar(anios,r,w,k,observado,intra=None,completa=None):
     rng=np.random.default_rng(26100+k)
     bloques=[]
     posibles=1
     for anio in np.unique(anios):
-        ii=np.flatnonzero(anios==anio)
+        ii=np.flatnonzero((anios==anio) if completa is None else (anios==anio)&completa)
+        if not len(ii):
+            continue
         posibles*=periodo(w[ii])
         bloques.append((ii,rng.integers(len(ii),size=SORTEOS)))
     sims=[]
     for inicio in range(0,SORTEOS,256):
-        m=np.concatenate([w[ii[(np.arange(len(ii))-g[inicio:inicio+256,None])%len(ii)]]
-                          for ii,g in bloques],axis=1)
-        sims.extend(cartera(r,m).sum(axis=1))
+        m=np.broadcast_to(w,(min(256,SORTEOS-inicio),len(w))).copy()
+        for ii,g in bloques:
+            m[:,ii]=w[ii[(np.arange(len(ii))-g[inicio:inicio+256,None])%len(ii)]]
+        caminos=cartera(r,m) if intra is None else pausa(r,intra,m)
+        sims.extend(caminos.sum(axis=1))
     null=np.array(sims)
     mejores=int(np.sum(null>=observado-1e-12))
     return {"azar":float(100*np.median(np.expm1(null))),"p":(1+mejores)/(1+SORTEOS),
@@ -105,15 +159,20 @@ def azar(anios,r,w,k,observado):
 def medir(df,peso,k):
     r=df.r.to_numpy()
     w=df.w.to_numpy()
-    a=cartera(r,w)
+    intra=df.intra.to_numpy() if k==10 else None
+    completa=df.completa.to_numpy() if k==10 else None
+    a=cartera(r,w) if intra is None else pausa(r,intra,w)
     b=mantener(r,1.)
     ref=mantener(r,peso)
-    doble=cartera(r,w,2*COSTE).sum()-cartera(r,np.ones_like(r),2*COSTE).sum()
+    ataque=cartera(r,w,2*COSTE) if intra is None else pausa(r,intra,w,2*COSTE)
+    doble=ataque.sum()-cartera(r,np.ones_like(r),2*COSTE).sum()
     sin5=np.sort(a-b)[:-5].sum()
     act,spy,pasivo=map(estadisticas,[a,b,ref])
-    control=azar(df.index.year.to_numpy(),r,w,k,a.sum())
+    control=azar(df.index.year.to_numpy(),r,w,k,a.sum(),intra,completa)
     extra={}
     supera=True
+    if k==10:
+        extra.update(ventanas=int(completa.sum()),pausas=int(sum(w<1)))
     if k==9:
         h=dimensionar(df.q).to_numpy()
         sin_veto=cartera(r,h)
@@ -124,7 +183,7 @@ def medir(df,peso,k):
     return {"desde":str(df.index[0].date()),"hasta":str(df.index[-1].date()),
         "n":len(df),"pesos":{str(i):int(sum(w==i/100)) for i in (0,25,50,75,100)},
         "exposicion":float(w.mean()*100),"cambios":int(np.count_nonzero(np.diff(w))),
-        "excede_q":int(sum(-df.r>df.q)),"sin5_rel":float(100*np.expm1(sin5)),
+        "excede_q":int(sum(-(df.intra if k==10 else df.r)>df.q)),"sin5_rel":float(100*np.expm1(sin5)),
         "doble_rel":float(100*np.expm1(doble)),"regla":act,"spy":spy,"pasivo":pasivo,"efectivo":0.,
         "mejora_perdidas":act["perdidas"]<min(spy["perdidas"],pasivo["perdidas"]),
         **extra,
@@ -152,7 +211,8 @@ def evaluar(df,k):
     cal=df.loc["2016"].dropna().iloc[:63]
     if len(cal)!=63 or cal.r.std()==0:
         raise ValueError("Calibración insuficiente")
-    peso=float(np.clip((cal.w*cal.r).std()/cal.r.std(),0,1))
+    bruto=(1+cal.r)/(1+cal.intra)*(1+cal.w*cal.intra)-1 if k==10 else cal.w*cal.r
+    peso=float(np.clip(bruto.std()/cal.r.std(),0,1))
     i=df.index.get_loc(cal.index[-1])
     diseno=medir(df.iloc[i+2:].loc[:"2021"],peso,k)
     juicio=medir(df.loc["2022":"2024"].iloc[1:],peso,k)
@@ -165,7 +225,12 @@ def evaluar(df,k):
 
 def laboratorio(datos,k):
     spy=leer(datos).spy
-    resultado=evaluar(preparar(spy,k),k)
+    if k==10:
+        s=sesiones(datos)
+        resultado=evaluar(dos_horas(s,spy),k)
+        resultado["sha256_sip"]=hashlib.sha256(s[["inicio","close"]].to_csv(index=False,lineterminator="\n").encode()).hexdigest()
+    else:
+        resultado=evaluar(preparar(spy,k),k)
     resultado["sha256_spy"]=hashlib.sha256(spy.to_csv(lineterminator="\n").encode()).hexdigest()
     return resultado
 
@@ -173,6 +238,6 @@ def laboratorio(datos,k):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("datos",type=Path)
-    p.add_argument("turno",type=int,choices=[8,9])
+    p.add_argument("turno",type=int,choices=[8,9,10])
     args=p.parse_args()
     print(json.dumps(laboratorio(args.datos,args.turno),indent=2,allow_nan=False))
