@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · Operar solo donde esté segura (LAB-PR3, no se puede cobrar)
+
+- **Pedido de Rivera:** «solo donde esté segura, pero igual pruebe y pruebe».
+- **Prueba:** [protocolo](../investigacion/LAB_PR3.md) subido antes de bajar datos. 54 acciones movidas nuevas, aprendiendo cuánto le ganará cada una a su grupo y operando solo si espera más que el costo (8 pb).
+- **[Resultado](../investigacion/LAB_PR3_resultados.md) (2017–2024):** acertar se repite (+0,71 puntos, p < 0,001). Cobrarlo no: las 360 operaciones en que se sentía segura perdieron 14 pb cada una tras costos. Con más de 12 pb esperados salió +11, pero son 52 operaciones en 18 sesiones: ruido, y el protocolo prohíbe elegir el umbral después.
+- **Decisión fijada en el protocolo:** se deja de buscar cómo cobrar sola la lectura de gráficos en horas. La práctica diaria sigue, para medir en vivo y escoger entre compras que igual se harían.
+- **Pendiente:** el lunes 28 comprobar que cuentas y práctica arrancan con el código nuevo (probado el 25 con la memoria real y precios inventados).
+
 ## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
 
 - **Pedido de Rivera:** por qué solo hay una señal, si no deberían ser varias, en varios mercados y activos, también de horas. Se probaron cinco causas distintas entre sí con reglas subidas antes de ver resultados ([protocolo](../investigacion/LAB_MM1.md), [resultados](../investigacion/LAB_MM1_resultados.md)).
