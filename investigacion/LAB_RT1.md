@@ -33,3 +33,20 @@ Resistencia = ataques que aguanta de 7.
 
 Debilidades: LAB-E1 ya había mirado el empleo en 1994–2015, así que ahí el ataque 1 no es nuevo. Los siete ataques no son
 independientes entre sí. El bono viejo es a 10 años y TLT es de 20 o más: sus movimientos son más chicos.
+
+## Adenda 1 (25-dic-2026, antes de la segunda corrida)
+
+LAB-ML1 se repitió con la regla corregida. Ahora confirma solo la señal de empleo (DIA y SPY contra TLT). SBUX y CVX ya no
+llegan. La búsqueda en 1994–2015, que antes no daba nada, deja pasar dos fechas de 17: el empleo, ya conocido, y una nueva:
+**ir contra el movimiento de 5 sesiones de TLT tres sesiones antes del pago de cupones del Tesoro (15 de febrero, mayo, agosto
+y noviembre), solo si TLT está bajo su media de 50, dos sesiones**. Hay motivos para desconfiar: 37 casos viejos y 19
+recientes, p 0,0029 contra un umbral de 0,0031, y es la tercera vez que se corre esa búsqueda.
+
+Se vuelve a correr el retador con la lista de hoy: las señales del consejo, las confirmadas y las dos halladas.
+
+- Mismos siete ataques, umbrales y semilla. Para una idea que va contra el movimiento previo, «sin muletas» exige ganar
+  comprando, vendiendo y también sin el filtro. El lado se decide un cierre antes de entrar.
+- A las halladas se les hace además la prueba de eco de LAB-ML1, sin días de la Fed ni del empleo.
+- La idea de los cupones entra **solo a la sombra** (se anota y se califica, sin dinero ficticio) si es señal propia y aguanta
+  4 ataques o más. Si no, se descarta. Es más estricto que el protocolo de LAB-ML1, por ser la tercera corrida.
+- El resto de consecuencias no cambia.

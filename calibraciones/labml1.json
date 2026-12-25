@@ -3,26 +3,18 @@
   "pruebas": 64,
   "rechazos": [
    5,
-   7,
-   44,
-   64
+   7
   ],
   "ideas": {
    "X-76307e4cd3": {
-    "viejo": {
-     "n": 386,
-     "media_pb": 11.31,
-     "acierto": 0.5104,
-     "acierto_base": 0.4849,
-     "p": 0.0814
-    },
-    "p_conjunta": 0.23295434621713884,
-    "nivel": 0.0005819102891470871,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 1,
     "eco": null,
-    "veredicto": "no alcanza",
+    "veredicto": "regla vieja",
     "descripcion": "Seguir lo que se movió en las 5 sesiones previas GOOGL 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
-    "sustituto": "I49 Softw"
+    "sustituto": ""
    },
    "X-657423ce2a": {
     "viejo": {
@@ -42,13 +34,13 @@
    },
    "X-e02bdf314b": {
     "viejo": {
-     "n": 114,
-     "media_pb": -50.39,
-     "acierto": 0.3509,
-     "acierto_base": 0.4213,
-     "p": 0.9542
+     "n": 118,
+     "media_pb": -50.86,
+     "acierto": 0.3559,
+     "acierto_base": 0.4207,
+     "p": 0.9571
     },
-    "p_conjunta": 0.6757631759604592,
+    "p_conjunta": 0.9477485548495639,
     "nivel": 0.00024781246986151784,
     "prueba": 3,
     "eco": null,
@@ -58,41 +50,41 @@
    },
    "X-1dcb2ba9c5": {
     "viejo": null,
-    "p_conjunta": 0.6618,
-    "nivel": 0.0002060901514741833,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 4,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Seguir el movimiento de 5 sesiones de MSFT 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "sustituto": "I49 Softw"
+    "sustituto": ""
    },
    "X-84fd881af1": {
     "viejo": {
-     "n": 176,
-     "media_pb": 25.26,
-     "acierto": 0.6136,
-     "acierto_base": 0.5158,
-     "p": 0.0
+     "n": 175,
+     "media_pb": 23.0,
+     "acierto": 0.6114,
+     "acierto_base": 0.5138,
+     "p": 0.0002
     },
-    "p_conjunta": 2.2594066400355455e-299,
+    "p_conjunta": 1.1186295581553666e-05,
     "nivel": 0.00017472174273369963,
     "prueba": 5,
     "eco": {
      "viejo": {
-      "n": 175,
-      "media_pb": 26.21,
-      "acierto": 0.6171,
-      "acierto_base": 0.5158,
-      "p": 0.0001
+      "n": 174,
+      "media_pb": 23.95,
+      "acierto": 0.6149,
+      "acierto_base": 0.5138,
+      "p": 0.0003
      },
      "reciente": {
-      "n": 20,
-      "media_pb": 42.86,
-      "acierto": 0.65,
-      "acierto_base": 0.5258,
-      "p": 0.0596
+      "n": 25,
+      "media_pb": 61.49,
+      "acierto": 0.72,
+      "acierto_base": 0.5226,
+      "p": 0.0046
      },
-     "p_conjunta": 7.766142285824663e-05,
+     "p_conjunta": 2.000092934113732e-05,
      "propia": true
     },
     "veredicto": "confirmada",
@@ -100,48 +92,42 @@
     "sustituto": "MKT"
    },
    "X-2bb75602c0": {
-    "viejo": {
-     "n": 176,
-     "media_pb": 26.2,
-     "acierto": 0.608,
-     "acierto_base": 0.5264,
-     "p": 0.0056
-    },
-    "p_conjunta": 0.0008775678417389779,
-    "nivel": 0.0007330577976887084,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 6,
     "eco": null,
-    "veredicto": "no alcanza",
+    "veredicto": "regla vieja",
     "descripcion": "Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "sustituto": "MKT"
+    "sustituto": ""
    },
    "X-6b268c8237": {
     "viejo": {
-     "n": 176,
-     "media_pb": 25.5,
-     "acierto": 0.6193,
-     "acierto_base": 0.5185,
-     "p": 0.0001
+     "n": 175,
+     "media_pb": 23.24,
+     "acierto": 0.6171,
+     "acierto_base": 0.5165,
+     "p": 0.0002
     },
-    "p_conjunta": 1.946060686496195e-05,
+    "p_conjunta": 0.0003200645559066075,
     "nivel": 0.0004239412500382509,
     "prueba": 7,
     "eco": {
      "viejo": {
-      "n": 175,
-      "media_pb": 26.45,
-      "acierto": 0.6229,
-      "acierto_base": 0.5185,
-      "p": 0.0
+      "n": 174,
+      "media_pb": 24.19,
+      "acierto": 0.6207,
+      "acierto_base": 0.5165,
+      "p": 0.0002
      },
      "reciente": {
-      "n": 22,
-      "media_pb": 51.78,
-      "acierto": 0.6364,
-      "acierto_base": 0.5225,
-      "p": 0.0242
+      "n": 23,
+      "media_pb": 28.03,
+      "acierto": 0.6087,
+      "acierto_base": 0.5297,
+      "p": 0.1344
      },
-     "p_conjunta": 1.68310257191656e-299,
+     "p_conjunta": 0.00030976856177727463,
      "propia": true
     },
     "veredicto": "confirmada",
@@ -150,13 +136,13 @@
    },
    "X-71fe9ed1b2": {
     "viejo": {
-     "n": 166,
-     "media_pb": 23.5,
-     "acierto": 0.6205,
-     "acierto_base": 0.5402,
-     "p": 0.0133
+     "n": 163,
+     "media_pb": 19.3,
+     "acierto": 0.6012,
+     "acierto_base": 0.5376,
+     "p": 0.0327
     },
-    "p_conjunta": 0.002034531743536148,
+    "p_conjunta": 0.07100610096925726,
     "nivel": 0.0015302636839386761,
     "prueba": 8,
     "eco": null,
@@ -166,27 +152,27 @@
    },
    "X-3650691e2d": {
     "viejo": null,
-    "p_conjunta": 0.9444,
-    "nivel": 0.0008950241559728646,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 9,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Seguir el movimiento de 5 sesiones de MSFT 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), y mantener 2 sesión(es)",
-    "sustituto": "I49 Softw"
+    "sustituto": ""
    },
    "X-e9cf2bde9a": {
     "viejo": {
-     "n": 117,
-     "media_pb": -20.55,
-     "acierto": 0.4444,
-     "acierto_base": 0.4214,
-     "p": 0.4834
+     "n": 114,
+     "media_pb": -29.79,
+     "acierto": 0.4123,
+     "acierto_base": 0.4209,
+     "p": 0.6833
     },
-    "p_conjunta": 0.0641655608791644,
+    "p_conjunta": 0.32097563376785515,
     "nivel": 0.0007678029800883326,
     "prueba": 10,
     "eco": null,
-    "veredicto": "no alcanza",
+    "veredicto": "se cae",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I12 Chems"
    },
@@ -207,30 +193,24 @@
     "sustituto": "I12 Chems"
    },
    "X-22544c0838": {
-    "viejo": {
-     "n": 67,
-     "media_pb": -51.02,
-     "acierto": 0.3284,
-     "acierto_base": 0.4152,
-     "p": 0.9469
-    },
-    "p_conjunta": 0.8863363352103796,
-    "nivel": 0.0005650580036431366,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 12,
     "eco": null,
-    "veredicto": "se cae",
+    "veredicto": "regla vieja",
     "descripcion": "Vender XLB 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 5 sesión(es)",
-    "sustituto": "I12 Chems"
+    "sustituto": ""
    },
    "X-74b6145945": {
     "viejo": {
-     "n": 196,
-     "media_pb": -9.97,
-     "acierto": 0.4898,
-     "acierto_base": 0.473,
-     "p": 0.5924
+     "n": 192,
+     "media_pb": -10.41,
+     "acierto": 0.4896,
+     "acierto_base": 0.4745,
+     "p": 0.6329
     },
-    "p_conjunta": 0.05085705074692638,
+    "p_conjunta": 0.056632999868090755,
     "nivel": 0.0004976966767017105,
     "prueba": 13,
     "eco": null,
@@ -239,46 +219,34 @@
     "sustituto": "I49 Mines"
    },
    "X-fdd58283c3": {
-    "viejo": {
-     "n": 176,
-     "media_pb": 26.44,
-     "acierto": 0.608,
-     "acierto_base": 0.5283,
-     "p": 0.005
-    },
-    "p_conjunta": 0.0017234343306301097,
-    "nivel": 0.0004446772839099781,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 14,
     "eco": null,
-    "veredicto": "no alcanza",
+    "veredicto": "regla vieja",
     "descripcion": "Comprar SPY contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "sustituto": "MKT"
+    "sustituto": ""
    },
    "X-a64fe58af7": {
-    "viejo": {
-     "n": 117,
-     "media_pb": -12.45,
-     "acierto": 0.4359,
-     "acierto_base": 0.4367,
-     "p": 0.663
-    },
-    "p_conjunta": 0.33447113077309265,
-    "nivel": 0.00040193597255783187,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 15,
     "eco": null,
-    "veredicto": "se cae",
+    "veredicto": "regla vieja",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "sustituto": "I12 Chems"
+    "sustituto": ""
    },
    "X-42b6b31368": {
     "viejo": {
-     "n": 117,
-     "media_pb": -19.56,
-     "acierto": 0.4359,
-     "acierto_base": 0.439,
-     "p": 0.7451
+     "n": 114,
+     "media_pb": -21.84,
+     "acierto": 0.4298,
+     "acierto_base": 0.4438,
+     "p": 0.8149
     },
-    "p_conjunta": 0.10985097999526257,
+    "p_conjunta": 0.5032910506033624,
     "nivel": 0.0003667608005133889,
     "prueba": 16,
     "eco": null,
@@ -288,13 +256,13 @@
    },
    "X-a87f919ef8": {
     "viejo": {
-     "n": 117,
-     "media_pb": -26.06,
-     "acierto": 0.4017,
-     "acierto_base": 0.4319,
-     "p": 0.801
+     "n": 114,
+     "media_pb": -25.04,
+     "acierto": 0.3947,
+     "acierto_base": 0.4348,
+     "p": 0.7625
     },
-    "p_conjunta": 0.021144657765137447,
+    "p_conjunta": 0.10784668445191763,
     "nivel": 0.00033730281780741797,
     "prueba": 17,
     "eco": null,
@@ -304,13 +272,13 @@
    },
    "X-7c01ea0409": {
     "viejo": {
-     "n": 166,
-     "media_pb": 27.52,
-     "acierto": 0.6386,
-     "acierto_base": 0.56,
-     "p": 0.097
+     "n": 163,
+     "media_pb": 25.27,
+     "acierto": 0.6258,
+     "acierto_base": 0.556,
+     "p": 0.1182
     },
-    "p_conjunta": 0.033559814650931725,
+    "p_conjunta": 0.2027118774935689,
     "nivel": 0.0003122664587213678,
     "prueba": 18,
     "eco": null,
@@ -319,20 +287,14 @@
     "sustituto": "ME Lo 30"
    },
    "X-65589058d6": {
-    "viejo": {
-     "n": 67,
-     "media_pb": -23.66,
-     "acierto": 0.3433,
-     "acierto_base": 0.4262,
-     "p": 0.9407
-    },
-    "p_conjunta": 0.9783822657465663,
-    "nivel": 0.00029071951306942803,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 19,
     "eco": null,
-    "veredicto": "se cae",
+    "veredicto": "regla vieja",
     "descripcion": "Vender XLB 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
-    "sustituto": "I12 Chems"
+    "sustituto": ""
    },
    "X-0aad82b84e": {
     "viejo": {
@@ -352,7 +314,7 @@
    },
    "X-8dcd13d1f4": {
     "viejo": null,
-    "p_conjunta": 0.4215,
+    "p_conjunta": 0.2034,
     "nivel": 0.0002555153386844518,
     "prueba": 21,
     "eco": null,
@@ -362,13 +324,13 @@
    },
    "X-c7f103827c": {
     "viejo": {
-     "n": 153,
-     "media_pb": 28.17,
-     "acierto": 0.6209,
-     "acierto_base": 0.5199,
-     "p": 0.0093
+     "n": 155,
+     "media_pb": 29.19,
+     "acierto": 0.6258,
+     "acierto_base": 0.5168,
+     "p": 0.0056
     },
-    "p_conjunta": 0.04878673020602989,
+    "p_conjunta": 0.030477407181507363,
     "nivel": 0.00024094391561388107,
     "prueba": 22,
     "eco": null,
@@ -378,13 +340,13 @@
    },
    "X-e9e39d4dc9": {
     "viejo": {
-     "n": 135,
-     "media_pb": 26.04,
-     "acierto": 0.6,
-     "acierto_base": 0.5054,
-     "p": 0.0031
+     "n": 138,
+     "media_pb": 29.79,
+     "acierto": 0.6087,
+     "acierto_base": 0.5074,
+     "p": 0.0012
     },
-    "p_conjunta": 0.016279010457523,
+    "p_conjunta": 0.007948907774824885,
     "nivel": 0.00022795103415061734,
     "prueba": 23,
     "eco": null,
@@ -411,12 +373,12 @@
    "X-be91446165": {
     "viejo": {
      "n": 106,
-     "media_pb": -13.01,
-     "acierto": 0.4434,
-     "acierto_base": 0.4405,
-     "p": 0.4317
+     "media_pb": -13.84,
+     "acierto": 0.4245,
+     "acierto_base": 0.4369,
+     "p": 0.4284
     },
-    "p_conjunta": 0.39669315349865986,
+    "p_conjunta": 0.4523623366268605,
     "nivel": 0.00020576896267819763,
     "prueba": 25,
     "eco": null,
@@ -441,34 +403,28 @@
     "sustituto": "I12 Chems"
    },
    "X-f878a8c04d": {
-    "viejo": {
-     "n": 106,
-     "media_pb": -31.58,
-     "acierto": 0.3679,
-     "acierto_base": 0.4326,
-     "p": 0.6715
-    },
-    "p_conjunta": 0.2701559059162217,
-    "nivel": 0.0001875245428367327,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 27,
     "eco": null,
-    "veredicto": "se cae",
+    "veredicto": "regla vieja",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
-    "sustituto": "I12 Chems"
+    "sustituto": ""
    },
    "X-f456723a76": {
     "viejo": null,
-    "p_conjunta": 0.1582,
-    "nivel": 0.00017956343995386703,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 28,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-91ce794735": {
     "viejo": null,
-    "p_conjunta": 0.0903,
+    "p_conjunta": 0.1088,
     "nivel": 0.00017224970894248707,
     "prueba": 29,
     "eco": null,
@@ -494,53 +450,53 @@
    },
    "X-bbb79f7268": {
     "viejo": null,
-    "p_conjunta": 0.222,
-    "nivel": 0.0001592709064350992,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 31,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), y mantener 5 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-6285a49011": {
     "viejo": null,
-    "p_conjunta": 0.1084,
-    "nivel": 0.00015348592769495522,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 32,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-b95fa8aa9d": {
     "viejo": null,
-    "p_conjunta": 0.6028,
-    "nivel": 0.00014810470965303472,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 33,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-e8862bd325": {
     "viejo": null,
-    "p_conjunta": 0.3993,
-    "nivel": 0.0001430862599413617,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 34,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-8035a280bc": {
     "viejo": {
-     "n": 97,
-     "media_pb": -61.77,
-     "acierto": 0.3505,
-     "acierto_base": 0.4363,
-     "p": 0.938
+     "n": 98,
+     "media_pb": -61.96,
+     "acierto": 0.3469,
+     "acierto_base": 0.4367,
+     "p": 0.9393
     },
-    "p_conjunta": 0.8211050565655433,
+    "p_conjunta": 0.8195807371828483,
     "nivel": 0.00013839497459506016,
     "prueba": 35,
     "eco": null,
@@ -550,13 +506,13 @@
    },
    "X-0f2149753e": {
     "viejo": {
-     "n": 165,
-     "media_pb": 3.27,
-     "acierto": 0.5333,
-     "acierto_base": 0.4785,
-     "p": 0.1173
+     "n": 169,
+     "media_pb": 2.94,
+     "acierto": 0.5444,
+     "acierto_base": 0.4824,
+     "p": 0.1316
     },
-    "p_conjunta": 0.18530087881257737,
+    "p_conjunta": 0.25488151922956714,
     "nivel": 0.00013399977801753038,
     "prueba": 36,
     "eco": null,
@@ -566,13 +522,13 @@
    },
    "X-2701a85179": {
     "viejo": {
-     "n": 196,
-     "media_pb": 38.06,
-     "acierto": 0.602,
-     "acierto_base": 0.5147,
-     "p": 0.0286
+     "n": 191,
+     "media_pb": 35.97,
+     "acierto": 0.5916,
+     "acierto_base": 0.5149,
+     "p": 0.0431
     },
-    "p_conjunta": 0.09568996456429615,
+    "p_conjunta": 0.1393513425936738,
     "nivel": 0.0001298734229879614,
     "prueba": 37,
     "eco": null,
@@ -598,13 +554,13 @@
    },
    "X-acef548deb": {
     "viejo": {
-     "n": 196,
-     "media_pb": 40.79,
-     "acierto": 0.6173,
-     "acierto_base": 0.4993,
-     "p": 0.0036
+     "n": 191,
+     "media_pb": 42.36,
+     "acierto": 0.6178,
+     "acierto_base": 0.5011,
+     "p": 0.0038
     },
-    "p_conjunta": 0.015648991865171498,
+    "p_conjunta": 0.01884146948818714,
     "nivel": 0.0001223340486916767,
     "prueba": 39,
     "eco": null,
@@ -630,13 +586,13 @@
    },
    "X-eacebb5394": {
     "viejo": {
-     "n": 269,
-     "media_pb": 13.22,
-     "acierto": 0.539,
-     "acierto_base": 0.5113,
-     "p": 0.1416
+     "n": 258,
+     "media_pb": 16.97,
+     "acierto": 0.5465,
+     "acierto_base": 0.514,
+     "p": 0.0961
     },
-    "p_conjunta": 0.08069819662809977,
+    "p_conjunta": 0.09054256678651612,
     "nivel": 0.00011561599550560271,
     "prueba": 41,
     "eco": null,
@@ -646,23 +602,23 @@
    },
    "X-2fb1bf577c": {
     "viejo": null,
-    "p_conjunta": 0.139,
-    "nivel": 0.00011252407184269807,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 42,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 5 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-aa6f53e853": {
     "viejo": {
-     "n": 96,
-     "media_pb": -30.85,
-     "acierto": 0.3854,
-     "acierto_base": 0.4363,
-     "p": 0.6139
+     "n": 97,
+     "media_pb": -31.36,
+     "acierto": 0.3814,
+     "acierto_base": 0.4367,
+     "p": 0.6195
     },
-    "p_conjunta": 0.5182328809602829,
+    "p_conjunta": 0.5053342041910618,
     "nivel": 0.00010959180113904611,
     "prueba": 43,
     "eco": null,
@@ -672,116 +628,76 @@
    },
    "X-dd0894deec": {
     "viejo": {
-     "n": 269,
-     "media_pb": 17.18,
-     "acierto": 0.5799,
-     "acierto_base": 0.4813,
-     "p": 0.0009
+     "n": 258,
+     "media_pb": 19.66,
+     "acierto": 0.5775,
+     "acierto_base": 0.4824,
+     "p": 0.0005
     },
-    "p_conjunta": 0.00010411616664621323,
+    "p_conjunta": 0.00018438669858739052,
     "nivel": 0.00010680711642377101,
     "prueba": 44,
-    "eco": {
-     "viejo": {
-      "n": 131,
-      "media_pb": 2.99,
-      "acierto": 0.5573,
-      "acierto_base": 0.4813,
-      "p": 0.2109
-     },
-     "reciente": {
-      "n": 39,
-      "media_pb": 40.88,
-      "acierto": 0.7436,
-      "acierto_base": 0.4613,
-      "p": 0.0249
-     },
-     "p_conjunta": 0.032817419456517116,
-     "propia": true
-    },
-    "veredicto": "confirmada",
+    "eco": null,
+    "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "I49 Meals"
    },
    "X-7500d9eb5a": {
     "viejo": {
-     "n": 269,
-     "media_pb": 23.43,
-     "acierto": 0.5799,
-     "acierto_base": 0.4997,
-     "p": 0.0053
+     "n": 258,
+     "media_pb": 27.34,
+     "acierto": 0.5736,
+     "acierto_base": 0.5006,
+     "p": 0.0023
     },
-    "p_conjunta": 0.00032247592239426374,
-    "nivel": 0.0012679797179574693,
+    "p_conjunta": 0.0010447637159464033,
+    "nivel": 0.00010415913966329507,
     "prueba": 45,
-    "eco": {
-     "viejo": {
-      "n": 122,
-      "media_pb": 2.67,
-      "acierto": 0.5164,
-      "acierto_base": 0.4997,
-      "p": 0.3575
-     },
-     "reciente": {
-      "n": 38,
-      "media_pb": 62.84,
-      "acierto": 0.6842,
-      "acierto_base": 0.4699,
-      "p": 0.0314
-     },
-     "p_conjunta": 0.0616231377588836,
-     "propia": false
-    },
-    "veredicto": "eco",
+    "eco": null,
+    "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I49 Meals"
    },
    "X-9f69688aa8": {
-    "viejo": {
-     "n": 269,
-     "media_pb": 23.95,
-     "acierto": 0.5576,
-     "acierto_base": 0.5241,
-     "p": 0.1439
-    },
-    "p_conjunta": 0.03881992467033328,
-    "nivel": 0.000683548327662118,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 46,
     "eco": null,
-    "veredicto": "no alcanza",
+    "veredicto": "regla vieja",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "sustituto": "I49 Meals"
+    "sustituto": ""
    },
    "X-8b71fb3515": {
     "viejo": null,
-    "p_conjunta": 0.1174,
-    "nivel": 0.00059485984306998,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 47,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 2 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-09e5396f12": {
     "viejo": null,
-    "p_conjunta": 0.0267,
-    "nivel": 0.0005091219441974952,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 48,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 3 sesión(es)",
-    "sustituto": "I49 Fun"
+    "sustituto": ""
    },
    "X-c6ccf6d582": {
     "viejo": {
-     "n": 96,
-     "media_pb": -14.77,
-     "acierto": 0.4688,
-     "acierto_base": 0.4465,
-     "p": 0.4428
+     "n": 97,
+     "media_pb": -15.64,
+     "acierto": 0.4639,
+     "acierto_base": 0.4444,
+     "p": 0.4451
     },
-    "p_conjunta": 0.3757418814732999,
-    "nivel": 0.00044419436982262654,
+    "p_conjunta": 0.37083125690213314,
+    "nivel": 9.475088435522723e-05,
     "prueba": 49,
     "eco": null,
     "veredicto": "no alcanza",
@@ -797,7 +713,7 @@
      "p": 0.2516
     },
     "p_conjunta": 0.46770990177610494,
-    "nivel": 0.0003949509273486823,
+    "nivel": 9.265591026543952e-05,
     "prueba": 50,
     "eco": null,
     "veredicto": "no alcanza",
@@ -813,7 +729,7 @@
      "p": 0.4414
     },
     "p_conjunta": 0.4934908630329434,
-    "nivel": 0.0003566227836738859,
+    "nivel": 9.065057274447113e-05,
     "prueba": 51,
     "eco": null,
     "veredicto": "no alcanza",
@@ -822,40 +738,34 @@
    },
    "X-af3bbb540a": {
     "viejo": null,
-    "p_conjunta": 0.5049,
-    "nivel": 0.0003259905127426594,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 52,
     "eco": null,
-    "veredicto": "sin sustituto",
+    "veredicto": "regla vieja",
     "descripcion": "Vender IBM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
-    "sustituto": "I49 Softw"
+    "sustituto": ""
    },
    "X-467ec2ae02": {
-    "viejo": {
-     "n": 269,
-     "media_pb": -19.68,
-     "acierto": 0.4758,
-     "acierto_base": 0.4996,
-     "p": 0.9458
-    },
-    "p_conjunta": 0.9247870201899026,
-    "nivel": 0.00030093417821523347,
+    "viejo": null,
+    "p_conjunta": 1.0,
+    "nivel": 0.0,
     "prueba": 53,
     "eco": null,
-    "veredicto": "se cae",
+    "veredicto": "regla vieja",
     "descripcion": "Comprar SBUX contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "sustituto": "I49 Meals"
+    "sustituto": ""
    },
    "X-b31836a5e4": {
     "viejo": {
-     "n": 250,
-     "media_pb": 50.39,
-     "acierto": 0.592,
-     "acierto_base": 0.5245,
-     "p": 0.0043
+     "n": 257,
+     "media_pb": 47.24,
+     "acierto": 0.5953,
+     "acierto_base": 0.5252,
+     "p": 0.0061
     },
-    "p_conjunta": 0.01003535226513376,
-    "nivel": 0.0002800309349048368,
+    "p_conjunta": 0.011597519192013664,
+    "nivel": 8.51183396416422e-05,
     "prueba": 54,
     "eco": null,
     "veredicto": "no alcanza",
@@ -871,7 +781,7 @@
      "p": 0.4349
     },
     "p_conjunta": 0.6105093883208462,
-    "nivel": 0.0002622992886767801,
+    "nivel": 8.341964031054037e-05,
     "prueba": 55,
     "eco": null,
     "veredicto": "no alcanza",
@@ -880,8 +790,8 @@
    },
    "X-59b7718d3a": {
     "viejo": null,
-    "p_conjunta": 0.4048,
-    "nivel": 0.0002470434362363254,
+    "p_conjunta": 0.5296,
+    "nivel": 8.17866108142656e-05,
     "prueba": 56,
     "eco": null,
     "veredicto": "sin sustituto",
@@ -890,14 +800,14 @@
    },
    "X-8b06f33f61": {
     "viejo": {
-     "n": 115,
-     "media_pb": 17.92,
-     "acierto": 0.4783,
-     "acierto_base": 0.4658,
-     "p": 0.0546
+     "n": 114,
+     "media_pb": 8.64,
+     "acierto": 0.4561,
+     "acierto_base": 0.4649,
+     "p": 0.1467
     },
-    "p_conjunta": 0.03619513697744097,
-    "nivel": 0.00023375756651166773,
+    "p_conjunta": 0.0357173942555709,
+    "nivel": 8.021551884070071e-05,
     "prueba": 57,
     "eco": null,
     "veredicto": "no alcanza",
@@ -906,14 +816,14 @@
    },
    "X-52020567a1": {
     "viejo": {
-     "n": 111,
-     "media_pb": -13.49,
-     "acierto": 0.4505,
-     "acierto_base": 0.432,
-     "p": 0.4611
+     "n": 107,
+     "media_pb": -5.37,
+     "acierto": 0.4579,
+     "acierto_base": 0.4307,
+     "p": 0.2935
     },
-    "p_conjunta": 0.7886940155645814,
-    "nivel": 0.0002220656251725727,
+    "p_conjunta": 0.6050071750631947,
+    "nivel": 7.87029099146346e-05,
     "prueba": 58,
     "eco": null,
     "veredicto": "no alcanza",
@@ -923,7 +833,7 @@
    "X-f67bbdfa8b": {
     "viejo": null,
     "p_conjunta": 0.7502,
-    "nivel": 0.00021168238870261167,
+    "nivel": 7.724558198207918e-05,
     "prueba": 59,
     "eco": null,
     "veredicto": "sin sustituto",
@@ -933,7 +843,7 @@
    "X-4063afa502": {
     "viejo": null,
     "p_conjunta": 0.8309,
-    "nivel": 0.00020238765399245362,
+    "nivel": 7.584056273829268e-05,
     "prueba": 60,
     "eco": null,
     "veredicto": "sin sustituto",
@@ -949,7 +859,7 @@
      "p": 0.528
     },
     "p_conjunta": 0.7816110196350446,
-    "nivel": 0.00019400870902599071,
+    "nivel": 7.44850893596037e-05,
     "prueba": 61,
     "eco": null,
     "veredicto": "se cae",
@@ -958,14 +868,14 @@
    },
    "X-92ed79e2e5": {
     "viejo": {
-     "n": 75,
-     "media_pb": -37.38,
-     "acierto": 0.36,
-     "acierto_base": 0.4573,
-     "p": 0.712
+     "n": 73,
+     "media_pb": -42.29,
+     "acierto": 0.3562,
+     "acierto_base": 0.4578,
+     "p": 0.7533
     },
-    "p_conjunta": 0.8580602296715495,
-    "nivel": 0.00018640816338576696,
+    "p_conjunta": 0.8808172310851651,
+    "nivel": 7.317659034647786e-05,
     "prueba": 62,
     "eco": null,
     "veredicto": "se cae",
@@ -974,14 +884,14 @@
    },
    "X-fc1e501b91": {
     "viejo": {
-     "n": 183,
-     "media_pb": 80.61,
-     "acierto": 0.6393,
-     "acierto_base": 0.5216,
-     "p": 0.0021
+     "n": 186,
+     "media_pb": 68.77,
+     "acierto": 0.6237,
+     "acierto_base": 0.5221,
+     "p": 0.0077
     },
-    "p_conjunta": 0.007274037018805401,
-    "nivel": 0.0001794753292621106,
+    "p_conjunta": 0.02227123430794298,
+    "nivel": 7.19126692253123e-05,
     "prueba": 63,
     "eco": null,
     "veredicto": "no alcanza",
@@ -990,36 +900,1071 @@
    },
    "X-9137d46e07": {
     "viejo": {
-     "n": 230,
-     "media_pb": 24.64,
-     "acierto": 0.5826,
-     "acierto_base": 0.4758,
-     "p": 0.0003
+     "n": 231,
+     "media_pb": 17.2,
+     "acierto": 0.5801,
+     "acierto_base": 0.4747,
+     "p": 0.0026
     },
-    "p_conjunta": 7.27145050976429e-05,
-    "nivel": 0.0001731200053213179,
+    "p_conjunta": 0.0010171648110039884,
+    "nivel": 7.069108989042104e-05,
     "prueba": 64,
-    "eco": {
-     "viejo": {
-      "n": 110,
-      "media_pb": 22.37,
-      "acierto": 0.5909,
-      "acierto_base": 0.4758,
-      "p": 0.0117
-     },
-     "reciente": {
-      "n": 45,
-      "media_pb": 42.39,
-      "acierto": 0.5778,
-      "acierto_base": 0.5276,
-      "p": 0.1131
-     },
-     "p_conjunta": 0.010093439532929842,
-     "propia": true
-    },
-    "veredicto": "confirmada",
+    "eco": null,
+    "veredicto": "no alcanza",
     "descripcion": "Comprar CVX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "I49 Oil"
+   }
+  }
+ },
+ "corregidas": {
+  "X-76307e4cd3": {
+   "diseno": {
+    "n": 216,
+    "media_pb": 2.59,
+    "acierto": 0.4861,
+    "acierto_base": 0.474,
+    "p": 0.0837
+   },
+   "motivo": "no gana neto de costos en ambas mitades de 2016–21",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 132,
+    "media_pb": 1.27,
+    "acierto": 0.4924,
+    "acierto_base": 0.4721,
+    "p": 0.2335,
+    "nivel_lord": 0.0005819102891470871,
+    "prueba": 1
+   }
+  },
+  "X-e02bdf314b": {
+   "diseno": {
+    "n": 36,
+    "media_pb": 74.04,
+    "acierto": 0.6944,
+    "acierto_base": 0.4168,
+    "p": 0.0054
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 12,
+    "media_pb": -20.97,
+    "acierto": 0.5833,
+    "acierto_base": 0.5297,
+    "p": 0.7258,
+    "nivel_lord": 0.00024781246986151784,
+    "prueba": 3
+   }
+  },
+  "X-1dcb2ba9c5": {
+   "diseno": {
+    "n": 18,
+    "media_pb": 11.8,
+    "acierto": 0.6111,
+    "acierto_base": 0.4971,
+    "p": 0.3733
+   },
+   "motivo": "no gana neto de costos en ambas mitades de 2016–21",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 6,
+    "media_pb": 56.6,
+    "acierto": 0.8333,
+    "acierto_base": 0.517,
+    "p": 0.2415,
+    "nivel_lord": 0.0002060901514741833,
+    "prueba": 4
+   }
+  },
+  "X-84fd881af1": {
+   "diseno": {
+    "n": 51,
+    "media_pb": 48.48,
+    "acierto": 0.6863,
+    "acierto_base": 0.4978,
+    "p": 0.0017
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 25,
+    "media_pb": 61.49,
+    "acierto": 0.72,
+    "acierto_base": 0.5226,
+    "p": 0.0037,
+    "nivel_lord": 0.00017472174273369963,
+    "prueba": 5
+   }
+  },
+  "X-2bb75602c0": {
+   "diseno": {
+    "n": 51,
+    "media_pb": 47.86,
+    "acierto": 0.6275,
+    "acierto_base": 0.5188,
+    "p": 0.0223
+   },
+   "motivo": "podría ser azar (p 0.022)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 25,
+    "media_pb": 65.41,
+    "acierto": 0.6,
+    "acierto_base": 0.5329,
+    "p": 0.0385,
+    "nivel_lord": 0.00015114750854162138,
+    "prueba": 6
+   }
+  },
+  "X-6b268c8237": {
+   "diseno": {
+    "n": 52,
+    "media_pb": 49.72,
+    "acierto": 0.75,
+    "acierto_base": 0.5078,
+    "p": 0.0008
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 23,
+    "media_pb": 28.03,
+    "acierto": 0.6087,
+    "acierto_base": 0.5297,
+    "p": 0.1393,
+    "nivel_lord": 0.00013298610546470736,
+    "prueba": 7
+   }
+  },
+  "X-71fe9ed1b2": {
+   "diseno": {
+    "n": 46,
+    "media_pb": 70.04,
+    "acierto": 0.7391,
+    "acierto_base": 0.4932,
+    "p": 0.0008
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 20,
+    "media_pb": 3.39,
+    "acierto": 0.7,
+    "acierto_base": 0.5098,
+    "p": 0.4085,
+    "nivel_lord": 0.00011863063578298418,
+    "prueba": 8
+   }
+  },
+  "X-3650691e2d": {
+   "diseno": {
+    "n": 24,
+    "media_pb": 35.11,
+    "acierto": 0.625,
+    "acierto_base": 0.4817,
+    "p": 0.1494
+   },
+   "motivo": "no gana neto de costos en ambas mitades de 2016–21",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 12,
+    "media_pb": -51.65,
+    "acierto": 0.5,
+    "acierto_base": 0.506,
+    "p": 0.7059,
+    "nivel_lord": 0.00010702371535159428,
+    "prueba": 9
+   }
+  },
+  "X-e9cf2bde9a": {
+   "diseno": {
+    "n": 35,
+    "media_pb": 86.82,
+    "acierto": 0.5429,
+    "acierto_base": 0.4168,
+    "p": 0.0029
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 12,
+    "media_pb": 105.49,
+    "acierto": 0.5833,
+    "acierto_base": 0.5285,
+    "p": 0.1405,
+    "nivel_lord": 9.745629763159729e-05,
+    "prueba": 10
+   }
+  },
+  "X-22544c0838": {
+   "diseno": {
+    "n": 18,
+    "media_pb": 110.12,
+    "acierto": 0.6111,
+    "acierto_base": 0.4255,
+    "p": 0.0134
+   },
+   "motivo": "podría ser azar (p 0.013)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 13,
+    "media_pb": 14.1,
+    "acierto": 0.4615,
+    "acierto_base": 0.5549,
+    "p": 0.5573,
+    "nivel_lord": 8.262841271102991e-05,
+    "prueba": 12
+   }
+  },
+  "X-74b6145945": {
+   "diseno": {
+    "n": 33,
+    "media_pb": 64.74,
+    "acierto": 0.6667,
+    "acierto_base": 0.4767,
+    "p": 0.009
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 26,
+    "media_pb": 92.97,
+    "acierto": 0.6154,
+    "acierto_base": 0.5092,
+    "p": 0.016,
+    "nivel_lord": 7.67710238354835e-05,
+    "prueba": 13
+   }
+  },
+  "X-fdd58283c3": {
+   "diseno": {
+    "n": 52,
+    "media_pb": 55.7,
+    "acierto": 0.6731,
+    "acierto_base": 0.5282,
+    "p": 0.0114
+   },
+   "motivo": "podría ser azar (p 0.011)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 23,
+    "media_pb": 39.1,
+    "acierto": 0.6522,
+    "acierto_base": 0.5348,
+    "p": 0.2021,
+    "nivel_lord": 7.168135762896905e-05,
+    "prueba": 14
+   }
+  },
+  "X-a64fe58af7": {
+   "diseno": {
+    "n": 35,
+    "media_pb": 28.75,
+    "acierto": 0.5429,
+    "acierto_base": 0.4316,
+    "p": 0.0152
+   },
+   "motivo": "podría ser azar (p 0.015)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 12,
+    "media_pb": 6.56,
+    "acierto": 0.5,
+    "acierto_base": 0.4715,
+    "p": 0.4097,
+    "nivel_lord": 6.721840336026626e-05,
+    "prueba": 15
+   }
+  },
+  "X-42b6b31368": {
+   "diseno": {
+    "n": 35,
+    "media_pb": 52.47,
+    "acierto": 0.6571,
+    "acierto_base": 0.4301,
+    "p": 0.0049
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 12,
+    "media_pb": 37.07,
+    "acierto": 0.5,
+    "acierto_base": 0.4665,
+    "p": 0.2315,
+    "nivel_lord": 6.327354562708048e-05,
+    "prueba": 16
+   }
+  },
+  "X-a87f919ef8": {
+   "diseno": {
+    "n": 35,
+    "media_pb": 62.0,
+    "acierto": 0.5714,
+    "acierto_base": 0.4295,
+    "p": 0.0072
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 12,
+    "media_pb": 126.84,
+    "acierto": 0.6667,
+    "acierto_base": 0.4888,
+    "p": 0.0295,
+    "nivel_lord": 5.976180983319349e-05,
+    "prueba": 17
+   }
+  },
+  "X-7c01ea0409": {
+   "diseno": {
+    "n": 46,
+    "media_pb": 94.08,
+    "acierto": 0.7609,
+    "acierto_base": 0.5242,
+    "p": 0.0013
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 20,
+    "media_pb": 5.51,
+    "acierto": 0.7,
+    "acierto_base": 0.4951,
+    "p": 0.4313,
+    "nivel_lord": 5.661578651964455e-05,
+    "prueba": 18
+   }
+  },
+  "X-65589058d6": {
+   "diseno": {
+    "n": 18,
+    "media_pb": 39.32,
+    "acierto": 0.6667,
+    "acierto_base": 0.4617,
+    "p": 0.0215
+   },
+   "motivo": "podría ser azar (p 0.021)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 13,
+    "media_pb": -24.68,
+    "acierto": 0.2308,
+    "acierto_base": 0.4762,
+    "p": 0.8201,
+    "nivel_lord": 5.3781330018399156e-05,
+    "prueba": 19
+   }
+  },
+  "X-8dcd13d1f4": {
+   "diseno": {
+    "n": 34,
+    "media_pb": 145.79,
+    "acierto": 0.6765,
+    "acierto_base": 0.5085,
+    "p": 0.0009
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 11,
+    "media_pb": 34.21,
+    "acierto": 0.7273,
+    "acierto_base": 0.4696,
+    "p": 0.2034,
+    "nivel_lord": 4.887907779943323e-05,
+    "prueba": 21
+   }
+  },
+  "X-c7f103827c": {
+   "diseno": {
+    "n": 49,
+    "media_pb": 81.26,
+    "acierto": 0.6735,
+    "acierto_base": 0.5141,
+    "p": 0.0013
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 23,
+    "media_pb": -44.05,
+    "acierto": 0.3913,
+    "acierto_base": 0.4942,
+    "p": 0.8588,
+    "nivel_lord": 4.6745299060155086e-05,
+    "prueba": 22
+   }
+  },
+  "X-e9e39d4dc9": {
+   "diseno": {
+    "n": 24,
+    "media_pb": 105.73,
+    "acierto": 0.7083,
+    "acierto_base": 0.5176,
+    "p": 0.0011
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 14,
+    "media_pb": -40.55,
+    "acierto": 0.4286,
+    "acierto_base": 0.5075,
+    "p": 0.8383,
+    "nivel_lord": 4.478815637681182e-05,
+    "prueba": 23
+   }
+  },
+  "X-be91446165": {
+   "diseno": {
+    "n": 21,
+    "media_pb": 98.82,
+    "acierto": 0.7143,
+    "acierto_base": 0.4107,
+    "p": 0.0055
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 12,
+    "media_pb": 0.87,
+    "acierto": 0.4167,
+    "acierto_base": 0.4377,
+    "p": 0.3724,
+    "nivel_lord": 4.132293192346009e-05,
+    "prueba": 25
+   }
+  },
+  "X-f878a8c04d": {
+   "diseno": {
+    "n": 21,
+    "media_pb": 100.39,
+    "acierto": 0.619,
+    "acierto_base": 0.3969,
+    "p": 0.0115
+   },
+   "motivo": "podría ser azar (p 0.011)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 12,
+    "media_pb": 37.33,
+    "acierto": 0.5,
+    "acierto_base": 0.4148,
+    "p": 0.19,
+    "nivel_lord": 3.8350328345680794e-05,
+    "prueba": 27
+   }
+  },
+  "X-f456723a76": {
+   "diseno": {
+    "n": 33,
+    "media_pb": 85.27,
+    "acierto": 0.697,
+    "acierto_base": 0.5085,
+    "p": 0.0305
+   },
+   "motivo": "podría ser azar (p 0.030)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 13,
+    "media_pb": -46.15,
+    "acierto": 0.5385,
+    "acierto_base": 0.4696,
+    "p": 0.4041,
+    "nivel_lord": 3.7017127978188744e-05,
+    "prueba": 28
+   }
+  },
+  "X-91ce794735": {
+   "diseno": {
+    "n": 71,
+    "media_pb": 125.59,
+    "acierto": 0.6338,
+    "acierto_base": 0.5407,
+    "p": 0.0021
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 35,
+    "media_pb": 44.81,
+    "acierto": 0.6286,
+    "acierto_base": 0.4773,
+    "p": 0.1088,
+    "nivel_lord": 3.5772473232746686e-05,
+    "prueba": 29
+   }
+  },
+  "X-bbb79f7268": {
+   "diseno": {
+    "n": 71,
+    "media_pb": 103.61,
+    "acierto": 0.7042,
+    "acierto_base": 0.5407,
+    "p": 0.0106
+   },
+   "motivo": "podría ser azar (p 0.011)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 35,
+    "media_pb": 35.59,
+    "acierto": 0.5714,
+    "acierto_base": 0.478,
+    "p": 0.1344,
+    "nivel_lord": 3.35157878848998e-05,
+    "prueba": 31
+   }
+  },
+  "X-6285a49011": {
+   "diseno": {
+    "n": 35,
+    "media_pb": 59.28,
+    "acierto": 0.6,
+    "acierto_base": 0.5085,
+    "p": 0.0789
+   },
+   "motivo": "podría ser azar (p 0.079)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 15,
+    "media_pb": 18.03,
+    "acierto": 0.6,
+    "acierto_base": 0.4696,
+    "p": 0.2005,
+    "nivel_lord": 3.248973550235424e-05,
+    "prueba": 32
+   }
+  },
+  "X-b95fa8aa9d": {
+   "diseno": {
+    "n": 33,
+    "media_pb": 55.04,
+    "acierto": 0.6364,
+    "acierto_base": 0.5059,
+    "p": 0.0358
+   },
+   "motivo": "podría ser azar (p 0.036)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 13,
+    "media_pb": -30.92,
+    "acierto": 0.5385,
+    "acierto_base": 0.4281,
+    "p": 0.4696,
+    "nivel_lord": 3.152389493216805e-05,
+    "prueba": 33
+   }
+  },
+  "X-e8862bd325": {
+   "diseno": {
+    "n": 44,
+    "media_pb": 132.84,
+    "acierto": 0.7273,
+    "acierto_base": 0.5315,
+    "p": 0.0146
+   },
+   "motivo": "podría ser azar (p 0.015)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 25,
+    "media_pb": 27.53,
+    "acierto": 0.48,
+    "acierto_base": 0.4438,
+    "p": 0.1514,
+    "nivel_lord": 3.061313001725343e-05,
+    "prueba": 34
+   }
+  },
+  "X-8035a280bc": {
+   "diseno": {
+    "n": 21,
+    "media_pb": 121.64,
+    "acierto": 0.5714,
+    "acierto_base": 0.401,
+    "p": 0.0046
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 19,
+    "media_pb": -11.82,
+    "acierto": 0.4737,
+    "acierto_base": 0.461,
+    "p": 0.493,
+    "nivel_lord": 2.9752872073194486e-05,
+    "prueba": 35
+   }
+  },
+  "X-0f2149753e": {
+   "diseno": {
+    "n": 38,
+    "media_pb": 90.88,
+    "acierto": 0.7368,
+    "acierto_base": 0.4953,
+    "p": 0.0014
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 16,
+    "media_pb": -9.44,
+    "acierto": 0.5,
+    "acierto_base": 0.4932,
+    "p": 0.5283,
+    "nivel_lord": 2.8939043667137193e-05,
+    "prueba": 36
+   }
+  },
+  "X-2701a85179": {
+   "diseno": {
+    "n": 121,
+    "media_pb": 103.22,
+    "acierto": 0.6116,
+    "acierto_base": 0.5132,
+    "p": 0.0014
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 79,
+    "media_pb": -13.73,
+    "acierto": 0.5316,
+    "acierto_base": 0.5056,
+    "p": 0.7237,
+    "nivel_lord": 2.81679943546308e-05,
+    "prueba": 37
+   }
+  },
+  "X-acef548deb": {
+   "diseno": {
+    "n": 121,
+    "media_pb": 75.21,
+    "acierto": 0.6033,
+    "acierto_base": 0.4981,
+    "p": 0.0022
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 79,
+    "media_pb": -15.32,
+    "acierto": 0.5443,
+    "acierto_base": 0.4787,
+    "p": 0.7182,
+    "nivel_lord": 2.6741447669714795e-05,
+    "prueba": 39
+   }
+  },
+  "X-eacebb5394": {
+   "diseno": {
+    "n": 127,
+    "media_pb": 82.03,
+    "acierto": 0.5827,
+    "acierto_base": 0.5096,
+    "p": 0.0014
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 60,
+    "media_pb": 27.37,
+    "acierto": 0.55,
+    "acierto_base": 0.5057,
+    "p": 0.1879,
+    "nivel_lord": 2.545069180395865e-05,
+    "prueba": 41
+   }
+  },
+  "X-2fb1bf577c": {
+   "diseno": {
+    "n": 71,
+    "media_pb": 87.94,
+    "acierto": 0.6197,
+    "acierto_base": 0.5407,
+    "p": 0.0271
+   },
+   "motivo": "podría ser azar (p 0.027)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 35,
+    "media_pb": 30.69,
+    "acierto": 0.5714,
+    "acierto_base": 0.4786,
+    "p": 0.1479,
+    "nivel_lord": 2.4850333341678293e-05,
+    "prueba": 42
+   }
+  },
+  "X-aa6f53e853": {
+   "diseno": {
+    "n": 23,
+    "media_pb": 134.57,
+    "acierto": 0.5652,
+    "acierto_base": 0.401,
+    "p": 0.0021
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 19,
+    "media_pb": 20.86,
+    "acierto": 0.4737,
+    "acierto_base": 0.4602,
+    "p": 0.3065,
+    "nivel_lord": 2.4277267562204253e-05,
+    "prueba": 43
+   }
+  },
+  "X-dd0894deec": {
+   "diseno": {
+    "n": 127,
+    "media_pb": 34.27,
+    "acierto": 0.5748,
+    "acierto_base": 0.5028,
+    "p": 0.0078
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 60,
+    "media_pb": 34.1,
+    "acierto": 0.7,
+    "acierto_base": 0.4629,
+    "p": 0.0305,
+    "nivel_lord": 2.3729680044794605e-05,
+    "prueba": 44
+   }
+  },
+  "X-7500d9eb5a": {
+   "diseno": {
+    "n": 127,
+    "media_pb": 57.22,
+    "acierto": 0.5354,
+    "acierto_base": 0.5039,
+    "p": 0.0047
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 60,
+    "media_pb": 49.35,
+    "acierto": 0.6333,
+    "acierto_base": 0.4771,
+    "p": 0.0446,
+    "nivel_lord": 2.320591355071156e-05,
+    "prueba": 45
+   }
+  },
+  "X-9f69688aa8": {
+   "diseno": {
+    "n": 127,
+    "media_pb": 86.49,
+    "acierto": 0.5669,
+    "acierto_base": 0.5321,
+    "p": 0.0175
+   },
+   "motivo": "podría ser azar (p 0.018)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 60,
+    "media_pb": 76.59,
+    "acierto": 0.6167,
+    "acierto_base": 0.52,
+    "p": 0.0462,
+    "nivel_lord": 2.270445137164265e-05,
+    "prueba": 46
+   }
+  },
+  "X-8b71fb3515": {
+   "diseno": {
+    "n": 71,
+    "media_pb": 30.59,
+    "acierto": 0.5775,
+    "acierto_base": 0.5116,
+    "p": 0.1035
+   },
+   "motivo": "podría ser azar (p 0.103)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 35,
+    "media_pb": -0.82,
+    "acierto": 0.4286,
+    "acierto_base": 0.4607,
+    "p": 0.3655,
+    "nivel_lord": 2.222390275036892e-05,
+    "prueba": 47
+   }
+  },
+  "X-09e5396f12": {
+   "diseno": {
+    "n": 71,
+    "media_pb": 72.36,
+    "acierto": 0.662,
+    "acierto_base": 0.534,
+    "p": 0.0115
+   },
+   "motivo": "podría ser azar (p 0.011)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 35,
+    "media_pb": 23.03,
+    "acierto": 0.5429,
+    "acierto_base": 0.46,
+    "p": 0.169,
+    "nivel_lord": 2.176299007900712e-05,
+    "prueba": 48
+   }
+  },
+  "X-c6ccf6d582": {
+   "diseno": {
+    "n": 23,
+    "media_pb": 130.61,
+    "acierto": 0.6522,
+    "acierto_base": 0.3917,
+    "p": 0.0005
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 19,
+    "media_pb": 23.74,
+    "acierto": 0.4737,
+    "acierto_base": 0.4627,
+    "p": 0.2658,
+    "nivel_lord": 2.132053762707603e-05,
+    "prueba": 49
+   }
+  },
+  "X-af3bbb540a": {
+   "diseno": {
+    "n": 28,
+    "media_pb": 83.76,
+    "acierto": 0.4643,
+    "acierto_base": 0.4427,
+    "p": 0.0128
+   },
+   "motivo": "acierto 46 % no supera al de días cualquiera (44 %)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 13,
+    "media_pb": -42.98,
+    "acierto": 0.5385,
+    "acierto_base": 0.4593,
+    "p": 0.6341,
+    "nivel_lord": 2.0093511324899006e-05,
+    "prueba": 52
+   }
+  },
+  "X-467ec2ae02": {
+   "diseno": {
+    "n": 125,
+    "media_pb": 46.23,
+    "acierto": 0.568,
+    "acierto_base": 0.5045,
+    "p": 0.0207
+   },
+   "motivo": "podría ser azar (p 0.021)",
+   "veredicto": "cae con la regla corregida",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 65,
+    "media_pb": -14.52,
+    "acierto": 0.5538,
+    "acierto_base": 0.4756,
+    "p": 0.5735,
+    "nivel_lord": 1.971485468975249e-05,
+    "prueba": 53
+   }
+  },
+  "X-b31836a5e4": {
+   "diseno": {
+    "n": 127,
+    "media_pb": 102.71,
+    "acierto": 0.6299,
+    "acierto_base": 0.5321,
+    "p": 0.0045
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 65,
+    "media_pb": 26.24,
+    "acierto": 0.4462,
+    "acierto_base": 0.52,
+    "p": 0.2546,
+    "nivel_lord": 1.9349996513828324e-05,
+    "prueba": 54
+   }
+  },
+  "X-59b7718d3a": {
+   "diseno": {
+    "n": 28,
+    "media_pb": 116.5,
+    "acierto": 0.6071,
+    "acierto_base": 0.452,
+    "p": 0.0053
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 13,
+    "media_pb": -43.05,
+    "acierto": 0.4615,
+    "acierto_base": 0.4333,
+    "p": 0.5296,
+    "nivel_lord": 1.865877427687428e-05,
+    "prueba": 56
+   }
+  },
+  "X-8b06f33f61": {
+   "diseno": {
+    "n": 27,
+    "media_pb": 119.99,
+    "acierto": 0.5556,
+    "acierto_base": 0.4837,
+    "p": 0.0015
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 14,
+    "media_pb": 113.29,
+    "acierto": 0.4286,
+    "acierto_base": 0.4614,
+    "p": 0.0396,
+    "nivel_lord": 1.833108433516278e-05,
+    "prueba": 57
+   }
+  },
+  "X-52020567a1": {
+   "diseno": {
+    "n": 41,
+    "media_pb": 48.33,
+    "acierto": 0.561,
+    "acierto_base": 0.4108,
+    "p": 0.006
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 13,
+    "media_pb": -86.89,
+    "acierto": 0.2308,
+    "acierto_base": 0.4305,
+    "p": 0.8727,
+    "nivel_lord": 1.8014532658403575e-05,
+    "prueba": 58
+   }
+  },
+  "X-92ed79e2e5": {
+   "diseno": {
+    "n": 20,
+    "media_pb": 111.61,
+    "acierto": 0.6,
+    "acierto_base": 0.402,
+    "p": 0.0051
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 18,
+    "media_pb": -58.25,
+    "acierto": 0.3333,
+    "acierto_base": 0.4426,
+    "p": 0.7346,
+    "nivel_lord": 1.6849108886901737e-05,
+    "prueba": 62
+   }
+  },
+  "X-fc1e501b91": {
+   "diseno": {
+    "n": 124,
+    "media_pb": 116.29,
+    "acierto": 0.6532,
+    "acierto_base": 0.5346,
+    "p": 0.0059
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "pasó el diseño, no la verificación",
+   "veredicto_antes": "pasó el diseño, no la verificación",
+   "verificacion": {
+    "n": 74,
+    "media_pb": 30.67,
+    "acierto": 0.5,
+    "acierto_base": 0.5201,
+    "p": 0.4312,
+    "nivel_lord": 1.6580588013160163e-05,
+    "prueba": 63
+   }
+  },
+  "X-9137d46e07": {
+   "diseno": {
+    "n": 117,
+    "media_pb": 48.42,
+    "acierto": 0.6154,
+    "acierto_base": 0.4808,
+    "p": 0.0008
+   },
+   "motivo": "pasa el diseño",
+   "veredicto": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "veredicto_antes": "prometedora (p < 0,05 en 2022–24, sin superar LORD++)",
+   "verificacion": {
+    "n": 77,
+    "media_pb": 42.87,
+    "acierto": 0.6104,
+    "acierto_base": 0.5176,
+    "p": 0.0383,
+    "nivel_lord": 1.6320358401642633e-05,
+    "prueba": 64
    }
   }
  },
@@ -1095,6 +2040,54 @@
  },
  "descubrir": [
   {
+   "evento": "empleo",
+   "espec": {
+    "evento": "empleo",
+    "activo": "XLF",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "vs_TLT",
+    "filtro": "tend_arriba"
+   },
+   "id": "X-83279c6d73",
+   "descripcion": "Comprar XLF contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "z_viejo": 4.19,
+   "n_viejo": 177,
+   "reciente": {
+    "n": 70,
+    "media_pb": 45.94,
+    "acierto": 0.6714,
+    "acierto_base": 0.4997,
+    "p": 0.0009
+   },
+   "ya_conocido": true,
+   "pasa": true
+  },
+  {
+   "evento": "cupones",
+   "espec": {
+    "evento": "cupones",
+    "activo": "TLT",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "revierte5",
+    "filtro": "tend_abajo"
+   },
+   "id": "X-fd650d51db",
+   "descripcion": "Ir contra el movimiento de 5 sesiones de TLT 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "z_viejo": 3.15,
+   "n_viejo": 37,
+   "reciente": {
+    "n": 19,
+    "media_pb": 38.22,
+    "acierto": 0.6842,
+    "acierto_base": 0.4927,
+    "p": 0.0029
+   },
+   "ya_conocido": false,
+   "pasa": true
+  },
+  {
    "evento": "fin_trimestre",
    "espec": {
     "evento": "fin_trimestre",
@@ -1114,30 +2107,6 @@
     "acierto": 0.5556,
     "acierto_base": 0.447,
     "p": 0.0157
-   },
-   "ya_conocido": false,
-   "pasa": false
-  },
-  {
-   "evento": "ipc",
-   "espec": {
-    "evento": "ipc",
-    "activo": "XLF",
-    "desfase": -3,
-    "dias": 5,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "id": "X-96d6b7c95d",
-   "descripcion": "Seguir el movimiento de 5 sesiones de XLF 3 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 5 sesión(es)",
-   "z_viejo": 4.38,
-   "n_viejo": 263,
-   "reciente": {
-    "n": 106,
-    "media_pb": 59.94,
-    "acierto": 0.566,
-    "acierto_base": 0.5038,
-    "p": 0.0214
    },
    "ya_conocido": false,
    "pasa": false
@@ -1167,30 +2136,6 @@
    "pasa": false
   },
   {
-   "evento": "empleo",
-   "espec": {
-    "evento": "empleo",
-    "activo": "XLF",
-    "desfase": -1,
-    "dias": 2,
-    "modo": "vs_TLT",
-    "filtro": "tend_arriba"
-   },
-   "id": "X-d4b34e257b",
-   "descripcion": "Comprar XLF contra TLT 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "z_viejo": 4.71,
-   "n_viejo": 177,
-   "reciente": {
-    "n": 70,
-    "media_pb": 32.2,
-    "acierto": 0.6429,
-    "acierto_base": 0.5229,
-    "p": 0.0701
-   },
-   "ya_conocido": true,
-   "pasa": false
-  },
-  {
    "evento": "subasta_larga",
    "espec": {
     "evento": "subasta_larga",
@@ -1202,14 +2147,14 @@
    },
    "id": "X-63b6f352f8",
    "descripcion": "Comprar XLI contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "z_viejo": 4.97,
-   "n_viejo": 254,
+   "z_viejo": 4.48,
+   "n_viejo": 247,
    "reciente": {
-    "n": 235,
-    "media_pb": 22.07,
-    "acierto": 0.6,
-    "acierto_base": 0.5469,
-    "p": 0.0935
+    "n": 242,
+    "media_pb": 19.58,
+    "acierto": 0.5868,
+    "acierto_base": 0.5378,
+    "p": 0.0858
    },
    "ya_conocido": true,
    "pasa": false
@@ -1233,7 +2178,7 @@
     "media_pb": 10.27,
     "acierto": 0.5181,
     "acierto_base": 0.4413,
-    "p": 0.1218
+    "p": 0.125
    },
    "ya_conocido": false,
    "pasa": false
@@ -1257,7 +2202,7 @@
     "media_pb": 9.74,
     "acierto": 0.5119,
     "acierto_base": 0.4408,
-    "p": 0.1298
+    "p": 0.1285
    },
    "ya_conocido": false,
    "pasa": false
@@ -1274,38 +2219,14 @@
    },
    "id": "X-3a7693c6dc",
    "descripcion": "Comprar XLY contra SPY 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "z_viejo": 3.63,
-   "n_viejo": 177,
+   "z_viejo": 3.64,
+   "n_viejo": 181,
    "reciente": {
-    "n": 77,
-    "media_pb": -4.55,
-    "acierto": 0.4416,
-    "acierto_base": 0.4154,
-    "p": 0.2448
-   },
-   "ya_conocido": false,
-   "pasa": false
-  },
-  {
-   "evento": "opex_trimestral",
-   "espec": {
-    "evento": "opex_trimestral",
-    "activo": "IWM",
-    "desfase": 1,
-    "dias": 1,
-    "modo": "corto",
-    "filtro": "tend_arriba"
-   },
-   "id": "X-63856aae69",
-   "descripcion": "Vender IWM 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "z_viejo": 3.38,
-   "n_viejo": 57,
-   "reciente": {
-    "n": 25,
-    "media_pb": 5.76,
-    "acierto": 0.52,
-    "acierto_base": 0.4729,
-    "p": 0.3218
+    "n": 76,
+    "media_pb": -6.54,
+    "acierto": 0.4079,
+    "acierto_base": 0.4129,
+    "p": 0.3459
    },
    "ya_conocido": false,
    "pasa": false
@@ -1329,7 +2250,31 @@
     "media_pb": 12.32,
     "acierto": 0.4444,
     "acierto_base": 0.5239,
-    "p": 0.3973
+    "p": 0.4079
+   },
+   "ya_conocido": false,
+   "pasa": false
+  },
+  {
+   "evento": "opex_trimestral",
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "IWM",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "tend_arriba"
+   },
+   "id": "X-63856aae69",
+   "descripcion": "Vender IWM 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "z_viejo": 3.21,
+   "n_viejo": 57,
+   "reciente": {
+    "n": 24,
+    "media_pb": -3.6,
+    "acierto": 0.5,
+    "acierto_base": 0.4736,
+    "p": 0.4504
    },
    "ya_conocido": false,
    "pasa": false
@@ -1394,14 +2339,38 @@
    },
    "id": "X-7fb5e6b16d",
    "descripcion": "Comprar TLT 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
-   "z_viejo": 3.66,
-   "n_viejo": 33,
+   "z_viejo": 3.72,
+   "n_viejo": 31,
    "reciente": {
     "n": 20,
     "media_pb": -4.36,
     "acierto": 0.35,
-    "acierto_base": 0.4405,
-    "p": 0.5066
+    "acierto_base": 0.4369,
+    "p": 0.5085
+   },
+   "ya_conocido": false,
+   "pasa": false
+  },
+  {
+   "evento": "ipc",
+   "espec": {
+    "evento": "ipc",
+    "activo": "XLU",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "sigue5",
+    "filtro": "tend_abajo"
+   },
+   "id": "X-37a56dea18",
+   "descripcion": "Seguir el movimiento de 5 sesiones de XLU 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "z_viejo": 3.39,
+   "n_viejo": 89,
+   "reciente": {
+    "n": 37,
+    "media_pb": -30.68,
+    "acierto": 0.4595,
+    "acierto_base": 0.4452,
+    "p": 0.6442
    },
    "ya_conocido": false,
    "pasa": false
@@ -1410,46 +2379,22 @@
    "evento": "fin_anio",
    "espec": {
     "evento": "fin_anio",
-    "activo": "TLT",
+    "activo": "IWM",
     "desfase": 0,
-    "dias": 2,
-    "modo": "revierte5",
-    "filtro": "ninguno"
-   },
-   "id": "X-4e7955b045",
-   "descripcion": "Ir contra el movimiento de 5 sesiones de TLT el mismo día del evento (último día hábil del año), y mantener 2 sesión(es)",
-   "z_viejo": 4.46,
-   "n_viejo": 21,
-   "reciente": {
-    "n": 8,
-    "media_pb": -10.89,
-    "acierto": 0.375,
-    "acierto_base": 0.4781,
-    "p": 0.6436
-   },
-   "ya_conocido": false,
-   "pasa": false
-  },
-  {
-   "evento": "cupones",
-   "espec": {
-    "evento": "cupones",
-    "activo": "XLE",
-    "desfase": -3,
     "dias": 1,
-    "modo": "sigue5",
+    "modo": "vs_SPY",
     "filtro": "ninguno"
    },
-   "id": "X-dd58cfc714",
-   "descripcion": "Seguir el movimiento de 5 sesiones de XLE 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)",
-   "z_viejo": 2.96,
-   "n_viejo": 88,
+   "id": "X-f6d5dfd7f7",
+   "descripcion": "Comprar IWM contra SPY el mismo día del evento (último día hábil del año), y mantener 1 sesión(es)",
+   "z_viejo": 4.41,
+   "n_viejo": 22,
    "reciente": {
-    "n": 36,
-    "media_pb": -23.4,
+    "n": 9,
+    "media_pb": -17.67,
     "acierto": 0.4444,
-    "acierto_base": 0.4828,
-    "p": 0.7501
+    "acierto_base": 0.443,
+    "p": 0.6591
    },
    "ya_conocido": false,
    "pasa": false
@@ -1473,7 +2418,7 @@
     "media_pb": -10.48,
     "acierto": 0.507,
     "acierto_base": 0.5119,
-    "p": 0.7533
+    "p": 0.756
    },
    "ya_conocido": true,
    "pasa": false
@@ -1497,7 +2442,7 @@
     "media_pb": -19.85,
     "acierto": 0.3704,
     "acierto_base": 0.4492,
-    "p": 0.8097
+    "p": 0.8104
    },
    "ya_conocido": false,
    "pasa": false

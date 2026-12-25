@@ -1,9 +1,11 @@
+import json
 from datetime import UTC, date, datetime
 
 import numpy as np
 import pandas as pd
 
 from probable import experimentador as ex
+from probable import libro_mente as lm
 from probable import sombra_mente as sm
 
 DIA_TLT = ex.Espec("empleo", "DIA", 0, 1, "vs_TLT", "tend_arriba")
@@ -138,3 +140,19 @@ def test_regla_2_mira_el_filtro_la_sesion_anterior_y_respeta_las_viejas():
     assert sm.calificar(a, set(), m)[0]["resultado"].startswith("no aplica")
     vieja = [{k2: v for k2, v in a[0].items() if k2 != "regla"}]  # anotada con la regla 1
     assert sm.calificar(vieja, set(), m)[0]["resultado"] in ("acierto", "fallo")
+
+
+def test_lo_hallado_en_lo_viejo_se_sigue_solo_si_resistio(tmp_path):
+    cal = tmp_path / "calibraciones"
+    cal.mkdir()
+    e = ex.Espec("cupones", "TLT", -3, 2, "revierte5", "tend_abajo")
+    fila = {"id": e.id, "espec": e.__dict__, "pasa": True, "ya_conocido": False}
+    (cal / "labml1.json").write_text(json.dumps({"descubrir": [fila]}), encoding="utf-8")
+
+    def reto(**x):
+        (cal / "labrt1.json").write_text(json.dumps([{"id": e.id, **x}]), encoding="utf-8")
+        return sm.halladas_en_lo_viejo(tmp_path)
+    assert sm.halladas_en_lo_viejo(tmp_path) == []  # sin reto no entra
+    assert reto(resistencia=7, eco={"propia": False}) == [] and reto(resistencia=3, eco={"propia": True}) == []
+    assert reto(resistencia=4, eco={"propia": True}) == [e]
+    assert "pasó el diseño" not in lm.PROMOVER  # y así nunca llega a su libro

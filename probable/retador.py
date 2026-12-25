@@ -34,7 +34,7 @@ class Senal:
     entra: int  # cierre de la sesión (respecto a la fecha) en que entra
     sale: int
     pares: tuple[tuple[str, str], ...]  # (se compra, se vende); vendido vacío = una sola pata
-    sentido: str = "fijo"  # fijo, contra_mes
+    sentido: str = "fijo"  # fijo, contra_mes, contra_5 (contra lo que se movió en 5 sesiones; signo -1: a favor)
     signo: int = 1
     filtro: str = "ninguno"
     filtro_activo: str = ""
@@ -59,9 +59,10 @@ def de_pieza(p: dict) -> Senal | None:
 
 
 def de_espec(e: ex.Espec) -> Senal | None:
-    if e.modo in ("revierte5", "sigue5"):
-        return None
     ent = e.desfase - 1
+    if e.modo in ("revierte5", "sigue5"):
+        return Senal(e.id, e.describir(), e.evento, ent, ent + e.dias, ((e.activo, ""),), "contra_5",
+                     1 if e.modo == "revierte5" else -1, e.filtro, e.activo)
     return Senal(e.id, e.describir(), e.evento, ent, ent + e.dias, ((e.activo, e.modo[3:] if e.modo.startswith("vs_") else ""),),
                  "fijo", -1 if e.modo == "corto" else 1, e.filtro, e.activo)
 
@@ -72,7 +73,7 @@ def casos(m: ex.Mercado, s: Senal, anclas: list[date], corrida: int = 0) -> pd.D
     pos = {d: i for i, d in enumerate(m.ses)}
     i = np.array([pos[d] for d in anclas if d in pos], dtype=int) + corrida
     ent, sal = i + s.entra, i + s.sale
-    ok = (ent >= 1) & (sal < len(m.ses)) & (i >= 0) & (i < len(m.ses))
+    ok = (ent >= (6 if s.sentido == "contra_5" else 1)) & (sal < len(m.ses)) & (i >= 0) & (i < len(m.ses))
     i, ent, sal = i[ok], ent[ok], sal[ok]
     if s.filtro != "ninguno":
         va = m.condicion(s.filtro_activo, s.filtro)[ent - 1]
@@ -90,6 +91,8 @@ def casos(m: ex.Mercado, s: Senal, anclas: list[date], corrida: int = 0) -> pd.D
             with np.errstate(all="ignore"):
                 gana = pa[ent - 1] / pa[previo] - pb[ent - 1] / pb[previo]
             lado = np.where((previo < 0) | (ent - 1 <= previo), np.nan, np.where(gana > 0, -1.0, 1.0))
+        elif s.sentido == "contra_5":
+            lado = -s.signo * np.sign(pa[ent - 1] / pa[ent - 6] - 1)
         r += lado * (pa[sal] / pa[ent] - pb[sal] / pb[ent]) / len(pares)
         lados += lado / len(pares)
         costo += (m.costos.get(a, 4e-4) + (m.costos.get(b, 4e-4) if b else 0.0)) / len(pares)
@@ -144,6 +147,12 @@ def atacar(s: Senal, viejo: ex.Mercado, real: ex.Mercado, semilla: int = 2026122
         a, b = d.loc[d.lado < 0], d.loc[d.lado > 0]
         poner("muletas", _neto(a) > 0 and _neto(b) > 0,
               f"vendiendo acciones {_neto(a):+.1f} pb ({len(a)}); comprándolas {_neto(b):+.1f} pb ({len(b)})")
+    elif s.sentido == "contra_5":
+        x = _junta(replace(s, filtro="ninguno"), viejo, real)
+        a, b = d.loc[d.lado < 0], d.loc[d.lado > 0]
+        poner("muletas", min(_neto(a), _neto(b), _neto(x)) > 0,
+              f"vendiendo {_neto(a):+.1f} pb ({len(a)}); comprando {_neto(b):+.1f} pb ({len(b)}); "
+              f"sin el filtro {_neto(x):+.1f} pb ({len(x)})")
     elif s.filtro != "ninguno":
         x = _junta(replace(s, filtro="ninguno"), viejo, real)
         poner("muletas", _neto(x) > 0, f"sin el filtro: {_neto(x):+.1f} pb en {len(x)} casos")

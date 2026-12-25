@@ -78,3 +78,13 @@ def test_fecha_viva_del_filtro():
     d = rt.casos(m, s, m.eventos["fin_mes"])
     va = m.condicion("SPY", "tend_arriba")
     assert all(va[m.ses.index(f) - 2] for f in d.fecha) and d.fecha.iloc[0] > date(2015, 11, 1)
+
+
+def test_contra_el_movimiento_previo_mide_lo_mismo_que_el_experimentador():
+    m = _mercado("2015-10-01", "2024-12-31", 0.0, 5)
+    for modo in ("revierte5", "sigue5"):
+        e = ex.Espec("cupones", "TLT", -3, 2, modo, "tend_abajo")
+        g = ex.ganancias(m, e)
+        c = rt.casos(m, rt.de_espec(e), m.eventos["cupones"])
+        assert list(c.fecha) == list(g.index)
+        assert np.allclose(c.bruto - c.costo, g.to_numpy())
