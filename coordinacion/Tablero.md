@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · Tres señales semanales en 50 criptos (LAB-MM2, no pasa)
+
+- **Pedido de Rivera:** seguir probando sin parar y actuar solo donde haya seguridad.
+- **Resultado:** ninguna pasa en 2022–24 ([protocolo](../investigacion/LAB_MM2.md), [resultados](../investigacion/LAB_MM2_resultados.md)). Neto por semana en 2020–21 y 2022–24: fuerza relativa +190 y −24 pb; financiación barata contra cara +165 y +26 (p 0,21); cobrar la financiación de BTC y ETH, por encima de la letra del Tesoro, +34 y +0,7.
+- **Lección:** L-MM2. La ganancia era de los años de euforia. No se prueban variantes con estos años.
+- **Dos corridas:** la segunda, tras corregir cómo se tratan los huecos de financiación, dio las mismas cifras. No toca órdenes ni nada en vivo.
+
 ## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
 
 - **Pedido de Rivera:** por qué solo hay una señal, si no deberían ser varias, en varios mercados y activos, también de horas. Se probaron cinco causas distintas entre sí con reglas subidas antes de ver resultados ([protocolo](../investigacion/LAB_MM1.md), [resultados](../investigacion/LAB_MM1_resultados.md)).
