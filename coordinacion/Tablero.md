@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · Segunda tanda de ideas de Quantpedia (LAB-R5)
+
+- **Pedido de Rivera:** seguir probando.
+- **Resultado** ([detalle](../investigacion/LAB_R5_resultados.md)): ninguna pasa. Vender el índice porque ya subió mucho pierde 22 pb por operación en 84 años. El vencimiento del petróleo no se repite en 1983–1997.
+- **Lo menos malo:** tener cada mes las 3 industrias con mejor año gana 23,6 pb por mes al mercado en 2010–2024 y es positiva en todos los tramos, con p 0,10. Es una pista. No se ajusta con estos años; haría falta otro mercado con datos propios.
+- Van catorce ideas de redes probadas y ninguna pasa.
+
 ## 25 de diciembre de 2026 · Claude · Tres ideas de blogs en años que nadie miró (LAB-R4)
 
 - **Pedido de Rivera:** seguir probando. Salen de Quantpedia y QuantRocket, que ya lee el lector.
