@@ -49,3 +49,11 @@ Juicio 25,84 % frente a SPY 28,17 %, azar comparable 29,49 % y efectivo 0 %. Ca�
 Descartada. Sólo 3 meses activos de 12 exigidos. De 2.520 calendarios, 2.510 igualan o superan el resultado.
 Esperar evitó cambios dañinos, pero elegir el día tampoco añadió valor. [Siete intentos registrados](../investigacion/CX04_resultados.json).
 Sigue CX04-H. Escribir diez ideas de tamaño de posición y registrar una frente a una cartera pasiva de igual riesgo antes de medir.
+
+## Vuelta 8 · CX04-H
+[Escalones de exposición](../investigacion/CX04-H.md) según las pérdidas recientes de SPY, incluso las que se evitaron.
+Diseño tras calibrar 84,84 % frente a SPY 140,41 %, pasivo 126,09 %, azar 113,71 % y efectivo 0 %.
+Juicio 29,25 % frente a SPY 28,17 %, pasivo 25,29 %, azar 39,18 % y efectivo 0 %. Caída máxima 11,24 % frente a 24,50 %.
+Descartada. p 0,9068. Sin cinco días favorables pierde 12,09 % relativo. El pasivo de calibración resultó más volátil.
+[Registro](../investigacion/CX04-H_resultado.json). Pérdidas diarias mayores de 1 % en 48 de 752 frente a 110 de SPY.
+El tamaño bajó, pero no esperó en efectivo ni una sesión de juicio. Sigue detectar cuándo deja de acertar el límite.
