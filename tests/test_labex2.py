@@ -106,3 +106,30 @@ def test_sigue_la_operacion_abierta_con_el_lado_que_tomo(tmp_path):
     assert r[0]["momento"] == "seguimiento" and r[0]["detalle"]["SPY"]["lado"] == "vende" and r[0]["va_pb"] > 0
     assert co.revisar([d], r, barras, ahora) == [] and "Con la operación abierta" in co.frase_plazos(r[0])
     assert co.revisar([d], [], barras, datetime(2027, 1, 4, 9, 3, tzinfo=UTC)) == []
+
+
+def test_habla_sigue_y_califica_siempre_la_misma_apuesta():
+    f = [d.date() for d in pd.bdate_range("2025-06-02", "2026-12-29") if d.date() != date(2026, 12, 25)]
+    entra = f.index(date(2026, 12, 23))
+
+    def barras(ultimo, hasta):
+        # las acciones bajan en el mes; `ultimo` es el cierre del día de entrada
+        c = np.where([d.month == 12 and d.year == 2026 for d in f], 95.0, 100.0)
+        c[entra:] = ultimo
+        return {a: _barras(pd.Series(c if a == "SPY" else np.full(len(f), 100.0), index=f).loc[:hasta]) for a in ("SPY", "TLT")}
+    p = next(x for x in co.leer_piezas() if x["id"] == "rebalanceo")
+    d = {"tipo": "decision", "clave": "c", "pieza": p["id"], "accion": "APOSTAR", "tamano": 0.1, "regla": p["regla"],
+         "entrada": "2026-12-23", "salida": "2026-12-28", "hora_entra": "cierre", "hora_sale": "cierre"}
+    antes = co.revisar([d], [], barras(105.0, date(2026, 12, 22)), datetime(2026, 12, 23, 14, 0, tzinfo=UTC))
+    assert antes[0]["lados"] == [["SPY", 1], ["TLT", -1]] and not antes[0]["definitivo"]
+    assert co.lados_definitivos("c", antes) is None
+    # el cierre de entrada da vuelta al mes: se fija el lado nuevo y se dice
+    fija = co.revisar([d], antes, barras(105.0, date(2026, 12, 23)), datetime(2026, 12, 24, 9, 3, tzinfo=UTC))
+    assert fija[0]["lados"] == [["SPY", -1], ["TLT", 1]] and "dio vuelta al mes" in co.frase_plazos(fija[0])
+    # aunque los precios se ajusten después, el lado anotado no cambia
+    regs = antes + fija
+    sigue = co.revisar([d], regs, barras(95.0, date(2026, 12, 24)), datetime(2026, 12, 28, 9, 3, tzinfo=UTC))
+    assert sigue[0]["lados"] == fija[0]["lados"]
+    precio = {("SPY", date(2026, 12, 28)): 90.0}
+    n = co.calificar({**d, "lados": co.lados_definitivos("c", regs)}, f, lambda a, x, _: precio.get((a, x), 100.0), lambda a: 0.0)
+    assert n["neto_pb"] == pytest.approx(1000)

@@ -1982,6 +1982,98 @@
     "fases": {}
   },
   {
+    "id": "LAB-ML1",
+    "descripcion": "Memoria larga: volver a juzgar en 1994–2015 las ideas de la mente que pasaron el diseño y buscar ahí una idea por fecha con flujo obligado, comprobada en 2016–24",
+    "familia": "eventos",
+    "informacion": "industrias y mercado de Kenneth French, curva del Tesoro, fechas de la Fed, el Tesoro y la BLS",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_ML1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-RT1",
+    "descripcion": "Retador: siete ataques fijos (años viejos, costos dobles, sin suerte, fecha corrida, épocas, sin crisis, sin muletas) a las señales que votan y a las ideas confirmadas",
+    "familia": "eventos",
+    "informacion": "industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; barras diarias SIP 2016–2024",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_RT1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-RT2",
+    "descripcion": "Retar la víspera de la Fed con siete ataques: velas de 15 minutos en 2016–24 y cierre a cierre con sustitutos en 1994–2015",
+    "familia": "eventos",
+    "informacion": "velas de 15 minutos SIP de SPY, QQQ, IWM y DIA 2016–2024; industrias y mercado de Kenneth French 1994–2015",
+    "frecuencia": "intradía",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_RT2.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-M03",
+    "descripcion": "Dos vísperas monetarias europeas, dos rebalanceos regionales y pagos gotobi en Japón. Auditoría separada de LAB-E1",
+    "familia": "direccion",
+    "informacion": "Vencimientos comerciales japoneses en múltiplos de cinco y dirección diaria USD/JPY",
+    "frecuencia": "eventos",
+    "etiqueta": "LAB-M03",
+    "documento": "investigacion/LAB_M03.md",
+    "fases": {
+      "diseno": {
+        "p": 0.5335746642533574,
+        "exceso": 0.00022971051415491387,
+        "variantes": 5,
+        "potencia": 0.5,
+        "nota": "Gotobi, única innovación. Holm sobre cinco contrastes de dirección, neto económico sobre cero y potencia por defecto sin estimar. Ningún pase de diseño por Holm. Juicio de falsación previamente previsto en Respuesta_Codex_03.md.",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-PD1",
+    "descripcion": "Cuota primaria adjudicada en bonos nominales frente a seis subastas previas del mismo plazo y dirección de TLT entre las 14 y 16 NY",
+    "familia": "direccion",
+    "informacion": "Cuota adjudicada a intermediarios primarios en la adjudicación competitiva del Tesoro",
+    "frecuencia": "eventos",
+    "etiqueta": "LAB-PD1",
+    "documento": "investigacion/LAB_PD1.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9859507024648767,
+        "exceso": 0.0003841742295964786,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "p de diferencia pareada de acierto en diseño por signos mensuales, 62/143 frente a 78/143. Exceso monetario sobre cero. Potencia predeterminada del registro, sin estimar. Juicio de falsación en Respuesta_Codex_02.md, sin habilitar fases posteriores.",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-CAL1",
+    "descripcion": "Calibración de la certeza del consejo: elegir 6 años, comprobar 3 y ver si los 3 siguientes cumplen lo prometido, en 11 ventanas entre 1994 y 2015",
+    "familia": "calibración",
+    "informacion": "industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_CAL1.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-CAL2",
+    "descripcion": "Qué votaría y cuánto apostaría el consejo con la certeza corregida (previa de 2,5 pb y evidencia de 1994–2015); descriptivo, no aplica cambios",
+    "familia": "calibración",
+    "informacion": "industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_CAL2.md",
+    "fases": {}
+  },
+  {
     "id": "LAB-R3",
     "descripcion": "POC intacto («naked POC»), idea de redes que mandó Rivera: ¿el precio con más volumen de una sesión, si no se tocó en la siguiente, atrae al precio más que otro precio igual de lejos?",
     "familia": "lectura de gráficos",
@@ -1989,6 +2081,16 @@
     "frecuencia": "1 a 5 sesiones",
     "etiqueta": "",
     "documento": "investigacion/LAB_R3.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-R4",
+    "descripcion": "Tres ideas de blogs juzgadas en años que sus autores no miraron: mes de resultados según el trimestre anterior (1935–1992), correlaciones entre industrias que se aceleran (1927–1998) y vender el hueco a la baja en acciones (2022–2024)",
+    "familia": "calendario",
+    "informacion": "Mercado y 10 industrias de Kenneth French, diarios; barras diarias SIP de 48 acciones; Holm sobre 3",
+    "frecuencia": "diaria y mensual",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_R4.md",
     "fases": {}
   }
 ]

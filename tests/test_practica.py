@@ -125,7 +125,10 @@ def test_en_vivo_predice_una_vez_califica_y_aprende(tmp_path, monkeypatch):
     assert en("2024-05-01 10:31") and not en("2024-05-01 10:36")
     filas = hp._leer(hp.PREDICCIONES)
     assert len(filas) == len(hp.VIVO) and all(len(r["x"]) == len(pr.RASGOS) and not r["real"] for r in filas)
-    assert en("2024-05-01 12:31") and en("2024-05-01 16:01") and not en("2024-05-01 16:06")
+    assert en("2024-05-01 12:31")
+    assert all(not r["real"] for r in hp._leer(hp.PREDICCIONES))
+    assert json.loads(hp.ESTADO.read_text())["maestro"]["sesiones"][0][0] == 0
+    assert en("2024-05-01 16:01") and not en("2024-05-01 16:06")
     r = next(r for r in hp._leer(hp.PREDICCIONES) if r["activo"] == "JPM" and r["hora"] == "10:30")
     assert set(r["real"]) == {"1 hora", "cierre"}
     dia = b.loc[(b.symbol == "JPM") & (b.t.str[:10] == "2024-05-01")]
@@ -139,7 +142,7 @@ def test_en_vivo_predice_una_vez_califica_y_aprende(tmp_path, monkeypatch):
     sale = b.loc[parte & (b.t == pd.Timestamp("2024-05-02 10:30", tz="America/New_York").tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")), "o"]
     assert r["real"]["1 día"][0] == np.sign(sale.item() / (r["precio"] / 2) - 1)
     e = json.loads(hp.ESTADO.read_text())
-    assert e["maestro"]["sesiones"][0][0] == 2 and e["maestro"]["sesiones"][3][0] == 0  # 10:30 y 12:30 vencen en vueltas distintas
+    assert e["maestro"]["sesiones"][0][0] == 1 and e["maestro"]["sesiones"][3][0] == 0  # los dos turnos comparten un voto
     assert "Por herramienta" in hp.INFORME.read_text()
 
 

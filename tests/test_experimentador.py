@@ -218,3 +218,56 @@ def test_el_filtro_y_el_sentido_se_deciden_con_el_cierre_anterior_a_la_entrada()
                 r = m2.cierres["AAA"].iloc[ent + 1] / m2.cierres["AAA"].iloc[ent] - 1
                 r0 = m.cierres["AAA"].iloc[ent + 1] / m.cierres["AAA"].iloc[ent] - 1
                 assert np.sign(antes.iloc[0] + 2e-4) * np.sign(r0) == np.sign(g.iloc[0] + 2e-4) * np.sign(r)
+
+
+def test_corrige_lo_que_paso_con_la_regla_vieja_y_solo_baja(monkeypatch):
+    m = _mercado(efecto=0.0)
+    mala = ex.Espec("fin_mes", "BBB", 0, 1, "largo", "tend_arriba")
+    sin_filtro = ex.Espec("fin_mes", "BBB", 0, 1, "largo")
+    ver = {"n": 30, "p": 0.01, "media_pb": 50.0, "acierto": 0.7, "acierto_base": 0.5, "prueba": 1, "nivel_lord": 0.001}
+    libro = [{"id": e.id, "espec": e.__dict__, "descripcion": e.describir(), "diseno": {"n": 70}, "verificacion": ver,
+              "veredicto": "prometedora (x)"} for e in (mala, sin_filtro)]
+    libro.append({**libro[0], "id": "X-nueva", "retraso": 1})
+    est: dict = {"pistas": [{"id": mala.id, "espec": mala.__dict__, "p": 0.01}]}
+    nuevas = ex.corregir(m, est, libro, 1)
+    assert set(nuevas) == {mala.id} and nuevas[mala.id]["veredicto"] == ex.CAE and est["pistas"] == []
+    v = ex.vigente(libro, est)
+    assert v[0]["verificacion"]["prueba"] == 1 and v[0]["verificacion"]["p"] != 0.01  # conserva su lugar, cambia la medida
+    assert v[1] is libro[1] and v[2] is libro[2] and libro[0]["veredicto"] == "prometedora (x)"
+    assert ex.corregir(m, est, libro, 1) == {}  # una sola vez
+    # Si con la regla corregida queda bien, conserva su nivel y no sube.
+    monkeypatch.setattr(ex, "pasa_diseno", lambda d: (True, ""))
+    monkeypatch.setattr(ex, "medir", lambda *a, **k: {**ver, "g": None})
+    monkeypatch.setattr(ex, "_limpio", lambda d: {k: x for k, x in d.items() if k != "g"})
+    libro[0]["veredicto"] = "pasó el diseño, no la verificación"
+    assert ex.corregir(m, {}, libro, 1)[mala.id]["veredicto"].startswith("pasó el diseño")
+
+
+def test_el_placebo_alcanza_la_resolucion_que_pide_el_nivel():
+    """Hallazgo de Codex (PR 240): con sorteos fijos, desde la prueba 42 nada podía pasar salvo por redondeo."""
+    nivel = ex.nivel_lord(65, [])
+    assert nivel < 1 / (ex.SORTEOS_VERIFICACION + 1)
+    pedidos = []
+
+    def nunca(k):
+        pedidos.append(k)
+        return 0
+    assert ex.p_azar(nunca, ex.SORTEOS_VERIFICACION) > nivel  # sin nivel no podía bajar de ahí
+    assert ex.p_azar(nunca, ex.SORTEOS_VERIFICACION, nivel) < nivel / 19
+    assert max(pedidos) <= ex.SORTEOS_VERIFICACION  # en tandas, para no llenar la memoria
+
+
+def test_parar_antes_no_cambia_el_veredicto():
+    nivel, base = 1e-4, 1000
+    meta = 200_000
+    for por_tanda in range(3):
+        completa = (1 + por_tanda * meta // base) / (meta + 1)
+        assert (ex.p_azar(lambda k, c=por_tanda: c, base, nivel) <= nivel) == (completa <= nivel)
+
+
+def test_la_entrada_del_juicio_tambien_cae_en_su_tramo():
+    idx = pd.bdate_range("2021-12-01", "2022-01-31").date
+    m = ex.Mercado(pd.DataFrame({"X": np.where(idx < date(2022, 1, 1), 100.0, 110.0)}, index=idx), {})
+    m.eventos["fin_mes"] = [date(2022, 1, 3)]
+    e = ex.Espec("fin_mes", "X", 0, 1, "largo")
+    assert ex.medir(m, e, ex.VERIFICACION, np.random.default_rng(1))["n"] == 0

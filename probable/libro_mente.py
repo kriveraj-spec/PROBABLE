@@ -38,6 +38,7 @@ TAMANO_INICIAL, TAMANO_MIN, TAMANO_MAX = 0.10, 0.01, 1.0
 QUIEBRA = 0.01  # con menos de 1 % del capital ya no puede operar: lo anota como su mayor lección
 PROMOVER = ("candidata", "prometedora")
 ANIOS_MIN = 6  # de 9 años a favor en la vista año por año para promover
+RESISTENCIA_MIN = 4  # de los 7 ataques del retador (LAB-RT1); con menos, la idea se retira
 RETIRAR_N, RETIRAR_ACIERTO = 8, 0.5  # con 8 señales calificadas en sombra, si acierta ≤ 50 % o pierde: la retiro
 
 
@@ -105,13 +106,32 @@ def sombra_por_id(registros: list[dict]) -> dict[str, dict]:
 
 
 def revisar_ideas(est: dict, cands: list[tuple[ex.Espec, str]], sombra: dict[str, dict], robustez: dict,
-                  ahora: datetime) -> list[dict]:
-    """Sus reglas para promover y retirar. Devuelve los eventos (cada uno con su motivo)."""
+                  ahora: datetime, larga: dict[str, dict] | None = None) -> list[dict]:
+    """Sus reglas para promover y retirar. Devuelve los eventos (cada uno con su motivo). `larga` es lo que su memoria
+    larga (1994–2015) dijo de cada idea: lo que ahí se cae o resulta un eco se retira sin esperar a perder en vivo."""
     cuando = ahora.isoformat(timespec="seconds")
     eventos = []
+    for i, idea in est["ideas"].items():
+        x = (larga or {}).get(i, {})
+        v = x.get("veredicto")
+        rota = x.get("resistencia", RESISTENCIA_MIN) < RESISTENCIA_MIN
+        if idea["estado"] == "promovida" and (v in sm.SOLTAR or rota):
+            idea.update(estado="retirada", desde=cuando, motivo=(
+                f"intenté romperla y solo aguantó {x['resistencia']} de 7 ataques" if rota else
+                "en 1994–2015 la misma regla no funcionó" if v == "se cae" else
+                "mi historia miraba el cierre al que entraba; con la regla corregida ya no pasa" if v == "regla vieja" else
+                "sin los días del empleo y de la Fed deja de ganar: era un eco, no una señal propia"))
+            eventos.append({"tipo": "retiro", "id": i, "registrada": cuando, "descripcion": idea["descripcion"],
+                            "motivo": idea["motivo"]})
     for e, nivel in cands:
         idea = est["ideas"].get(e.id)
         s = sombra.get(e.id, {"n": 0, "aciertos": 0, "neto": []})
+        if idea and idea["estado"] == "promovida" and nivel not in PROMOVER:
+            idea.update(estado="retirada", desde=cuando, motivo=(
+                "mi historia miraba el cierre al que entraba; con la regla corregida ya no aguanta 2022–24"))
+            eventos.append({"tipo": "retiro", "id": e.id, "registrada": cuando, "descripcion": e.describir(),
+                            "motivo": idea["motivo"]})
+            continue
         if idea and idea["estado"] == "promovida" and s["n"] >= RETIRAR_N:
             ac, media = s["aciertos"] / s["n"], float(np.mean(s["neto"]))
             if ac <= RETIRAR_ACIERTO or media <= 0:
@@ -122,6 +142,8 @@ def revisar_ideas(est: dict, cands: list[tuple[ex.Espec, str]], sombra: dict[str
             continue
         if idea or nivel not in PROMOVER:
             continue
+        if (larga or {}).get(e.id, {}).get("resistencia", RESISTENCIA_MIN) < RESISTENCIA_MIN:
+            continue  # la rompió el retador: no entra al libro ni por una noche
         rob = robustez.get(e.id)
         if rob and rob["a_favor"] < ANIOS_MIN:
             continue
@@ -250,14 +272,43 @@ def diario(est: dict, eventos: list[dict], ahora: datetime) -> dict:
             t.append(f"Espero en {e['clave']}: {e['motivo']}.")
     if not t:
         promovidas = sum(i["estado"] == "promovida" for i in est["ideas"].values())
-        t.append("Hoy no hay nada que hacer: " + (f"tengo {promovidas} idea(s) promovida(s), pero ninguna da señal en "
+        t.append("Hoy no entro a nada: " + (f"tengo {promovidas} idea(s) promovida(s), pero ninguna da señal en "
                                                   "los próximos días. Esperar también es decidir."
                                                   if promovidas else "todavía no tengo ideas que pasen mis reglas."))
+    for k in ("estudie", "aprendi"):
+        if est.get(k):
+            t.append(est.pop(k))
     acierto = f"{100 * est['aciertos'] / est['cerradas']:.0f} %" if est["cerradas"] else "sin órdenes cerradas"
     t.append(f"Voy en US${est['valor']:,.2f} de US${CAPITAL:,.0f} (acierto {acierto}; {len(est['abiertas'])} "
              f"compromiso(s) abiertos; arriesgo {100 * est['tamano_pct']:.0f} % por orden; energía "
              f"{est.get('energia', ENERGIA_INICIAL):.0f}, mañana exploro {presupuesto(est)} ideas).")
     return {"tipo": "diario", "registrada": ahora.isoformat(timespec="seconds"), "texto": " ".join(t)}
+
+
+def aprendizaje(libro: list[dict], larga: dict[str, dict], sombra: list[dict], hoy: str) -> str:
+    """Qué aprendí en mi última tanda y qué viene: lo que cambia de un día a otro, en una o dos frases."""
+    propios = [r for r in libro if r.get("diseno") and r.get("tipo") != "amplio"]
+    if not propios:
+        return ""
+    ultima = max(str(r.get("preregistrado", "")) for r in propios)
+    tanda = [r for r in propios if str(r.get("preregistrado", "")) == ultima]
+    pasan = [r for r in tanda if r.get("verificacion")]
+    t = [(f"En mi última tanda probé {len(tanda)} ideas y {len(pasan) or 'ninguna'} "
+         f"{'pasó' if len(pasan) <= 1 else 'pasaron'} el primer filtro.")]
+    if pasan:
+        mejor = min(pasan, key=lambda r: r["verificacion"].get("p", 1))
+        v = larga.get(mejor["id"], {}).get("veredicto")
+        t.append(f"La mejor: {mejor['descripcion']}" + (f" (en mis 22 años de memoria larga: {v})." if v else "."))
+    else:
+        con_p = [r for r in tanda if r["diseno"].get("p") is not None and r["diseno"].get("media_pb", 0) > 0]
+        if con_p:
+            casi = min(con_p, key=lambda r: r["diseno"]["p"])
+            t.append(f"La que más cerca estuvo: {casi['descripcion']}; la dejé porque {casi.get('motivo', 'no alcanzó')}.")
+    prox = sorted((r for r in sombra if r["tipo"] == "anotada" and r["entrada"] >= hoy and r["nivel"] != "pista"),
+                  key=lambda r: r["entrada"])
+    if prox:
+        t.append(f"Lo próximo que sigo entra el {prox[0]['entrada']}: {prox[0]['descripcion']}.")
+    return " ".join(t)
 
 
 def leer(ruta: Path) -> list[dict]:
