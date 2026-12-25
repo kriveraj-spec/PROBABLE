@@ -3,6 +3,7 @@
 import argparse
 import io
 import json
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -37,16 +38,46 @@ def leer(d):
     return pd.DataFrame(panel)
 
 
-def posiciones(x, k):
+def memoria(veto, precios):
+    """Devuelve exposiciones y un diario auditable. Al cierre i sólo conocemos i−1."""
+    w = np.ones(len(precios)-1,dtype=int)
+    ventana = deque(maxlen=5)
+    diario = []
+    inicio = None
+    for i, sale in enumerate(veto[:len(w)]):
+        # Registrar el regreso de ayer. Nunca usar el cierre de ejecución de hoy.
+        if inicio is not None and not veto[i-1]:
+            ahorro = float(np.log(precios[inicio]/precios[i-1]) + 2*np.log1p(-0.000118))
+            diario[-1].update(fin=i-1, ahorro=ahorro)
+            ventana.append(ahorro)
+            inicio = None
+        if sale:
+            if inicio is None:
+                inicio = i
+                aciertos = sum(z>0 for z in ventana)
+                aceptar = len(ventana)==5 and aciertos>=3 and sum(ventana)>0
+                diario.append(dict(inicio=i, positivos=aciertos, previos=len(ventana),
+                                   saldo=sum(ventana), aceptar=aceptar))
+            w[i]=int(not diario[-1]["aceptar"])
+    return w, diario
+
+
+def alerta(x):
     pasado = x.shift(1)
     cambios = pasado.pct_change(fill_method=None)
     pierde = pasado < pasado.shift(20)
     juntos = cambios.gld.rolling(20).corr(cambios.tlt) > 0
-    veto = pierde.gld & pierde.tlt & juntos
+    return pierde.gld & pierde.tlt & juntos, pierde.spy
+
+
+def posiciones(x, k):
+    veto, baja = alerta(x)
     if k == 1:
         return (~veto).astype(int).to_numpy()[:-1]
     if k == 2:
-        return (~(veto & pierde.spy)).astype(int).to_numpy()[:-1]
+        return (~(veto & baja)).astype(int).to_numpy()[:-1]
+    if k==3:
+        return memoria(veto.to_numpy(),x.spy.to_numpy())[0]
     raise ValueError(k)
 
 
@@ -66,6 +97,14 @@ def resumen(y):
 
 def medir(x, k):
     w = posiciones(x, k)
+    extra={}
+    if k==3:
+        _, diario=memoria(alerta(x)[0].to_numpy(),x.spy.to_numpy())
+        for elegido,nombre in [(True,"aceptados"),(False,"ignorados")]:
+            episodios=[d for d in diario if d["aceptar"]==elegido]
+            cerrados=[d["ahorro"] for d in episodios if "ahorro" in d]
+            extra[nombre]={"n":len(episodios),"cerrados":len(cerrados),
+                           "positivos":sum(z>0 for z in cerrados)}
     r = x.spy.pct_change().to_numpy()[1:]
     base = np.ones_like(w)
     a, b = libro(w, r), libro(base, r)
@@ -82,6 +121,7 @@ def medir(x, k):
         "p": float(np.mean(giros >= a.sum() - 1e-12)),
         "n": len(w),
         "fuera": int(sum(w == 0)),
+        **extra,
         "sin_cinco_pp_rel": float(100 * np.expm1(estres)),
         "doble_pp_rel": float(100 * np.expm1(doble)),
         "robusta": bool(

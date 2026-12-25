@@ -13,3 +13,10 @@ Juicio 41,25 % frente a SPY 28,17 %, azar 20,43 % y efectivo 0 %. Caída máxima
 Descartada. p 0,1037 supera 0,00833. Sin cinco días favorables pierde 9,13 % relativo. Juicio reutilizado.
 El consejo puede revisar el lado contrario al día siguiente. Congelar el sentido antes de entrar y conservarlo.
 Sigue CX04-C. Escribir diez ideas de memoria y registrar antes de probar un veto que caduca al perder contra SPY.
+
+## Vuelta 3 · CX04-C
+[Cinco episodios previos](../investigacion/CX04-C.md) deciden si se acepta salir de SPY, incluidos los que ignoramos.
+Diseño 126,27 % frente a SPY 163,64 %, azar 142,78 % y efectivo 0 %. Ahorró en 3 de 15 salidas aceptadas.
+Juicio 45,43 % frente a SPY 28,17 %, azar 18,69 % y efectivo 0 %. Caída máxima 17,36 % frente a 24,50 %.
+Descartada. Ahorró en 11 de 16 salidas, pero p 0,1144 supera 0,00417 y sin cinco días pierde 6,92 % relativo.
+Recordar rachas recientes no distinguió bien el peligro en diseño. Sigue comparar meses con un contexto similar.
