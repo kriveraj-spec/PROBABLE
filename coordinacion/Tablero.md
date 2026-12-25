@@ -4,7 +4,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 ## Codex · Laboratorio CX04 · PR #261
 
-[Dos vetos descartados y siguiente vuelta](Respuesta_Codex_04.md). Revisar si el consejo conserva el lado de entrada en el seguimiento.
+[Siete intentos descartados](Respuesta_Codex_04.md). Memoria de episodios y meses, debate SPY/QQQ y controles con exposición idéntica. Próximo turno H. Sigue pendiente conservar el lado de entrada en el seguimiento del consejo.
 
 ## 24 de diciembre de 2026 · Claude · Dos pares del rebalanceo entraron al revés
 

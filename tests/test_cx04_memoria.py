@@ -34,15 +34,15 @@ def test_no_aprender_de_episodio_inconcluso():
     assert len(d) == 1 and "ahorro" not in d[0]
 
 
-@pytest.mark.parametrize("k", [1, 2, 3, 4, 5, 6])
+@pytest.mark.parametrize("k", [1, 2, 3, 4, 5, 6, 7])
 def test_reescribir_cierre_actual_y_futuro_no_altera_decision(k):
     def emitir(x):
         if k == 4:
             return lab.analogos(x, {})[0]
         if k == 5:
             return lab.debate(x)[0]
-        if k == 6:
-            return lab.cuota(x)[0]
+        if k in (6, 7):
+            return lab.cuota(x, obligatoria=k == 6)[0]
         return lab.posiciones(x, k)
 
     x = mercado()
@@ -113,16 +113,45 @@ def test_cuota_y_controles_por_contabilidad_independiente():
 
 
 def test_no_se_pierden_intentos_ni_presupuesto():
+    assert lab.presupuesto(7, 1121)["resolucion_suficiente"]
     assert lab.presupuesto(5, 752)["resolucion_suficiente"]
     assert not lab.presupuesto(6, 752)["resolucion_suficiente"]
     assert not lab.presupuesto(6, 840)["resolucion_suficiente"]
     fichero = Path(__file__).resolve().parents[1] / "investigacion" / "CX04_resultados.json"
     t = json.loads(fichero.read_text(encoding="utf8"))["vueltas"]
-    assert list(t) == list("ABCDEF")
+    assert list(t) == list("ABCDEFG")
     for k, v in enumerate(t.values(), 1):
-        assert v["resolucion_suficiente"] == (k < 6)
+        assert v["resolucion_suficiente"] == (k != 6)
         assert v["alfa"] == pytest.approx(0.05 / (k * (k + 1)))
         assert not v["pasa"]
         for fase in ("diseno", "juicio"):
             assert v[fase]["p"] >= 1 / v[fase]["n"]
             assert v[fase]["spy"] == t["A"][fase]["spy"]
+
+
+def test_nulo_condicional_contra_todas_las_carteras():
+    x = mercado().iloc[:20]
+    r = x[["spy", "qqq"]].pct_change().to_numpy()[1:]
+    w = np.ones(len(r), dtype=int)
+    vacio = lab.condicionado(x.index, w, r)
+    assert vacio["denominador"] == 1 and vacio["p_condicional"] == 1
+    riqueza = []
+    for i in range(1, 14):
+        w[:] = 1
+        w[i : i + 5] = 2
+        riqueza.append(lab.resumen(lab.libro(w, r))[0])
+    c = lab.condicionado(x.index, w, r)
+    assert c["denominador"] == 13 and c["exacto"]
+    assert c["p_condicional"] == pytest.approx(np.mean(np.array(riqueza) >= riqueza[-1]))
+    assert c["azar_condicional"] == pytest.approx(np.median(riqueza))
+    w[-1] = 2
+    with pytest.raises(ValueError):
+        lab.condicionado(x.index, w, r)
+
+
+def test_conserva_empates_y_meses_en_montecarlo():
+    x = mercado()
+    w, bloques, _ = lab.cuota(x)
+    c = lab.condicionado(x.index, w, np.zeros((len(w), 2)))
+    assert not c["exacto"] and c["denominador"] == 100001
+    assert c["meses_activos"] == len(bloques) and c["p_condicional"] == 1

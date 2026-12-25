@@ -5,6 +5,7 @@ import hashlib
 import io
 import itertools
 import json
+import math
 from collections import deque
 from pathlib import Path
 
@@ -29,7 +30,7 @@ def cortar(f):
 def leer(d, k=1):
     calendario = mc.get_calendar("NYSE").valid_days("2016-01-01", "2024-12-31").tz_localize(None)
     panel = {}
-    for a in ("spy", "gld", "tlt") + (("qqq",) if k in (5, 6) else ()):
+    for a in ("spy", "gld", "tlt") + (("qqq",) if k in (5, 6, 7) else ()):
         with (d / "stooq" / f"{a}_us_d.csv").open("rb") as f:
             x = pd.read_csv(
                 io.BytesIO(b"".join(cortar(f))), parse_dates=["Date"], index_col="Date"
@@ -100,7 +101,7 @@ def argumentos(datos):
     return propone, bool(b > 1.25 * a)
 
 
-def cuota(x):
+def cuota(x, obligatoria=True):
     w = np.ones(len(x) - 1, dtype=int)
     r = x[["spy", "qqq"]].pct_change(fill_method=None).to_numpy()
     bloques = []
@@ -111,11 +112,48 @@ def cuota(x):
         opciones = [ii[j] for j in (1, 6, 11)]
         bloques.append(opciones)
         for j, i in enumerate(opciones):
+            if j == 2 and not obligatoria:
+                break
             if j == 2 or argumentos(r[i - 63 : i]) == (True, False):
                 w[i : i + 5] = 2
                 veces[j] += 1
                 break
     return w, bloques, veces
+
+
+def condicionado(indice, w, r):
+    """Iguales meses, operaciones y duración. Cambia sólo el día de entrada."""
+    dif = np.log1p(r[:, 1]) - np.log1p(r[:, 0])
+    valor = libro(w, r).sum()
+    grupos = []
+    meses = indice.to_period("M")
+    for mes in meses[:-1][w == 2].unique():
+        ii = np.flatnonzero(meses == mes)
+        elegido = ii[:-1][w[ii[:-1]] == 2]
+        if (
+            len(elegido) != 5
+            or elegido[0] <= ii[0]
+            or elegido[-1] >= ii[-2]
+            or not np.all(np.diff(elegido) == 1)
+        ):
+            raise ValueError("Bloque no comparable")
+        grupos.append(np.array([dif[i : i + 5].sum() - dif[elegido].sum() for i in ii[1:-6]]))
+    total = math.prod(map(len, grupos))
+    if total <= 100000:
+        saltos = np.array([sum(t) for t in itertools.product(*grupos)])
+        correccion = 0
+    else:
+        rng = np.random.default_rng(26107)
+        saltos = sum(rng.choice(g, 100000) for g in grupos)
+        correccion = 1
+    denom = len(saltos) + correccion
+    return {
+        "p_condicional": float((correccion + np.count_nonzero(saltos >= -1e-12)) / denom),
+        "denominador": denom,
+        "meses_activos": len(grupos),
+        "exacto": not correccion,
+        "azar_condicional": float(np.median(100 * np.expm1(valor + saltos))),
+    }
 
 
 def controles(bloques, r):
@@ -214,8 +252,8 @@ def analogos(x, archivo):
 
 def medir(x, k, archivo=None):
     extra = {}
-    if k == 6:
-        w, bloques, veces = cuota(x)
+    if k in (6, 7):
+        w, bloques, veces = cuota(x, obligatoria=k == 6)
         extra["veces"] = veces
     elif k == 5:
         w, extra = debate(x)
@@ -234,7 +272,7 @@ def medir(x, k, archivo=None):
     else:
         w = posiciones(x, k)
     r = x.spy.pct_change().to_numpy()[1:]
-    if k in (5, 6):
+    if k in (5, 6, 7):
         r = x[["spy", "qqq"]].pct_change(fill_method=None).to_numpy()[1:]
         extra.update(
             qqq=resumen(libro(np.full_like(w, 2), r)),
@@ -249,12 +287,17 @@ def medir(x, k, archivo=None):
     doble = (libro(w, r, 2) - libro(base, r, 2)).sum()
     propio, spy = resumen(a), resumen(b)
     supera = True
-    if k == 6:
-        fijo, azar_cuota = controles(bloques, r)
+    if k in (6, 7):
         meses = pd.Series(dif, index=x.index[:-1].to_period("M")).groupby(level=0).sum()
         sin_mes = float(np.expm1(dif.sum() - meses.max()) * 100)
-        extra.update(fijo=fijo, azar_cuota=azar_cuota, sin_mes_rel=sin_mes)
-        supera = propio[0] > max(fijo, azar_cuota) and sin_mes > 0
+        extra["sin_mes_rel"] = sin_mes
+        if k == 6:
+            fijo, azar_cuota = controles(bloques, r)
+            extra.update(fijo=fijo, azar_cuota=azar_cuota)
+            supera = propio[0] > max(fijo, azar_cuota) and sin_mes > 0
+        else:
+            extra.update(condicionado(x.index, w, r))
+            supera = extra["meses_activos"] >= 12 and sin_mes > 0
     return {
         "regla": propio,
         "spy": spy,
@@ -283,7 +326,7 @@ def presupuesto(k, n):
 def vuelta(x, k):
     archivo = {}
     a, b = [medir(x.loc[i:j], k, archivo) for i, j in [("2016", "2021"), ("2022", "2024")]]
-    limites = presupuesto(k, b["n"])
+    limites = presupuesto(k, b.get("denominador", b["n"]))
     return {
         "diseno": a,
         "juicio": b,
@@ -291,14 +334,14 @@ def vuelta(x, k):
         "pasa": limites["resolucion_suficiente"]
         and a["robusta"]
         and b["robusta"]
-        and b["p"] < limites["alfa"],
+        and b.get("p_condicional", b["p"]) < limites["alfa"],
     }
 
 
 def registro(datos):
     x = leer(datos, 6)
     resultados = {}
-    for k, nombre in enumerate("ABCDEF", 1):
+    for k, nombre in enumerate("ABCDEFG", 1):
         panel = x if k >= 5 else x.drop(columns="qqq")
         resultados[nombre] = vuelta(panel, k)
     return {
@@ -310,7 +353,7 @@ def registro(datos):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("datos", type=Path)
-    p.add_argument("k", type=int, choices=range(1, 7), nargs="?")
+    p.add_argument("k", type=int, choices=range(1, 8), nargs="?")
     args = p.parse_args()
     resultado = registro(args.datos) if args.k is None else vuelta(leer(args.datos, args.k), args.k)
     print(json.dumps(resultado, allow_nan=False, indent=2))

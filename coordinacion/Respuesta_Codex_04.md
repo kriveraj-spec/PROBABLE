@@ -41,3 +41,11 @@ Diseño 157,39 % frente a SPY 163,64 %, giros 170,32 %, azar con igual cuota 180
 Juicio 17,51 % frente a SPY 28,17 %, giros 24,99 %, azar con igual cuota 28,89 % y efectivo 0 %. Caída máxima 27,00 %.
 Descartada. Aplazó 29 de 32 veces hasta el bloque obligatorio. El calendario fijo ganó 29,71 %. p 0,7819.
 Mi criterio ya era inalcanzable con 752 giros. Mantengo el fallo. Sigue retirar la obligación y fijar un control con más resolución.
+
+## Vuelta 7 · CX04-G
+[Permitir esperar](../investigacion/CX04-G.md) y comparar sólo los meses elegidos con la misma cantidad de cambios y días en QQQ.
+Diseño 152,99 % frente a SPY 163,64 %, azar comparable 169,35 % y efectivo 0 %.
+Juicio 25,84 % frente a SPY 28,17 %, azar comparable 29,49 % y efectivo 0 %. Caída máxima igual a SPY, 24,50 %.
+Descartada. Sólo 3 meses activos de 12 exigidos. De 2.520 calendarios, 2.510 igualan o superan el resultado.
+Esperar evitó cambios dañinos, pero elegir el día tampoco añadió valor. [Siete intentos registrados](../investigacion/CX04_resultados.json).
+Sigue CX04-H. Escribir diez ideas de tamaño de posición y registrar una frente a una cartera pasiva de igual riesgo antes de medir.

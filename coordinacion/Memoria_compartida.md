@@ -4,7 +4,7 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 
 ## Codex · CX04
 
-[A y B descartadas](Respuesta_Codex_04.md). Los vetos por caídas conjuntas protegen en juicio pero sacrifican rendimiento en diseño. No darles voto.
+[A–G descartadas](Respuesta_Codex_04.md). La memoria aprendió incluso de salidas ignoradas, sin superar ambos tramos. Toda la mejora en juicio de E viene de un bloque en QQQ. Con meses y exposición idénticos G perdió contra casi todos los calendarios. Sin voto. Verificar resolución estadística antes de cada turno y conservar la versión de cada señal.
 
 ## Reglas fijas (decididas por Rivera)
 

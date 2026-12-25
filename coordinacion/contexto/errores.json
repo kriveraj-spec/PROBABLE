@@ -1242,6 +1242,24 @@
     "veto conjunto GLD TLT"
    ],
    "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-CD",
+   "que": "Memoria de cinco episodios completos del veto de refugios o meses anteriores con los mismos signos de SPY, GLD y TLT",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica", "muestra_pequena"],
+   "porque": "C pierde en diseño y depende de cinco días en juicio. D sólo activó cuatro salidas entre ambos periodos, todas perjudiciales. En revisión una transformación automática introdujo una consulta indebida de febrero al cierre final. Regeneración anulada y error corregido con prueba de invariancia.",
+   "rasgos": ["veto de refugios", "memoria por episodios", "análogos mensuales"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-EFG",
+   "que": "Debate mensual SPY QQQ por exceso resistente sin dos máximos, veto de riesgo bajista y cinco sesiones con cuota o espera",
+   "resultado": "no_pasa",
+   "causas": ["muestra_pequena", "sin_replica"],
+   "porque": "E depende de un único bloque en juicio. F pierde frente al azar con igual exposición y su umbral era inalcanzable con 752 giros. En G 2510 de 2520 calendarios equiparables igualaron o superaron al selector. No recuperar estos resultados cambiando la ventana.",
+   "rasgos": ["cuota QQQ", "liderazgo resistente", "veto bajista"],
+   "referencia": "Respuesta_Codex_04.md"
   }
  ]
 }
