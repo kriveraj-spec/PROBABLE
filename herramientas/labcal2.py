@@ -25,7 +25,7 @@ def estudio(m) -> dict:
     senales = {p["id"]: s for p in piezas if (s := FED if p["id"] == "fed" else rt.de_pieza(p))}
     d = ce.casos(m, inicios=ce.PRUEBA)
     return {"piezas": ce.comparar(m, piezas, senales),
-            "comprobacion": {k: ce.medir(d, "una", t, 0.0) for k, t in (("hoy", co.TAU), ("corregida", ce.PREVIA_CORREGIDA))}}
+            "comprobacion": {k: ce.medir(d, "una", t, 0.0) for k, t in (("hoy", co.TAU_INICIAL), ("corregida", ce.PREVIA_CORREGIDA))}}
 
 
 def _celda(x: dict) -> str:
@@ -38,7 +38,7 @@ def informe(s: dict) -> str:
          "| señal | años viejos | " + " | ".join(CUENTAS.values()) + " |", "|---|---|---|---|---|"]
     for p in s["piezas"]:
         v = p["vieja"]
-        t.append(f"| {p['nombre']} | {f'{v["media_pb"]:+.1f} ± {v["error_pb"]:.1f} pb en {v["n"]}' if v else 'ya incluidos'} | "
+        t.append(f"| {p['nombre']} | {f'{v["media_pb"]:+.1f} ± {v["error_pb"]:.1f} pb en {v["n"]}' if v else 'ya incluidos' if p['id'] in ce.YA_ES_VIEJA else 'faltan datos de la canasta'} | "
                  + " | ".join(_celda(p[k]) for k in CUENTAS) + " |")
     t += ["", "La apuesta es la parte del libro ficticio. De una misma causa solo cuenta la que más pesa.", "",
           "## ¿Deja de exagerar?", ""]

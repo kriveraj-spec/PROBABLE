@@ -136,6 +136,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
                or {}).get("ideas", {})
     s.retos = [x for n in ("labrt1", "labrt2") for x in _leer_json(raiz / "calibraciones" / f"{n}.json", [])]
     s.certeza = _leer_json(raiz / "calibraciones" / "labcal1.json", {})
+    s.certeza["corregida"] = _leer_json(raiz / "calibraciones" / "labcal2.json", {}).get("comprobacion", {}).get("corregida")
     for x in _leer_jsonl(estado / "salidas" / "pronosticos.jsonl"):
         if x.get("activo") and x.get("h") and x.get("cierre"):
             s.rangos.setdefault(x["activo"], {})[x["h"]] = x
@@ -565,7 +566,7 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
         votan = sorted((k for k in w if w[k]["vota"]), key=lambda k: -w[k]["peso"])
         nombre = {x["id"]: x["nombre"] for x in s.piezas}
         p.append(Pensamiento("concluyo", f"De mis {len(s.piezas)} piezas, {len(votan)} se ganaron votar la dirección: "
-                             + "; ".join(f"{nombre[k]} ({w[k]['peso']:.0f} pb)" for k in votan)
+                             + "; ".join(f"{nombre[k]} ({w[k]['peso']:.1f} pb)" for k in votan)
                              + f". {co.frase_marcador(s.consejo)}", ["calibraciones/piezas"]))
     if s.cuentas:
         p.append(Pensamiento("observo", lectura_razones(s), ["salidas/cuentas/resumen.json"]))
@@ -1043,14 +1044,24 @@ def voces_proximas(s: Saber, hoy: date, dias: int = 14) -> list[dict]:
     return co.agenda(s.piezas, ses, ev, hoy, hoy + timedelta(days=dias))
 
 
+def casi(piezas: list[dict], w: dict[str, dict]) -> list[str]:
+    """Señales que pasaron su prueba y hoy no votan por falta de certeza, de la más cercana a la más lejana."""
+    x = [(w[p["id"]]["prob"], p["nombre"]) for p in piezas
+         if p["papel"] == "direccion" and p.get("paso") is True and not w[p["id"]]["vota"]]
+    return [f"{n} ({100 * q:.0f} %)" for q, n in sorted(x, reverse=True)]
+
+
 def frase_certeza(s: Saber) -> str:
     """Qué tan en serio tomar los porcentajes que digo: lo que midió LAB-CAL1, o nada si no está."""
     x = s.certeza.get("una") or {}
     if x.get("veredicto") != "exagera":
         return ""
-    return (f"Ojo con mi certeza: exagero. Repetí mi cuenta parado en años viejos con {x['casos']} casos de ideas que pasaron una sola "
+    y = s.certeza.get("corregida") or {}
+    ahora = (f" Por eso el 25 de diciembre me volví más desconfiada: con la cuenta nueva prometo {100 * y['promete']:.0f} y se cumplen "
+             f"{100 * y['cumple']:.0f}, así que todavía exagero un poco." if y else "")
+    return (f"Ojo con mi certeza: exageraba. Repetí mi cuenta parado en años viejos con {x['casos']} casos de ideas que pasaron una sola "
             f"comprobación, y donde prometía que {100 * x['promete']:.0f} de cada 100 seguirían ganando, ganaron "
-            f"{100 * x['cumple']:.0f}. Me fío más de lo que aguantó en muchos años distintos que de mi porcentaje.")
+            f"{100 * x['cumple']:.0f}. Me fío más de lo que aguantó en muchos años distintos que de mi porcentaje.{ahora}")
 
 
 def contar_consejo(s: Saber) -> list[str]:
@@ -1064,15 +1075,17 @@ def contar_consejo(s: Saber) -> list[str]:
     out = ["Junto todas mis piezas, pero cada una pesa por lo que demostró con datos que no había visto, no por ser nueva."]
     if votan:
         out.append("Para decidir si algo sube o baja les hago caso a:")
-        out += [f"- {por[x['id']]['nombre']}: peso {x['peso']:.0f} pb. {x['motivo'][:1].upper() + x['motivo'][1:]}." for x in votan]
+        out += [f"- {por[x['id']]['nombre']}: peso {x['peso']:.1f} pb. {x['motivo'][:1].upper() + x['motivo'][1:]}." for x in votan]
         out += [f] if (f := frase_certeza(s)) else []
+    if cerca := casi(s.piezas, w):
+        out.append("Pasaron su prueba, pero no llegan al 80 % de certeza; las anoto y las califico sin apostar: " + "; ".join(cerca) + ".")
     for papel, titulo in (("extremos", "Para ver hasta dónde puede llegar el día uso"),
                           ("riesgo", "Para medir el riesgo uso"), ("memoria", "Para contrastar mis razones uso")):
         n = [p["nombre"] for p in s.piezas if p["papel"] == papel]
         if n:
             out.append(f"{titulo} {', '.join(n)}.")
     callan = [f"{por[x['id']]['nombre']} ({'sin prueba terminada' if por[x['id']].get('paso') is None else por[x['id']]['lab']})"
-              for x in w.values() if not x["vota"] and por[x["id"]]["papel"] == "direccion"]
+              for x in w.values() if not x["vota"] and por[x["id"]]["papel"] == "direccion" and por[x["id"]].get("paso") is not True]
     if callan:
         out.append("Escucho sin hacerles caso todavía a: " + "; ".join(callan) + ".")
     miradas = [r for r in s.consejo if r.get("tipo") == "revision"]

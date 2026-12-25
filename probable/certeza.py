@@ -28,7 +28,7 @@ POBLACIONES = {"una": "Una idea", "mil": "Mil ideas"}
 YA_VISTAS = ("fomc", "empleo")
 
 
-def creer(media, error, tau: float = co.TAU):
+def creer(media, error, tau: float = co.TAU_INICIAL):
     """La cuenta de `consejo.pesar`: lo esperado tras encoger, su desvío y la probabilidad de que la ventaja sea real."""
     precision = 1 / tau**2 + 1 / np.asarray(error, float) ** 2
     mu, sd = np.asarray(media, float) / np.asarray(error, float) ** 2 / precision, 1 / np.sqrt(precision)
@@ -92,7 +92,7 @@ def casos(m: ex.Mercado, activos=ml.REPRESENTANTES, inicios=INICIOS) -> pd.DataF
     return pd.DataFrame(filas)
 
 
-def votan(d: pd.DataFrame, poblacion: str, tau: float = co.TAU, desde: float = co.VOTA_DESDE) -> pd.DataFrame:
+def votan(d: pd.DataFrame, poblacion: str, tau: float = co.TAU_INICIAL, desde: float = co.VOTA_DESDE) -> pd.DataFrame:
     """Las que votarían, con lo prometido: certeza, pb esperados y probabilidad de que el futuro salga positivo."""
     mu, sd, prob = creer(d.media, d.error, tau)
     d = d.assign(espero=mu, certeza=prob, promete=stats.norm.cdf(mu / np.sqrt(sd**2 + d.error_futuro**2)),
@@ -115,7 +115,7 @@ def intervalo(celdas: pd.DataFrame, col: str) -> tuple[float, float, float]:
     return m, m - h, m + h
 
 
-def medir(d: pd.DataFrame, poblacion: str, tau: float = co.TAU, desde: float = co.VOTA_DESDE) -> dict:
+def medir(d: pd.DataFrame, poblacion: str, tau: float = co.TAU_INICIAL, desde: float = co.VOTA_DESDE) -> dict:
     v = votan(d, poblacion, tau, desde)
     if v.empty:
         return {"reglas": 0, "casos": 0, "veredicto": "sin casos"}
@@ -140,10 +140,10 @@ def previa_mejor(d: pd.DataFrame) -> dict:
         return float(z.groupby([x.causa, x.inicio]).mean().mean())
     a, b = v.loc[v.inicio.isin(AJUSTE)], v.loc[v.inicio.isin(PRUEBA)]
     if a.empty or b.empty:
-        return {"tau": co.TAU, "mejora": False}
+        return {"tau": co.TAU_INICIAL, "mejora": False}
     na, nb = ({t: round(nota(x, t), 4) for t in PREVIAS} for x in (a, b))
     tau = max(na, key=na.get)
-    return {"tau": tau, "ajuste": na, "prueba": nb, "mejora": tau != co.TAU and nb[tau] > nb[co.TAU]}
+    return {"tau": tau, "ajuste": na, "prueba": nb, "mejora": tau != co.TAU_INICIAL and nb[tau] > nb[co.TAU_INICIAL]}
 
 
 def estudio(m: ex.Mercado, activos=ml.REPRESENTANTES) -> dict:
@@ -182,6 +182,11 @@ def cuenta(evidencias: list[tuple[float, float]], tau: float, dudas: int) -> dic
     return {"espero_pb": round(float(mu), 1), "certeza": round(float(prob), 3), "vota": vota, "tamano": round(float(tam), 3)}
 
 
+def _completa(m: ex.Mercado, s) -> bool:
+    from probable import retador as rt
+    return not rt.sin_datos(m, s)
+
+
 def comparar(m: ex.Mercado, piezas: list[dict], senales: dict) -> list[dict]:
     out = []
     for p in piezas:
@@ -191,11 +196,11 @@ def comparar(m: ex.Mercado, piezas: list[dict], senales: dict) -> list[dict]:
         hoy = [(ev["media_pb"], co.error_pb(ev))]
         x = {"id": p["id"], "nombre": p["nombre"], "vieja": None}
         suma = hoy
-        if p["id"] not in YA_ES_VIEJA and p["id"] in senales:
+        if p["id"] not in YA_ES_VIEJA and p["id"] in senales and _completa(m, senales[p["id"]]):
             media, error, n = evidencia_vieja(m, senales[p["id"]])
             error *= OTRA_VENTANA.get(p["id"], 1.0)
             x["vieja"] = {"media_pb": round(media, 1), "error_pb": round(error, 1), "n": n}
             suma = [*hoy, (media, error)]
-        out.append({**x, "hoy": cuenta(hoy, co.TAU, dudas), "solo_previa": cuenta(hoy, PREVIA_CORREGIDA, dudas),
+        out.append({**x, "hoy": cuenta(hoy, co.TAU_INICIAL, dudas), "solo_previa": cuenta(hoy, PREVIA_CORREGIDA, dudas),
                     "corregida": cuenta(suma, PREVIA_CORREGIDA, dudas)})
     return out

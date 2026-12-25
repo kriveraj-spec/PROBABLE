@@ -13,7 +13,9 @@ evidencia, sus dudas abiertas y, si tiene fecha conocida, su regla. Papeles:
 
 Cómo pesa (fijado el 23-dic-2026, antes de la primera decisión):
 
-1. Lo esperado se encoge con una previa escéptica N(0, 20 pb): con mucho error, casi nada queda.
+1. Lo esperado se encoge con una previa escéptica N(0, 2,5 pb): con mucho error, casi nada queda. Hasta el 25-dic-2026 era
+   de 20 pb y la certeza exageraba (LAB-CAL1); la eligieron años viejos, no el marcador (LAB-CAL2). La evidencia de
+   1994–2015 (`evidencia_vieja`) se suma como otra muestra.
 2. Lo vivido en sombra se suma como más evidencia, con su propio error.
 3. Cada duda abierta de una auditoría corta el peso a la mitad.
 4. Vota si la probabilidad de que su ventaja media sea mayor que cero es ≥ 80 % (no es su porcentaje de aciertos). Una pieza que no pasó su prueba vale 0 hasta que en vivo junte 20
@@ -37,8 +39,10 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
 NY = ZoneInfo("America/New_York")
-VERSION = 1
-TAU = 20.0  # pb: cuánto creemos, antes de ver nada, que puede dar una señal pública
+VERSION = 2
+TAU = 2.5  # pb: cuánto creemos, antes de ver nada, que puede dar una señal pública (LAB-CAL1 y LAB-CAL2)
+TAU_INICIAL = 20.0  # la del 23 al 25-dic-2026
+PRIMERA = {"tau": TAU_INICIAL, "con_vieja": False}  # la cuenta de la versión 1, para repetir los laboratorios hechos con ella
 VOTA_DESDE = 0.80
 VIVO_MIN = 20
 ALFA = 0.05
@@ -89,9 +93,9 @@ def _pct(p: float) -> str:
     return "más de 99 %" if p > 0.99 else f"{100 * p:.0f} %"
 
 
-def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1) -> dict:
+def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1, tau: float = TAU, con_vieja: bool = True) -> dict:
     """Peso de una pieza: pb esperados tras encoger, probabilidad de que la ventaja sea real, si vota y por qué."""
-    r = {"id": pieza["id"], "espero_pb": 0.0, "prob": 0.5, "peso": 0.0, "vota": False}
+    r = {"id": pieza["id"], "espero_pb": 0.0, "prob": 0.5, "peso": 0.0, "vota": False, "credito": 0.5 ** len(pieza.get("dudas") or [])}
     if pieza["papel"] != "direccion":
         return {**r, "motivo": "no vota dirección: " + ("me sirve para saber hasta dónde puede llegar el precio"
                                                          if pieza["papel"] != "memoria" else "la uso para contrastar")}
@@ -109,15 +113,17 @@ def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1) -> dict:
     partes = []
     if paso and error_pb(ev):
         partes.append((ev["media_pb"], error_pb(ev)))
+        if con_vieja and (antes := pieza.get("evidencia_vieja")):
+            partes.append((antes["media_pb"], antes["error_pb"]))
     if vive:
         partes.append((vivo["media_pb"], vivo["error_pb"]))
-    precision = 1 / TAU**2 + sum(1 / e**2 for _, e in partes)
+    precision = 1 / tau**2 + sum(1 / e**2 for _, e in partes)
     media = sum(m / e**2 for m, e in partes) / precision
     prob = _Z.cdf(media * math.sqrt(precision))
     dudas = pieza.get("dudas") or []
     peso = max(0.0, media) * 0.5 ** len(dudas)
     vota = prob >= VOTA_DESDE and peso > 0
-    motivo = f"espero {media:+.0f} pb tras encoger ({_pct(prob)} de que la ventaja sea real)"
+    motivo = f"espero {media:+.1f} pb tras encoger ({_pct(prob)} de que la ventaja sea real)"
     if dudas:
         motivo += f"; pesa {'la mitad' if len(dudas) == 1 else 'un cuarto' if len(dudas) == 2 else 'menos'} por: " + "; ".join(dudas)
     if vivo.get("n"):
@@ -126,10 +132,10 @@ def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1) -> dict:
             "vota": vota, "motivo": motivo if vota else motivo + "; no alcanza para votar"}
 
 
-def pesos(piezas: list[dict], registros: list[dict]) -> dict[str, dict]:
+def pesos(piezas: list[dict], registros: list[dict], **cuenta) -> dict[str, dict]:
     v = vivido(registros)
     intentan = sum(p["papel"] == "direccion" and p.get("paso") is not True for p in piezas)
-    return {p["id"]: pesar(p, v.get(p["id"]), intentan) for p in piezas}
+    return {p["id"]: pesar(p, v.get(p["id"]), intentan, **cuenta) for p in piezas}
 
 
 # ---------------------------------------------------------------- qué viene y qué decide
@@ -182,7 +188,7 @@ def decidir(voces: list[dict], w: dict[str, dict], ahora: datetime, ya: set[str]
         manda = mejor.get((v["grupo"], v["evento"]))
         apuesta = x["vota"] and manda == v["pieza"]
         # Proporcional a lo que queda del peso tras las dudas y a cuánto supera la moneda.
-        tam = MULTIPLO * TAMANO_MAX * (x["peso"] / x["espero_pb"]) * (2 * x["prob"] - 1) if apuesta else 0.0
+        tam = MULTIPLO * TAMANO_MAX * x["credito"] * (2 * x["prob"] - 1) if apuesta else 0.0
         motivo = x["motivo"] if apuesta or not x["vota"] else f"misma causa que «{manda}», que pesa más: no la cuento dos veces"
         out.append({"tipo": "decision", "version": VERSION, **v, "accion": "APOSTAR" if apuesta else "ESCUCHAR",
                     "tamano": round(tam, 4), "prob": x["prob"], "peso": x["peso"], "motivo": motivo,
@@ -401,7 +407,7 @@ def informe(piezas: list[dict], w: dict[str, dict], voces: list[dict], registros
          "cambia ningún libro."), "", "Cada pieza pesa por lo que demostró con datos que no había visto.", "",
          "| pieza | ¿vota? | peso (pb) | por qué |", "|---|---|---:|---|"]
     for k, x in sorted(w.items(), key=lambda kv: (-kv[1]["peso"], kv[0])):
-        L.append(f"| {por[k]['nombre']} | {'sí' if x['vota'] else 'no'} | {x['peso']:.0f} | {x['motivo']} |")
+        L.append(f"| {por[k]['nombre']} | {'sí' if x['vota'] else 'no'} | {x['peso']:.1f} | {x['motivo']} |")
     L += ["", "## Lo que viene", ""] + ([f"- {f}" for f in frases(voces, w)] or
                                         ["- Nada con fecha en las próximas dos semanas: esperar."])
     miradas = [r for r in registros if r.get("tipo") == "revision"][-5:]

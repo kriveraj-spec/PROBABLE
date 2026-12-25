@@ -31,7 +31,7 @@ def test_pesa_igual_que_el_consejo():
             x = rng.normal(-20 + 10 * i, 60, n)
             regs = [{"tipo": "calificada", "pieza": nombre, "neto_pb": v} for v in x]
             v = co.vivido(regs).get(nombre)
-            w = co.pesar(pieza[nombre], v)
+            w = co.pesar(pieza[nombre], v, **co.PRIMERA)
             med = np.array([v["media_pb"] if v else np.nan])
             err = np.array([v["error_pb"] if v and v["error_pb"] else np.nan])
             peso, tam = ex.tamanos(pieza[nombre], np.array([float(n)]), med, err)
