@@ -267,9 +267,13 @@ class Mercado:
         return self._cond[clave]
 
 
-def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Series:
+def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None, retraso: int = 1) -> pd.Series:
     """Ganancia neta de costos por ancla (índice = fecha del evento). Entrada al cierre de la sesión anterior a la de
-    entrada (desfase), salida al cierre `dias` sesiones después. Solo usa precios hasta la salida."""
+    entrada (desfase), salida al cierre `dias` sesiones después. Solo usa precios hasta la salida.
+
+    El filtro y el movimiento de 5 sesiones se miran `retraso` sesiones antes de la entrada, como en vivo: a la hora de
+    decidir, el cierre al que se entra todavía no existe. Hasta el 24-dic-2026 la historia usaba ese mismo cierre
+    (`retraso=0`, que solo queda para repetir los laboratorios viejos)."""
     c = m.cierres
     if e.activo not in c:
         return pd.Series(dtype=float)
@@ -282,8 +286,8 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Seri
     fechas = [a for a, b in zip(anclas, ok, strict=False) if b]
     ent = i + e.desfase - 1
     sal = ent + e.dias
-    val = (ent >= 5) & (sal < len(p))
-    val[val] &= m.condicion(e.activo, e.filtro)[ent[val]]
+    val = (ent >= 5 + retraso) & (sal < len(p))
+    val[val] &= m.condicion(e.activo, e.filtro)[ent[val] - retraso]
     ent, sal = ent[val], sal[val]
     fechas = [f for f, v in zip(fechas, val, strict=False) if v]
     r = p[sal] / p[ent] - 1
@@ -298,7 +302,7 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Seri
     if e.modo == "corto":
         r = -r
     elif e.modo in ("revierte5", "sigue5"):
-        previo = np.sign(p[ent] / p[ent - 5] - 1)
+        previo = np.sign(p[ent - retraso] / p[ent - retraso - 5] - 1)
         r = (previo if e.modo == "sigue5" else -previo) * r
     g = pd.Series(r - cst, index=fechas)
     return g[np.isfinite(g.to_numpy())]
@@ -545,7 +549,7 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
         if reg["id"] in hechos:  # nunca se prueba dos veces lo mismo
             continue
         e = Espec(**reg["espec"])
-        reg = dict(reg)
+        reg = {**reg, "retraso": 1}
         d = medir(m, e, DISENO, rng)
         ok, motivo = pasa_diseno(d)
         if d.get("n", 0) >= N_MIN and d["media_pb"] > 0 and d["p"] < 0.05:  # pista para seguir otra noche
@@ -603,6 +607,55 @@ def robustez(m: Mercado, estado: dict, libro: list[dict]) -> dict:
                          "a_favor": sum(1 for x in anios.values() if x["media_pb"] > 0)}
     estado["robustez"] = out
     return out
+
+
+CAE = "cae con la regla corregida"
+
+
+def usa_cierre(e: Espec) -> bool:
+    """¿La idea decide algo (filtro o lado) mirando un cierre? Solo a esas les cambia algo la corrección del 25-dic-2026."""
+    return e.filtro != "ninguno" or e.modo in ("revierte5", "sigue5")
+
+
+def corregir(m: Mercado, estado: dict, libro: list[dict], semilla: int) -> dict[str, dict]:
+    """Vuelve a medir, con el filtro mirado una sesión antes, lo que pasó el diseño con la regla vieja (LAB-AUD1). El
+    libro no se reescribe: la corrección queda en `estado['corregidas']` y `vigente` la aplica al leer. Solo puede
+    bajar de nivel: una idea que con la regla corregida quedaría mejor conserva el nivel que tenía."""
+    hechas = estado.setdefault("corregidas", {})
+    nuevas = {}
+    for r in libro:
+        if (not r.get("verificacion") or r.get("retraso") or r.get("tipo") == "amplio" or "espec" not in r
+                or r["id"] in hechas or not usa_cierre(e := Espec(**r["espec"]))):
+            continue
+        rng = np.random.default_rng([semilla, int(e.id.split("-")[1], 16)])
+        d = medir(m, e, DISENO, rng, SORTEOS_VERIFICACION)
+        v = medir(m, e, VERIFICACION, rng, SORTEOS_VERIFICACION)
+        ok, motivo = pasa_diseno(d)
+        buena = v.get("n", 0) >= 6 and v["media_pb"] > 0 and v["acierto"] > v["acierto_base"] and v["p"] < P_PROMETEDORA
+        antes = str(r.get("veredicto", ""))
+        ahora = (CAE if not ok else antes if buena or not antes.startswith(("PASA", "prometedora"))
+                 else "pasó el diseño, no la verificación")
+        nuevas[r["id"]] = {"diseno": _limpio(d), "motivo": motivo, "veredicto": ahora, "veredicto_antes": antes,
+                           "verificacion": {**r["verificacion"], **(_limpio(v) or {})}}
+    hechas.update(nuevas)
+    if nuevas:  # las pistas («casi pasó») también salieron de la regla vieja
+        quedan = []
+        for x in estado.get("pistas", []):
+            e = Espec(**x["espec"])
+            if usa_cierre(e):
+                d = medir(m, e, DISENO, np.random.default_rng([semilla, int(e.id.split("-")[1], 16)]))
+                if d.get("n", 0) < N_MIN or d["media_pb"] <= 0 or d["p"] >= 0.05:
+                    continue
+                x = {**x, "p": d["p"]}
+            quedan.append(x)
+        estado["pistas"] = sorted(quedan, key=lambda x: x["p"])
+    return nuevas
+
+
+def vigente(libro: list[dict], estado: dict) -> list[dict]:
+    """El libro tal como hoy se sostiene: lo anotado, con las correcciones encima."""
+    c = estado.get("corregidas", {})
+    return [{**r, **c[r["id"]]} if r.get("id") in c and not r.get("retraso") else r for r in libro]
 
 
 def noche(m: Mercado, estado: dict, presupuesto: int, ahora: datetime, semilla: int,

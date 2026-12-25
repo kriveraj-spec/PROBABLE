@@ -65,7 +65,7 @@ def _larga(estado: dict) -> dict:
 def _libro() -> list[dict]:
     if not LIBRO.exists():
         return []
-    return [json.loads(x) for x in LIBRO.read_text(encoding="utf-8").splitlines() if x.strip()]
+    return ex.vigente([json.loads(x) for x in LIBRO.read_text(encoding="utf-8").splitlines() if x.strip()], _estado())
 
 
 def _objetar():
@@ -218,7 +218,9 @@ def probar(carpeta: Path, ahora: datetime) -> None:
     m = mercado(carpeta)
     nuevos, estado = ex.probar(m, estado, p["tanda"], p["semilla"])
     nuevos += ex.metaanalisis(m, estado, ahora, p["semilla"])
-    libro = _libro() + nuevos
+    for i, x in ex.corregir(m, estado, _libro(), p["semilla"]).items():
+        print(f"Corrección (LAB-AUD1): {i} {x['veredicto_antes']} -> {x['veredicto']}")
+    libro = ex.vigente(_libro(), estado) + nuevos
     juzgar_largo(libro, estado, m, carpeta, p["semilla"])
     ex.robustez(m, estado, libro)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")

@@ -242,7 +242,13 @@ def revisar(libro: list[dict], estado: dict, m: ex.Mercado, parec: dict[str, flo
             continue
         e = ex.Espec(**r["espec"])
         rng = np.random.default_rng([semilla, int(e.id.split("-")[1], 16)])
-        larga["pruebas"] += 1
+        larga["pruebas"] += 1  # la que cae al corregir la regla también gasta su prueba: no abarata a las demás
+        if r.get("veredicto") == ex.CAE:
+            j = {"viejo": None, "p_conjunta": 1.0, "nivel": 0.0, "prueba": larga["pruebas"], "eco": None,
+                 "veredicto": "regla vieja", "descripcion": r["descripcion"], "sustituto": ""}
+            larga["ideas"][r["id"]] = j
+            nuevas.append({"id": r["id"], **j})
+            continue
         j = juzgar(medir_viejo(m, e, parec, rng), r["verificacion"], larga["pruebas"], larga["rechazos"],
                    None if real is None else
                    lambda e=e, rng=rng: prueba_eco(e, m, real, anuncios_subasta() if anuncios is None else anuncios, rng))

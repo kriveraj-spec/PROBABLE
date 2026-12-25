@@ -83,3 +83,21 @@ def test_corto_con_tlt_en_largo_de_otro_libro():
     assert ps.abiertas()["TLT"] == pytest.approx(-14.626) and cli.pos["TLT"] == -8
     ps.paso(cli, datetime(2027, 2, 10, 15, 35, tzinfo=NY), True, planes, 95.0)
     assert ps.abiertas() == {} and cli.pos["TLT"] == pytest.approx(6.626)
+
+
+def test_rechazos_no_cortan_la_corrida_ni_dejan_posicion_fantasma():
+    planes = [{"estrategia": "subastas_previa", "entrada": date(2027, 2, 3), "salida": date(2027, 2, 10),
+               "subasta": date(2027, 2, 10)}]
+    cli = AlpacaFalso(sin_corto={"TLT"})
+    h = ps.paso(cli, datetime(2027, 2, 3, 15, 35, tzinfo=NY), True, planes, 95.0)
+    assert "rechazada" in h[0] and ps.abiertas() == {} and ps.leer()[0]["error"]
+    ps.DIARIO.unlink()
+    cli = Falso()
+    ps.paso(cli, datetime(2027, 2, 3, 15, 35, tzinfo=NY), True, planes, 95.0)
+    original = cli.submit_order
+    cli.submit_order = lambda r: (_ for _ in ()).throw(RuntimeError("wash trade"))
+    assert "recompra rechazada" in ps.paso(cli, datetime(2027, 2, 10, 15, 35, tzinfo=NY), True, planes, 95.0)[0]
+    assert ps.abiertas() == {"TLT": -15}
+    cli.submit_order = original
+    ps.paso(cli, datetime(2027, 2, 10, 15, 50, tzinfo=NY), True, planes, 95.0)
+    assert ps.abiertas() == {} and not ps.leer()[0]["tardia"]

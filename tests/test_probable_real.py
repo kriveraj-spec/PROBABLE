@@ -40,3 +40,19 @@ def test_informe_siempre_dice_que_tener_puesto():
     t = prl.informe(date(2026, 12, 23), acc, _d([]), (600.0, 606.0), [])
     assert "Hoy: tener SPY por US$ 12,000" in t and "Rebalanceo de fin de mes → ENTRAR" in t
     assert "ESPERAR" not in t
+
+
+def test_compara_con_spy_comprado_al_mismo_precio_que_la_base():
+    base = [{"orden_id": "a", "precio": 730.97, "cantidad": 16.416, "exposicion": 1.0}]
+    t = prl.informe(date(2026, 12, 28), [], _d([]), (727.39, 740.23), base, (2, 12.5), ["SPY−TLT"])
+    assert "US$ +211.83" in t and "mismo momento que la base: US$ +152.02" in t and "US$ +59.81" in t
+    assert "Fuera del marcador (2 pares" in t and "Se cierran en la próxima corrida por haber entrado mal, y no cuentan: SPY−TLT" in t
+
+
+def test_los_pares_mal_entrados_se_ven_aparte(monkeypatch):
+    pata = {"fecha": "2026-12-23", "estrategia": "rebalanceo_fin_mes", "par": "SPY−TLT", "simbolo": "SPY", "lado": 1,
+            "cantidad": 4, "entrada_id": "x", "precio_entrada": 733.2}
+    monkeypatch.setattr(prl.paper_rebalanceo, "leer", lambda: [pata])
+    assert prl.por_cerrar() == ["SPY−TLT"] and prl.fuera_del_marcador() == (0, 0.0)
+    monkeypatch.setattr(prl.paper_rebalanceo, "leer", lambda: [{**pata, "salida_id": "y", "precio_salida": 735.2}])
+    assert prl.por_cerrar() == [] and prl.fuera_del_marcador() == (1, 8.0) and prl.operaciones().empty

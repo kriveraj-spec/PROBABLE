@@ -115,16 +115,23 @@ def revisar_ideas(est: dict, cands: list[tuple[ex.Espec, str]], sombra: dict[str
         x = (larga or {}).get(i, {})
         v = x.get("veredicto")
         rota = x.get("resistencia", RESISTENCIA_MIN) < RESISTENCIA_MIN
-        if idea["estado"] == "promovida" and (v in ("se cae", "eco") or rota):
+        if idea["estado"] == "promovida" and (v in sm.SOLTAR or rota):
             idea.update(estado="retirada", desde=cuando, motivo=(
                 f"intenté romperla y solo aguantó {x['resistencia']} de 7 ataques" if rota else
                 "en 1994–2015 la misma regla no funcionó" if v == "se cae" else
+                "mi historia miraba el cierre al que entraba; con la regla corregida ya no pasa" if v == "regla vieja" else
                 "sin los días del empleo y de la Fed deja de ganar: era un eco, no una señal propia"))
             eventos.append({"tipo": "retiro", "id": i, "registrada": cuando, "descripcion": idea["descripcion"],
                             "motivo": idea["motivo"]})
     for e, nivel in cands:
         idea = est["ideas"].get(e.id)
         s = sombra.get(e.id, {"n": 0, "aciertos": 0, "neto": []})
+        if idea and idea["estado"] == "promovida" and nivel not in PROMOVER:
+            idea.update(estado="retirada", desde=cuando, motivo=(
+                "mi historia miraba el cierre al que entraba; con la regla corregida ya no aguanta 2022–24"))
+            eventos.append({"tipo": "retiro", "id": e.id, "registrada": cuando, "descripcion": e.describir(),
+                            "motivo": idea["motivo"]})
+            continue
         if idea and idea["estado"] == "promovida" and s["n"] >= RETIRAR_N:
             ac, media = s["aciertos"] / s["n"], float(np.mean(s["neto"]))
             if ac <= RETIRAR_ACIERTO or media <= 0:

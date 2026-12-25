@@ -96,6 +96,10 @@ def equivocaciones(s: mente.Saber) -> list[str]:
     for k, p in mente.superadas(s).items():
         out.append(f"Creí en {p['nombre']} ({k}). Lo probé de nuevo, exigiendo que la fecha ya fuera pública al entrar, y no pasó.")
     ecos = [x for x in s.larga.values() if x.get("veredicto") == "eco"]
+    viejas = sum(x.get("veredicto") == "regla vieja" for x in s.larga.values())
+    if viejas:
+        out.append(f"Mi historia miraba el cierre del mismo momento en que entraba, algo que en vivo no se conoce. Al "
+                   f"corregirlo, {viejas} ideas dejaron de pasar.")
     caen = [x for x in s.larga.values() if x.get("veredicto") == "se cae"]
     if ecos:
         out.append(f"Tomé por señal nueva algo que era otra disfrazada: «{ecos[0]['descripcion']}» caía muchas veces el día "
@@ -167,7 +171,7 @@ def sobre_activo(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
     mias = [x for x in s.experimentos if (x.get("espec") or {}).get("activo") == a and x.get("diseno")]
     if mias:
         prom = [x for x in mias if str(x.get("veredicto", "")).startswith(("PASA", "prometedora"))
-                and s.larga.get(x["id"], {}).get("veredicto") not in ("se cae", "eco")]
+                and s.larga.get(x["id"], {}).get("veredicto") not in ("se cae", "eco", "regla vieja")]
         out.append(f"Le hice {len(mias)} experimentos propios; "
                    + (f"sigo uno: {prom[0]['descripcion']}." if prom else "ninguno me convenció."))
     out.append("Esto no es una recomendación de compra: solo opero con dinero ficticio.")

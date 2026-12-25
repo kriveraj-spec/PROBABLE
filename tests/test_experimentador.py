@@ -198,3 +198,46 @@ def test_aprende_de_lo_que_se_cae_al_verificar_y_agrupa_temas():
     elegidos = ex.elegir(cands, est, 1, np.random.default_rng(0))
     assert [c for c, _, _ in elegidos] == [cands[1]]
     assert "## Temas" in ex.informe([], est, [], datetime(2026, 12, 23, tzinfo=UTC))
+
+
+def test_el_filtro_y_el_sentido_se_deciden_con_el_cierre_anterior_a_la_entrada():
+    """En vivo se decide antes del cierre al que se entra: ese cierre no puede cambiar ni el filtro ni el sentido."""
+    m = _mercado()
+    ancla = ex.ganancias(m, ex.Espec("fin_mes", "AAA", 0, 1, "largo")).index[30]
+    ent = m.ses.index(ancla) - 1
+    for modo, filtro in (("largo", "tend_arriba"), ("largo", "tend_abajo"), ("sigue5", "ninguno"), ("revierte5", "ninguno")):
+        e = ex.Espec("fin_mes", "AAA", 0, 1, modo, filtro)
+        antes = ex.ganancias(m, e, anclas=[ancla])
+        for k in (0.5, 2.0):
+            m2 = _mercado()
+            m2.cierres.iloc[ent, m2.cierres.columns.get_loc("AAA")] *= k
+            m2._cond.clear()
+            g = ex.ganancias(m2, e, anclas=[ancla])
+            assert len(g) == len(antes)
+            if modo != "largo":
+                r = m2.cierres["AAA"].iloc[ent + 1] / m2.cierres["AAA"].iloc[ent] - 1
+                r0 = m.cierres["AAA"].iloc[ent + 1] / m.cierres["AAA"].iloc[ent] - 1
+                assert np.sign(antes.iloc[0] + 2e-4) * np.sign(r0) == np.sign(g.iloc[0] + 2e-4) * np.sign(r)
+
+
+def test_corrige_lo_que_paso_con_la_regla_vieja_y_solo_baja(monkeypatch):
+    m = _mercado(efecto=0.0)
+    mala = ex.Espec("fin_mes", "BBB", 0, 1, "largo", "tend_arriba")
+    sin_filtro = ex.Espec("fin_mes", "BBB", 0, 1, "largo")
+    ver = {"n": 30, "p": 0.01, "media_pb": 50.0, "acierto": 0.7, "acierto_base": 0.5, "prueba": 1, "nivel_lord": 0.001}
+    libro = [{"id": e.id, "espec": e.__dict__, "descripcion": e.describir(), "diseno": {"n": 70}, "verificacion": ver,
+              "veredicto": "prometedora (x)"} for e in (mala, sin_filtro)]
+    libro.append({**libro[0], "id": "X-nueva", "retraso": 1})
+    est: dict = {"pistas": [{"id": mala.id, "espec": mala.__dict__, "p": 0.01}]}
+    nuevas = ex.corregir(m, est, libro, 1)
+    assert set(nuevas) == {mala.id} and nuevas[mala.id]["veredicto"] == ex.CAE and est["pistas"] == []
+    v = ex.vigente(libro, est)
+    assert v[0]["verificacion"]["prueba"] == 1 and v[0]["verificacion"]["p"] != 0.01  # conserva su lugar, cambia la medida
+    assert v[1] is libro[1] and v[2] is libro[2] and libro[0]["veredicto"] == "prometedora (x)"
+    assert ex.corregir(m, est, libro, 1) == {}  # una sola vez
+    # Si con la regla corregida queda bien, conserva su nivel y no sube.
+    monkeypatch.setattr(ex, "pasa_diseno", lambda d: (True, ""))
+    monkeypatch.setattr(ex, "medir", lambda *a, **k: {**ver, "g": None})
+    monkeypatch.setattr(ex, "_limpio", lambda d: {k: x for k, x in d.items() if k != "g"})
+    libro[0]["veredicto"] = "pasó el diseño, no la verificación"
+    assert ex.corregir(m, {}, libro, 1)[mala.id]["veredicto"].startswith("pasó el diseño")

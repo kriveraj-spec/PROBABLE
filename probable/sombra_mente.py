@@ -35,7 +35,7 @@ from probable import experimentador as ex
 RAIZ = Path(__file__).resolve().parents[1]
 NY = ZoneInfo("America/New_York")
 HORIZONTE = 5  # sesiones hacia adelante en las que se anota una entrada
-SOLTAR = ("se cae", "eco")  # lo que la memoria larga (LAB-ML1) tumbó deja de anotarse
+SOLTAR = ("se cae", "eco", "regla vieja")  # lo que la memoria larga (LAB-ML1) tumbó deja de anotarse
 NIVELES = ("candidata", "prometedora", "pasó el diseño", "pista")
 # Eventos sin fecha futura publicada en una fuente que la nube lea a diario: no se anotan (sin adivinar fechas).
 SIN_FECHA_FUTURA = ("reembolso", "russell")
@@ -49,6 +49,8 @@ def candidatos(libro: list[dict], estado: dict) -> list[tuple[ex.Espec, str]]:
         if "espec" not in r or not r.get("verificacion"):
             continue
         v = str(r.get("veredicto", ""))
+        if v == ex.CAE:
+            continue
         nivel = ("candidata" if v.startswith("PASA") else "prometedora" if v.startswith("prometedora")
                  else "pasó el diseño")
         e = ex.Espec(**r["espec"])

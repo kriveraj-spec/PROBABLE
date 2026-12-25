@@ -133,3 +133,11 @@ def test_cuenta_que_aprendio_aunque_nada_pase():
     t = lm.aprendizaje([vieja, fila], {}, [_anotada()], "2027-01-04")
     assert "probé 1 ideas y ninguna pasó" in t and "Comprar QQQ; la dejé porque p alto" in t and "2027-01-07" in t
     assert lm.aprendizaje([], {}, [], "2027-01-04") == ""
+
+
+def test_retira_lo_que_solo_aguantaba_con_la_regla_vieja():
+    for cands, larga in (([(E, "pasó el diseño")], {}), ([], {E.id: {"veredicto": "regla vieja"}})):
+        est = lm.estado_vacio(AHORA)
+        lm.revisar_ideas(est, [(E, "prometedora")], {}, {}, AHORA)
+        ev = lm.revisar_ideas(est, cands, {}, {}, AHORA, larga)
+        assert [x["tipo"] for x in ev] == ["retiro"] and "regla corregida" in ev[0]["motivo"]

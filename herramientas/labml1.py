@@ -15,6 +15,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from herramientas.verificar_fomc import BASE, MESES, texto
+from probable import experimentador as ex
 from probable import memoria_larga as ml
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -64,7 +65,7 @@ def _pb(d: dict | None) -> str:
 
 def informe(a: list[dict], reciente: dict[str, dict], b: list[dict], parec: dict[str, float], fechas: dict) -> str:
     conf = [x for x in a if x["veredicto"] == "confirmada"]
-    cuenta = {k: sum(x["veredicto"] == k for x in a) for k in ("confirmada", "eco", "no alcanza", "se cae", "sin sustituto")}
+    cuenta = {k: sum(x["veredicto"] == k for x in a) for k in ("confirmada", "eco", "no alcanza", "se cae", "sin sustituto", "regla vieja")}
     t = ["# LAB-ML1 · Resultados de la memoria larga", "",
          "Pre-registro: `investigacion/LAB_ML1.md`. Generado por `herramientas/labml1.py`.", "",
          f"Fechas viejas: {len(fechas['fomc'])} reuniones de la Fed y {len(fechas['subasta_larga'])} días con subasta larga"
@@ -108,9 +109,11 @@ def main() -> None:
     parec = ml.parecido(m, real)
     libro = [r for r in he._libro() if r.get("preregistrado", "") <= HASTA]
     estado: dict = {}
+    ex.corregir(real, estado, libro, SEMILLA)  # adenda 2: el filtro se mira una sesión antes de entrar
+    libro = ex.vigente(libro, estado)
     a = ml.revisar(libro, estado, m, parec, SEMILLA, real)
     b = ml.descubrir(m, SEMILLA)
-    CONJUNTA.write_text(json.dumps({"larga": estado["larga"], "parecido": parec, "descubrir": b}, ensure_ascii=False,
+    CONJUNTA.write_text(json.dumps({"larga": estado["larga"], "corregidas": estado["corregidas"], "parecido": parec, "descubrir": b}, ensure_ascii=False,
                                    indent=1), encoding="utf-8")
     t = informe(a, {r["id"]: r["verificacion"] for r in ml.pendientes(libro)}, b, parec, fechas)
     (RAIZ / "investigacion" / "LAB_ML1_resultados.md").write_text(t, encoding="utf-8")

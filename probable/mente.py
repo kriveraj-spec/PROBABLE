@@ -137,6 +137,9 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     for x in _leer_jsonl(estado / "salidas" / "pronosticos.jsonl"):
         if x.get("activo") and x.get("h") and x.get("cierre"):
             s.rangos.setdefault(x["activo"], {})[x["h"]] = x
+    from probable import experimentador as ex
+    est = _leer_json(estado / "salidas" / "experimentador_estado.json", {})
+    s.experimentos = ex.vigente(s.experimentos, est if est.get("corregidas") else lab)
     s.buscadas = lab.get("descubrir", [])
     s.sombra = _leer_jsonl(estado / "salidas" / "sombra_mente.jsonl")
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
@@ -470,7 +473,8 @@ def contar_larga(s: Saber) -> list[str]:
     n = Counter(x.get("veredicto") for x in s.larga.values())
     out = [(f"Con mi memoria larga (1994–2015, años que no había visto) volví a juzgar {len(s.larga)} ideas mías: "
             f"{n['confirmada']} se confirman con mi criterio estricto, {n['eco']} {'era' if n['eco'] == 1 else 'eran'} un eco de otra señal, "
-            f"{n['no alcanza']} no alcanzan, {n['se cae']} se caen y {n['sin sustituto']} no tienen con qué compararse.")]
+            f"{n['no alcanza']} no alcanzan, {n['se cae']} se caen y {n['sin sustituto']} no tienen con qué compararse."
+            + (f" Las otras {n['regla vieja']} ya no pasan al corregir un error de mi historia." if n["regla vieja"] else ""))]
     for que, ids in confirmadas_por_tema(s).items():
         v = s.larga[ids[0]]["viejo"]
         out.append(f"Se confirma ({', '.join(ids)}): {que}. En {v['n']} casos viejos acertó {100 * v['acierto']:.0f} % "
@@ -704,7 +708,7 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
         if not (ver.startswith(("PASA", "prometedora"))):
             continue
         larga = s.larga.get(x["id"], {}).get("veredicto")
-        if larga in ("se cae", "eco"):  # ya la solté: no la vuelvo a proponer
+        if larga in ("se cae", "eco", "regla vieja"):  # ya la solté: no la vuelvo a proponer
             continue
         v = x["verificacion"]
         fuerte = ver.startswith("PASA") or larga == "confirmada"

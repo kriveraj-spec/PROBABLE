@@ -1,4 +1,4 @@
-"""«PROBABLE real»: base en SPY + las tres señales que pasaron, con órdenes en la cuenta PAPER. Dinero simulado.
+"""«PROBABLE real»: base en SPY + tres señales con fecha conocida, con órdenes en la cuenta PAPER. Dinero simulado.
 
 Rivera (20-dic): nada de días quietos. La base (`paper_base`) está SIEMPRE invertida en SPY (a la mitad si la
 tendencia larga se rompe). Encima, junta los libros `paper_fomc` (víspera de la Fed, LAB-44), `paper_subastas` (TLT antes de las subastas largas,
@@ -37,7 +37,8 @@ HISTORIA = {
     "fomc": ("Víspera de la Fed", "compra SPY, QQQ, IWM y DIA a las 14:00 de la víspera; vende antes del anuncio",
              "2016–24: sube 61 % de las veces, +24,5 pb de media frente a +5,6 pb de un día cualquiera (LAB-44)"),
     "subastas": ("Subastas largas del Tesoro", "vende TLT en corto 5 sesiones antes; recompra al cierre de la subasta",
-                 "2016–24: TLT −4,7 pb por día en esa ventana (≈ −24 pb por subasta), p 0,01 (LAB-50)"),
+                 ("en revisión: 2016–24 dio TLT −4,7 pb por día, p 0,01 (LAB-50), pero contando solo subastas que ya se conocían "
+                  "5 sesiones antes baja a p 0,14 y no pasa (LAB-SUB1)")),
     "rebalanceo": ("Rebalanceo de fin de mes", ("6 sesiones antes del fin de mes, contra el ganador del mes: SPY−TLT y "
                    "4 pares más (QQQ, IWM, EFA contra TLT; SPY contra IEF)"),
                    "2022–24: SPY−TLT acierta 67 % de los meses, +83 pb netos (LAB-74); los 4 pares +68 pb, 72 % (LAB-75)"),
@@ -77,6 +78,29 @@ def operaciones() -> pd.DataFrame:
          .agg(usd=("usd", "sum"), tardia=("tardia", "max"), salida=("salida", "max")))
     d["placebo"] = d.estrategia.str.endswith("placebo")
     return d.sort_values("salida").reset_index(drop=True)[cols]
+
+
+def fuera_del_marcador() -> tuple[int, float]:
+    """(pares, US$) de rebalanceo cerrados que no cuentan: entraron al revés o sin una pata. Es dinero simulado que sí se
+    movió, así que se enseña aparte; no mide la señal."""
+    ops = paper_rebalanceo.leer()
+    malos = paper_rebalanceo.excluidos(ops)
+    g = [o for o in ops if paper_rebalanceo.clave(o) in malos and o.get("precio_entrada") and o.get("precio_salida")]
+    return (len({paper_rebalanceo.clave(o) for o in g}),
+            float(sum(o["lado"] * o["cantidad"] * (o["precio_salida"] - o["precio_entrada"]) for o in g)))
+
+
+def por_cerrar() -> list[str]:
+    """Pares abiertos que se cierran en la próxima corrida por haber entrado mal."""
+    ops = paper_rebalanceo.leer()
+    malos = paper_rebalanceo.excluidos(ops)
+    return sorted({o["par"] for o in ops if paper_rebalanceo.clave(o) in malos and o.get("entrada_id") and "salida_id" not in o})
+
+
+def spy_parejo(base_ops: list[dict], ultimo: float) -> float | None:
+    """US$ de poner CAPITAL en SPY al mismo precio al que compró la base (no al cierre de la víspera)."""
+    p = next((o["precio"] for o in base_ops if o.get("orden_id") and o.get("precio")), None)
+    return CAPITAL * (ultimo / p - 1) if p else None
 
 
 def caida_maxima(usd: pd.Series) -> float:
@@ -141,14 +165,14 @@ def que_hacer(hoy: date, ahora: datetime) -> list[tuple[str, str, str, str]]:
 
 
 def informe(hoy: date, acciones: list[tuple[str, str, str, str]], d: pd.DataFrame, spy: tuple[float, float] | None,
-            base_ops: list[dict] | None = None) -> str:
+            base_ops: list[dict] | None = None, fuera: tuple[int, float] = (0, 0.0), mal: list[str] | None = None) -> str:
     base_ops = base_ops if base_ops is not None else []
     expo = next((o["exposicion"] for o in reversed(base_ops) if o.get("orden_id")), 1.0)
     activas = [x for x in acciones if x[1] != "SOLO BASE"]
     puesto = f"SPY por US$ {CAPITAL * expo:,.0f} (base al {expo:.0%})"
     resumen = (f"Hoy: tener {puesto}. Ninguna señal de evento activa." if not activas else
                f"Hoy: tener {puesto} y además " + "; ".join(f"{HISTORIA[k][0]} → {a}" for k, a, _, _ in activas) + ".")
-    lineas = ["# PROBABLE real: base en el índice + las tres señales que pasaron, en la cuenta paper", "",
+    lineas = ["# PROBABLE real: base en el índice + tres señales con fecha conocida, en la cuenta paper", "",
               (f"Generado por `herramientas/probable_real.py` para el {hoy}. **Dinero simulado** (cuenta paper de Alpaca). "
               f"Base US$ {CAPITAL:,.0f} siempre en SPY; las señales se suman encima. Activo desde el {ACTIVO_DESDE}."), "",
               "## Qué tener puesto hoy", "", f"**{resumen}**", "",
@@ -157,7 +181,9 @@ def informe(hoy: date, acciones: list[tuple[str, str, str, str]], d: pd.DataFram
               f"{puesto}; a la mitad si la media de 50 sesiones cae bajo la de 200 | el índice sube ~2 de cada 3 años; "
               "la defensa evitó parte de 2018 y 2022 (LAB-70) |")]
     lineas += [f"| {HISTORIA[k][0]} | **{a}** | {det} | {HISTORIA[k][1]} | {h} |" for k, a, det, h in acciones]
-    lineas += ["", ("Las señales aciertan cerca de 2 de cada 3 veces en la historia, no siempre. Cuando ninguna está activa "
+    if mal:
+        lineas += ["", f"Se cierran en la próxima corrida por haber entrado mal, y no cuentan: {', '.join(mal)}."]
+    lineas += ["", ("Las señales aciertan entre 6 y 7 de cada 10 veces en la historia, no siempre. Cuando ninguna está activa "
                "el dinero no queda quieto: sigue en el índice."), "", "## Marcador en dólares", ""]
     r, p = d.loc[~d.placebo], d.loc[d.placebo]
     base_usd = paper_base.resultado(base_ops, spy[1]) if spy else 0.0
@@ -165,7 +191,7 @@ def informe(hoy: date, acciones: list[tuple[str, str, str, str]], d: pd.DataFram
     if spy:
         lineas.append(f"- Base en SPY: US$ {base_usd:+,.2f}.")
     if d.empty:
-        lineas.append("- Señales: aún sin operaciones cerradas (la primera, rebalanceo, entra el 23-dic-2026).")
+        lineas.append("- Señales: aún sin operaciones cerradas que cuenten.")
     else:
         lineas += ["", "| libro | estrategia | ventana | US$ | tardía |", "|---|---|---|---:|---|"]
         lineas += [f"| {x.libro} | {x.estrategia} | {x.clave} | {x.usd:+,.2f} | {'sí' if x.tardia else 'no'} |"
@@ -176,6 +202,13 @@ def informe(hoy: date, acciones: list[tuple[str, str, str, str]], d: pd.DataFram
     if spy:
         lineas += [(f"- **Total PROBABLE real: US$ {base_usd + r.usd.sum():+,.2f}** frente a SPY comprado y mantenido con "
                    f"US$ {CAPITAL:,.0f} desde el {ACTIVO_DESDE}: US$ {spy_usd:+,.2f}.")]
+        parejo = spy_parejo(base_ops, spy[1])
+        if parejo is not None:
+            lineas.append(f"- SPY comprado en el mismo momento que la base: US$ {parejo:+,.2f}. La diferencia de "
+                          f"US$ {spy_usd - parejo:+,.2f} con la línea anterior es solo que esa parte del cierre de la víspera, un "
+                          "precio al que la base no pudo comprar. El criterio de abajo no se cambia.")
+    if fuera[0]:
+        lineas.append(f"- Fuera del marcador ({fuera[0]} pares de rebalanceo mal entrados, ya cerrados): US$ {fuera[1]:+,.2f}.")
     cumple, motivos = veredicto(d, hoy, base_usd, spy_usd)
     lineas += ["", "## ¿Cuándo proponer dinero real? (criterio fijado el 20-dic-2026)", "",
                *[f"- {m}" for m in motivos], "",
@@ -214,7 +247,7 @@ def main(argv: list[str] | None = None) -> None:
     if ahora.time() >= hora(16, 0) or hoy.weekday() >= 5 or hoy not in sesiones(hoy, hoy):  # tras el cierre: la próxima sesión
         hoy = sesiones(hoy + timedelta(days=1), hoy + timedelta(days=10))[0]
     texto = informe(hoy, que_hacer(hoy, ahora), operaciones(), None if args.sin_red else _spy(ACTIVO_DESDE),
-                    paper_base.leer())
+                    paper_base.leer(), fuera_del_marcador(), por_cerrar())
     RESUMEN.write_text(texto, encoding="utf-8")
     print(texto)
 

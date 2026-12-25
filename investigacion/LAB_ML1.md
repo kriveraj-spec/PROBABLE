@@ -66,3 +66,22 @@ Regla que se agrega, que **solo puede quitar** confirmaciones:
 - En la lista de la Fed, dos fechas seguidas (15 y 16 de septiembre de 2003) son una sola reunión: queda la última.
 
 **Vale la segunda corrida, dé lo que dé.** La parte B no cambia (0 de 17 pasan).
+
+## Adenda 2 (25-dic-2026, después de la segunda corrida y antes de la tercera)
+
+La revisión general de errores (LAB-AUD1) encontró un fallo que también toca a este estudio: la historia decidía el filtro
+y el sentido de 5 sesiones con el mismo cierre al que entra. En vivo ese cierre todavía no existe. La segunda corrida usó
+esa regla y por eso **deja de valer**.
+
+Antes de escribir esto ya vi los p corregidos de 2016–24 en LAB-AUD1, así que esa parte no es ciega. Los de 1994–2015 no.
+
+- Se repite todo con el filtro y el sentido mirados una sesión antes de entrar (`retraso=1`), en los dos tramos y en la
+  prueba de eco. Mismas 64 ideas, mismo orden, mismas semillas y mismos umbrales.
+- Una idea que con la regla corregida no pasa el diseño completo de 2016–21 queda como «regla vieja» y se suelta. Gasta su
+  prueba en LORD++ igual que las demás.
+- La corrección solo puede bajar de nivel: ninguna idea sube por ella.
+- La parte B se repite entera con la regla corregida: su búsqueda también usaba filtros.
+- LAB-RT1 decidía con el cierre anterior desde el principio y no se repite por esto. Sí cambia a quién reta: si una idea
+  deja de estar confirmada, su reto queda solo como antecedente.
+
+**Vale la tercera corrida, dé lo que dé.** Las dos anteriores quedan en la historia de Git.

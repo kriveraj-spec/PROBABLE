@@ -51,3 +51,10 @@ def test_tendencia_rota_vende_la_mitad():
     h = pb.paso(cli, datetime(2026, 12, 22, 15, 35, tzinfo=NY), True, 600.0, np.linspace(600, 400, 250))
     assert h[0].startswith("vende 10.0 SPY")
     assert pb.abiertas() == {"SPY": 10.0}
+
+
+def test_la_barra_a_medias_de_hoy_no_entra_en_las_medias():
+    import pandas as pd
+    dias = pd.to_datetime(["2026-12-22 05:00", "2026-12-23 05:00", "2026-12-24 05:00"], utc=True)  # 00:00 NY
+    b = pd.DataFrame({"close": [1.0, 2.0, 99.0]}, index=pd.MultiIndex.from_product([["SPY"], dias], names=["symbol", "timestamp"]))
+    assert list(pb.cerradas(b, datetime(2026, 12, 24, tzinfo=NY).date())) == [1.0, 2.0]
