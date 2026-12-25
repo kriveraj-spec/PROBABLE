@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · La pista de los sectores, en otros países (LAB-SR1)
+
+- **Hecho:** la rotación de sectores de LAB-R5, con la regla ya fijada, en once países fuera de EE. UU. (Países Bajos no tiene suficientes empresas por sector). Los datos empiezan en 1999, así que la primera mitad es 2000–2009.
+- **Resultado** ([detalle](../investigacion/LAB_SR1_resultados.md)): pasa por poco, +13,7 pb por mes con p 0,045. No llega a la barra dura.
+- **Ataque** ([detalle](../investigacion/LAB_SR1_robustez.md)): con costo doble, sin tecnología o sin Hong Kong deja de pasar. En EE. UU. desde 2010 da −4,0 pb por mes.
+- **Decisión de Claude:** no se adopta. El protocolo daba vigilancia con fondos de EE. UU.; no se enciende porque justo ahí no funciona. Si Rivera la quiere igual, se puede anotar sin órdenes.
+
 ## 25 de diciembre de 2026 · Claude · Segunda tanda de ideas de Quantpedia (LAB-R5)
 
 - **Pedido de Rivera:** seguir probando.

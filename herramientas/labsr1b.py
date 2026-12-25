@@ -83,8 +83,8 @@ def informe(r: dict, cob: dict[str, dict]) -> str:
          "| versión | meses | exceso | sin su mejor 10 % | p | 1995–2009 | 2010–2024 |", "|---|---:|---:|---:|---:|---:|---:|"]
     t += [f"| {k} | {v['n']} | {v['x']:+.1f} | {v['sin_mejor']:+.1f} | {v['p']:.4f} | {v['mitad1']:+.1f} | {v['mitad2']:+.1f} |" for k, v in r["filas"].items()]
     t += ["", f"- Correlación mensual con la misma regla en EE. UU.: {r['correlacion_eeuu']:.2f}.",
-          f"- Años con exceso positivo: {r['anos_positivos']} de {r['anos']}. Peor: {r['peor_ano'][0]} ({r['peor_ano'][1]:+.0f} pb). "
-          f"Mejor: {r['mejor_ano'][0]} ({r['mejor_ano'][1]:+.0f} pb).", "",
+          (f"- Años con exceso positivo: {r['anos_positivos']} de {r['anos']}. Peor: {r['peor_ano'][0]} ({r['peor_ano'][1]:+.0f} pb). "
+          f"Mejor: {r['mejor_ano'][0]} ({r['mejor_ano'][1]:+.0f} pb)."), "",
           "## Qué datos hay", "", "| país | desde | sectores con 5 empresas o más: típico | máximo |", "|---|---|---:|---:|"]
     t += [f"| {sr.PAISES.get(k, 'EE. UU.')} | {v['desde']} | {v['sectores_tipico']:.0f} | {v['sectores']} |" for k, v in cob.items()]
     return "\n".join([*t, ""])

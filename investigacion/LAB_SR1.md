@@ -39,3 +39,5 @@ Objeción: «LAB-4 ya probó fuerza relativa». Respuesta: comparaba pocos fondo
 ## Revisión después de ver el resultado (25-dic)
 
 LAB-SR1 pasa por poco (p 0,045). Antes de creerlo, `herramientas/labsr1b.py` lo ataca: costo doble, otros plazos, 2 o 4 sectores, sin tecnología, sin el país que más aporta, por años y contra EE. UU. Se escribió **después** de ver el resultado, así que solo describe: no cambia el veredicto y no se elige ninguna de esas versiones.
+
+Resultado del ataque: [no aguanta](LAB_SR1_robustez.md). También se vio que los datos por sector empiezan en julio de 1999. Por eso la primera mitad va de julio de 2000 a 2009 y no desde 1995, y Países Bajos queda fuera: no junta 6 sectores con 5 empresas y un año de historia a la vez. El informe dice «9 de 12» a favor; son 9 de 11 con datos.
