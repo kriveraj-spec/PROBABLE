@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 from probable import experimentador as ex
 from probable import libro_mente as lm
+from probable import memoria_larga as ml
 from probable import sombra_mente as sm
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -35,15 +36,29 @@ SOMBRA = RAIZ / "salidas" / "sombra_mente.jsonl"
 LIBRO_P = RAIZ / "salidas" / "libro_mente.jsonl"
 ESTADO_P = RAIZ / "salidas" / "libro_mente_estado.json"
 DIARIO = RAIZ / "coordinacion" / "Diario_PROBABLE.md"
+LAB_ML1 = RAIZ / "calibraciones" / "labml1.json"
 NY = ZoneInfo("America/New_York")
 
 
 def _estado() -> dict:
     try:
         e = json.loads(ESTADO.read_text(encoding="utf-8"))
-        return e if e.get("version") == ex.VERSION else ex.estado_vacio()
+        e = e if e.get("version") == ex.VERSION else ex.estado_vacio()
     except (OSError, ValueError):
-        return ex.estado_vacio()
+        e = ex.estado_vacio()
+    e["larga"] = _larga(e)
+    return e
+
+
+def _larga(estado: dict) -> dict:
+    """Lo que la memoria larga ya juzgó. La primera vez parte de LAB-ML1, así ninguna idea se juzga dos veces."""
+    vacia = {"pruebas": 0, "rechazos": [], "ideas": {}}
+    if estado.get("larga"):
+        return estado["larga"]
+    try:
+        return json.loads(LAB_ML1.read_text(encoding="utf-8")).get("larga", vacia)
+    except (OSError, ValueError):
+        return vacia
 
 
 def _libro() -> list[dict]:
@@ -87,10 +102,11 @@ def libro_decidir(ahora: datetime) -> list[dict]:
         ultima = None
     eventos = lm.vigilarse(est, ahora, ultima)
     eventos += lm.revisar_ideas(est, sm.candidatos(_libro(), _estado()), lm.sombra_por_id(regs),
-                                _estado().get("robustez", {}), ahora)
+                                _estado().get("robustez", {}), ahora, _larga(_estado())["ideas"])
     decididas = {r["clave"] for r in lm.leer(LIBRO_P) if r.get("tipo") in ("orden", "espera")}
     anotadas = [r for r in regs if r["tipo"] == "anotada" and r["clave"] not in decididas]
     eventos += lm.decidir(est, anotadas, ahora)
+    est["aprendi"] = lm.aprendizaje(_libro(), _larga(_estado())["ideas"], regs, ahora.astimezone(NY).date().isoformat())
     eventos.append(lm.diario(est, eventos, ahora))
     _anotar_p(eventos)
     lm.guardar(ESTADO_P, est)
@@ -164,6 +180,23 @@ def mercado(carpeta: Path) -> ex.Mercado:
     return ex.Mercado(c, {a: costo(a) for a in c.columns})
 
 
+def juzgar_largo(libro: list[dict], estado: dict, real: ex.Mercado, carpeta: Path, semilla: int,
+                 mercado_fn=ml.mercado) -> list[dict]:
+    """Lo que pasó el diseño esta noche se mide también en 1994–2015 (LAB-ML1). Si las fuentes no responden, esas
+    ideas quedan pendientes para la noche siguiente; nada de lo demás se detiene."""
+    if all(r["id"] in estado["larga"]["ideas"] for r in ml.pendientes(libro)):
+        return []
+    try:
+        viejo = mercado_fn(carpeta / "memoria_larga")
+    except Exception as err:  # noqa: BLE001 - fuente externa caída: se reintenta mañana
+        print(f"::warning::memoria larga sin datos ({type(err).__name__}: {err}); se reintenta en la próxima tanda")
+        return []
+    nuevas = ml.revisar(libro, estado, viejo, ml.parecido(viejo, real), semilla, real)
+    for x in nuevas:
+        print(f"Memoria larga: {x['id']} {x['veredicto']} (p {x['p_conjunta']:.4f}, nivel {x['nivel']:.5f})")
+    return nuevas
+
+
 def probar(carpeta: Path, ahora: datetime) -> None:
     p = json.loads(PREREG.read_text(encoding="utf-8"))
     estado = _estado()
@@ -173,6 +206,7 @@ def probar(carpeta: Path, ahora: datetime) -> None:
     nuevos, estado = ex.probar(m, estado, p["tanda"], p["semilla"])
     nuevos += ex.metaanalisis(m, estado, ahora, p["semilla"])
     libro = _libro() + nuevos
+    juzgar_largo(libro, estado, m, carpeta, p["semilla"])
     ex.robustez(m, estado, libro)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")
     with LIBRO.open("a", encoding="utf-8") as f:

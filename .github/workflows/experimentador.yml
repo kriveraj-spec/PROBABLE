@@ -109,6 +109,11 @@ jobs:
           git add -A
           git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Pre-registro de la tanda (corrida ${{ github.run_id }})"
           git push -q origin "$RAMA"
+      - name: Memoria larga 1994–2024 (Kenneth French y Tesoro; no cambia, se guarda entre noches)
+        uses: actions/cache@v4
+        with:
+          path: datos/memoria_larga
+          key: memoria-larga-1994-2024
       - name: 2 · Calificar la sombra (señales anotadas antes) y probar a ciegas
         run: |
           uv run --locked --no-sync python -m herramientas.experimentador sombra-calificar || echo "::warning::sombra-calificar falló"

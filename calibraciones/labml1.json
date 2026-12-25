@@ -5,7 +5,6 @@
    5,
    7,
    44,
-   45,
    64
   ],
   "ideas": {
@@ -20,36 +19,39 @@
     "p_conjunta": 0.23295434621713884,
     "nivel": 0.0005819102891470871,
     "prueba": 1,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Seguir lo que se movió en las 5 sesiones previas GOOGL 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años) y mantener 5 sesión(es)",
     "sustituto": "I49 Softw"
    },
    "X-657423ce2a": {
     "viejo": {
-     "n": 177,
-     "media_pb": -3.09,
-     "acierto": 0.4463,
+     "n": 176,
+     "media_pb": -1.53,
+     "acierto": 0.4489,
      "acierto_base": 0.4453,
-     "p": 0.2366
+     "p": 0.2162
     },
-    "p_conjunta": 0.37659187099766456,
+    "p_conjunta": 0.3540928060116209,
     "nivel": 0.00029095514457354353,
     "prueba": 2,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender MS 1 sesión(es) después del evento (día de anuncio de la Fed) y mantener 2 sesión(es)",
     "sustituto": "I49 Fin"
    },
    "X-e02bdf314b": {
     "viejo": {
-     "n": 115,
-     "media_pb": -49.68,
-     "acierto": 0.3565,
+     "n": 114,
+     "media_pb": -50.39,
+     "acierto": 0.3509,
      "acierto_base": 0.4213,
-     "p": 0.9491
+     "p": 0.9542
     },
-    "p_conjunta": 0.67381612390464,
+    "p_conjunta": 0.6757631759604592,
     "nivel": 0.00024781246986151784,
     "prueba": 3,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB el mismo día del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I12 Chems"
@@ -59,6 +61,7 @@
     "p_conjunta": 0.6618,
     "nivel": 0.0002060901514741833,
     "prueba": 4,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Seguir el movimiento de 5 sesiones de MSFT 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I49 Softw"
@@ -74,6 +77,24 @@
     "p_conjunta": 2.2594066400355455e-299,
     "nivel": 0.00017472174273369963,
     "prueba": 5,
+    "eco": {
+     "viejo": {
+      "n": 175,
+      "media_pb": 26.21,
+      "acierto": 0.6171,
+      "acierto_base": 0.5158,
+      "p": 0.0001
+     },
+     "reciente": {
+      "n": 20,
+      "media_pb": 42.86,
+      "acierto": 0.65,
+      "acierto_base": 0.5258,
+      "p": 0.0596
+     },
+     "p_conjunta": 7.766142285824663e-05,
+     "propia": true
+    },
     "veredicto": "confirmada",
     "descripcion": "Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "MKT"
@@ -89,6 +110,7 @@
     "p_conjunta": 0.0008775678417389779,
     "nivel": 0.0007330577976887084,
     "prueba": 6,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "MKT"
@@ -104,6 +126,24 @@
     "p_conjunta": 1.946060686496195e-05,
     "nivel": 0.0004239412500382509,
     "prueba": 7,
+    "eco": {
+     "viejo": {
+      "n": 175,
+      "media_pb": 26.45,
+      "acierto": 0.6229,
+      "acierto_base": 0.5185,
+      "p": 0.0
+     },
+     "reciente": {
+      "n": 22,
+      "media_pb": 51.78,
+      "acierto": 0.6364,
+      "acierto_base": 0.5225,
+      "p": 0.0242
+     },
+     "p_conjunta": 1.68310257191656e-299,
+     "propia": true
+    },
     "veredicto": "confirmada",
     "descripcion": "Comprar SPY contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "MKT"
@@ -119,6 +159,7 @@
     "p_conjunta": 0.002034531743536148,
     "nivel": 0.0015302636839386761,
     "prueba": 8,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar IWM contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "ME Lo 30"
@@ -128,51 +169,55 @@
     "p_conjunta": 0.9444,
     "nivel": 0.0008950241559728646,
     "prueba": 9,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Seguir el movimiento de 5 sesiones de MSFT 3 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), y mantener 2 sesión(es)",
     "sustituto": "I49 Softw"
    },
    "X-e9cf2bde9a": {
     "viejo": {
-     "n": 118,
-     "media_pb": -19.49,
-     "acierto": 0.4492,
+     "n": 117,
+     "media_pb": -20.55,
+     "acierto": 0.4444,
      "acierto_base": 0.4214,
-     "p": 0.4585
+     "p": 0.4834
     },
-    "p_conjunta": 0.06145202051456031,
+    "p_conjunta": 0.0641655608791644,
     "nivel": 0.0007678029800883326,
     "prueba": 10,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I12 Chems"
    },
    "X-3c3ae47efb": {
     "viejo": {
-     "n": 177,
-     "media_pb": -61.65,
-     "acierto": 0.3616,
+     "n": 176,
+     "media_pb": -61.72,
+     "acierto": 0.3636,
      "acierto_base": 0.4133,
-     "p": 0.9714
+     "p": 0.972
     },
-    "p_conjunta": 0.8454119887880281,
+    "p_conjunta": 0.8456262753355664,
     "nivel": 0.0006527676356731079,
     "prueba": 11,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 2 sesión(es) antes del evento (día de anuncio de la Fed), y mantener 5 sesión(es)",
     "sustituto": "I12 Chems"
    },
    "X-22544c0838": {
     "viejo": {
-     "n": 68,
-     "media_pb": -50.99,
-     "acierto": 0.3235,
+     "n": 67,
+     "media_pb": -51.02,
+     "acierto": 0.3284,
      "acierto_base": 0.4152,
-     "p": 0.9481
+     "p": 0.9469
     },
-    "p_conjunta": 0.8867458515087479,
+    "p_conjunta": 0.8863363352103796,
     "nivel": 0.0005650580036431366,
     "prueba": 12,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 5 sesión(es)",
     "sustituto": "I12 Chems"
@@ -188,6 +233,7 @@
     "p_conjunta": 0.05085705074692638,
     "nivel": 0.0004976966767017105,
     "prueba": 13,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Comprar SCCO contra SPY el mismo día del evento (informe de empleo (8:30 NY)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
     "sustituto": "I49 Mines"
@@ -203,51 +249,55 @@
     "p_conjunta": 0.0017234343306301097,
     "nivel": 0.0004446772839099781,
     "prueba": 14,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SPY contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "MKT"
    },
    "X-a64fe58af7": {
     "viejo": {
-     "n": 118,
-     "media_pb": -12.97,
-     "acierto": 0.4322,
+     "n": 117,
+     "media_pb": -12.45,
+     "acierto": 0.4359,
      "acierto_base": 0.4367,
-     "p": 0.6843
+     "p": 0.663
     },
-    "p_conjunta": 0.3418929031820831,
+    "p_conjunta": 0.33447113077309265,
     "nivel": 0.00040193597255783187,
     "prueba": 15,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "I12 Chems"
    },
    "X-42b6b31368": {
     "viejo": {
-     "n": 118,
-     "media_pb": -19.26,
-     "acierto": 0.4407,
+     "n": 117,
+     "media_pb": -19.56,
+     "acierto": 0.4359,
      "acierto_base": 0.439,
-     "p": 0.737
+     "p": 0.7451
     },
-    "p_conjunta": 0.10890571194159827,
+    "p_conjunta": 0.10985097999526257,
     "nivel": 0.0003667608005133889,
     "prueba": 16,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I12 Chems"
    },
    "X-a87f919ef8": {
     "viejo": {
-     "n": 118,
-     "media_pb": -26.13,
-     "acierto": 0.3983,
+     "n": 117,
+     "media_pb": -26.06,
+     "acierto": 0.4017,
      "acierto_base": 0.4319,
-     "p": 0.8045
+     "p": 0.801
     },
-    "p_conjunta": 0.021223370373620105,
+    "p_conjunta": 0.021144657765137447,
     "nivel": 0.00033730281780741797,
     "prueba": 17,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
     "sustituto": "I12 Chems"
@@ -263,21 +313,23 @@
     "p_conjunta": 0.033559814650931725,
     "nivel": 0.0003122664587213678,
     "prueba": 18,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar IWM contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "ME Lo 30"
    },
    "X-65589058d6": {
     "viejo": {
-     "n": 68,
-     "media_pb": -23.97,
-     "acierto": 0.3382,
+     "n": 67,
+     "media_pb": -23.66,
+     "acierto": 0.3433,
      "acierto_base": 0.4262,
-     "p": 0.9467
+     "p": 0.9407
     },
-    "p_conjunta": 0.9795075856705318,
+    "p_conjunta": 0.9783822657465663,
     "nivel": 0.00029071951306942803,
     "prueba": 19,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
     "sustituto": "I12 Chems"
@@ -293,6 +345,7 @@
     "p_conjunta": 0.16432651511322266,
     "nivel": 0.00027197490874668166,
     "prueba": 20,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar AAPL contra TLT 1 sesión(es) después del evento (último día hábil del mes), y mantener 1 sesión(es)",
     "sustituto": "I49 Hardw"
@@ -302,6 +355,7 @@
     "p_conjunta": 0.4215,
     "nivel": 0.0002555153386844518,
     "prueba": 21,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) antes del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I49 Fun"
@@ -317,6 +371,7 @@
     "p_conjunta": 0.04878673020602989,
     "nivel": 0.00024094391561388107,
     "prueba": 22,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar AAPL contra TLT 1 sesión(es) después del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "I49 Hardw"
@@ -332,21 +387,23 @@
     "p_conjunta": 0.016279010457523,
     "nivel": 0.00022795103415061734,
     "prueba": 23,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar AAPL contra TLT 1 sesión(es) después del evento (último día hábil del mes), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
     "sustituto": "I49 Hardw"
    },
    "X-198b3b9efe": {
     "viejo": {
-     "n": 177,
-     "media_pb": -12.55,
-     "acierto": 0.4407,
+     "n": 176,
+     "media_pb": -12.71,
+     "acierto": 0.4375,
      "acierto_base": 0.4341,
-     "p": 0.4174
+     "p": 0.4219
     },
-    "p_conjunta": 0.43491035725120175,
+    "p_conjunta": 0.43797134027511525,
     "nivel": 0.00021629158727421636,
     "prueba": 24,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), y mantener 2 sesión(es)",
     "sustituto": "I12 Chems"
@@ -362,21 +419,23 @@
     "p_conjunta": 0.39669315349865986,
     "nivel": 0.00020576896267819763,
     "prueba": 25,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
     "sustituto": "I12 Chems"
    },
    "X-04e93aef9a": {
     "viejo": {
-     "n": 177,
-     "media_pb": -24.44,
-     "acierto": 0.3898,
+     "n": 176,
+     "media_pb": -24.38,
+     "acierto": 0.392,
      "acierto_base": 0.4275,
-     "p": 0.646
+     "p": 0.6432
     },
-    "p_conjunta": 0.3241263567151536,
+    "p_conjunta": 0.3231425188851892,
     "nivel": 0.0001962235812075705,
     "prueba": 26,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), y mantener 3 sesión(es)",
     "sustituto": "I12 Chems"
@@ -392,6 +451,7 @@
     "p_conjunta": 0.2701559059162217,
     "nivel": 0.0001875245428367327,
     "prueba": 27,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLB 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
     "sustituto": "I12 Chems"
@@ -401,6 +461,7 @@
     "p_conjunta": 0.1582,
     "nivel": 0.00017956343995386703,
     "prueba": 28,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I49 Fun"
@@ -410,21 +471,23 @@
     "p_conjunta": 0.0903,
     "nivel": 0.00017224970894248707,
     "prueba": 29,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) antes del evento (último día hábil del mes), y mantener 5 sesión(es)",
     "sustituto": "I49 Fun"
    },
    "X-5d9c79cb1c": {
     "viejo": {
-     "n": 177,
-     "media_pb": -45.58,
-     "acierto": 0.3672,
+     "n": 176,
+     "media_pb": -45.11,
+     "acierto": 0.3693,
      "acierto_base": 0.4308,
-     "p": 0.9536
+     "p": 0.95
     },
-    "p_conjunta": 0.8491187630538021,
+    "p_conjunta": 0.8478111234499047,
     "nivel": 0.00016550709124257191,
     "prueba": 30,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLY el mismo día del evento (día de anuncio de la Fed), y mantener 3 sesión(es)",
     "sustituto": "I12 Shops"
@@ -434,6 +497,7 @@
     "p_conjunta": 0.222,
     "nivel": 0.0001592709064350992,
     "prueba": 31,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), y mantener 5 sesión(es)",
     "sustituto": "I49 Fun"
@@ -443,6 +507,7 @@
     "p_conjunta": 0.1084,
     "nivel": 0.00015348592769495522,
     "prueba": 32,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I49 Fun"
@@ -452,6 +517,7 @@
     "p_conjunta": 0.6028,
     "nivel": 0.00014810470965303472,
     "prueba": 33,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I49 Fun"
@@ -461,6 +527,7 @@
     "p_conjunta": 0.3993,
     "nivel": 0.0001430862599413617,
     "prueba": 34,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS el mismo día del evento (último día hábil del mes), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
     "sustituto": "I49 Fun"
@@ -476,6 +543,7 @@
     "p_conjunta": 0.8211050565655433,
     "nivel": 0.00013839497459506016,
     "prueba": 35,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLY el mismo día del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
     "sustituto": "I12 Shops"
@@ -491,6 +559,7 @@
     "p_conjunta": 0.18530087881257737,
     "nivel": 0.00013399977801753038,
     "prueba": 36,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar XBI contra TLT 1 sesión(es) después del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "I49 Drugs"
@@ -506,6 +575,7 @@
     "p_conjunta": 0.09568996456429615,
     "nivel": 0.0001298734229879614,
     "prueba": 37,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
     "sustituto": "I49 Meals"
@@ -521,6 +591,7 @@
     "p_conjunta": 0.005400083303875985,
     "nivel": 0.0001259919169445351,
     "prueba": 38,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar XBI contra TLT 1 sesión(es) después del evento (último día hábil del mes), y mantener 1 sesión(es)",
     "sustituto": "I49 Drugs"
@@ -536,6 +607,7 @@
     "p_conjunta": 0.015648991865171498,
     "nivel": 0.0001223340486916767,
     "prueba": 39,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
     "sustituto": "I49 Meals"
@@ -551,6 +623,7 @@
     "p_conjunta": 0.11971016293967109,
     "nivel": 0.00011888099556497913,
     "prueba": 40,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 3 sesión(es)",
     "sustituto": "I49 Meals"
@@ -566,6 +639,7 @@
     "p_conjunta": 0.08069819662809977,
     "nivel": 0.00011561599550560271,
     "prueba": 41,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
     "sustituto": "I49 Meals"
@@ -575,6 +649,7 @@
     "p_conjunta": 0.139,
     "nivel": 0.00011252407184269807,
     "prueba": 42,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 5 sesión(es)",
     "sustituto": "I49 Fun"
@@ -590,6 +665,7 @@
     "p_conjunta": 0.5182328809602829,
     "nivel": 0.00010959180113904611,
     "prueba": 43,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender XLY 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
     "sustituto": "I12 Shops"
@@ -605,6 +681,24 @@
     "p_conjunta": 0.00010411616664621323,
     "nivel": 0.00010680711642377101,
     "prueba": 44,
+    "eco": {
+     "viejo": {
+      "n": 131,
+      "media_pb": 2.99,
+      "acierto": 0.5573,
+      "acierto_base": 0.4813,
+      "p": 0.2109
+     },
+     "reciente": {
+      "n": 39,
+      "media_pb": 40.88,
+      "acierto": 0.7436,
+      "acierto_base": 0.4613,
+      "p": 0.0249
+     },
+     "p_conjunta": 0.032817419456517116,
+     "propia": true
+    },
     "veredicto": "confirmada",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "I49 Meals"
@@ -620,7 +714,25 @@
     "p_conjunta": 0.00032247592239426374,
     "nivel": 0.0012679797179574693,
     "prueba": 45,
-    "veredicto": "confirmada",
+    "eco": {
+     "viejo": {
+      "n": 122,
+      "media_pb": 2.67,
+      "acierto": 0.5164,
+      "acierto_base": 0.4997,
+      "p": 0.3575
+     },
+     "reciente": {
+      "n": 38,
+      "media_pb": 62.84,
+      "acierto": 0.6842,
+      "acierto_base": 0.4699,
+      "p": 0.0314
+     },
+     "p_conjunta": 0.0616231377588836,
+     "propia": false
+    },
+    "veredicto": "eco",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I49 Meals"
    },
@@ -633,8 +745,9 @@
      "p": 0.1439
     },
     "p_conjunta": 0.03881992467033328,
-    "nivel": 0.0018473689059562925,
+    "nivel": 0.000683548327662118,
     "prueba": 46,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I49 Meals"
@@ -642,8 +755,9 @@
    "X-8b71fb3515": {
     "viejo": null,
     "p_conjunta": 0.1174,
-    "nivel": 0.001176770132217067,
+    "nivel": 0.00059485984306998,
     "prueba": 47,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 2 sesión(es)",
     "sustituto": "I49 Fun"
@@ -651,8 +765,9 @@
    "X-09e5396f12": {
     "viejo": null,
     "p_conjunta": 0.0267,
-    "nivel": 0.0010047468839205309,
+    "nivel": 0.0005091219441974952,
     "prueba": 48,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 sesión(es) después del evento (último día hábil del mes), y mantener 3 sesión(es)",
     "sustituto": "I49 Fun"
@@ -666,8 +781,9 @@
      "p": 0.4428
     },
     "p_conjunta": 0.3757418814732999,
-    "nivel": 0.000856374672770993,
+    "nivel": 0.00044419436982262654,
     "prueba": 49,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender XLY 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
     "sustituto": "I12 Shops"
@@ -681,23 +797,25 @@
      "p": 0.2516
     },
     "p_conjunta": 0.46770990177610494,
-    "nivel": 0.0007443944128160816,
+    "nivel": 0.0003949509273486823,
     "prueba": 50,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 3 sesión(es)",
     "sustituto": "I49 Meals"
    },
    "X-5bfca5c60d": {
     "viejo": {
-     "n": 177,
-     "media_pb": -13.81,
-     "acierto": 0.4237,
+     "n": 176,
+     "media_pb": -13.46,
+     "acierto": 0.4261,
      "acierto_base": 0.4382,
-     "p": 0.451
+     "p": 0.4414
     },
-    "p_conjunta": 0.5002045358585528,
-    "nivel": 0.0006589178007571286,
+    "p_conjunta": 0.4934908630329434,
+    "nivel": 0.0003566227836738859,
     "prueba": 51,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender XLY 1 sesión(es) después del evento (día de anuncio de la Fed), y mantener 2 sesión(es)",
     "sustituto": "I12 Shops"
@@ -705,8 +823,9 @@
    "X-af3bbb540a": {
     "viejo": null,
     "p_conjunta": 0.5049,
-    "nivel": 0.0005919627236720741,
+    "nivel": 0.0003259905127426594,
     "prueba": 52,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Vender IBM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I49 Softw"
@@ -720,8 +839,9 @@
      "p": 0.9458
     },
     "p_conjunta": 0.9247870201899026,
-    "nivel": 0.0005381954497812019,
+    "nivel": 0.00030093417821523347,
     "prueba": 53,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Comprar SBUX contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I49 Meals"
@@ -735,8 +855,9 @@
      "p": 0.0043
     },
     "p_conjunta": 0.01003535226513376,
-    "nivel": 0.0004940783656080253,
+    "nivel": 0.0002800309349048368,
     "prueba": 54,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "sustituto": "I49 Meals"
@@ -750,8 +871,9 @@
      "p": 0.4349
     },
     "p_conjunta": 0.6105093883208462,
-    "nivel": 0.0004572118839399746,
+    "nivel": 0.0002622992886767801,
     "prueba": 55,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es)",
     "sustituto": "I49 Meals"
@@ -759,38 +881,41 @@
    "X-59b7718d3a": {
     "viejo": null,
     "p_conjunta": 0.4048,
-    "nivel": 0.00042592308460256517,
+    "nivel": 0.0002470434362363254,
     "prueba": 56,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Vender IBM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
     "sustituto": "I49 Softw"
    },
    "X-8b06f33f61": {
     "viejo": {
-     "n": 116,
-     "media_pb": 18.87,
-     "acierto": 0.4828,
+     "n": 115,
+     "media_pb": 17.92,
+     "acierto": 0.4783,
      "acierto_base": 0.4658,
-     "p": 0.0491
+     "p": 0.0546
     },
-    "p_conjunta": 0.033112651998045355,
-    "nivel": 0.0003990143919337276,
+    "p_conjunta": 0.03619513697744097,
+    "nivel": 0.00023375756651166773,
     "prueba": 57,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender XLE 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I12 Enrgy"
    },
    "X-52020567a1": {
     "viejo": {
-     "n": 112,
-     "media_pb": -14.91,
-     "acierto": 0.4464,
+     "n": 111,
+     "media_pb": -13.49,
+     "acierto": 0.4505,
      "acierto_base": 0.432,
-     "p": 0.4885
+     "p": 0.4611
     },
-    "p_conjunta": 0.8095673571396571,
-    "nivel": 0.0003756076728435397,
+    "p_conjunta": 0.7886940155645814,
+    "nivel": 0.0002220656251725727,
     "prueba": 58,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Vender MSFT 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "sustituto": "I49 Softw"
@@ -798,8 +923,9 @@
    "X-f67bbdfa8b": {
     "viejo": null,
     "p_conjunta": 0.7502,
-    "nivel": 0.00035504510396054976,
+    "nivel": 0.00021168238870261167,
     "prueba": 59,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Comprar GLD 1 sesión(es) después del evento (anuncio del reembolso trimestral del Tesoro), y mantener 1 sesión(es)",
     "sustituto": "—"
@@ -807,23 +933,25 @@
    "X-4063afa502": {
     "viejo": null,
     "p_conjunta": 0.8309,
-    "nivel": 0.0003368244607129861,
+    "nivel": 0.00020238765399245362,
     "prueba": 60,
+    "eco": null,
     "veredicto": "sin sustituto",
     "descripcion": "Comprar SLV 1 sesión(es) después del evento (anuncio del reembolso trimestral del Tesoro), y mantener 1 sesión(es)",
     "sustituto": "—"
    },
    "X-c897715202": {
     "viejo": {
-     "n": 177,
-     "media_pb": -19.54,
-     "acierto": 0.435,
+     "n": 176,
+     "media_pb": -18.67,
+     "acierto": 0.4375,
      "acierto_base": 0.4401,
-     "p": 0.5473
+     "p": 0.528
     },
-    "p_conjunta": 0.7946687677402786,
-    "nivel": 0.00032055580028015165,
+    "p_conjunta": 0.7816110196350446,
+    "nivel": 0.00019400870902599071,
     "prueba": 61,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender MSFT 1 sesión(es) después del evento (día de anuncio de la Fed), y mantener 2 sesión(es)",
     "sustituto": "I49 Softw"
@@ -837,8 +965,9 @@
      "p": 0.712
     },
     "p_conjunta": 0.8580602296715495,
-    "nivel": 0.0003059317830521539,
+    "nivel": 0.00018640816338576696,
     "prueba": 62,
+    "eco": null,
     "veredicto": "se cae",
     "descripcion": "Vender MSFT 1 sesión(es) después del evento (día de anuncio de la Fed), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
     "sustituto": "I49 Softw"
@@ -852,8 +981,9 @@
      "p": 0.0021
     },
     "p_conjunta": 0.007274037018805401,
-    "nivel": 0.0002927069023013997,
+    "nivel": 0.0001794753292621106,
     "prueba": 63,
+    "eco": null,
     "veredicto": "no alcanza",
     "descripcion": "Comprar SBUX contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
     "sustituto": "I49 Meals"
@@ -867,8 +997,26 @@
      "p": 0.0003
     },
     "p_conjunta": 7.27145050976429e-05,
-    "nivel": 0.0002806826653581162,
+    "nivel": 0.0001731200053213179,
     "prueba": 64,
+    "eco": {
+     "viejo": {
+      "n": 110,
+      "media_pb": 22.37,
+      "acierto": 0.5909,
+      "acierto_base": 0.4758,
+      "p": 0.0117
+     },
+     "reciente": {
+      "n": 45,
+      "media_pb": 42.39,
+      "acierto": 0.5778,
+      "acierto_base": 0.5276,
+      "p": 0.1131
+     },
+     "p_conjunta": 0.010093439532929842,
+     "propia": true
+    },
     "veredicto": "confirmada",
     "descripcion": "Comprar CVX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "sustituto": "I49 Oil"
@@ -1318,8 +1466,8 @@
    },
    "id": "X-50406109f2",
    "descripcion": "Comprar XLF el mismo día del evento (día de anuncio de la Fed), y mantener 1 sesión(es)",
-   "z_viejo": 3.74,
-   "n_viejo": 177,
+   "z_viejo": 3.77,
+   "n_viejo": 176,
    "reciente": {
     "n": 71,
     "media_pb": -10.48,

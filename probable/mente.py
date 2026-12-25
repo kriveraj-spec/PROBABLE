@@ -78,6 +78,8 @@ class Saber:
     cuentas: dict = field(default_factory=dict)  # cuentas simuladas que aprenden por razón (rama cuentas, PR 248)
     piezas: list[dict] = field(default_factory=list)  # las piezas del consejo (calibraciones/piezas)
     consejo: list[dict] = field(default_factory=list)  # lo que el consejo decidió antes y cómo salió
+    larga: dict = field(default_factory=dict)  # sus ideas juzgadas con 1994–2015 (probable/memoria_larga.py)
+    buscadas: list[dict] = field(default_factory=list)  # la mejor idea vieja de cada fecha, comprobada en 2016–24
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -126,6 +128,10 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
     s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
     s.experimentos = _leer_jsonl(estado / "salidas" / "experimentos_mente.jsonl")
+    lab = _leer_json(raiz / "calibraciones" / "labml1.json", {})
+    s.larga = (_leer_json(estado / "salidas" / "experimentador_estado.json", {}).get("larga") or lab.get("larga")
+               or {}).get("ideas", {})
+    s.buscadas = lab.get("descubrir", [])
     s.sombra = _leer_jsonl(estado / "salidas" / "sombra_mente.jsonl")
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
@@ -202,6 +208,17 @@ def pasaron(s: Saber) -> dict[str, str]:
     return out
 
 
+def superadas(s: Saber) -> dict[str, dict]:
+    """Señales que una vez pasaron y que una prueba posterior más exigente tumbó: {id viejo: pieza que lo dice}."""
+    return {viejo: p for p in s.piezas if p.get("paso") is False for viejo in p.get("reemplaza", [])}
+
+
+def vigentes(s: Saber) -> dict[str, str]:
+    """Lo que hoy sostengo: lo que pasó menos lo que después se cayó."""
+    fuera = superadas(s)
+    return {k: v for k, v in pasaron(s).items() if k not in fuera}
+
+
 def quien_soy(s: Saber) -> dict:
     errores = s.errores.get("errores", [])
     malos = [e for e in errores if e.get("resultado") in RESULTADOS_MALOS]
@@ -213,12 +230,16 @@ def quien_soy(s: Saber) -> dict:
                 "memoria y cito de dónde sale cada cosa que digo. Rivera me puede apagar cuando quiera."),
         "se_hacer": [
             "Estimar el rango probable del precio (a 2 horas, 1 día, 5 días): cubre ~89–90 % en vivo (L20, L24).",
-            *[f"Una señal de dirección con evidencia fuera de muestra: {v} ({k})." for k, v in pasaron(s).items()],
+            *[f"Una señal de dirección con evidencia fuera de muestra: {v} ({k})." for k, v in vigentes(s).items()],
+            *[f"Una señal propia que aguantó 1994–2015 y 2022–24 con mi criterio estricto: {x['descripcion']} ({i})."
+              for i, x in confirmadas(s)],
             "Medir el riesgo del mes siguiente (no su dirección, L6).",
         ],
         "no_se": [
             (f"Adivinar la dirección en general: {len(malos)} de {len(errores)} intentos registrados fallaron "
             "o no pasaron (L52–L67)."),
+            *[f"Si sirve {p['nombre']}: antes lo creía ({k}), pero al probarlo mejor no pasó ({p['lab']})."
+              for k, p in superadas(s).items()],
             "Operar con dinero real ni tocar la cuenta paper de los demás libros: no está autorizado.",
         ],
         "memoria": {"hipotesis": len(s.registro), "errores": len(errores),
@@ -248,6 +269,8 @@ def familias(s: Saber) -> dict[str, dict]:
     resultado = {e["id"]: e.get("resultado") for e in s.errores.get("errores", [])}
     for k in PASARON:
         resultado[k] = "pasa"
+    for k in superadas(s):
+        resultado[k] = "no_pasa"
     out: dict[str, dict] = {}
     for h in s.registro:
         f = (h.get("familia") or "otra").lower()
@@ -306,7 +329,7 @@ def proximos_eventos(s: Saber, hoy: date, dias: int = 14) -> list[tuple[date, st
         v = antes(d, 1)
         if v and hoy <= v <= hasta:
             out.append((v, f"víspera de la Fed (anuncio el {d.isoformat()})", "LAB-44"))
-    for d in s.subastas:
+    for d in [] if "LAB-50" in superadas(s) else s.subastas:
         v = antes(d, 5)
         if v and hoy <= v <= hasta:
             out.append((v, f"ventana de 5 sesiones antes de la subasta larga del {d.isoformat()}", "LAB-50"))
@@ -326,9 +349,9 @@ def contradicciones(s: Saber) -> list[Pensamiento]:
     en_errores = {e["id"] for e in s.errores.get("errores", [])}
     cerradas_sin_fases = [h["id"] for h in s.registro if not h.get("fases") and h["id"] in en_errores]
     if cerradas_sin_fases:
-        out.append(Pensamiento("dudo", f"El registro de hipótesis no tiene resultados de {len(cerradas_sin_fases)} "
+        out.append(Pensamiento("observo", f"El registro de hipótesis no tiene resultados de {len(cerradas_sin_fases)} "
                                f"pruebas (de {cerradas_sin_fases[0]} a {cerradas_sin_fases[-1]}) que la memoria de "
-                               "errores ya cerró. El registro está atrasado.", cerradas_sin_fases))
+                               "errores ya cerró: uso el veredicto de la memoria de errores.", cerradas_sin_fases))
     for k, v in PASARON.items():
         if k not in en_errores:
             out.append(Pensamiento("dudo", f"{k} ({v}) pasó según las lecciones, pero no figura en la memoria de "
@@ -336,7 +359,7 @@ def contradicciones(s: Saber) -> list[Pensamiento]:
     sin_nada = [h["id"] for h in s.registro if not h.get("fases") and h["id"] not in en_errores]
     if len(sin_nada) > 5:
         out.append(Pensamiento("dudo", f"{len(sin_nada)} hipótesis registradas no tienen ningún resultado escrito "
-                               f"(p. ej. {', '.join(sin_nada[:4])}). No sé si se abandonaron o siguen abiertas.",
+                               f"({', '.join(sin_nada[:12])}). No sé si se abandonaron o siguen abiertas.",
                                sin_nada[:10]))
     return out
 
@@ -394,7 +417,7 @@ def contar_experimentos(s: Saber) -> list[str]:
     if elegidos:
         out.append("Por qué elegí lo de anoche, por ejemplo: " + " | ".join(
             f"{x['descripcion']}: {x['porque']}" for x in elegidos))
-    out += contar_sombra(s)
+    out += contar_larga(s) + contar_sombra(s)
     return out
 
 
@@ -415,6 +438,33 @@ def contar_sombra(s: Saber) -> list[str]:
     prox = [p for p in mk["pendientes"] if p["nivel"] != "pista"][:2]
     if prox:
         out.append("Próximas señales: " + " | ".join(f"{p['entrada']}→{p['salida']} {p['descripcion']}" for p in prox))
+    return out
+
+
+def confirmadas(s: Saber) -> list[tuple[str, dict]]:
+    return [(i, x) for i, x in s.larga.items() if x.get("veredicto") == "confirmada"]
+
+
+def contar_larga(s: Saber) -> list[str]:
+    """Qué dijo la memoria larga (1994–2015) de sus propias ideas."""
+    if not s.larga:
+        return []
+    n = Counter(x.get("veredicto") for x in s.larga.values())
+    out = [(f"Con mi memoria larga (1994–2015, años que no había visto) volví a juzgar {len(s.larga)} ideas mías: "
+            f"{n['confirmada']} se confirman con mi criterio estricto, {n['eco']} eran un eco de otra señal, "
+            f"{n['no alcanza']} no alcanzan, {n['se cae']} se caen y {n['sin sustituto']} no tienen con qué compararse.")]
+    for i, x in confirmadas(s)[:3]:
+        v = x["viejo"]
+        out.append(f"Se confirma {i}: {x['descripcion']}. En {v['n']} casos viejos acertó {100 * v['acierto']:.0f} % "
+                   f"contra {100 * v['acierto_base']:.0f} % en días cualquiera ({v['media_pb']:+.1f} pb netos).")
+    ecos = [x for x in s.larga.values() if x.get("veredicto") == "eco"]
+    if ecos:
+        out.append(f"Me corregí: «{ecos[0]['descripcion']}» parecía señal nueva, pero sin los días del informe de empleo "
+                   "y de la Fed deja de ganar.")
+    if s.buscadas:
+        pasan = [x for x in s.buscadas if x.get("pasa")]
+        out.append(f"También busqué en esos años la mejor idea para {len(s.buscadas)} fechas con flujo conocido y la "
+                   f"comprobé en 2016–24: {'pasan ' + str(len(pasan)) if pasan else 'no pasa ninguna'}.")
     return out
 
 
@@ -499,6 +549,8 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
                              "parecen útiles (nuevos con mecanismo de fecha conocida, o que explican una señal que pasó).",
                              [f"arxiv:{h['doc']['id']}" for h in utiles[-5:]]))
     p += objetivo_acierto(s)
+    if s.larga:
+        p.append(Pensamiento("concluyo", " ".join(contar_larga(s)), ["LAB-ML1", *[i for i, _ in confirmadas(s)][:5]]))
     p += contradicciones(s)
     if s.faltan:
         p.append(Pensamiento("dudo", "No pude leer: " + ", ".join(s.faltan) + ". Lo que diga de eso es incompleto.", []))
@@ -509,7 +561,7 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
         if cambios:
             p.append(Pensamiento("cambio", "Desde mi última reflexión (" + s.previo.get("cuando", "?") + ") cambió mi "
                                  "memoria: " + ", ".join(cambios) + ".", []))
-        nuevos = sorted(set(s.previo.get("pasaron", [])) ^ set(pasaron(s)))
+        nuevos = sorted(set(s.previo.get("pasaron", [])) ^ set(vigentes(s)))
         if nuevos:
             p.append(Pensamiento("cambio", "Cambió la lista de señales que pasaron: " + ", ".join(nuevos) + ".", nuevos))
     return p
@@ -518,16 +570,33 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
 # ---------------------------------------------------------------- proponer
 # Flujos obligados con fecha conocida que podrían mover precios (literatura de flujos de fondos y calendario).
 # La mente descarta sola los que su memoria ya tiene como fallados, para no repetir pruebas.
-CANDIDATOS_FLUJO = (
-    "vencimiento trimestral de opciones y futuros",
-    "reinversión de cupones e intereses del Tesoro a mitad y fin de mes",
-    "aportes quincenales de planes de jubilación 401k",
-    "reinversión de dividendos trimestrales del SPY tras la fecha ex-dividendo",
-    "ventana de silencio de recompras de acciones antes de resultados",
-    "fin de trimestre de fondos de pensiones y rebalanceo trimestral",
-    "repatriación por cierre del año fiscal japonés en marzo",
-    "ventas por pérdidas fiscales en diciembre y rebote de enero",
-)
+# Cada uno apunta al evento con que ella misma lo prueba (probable/experimentador.py).
+CANDIDATOS_FLUJO = {
+    "vencimiento trimestral de opciones y futuros": "opex_trimestral",
+    "reinversión de cupones e intereses del Tesoro a mitad y fin de mes": "cupones",
+    "aportes quincenales de planes de jubilación 401k": "quincena",
+    "reinversión de dividendos trimestrales del SPY tras la fecha ex-dividendo": "dividendo_spy",
+    "ventana de silencio de recompras de acciones antes de resultados": "silencio",
+    "fin de trimestre de fondos de pensiones y rebalanceo trimestral": "fin_trimestre",
+    "repatriación por cierre del año fiscal japonés en marzo": "fin_japon",
+    "ventas por pérdidas fiscales en diciembre y rebote de enero": "fin_anio",
+}
+
+
+def flujos_probados(s: Saber) -> dict[str, str]:
+    """De mis candidatos de flujo, lo que ya sé por haberlos probado yo: {candidato: qué salió}."""
+    viejas = {x["evento"]: x for x in s.buscadas}
+    noches = Counter((x.get("espec") or {}).get("evento") for x in s.experimentos)
+    prom = Counter((x.get("espec") or {}).get("evento") for x in s.experimentos
+                   if str(x.get("veredicto", "")).startswith(("PASA", "prometedora")))
+    out = {}
+    for c, ev in CANDIDATOS_FLUJO.items():
+        if ev in viejas or noches[ev]:
+            v = viejas.get(ev)
+            out[c] = "; ".join(filter(None, [
+                f"lo mejor de 1994–2015 {'aguanta' if v['pasa'] else 'no aguanta'} en 2016–24" if v else "",
+                f"{noches[ev]} pruebas nocturnas, {prom[ev]} prometedoras" if noches[ev] else ""]))
+    return out
 
 
 def ya_probado(s: Saber, idea: str, cobertura: float = 0.5) -> str | None:
@@ -578,19 +647,28 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
     fam = familias(s)
     buenas = [f for f, d in fam.items() if d["pasaron"]]
     if buenas:
-        nuevos, viejos = [], []
+        nuevos, viejos, probados = [], [], flujos_probados(s)
         for c in CANDIDATOS_FLUJO:
+            if c in probados:
+                continue
             ya = ya_probado(s, c)
             (viejos.append(f"{c} ({ya})") if ya else nuevos.append(c))
-        out.append(Propuesta(
-            "Buscar más eventos con flujo obligado y fecha conocida",
-            "Las 3 señales que pasaron comparten causa: alguien tiene que comprar o vender en una fecha que se conoce "
-            "antes (Fed, Tesoro, fondos que rebalancean). Es la única familia con tasa de éxito clara "
-            f"({', '.join(buenas)}). " + (("Candidatos que mi memoria no tiene como probados: " + "; ".join(nuevos) + ".")
-                                          if nuevos else "Ya probé todos los candidatos que conozco: hace falta una idea nueva.")
-            + (f" Descarté {len(viejos)} porque ya fallaron: " + "; ".join(viejos) + "." if viejos else ""),
-            "Claude (protocolo) + Codex (auditoría adversaria)", 0.7, [i for f in buenas for i in fam[f]["ids"]],
-            "investigar"))
+        vivas = [PASARON.get(k, v) for k, v in vigentes(s).items()]
+        causa = (f"Lo que me funciona ({'; '.join(vivas[:4])}) comparte causa: alguien tiene que comprar o vender en "
+                 "una fecha que se conoce antes. ")
+        if nuevos:
+            out.append(Propuesta(
+                "Buscar más eventos con flujo obligado y fecha conocida",
+                causa + "Candidatos que mi memoria no tiene como probados: " + "; ".join(nuevos) + "."
+                + (f" Descarté {len(viejos)} porque ya fallaron: " + "; ".join(viejos) + "." if viejos else ""),
+                "yo misma, de noche", 0.7, [i for f in buenas for i in fam[f]["ids"]], "investigar"))
+        else:
+            pocos = [f"{c} ({r})" for c, r in probados.items()]
+            out.append(Propuesta(
+                "Darme un flujo obligado que no conozca",
+                causa + f"Ya probé los {len(probados) + len(viejos)} que conocía y ninguno dio una señal nueva: "
+                + "; ".join(pocos[:4]) + ". Me sirve una fecha que se publique antes y en la que alguien esté obligado a "
+                "mover mucho dinero.", "Rivera, Claude o Codex", 0.6, ["LAB-ML1"], "investigar"))
     for h in [h for h in s.hallazgos if h.get("veredicto", "").startswith("nuevo con mecanismo")][-2:]:
         d = h["doc"]
         out.append(Propuesta(f"Leer a fondo: {d['titulo'][:90]}",
@@ -603,15 +681,15 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
                              "Cada intento extra en una familia agotada consume presupuesto de hipótesis y sube el "
                              "riesgo de encontrar un falso positivo por suerte (L1).", "Claude y Codex", 0.5,
                              [i for f in malas for i in fam[f]["ids"]][:8], "podar"))
-    out.append(Propuesta("Medir mis propias propuestas",
-                         "Cada propuesta mía debería guardarse y calificarse después (¿se hizo?, ¿sirvió?). Así aprendo "
-                         "qué tipo de propuesta vale la pena, igual que califico pronósticos.", "Codex", 0.4, [], "meta"))
     for x in s.experimentos[-400:]:
         ver = str(x.get("veredicto", ""))
         if not (ver.startswith(("PASA", "prometedora"))):
             continue
+        larga = s.larga.get(x["id"], {}).get("veredicto")
+        if larga in ("se cae", "eco"):  # ya la solté: no la vuelvo a proponer
+            continue
         v = x["verificacion"]
-        fuerte = ver.startswith("PASA")
+        fuerte = ver.startswith("PASA") or larga == "confirmada"
         if x.get("tipo") == "amplio":
             out.append(Propuesta(
                 f"Vigilar en sombra el evento amplio: {x['descripcion']}",
@@ -624,7 +702,8 @@ def proponer(s: Saber, pensamientos: list[Pensamiento], ahora: datetime) -> list
             f"Vigilar en sombra: {x['descripcion']}",
             (f"Lo encontré yo sola ({x['id']}, pre-registrado {x.get('preregistrado', '?')[:10]}): en 2022–24 acierta "
              f"{100 * v['acierto']:.0f} % vs {100 * v['acierto_base']:.0f} % en días cualquiera, {v['media_pb']:+.1f} pb "
-             f"netos, p {v['p']:.4f}" + (" y supera el control de falsos hallazgos (LORD++)." if fuerte else
+             f"netos, p {v['p']:.4f}" + (" y supera el control de falsos hallazgos (LORD++)." if ver.startswith("PASA") else
+                                         "; con 1994–2015 sumado supera mi nivel estricto (memoria larga)." if fuerte else
                                          "; no supera el nivel estricto, así que solo vale vigilarlo en vivo.")),
             "Claude", 0.75 if fuerte else 0.45, [x["id"]], "experimento"))
     out += proponer_temas(s)
@@ -656,7 +735,7 @@ def proponer_temas(s: Saber) -> list[Propuesta]:
     from probable import experimentador as ex
     out = []
     for t in temas_prometedores(s).values():
-        if len(t["activos"]) < ex.REPLICAS_TEMA:
+        if len(t["activos"]) < ex.REPLICAS_TEMA or any(i in s.larga for i in t["ids"]):  # ya lo juzgó la memoria larga
             continue
         out.append(Propuesta(
             f"Probar fuera de muestra el tema: {t['ejemplo'].split(' el ', 1)[-1]} ({', '.join(t['activos'])})",
@@ -684,6 +763,7 @@ def pesos_por_tipo(calificaciones: list[dict]) -> dict[str, float]:
     return {k: (1 + a) / (2 + b) for k, (a, b) in c.items()}
 
 
+PACIENCIA = 7  # reflexiones seguidas sin respuesta antes de soltar una lectura o una idea que no puedo hacer sola
 PLAZOS = {"alerta": 1, "evento": 3, "memoria": 7, "investigar": 21, "podar": 30, "meta": 30, "experimento": 7}
 
 
@@ -722,6 +802,7 @@ def seguir(props: list[Propuesta], historial: dict, calificaciones: list[dict], 
 
     - Una propuesta nueva entra con `desde`; si ya estaba, suma `veces`.
     - Una propuesta abierta que ya no aparece queda «resuelta sola» (su causa desapareció).
+    - Una de investigar que nadie toma tras PACIENCIA reflexiones queda «soltada»: insistir igual no sirve.
     - Una calificada por alguien deja de proponerse hasta que su causa vuelva a aparecer con otro texto.
     - La prioridad se multiplica por lo que valió ese tipo de propuesta antes (0,5 + peso)."""
     pesos = pesos_por_tipo(calificaciones)
@@ -732,6 +813,10 @@ def seguir(props: list[Propuesta], historial: dict, calificaciones: list[dict], 
                                         "veces": 0, "estado": "abierta", "plazo": _plazo(cuando, p.tipo)})
         if p.id in calificadas:
             h["estado"] = "calificada"
+            continue
+        if h["estado"] == "soltada" or (p.tipo == "investigar" and h["veces"] >= PACIENCIA):
+            if h["estado"] != "soltada":
+                h.update(estado="soltada", cerrada=cuando)
             continue
         h.update(veces=h["veces"] + 1, ultima=cuando, estado="abierta")
         p.prioridad = round(p.prioridad * (0.5 + pesos.get(p.tipo, 0.5)), 3)
@@ -1160,7 +1245,7 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         q = set(fichas(pregunta))
         cerca = [h for sc, h in hallados if sc >= 50 or len(q & set(fichas(h.texto + " " + h.resultado))) >= max(1, 0.5 * len(q))]
         malos = list(dict.fromkeys(h.id for h in cerca if h.resultado in RESULTADOS_MALOS))
-        buenos = list(dict.fromkeys(h.id for h in cerca if h.resultado == "pasa" or h.id in PASARON))
+        buenos = list(dict.fromkeys(h.id for h in cerca if (h.resultado == "pasa" or h.id in PASARON) and h.id not in superadas(s)))
         fam = familias(s)
         agotadas = [f for f, d in fam.items() if d["probadas"] >= 4 and not d["pasaron"]
                     and any(i in d["ids"] for i in malos)]
@@ -1193,7 +1278,7 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
                           "no lo tomes como que ya lo probé):")
             confianza = "baja"
         malos = [h for _, h in fuertes if h.resultado in RESULTADOS_MALOS]
-        buenos = [h for _, h in fuertes if h.resultado == "pasa" or h.id in PASARON]
+        buenos = [h for _, h in fuertes if (h.resultado == "pasa" or h.id in PASARON) and h.id not in superadas(s)]
         if buenos:
             lineas.append("Eso toca algo que sí pasó: " + "; ".join(f"{h.id} ({h.texto[:120]})" for h in buenos[:2]))
         if malos:
@@ -1210,7 +1295,7 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
 # ---------------------------------------------------------------- informe
 def instantanea(s: Saber, ahora: datetime) -> dict:
     return {"cuando": ahora.astimezone(LIMA).strftime("%Y-%m-%d %H:%M Lima"), "memoria": quien_soy(s)["memoria"],
-            "pasaron": sorted(pasaron(s))}
+            "pasaron": sorted(vigentes(s))}
 
 
 def redactar(s: Saber, ahora: datetime, props: list[Propuesta] | None = None, metas: list[dict] | None = None) -> str:

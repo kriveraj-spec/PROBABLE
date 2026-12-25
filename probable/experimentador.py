@@ -30,6 +30,7 @@ import hashlib
 import itertools
 import json
 import math
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -781,6 +782,16 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
                   if v else "—")
             t.append(f"| {x['descripcion']} | {d.get('z_medio', float('nan')):+.2f} | "
                      f"{100 * d.get('activos_a_favor', 0):.0f} % | {d.get('p', 1):.3f} | {vs} | {x['veredicto']} |")
+    ideas = estado.get("larga", {}).get("ideas", {})
+    if ideas:
+        cuenta = Counter(x["veredicto"] for x in ideas.values())
+        t += ["", "## Memoria larga: lo que pasó el diseño, medido también en 1994–2015", "",
+              ("Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto "
+               "(LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: "
+               "`investigacion/LAB_ML1.md`."), "",
+              f"Juzgadas {len(ideas)}: " + ", ".join(f"{k} {v}" for k, v in cuenta.most_common()) + ".", ""]
+        t += [f"- **{x['veredicto']}** · {i} {x['descripcion']}: p conjunta {x['p_conjunta']:.5f} (nivel {x['nivel']:.5f})"
+              for i, x in sorted(ideas.items(), key=lambda kv: kv[1]["p_conjunta"]) if x["veredicto"] in ("confirmada", "eco")]
     temas = {k: v for k, v in estado.get("temas", {}).items() if len(v) >= 2}
     if temas:
         t += ["", "## Temas: la misma idea prometedora en varios activos", "",

@@ -35,6 +35,7 @@ from probable import experimentador as ex
 RAIZ = Path(__file__).resolve().parents[1]
 NY = ZoneInfo("America/New_York")
 HORIZONTE = 5  # sesiones hacia adelante en las que se anota una entrada
+SOLTAR = ("se cae", "eco")  # lo que la memoria larga (LAB-ML1) tumbó deja de anotarse
 NIVELES = ("candidata", "prometedora", "pasó el diseño", "pista")
 # Eventos sin fecha futura publicada en una fuente que la nube lea a diario: no se anotan (sin adivinar fechas).
 SIN_FECHA_FUTURA = ("reembolso", "russell")
@@ -42,6 +43,7 @@ SIN_FECHA_FUTURA = ("reembolso", "russell")
 
 def candidatos(libro: list[dict], estado: dict) -> list[tuple[ex.Espec, str]]:
     """Lo que vale la pena seguir, del más fuerte al más débil, sin repetir un mismo experimento."""
+    larga = {k: x["veredicto"] for k, x in estado.get("larga", {}).get("ideas", {}).items()}
     out: dict[str, tuple[ex.Espec, str]] = {}
     for r in libro:
         if "espec" not in r or not r.get("verificacion"):
@@ -50,10 +52,16 @@ def candidatos(libro: list[dict], estado: dict) -> list[tuple[ex.Espec, str]]:
         nivel = ("candidata" if v.startswith("PASA") else "prometedora" if v.startswith("prometedora")
                  else "pasó el diseño")
         e = ex.Espec(**r["espec"])
+        if larga.get(e.id) in SOLTAR:
+            continue
+        if larga.get(e.id) == "confirmada":
+            nivel = "candidata"
         if e.id not in out or NIVELES.index(nivel) < NIVELES.index(out[e.id][1]):
             out[e.id] = (e, nivel)
     for p in estado.get("pistas", []):
         e = ex.Espec(**p["espec"])
+        if larga.get(e.id) in SOLTAR:
+            continue
         out.setdefault(e.id, (e, "pista"))
     return sorted(out.values(), key=lambda x: NIVELES.index(x[1]))
 
