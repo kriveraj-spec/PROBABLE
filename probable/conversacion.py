@@ -22,6 +22,7 @@ NOMBRES = {
     "SPY": "el sp|s&p|sp500|s p 500", "QQQ": "nasdaq", "TLT": "bonos largos", "JPM": "jp ?morgan", "DIS": "disney",
     "SBUX": "starbucks", "CVX": "chevron", "KO": "coca ?cola", "WMT": "walmart", "AMD": "amd", "INTC": "intel",
 }
+PARECEN_PALABRAS = ("CAT", "XOM", "VNQ", "DIA")  # en minúsculas no cuentan: «dia» casi siempre es el día
 ACTIVOS = (*APODOS, "HYG", "LQD", "GLD", "SLV", "USO", "UNG", "CPER", "EEM", "EFA", "FXI", "EWZ")
 PALABRAS = {
     "rebalanceo": ("Muchos fondos deben tener siempre la misma mezcla, por ejemplo 60 % acciones y 40 % bonos. Si en el mes "
@@ -62,9 +63,23 @@ def activo_de(pregunta: str) -> str | None:
             return a
     q = _norm(pregunta)
     for a in ACTIVOS:  # en minúsculas solo los de 3 letras o más que no son palabras del español
-        if len(a) >= 3 and a not in ("CAT", "XOM", "VNQ") and re.search(rf"\b{a.lower()}\b", q):
+        if len(a) >= 3 and a not in PARECEN_PALABRAS and re.search(rf"\b{a.lower()}\b", q):
             return a
     return next((a for a, n in NOMBRES.items() if re.search(rf"\b({n})\b", q)), None)
+
+
+def activos_en(pregunta: str) -> list[str]:
+    """Todos los activos que nombra la pregunta, en el orden en que aparecen."""
+    q, donde = _norm(pregunta), {}
+    for a in ACTIVOS:
+        m = re.search(rf"\b{a}\b", pregunta) or (
+            re.search(rf"\b{a.lower()}\b", q) if len(a) >= 3 and a not in PARECEN_PALABRAS else None)
+        if m and len(a) >= 2:
+            donde[a] = m.start()
+    for a, n in NOMBRES.items():
+        if a not in donde and (m := re.search(rf"\b({n})\b", q)):
+            donde[a] = m.start()
+    return sorted(donde, key=donde.get)
 
 
 def senales(s: mente.Saber) -> list[str]:

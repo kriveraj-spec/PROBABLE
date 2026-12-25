@@ -3,6 +3,8 @@
     uv run python -m herramientas.mente pensar                         # reflexiona sola y escribe coordinacion/Mente.md
     uv run python -m herramientas.mente preguntar --de codex "¿ya probaste el RSI?"
     uv run python -m herramientas.mente preguntar --de claude "probemos Fibonacci en 5 min" --voz
+    uv run python -m herramientas.mente preguntar "prueba comprar QQQ un día antes de la Fed"   # la anota para la noche
+    uv run python -m herramientas.mente preguntar "¿y por qué?"         # sigue el hilo de la última pregunta
     uv run python -m herramientas.mente calificar P-1a2b3c4d sirvio --de claude --nota-texto "se hizo en PR 220"
     uv run python -m herramientas.mente agenda                         # sus metas abiertas
     uv run python -m herramientas.mente experimentar                   # redacta el borrador de su propuesta de investigación
@@ -28,12 +30,13 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
-from probable import mente
+from probable import habilidades, mente
 
 RAIZ = mente.RAIZ
 INFORME = RAIZ / "coordinacion" / "Mente.md"
 DIALOGO = RAIZ / "coordinacion" / "contexto" / "dialogo_mente.jsonl"
 CALIFICACIONES = RAIZ / "coordinacion" / "contexto" / "calificaciones_mente.jsonl"
+PEDIDOS = RAIZ / habilidades.PEDIDOS
 BORRADORES = RAIZ / "investigacion" / "borradores"
 DESDE_ESTADO = ("salidas/liga_direccion.json", "salidas/paper_latidos.json", "salidas/subastas_proximas.jsonl",
                 "salidas/mente_estado.json", "salidas/mente_propuestas.json")
@@ -183,12 +186,16 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Borrador escrito: {ruta.relative_to(RAIZ)}")
     elif a.que == "preguntar":
         r = mente.responder(s, a.pregunta, ahora, mente._leer_json(estado / "salidas" / "mente_propuestas.json", {}),
-                            _jsonl(CALIFICACIONES))
+                            _jsonl(CALIFICACIONES), de=a.de)
         if a.voz:
             v = voz(r, s)
             r["voz"] = v or "(sin voz local disponible o la voz citó algo fuera de la evidencia; respuesta mecánica)"
-        _anexar(DIALOGO, {"cuando": ahora.astimezone(mente.LIMA).strftime("%Y-%m-%d %H:%M"), "de": a.de,
-                          "pregunta": a.pregunta, "tipo": r["tipo"], "evidencia": r["evidencia"][:10]})
+        cuando = ahora.astimezone(mente.LIMA).strftime("%Y-%m-%d %H:%M")
+        _anexar(DIALOGO, {"cuando": cuando, "de": a.de, "pregunta": a.pregunta, "tipo": r["tipo"],
+                          "evidencia": r["evidencia"][:10], "confianza": r["confianza"],
+                          **({"entendi": r["entendi"]} if "entendi" in r else {})})
+        if "pedido" in r and r["pedido"]["id"] not in {p.get("id") for p in _jsonl(PEDIDOS)}:
+            _anexar(PEDIDOS, {"cuando": cuando, "de": a.de, **r["pedido"]})
         if a.json:
             print(json.dumps(r, ensure_ascii=False, indent=1))
         else:

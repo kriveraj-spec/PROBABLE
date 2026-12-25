@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · Carácter y habilidades de PROBABLE
+
+- **Pedido de Rivera:** seguir trabajando en la personalidad y las habilidades.
+- **Carácter:** opina y toma partido según cuántas de sus pruebas pasaron, sostiene o cede si le discuten, sigue el hilo de la conversación («¿y por qué?», «¿y Tesla?»), saluda con lo que hizo anoche y pone un tema suyo. Habla en porcentajes y no en puntos básicos. No dice que siente ni que está viva.
+- **Habilidades:** convierte una idea dicha en palabras en un experimento exacto. Si ya la probó, cuenta cómo salió; si no, la anota y entra primero en la tanda de la noche con el mismo juez. Calcula cuánto se puede perder con un monto usando su rango medido y compara el riesgo de dos activos. No dice cuál subirá.
+- **Error corregido:** al leer sin mayúsculas confundía «día» con el fondo DIA.
+- **No cambia:** órdenes, límites, pesos del consejo ni `paper.yml`. Los pedidos ocupan lugar en la tanda, no la agrandan.
+- **Pendiente:** revisión de Rivera. Los pedidos solo llegan a la noche cuando `pedidos_mente.jsonl` está en `main`.
+
 ## 25 de diciembre de 2026 · Claude · La escuela: PROBABLE sabe todo lo que hemos desarrollado
 
 - **Pedido de Rivera:** meterle todos los conocimientos «como si fuera una clase», sin que sea un examen, y que aprenda.
