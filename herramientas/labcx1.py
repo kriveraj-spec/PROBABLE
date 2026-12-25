@@ -4,7 +4,7 @@
 
 Lleva la idea de Codex (CX04-B) a décadas que ninguna vuelta miró: años setenta, 1987, 1994, 2000 y 2008. Protocolo en
 investigacion/LAB_CX1.md, subido antes de correr. Mercado y letras del Tesoro de Kenneth French; bono a la par a 10 años
-con el rendimiento DGS10 de FRED. Datos gratuitos, nada de 2025 en adelante y sin órdenes.
+con el rendimiento a 10 años del informe H.15 de la Reserva Federal (el mismo que FRED llama DGS10). Datos gratuitos, nada de 2025 en adelante y sin órdenes.
 """
 
 from __future__ import annotations
@@ -12,7 +12,9 @@ from __future__ import annotations
 import io
 import json
 import sys
+import zipfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import numpy as np
 import pandas as pd
@@ -20,7 +22,8 @@ import pandas as pd
 from probable import memoria_larga as ml
 
 RAIZ = Path(__file__).resolve().parents[1]
-DGS10 = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=1962-01-01&coed=2024-12-31"
+H15 = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
+DIEZ = "RIFLGFCY10_N.B"  # la serie diaria que FRED publica como DGS10; FRED no responde a los servidores de GitHub
 DESDE = pd.Timestamp("1962-01-01")
 JUICIO, MITAD = ("1962", "2015"), pd.Timestamp("1989-01-01")
 LADO, ESTRES = 1.18e-4, 5e-4
@@ -31,9 +34,28 @@ PLAZO = 20
 def datos(carpeta: Path) -> pd.DataFrame:
     f = ml._french(carpeta, "MKT", DESDE)
     oro = ml._french(carpeta, "I49", DESDE)["Gold"]
-    t = pd.read_csv(io.BytesIO(ml._bajar(DGS10, carpeta / "dgs10.csv")), index_col=0, na_values=".")
-    y = pd.to_numeric(t.iloc[:, 0]).set_axis(pd.to_datetime(t.index)).dropna().loc[:ml.CORTE] / 100
+    y = rendimiento(ml._bajar(H15, carpeta / "h15.zip"))
     return armar(f["Mkt-RF"] + f["RF"], f["RF"], y, oro)
+
+
+def rendimiento(paquete: bytes) -> pd.Series:
+    """Rendimiento diario a 10 años, en fracción, del paquete SDMX. −9999 marca los feriados."""
+    v = {}
+    with zipfile.ZipFile(io.BytesIO(paquete)) as z, z.open(next(n for n in z.namelist() if n.endswith("_data.xml"))) as f:
+        dentro = False
+        for evento, e in ET.iterparse(f, events=("start", "end")):
+            tipo = e.tag.rsplit("}", 1)[-1]
+            if tipo == "Series" and evento == "start":
+                dentro = e.get("SERIES_NAME") == DIEZ
+            elif tipo == "Obs" and evento == "end" and dentro:
+                v[e.get("TIME_PERIOD")] = float(e.get("OBS_VALUE"))
+            elif tipo == "Series" and evento == "end":
+                e.clear()
+    s = pd.Series(v).set_axis(pd.to_datetime(list(v))).sort_index()
+    s = s[s > -99].loc[DESDE:ml.CORTE] / 100
+    if len(s) < 15000:
+        raise ValueError(f"H.15 incompleto: {len(s)} días de {DIEZ}")
+    return s
 
 
 def armar(mkt: pd.Series, rf: pd.Series, y: pd.Series, oro: pd.Series) -> pd.DataFrame:

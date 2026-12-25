@@ -19,6 +19,8 @@ Se decide con cierres hasta la víspera de la operación, igual que en CX04. Sin
 
 Mercado de EE. UU., letras y mineras de oro de Kenneth French. Rendimiento a 10 años DGS10 de FRED, convertido en el retorno de un bono a la par. Todo gratuito. Se juzga 1962–2015. 2016–2024 se informa aparte porque la idea nació ahí. No se lee nada de 2025 en adelante.
 
+**Cambio de fuente, sin haber visto ningún resultado (25-dic):** FRED no respondió al servidor. El rendimiento se toma del informe H.15 de la Reserva Federal, que es el origen de DGS10. No cambia ninguna regla.
+
 ## Juicio
 
 Dos pruebas de una cola, corregidas juntas por Holm al 5 %. p es la parte de los giros circulares del calendario de salidas que iguala o supera al real: mismas salidas, mismos días fuera, mismos costos.
