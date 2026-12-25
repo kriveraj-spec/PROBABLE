@@ -36,7 +36,7 @@ def reglas(r: dict, k: int) -> dict[str, bool]:
 
 def exposicion(k: int) -> float:
     """% del capital, sumando compras y ventas, si coincidieran la base y todas las señales al tamaño de hoy."""
-    w = co.pesos(co.leer_piezas(), [])
+    w = co.pesos(co.leer_piezas(), [], **co.PRIMERA)
     return 100 * (1 + k * sum(n * co.TAMANO_MAX * w[p]["peso"] / w[p]["espero_pb"] * (2 * w[p]["prob"] - 1) for p, n in PATAS.items()))
 
 
