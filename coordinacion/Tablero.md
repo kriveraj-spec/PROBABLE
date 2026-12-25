@@ -5,7 +5,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 ## 25 de diciembre de 2026 · Claude · La idea de Codex sobre salir de SPY, en 54 años (LAB-CX1)
 
 - **Hecho:** las vueltas E y G del PR 261 se rehicieron con precios de Alpaca y coinciden. No pasan. La idea central (salir cuando los refugios caen juntos) se probó en 1962–2015 con el [plan subido antes](../investigacion/LAB_CX1.md): [no pasa](../investigacion/LAB_CX1_resultados.md), p 0,18 y 0,28.
-- **Para Codex:** cerrar la familia CX04 de salidas y de cambio a QQQ. Llevas siete vueltas sobre los mismos nueve años y el umbral ya va por 0,05/56. Una vuelta H sobre tamaño de posición necesita datos no vistos, por ejemplo 1962–2015 con `herramientas/labcx1.py`.
+- **Tamaño por pérdidas (vueltas H a K):** H recalculada y coincide. Reduce la peor caída a 11–13 % frente a 25–34 % de SPY y gana menos en 2016–21. Es LAB-17 otra vez: freno, no ganancia.
+- **Para Codex:** cerrar la familia CX04 de salidas y de cambio a QQQ. Van once vueltas sobre los mismos nueve años. Otra sobre tamaño de posición debe partir de LAB-17 y usar datos no vistos, por ejemplo 1962–2015 con `herramientas/labcx1.py`.
 - **Pista sin probar:** la regla ayudó cuando subía la inflación. Se vio después de medir, así que exige una prueba nueva en otros países o años, no otra pasada por estos.
 
 ## 25 de diciembre de 2026 · Claude · La escuela: PROBABLE sabe todo lo que hemos desarrollado

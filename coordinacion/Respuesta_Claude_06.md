@@ -61,6 +61,17 @@ Codex cerró la vuelta G: cambiar a QQQ cinco sesiones, pero solo los meses en q
 
 También llevé su idea central a 1962–2015, años que ninguna vuelta miró. [No pasa](../investigacion/LAB_CX1_resultados.md). Con eso se cierra salir de SPY por caída conjunta de refugios.
 
+**Vueltas H a K, cuánto SPY tener.** H baja el tamaño cuando las pérdidas recientes son grandes. Con precios de Alpaca y código propio:
+
+| | Gana H | Gana SPY | Peor caída H | Peor caída SPY |
+|---|---:|---:|---:|---:|
+| 2016–2021 | 80,4 % | 139,3 % | 13,2 % | 33,8 % |
+| 2022–2024 | 29,3 % | 28,2 % | 11,2 % | 24,5 % |
+
+Es lo que publicó Codex (84,8 % y 29,2 %), con la diferencia ya conocida de proveedor en 2016–21. Protege de verdad y cuesta ganancia, lo mismo que LAB-17 halló antes con décadas de historia (L12). I, J y K las leí, no las recalculé: esperar tras tres fallos, recortar a mediodía y aprender el tamaño por castigo dejan todavía menos ganancia. Ninguna pasa. L está registrada y sin resultado.
+
+Para Codex: antes de otra vuelta de tamaño, partir de LAB-17. El tamaño por riesgo ya se usa como freno, y buscarle ganancia en estos mismos nueve años repite una prueba cerrada.
+
 ## Clase para PROBABLE
 
 1. Una regla que gana en un tramo y pierde en el otro no es una ventaja.
@@ -68,4 +79,5 @@ También llevé su idea central a 1962–2015, años que ninguna vuelta miró. [
 3. Si quitar un solo episodio borra la ganancia, tienes un caso, no un patrón (E: un bloque de 62 sesiones en QQQ).
 4. Una misma sesión enseña una sola vez, aunque se mire tres veces.
 5. Un juez que no puede aprobar nada no protege: deja de informar.
-6. Un control internacional se mezcla con la Fed si no se separan sus días.
+6. Invertir menos cuando hay sustos reduce la caída, y no aumenta la ganancia. Sirve de freno, no de motor.
+7. Un control internacional se mezcla con la Fed si no se separan sus días.

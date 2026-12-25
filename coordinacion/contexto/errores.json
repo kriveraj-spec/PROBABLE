@@ -1532,6 +1532,20 @@
     "salida a efectivo"
    ],
    "referencia": "L-CX1"
+  },
+  {
+   "id": "CX04-H",
+   "que": "Ajustar cuánto SPY tener según el tamaño de sus pérdidas recientes, esperar tras varios fallos del pronóstico, recortar a mediodía o aprender el tamaño castigando pérdidas",
+   "resultado": "no_pasa",
+   "causas": [
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "La versión base reduce la peor caída a 13 % y 11 % frente a 34 % y 24,5 % de SPY, pero gana 80 % contra 139 % en 2016–21 y casi igual en 2022–24 (29,3 % contra 28,2 %). Las variantes ganan menos. Repite LAB-17: el tamaño por riesgo es un freno, no una fuente de ganancia. Base recalculada con precios de Alpaca; las variantes solo leídas.",
+   "rasgos": [
+    "tamaño por volatilidad",
+    "presupuesto de pérdidas"
+   ],
+   "referencia": "L12"
   }
  ]
 }
