@@ -1537,6 +1537,33 @@
    "referencia": "L-R3"
   },
   {
+   "id": "LAB-MM1",
+   "que": "cinco señales de horas a una semana en mercados distintos: 12 fondos de países de noche contra el movimiento de SPY, corto VIXY cubierto con SPY, tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario de la EIA y 24 parejas de activos parecidos",
+   "resultado": "no_pasa",
+   "causas": [
+    "costos",
+    "ruido"
+   ],
+   "porque": "Ninguna pasa en 2022–24 (menor p 0,21). Países −3,9 pb netos: antes de costos ganan unos 5 y cuestan 9. Volatilidad +6, inventario +6 y parejas +7 en 2022–24, pero las tres pierden en 2016–21 (−15, −12 y −11). Cripto es la única positiva en los dos tramos (+66 y +33 pb por semana sobre la subida media), con error típico de 63 y 42: no demostrada, acierta 33 % de las semanas y sin su mejor 10 % pierde.",
+   "rasgos": [
+    "fondos de países",
+    "EWJ",
+    "FXI",
+    "VIXY",
+    "prima de volatilidad",
+    "cripto",
+    "bitcoin",
+    "tendencia semanal",
+    "inventario de petróleo",
+    "EIA",
+    "USO",
+    "UNG",
+    "parejas",
+    "valor relativo"
+   ],
+   "referencia": "L-MM1"
+  },
+  {
    "id": "LAB-RB1",
    "que": "rebalanceo por umbral: ir contra las acciones cuando una cartera 60/40 se desvía de su peso, cualquier día, con costos (1997–2024)",
    "resultado": "no_pasa",
