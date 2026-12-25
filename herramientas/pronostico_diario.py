@@ -117,7 +117,8 @@ def actualizar(diario: list[dict], cierres: pd.DataFrame, vix: pd.Series, cal: d
         if "resultado" not in p and f in sesiones and sesiones.index(f) + p["h"] < len(sesiones):
             final = cierres[p["activo"]].iloc[sesiones.index(f) + p["h"]]
             if pd.notna(final):
-                p["resultado"] = pn.calificar(p, float(final))
+                inicial = cierres.at[f, p["activo"]]
+                p["resultado"] = pn.calificar(p, float(final), float(inicial) if pd.notna(inicial) else None)
                 if "decision" in p:
                     bitacora.calificar(p)
     comunes = [d for d in sesiones if d in vix.index]

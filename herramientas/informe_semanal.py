@@ -30,7 +30,7 @@ def main() -> None:
     import pandas_market_calendars as mcal
     cal = mcal.get_calendar("NYSE").schedule(start_date="2026-12-01", end_date=ahora.date())
     sesiones = [str(d.date()) for d, t in zip(cal.index, cal.market_close, strict=True) if t <= ahora]
-    texto = semana.redactar(ahora, sesiones, latidos, paper_intradia.ESPERADAS, paper_intradia.leer(),
+    texto = semana.redactar(ahora, sesiones, latidos, paper_intradia.esperadas, paper_intradia.leer(),
                             paper_intradia.tardia, _jsonl(intradia_vivo.DIARIO), pdx.leer_diario(),
                             cp.leer_libros(), liga)
     SALIDA.write_text(texto, encoding="utf-8")
