@@ -17,6 +17,8 @@ from dotenv import load_dotenv
 from herramientas import cuentas as h
 from herramientas.red import reintentar
 from probable import practica as pr
+from probable import practica_archivos as archivos
+from probable import practica_control as control
 
 INICIO, FIN = date(2016, 1, 4), date(2024, 12, 31)
 JUICIO = "2022-01-01"
@@ -226,43 +228,57 @@ def _leer(ruta: Path) -> list[dict]:
     return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()] if ruta.exists() else []
 
 
-def calificar(filas: list[dict], d: pr.Datos, terminadas: set[str]) -> list[tuple[int, list[dict]]]:
+def cierres_exactos(d, calendario):
+    """El último precio disponible puede pertenecer a una vela anterior al cierre."""
+    duracion = (calendario.market_close - calendario.market_open) / pd.Timedelta(minutes=30)
+    if (list(calendario.index.date.astype(str)) != list(d.fechas) or
+            not duracion.between(1, pr.VELAS).all() or (duracion % 1 != 0).any()):
+        raise ValueError("Calendario incompatible con las velas")
+    ultimo = d.ci[np.arange(len(d.fechas)), duracion.to_numpy(int) - 1]
+    return np.where(np.isfinite(ultimo) & (ultimo > 0), ultimo, np.nan)
+
+
+def calificar(filas: list[dict], d: pr.Datos, terminadas: set[str], cierres=None) -> list[tuple[int, list[dict]]]:
     """Completa los resultados ya vencidos. Devuelve las tandas (plazo, filas de un mismo día) que acaban de vencer, para aprender de ellas."""
     dia, col = {f: i for i, f in enumerate(d.fechas)}, {a: i for i, a in enumerate(d.activos)}
-    cierre = pr._ultimo(d.ci)
+    cierre = pr._ultimo(d.ci) if cierres is None else cierres
     vela = {v: k for k, v in pr.MOMENTOS.items()}
     nuevas: dict[tuple[int, str], list[dict]] = {}
     tandas: dict[tuple[str, str], list[dict]] = {}
     for r in filas:
         tandas.setdefault((r["fecha"], r["hora"]), []).append(r)
+    # Una tanda histórica parcialmente aprendida conserva su peso anterior.
+    # Completar sus etiquetas sin aplicar otro voto ni otro paso de olvido.
+    previas = {(pr.PLAZOS.index(p), r["fecha"]) for r in filas for p in r["real"]}
     for (fecha, hora), rs in tandas.items():
         s, b = dia.get(fecha), vela[hora]
         if s is None:
             continue
         for i, (plazo, n) in enumerate(pr.DIAS.items()):
-            if plazo in rs[0]["real"]:
+            if any(plazo in r["real"] for r in rs):
+                if not all(plazo in r["real"] for r in rs):
+                    raise ValueError(f"Tanda parcialmente calificada: {fecha} {hora} {plazo}")
+                continue
+            # Igual que pr.practicar: no aprender a media sesión. Agrupar todos
+            # los turnos de emisión aunque el proceso se ejecute a horas distintas.
+            if s + n >= len(d.fechas) or d.fechas[s + n] not in terminadas:
                 continue
             if plazo == "cierre":
-                if fecha not in terminadas:
-                    continue
                 sale = cierre[s]
             elif plazo == "1 hora":
-                sale = d.ap[s, b + 3] if b + 3 < pr.VELAS else np.full(len(col), np.nan)
-                if not np.isfinite(sale).any() and fecha not in terminadas:
-                    continue
+                sale = d.ap[s, b + 3]
             else:
-                if s + n >= len(d.fechas):
-                    continue
                 sale = d.ap[s + n, b + 1]
-                if not np.isfinite(sale).any() and d.fechas[s + n] not in terminadas:
-                    continue
+            sale = np.where(np.isfinite(sale) & (sale > 0), sale, np.nan)
             # Si hubo un split o un dividendo, Alpaca reajusta la historia: el cierre de la víspera, guardado al predecir, dice cuánto.
             ajuste = [cierre[s - 1, col[r["activo"]]] / r["ayer"] if s and r["activo"] in col else np.nan for r in rs]
             ret = np.array([sale[col[r["activo"]]] / (r["precio"] * k) - 1 if r["activo"] in col else np.nan for r, k in zip(rs, ajuste, strict=True)])
             rel = pr._menos_grupo(ret[None], _grupo(tuple(r["activo"] for r in rs)))[0]
             for r, x, z in zip(rs, ret, rel, strict=True):
+                r.setdefault("vencimiento", {})[plazo] = d.fechas[s + n]
                 r["real"][plazo] = [None if not np.isfinite(q) or q == 0 else int(np.sign(q)) for q in (x, z)]
-            nuevas.setdefault((i, fecha), []).extend(rs)
+            if (i, fecha) not in previas:
+                nuevas.setdefault((i, fecha), []).extend(rs)
     return [(i, rs) for (i, _), rs in sorted(nuevas.items(), key=lambda q: q[0][1])]
 
 
@@ -275,7 +291,8 @@ def marcador(filas: list[dict]) -> dict:
                 y = (r["real"].get(plazo) or [None, None])[q]
                 if y is None:
                     continue
-                ok = (r["p"][i][q] > 0.5) == (y > 0)
+                p = r["p"][i][q]
+                ok = (p > 0.5 and y > 0) or (p < 0.5 and y < 0)
                 for c in (out["plazos"].setdefault(f"{pregunta}|{plazo}", {"n": 0, "ok": 0, "si": 0, "dias": set()}),
                           out["activos"].setdefault(r["activo"], {"n": 0, "ok": 0, "si": 0, "dias": set()})):
                     c["n"] += 1
@@ -300,14 +317,15 @@ def informe(filas: list[dict], m: dict, ahora: datetime) -> str:
     n = sum(c["n"] for c in m["plazos"].values())
     L = ["# PROBABLE practica: predicciones en muchos activos y plazos", "", f"Actualizado {pd.Timestamp(ahora).tz_convert(h.LIMA):%d-%m %H:%M} Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.", "",
          f"Lleva {len(filas) * len(pr.PLAZOS) * 2:,} predicciones escritas y {n:,} ya calificadas en {m['dias']} sesiones.", ""]
+    L += control.tabla(filas)
     if n:
-        L += ["## Acierto", "", "| pregunta | plazo | calificadas | sesiones | acierto | diciendo siempre lo mismo |", "|---|---|---:|---:|---:|---:|"]
+        L += ["## Acierto acumulado por predicción (incluye el histórico)", "",
+              "| pregunta | plazo | calificadas | sesiones | acierto |", "|---|---|---:|---:|---:|"]
         for q in pr.PREGUNTAS:
             for p in pr.PLAZOS:
                 c = m["plazos"].get(f"{q}|{p}")
                 if c:
-                    fija = c["si"] if q == "sube" else max(c["si"], c["n"] - c["si"])
-                    L.append(f"| {nombre[q]} | {p} | {c['n']:,} | {c['dias']} | {100 * c['ok'] / c['n']:.1f} % | {100 * fija / c['n']:.1f} % |")
+                    L.append(f"| {nombre[q]} | {p} | {c['n']:,} | {c['dias']} | {100 * c['ok'] / c['n']:.1f} % |")
         L += ["", "Con menos de unas 60 sesiones esto todavía es ruido: los activos de un mismo día se mueven juntos y cuentan casi como una sola prueba.", ""]
         a = sorted(m["activos"].items(), key=lambda q: -q[1]["ok"] / q[1]["n"])
         L += ["## Por activo", "", "| activo | calificadas | acierto |", "|---|---:|---:|", *(f"| {k} | {c['n']} | {100 * c['ok'] / c['n']:.0f} % |" for k, c in a), ""]
@@ -316,30 +334,50 @@ def informe(filas: list[dict], m: dict, ahora: datetime) -> str:
             q = t.setdefault(k.split("|")[0], [0, 0, 0])
             for i, z in enumerate((c["n"], c["ok"], c["si"] if "|sube|" in k else max(c["si"], c["n"] - c["si"]))):
                 q[i] += z
-        L += ["## Por herramienta", "", "Cada una predice sola cuando ve algo. La última columna compara con decir siempre lo mismo en esos momentos.", "",
+        L += ["## Por herramienta", "", "Cada una predice sola cuando ve algo. La última columna usa como referencia retrospectiva siempre sube o la mayoría observada al final frente al grupo. Solo es descriptiva.", "",
               "| herramienta | calificadas | acierto | diferencia (puntos) |", "|---|---:|---:|---:|",
               *(f"| {k} | {n:,} | {100 * ok / n:.0f} % | {100 * (ok - si) / n:+.1f} |" for k, (n, ok, si) in sorted(t.items(), key=lambda q: -(q[1][1] - q[1][2]) / q[1][0])), ""]
     ultima = [r for r in filas if (r["fecha"], r["hora"]) == (filas[-1]["fecha"], filas[-1]["hora"])] if filas else []
     if ultima:
-        t = sorted(((abs(r["p"][i][q] - 0.5), r, p, g, r["p"][i][q]) for r in ultima for i, p in enumerate(pr.PLAZOS) for q, g in enumerate(pr.PREGUNTAS)), key=lambda z: -z[0])[:12]
-        L += [f"## Lo que más seguro ve ahora ({ultima[0]['fecha']}, {ultima[0]['hora']})", "", "| activo | plazo | dice | probabilidad |", "|---|---|---|---:|"]
+        t = sorted(((abs(r["p"][i][q] - 0.5), r, p, g, r["p"][i][q]) for r in ultima for i, p in enumerate(pr.PLAZOS) if p not in r["real"] for q, g in enumerate(pr.PREGUNTAS)), key=lambda z: -z[0])[:12]
+        if not t:
+            return "\n".join(L) + "\n"
+        L += [f"## Pronósticos pendientes de la última tanda ({ultima[0]['fecha']}, {ultima[0]['hora']})", "", "| activo | plazo | dice | probabilidad |", "|---|---|---|---:|"]
         for _, r, p, g, x in t:
             dice = ("sube" if x > 0.5 else "baja") if g == "sube" else ("le gana a su grupo" if x > 0.5 else "queda debajo de su grupo")
+            if x == 0.5:
+                dice = "sin dirección"
             L.append(f"| {r['activo']} | {p} | {dice} | {100 * max(x, 1 - x):.0f} % |")
     return "\n".join(L) + "\n"
+
+
+def precios_validos(trades, inicio, escrito):
+    """La operación observada debe pertenecer al turno y existir al emitir."""
+    if not inicio <= escrito <= inicio + TARDE:
+        return {}
+    precios = {}
+    for activo, q in trades.items():
+        try:
+            t, p = pd.Timestamp(q["t"]), float(q["p"])
+            if t.tzinfo is not None and inicio <= t <= escrito and np.isfinite(p) and p > 0:
+                precios[activo] = p
+        except (TypeError, KeyError, ValueError, OverflowError):
+            continue
+    return precios
 
 
 def vivo(ahora: datetime | None = None) -> bool:
     """Si toca, predice; al cierre, califica. Cada predicción queda escrita con el precio visto después de decidir."""
     load_dotenv(h.RAIZ / ".env")
+    reloj_real = ahora is None
     ahora = ahora or datetime.now(UTC)
     ny = pd.Timestamp(ahora).tz_convert(h.ZONA)
     s = h.sesiones(ny.date() - timedelta(days=50), ny.date())
     if s.empty or s.index[-1].date() != ny.date():
         return False
     hoy = str(ny.date())
-    e = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {"calificado": None}
-    filas = _leer(PREDICCIONES)
+    e, filas = archivos.cargar(ESTADO, PREDICCIONES)
+    control.validar(filas)
     cerrado = ny >= s.market_close.iloc[-1]
     toca = None
     for v in pr.MOMENTOS.values():
@@ -357,22 +395,26 @@ def vivo(ahora: datetime | None = None) -> bool:
     d = datos(b, s, VIVO)
     maestro = pr.Maestro.desde(e["maestro"]) if e.get("maestro") else pr.Maestro.desde(json.loads(MEMORIA.read_text(encoding="utf-8"))) if MEMORIA.exists() else pr.Maestro()
     terminadas = set(d.fechas[:-1]) | ({hoy} if cerrado else set())
-    for i, rs in calificar(filas, d, terminadas):
+    cierres = cierres_exactos(d, s)
+    for i, rs in calificar(filas, d, terminadas, cierres):
         maestro.aprender(i, np.array([r["x"] for r in rs]), np.array([[np.nan if q is None else q for q in r["real"][pr.PLAZOS[i]]] for r in rs], float))
     if toca:
+        base_gana = control.referencia(filas, hoy)
         j = list(pr.MOMENTOS.values()).index(toca)
         x = pr.rasgos(datos(b, s, VIVO, pd.Timestamp(f"{hoy} {toca}", tz=h.ZONA)), diarias)[-1, j]
         p = maestro.predecir(x)
         d2 = reintentar(lambda: h._pedir("/v2/stocks/trades/latest", {"symbols": ",".join(VIVO), "feed": "iex"}))
-        precio = {a: float(q["p"]) for a, q in d2.get("trades", {}).items() if ahora - pd.Timestamp(q["t"]) <= TARDE}
-        ayer = pr._ultimo(d.ci)[-2]
+        escrito = datetime.now(UTC) if reloj_real else ahora
+        inicio = pd.Timestamp(f"{hoy} {toca}", tz=h.ZONA)
+        precio = precios_validos(d2.get("trades", {}), inicio, escrito)
+        ayer = cierres[-2]
         for i, a in enumerate(VIVO):
-            if np.isfinite(x[i]).all() and a in precio:
-                filas.append({"fecha": hoy, "hora": toca, "escrito": datetime.now(UTC).isoformat(timespec="seconds"), "activo": a, "precio": precio[a], "ayer": float(ayer[i]),
+            if np.isfinite(x[i]).all() and a in precio and np.isfinite(ayer[i]) and ayer[i] > 0:
+                filas.append({"fecha": hoy, "hora": toca, "base_gana": base_gana, "escrito": escrito.isoformat(timespec="seconds"), "activo": a, "precio": precio[a], "ayer": float(ayer[i]),
                               "p": np.round(p[i], 4).tolist(), "x": np.round(x[i], 2).tolist(), "real": {}})
     h.SALIDA.mkdir(parents=True, exist_ok=True)
-    PREDICCIONES.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in filas), encoding="utf-8")
-    ESTADO.write_text(json.dumps({"calificado": hoy if cerrado else e.get("calificado"), "maestro": maestro.estado()}), encoding="utf-8")
+    estado = {"calificado": hoy if cerrado else e.get("calificado"), "maestro": maestro.estado()}
+    archivos.guardar(ESTADO, PREDICCIONES, estado, filas)
     INFORME.write_text(informe(filas, marcador(filas), ahora), encoding="utf-8")
     print(f"práctica {hoy} {toca or 'cierre'}: {len(filas)} filas", flush=True)
     return True

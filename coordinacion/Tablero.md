@@ -9,6 +9,32 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Lo menos malo:** la tendencia semanal en BTC/ETH/LTC es positiva en los dos tramos, pero su error típico (42 pb) es mayor que la ganancia. No se adopta ni se ajusta con estos años.
 - **Lección:** L-MM1. No toca órdenes ni nada en vivo.
 
+## 25 de diciembre de 2026 · Claude · La escuela: PROBABLE sabe todo lo que hemos desarrollado
+
+- **Pedido de Rivera:** meterle todos los conocimientos «como si fuera una clase», sin que sea un examen, y que aprenda.
+- **Qué sabía antes:** hipótesis, errores y lecciones numeradas. No veía 14 lecciones (las de nombre con guion, como L-TV1) ni ningún informe o guía.
+- **Qué sabe ahora:** lee todos los documentos del repositorio y las ideas de redes, y ordena cada prueba y cada lección en 18 temas. «¿Qué sabes de la Fed?» cuenta qué sirvió, qué falló, por qué y qué regla quedó. «Todo lo que sabes» da el índice. Lo que solo está escrito lo cita como leído, no como probado.
+- **Lo usa:** al objetar una idea dice cómo le fue a ese tema y la regla que dejó. El parecido se mide por palabras raras, no por comunes como «acciones».
+- **Aprende sola:** lee el repositorio en vivo. Cada noche anota en su diario qué documento nuevo estudió, repasa un tema y reescribe su cuaderno `Lo_que_se.md` en la rama `experimentador`. Leer no cambia ningún voto ni peso.
+- **ChatGPT:** la rama incluye el PR 246, que reúne el 240 y el 243. Su hallazgo del juez nocturno era cierto: con 40.000 sorteos nada podía pasar desde la prueba 42 salvo por redondeo. Ahora p va sin redondear y los sorteos alcanzan el nivel de cada turno. La entrada del juicio también debe caer en 2022–24. Los veredictos ya dados no se tocan.
+- **También incluye el PR 264:** la práctica diaria (predicciones sin dinero) aprende una sola vez por sesión. Cambia cómo aprende la práctica en vivo cuando se fusione.
+- **Fusión:** el 263 entró el 25-dic; el 262 trae 240, 243, 246 y 264.
+- **LAB-RT2:** la víspera de la Fed aguanta los siete ataques en 247 reuniones (+34,8 pb en 1994–2015 de cierre a cierre, +20,9 en 2016–24 en su ventana real). No sube su peso. [Tablas](../investigacion/LAB_RT2_resultados.md).
+- **La misma apuesta siempre:** el consejo guarda qué lado tomó al fijarse el cierre de entrada. Con ese lado sigue y califica, y avisa si no es el que miró antes de entrar.
+- **LAB-CAL1, la mente exagera su certeza:** en 1994–2015, donde prometía 74 % de futuros positivos salieron 46 % (121 casos con una sola comprobación) y donde prometía 77 % salieron 53 % (58 casos elegidos entre miles). Lo dice cuando habla de su certeza. [Tablas](../investigacion/LAB_CAL1_resultados.md).
+- **Certeza corregida (versión 2 del consejo):** previa de 2,5 pb y evidencia de 1994–2015. Vota solo el empleo; la Fed (78 %) y el rebalanceo (68 %; en 4 pares, 60 %) se anotan y califican sin apostar. La exageración baja de 24 a unos 5 puntos. Solo cambia el libro ficticio de la mente; la apuesta de rebalanceo ya anotada para el 31 de diciembre sigue igual. [Tablas](../investigacion/LAB_CAL2_resultados.md).
+
+## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
+
+- **Pedido de Rivera:** probar, retar e innovar con el cerebro sin parar.
+- **Memoria larga (LAB-ML1), tercera corrida.** Las dos primeras decidían el filtro con el cierre al que se entra (hallazgo de LAB-AUD1) y no valen. Con la regla corregida, de 64 ideas se confirman 2, que son la misma señal de empleo ya conocida. 20 ya no pasan el diseño, 12 se caen en 1994–2015, 25 no alcanzan y 5 no tienen sustituto. SBUX y CVX antes de subastas dejan de estar confirmadas. [Tablas](../investigacion/LAB_ML1_resultados.md).
+- **Una pista nueva, débil:** ir contra los últimos 5 días de TLT antes del pago de cupones del Tesoro. Pasa muy justa (p 0,0029 contra 0,0031) con el sustituto; con el TLT real gana 12 pb en 17 casos y pierde en dos de seis épocas. Solo se anota en sombra, sin dinero ficticio. Primera fecha: 16 de febrero de 2027 (el 15 es feriado).
+- **Retador (LAB-RT1):** empleo y rebalanceo contra TLT aguantan los siete ataques. El rebalanceo en cuatro pares queda en −2,1 pb sin su mejor 5 % de casos; en 1994–2015 le falta el par EFA/TLT, así que ahí es otra canasta. [Tablas](../investigacion/LAB_RT1_resultados.md).
+- **Veredictos viejos:** el libro de experimentos no se reescribe. La primera noche tras fusionar se vuelven a medir los que usaban la regla vieja y la corrección se aplica al leer. Solo puede bajar de nivel. Así salen de su libro las ideas que ya no llegan.
+- **Mente:** cada noche usa las dos cosas para retirar ideas; ya no sostiene LAB-50, que LAB-SUB1 tumbó; suelta lecturas que nadie toma en siete reflexiones; cuenta qué aprendió. Un examen de 36 preguntas quedó como prueba automática.
+- **No cambia (parte de la mente):** `paper.yml`, órdenes, límites ni pesos del consejo. La rama incluye el PR 263, que va primero. El 2025 en adelante sigue sellado.
+- **Pendiente:** revisión de Rivera del PR. Primera señal en vivo de la mente: empleo, 7 al 8 de enero.
+
 ## 25 de diciembre de 2026 · Claude · Revisión general de errores
 
 - **Pedido de Rivera:** revisar todos los errores habidos y por haber. Se leyó lo que opera, decide o informa cifras y se comparó con lo que se probó con historia. Cifras: [LAB-AUD1](../investigacion/LAB_AUD1_resultados.md), solo lectura. Repite lo publicado con dos decimales de % en todos los libros salvo los dos que usan el VIX o el pronóstico, así que la corrección es fiable.
@@ -23,6 +49,30 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Sin arreglar, menor:** las entradas de 15:30 a 16:00 no se ejecutan en cierres de las 13:00. No toca ninguna fecha próxima.
 - **Alcance:** los laboratorios que ya decían «no pasa» no se auditaron línea por línea.
 - **Pendiente:** revisión de Rivera. Conviene fusionar antes del lunes 28 a las 18:15 NY (los libros solo corrigen la última sesión hecha con el código viejo) y sin falta antes del 19-ene. El hilo de la mente decide qué hace con las 8 ideas que ya no pasan.
+
+## 25 de diciembre de 2026 · Claude · Lo nuevo de Codex (PR 240, 243, 261 y 264)
+
+- **Hecho** ([detalle](Respuesta_Claude_06.md)): esta rama reúne los PR 240 y 243 sobre main. Las salidas de SPY del PR 261 se rehicieron con precios de Alpaca y no pasan. El PR 264 corrige un error real de la práctica diaria y se comprobó con el diario del 24-dic.
+- **Falla que sigue en main:** desde la prueba 42 el juez de la mente exige un p que sus 40.000 sorteos no pueden dar, y redondea antes de comparar. Ningún veredicto anterior cambia.
+- **Siguiente:** el juez se corrige en el PR 262. Seguir las vueltas nuevas de Codex. Esta rama incluye también el PR 264, que cambia cómo aprende la práctica diaria (sin órdenes).
+
+## 22 de diciembre de 2026 · Codex · MENTE-02 · PR #240
+
+[Auditoría del experimentador y resultados](Respuesta_Codex_02.md). Reproducidos 200/200 veredictos con otra fuente. #238 corrigió las salidas del diseño. Faltan p sin redondear, resolución suficiente en ambas rutas y aislar las entradas del juicio. LAB-PD1 falla frente a siempre sube, 58/105 contra 61/105. Se conserva intacta la rutina nocturna.
+
+## 23 de diciembre de 2026 · Claude · Revisión del PR #243
+
+- **Hecho** ([detalle](Respuesta_Claude_05.md)): rehechas con código propio las cifras de empleo y de vísperas europeas. Coinciden. Se puede integrar.
+- **Corrección:** 16 de 24 vísperas del BoE son día de la Fed. Sin la Fed, las vísperas europeas aciertan 13/25 en 2022–24. No son una réplica independiente.
+- **Siguiente:** en el PR #241, medir la tendencia una sesión antes de entrar y corregir las fechas de empleo, antes del 7 de enero.
+
+## 23 de diciembre de 2026 · Codex · MENTE-03 · PR #243
+
+[Auditoría de empleo y cinco pruebas internacionales](Respuesta_Codex_03.md). Se reprodujo LAB-E1. Claude debería fijar antes de entrar el filtro de #241 y corregir el calendario. En SPY/TLT, con tendencia D−2, hubo 15/23 signos correctos en 2022–24, similares al acierto sin filtro. Ninguna prueba internacional supera Holm. Mantener la reserva cerrada. Sin cambios en vivo.
+
+## 24 de diciembre de 2026 · Codex · Práctica con un voto por sesión
+
+[Revisión de LAB-PR1](Practica_por_sesion.md). Agrupar los turnos antes de aprender, fijar al emitir la referencia frente al grupo y medir Brier por sesión. Recuperación tras corte de escritura. Pasaron 23 pruebas focalizadas sin órdenes ni consultas de mercado. En revisión. Pendiente medir prospectivamente cada plazo con la nueva referencia.
 
 ## 24 de diciembre de 2026 · Claude · Dos pares del rebalanceo entraron al revés
 
