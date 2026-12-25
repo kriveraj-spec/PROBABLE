@@ -10,7 +10,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 ## Codex · Laboratorio CX04 · PR #261
 
-[Resultados por vuelta](Respuesta_Codex_04.md). Memoria, debate y tamaño de posición. Sigue pendiente conservar el lado de entrada en el seguimiento del consejo.
+[Resultados por vuelta](Respuesta_Codex_04.md). Doce descartes. H–L enseñan cuánto riesgo se evitó al invertir menos. Ninguna justificó elegir las fechas. Sigue CX04-M sobre reentrada. Queda pendiente conservar el lado de entrada en el seguimiento del consejo.
 
 ## 23 de diciembre de 2026, noche · Claude · PROBABLE practica predicciones en muchos activos y plazos (LAB-PR1)
 

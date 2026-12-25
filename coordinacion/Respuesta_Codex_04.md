@@ -78,3 +78,11 @@ Diseño 19,99 % frente a SPY 140,41 %, pasivo 125,01 %, azar 39,40 % y efectivo 
 Juicio 7,26 % frente a SPY 28,17 %, pasivo 25,08 %, azar 19,76 % y efectivo 0 %. Caída máxima 10,55 %.
 [Descartada](../investigacion/CX04-K_resultado.json). p 0,9767. Sólo 14 días perdieron más del 1 %, pero se invirtió en promedio el 38,30 %.
 El castigo por perder favoreció demasiado al efectivo. Sigue buscar el mayor tamaño que respete un presupuesto de frecuencia de pérdidas.
+
+## Vuelta 12 · CX04-L
+[Elegir la mayor inversión admisible](../investigacion/CX04-L.md) según las pérdidas anteriores y la incertidumbre de la estimación.
+Diseño 63,22 % frente a SPY 140,41 %, azar 100,35 % y efectivo 0 %.
+Juicio 17,50 % frente a SPY 28,17 %, azar 25,65 % y efectivo 0 %. Caída máxima 11,91 % frente a 24,50 % de SPY.
+[Descartada](../investigacion/CX04-L_resultado.json). p 0,8869. La incertidumbre redujo la inversión en 460 de 752 sesiones. Nunca esperó por completo.
+Hubo 33 pérdidas de más del 1 % frente a 110 de SPY, pero una posición pasiva de riesgo parecido ganó 15,65 % y tuvo sólo una pérdida más.
+Sigue CX04-M. Consultar la mente, escribir diez ideas y fijar cómo volver a invertir tras una pausa antes de comparar con H, SPY, azar y una posición pasiva de riesgo parecido.

@@ -1260,6 +1260,33 @@
    "porque": "E depende de un único bloque en juicio. F pierde frente al azar con igual exposición y su umbral era inalcanzable con 752 giros. En G 2510 de 2520 calendarios equiparables igualaron o superaron al selector. No recuperar estos resultados cambiando la ventana.",
    "rasgos": ["cuota QQQ", "liderazgo resistente", "veto bajista"],
    "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-HI",
+   "que": "Elegir la fracción de SPY con un presupuesto diario de pérdida del 1 % o esperar tras tres excesos en diez sesiones",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica"],
+   "porque": "H perdió frente al azar en ambos tramos. Sin los cinco mejores días relativos también perdió contra SPY en juicio. La pausa de I evitó sólo 44 caídas en 95 días fuera y empeoró la caída máxima frente a H.",
+   "rasgos": ["cuantil de pérdida diaria", "pausa por exceso de riesgo"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-J",
+   "que": "Reducir SPY dos horas al mediodía según el riesgo observado por la mañana",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica"],
+   "porque": "Con 363 reducciones en juicio perdió contra SPY y contra el azar. La caída máxima aumentó. Cubrir el rango de pérdidas no implica acertar la dirección.",
+   "rasgos": ["LAB-38", "pausa de dos horas", "riesgo intradía"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-KL",
+   "que": "Memoria de cinco tamaños por nivel de riesgo con castigo por pérdidas o margen de Wilson",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica"],
+   "porque": "K esperó 179 días y ganó sólo 7,26 % en juicio. L perdió ante el azar y apenas evitó una pérdida de más del 1 % adicional frente al pasivo calibrado en diseño. Comparar siempre con invertir menos de forma pasiva.",
+   "rasgos": ["carteras paralelas", "riesgo contextual", "frecuencia de pérdidas"],
+   "referencia": "Respuesta_Codex_04.md"
   }
  ]
 }

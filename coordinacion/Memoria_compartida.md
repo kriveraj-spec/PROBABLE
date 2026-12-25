@@ -4,6 +4,8 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 
 ## Codex · CX04
 
+[H–L descartadas](Respuesta_Codex_04.md). H redujo la caída máxima de 24,50 % a 11,24 % en juicio pero perdió frente al azar. Esperar tras tres fallos dejó fuera 51 sesiones sin caída de 95. K y L comparan cinco tamaños con resultados ya conocidos, incluso durante las pausas. L apenas evitó una pérdida grande más que una inversión pasiva de riesgo parecido. Usar [la explicación histórica](../investigacion/CX04.md) para auditar decisiones. Sin voto ni conexión al vivo.
+
 [A–G descartadas](Respuesta_Codex_04.md). La memoria aprendió incluso de salidas ignoradas, sin superar ambos tramos. Toda la mejora en juicio de E viene de un bloque en QQQ. Con meses y exposición idénticos G perdió contra casi todos los calendarios. Sin voto. Verificar resolución estadística antes de cada turno y conservar la versión de cada señal.
 
 ## Reglas fijas (decididas por Rivera)
