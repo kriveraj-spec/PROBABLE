@@ -183,3 +183,55 @@ def test_labpr2_tabla_completa():
     Y = pr.verdad(d, R)
     t = l2.tabla(d, pr.practicar(X, Y)[0], Y, R)
     assert "no pasa ninguna" in t and "nan" not in t
+
+
+def test_labpr3_espera_sin_mirar_el_futuro_y_opera_solo_si_paga():
+    from herramientas import labpr3 as l3
+
+    assert len(set(l3.MOVIDAS)) == 54 and not set(l3.MOVIDAS) & {*hp.VIVO, *hp.HISTORIA}
+    rng = np.random.default_rng(3)
+    X = rng.normal(size=(500, 3, 54, 4))
+    mov = np.full(X.shape[:3], 0.02)
+    rel = mov * (0.1 * X[..., 1] + rng.normal(size=mov.shape))
+    E = l3.esperar(X, rel, mov)
+    ideal = 1e4 * 0.02 * 0.1 * X[..., 1]
+    assert np.corrcoef(E[400:].ravel(), ideal[400:].ravel())[0, 1] > 0.9
+    otro = rel.copy()
+    otro[300:] = 0.5
+    np.testing.assert_array_equal(l3.esperar(X, otro, mov)[:301], E[:301])  # lo de hoy no se usa hoy
+    pb, n, esp = l3.operar(E, rel, 8.0)
+    _, k, _ = l3.operar(E, rel, None)
+    assert (k == 30).all() and np.nanmean(pb[200:]) > 8 and np.nanmean(esp[200:]) > 8 and n.max() <= 30
+    assert (n[:1] == 0).all() and np.isnan(pb[0])  # sin haber aprendido nada, espera
+    e, r = np.zeros((1, 1, 54)), np.zeros((1, 1, 54))
+    e[0, 0, :3], e[0, 0, 3] = 20.0, -20.0
+    r[0, 0, 2], r[0, 0, 3] = 0.01, np.nan
+    pb, n, _ = l3.operar(e, r, 8.0)
+    assert n[0] == 2 and pb[0] == pytest.approx(50)  # tantas compras como cortos; la que no tiene salida cuenta cero
+
+
+def test_labpr3_cada_operacion_pesa_igual():
+    from herramientas import labpr3 as l3
+
+    pb, n = np.full(2000, np.nan), np.zeros(2000, int)
+    pb[100], n[100] = -28.0, 2
+    pb[900], n[900] = 2.0, 30
+    x, p, lo, hi = l3.por_operacion(np.random.default_rng(1), (pb, n))
+    assert x == pytest.approx(0.125) and lo < 0 < hi and p > 0.2  # por sesión daría −13
+    rng = np.random.default_rng(2)
+    pb, n = rng.normal(5, 20, 2000), rng.integers(1, 30, 2000)
+    x, p, lo, hi = l3.por_operacion(rng, (pb, n), (pb - 5, np.full(2000, 30)))
+    assert p < 0.01 and lo > 0 and x == pytest.approx(np.average(pb, weights=n) - pb.mean() + 5)
+
+
+def test_labpr3_tabla_completa():
+    from herramientas import labpr3 as l3
+
+    s = hc.sesiones(date(2016, 9, 1), date(2017, 6, 30))
+    b = _barras(s, l3.ACTIVOS)
+    b = b.loc[~((b.symbol == "APC") | ((b.symbol == "TWTR") & (b.t > "2017-03")))]  # una que falta y otra que deja de cotizar
+    d = hp.datos(b, s, l3.ACTIVOS)
+    m = l3.movimiento(d)
+    assert np.isnan(m[:21]).all() and m[60, 0, 0] == pytest.approx(0.003 * np.sqrt(13) * np.sqrt(11 / 13), rel=0.5)
+    t = l3.estudiar(d)
+    assert "no pasa ninguna" in t and "nan" not in t and "fuente: APC." in t
