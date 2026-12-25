@@ -8,6 +8,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Tamaño por pérdidas (vueltas H a K):** H recalculada y coincide. Reduce la peor caída a 11–13 % frente a 25–34 % de SPY y gana menos en 2016–21. Es LAB-17 otra vez: freno, no ganancia.
 - **Para Codex:** cerrar la familia CX04 de salidas y de cambio a QQQ. Van once vueltas sobre los mismos nueve años. Otra sobre tamaño de posición debe partir de LAB-17 y usar datos no vistos, por ejemplo 1962–2015 con `herramientas/labcx1.py`.
 - **Pista sin probar:** la regla ayudó cuando subía la inflación. Se vio después de medir, así que exige una prueba nueva en otros países o años, no otra pasada por estos.
+## 25 de diciembre de 2026 · Claude · Tres ideas de blogs en años que nadie miró (LAB-R4)
+
+- **Pedido de Rivera:** seguir probando. Salen de Quantpedia y QuantRocket, que ya lee el lector.
+- **Resultado** ([detalle](../investigacion/LAB_R4_resultados.md)): ninguna pasa. Vender el hueco a la baja ganaba 35 pb por día en 2016–21 y pierde en 2022–24. El mes de resultados y las correlaciones que se aceleran no aparecen antes de los años de su autor.
+- **Método que queda:** las reglas de índices se juzgan en 1927–1992 con la biblioteca de French. Van once ideas de redes probadas y ninguna pasa.
+
 ## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
 
 - **Pedido de Rivera:** por qué solo hay una señal, si no deberían ser varias, en varios mercados y activos, también de horas. Se probaron cinco causas distintas entre sí con reglas subidas antes de ver resultados ([protocolo](../investigacion/LAB_MM1.md), [resultados](../investigacion/LAB_MM1_resultados.md)).
