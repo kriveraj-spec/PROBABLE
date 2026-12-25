@@ -34,6 +34,7 @@ COLUMNAS = ["id", "precio", "cantidad", "primera", "ultima", "t", "vendedor", "m
 FUERA = set("BCGHLMNPQRTUVWZ479")
 PAUSA = 1.0  # 60 pedidos por minuto: la cuenta paper y otros programas usan la misma clave (límite 200 entre todos)
 _turno, _ultimo = threading.Lock(), [0.0]
+PEDIDOS = [0]  # cuántos pedidos a Alpaca van en este proceso
 
 
 def _tabla(crudo: bytes) -> pd.DataFrame:
@@ -105,6 +106,7 @@ def _alpaca(simbolo: str, que: str, desde: datetime, hasta: datetime, feed: str)
             with _turno:
                 time.sleep(max(0.0, _ultimo[0] + PAUSA - time.monotonic()))
                 _ultimo[0] = time.monotonic()
+                PEDIDOS[0] += 1
             r = requests.get(ALPACA.format(s=simbolo, que=que), timeout=60, params={
                 "start": desde.astimezone(UTC).isoformat().replace("+00:00", "Z"),
                 "end": hasta.astimezone(UTC).isoformat().replace("+00:00", "Z"), "feed": feed, "limit": 10000,

@@ -632,3 +632,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa velas de 30 minutos y diarias de 44 acciones no usadas antes, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR2.md`.
+
+### LAB-FP2: Leer el footprint de SPY, QQQ y NVDA (lado estimado) en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora que entra una vela tarde, con costes
+
+Usa volumen de compra y de venta agresiva por nivel de precio (footprint) de SPY, QQQ y NVDA, lado estimado, con frecuencia intradía (15 min a 1 hora).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FP2.md`.
