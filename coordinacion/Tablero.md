@@ -10,7 +10,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Lo usa:** al objetar una idea dice cómo le fue a ese tema y la regla que dejó. El parecido se mide por palabras raras, no por comunes como «acciones».
 - **Aprende sola:** lee el repositorio en vivo. Cada noche anota en su diario qué documento nuevo estudió, repasa un tema y reescribe su cuaderno `Lo_que_se.md` en la rama `experimentador`. Leer no cambia ningún voto ni peso.
 - **ChatGPT:** la rama incluye el PR 246, que reúne el 240 y el 243. Su hallazgo del juez nocturno era cierto: con 40.000 sorteos nada podía pasar desde la prueba 42 salvo por redondeo. Ahora p va sin redondear y los sorteos alcanzan el nivel de cada turno. La entrada del juicio también debe caer en 2022–24. Los veredictos ya dados no se tocan.
-- **Orden para fusionar:** 263, 246 y luego 262.
+- **También incluye el PR 264:** la práctica diaria (predicciones sin dinero) aprende una sola vez por sesión. Cambia cómo aprende la práctica en vivo cuando se fusione.
+- **Orden para fusionar:** 263 y luego 262. El 262 ya trae 240, 243, 246 y 264.
 - **LAB-RT2:** la víspera de la Fed aguanta los siete ataques en 247 reuniones (+34,8 pb en 1994–2015 de cierre a cierre, +20,9 en 2016–24 en su ventana real). No sube su peso. [Tablas](../investigacion/LAB_RT2_resultados.md).
 - **Pendiente:** guardar las patas emitidas por el consejo para que el seguimiento hable siempre de la misma apuesta.
 
