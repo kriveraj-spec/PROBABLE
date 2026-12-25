@@ -237,9 +237,13 @@ class Mercado:
         return self._cond[clave]
 
 
-def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Series:
+def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None, retraso: int = 1) -> pd.Series:
     """Ganancia neta de costos por ancla (índice = fecha del evento). Entrada al cierre de la sesión anterior a la de
-    entrada (desfase), salida al cierre `dias` sesiones después. Solo usa precios hasta la salida."""
+    entrada (desfase), salida al cierre `dias` sesiones después. Solo usa precios hasta la salida.
+
+    El filtro y el movimiento de 5 sesiones se miran `retraso` sesiones antes de la entrada, como en vivo: a la hora de
+    decidir, el cierre al que se entra todavía no existe. Hasta el 24-dic-2026 la historia usaba ese mismo cierre
+    (`retraso=0`, que solo queda para repetir los laboratorios viejos)."""
     c = m.cierres
     if e.activo not in c:
         return pd.Series(dtype=float)
@@ -252,8 +256,8 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Seri
     fechas = [a for a, b in zip(anclas, ok, strict=False) if b]
     ent = i + e.desfase - 1
     sal = ent + e.dias
-    val = (ent >= 5) & (sal < len(p))
-    val[val] &= m.condicion(e.activo, e.filtro)[ent[val]]
+    val = (ent >= 5 + retraso) & (sal < len(p))
+    val[val] &= m.condicion(e.activo, e.filtro)[ent[val] - retraso]
     ent, sal = ent[val], sal[val]
     fechas = [f for f, v in zip(fechas, val, strict=False) if v]
     r = p[sal] / p[ent] - 1
@@ -268,7 +272,7 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None) -> pd.Seri
     if e.modo == "corto":
         r = -r
     elif e.modo in ("revierte5", "sigue5"):
-        previo = np.sign(p[ent] / p[ent - 5] - 1)
+        previo = np.sign(p[ent - retraso] / p[ent - retraso - 5] - 1)
         r = (previo if e.modo == "sigue5" else -previo) * r
     g = pd.Series(r - cst, index=fechas)
     return g[np.isfinite(g.to_numpy())]

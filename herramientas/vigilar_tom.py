@@ -109,8 +109,9 @@ def cerradas(cierres, corte, simbolos=None):
     return cierres.reindex(index=dias, columns=simbolos or ACCIONES)
 
 
-def descargar(simbolos: list[str] | None = None, campo: str = "close") -> pd.DataFrame:
-    """Barras diarias desde el inicio de la vigilancia; `campo`: close (por defecto) u open."""
+def descargar(simbolos: list[str] | None = None, campo: str = "close", dividendos: bool = True) -> pd.DataFrame:
+    """Barras diarias desde el inicio de la vigilancia; `campo`: close (por defecto) u open. Sin `dividendos`, el precio que
+    se vio ese día (solo ajustado por divisiones de acciones)."""
     simbolos = simbolos or ACCIONES
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.historical import StockHistoricalDataClient
@@ -125,7 +126,7 @@ def descargar(simbolos: list[str] | None = None, campo: str = "close") -> pd.Dat
     cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
     from herramientas.red import reintentar
     pedido = StockBarsRequest(symbol_or_symbols=simbolos, timeframe=TimeFrame.Day, start=inicio, end=fin,
-                              feed=DataFeed.SIP, adjustment=Adjustment.ALL)
+                              feed=DataFeed.SIP, adjustment=Adjustment.ALL if dividendos else Adjustment.SPLIT)
     df = reintentar(lambda: cliente.get_stock_bars(pedido)).df.reset_index()
     if df.empty:
         raise ValueError("descarga vacía, se conserva la bitácora")
