@@ -13,7 +13,9 @@ evidencia, sus dudas abiertas y, si tiene fecha conocida, su regla. Papeles:
 
 Cómo pesa (fijado el 23-dic-2026, antes de la primera decisión):
 
-1. Lo esperado se encoge con una previa escéptica N(0, 20 pb): con mucho error, casi nada queda.
+1. Lo esperado se encoge con una previa escéptica N(0, 2,5 pb): con mucho error, casi nada queda. Hasta el 25-dic-2026 era
+   de 20 pb y la certeza exageraba (LAB-CAL1); la eligieron años viejos, no el marcador (LAB-CAL2). La evidencia de
+   1994–2015 (`evidencia_vieja`) se suma como otra muestra.
 2. Lo vivido en sombra se suma como más evidencia, con su propio error.
 3. Cada duda abierta de una auditoría corta el peso a la mitad.
 4. Vota si la probabilidad de que su ventaja media sea mayor que cero es ≥ 80 % (no es su porcentaje de aciertos). Una pieza que no pasó su prueba vale 0 hasta que en vivo junte 20
@@ -37,8 +39,10 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
 NY = ZoneInfo("America/New_York")
-VERSION = 1
-TAU = 20.0  # pb: cuánto creemos, antes de ver nada, que puede dar una señal pública
+VERSION = 2
+TAU = 2.5  # pb: cuánto creemos, antes de ver nada, que puede dar una señal pública (LAB-CAL1 y LAB-CAL2)
+TAU_INICIAL = 20.0  # la del 23 al 25-dic-2026
+PRIMERA = {"tau": TAU_INICIAL, "con_vieja": False}  # la cuenta de la versión 1, para repetir los laboratorios hechos con ella
 VOTA_DESDE = 0.80
 VIVO_MIN = 20
 ALFA = 0.05
@@ -89,9 +93,9 @@ def _pct(p: float) -> str:
     return "más de 99 %" if p > 0.99 else f"{100 * p:.0f} %"
 
 
-def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1) -> dict:
+def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1, tau: float = TAU, con_vieja: bool = True) -> dict:
     """Peso de una pieza: pb esperados tras encoger, probabilidad de que la ventaja sea real, si vota y por qué."""
-    r = {"id": pieza["id"], "espero_pb": 0.0, "prob": 0.5, "peso": 0.0, "vota": False}
+    r = {"id": pieza["id"], "espero_pb": 0.0, "prob": 0.5, "peso": 0.0, "vota": False, "credito": 0.5 ** len(pieza.get("dudas") or [])}
     if pieza["papel"] != "direccion":
         return {**r, "motivo": "no vota dirección: " + ("me sirve para saber hasta dónde puede llegar el precio"
                                                          if pieza["papel"] != "memoria" else "la uso para contrastar")}
@@ -109,15 +113,17 @@ def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1) -> dict:
     partes = []
     if paso and error_pb(ev):
         partes.append((ev["media_pb"], error_pb(ev)))
+        if con_vieja and (antes := pieza.get("evidencia_vieja")):
+            partes.append((antes["media_pb"], antes["error_pb"]))
     if vive:
         partes.append((vivo["media_pb"], vivo["error_pb"]))
-    precision = 1 / TAU**2 + sum(1 / e**2 for _, e in partes)
+    precision = 1 / tau**2 + sum(1 / e**2 for _, e in partes)
     media = sum(m / e**2 for m, e in partes) / precision
     prob = _Z.cdf(media * math.sqrt(precision))
     dudas = pieza.get("dudas") or []
     peso = max(0.0, media) * 0.5 ** len(dudas)
     vota = prob >= VOTA_DESDE and peso > 0
-    motivo = f"espero {media:+.0f} pb tras encoger ({_pct(prob)} de que la ventaja sea real)"
+    motivo = f"espero {media:+.1f} pb tras encoger ({_pct(prob)} de que la ventaja sea real)"
     if dudas:
         motivo += f"; pesa {'la mitad' if len(dudas) == 1 else 'un cuarto' if len(dudas) == 2 else 'menos'} por: " + "; ".join(dudas)
     if vivo.get("n"):
@@ -126,10 +132,10 @@ def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1) -> dict:
             "vota": vota, "motivo": motivo if vota else motivo + "; no alcanza para votar"}
 
 
-def pesos(piezas: list[dict], registros: list[dict]) -> dict[str, dict]:
+def pesos(piezas: list[dict], registros: list[dict], **cuenta) -> dict[str, dict]:
     v = vivido(registros)
     intentan = sum(p["papel"] == "direccion" and p.get("paso") is not True for p in piezas)
-    return {p["id"]: pesar(p, v.get(p["id"]), intentan) for p in piezas}
+    return {p["id"]: pesar(p, v.get(p["id"]), intentan, **cuenta) for p in piezas}
 
 
 # ---------------------------------------------------------------- qué viene y qué decide
@@ -182,7 +188,7 @@ def decidir(voces: list[dict], w: dict[str, dict], ahora: datetime, ya: set[str]
         manda = mejor.get((v["grupo"], v["evento"]))
         apuesta = x["vota"] and manda == v["pieza"]
         # Proporcional a lo que queda del peso tras las dudas y a cuánto supera la moneda.
-        tam = MULTIPLO * TAMANO_MAX * (x["peso"] / x["espero_pb"]) * (2 * x["prob"] - 1) if apuesta else 0.0
+        tam = MULTIPLO * TAMANO_MAX * x["credito"] * (2 * x["prob"] - 1) if apuesta else 0.0
         motivo = x["motivo"] if apuesta or not x["vota"] else f"misma causa que «{manda}», que pesa más: no la cuento dos veces"
         out.append({"tipo": "decision", "version": VERSION, **v, "accion": "APOSTAR" if apuesta else "ESCUCHAR",
                     "tamano": round(tam, 4), "prob": x["prob"], "peso": x["peso"], "motivo": motivo,
@@ -253,6 +259,13 @@ def _va_pb(lados: list[tuple[str, int]], diarias: dict, entrada: date, cestas: i
     return round(1e4 * r / cestas, 1)
 
 
+def lados_definitivos(clave: str, registros: list[dict]) -> list[tuple[str, int]] | None:
+    """Las patas que quedaron fijadas con el cierre de entrada, si ya se anotaron. Desde ahí se habla, se sigue y se
+    califica siempre esa misma apuesta: un ajuste posterior de los precios no la da vuelta."""
+    return next(([(a, s) for a, s in r["lados"]] for r in registros
+                 if r.get("tipo") == "revision" and r.get("clave") == clave and r.get("definitivo") and r.get("lados")), None)
+
+
 def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora: datetime,
             cierres: dict[str, time] | None = None) -> list[dict]:
     """La mirada a los plazos: el día de la entrada, antes de operar, y cada sesión mientras la operación sigue abierta.
@@ -268,10 +281,15 @@ def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora:
         if not abierta and not a_tiempo(d["entrada"], d["hora_entra"], ahora, (cierres or {}).get(d["entrada"], time(16, 0))):
             continue
         try:
-            lados = patas(d["regla"], _sentido(diarias, entra, hoy))
+            lados = lados_definitivos(d["clave"], registros) or patas(d["regla"], _sentido(diarias, entra, hoy))
             x = mirar_plazos(lados, diarias, ahora)
             if abierta and d["hora_entra"] == "cierre":
                 x["va_pb"] = _va_pb(lados, diarias, entra, len(d["regla"].get("pares", [1])))
+            x["lados"], x["definitivo"] = [list(p) for p in lados], abierta
+            previa = next((z["lados"] for z in registros if z.get("tipo") == "revision" and z["clave"] == d["clave"]
+                           and z.get("lados") and not z.get("definitivo")), None)
+            if abierta and previa and [list(p) for p in previa] != x["lados"]:
+                x["cambio_de_lado"] = True
         except (KeyError, IndexError, ValueError):
             x = {"lecturas": 0}
         out.append({"tipo": "revision", "momento": "seguimiento" if abierta else "entrada", "clave": d["clave"],
@@ -288,6 +306,8 @@ def frase_plazos(r: dict) -> str:
     t = f"{cuando} miré día, semana y mes: {r['a_favor']} de {r['lecturas']} lecturas a favor y {r['en_contra']} en contra"
     if r["pegadas"]:
         t += f"; {r['pegadas']} pegadas a un máximo o mínimo"
+    if r.get("cambio_de_lado"):
+        t += "; el cierre de entrada dio vuelta al mes, así que el lado no es el que miré antes de entrar"
     if r.get("va_pb") is not None:
         t += f"; va {r['va_pb']:+.0f} pb sin contar costos"
     if r.get("frena"):
@@ -307,7 +327,7 @@ def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float
               costo: Callable[[str], float]) -> dict:
     """Resultado neto (pb) de una decisión con precios reales. `precio(activo, sesión, hora)` devuelve None si falta.
     El filtro usa la sesión anterior a la entrada. El rebalanceo fija su sentido con el cierre de entrada, como en
-    su laboratorio."""
+    su laboratorio; si ese lado ya quedó anotado (`d["lados"]`), se califica ese."""
     base = {"tipo": "calificada", "clave": d["clave"], "pieza": d["pieza"], "accion": d["accion"], "tamano": d["tamano"]}
     g, ent, sal = d["regla"], date.fromisoformat(d["entrada"]), date.fromisoformat(d["salida"])
     if ent not in ses or sal not in ses:
@@ -321,22 +341,22 @@ def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float
         if not c[-1] > sum(c) / 50:
             return {**base, "resultado": "no aplica (el filtro no se cumplía al decidir)"}
     cestas = [{a: 1, b: -1} for a, b in g["pares"]] if "pares" in g else [g["patas"]]
-    netos = []
-    for patas in cestas:
+    netos, anotados = [], d.get("lados")
+    for k, patas in enumerate(cestas):
         r = mes = 0.0
         for a, s in patas.items():
             p0, p1 = precio(a, ent, d["hora_entra"]), precio(a, sal, d["hora_sale"])
             if not p0 or not p1:
                 return {**base, "resultado": "sin datos"}
             r += s * (p1 / p0 - 1)
-            if g.get("sentido") == "contra_mes":
+            if g.get("sentido") == "contra_mes" and not anotados:
                 previo = [x for x in ses[:i] if (x.year, x.month) != (ent.year, ent.month)]
                 pm = precio(a, previo[-1], "cierre") if previo else None
                 if not pm:
                     return {**base, "resultado": "sin datos"}
                 mes += s * (p0 / pm - 1)
         if g.get("sentido") == "contra_mes":
-            r *= -1 if mes > 0 else 1
+            r *= anotados[2 * k][1] if anotados else -1 if mes > 0 else 1
         netos.append(r - sum(abs(s) * costo(a) for a, s in patas.items()))
     # `base_pb`: lo que el índice da en un día cualquiera; la pieza solo se lleva lo que agrega.
     neto = 1e4 * sum(netos) / len(netos) - g.get("base_pb", 0.0)
@@ -387,7 +407,7 @@ def informe(piezas: list[dict], w: dict[str, dict], voces: list[dict], registros
          "cambia ningún libro."), "", "Cada pieza pesa por lo que demostró con datos que no había visto.", "",
          "| pieza | ¿vota? | peso (pb) | por qué |", "|---|---|---:|---|"]
     for k, x in sorted(w.items(), key=lambda kv: (-kv[1]["peso"], kv[0])):
-        L.append(f"| {por[k]['nombre']} | {'sí' if x['vota'] else 'no'} | {x['peso']:.0f} | {x['motivo']} |")
+        L.append(f"| {por[k]['nombre']} | {'sí' if x['vota'] else 'no'} | {x['peso']:.1f} | {x['motivo']} |")
     L += ["", "## Lo que viene", ""] + ([f"- {f}" for f in frases(voces, w)] or
                                         ["- Nada con fecha en las próximas dos semanas: esperar."])
     miradas = [r for r in registros if r.get("tipo") == "revision"][-5:]

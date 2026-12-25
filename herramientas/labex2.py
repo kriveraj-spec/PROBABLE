@@ -108,7 +108,7 @@ def informe(s: dict) -> str:
 
 def estudio(h: ex.Historia, diarias: dict[str, pd.DataFrame], caminos: int = ex.CAMINOS) -> dict:
     o = operaciones(h, diarias)
-    w = co.pesos(co.leer_piezas(), [])
+    w = co.pesos(co.leer_piezas(), [], **co.PRIMERA)
     tam = {p: co.TAMANO_MAX * (w[p]["peso"] / w[p]["espero_pb"]) * (2 * w[p]["prob"] - 1) for p in PIEZAS}
     return {"caminos": caminos, "frenos": {k: probar(o, col, tam) for k, col in FRENOS.items()}, "examen": en_el_examen(h, o, caminos)}
 

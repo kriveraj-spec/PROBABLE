@@ -265,6 +265,6 @@ def frases(l: pd.DataFrame, precio=lambda x: f"{x:,.2f}") -> list[str]:
         cuerpo += f", y aun así el precio {'subió' if sube else 'bajó'}"
     out.append(cuerpo + ".")
     out.append(f"El precio con más volumen fue {precio(u.poc)}.")
-    if abs(u.cvd_larga) >= 0.03:
+    if len(l) >= 4 and abs(u.cvd_larga) >= 0.03:
         out.append(f"En las últimas {min(LARGA, len(l))} velas dominan los {'compradores' if u.cvd_larga > 0 else 'vendedores'} ({100 * u.cvd_larga:+.0f} % del volumen).")
     return out

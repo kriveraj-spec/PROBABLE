@@ -1,0 +1,366 @@
+{
+ "una": {
+  "reglas": 15541,
+  "casos": 121,
+  "causas": 11,
+  "veredicto": "exagera",
+  "certeza": 0.897,
+  "promete": 0.739,
+  "cumple": 0.462,
+  "espero": 20.074,
+  "futuro": -3.0,
+  "dif_acierto": [
+   -0.277,
+   -0.324,
+   -0.229
+  ],
+  "dif_pb": [
+   -23.1,
+   -26.3,
+   -19.9
+  ],
+  "por_causa": {
+   "cambio de mes": {
+    "casos": 11,
+    "promete": 0.739,
+    "cumple": 0.534,
+    "espero": 20.2,
+    "futuro": 1.7
+   },
+   "cupones": {
+    "casos": 11,
+    "promete": 0.729,
+    "cumple": 0.454,
+    "espero": 21.1,
+    "futuro": -3.5
+   },
+   "dividendo_spy": {
+    "casos": 11,
+    "promete": 0.706,
+    "cumple": 0.557,
+    "espero": 20.4,
+    "futuro": 4.7
+   },
+   "empleo": {
+    "casos": 11,
+    "promete": 0.741,
+    "cumple": 0.436,
+    "espero": 19.4,
+    "futuro": -10.5
+   },
+   "feriados": {
+    "casos": 11,
+    "promete": 0.749,
+    "cumple": 0.538,
+    "espero": 19.9,
+    "futuro": 2.1
+   },
+   "fomc": {
+    "casos": 11,
+    "promete": 0.726,
+    "cumple": 0.447,
+    "espero": 19.8,
+    "futuro": -2.9
+   },
+   "ipc": {
+    "casos": 11,
+    "promete": 0.751,
+    "cumple": 0.379,
+    "espero": 19.3,
+    "futuro": -11.0
+   },
+   "opciones": {
+    "casos": 11,
+    "promete": 0.739,
+    "cumple": 0.452,
+    "espero": 20.3,
+    "futuro": -2.6
+   },
+   "quincena": {
+    "casos": 11,
+    "promete": 0.759,
+    "cumple": 0.436,
+    "espero": 19.7,
+    "futuro": -6.2
+   },
+   "silencio": {
+    "casos": 11,
+    "promete": 0.719,
+    "cumple": 0.465,
+    "espero": 21.4,
+    "futuro": 1.2
+   },
+   "subasta_larga": {
+    "casos": 11,
+    "promete": 0.772,
+    "cumple": 0.386,
+    "espero": 19.4,
+    "futuro": -5.8
+   }
+  }
+ },
+ "mil": {
+  "reglas": 58,
+  "casos": 58,
+  "causas": 9,
+  "veredicto": "exagera",
+  "certeza": 0.923,
+  "promete": 0.77,
+  "cumple": 0.534,
+  "espero": 22.873,
+  "futuro": 4.83,
+  "dif_acierto": [
+   -0.236,
+   -0.479,
+   0.007
+  ],
+  "dif_pb": [
+   -18.0,
+   -30.2,
+   -5.9
+  ],
+  "por_causa": {
+   "cambio de mes": {
+    "casos": 11,
+    "promete": 0.827,
+    "cumple": 0.727,
+    "espero": 28.0,
+    "futuro": 13.0
+   },
+   "cupones": {
+    "casos": 2,
+    "promete": 0.626,
+    "cumple": 0.0,
+    "espero": 16.7,
+    "futuro": -36.4
+   },
+   "dividendo_spy": {
+    "casos": 7,
+    "promete": 0.74,
+    "cumple": 1.0,
+    "espero": 23.4,
+    "futuro": 37.1
+   },
+   "empleo": {
+    "casos": 5,
+    "promete": 0.716,
+    "cumple": 0.6,
+    "espero": 20.1,
+    "futuro": 0.6
+   },
+   "feriados": {
+    "casos": 9,
+    "promete": 0.753,
+    "cumple": 0.556,
+    "espero": 22.0,
+    "futuro": 8.3
+   },
+   "fomc": {
+    "casos": 8,
+    "promete": 0.803,
+    "cumple": 0.25,
+    "espero": 24.1,
+    "futuro": -6.8
+   },
+   "opciones": {
+    "casos": 6,
+    "promete": 0.8,
+    "cumple": 0.5,
+    "espero": 21.9,
+    "futuro": -8.0
+   },
+   "quincena": {
+    "casos": 6,
+    "promete": 0.77,
+    "cumple": 0.0,
+    "espero": 19.3,
+    "futuro": -13.8
+   },
+   "subasta_larga": {
+    "casos": 4,
+    "promete": 0.738,
+    "cumple": 0.75,
+    "espero": 20.5,
+    "futuro": 14.5
+   }
+  }
+ },
+ "sin_conocidas": {
+  "una": {
+   "reglas": 13220,
+   "casos": 99,
+   "causas": 9,
+   "veredicto": "exagera",
+   "certeza": 0.898,
+   "promete": 0.74,
+   "cumple": 0.467,
+   "espero": 20.183,
+   "futuro": -2.179,
+   "dif_acierto": [
+    -0.273,
+    -0.334,
+    -0.213
+   ],
+   "dif_pb": [
+    -22.4,
+    -26.0,
+    -18.8
+   ],
+   "por_causa": {
+    "cambio de mes": {
+     "casos": 11,
+     "promete": 0.739,
+     "cumple": 0.534,
+     "espero": 20.2,
+     "futuro": 1.7
+    },
+    "cupones": {
+     "casos": 11,
+     "promete": 0.729,
+     "cumple": 0.454,
+     "espero": 21.1,
+     "futuro": -3.5
+    },
+    "dividendo_spy": {
+     "casos": 11,
+     "promete": 0.706,
+     "cumple": 0.557,
+     "espero": 20.4,
+     "futuro": 4.7
+    },
+    "feriados": {
+     "casos": 11,
+     "promete": 0.749,
+     "cumple": 0.538,
+     "espero": 19.9,
+     "futuro": 2.1
+    },
+    "ipc": {
+     "casos": 11,
+     "promete": 0.751,
+     "cumple": 0.379,
+     "espero": 19.3,
+     "futuro": -11.0
+    },
+    "opciones": {
+     "casos": 11,
+     "promete": 0.739,
+     "cumple": 0.452,
+     "espero": 20.3,
+     "futuro": -2.6
+    },
+    "quincena": {
+     "casos": 11,
+     "promete": 0.759,
+     "cumple": 0.436,
+     "espero": 19.7,
+     "futuro": -6.2
+    },
+    "silencio": {
+     "casos": 11,
+     "promete": 0.719,
+     "cumple": 0.465,
+     "espero": 21.4,
+     "futuro": 1.2
+    },
+    "subasta_larga": {
+     "casos": 11,
+     "promete": 0.772,
+     "cumple": 0.386,
+     "espero": 19.4,
+     "futuro": -5.8
+    }
+   }
+  },
+  "mil": {
+   "reglas": 45,
+   "casos": 45,
+   "causas": 7,
+   "veredicto": "exagera",
+   "certeza": 0.923,
+   "promete": 0.771,
+   "cumple": 0.578,
+   "espero": 22.958,
+   "futuro": 7.354,
+   "dif_acierto": [
+    -0.193,
+    -0.486,
+    0.1
+   ],
+   "dif_pb": [
+    -15.6,
+    -30.9,
+    -0.3
+   ],
+   "por_causa": {
+    "cambio de mes": {
+     "casos": 11,
+     "promete": 0.827,
+     "cumple": 0.727,
+     "espero": 28.0,
+     "futuro": 13.0
+    },
+    "cupones": {
+     "casos": 2,
+     "promete": 0.626,
+     "cumple": 0.0,
+     "espero": 16.7,
+     "futuro": -36.4
+    },
+    "dividendo_spy": {
+     "casos": 7,
+     "promete": 0.74,
+     "cumple": 1.0,
+     "espero": 23.4,
+     "futuro": 37.1
+    },
+    "feriados": {
+     "casos": 9,
+     "promete": 0.753,
+     "cumple": 0.556,
+     "espero": 22.0,
+     "futuro": 8.3
+    },
+    "opciones": {
+     "casos": 6,
+     "promete": 0.8,
+     "cumple": 0.5,
+     "espero": 21.9,
+     "futuro": -8.0
+    },
+    "quincena": {
+     "casos": 6,
+     "promete": 0.77,
+     "cumple": 0.0,
+     "espero": 19.3,
+     "futuro": -13.8
+    },
+    "subasta_larga": {
+     "casos": 4,
+     "promete": 0.738,
+     "cumple": 0.75,
+     "espero": 20.5,
+     "futuro": 14.5
+    }
+   }
+  }
+ },
+ "previa": {
+  "tau": 2.5,
+  "ajuste": {
+   "2.5": -4.8368,
+   "5.0": -4.8489,
+   "10.0": -4.9187,
+   "15.0": -5.0333,
+   "20.0": -5.1645
+  },
+  "prueba": {
+   "2.5": -4.6619,
+   "5.0": -4.679,
+   "10.0": -4.7786,
+   "15.0": -4.9309,
+   "20.0": -5.0967
+  },
+  "mejora": true
+ }
+}

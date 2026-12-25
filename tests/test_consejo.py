@@ -23,7 +23,10 @@ def _vivo(n, media, sd=10.0, pieza="x"):
 def test_las_piezas_reales_se_leen_y_solo_vota_lo_que_paso_su_prueba():
     piezas = co.leer_piezas()
     w = co.pesos(piezas, [])
-    assert {k for k, x in w.items() if x["vota"]} == {"fed", "rebalanceo", "rebalanceo_pares", "empleo"}
+    assert {k for k, x in w.items() if x["vota"]} == {"empleo"}
+    w1 = co.pesos(piezas, [], **co.PRIMERA)
+    assert {k for k, x in w1.items() if x["vota"]} == {"fed", "rebalanceo", "rebalanceo_pares", "empleo"}
+    assert 0.75 < w["fed"]["prob"] < 0.80 and w["fed"]["prob"] > co.pesos(piezas, [], con_vieja=False)["fed"]["prob"]
     for p in piezas:
         assert p["dudas"] is not None and p["lab"], p["id"]
         if w[p["id"]]["vota"]:
@@ -31,9 +34,10 @@ def test_las_piezas_reales_se_leen_y_solo_vota_lo_que_paso_su_prueba():
 
 
 def test_encoge_y_cada_duda_corta_a_la_mitad():
-    limpio, dudoso = co.pesar(_p()), co.pesar(_p(dudas=["a"]))
+    limpio, dudoso = co.pesar(_p(), tau=20), co.pesar(_p(dudas=["a"]), tau=20)
     assert 0 < limpio["peso"] < 40 and dudoso["peso"] == pytest.approx(limpio["peso"] / 2, abs=0.1)
     debil = co.pesar(_p(evidencia={"media_pb": 200.0, "p": 0.30}))  # mucho pb pero casi todo ruido
+    assert 0 < co.pesar(_p())["prob"] < limpio["prob"]  # la previa de hoy desconfía más
     assert not debil["vota"] and debil["peso"] == 0
 
 
@@ -65,7 +69,7 @@ def test_agenda_usa_las_reglas_de_cada_laboratorio():
 
 
 def test_decide_antes_una_sola_vez_y_no_cuenta_dos_veces_la_misma_causa():
-    w = co.pesos(co.leer_piezas(), [])
+    w = co.pesos(co.leer_piezas(), [], **co.PRIMERA)
     voces, ya = _agenda(date(2026, 12, 21)), set()
     temprano = datetime(2026, 12, 23, 9, 3, tzinfo=UTC)
     d = {x["pieza"]: x for x in co.decidir(voces, w, temprano, ya)}
@@ -130,7 +134,7 @@ def test_la_mente_usa_el_consejo():
     for q in ("¿qué tienes en cuenta?", "¿cuánto pesan los indicadores de TradingView?", "¿a qué le haces caso?"):
         assert m.intencion(q) == "consejo", q
     t = "\n".join(m.contar_consejo(s))
-    assert "víspera de la Fed: peso" in t and "Escucho sin hacerles caso" in t and "LAB-85" in t
+    assert "informe de empleo, con el mercado al alza: peso" in t and "víspera de la Fed (78 %)" in t and "Escucho sin hacerles caso" in t and "LAB-85" in t
     j = "\n".join(m.juntar(s, AHORA))
     assert "lo correcto es esperar" in j and "2027-01-07" in j
     j = "\n".join(m.juntar(s, datetime(2027, 1, 7, 15, 0, tzinfo=UTC)))
