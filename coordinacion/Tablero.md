@@ -2,14 +2,11 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
-## 25 de diciembre de 2026 · Claude · Carácter y habilidades de PROBABLE
+## 25 de diciembre de 2026 · Claude · Tres ideas de blogs en años que nadie miró (LAB-R4)
 
-- **Pedido de Rivera:** seguir trabajando en la personalidad y las habilidades.
-- **Carácter:** opina y toma partido según cuántas de sus pruebas pasaron, sostiene o cede si le discuten, sigue el hilo de la conversación («¿y por qué?», «¿y Tesla?»), saluda con lo que hizo anoche y pone un tema suyo. Habla en porcentajes y no en puntos básicos. No dice que siente ni que está viva.
-- **Habilidades:** convierte una idea dicha en palabras en un experimento exacto. Si ya la probó, cuenta cómo salió; si no, la anota y entra primero en la tanda de la noche con el mismo juez. Calcula cuánto se puede perder con un monto usando su rango medido y compara el riesgo de dos activos. No dice cuál subirá.
-- **Error corregido:** al leer sin mayúsculas confundía «día» con el fondo DIA.
-- **No cambia:** órdenes, límites, pesos del consejo ni `paper.yml`. Los pedidos ocupan lugar en la tanda, no la agrandan.
-- **Pendiente:** revisión de Rivera. Los pedidos solo llegan a la noche cuando `pedidos_mente.jsonl` está en `main`.
+- **Pedido de Rivera:** seguir probando. Salen de Quantpedia y QuantRocket, que ya lee el lector.
+- **Resultado** ([detalle](../investigacion/LAB_R4_resultados.md)): ninguna pasa. Vender el hueco a la baja ganaba 35 pb por día en 2016–21 y pierde en 2022–24. El mes de resultados y las correlaciones que se aceleran no aparecen antes de los años de su autor.
+- **Método que queda:** las reglas de índices se juzgan en 1927–1992 con la biblioteca de French. Van once ideas de redes probadas y ninguna pasa.
 
 ## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
 
@@ -32,6 +29,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **La misma apuesta siempre:** el consejo guarda qué lado tomó al fijarse el cierre de entrada. Con ese lado sigue y califica, y avisa si no es el que miró antes de entrar.
 - **LAB-CAL1, la mente exagera su certeza:** en 1994–2015, donde prometía 74 % de futuros positivos salieron 46 % (121 casos con una sola comprobación) y donde prometía 77 % salieron 53 % (58 casos elegidos entre miles). Lo dice cuando habla de su certeza. [Tablas](../investigacion/LAB_CAL1_resultados.md).
 - **Certeza corregida (versión 2 del consejo):** previa de 2,5 pb y evidencia de 1994–2015. Vota solo el empleo; la Fed (78 %) y el rebalanceo (68 %; en 4 pares, 60 %) se anotan y califican sin apostar. La exageración baja de 24 a unos 5 puntos. Solo cambia el libro ficticio de la mente; la apuesta de rebalanceo ya anotada para el 31 de diciembre sigue igual. [Tablas](../investigacion/LAB_CAL2_resultados.md).
+
+## 25 de diciembre de 2026 · Claude · Carácter y habilidades de PROBABLE
+
+- **Pedido de Rivera:** seguir trabajando en la personalidad y las habilidades.
+- **Carácter:** opina y toma partido según cuántas de sus pruebas pasaron, sostiene o cede si le discuten, sigue el hilo de la conversación («¿y por qué?», «¿y Tesla?»), saluda con lo que hizo anoche y pone un tema suyo. Habla en porcentajes y no en puntos básicos. No dice que siente ni que está viva.
+- **Habilidades:** convierte una idea dicha en palabras en un experimento exacto. Si ya la probó, cuenta cómo salió; si no, la anota y entra primero en la tanda de la noche con el mismo juez. Calcula cuánto se puede perder con un monto usando su rango medido y compara el riesgo de dos activos. No dice cuál subirá.
+- **Error corregido:** al leer sin mayúsculas confundía «día» con el fondo DIA.
+- **No cambia:** órdenes, límites, pesos del consejo ni `paper.yml`. Los pedidos ocupan lugar en la tanda, no la agrandan.
+- **Pendiente:** revisión de Rivera. Los pedidos solo llegan a la noche cuando `pedidos_mente.jsonl` está en `main`.
 
 ## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
 
