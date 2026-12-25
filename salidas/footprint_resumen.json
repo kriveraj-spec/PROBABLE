@@ -1,76 +1,76 @@
 {
  "version": "footprint-v1",
- "generado": "2026-12-25T23:15:28.021750+00:00",
+ "generado": "2026-12-25T23:32:37.755398+00:00",
  "vota": false,
  "veredicto": "No anticipa la dirección: en 2022–2024, con Bitcoin y Ether, añadir el footprint no mejoró la predicción a 15 minutos ni a 1 hora, y operar con él acertó 49 % y no pagó los costes. Solo mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota. En acciones aún no se ha medido.",
  "miradas": {
   "BTCUSDT": {
    "nombre": "Bitcoin",
-   "cierre_vela": "2026-12-25T23:15:00+00:00",
-   "precio": 50018.02,
-   "frase": "En la vela casi parejo: delta 2.42 de 147 (+2 %). El precio con más volumen fue US$ 50,050. En las últimas 16 velas dominan los compradores (+5 % del volumen).",
+   "cierre_vela": "2026-12-25T23:30:00+00:00",
+   "precio": 49871.89,
+   "frase": "En la vela mandaron los vendedores: delta -8.15 de 77.0 (-11 %). El precio con más volumen fue US$ 49,870. En las últimas 16 velas dominan los compradores (+5 % del volumen).",
    "frases": [
-    "En la vela casi parejo: delta 2.42 de 147 (+2 %).",
-    "El precio con más volumen fue US$ 50,050.",
+    "En la vela mandaron los vendedores: delta -8.15 de 77.0 (-11 %).",
+    "El precio con más volumen fue US$ 49,870.",
     "En las últimas 16 velas dominan los compradores (+5 % del volumen)."
    ],
    "completo": true,
    "retraso_min": 0,
    "lado": "exacto",
    "lecturas": {
-    "delta_rel": 0.0164,
-    "cvd_corta": 0.0566,
-    "cvd_larga": 0.0492,
-    "vuelta": -0.1436,
-    "absorcion": -0.0252,
-    "deseq": 0.0909,
+    "delta_rel": -0.106,
+    "cvd_corta": 0.109,
+    "cvd_larga": 0.048,
+    "vuelta": 0.0343,
+    "absorcion": -0.01,
+    "deseq": -0.3,
     "apilados": 0.0,
     "divergencia": 0.0,
-    "poc_pos": 0.2227,
-    "sin_terminar": 0.7528,
-    "grandes": 0.0456,
-    "cierre_pos": 0.5686
+    "poc_pos": -0.3496,
+    "sin_terminar": 0.3295,
+    "grandes": -0.0776,
+    "cierre_pos": 0.161
    },
    "punto_control": 49450.0,
    "valor": [
     49200.0,
-    49840.0
+    49860.0
    ],
-   "delta_total_%": 1.9
+   "delta_total_%": 1.2
   },
   "ETHUSDT": {
    "nombre": "Ether",
-   "cierre_vela": "2026-12-25T23:15:00+00:00",
-   "precio": 1593.96,
-   "frase": "En la vela mandaron los compradores: delta 188 de 1 213 (+16 %). El precio con más volumen fue US$ 1,593.75. En las últimas 16 velas dominan los vendedores (-9 % del volumen).",
+   "cierre_vela": "2026-12-25T23:30:00+00:00",
+   "precio": 1588.51,
+   "frase": "En la vela mandaron los compradores: delta 987 de 2 216 (+45 %), y aun así el precio bajó. El precio con más volumen fue US$ 1,591.75. En las últimas 16 velas dominan los vendedores (-7 % del volumen).",
    "frases": [
-    "En la vela mandaron los compradores: delta 188 de 1 213 (+16 %).",
-    "El precio con más volumen fue US$ 1,593.75.",
-    "En las últimas 16 velas dominan los vendedores (-9 % del volumen)."
+    "En la vela mandaron los compradores: delta 987 de 2 216 (+45 %), y aun así el precio bajó.",
+    "El precio con más volumen fue US$ 1,591.75.",
+    "En las últimas 16 velas dominan los vendedores (-7 % del volumen)."
    ],
    "completo": true,
    "retraso_min": 0,
    "lado": "exacto",
    "lecturas": {
-    "delta_rel": 0.1552,
-    "cvd_corta": -0.1291,
-    "cvd_larga": -0.0895,
-    "vuelta": -0.0233,
-    "absorcion": -0.0197,
-    "deseq": 0.125,
+    "delta_rel": 0.4455,
+    "cvd_corta": 0.0854,
+    "cvd_larga": -0.07,
+    "vuelta": -0.019,
+    "absorcion": 0.0052,
+    "deseq": 0.0769,
     "apilados": 0.0,
     "divergencia": 0.0,
-    "poc_pos": 0.2969,
-    "sin_terminar": -0.5649,
-    "grandes": 0.0361,
-    "cierre_pos": 0.8244
+    "poc_pos": 0.1537,
+    "sin_terminar": -0.2836,
+    "grandes": 0.3668,
+    "cierre_pos": 0.1482
    },
    "punto_control": 1576.25,
    "valor": [
     1563.5,
-    1588.0
+    1589.0
    ],
-   "delta_total_%": -6.0
+   "delta_total_%": -4.2
   },
   "SPY": {
    "nombre": "SPY",
@@ -177,5 +177,5 @@
  },
  "avisos": [],
  "marcador_frase": "Una hora después de ver cada patrón: absorción: 10 veces, 50 % a favor, +3.9 pb de media; zona de desequilibrios: 7 veces, 29 % a favor, -22.3 pb de media; divergencia: 14 veces, 50 % a favor, -0.2 pb de media. Sin descontar costes.",
- "frase": "Bitcoin: En la vela casi parejo: delta 2.42 de 147 (+2 %). Ether: En la vela mandaron los compradores: delta 188 de 1 213 (+16 %). SPY: En la vela casi parejo: delta -32 mil de 3.4 M (-1 %)."
+ "frase": "Bitcoin: En la vela mandaron los vendedores: delta -8.15 de 77.0 (-11 %). Ether: En la vela mandaron los compradores: delta 987 de 2 216 (+45 %), y aun así el precio bajó. SPY: En la vela casi parejo: delta -32 mil de 3.4 M (-1 %)."
 }
