@@ -711,6 +711,12 @@ Usa mercado, letras y mineras de oro de Kenneth French; rendimiento a 10 años d
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CX1.md`.
 
+### LAB-SR1: Rotación de sectores en doce países fuera de EE. UU.: cada mes, los 3 sectores con mejor año contra todos los del país por igual, 1995–2024
+
+Usa Rendimientos mensuales por sector y país de Jensen, Kelly y Pedersen; una sola prueba, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SR1.md`.
+
 ### LAB-FP2: Leer el footprint de SPY, QQQ y NVDA (lado estimado) en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora que entra una vela tarde, con costes
 
 Usa volumen de compra y de venta agresiva por nivel de precio (footprint) de SPY, QQQ y NVDA, lado estimado, con frecuencia intradía (15 min a 1 hora).
