@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
+
+- **Pedido de Rivera:** probar, retar e innovar con el cerebro sin parar.
+- **Memoria larga (LAB-ML1):** 64 ideas propias vueltas a juzgar en 1994–2015: 4 confirmadas (el empleo en SPY y DIA contra TLT cuenta como una sola señal, ya conocida; SBUX y CVX antes de subastas, débiles), 16 se caen, 1 eco, 27 no alcanzan, 16 sin sustituto. De 17 fechas buscadas en lo viejo no pasa ninguna. [Tablas](../investigacion/LAB_ML1_resultados.md).
+- **Retador (LAB-RT1):** siete ataques a siete señales. Seis aguantan todo. El rebalanceo en cuatro pares queda en −2,1 pb sin su mejor 5 % de casos. Ningún peso cambia. La víspera de la Fed no se pudo atacar porque entra o sale a una hora del día. [Tablas](../investigacion/LAB_RT1_resultados.md).
+- **Mente:** cada noche usa las dos cosas para retirar ideas; ya no sostiene LAB-50, que LAB-SUB1 tumbó; suelta lecturas que nadie toma en siete reflexiones; cuenta qué aprendió. Un examen de 36 preguntas quedó como prueba automática.
+- **No cambia:** `paper.yml`, órdenes, límites ni pesos del consejo. El 2025 en adelante sigue sellado.
+- **Pendiente:** revisión de Rivera del PR. Primera señal en vivo de la mente: empleo, 7 al 8 de enero.
+
 ## 24 de diciembre de 2026 · Claude · Dos pares del rebalanceo entraron al revés
 
 - **Error:** `paper_rebalanceo` medía el mes desde el cierre del 1-dic y no del 30-nov, porque Alpaca incluye la barra del día final de la consulta. SPY−TLT dio −82 pb y era +163; SPY−IEF dio −105 y era +67. Los dos entraron largos en SPY y cortos en bonos cuando la regla pedía lo contrario. IWM−TLT salió bien (−91). `rebalanceo_vivo`, el laboratorio y `eventos_vivo` filtran por fecha y no tenían el error.

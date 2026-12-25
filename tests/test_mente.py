@@ -347,3 +347,32 @@ def test_sentir_no_falla_sin_las_ramas(monkeypatch, tmp_path):
     s = m.Saber()
     cli.sentir(s)
     assert s.ojos == {} and s.cuentas == {} and s.footprint == {}
+
+
+def test_lo_que_una_prueba_mejor_tumba_deja_de_ser_verdad(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    assert "LAB-50" in m.vigentes(s)
+    s.piezas = [{"id": "subastas", "nombre": "bonos antes de subastas", "lab": "LAB-SUB1", "paso": False,
+                 "reemplaza": ["LAB-50"], "regla": None}]
+    s.subastas = [date(2027, 1, 12)]
+    assert "LAB-50" not in m.vigentes(s) and "LAB-44" in m.vigentes(s)
+    assert not any(k == "LAB-50" for _, _, k in m.proximos_eventos(s, date(2026, 12, 28)))
+    assert any("LAB-SUB1" in x for x in m.quien_soy(s)["no_se"])
+
+
+def test_suelta_la_lectura_que_nadie_toma():
+    hist: dict = {}
+
+    def dia(n):
+        p = m.Propuesta("leer algo", "x", "Claude", 0.5, tipo="investigar")
+        return m.seguir([p], hist, [], f"2027-01-{n:02d}T10:00")
+    assert all(len(dia(n)) == 1 for n in range(1, m.PACIENCIA + 1))
+    assert dia(20) == [] and [h["estado"] for h in hist.values()] == ["soltada"] and dia(21) == []
+
+
+def test_la_misma_jugada_en_dos_activos_es_una_senal(tmp_path):
+    s = m.conocer(_raiz(tmp_path))
+    v = {"n": 1, "acierto": 0.6, "acierto_base": 0.5, "media_pb": 9.0}
+    s.larga = {f"X-{a}": {"veredicto": "confirmada", "descripcion": f"Comprar {a} contra TLT el día del empleo", "viejo": v}
+               for a in ("SPY", "DIA")}
+    assert m.confirmadas_por_tema(s) == {"Comprar SPY o DIA contra TLT el día del empleo": ["X-SPY", "X-DIA"]}

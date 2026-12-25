@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from probable import experimentador as ex
+from probable import libro_mente as lm
 from probable import memoria_larga as ml
 
 SORTEOS = 20000
@@ -20,7 +21,7 @@ CORRIDA = 8
 EPOCAS = ((1994, 1998), (1999, 2003), (2004, 2008), (2009, 2013), (2014, 2018), (2019, 2024))
 EPOCAS_MIN = 5
 CRISIS = (2008, 2009, 2020)
-RESISTENCIA_MIN = 4
+RESISTENCIA_MIN = lm.RESISTENCIA_MIN
 ATAQUES = {"viejos": "años viejos", "costos": "costos dobles", "suerte": "sin su suerte", "corrida": "fecha corrida",
            "epocas": "todas las épocas", "crisis": "sin las crisis", "muletas": "sin muletas"}
 

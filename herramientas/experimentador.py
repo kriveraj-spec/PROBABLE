@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 from probable import experimentador as ex
 from probable import libro_mente as lm
 from probable import memoria_larga as ml
+from probable import retador as rt
 from probable import sombra_mente as sm
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -180,6 +181,17 @@ def mercado(carpeta: Path) -> ex.Mercado:
     return ex.Mercado(c, {a: costo(a) for a in c.columns})
 
 
+def retar(libro: list[dict], ideas: dict[str, dict], ids: list[str], viejo: ex.Mercado, real: ex.Mercado) -> None:
+    """Lo recién confirmado pasa por los siete ataques de LAB-RT1: solo puede quitarle una idea al libro, no sumarle."""
+    especs = {r["id"]: r["espec"] for r in libro if r.get("espec")}
+    for i in ids:
+        senal = rt.de_espec(ex.Espec(**especs[i])) if ideas[i]["veredicto"] == "confirmada" and i in especs else None
+        if senal:
+            r = rt.atacar(senal, viejo, real)
+            ideas[i]["resistencia"] = r["resistencia"]
+            print("Retador: " + rt.frase(r))
+
+
 def juzgar_largo(libro: list[dict], estado: dict, real: ex.Mercado, carpeta: Path, semilla: int,
                  mercado_fn=ml.mercado) -> list[dict]:
     """Lo que pasó el diseño esta noche se mide también en 1994–2015 (LAB-ML1). Si las fuentes no responden, esas
@@ -194,6 +206,7 @@ def juzgar_largo(libro: list[dict], estado: dict, real: ex.Mercado, carpeta: Pat
     nuevas = ml.revisar(libro, estado, viejo, ml.parecido(viejo, real), semilla, real)
     for x in nuevas:
         print(f"Memoria larga: {x['id']} {x['veredicto']} (p {x['p_conjunta']:.4f}, nivel {x['nivel']:.5f})")
+    retar(libro, estado["larga"]["ideas"], [x["id"] for x in nuevas], viejo, real)
     return nuevas
 
 

@@ -638,3 +638,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa industrias y mercado de Kenneth French, curva del Tesoro, fechas de la Fed, el Tesoro y la BLS, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_ML1.md`.
+
+### LAB-RT1: Retador: siete ataques fijos (años viejos, costos dobles, sin suerte, fecha corrida, épocas, sin crisis, sin muletas) a las señales que votan y a las ideas confirmadas
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; barras diarias SIP 2016–2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_RT1.md`.

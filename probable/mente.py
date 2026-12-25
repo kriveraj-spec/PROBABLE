@@ -80,6 +80,8 @@ class Saber:
     consejo: list[dict] = field(default_factory=list)  # lo que el consejo decidió antes y cómo salió
     larga: dict = field(default_factory=dict)  # sus ideas juzgadas con 1994–2015 (probable/memoria_larga.py)
     buscadas: list[dict] = field(default_factory=list)  # la mejor idea vieja de cada fecha, comprobada en 2016–24
+    retos: list[dict] = field(default_factory=list)  # ataques a sus propias señales (probable/retador.py)
+    rangos: dict = field(default_factory=dict)  # último rango probable por activo y número de sesiones
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -131,6 +133,10 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     lab = _leer_json(raiz / "calibraciones" / "labml1.json", {})
     s.larga = (_leer_json(estado / "salidas" / "experimentador_estado.json", {}).get("larga") or lab.get("larga")
                or {}).get("ideas", {})
+    s.retos = _leer_json(raiz / "calibraciones" / "labrt1.json", [])
+    for x in _leer_jsonl(estado / "salidas" / "pronosticos.jsonl"):
+        if x.get("activo") and x.get("h") and x.get("cierre"):
+            s.rangos.setdefault(x["activo"], {})[x["h"]] = x
     s.buscadas = lab.get("descubrir", [])
     s.sombra = _leer_jsonl(estado / "salidas" / "sombra_mente.jsonl")
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
@@ -231,8 +237,8 @@ def quien_soy(s: Saber) -> dict:
         "se_hacer": [
             "Estimar el rango probable del precio (a 2 horas, 1 día, 5 días): cubre ~89–90 % en vivo (L20, L24).",
             *[f"Una señal de dirección con evidencia fuera de muestra: {v} ({k})." for k, v in vigentes(s).items()],
-            *[f"Una señal propia que aguantó 1994–2015 y 2022–24 con mi criterio estricto: {x['descripcion']} ({i})."
-              for i, x in confirmadas(s)],
+            *[f"Una señal propia que aguantó 1994–2015 y 2022–24 con mi criterio estricto: {que} ({', '.join(ids)})."
+              for que, ids in confirmadas_por_tema(s).items()],
             "Medir el riesgo del mes siguiente (no su dirección, L6).",
         ],
         "no_se": [
@@ -445,17 +451,29 @@ def confirmadas(s: Saber) -> list[tuple[str, dict]]:
     return [(i, x) for i, x in s.larga.items() if x.get("veredicto") == "confirmada"]
 
 
+def confirmadas_por_tema(s: Saber) -> dict[str, list[str]]:
+    """Las confirmadas agrupadas: la misma jugada en dos activos parecidos es una sola señal."""
+    grupos: dict[str, tuple[list[str], list[str]]] = {}
+    for i, x in confirmadas(s):
+        m = re.match(r"(Comprar|Vender) (\S+) (.*)", x["descripcion"])
+        clave = f"{m[1]} {{}} {m[3]}" if m else x["descripcion"]
+        g = grupos.setdefault(clave, ([], []))
+        g[0].append(m[2] if m else "")
+        g[1].append(i)
+    return {k.replace("{}", " o ".join(a), 1): ids for k, (a, ids) in grupos.items()}
+
+
 def contar_larga(s: Saber) -> list[str]:
     """Qué dijo la memoria larga (1994–2015) de sus propias ideas."""
     if not s.larga:
         return []
     n = Counter(x.get("veredicto") for x in s.larga.values())
     out = [(f"Con mi memoria larga (1994–2015, años que no había visto) volví a juzgar {len(s.larga)} ideas mías: "
-            f"{n['confirmada']} se confirman con mi criterio estricto, {n['eco']} eran un eco de otra señal, "
+            f"{n['confirmada']} se confirman con mi criterio estricto, {n['eco']} {'era' if n['eco'] == 1 else 'eran'} un eco de otra señal, "
             f"{n['no alcanza']} no alcanzan, {n['se cae']} se caen y {n['sin sustituto']} no tienen con qué compararse.")]
-    for i, x in confirmadas(s)[:3]:
-        v = x["viejo"]
-        out.append(f"Se confirma {i}: {x['descripcion']}. En {v['n']} casos viejos acertó {100 * v['acierto']:.0f} % "
+    for que, ids in confirmadas_por_tema(s).items():
+        v = s.larga[ids[0]]["viejo"]
+        out.append(f"Se confirma ({', '.join(ids)}): {que}. En {v['n']} casos viejos acertó {100 * v['acierto']:.0f} % "
                    f"contra {100 * v['acierto_base']:.0f} % en días cualquiera ({v['media_pb']:+.1f} pb netos).")
     ecos = [x for x in s.larga.values() if x.get("veredicto") == "eco"]
     if ecos:
@@ -1156,11 +1174,15 @@ def charla(s: Saber, pens: list, props: list, ahora: datetime) -> list[str]:
 
 
 def intencion(pregunta: str) -> str:
+    from probable import conversacion
     q = _norm(pregunta)
-    for nombre, patron in INTENCIONES:
-        if re.search(patron, q):
-            return nombre
-    return "buscar"
+    tipo = next((nombre for nombre, patron in INTENCIONES if re.search(patron, q)), "buscar")
+    if tipo == "objetar":
+        return tipo
+    persona = conversacion.intencion(pregunta)
+    if persona == "activo" and tipo not in ("hoy", "buscar", "pensamientos", "estado"):
+        return tipo  # preguntó por lo que ven los ojos, el footprint o las cuentas
+    return persona or tipo
 
 
 def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None = None,
@@ -1175,7 +1197,11 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
     lineas: list[str] = []
     evidencia: list[str] = []
     confianza = "alta"
-    if tipo == "saludo":
+    from probable import conversacion
+    persona = conversacion.contestar(s, tipo, pregunta, ahora)
+    if persona:
+        lineas, evidencia, confianza = list(persona[0]), list(persona[1]), persona[2]
+    elif tipo == "saludo":
         lineas = charla(s, pens, props, ahora)
         evidencia += ["salidas/experimentos_mente.jsonl", "salidas/sombra_mente.jsonl"]
         confianza = "alta: cuento mi estado desde mis propios registros"

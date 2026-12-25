@@ -111,3 +111,25 @@ def test_flujo_completo_por_la_herramienta(tmp_path, monkeypatch):
     assert he.libro_cerrar(datetime(2027, 1, 9, 15, 0, tzinfo=UTC)) == []
     otra = json.loads((tmp_path / "estado.json").read_text(encoding="utf-8"))
     assert otra["energia"] == 57 and otra["tamano_pct"] == est["tamano_pct"]
+
+
+def test_retira_lo_que_su_memoria_larga_o_el_retador_tumban():
+    for x, palabra in (({"veredicto": "se cae"}, "1994–2015"), ({"veredicto": "eco"}, "eco"),
+                       ({"veredicto": "confirmada", "resistencia": 3}, "3 de 7")):
+        est = lm.estado_vacio(AHORA)
+        lm.revisar_ideas(est, [(E, "prometedora")], {}, {}, AHORA)
+        ev = lm.revisar_ideas(est, [], {}, {}, AHORA, {E.id: x})
+        assert est["ideas"][E.id]["estado"] == "retirada" and palabra in ev[0]["motivo"]
+        assert lm.decidir(est, [_anotada()], AHORA) == []
+    est = lm.estado_vacio(AHORA)
+    lm.revisar_ideas(est, [(E, "prometedora")], {}, {}, AHORA)
+    assert lm.revisar_ideas(est, [], {}, {}, AHORA, {E.id: {"veredicto": "confirmada", "resistencia": 4}}) == []
+
+
+def test_cuenta_que_aprendio_aunque_nada_pase():
+    fila = {"id": "X-1", "preregistrado": "2027-01-04T09:03", "descripcion": "Comprar QQQ", "motivo": "p alto",
+            "diseno": {"p": 0.2, "media_pb": 3.0}, "verificacion": None}
+    vieja = {**fila, "id": "X-0", "preregistrado": "2027-01-03T09:03"}
+    t = lm.aprendizaje([vieja, fila], {}, [_anotada()], "2027-01-04")
+    assert "probé 1 ideas y ninguna pasó" in t and "Comprar QQQ; la dejé porque p alto" in t and "2027-01-07" in t
+    assert lm.aprendizaje([], {}, [], "2027-01-04") == ""

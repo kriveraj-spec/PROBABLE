@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-25",
  "causas": {
   "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
   "ruido": "No hay señal: acierta como una moneda.",
@@ -1228,6 +1228,62 @@
     "muchas herramientas"
    ],
    "referencia": "L-PR2"
+  },
+  {
+   "id": "LAB-SUB1",
+   "que": "TLT antes de subastas largas, solo con las que ya eran públicas 5 sesiones antes",
+   "resultado": "no_pasa",
+   "causas": [
+    "muestra_pequena",
+    "sin_replica"
+   ],
+   "porque": "En 2022–24 TLT rindió 8,9 pb menos por día que el resto, pero puede ser azar (p 0,142). En 2016–21 solo se pudo comprobar que el 25 % de las fechas ya era público. Deja sin sustento a LAB-50.",
+   "rasgos": [
+    "fecha pública",
+    "eventos",
+    "bonos"
+   ],
+   "referencia": "L-SUB1"
+  },
+  {
+   "id": "LAB-EX4",
+   "que": "cuánto apostar en cada señal del consejo (×1 a ×6), 10.000 caminos por combinación",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "×4 es el mayor tamaño que aguanta también si la ventaja es cero o va al revés. Con la ventaja encogida, aun así termina peor que SPY en 44 % de los caminos. Solo en el libro ficticio.",
+   "rasgos": [
+    "tamaño",
+    "simulación"
+   ],
+   "referencia": "investigacion/LAB_EX4_resultados.md"
+  },
+  {
+   "id": "LAB-ML1",
+   "que": "volver a juzgar en 1994–2015 las ideas propias que pasaron el diseño y buscar ahí una idea por fecha con flujo obligado",
+   "resultado": "mixto",
+   "causas": [
+    "sin_replica",
+    "sobreajuste"
+   ],
+   "porque": "De 64 ideas se confirman 4 (empleo en SPY y DIA contra TLT, que es una sola señal ya conocida; SBUX y CVX contra TLT 3 sesiones antes de una subasta larga, débiles), 16 se caen, 1 era un eco del empleo, 27 no alcanzan y 16 no tienen sustituto. De 17 fechas buscadas en lo viejo, ninguna pasa en 2016–24.",
+   "rasgos": [
+    "eventos",
+    "historia larga",
+    "sustitutos"
+   ],
+   "referencia": "L-ML1"
+  },
+  {
+   "id": "LAB-RT1",
+   "que": "siete ataques fijos a las señales que votan y a las ideas confirmadas",
+   "resultado": "mixto",
+   "causas": [],
+   "porque": "Seis de siete aguantan los siete ataques. El rebalanceo en cuatro pares depende de sus mejores casos: sin el mejor 5 % queda en −2,1 pb. Los ataques no son independientes ni suben el peso de nada. La Fed no se pudo atacar con cierres diarios.",
+   "rasgos": [
+    "robustez",
+    "eventos"
+   ],
+   "referencia": "L-RT1"
   }
  ]
 }

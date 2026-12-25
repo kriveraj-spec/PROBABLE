@@ -38,6 +38,7 @@ TAMANO_INICIAL, TAMANO_MIN, TAMANO_MAX = 0.10, 0.01, 1.0
 QUIEBRA = 0.01  # con menos de 1 % del capital ya no puede operar: lo anota como su mayor lección
 PROMOVER = ("candidata", "prometedora")
 ANIOS_MIN = 6  # de 9 años a favor en la vista año por año para promover
+RESISTENCIA_MIN = 4  # de los 7 ataques del retador (LAB-RT1); con menos, la idea se retira
 RETIRAR_N, RETIRAR_ACIERTO = 8, 0.5  # con 8 señales calificadas en sombra, si acierta ≤ 50 % o pierde: la retiro
 
 
@@ -111,9 +112,12 @@ def revisar_ideas(est: dict, cands: list[tuple[ex.Espec, str]], sombra: dict[str
     cuando = ahora.isoformat(timespec="seconds")
     eventos = []
     for i, idea in est["ideas"].items():
-        v = (larga or {}).get(i, {}).get("veredicto")
-        if idea["estado"] == "promovida" and v in ("se cae", "eco"):
+        x = (larga or {}).get(i, {})
+        v = x.get("veredicto")
+        rota = x.get("resistencia", RESISTENCIA_MIN) < RESISTENCIA_MIN
+        if idea["estado"] == "promovida" and (v in ("se cae", "eco") or rota):
             idea.update(estado="retirada", desde=cuando, motivo=(
+                f"intenté romperla y solo aguantó {x['resistencia']} de 7 ataques" if rota else
                 "en 1994–2015 la misma regla no funcionó" if v == "se cae" else
                 "sin los días del empleo y de la Fed deja de ganar: era un eco, no una señal propia"))
             eventos.append({"tipo": "retiro", "id": i, "registrada": cuando, "descripcion": idea["descripcion"],
