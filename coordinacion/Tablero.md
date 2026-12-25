@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · Dos flujos con fecha pasan en décadas no miradas (LAB-MM3 y LAB-MM3B)
+
+- **Por qué:** 2022–2024 da muy pocos eventos. Se eligieron dos causas con décadas de datos diarios gratis, con reglas subidas antes de ver resultados.
+- **Rebote de enero, pasa:** comprar las acciones con peor año y vender el mercado, de la última sesión de diciembre a la cuarta de enero. +266 pb por año en 31 eneros (p 0,0008). Aguanta los cinco ataques: +167 pb solo con empresas grandes y descontando su riesgo. Desde 2010 es más débil (+104, error 76). [Resultados](../investigacion/LAB_MM3_resultados.md), [ataques](../investigacion/LAB_MM3B_resultados.md).
+- **Bonos a fin de mes, pasa pero no es nuevo:** +13 pb sobre un día normal en 1990–2015 (p 0,004). Todo sale de los meses en que las acciones iban ganando (+22 contra −0,4): es el rebalanceo ya conocido. No se suma al consejo como voto aparte.
+- **Siguiente:** registrar una lista de acciones antes del cierre del 30 de diciembre y seguirla sin órdenes. Nada en vivo cambia.
+- **Lección:** L-MM3.
+
 ## 25 de diciembre de 2026 · Claude · Tres señales semanales en 50 criptos (LAB-MM2, no pasa)
 
 - **Pedido de Rivera:** seguir probando sin parar y actuar solo donde haya seguridad.
