@@ -674,3 +674,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CAL2.md`.
+
+### LAB-CX1: Salir a letras cuando acciones y bonos caen juntos (idea de Codex, CX04-B) probado en 1962–2015, con y sin oro
+
+Usa mercado, letras y mineras de oro de Kenneth French; rendimiento DGS10 de FRED, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CX1.md`.

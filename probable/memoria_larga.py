@@ -82,7 +82,7 @@ def _bajar(url: str, ruta: Path, esperas: tuple[int, ...] = (5, 20, 60)) -> byte
     return ruta.read_bytes()
 
 
-def tabla_french(texto: str) -> pd.DataFrame:
+def tabla_french(texto: str, desde: pd.Timestamp = INICIO) -> pd.DataFrame:
     """Primera tabla del CSV (retornos ponderados por valor), en fracción. −99,99 y −999 son huecos."""
     lineas = texto.splitlines()
     ini = next(i for i, x in enumerate(lineas[:-1]) if x.strip().startswith(",")
@@ -92,12 +92,12 @@ def tabla_french(texto: str) -> pd.DataFrame:
     d.index = pd.to_datetime(d.index.astype(str).str.strip(), format="%Y%m%d")
     d.columns = d.columns.str.strip()
     d = d.astype(float)
-    return (d.where(d > -99) / 100).loc[INICIO:CORTE]
+    return (d.where(d > -99) / 100).loc[desde:CORTE]
 
 
-def _french(carpeta: Path, cual: str) -> pd.DataFrame:
+def _french(carpeta: Path, cual: str, desde: pd.Timestamp = INICIO) -> pd.DataFrame:
     with zipfile.ZipFile(io.BytesIO(_bajar(_FRENCH + ARCHIVOS[cual], carpeta / f"{cual}.zip"))) as z:
-        return tabla_french(z.read(z.namelist()[0]).decode("latin-1"))
+        return tabla_french(z.read(z.namelist()[0]).decode("latin-1"), desde)
 
 
 def bono_10a(carpeta: Path) -> pd.Series:
