@@ -122,7 +122,7 @@ def test_una_orden_rechazada_no_pierde_el_dia_de_los_libros(tmp_path, monkeypatc
         mandadas.append(r.symbol)
         return N(id="1", status="accepted")
 
-    cli = N(get_account=lambda: N(equity="100000"), get_all_positions=lambda: [], get_orders=lambda: [], submit_order=submit)
+    cli = N(get_account=lambda: N(equity="100000"), get_all_positions=list, get_orders=list, submit_order=submit)
     for k, v in {"LIBROS_JSON": "l.json", "BITACORA": "o.jsonl", "RESUMEN": "r.md", "PARAR": "no"}.items():
         monkeypatch.setattr(cp, k, tmp_path / v)
     for modulo in ("paper_base", "paper_fomc", "paper_intradia", "paper_rebalanceo", "paper_subastas"):
@@ -141,3 +141,12 @@ def test_libros_guardados_antes_del_arreglo_tambien_se_corrigen():
     cierres, aperturas = _dos_dias(100.0, 103.0, 104.0)
     lb = {"efectivo": 0.0, "acciones": {"SPY": 10.0}, "previas": {"SPY": 4.0}, "historia": [["2026-12-28", 1000.0]]}
     assert cp.poner_al_dia({"x": lb}, cierres, aperturas)["x"]["efectivo"] == pytest.approx(-6 * 3)
+
+
+def test_la_historia_se_corrige_una_sola_vez_y_guarda_lo_publicado():
+    libros = {"x": {"efectivo": 5.0, "acciones": {"SPY": 1.0}, "historia": [["2026-12-23", 100.0], ["2026-12-24", 110.0], ["2026-12-28", 120.0]]}}
+    dif = {"libros": {"x": {"2026-12-23": 1.0, "2026-12-24": -2.0}, "otro": {"2026-12-24": 1.0}}}
+    for _ in range(2):
+        cp.corregir_historia(libros, dif)
+    assert libros["x"]["historia"] == [["2026-12-23", 101.0], ["2026-12-24", 108.0], ["2026-12-28", 118.0]]
+    assert libros["x"]["efectivo"] == 3.0 and libros["x"]["historia_publicada"][1] == ["2026-12-24", 110.0]

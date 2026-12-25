@@ -27,6 +27,7 @@ from herramientas import cuenta_paper as cp
 RAIZ = cp.RAIZ
 SALTADA = "2026-12-17"  # los libros no se guardaron ese día: Alpaca rechazó una orden y la corrida murió
 CORTE = "2026-12-24"
+CORRECCION = cp.CORRECCION
 
 
 def de_rama(rama: str, ruta: str) -> str:
@@ -69,12 +70,19 @@ def parte_libros() -> dict:
     pronos = jsonl(de_rama("estado-paper", "salidas/pronosticos.jsonl"))
     ses = list(mcal.get_calendar("NYSE").schedule("2026-11-01", "2027-02-15").index)
     args = (cierres, aperturas, pdx.vix_vivo(), pronos, ses)
-    vueltas = {"copia": repetir(*args, (SALTADA,), False), "real": repetir(*args, (SALTADA,), True),
+    crudos = vigilar_tom.descargar(cp.ETF, dividendos=False).loc[:CORTE]
+    vueltas = {"copia": repetir(crudos, aperturas, *args[2:], (SALTADA,), False), "real": repetir(*args, (SALTADA,), True),
                "sin_salto": repetir(*args, (), True)}
 
     def final(lb: dict) -> float:
         h = [x for x in lb["historia"] if x[0] <= CORTE]
         return round(100 * (h[-1][1] / cp.CAPITAL_LIBRO - 1), 2)
+    # Corrección por día = real − copia: lo que la repetición no imita (hora exacta del VIX) se cancela en la resta.
+    correccion = {}
+    for n in publicados:
+        a, b = (dict(vueltas[k][n]["historia"]) for k in ("copia", "real"))
+        correccion[n] = {d: round(b[d] - a[d], 2) for d, _ in publicados[n]["historia"] if d in a and d in b}
+    CORRECCION.write_text(json.dumps({"hasta": CORTE, "libros": correccion}, indent=1), encoding="utf-8")
     return {n: {"publicado": final(publicados[n]), **{k: final(v[n]) for k, v in vueltas.items()}} for n in publicados}
 
 
@@ -153,9 +161,9 @@ def informe(r: dict) -> str:
     if isinstance(r.get("libros"), dict) and "error" not in r["libros"]:
         t += [f"## Libros de la cuenta paper, del 9 al {CORTE} (rendimiento %)", "",
               ("«copia» repite la cuenta vieja y debe parecerse a lo publicado; «real» paga la apertura siguiente y cuenta "
-               "dividendos; «sin salto» además no pierde el 17-dic."), "",
-              "| libro | publicado | copia | real | sin salto |", "|---|---:|---:|---:|---:|"]
-        t += [f"| {n} | {x['publicado']:+.2f} | {x['copia']:+.2f} | {x['real']:+.2f} | {x['sin_salto']:+.2f} |"
+               "dividendos; «sin salto» además no pierde el 17-dic. «corregido» = publicado + real − copia: es lo que pasa al marcador."), "",
+              "| libro | publicado | corregido | copia | real | sin salto |", "|---|---:|---:|---:|---:|---:|"]
+        t += [f"| {n} | {x['publicado']:+.2f} | {x['publicado'] + x['real'] - x['copia']:+.2f} | {x['copia']:+.2f} | {x['real']:+.2f} | {x['sin_salto']:+.2f} |"
               for n, x in sorted(r["libros"].items(), key=lambda y: -y[1]["real"])]
     if isinstance(r.get("calificaciones"), dict) and "error" not in r["calificaciones"]:
         t += ["", "## Calificaciones", "", "| qué | casos | acierto antes | ahora | cambian |", "|---|---:|---:|---:|---:|"]

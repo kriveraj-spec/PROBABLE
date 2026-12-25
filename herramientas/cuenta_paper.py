@@ -40,6 +40,7 @@ TOPE_ORDEN = 30_000.0  # dólares por orden
 TOPE_EXPOSICION = 0.95  # fracción del patrimonio paper que puede quedar invertida (bruto)
 LIBROS_JSON = RAIZ / "salidas" / "paper_libros.json"
 BITACORA = RAIZ / "salidas" / "paper_ordenes.jsonl"
+CORRECCION = RAIZ / "calibraciones" / "libros_correccion_2026-12.json"  # de `labaud1`: del 9 al 24-dic-2026
 PARAR = RAIZ / "salidas" / "PARAR_PAPER"
 RESUMEN = RAIZ / "coordinacion" / "Cuenta_paper.md"
 VOL_OBJETIVO = 15.0  # % anual
@@ -169,6 +170,20 @@ def leer_libros() -> dict:
 
 def valor(libro: dict, precios: pd.Series) -> float:
     return libro["efectivo"] + sum(q * float(precios[a]) for a, q in libro["acciones"].items())
+
+
+def corregir_historia(libros: dict, correccion: dict) -> dict:
+    """Una sola vez: rehace el marcador del 9 al 24-dic-2026, cuando se anotaba el cierre en vez de la apertura y no se
+    contaban dividendos. Guarda lo que se publicó en `historia_publicada`. No toca las acciones ni manda órdenes."""
+    for n, dif in correccion["libros"].items():
+        lb = libros.get(n)
+        if not lb or not dif or "historia_publicada" in lb:
+            continue
+        ultimo = dif[max(dif)]
+        lb["historia_publicada"] = [list(x) for x in lb["historia"]]
+        lb["historia"] = [[d, round(v + dif.get(d, ultimo if d > max(dif) else 0.0), 2)] for d, v in lb["historia"]]
+        lb["efectivo"] += ultimo
+    return libros
 
 
 def _marca_antigua(lb: dict, cierres: pd.DataFrame) -> dict | None:
@@ -363,6 +378,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.enviar and any(lb["historia"] and lb["historia"][-1][0] == hoy for lb in libros.values()):
         print(f"Los libros ya se rebalancearon con el cierre de {hoy}; no se repite.")
         return
+    if CORRECCION.exists():
+        libros = corregir_historia(libros, json.loads(CORRECCION.read_text(encoding="utf-8")))
     libros = poner_al_dia(libros, c.cierres, c.aperturas)
     libros = rebalancear(libros, {n: f(c) for n, f in ESTRATEGIAS.items()}, precios, hoy)
     cuenta = cli.get_account()
