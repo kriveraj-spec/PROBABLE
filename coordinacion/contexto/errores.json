@@ -1375,6 +1375,109 @@
     "en vivo"
    ],
    "referencia": "investigacion/LAB53.md"
+  },
+  {
+   "id": "AUD-E1",
+   "que": "Limitaciones de LAB-E1 y la calificación al cierre de entrada",
+   "resultado": "falla",
+   "causas": [
+    "operacion",
+    "retraso_datos"
+   ],
+   "porque": "Se reproduce 108/180 netos. Dos fechas erróneas, una omitida, siete anuncios movidos al lunes y decisión al mismo cierre. El primer intento de auditoría exigió por error 50 sesiones NYSE completas incluso en festivos de bonos. Corregido a 50 observaciones comunes. La pista subsiste con calendario corregido y filtro D−2. Evitar equiparar p de media y acierto.",
+   "rasgos": [],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "M03-BC",
+   "que": "Víspera de anuncios del BCE y Banco de Inglaterra en acciones europeas en dólares",
+   "resultado": "mixto",
+   "causas": [
+    "muestra_pequena",
+    "informacion_repetida"
+   ],
+   "porque": "En juicio 15/24 cada uno, Holm 0,626 y 0,683. Cuatro aciertos compartidos, quedan 11/20 cada uno sin solape. Sin confirmación. Revisión de Claude: 16 de 24 vísperas del BoE y 6 de 24 del BCE son día de la Fed. Sin ellas, 13/25 y −0,1 pb en 2022–24 (días sin repetir). No es una réplica independiente, y con 24 casos no se descarta un efecto menor. Separar siempre la Fed.",
+   "rasgos": [
+    "BCE",
+    "BoE",
+    "víspera monetaria europea"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "M03-FM",
+   "que": "Rebalanceo de fin de mes entre acciones y bono local a diez años en Europa y Japón",
+   "resultado": "no_pasa",
+   "causas": [
+    "deriva",
+    "sin_replica"
+   ],
+   "porque": "Medias negativas de diseño. En juicio 21/36 y 16/34, frente a 22/36 y 24/34 siempre largo en el diferencial, Holm 1.",
+   "rasgos": [
+    "fin de mes Europa",
+    "fin de mes Japón",
+    "JGB"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "LAB-M03",
+   "que": "Presión de compra de dólares por importadores en fechas gotobi con referencia diaria del BCE",
+   "resultado": "no_pasa",
+   "causas": [
+    "sin_replica",
+    "costos"
+   ],
+   "porque": "En juicio 101/190 frente a 59,56 % de control. −4,06 pb, Holm 1. No inferir comportamiento a minutos del fixing.",
+   "rasgos": [
+    "gotobi",
+    "pagos japoneses",
+    "USDJPY diario"
+   ],
+   "referencia": "L-M03"
+  },
+  {
+   "id": "AUD-233",
+   "que": "Auditoría del experimentador autónomo de eventos de PR 233 y 237",
+   "resultado": "falla",
+   "causas": [
+    "operacion",
+    "informacion_repetida"
+   ],
+   "porque": "#233 corta por ancla. #238 corrigió las salidas del diseño, pero admite entradas de juicio previas. Se decide con el mismo cierre y se redondea p antes de LORD++ incluso en el metaanálisis. Con ventanas solapadas el placebo iid de #233 rechazó 73 de 500 simulaciones sin señal al 5 %. No interpretar el marcador neto como acierto de dirección. Revisión de Claude (25-dic): el nivel exigido desde la prueba 42 es menor que el p mínimo posible (1/40.001). Van 64 pruebas y ninguna habría cambiado de veredicto (mejor p 0,0039).",
+   "rasgos": [],
+   "referencia": "L-M02"
+  },
+  {
+   "id": "LAB-PD1",
+   "que": "Cuota competitiva adjudicada a intermediarios primarios del Tesoro frente a su mediana previa de seis subastas del mismo plazo, TLT de 14 a 16 NY",
+   "resultado": "no_pasa",
+   "causas": [
+    "deriva",
+    "costos"
+   ],
+   "porque": "Diseño 62/143 frente a 78/143. En 2022–24 acierta 58/105 frente a 61/105 de siempre sube, p 0,7410. +0,019 pb netos y −2,80 al duplicar costes. No confundir con LAB-50, que usa fechas anteriores a subastas.",
+   "rasgos": [
+    "adjudicaciones competitivas",
+    "primary dealers",
+    "inventario de duración"
+   ],
+   "referencia": "L-PD1"
+  },
+  {
+   "id": "CX04",
+   "que": "Salir de SPY a efectivo cuando oro y bonos caen juntos a 20 sesiones (solo, con SPY cayendo, con memoria de cinco salidas o con meses parecidos), y cambiar de SPY a QQQ por liderazgo",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "sin_replica"
+   ],
+   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y obligar cinco sesiones al mes en QQQ pierde en ambos tramos. Recalculado con precios de Alpaca, salvo QQQ. No dar voto.",
+   "rasgos": [
+    "refugios correlacionados",
+    "veto conjunto GLD TLT"
+   ],
+   "referencia": "L-CX04"
   }
  ]
 }

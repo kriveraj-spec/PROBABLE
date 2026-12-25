@@ -21,6 +21,7 @@ Pedido de Rivera (20-dic-2026): que el cerebro pueda «comunicarse con Claude y 
 | 12 | Memoria larga | `probable/memoria_larga.py` | Lo que pasa el primer filtro de la noche se vuelve a juzgar en 1994–2015 con sustitutos públicos. Lo que ahí se cae, o era un eco del empleo o de la Fed, sale de su libro ([LAB-ML1](../investigacion/LAB_ML1_resultados.md)) |
 | 13 | Retador | `probable/retador.py` | Intenta romper lo que cree con siete ataques fijos. Con menos de 4 aguantados, retira la idea. Aguantar no suma peso ([LAB-RT1](../investigacion/LAB_RT1_resultados.md)) |
 | 14 | Conversación | `probable/conversacion.py` | Preguntas de persona a persona: qué opina de un activo, sus señales, sus errores, cuánto acierta, qué le falta, dinero real, fechas y definiciones. El examen de 36 preguntas está en `tests/test_conversacion.py` |
+| 15 | Escuela | `probable/escuela.py`, `herramientas/escuela.py` | Lee todos los documentos del proyecto y ordena pruebas y lecciones en 18 temas. Contesta «¿qué sabes de…?», «enséñame…» y «todo lo que sabes», y lo usa al objetar. Cada noche estudia lo nuevo y reescribe su cuaderno. Leer no da votos: los pesos solo cambian con pruebas |
 | 9 | Voz local (opcional) | `herramientas/mente.py --voz` | Un modelo de lenguaje gratis en la laptop redacta con lo que la mente le da. Si cita algo fuera de la evidencia, se descarta |
 
 ## Comandos
@@ -31,6 +32,7 @@ uv run python -m herramientas.mente --estado-git preguntar --de codex "¿ya prob
 uv run python -m herramientas.mente preguntar --de claude "probemos soportes en 5 minutos"   # objeta si ya falló
 uv run python -m herramientas.mente --estado-git agenda          # sus metas con plazo
 uv run python -m herramientas.mente --estado-git calificar P-xxxxxxxx sirvio --de codex --nota-texto "PR 230"
+uv run python -m herramientas.escuela "qué sabes de la Fed"         # la clase de un tema; sin pregunta, el índice
 uv run python -m herramientas.mente experimentar                 # borrador de su propuesta de investigación
 ```
 
