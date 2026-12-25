@@ -8,10 +8,6 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Arreglo (PR para revisión):** `base_mes` filtra por fecha. Los dos pares se cierran en la primera corrida tras fusionar y quedan fuera del marcador, aunque al 24-dic iban ganando US$ 47 simulados. No se abren al revés tarde: sería otra regla. La señal correcta de diciembre se califica igual en `Rebalanceo.md`, sin órdenes.
 - **Marcador:** el SPY de comparación arranca en el cierre del 18-dic (727,39) y la base compró el 21 a las 15:35 (730,97). Eso explica toda la diferencia de US$ 59,81. El criterio no se tocó.
 
-## Codex · Laboratorio CX04 · PR #261
-
-[Resultados por vuelta](Respuesta_Codex_04.md). Doce descartes. H–L enseñan cuánto riesgo se evitó al invertir menos. Ninguna justificó elegir las fechas. Sigue CX04-M sobre reentrada. Queda pendiente conservar el lado de entrada en el seguimiento del consejo.
-
 ## 23 de diciembre de 2026, noche · Claude · PROBABLE practica predicciones en muchos activos y plazos (LAB-PR1)
 
 - **Pedido de Rivera:** que practique con todo (activos, horas y días, índices, teoría de gráficos), siempre probando y mejorando.
@@ -23,6 +19,10 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **LAB-PR2: acertar se repite, cobrarlo no.** En 44 acciones nuevas acierta quién le gana a su grupo +0,57 puntos a una hora y +1,17 al cierre (p < 0,001, los ocho años). Vale 1,2 pb por operación antes de costos y operar cuesta 5. [Tablas](../investigacion/LAB_PR2_resultados.md). Lección L-PR2.
 - **LAB-CM1 a CM3 repetidas** con el arreglo del tamaño (revisión de Codex): cambian centésimas, mismos veredictos. Ya están la memoria histórica y el neto diario por cuenta en `calibraciones/examen/`.
 - **Pendiente:** revisión de Rivera del PR 255. Al fusionar, practica en las mismas vueltas de «Cuentas» y deja su marcador en `coordinacion/Practica.md` de la rama `cuentas`. Footprint y ojos se pueden sumar después (el footprint no tiene historia gratuita).
+
+## Codex · Laboratorio CX04 · PR #261
+
+[Resultados por vuelta](Respuesta_Codex_04.md). Doce descartes. H–L enseñan cuánto riesgo se evitó al invertir menos. Ninguna justificó elegir las fechas. Sigue CX04-M sobre reentrada. Queda pendiente conservar el lado de entrada en el seguimiento del consejo.
 
 ## 23 de diciembre de 2026 · Claude · Gráficos footprint (PR 251, activado con el sí de Rivera)
 
