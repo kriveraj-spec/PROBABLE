@@ -1484,7 +1484,7 @@
     "regimen",
     "sin_replica"
    ],
-   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y obligar cinco sesiones al mes en QQQ pierde en ambos tramos. Recalculado con precios de Alpaca, salvo QQQ. No dar voto.",
+   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y llevar QQQ cinco sesiones al mes, obligado o solo cuando convence, pierde contra SPY en ambos tramos. Recalculado con precios de Alpaca, salvo la versión obligada. No dar voto.",
    "rasgos": [
     "refugios correlacionados",
     "veto conjunto GLD TLT"
@@ -1581,6 +1581,70 @@
     "gap down"
    ],
    "referencia": "L-R4"
+  },
+  {
+   "id": "LAB-CX1",
+   "que": "Salir de acciones a letras del Tesoro cuando acciones y bonos caen juntos a 20 sesiones, con y sin oro, en 1962–2015",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "sin_replica"
+   ],
+   "porque": "En 54 años elegir esos días no supera al azar (p 0,18 sin oro y 0,28 con mineras de oro) y salir cuesta 3,4 % y 2,0 % acumulado. Ayudó en 1962–79 y en 2022, y perdió o no sumó desde 1980. En 2008 los bonos subieron y la alarma casi no sonó. Pista vista después de medir, sin probar: quizá solo sirva con inflación en subida.",
+   "rasgos": [
+    "acciones y bonos caen juntos",
+    "salida a efectivo"
+   ],
+   "referencia": "L-CX1"
+  },
+  {
+   "id": "CX04-H",
+   "que": "Ajustar cuánto SPY tener según el tamaño de sus pérdidas recientes, esperar tras varios fallos del pronóstico, recortar a mediodía o aprender el tamaño castigando pérdidas",
+   "resultado": "no_pasa",
+   "causas": [
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "La versión base reduce la peor caída a 13 % y 11 % frente a 34 % y 24,5 % de SPY, pero gana 80 % contra 139 % en 2016–21 y casi igual en 2022–24 (29,3 % contra 28,2 %). Las variantes ganan menos. Repite LAB-17: el tamaño por riesgo es un freno, no una fuente de ganancia. Base recalculada con precios de Alpaca; las variantes solo leídas.",
+   "rasgos": [
+    "tamaño por volatilidad",
+    "presupuesto de pérdidas"
+   ],
+   "referencia": "L12"
+  },
+  {
+   "id": "LAB-R5",
+   "que": "tres ideas más de Quantpedia en años que sus autores no miraron: vender el índice cuando el RSI de 6 días cruza 80, venderlo en el vencimiento del petróleo WTI, y tener cada mes las 3 industrias con mejor año",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sin_replica"
+   ],
+   "porque": "RSI sobre 80, 1927–2010: vender pierde 22,0 pb por operación con costos; tras la señal el mercado sube más que en un día normal y se mueve menos. Vencimiento del petróleo, 1983–1997: +2,5 pb de exceso, p 0,40, negativo en 1983–89. Rotación de sectores, 2010–2024: +23,6 pb por mes sobre el mercado, p 0,10; positiva en todos los tramos, pero no alcanza.",
+   "rasgos": [
+    "RSI sobrecomprado",
+    "sobrecompra",
+    "índice muy subido",
+    "vencimiento del petróleo",
+    "rotación de sectores",
+    "impulso de industrias"
+   ],
+   "referencia": "L-R5"
+  },
+  {
+   "id": "LAB-SR1",
+   "que": "rotación de sectores en once países fuera de EE. UU.: cada mes, los 3 sectores con mejor año contra todos los del país por igual, julio de 2000 a 2024",
+   "resultado": "mixto",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "Pasa por poco la prueba registrada: +13,7 pb por mes, p 0,045, 9 de 11 países con datos a favor. No aguanta el ataque posterior: con costo doble p 0,10, sin tecnología p 0,12, sin Hong Kong p 0,08, y en EE. UU., donde se podría operar con fondos, −4,0 pb por mes en 2010–2024. No se adopta.",
+   "rasgos": [
+    "rotación de sectores",
+    "impulso de industrias",
+    "sectores por país"
+   ],
+   "referencia": "L-SR1"
   },
   {
    "id": "LAB-PR3",

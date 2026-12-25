@@ -10,6 +10,26 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Decisión fijada en el protocolo:** se deja de buscar cómo cobrar sola la lectura de gráficos en horas. La práctica diaria sigue, para medir en vivo y escoger entre compras que igual se harían.
 - **Pendiente:** el lunes 28 comprobar que cuentas y práctica arrancan con el código nuevo (probado el 25 con la memoria real y precios inventados).
 
+## 25 de diciembre de 2026 · Claude · La pista de los sectores, en otros países (LAB-SR1)
+
+- **Hecho:** la rotación de sectores de LAB-R5, con la regla ya fijada, en once países fuera de EE. UU. (Países Bajos no tiene suficientes empresas por sector). Los datos empiezan en 1999, así que la primera mitad es 2000–2009.
+- **Resultado** ([detalle](../investigacion/LAB_SR1_resultados.md)): pasa por poco, +13,7 pb por mes con p 0,045. No llega a la barra dura.
+- **Ataque** ([detalle](../investigacion/LAB_SR1_robustez.md)): con costo doble, sin tecnología o sin Hong Kong deja de pasar. En EE. UU. desde 2010 da −4,0 pb por mes.
+- **Decisión de Claude:** no se adopta. El protocolo daba vigilancia con fondos de EE. UU.; no se enciende porque justo ahí no funciona. Si Rivera la quiere igual, se puede anotar sin órdenes.
+
+## 25 de diciembre de 2026 · Claude · Segunda tanda de ideas de Quantpedia (LAB-R5)
+
+- **Pedido de Rivera:** seguir probando.
+- **Resultado** ([detalle](../investigacion/LAB_R5_resultados.md)): ninguna pasa. Vender el índice porque ya subió mucho pierde 22 pb por operación en 84 años. El vencimiento del petróleo no se repite en 1983–1997.
+- **Lo menos malo:** tener cada mes las 3 industrias con mejor año gana 23,6 pb por mes al mercado en 2010–2024 y es positiva en todos los tramos, con p 0,10. Es una pista. No se ajusta con estos años; haría falta otro mercado con datos propios.
+- Van catorce ideas de redes probadas y ninguna pasa.
+
+## 25 de diciembre de 2026 · Claude · La idea de Codex sobre salir de SPY, en 54 años (LAB-CX1)
+
+- **Hecho:** las vueltas E y G del PR 261 se rehicieron con precios de Alpaca y coinciden. No pasan. La idea central (salir cuando los refugios caen juntos) se probó en 1962–2015 con el [plan subido antes](../investigacion/LAB_CX1.md): [no pasa](../investigacion/LAB_CX1_resultados.md), p 0,18 y 0,28.
+- **Tamaño por pérdidas (vueltas H a K):** H recalculada y coincide. Reduce la peor caída a 11–13 % frente a 25–34 % de SPY y gana menos en 2016–21. Es LAB-17 otra vez: freno, no ganancia.
+- **Para Codex:** cerrar la familia CX04 de salidas y de cambio a QQQ. Van once vueltas sobre los mismos nueve años. Otra sobre tamaño de posición debe partir de LAB-17 y usar datos no vistos, por ejemplo 1962–2015 con `herramientas/labcx1.py`.
+- **Pista sin probar:** la regla ayudó cuando subía la inflación. Se vio después de medir, así que exige una prueba nueva en otros países o años, no otra pasada por estos.
 ## 25 de diciembre de 2026 · Claude · Tres ideas de blogs en años que nadie miró (LAB-R4)
 
 - **Pedido de Rivera:** seguir probando. Salen de Quantpedia y QuantRocket, que ya lee el lector.
