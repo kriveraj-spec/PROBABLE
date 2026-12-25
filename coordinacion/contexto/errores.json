@@ -1196,40 +1196,6 @@
    "referencia": "L-CM3"
   },
   {
-   "id": "LAB-PR1",
-   "que": "practicar a ciegas predicciones de sube/baja y de ganarle al grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea de 35 herramientas de gráficos en dos temporalidades",
-   "resultado": "no_pasa",
-   "causas": [
-    "ruido",
-    "deriva"
-   ],
-   "porque": "3,4 millones de predicciones. En 2022–24 «sube o baja» acierta 51 a 53 %, igual o menos que decir siempre sube. «Le gana a su grupo» queda cerca a una hora (+0,60 puntos, p 0,007 con umbral 0,005) y al cierre (+0,66, p 0,011), positivo los nueve años, pero no pasa con diez pruebas. Las herramientas que mejor iban en 2016–21 no siguieron yendo mejor (correlación +0,08) y el acierto no subió con los años de práctica.",
-   "rasgos": [
-    "muchas herramientas",
-    "aprendizaje en línea",
-    "horas a días",
-    "sube o baja",
-    "indicadores"
-   ],
-   "referencia": "L-PR1"
-  },
-  {
-   "id": "LAB-PR2",
-   "que": "qué acción le gana a su grupo a una hora y al cierre, con el método de LAB-PR1 congelado, en 44 acciones nuevas (2017–2024), y cobrarlo comprando 5 y vendiendo en corto 5",
-   "resultado": "mixto",
-   "causas": [
-    "costos"
-   ],
-   "porque": "Acertar sí se repite: +0,57 puntos a una hora y +1,17 al cierre sobre decir siempre lo mismo (p < 0,001; 51,2 % al cierre, 52,9 % en el 20 % más seguro), positivo los ocho años. Pero vale 1,2 pb por operación antes de costos y operar cuesta unos 5: pierde 3,8 pb por operación. En 2023–24 la ventaja fue menor.",
-   "rasgos": [
-    "relativo al grupo",
-    "intradía",
-    "aprendizaje en línea",
-    "muchas herramientas"
-   ],
-   "referencia": "L-PR2"
-  },
-  {
    "id": "CX04",
    "que": "Veto de SPY por caída conjunta de oro y bonos correlacionados a 20 sesiones, con o sin caída de SPY",
    "resultado": "no_pasa",
@@ -1287,6 +1253,40 @@
    "porque": "K esperó 179 días y ganó sólo 7,26 % en juicio. L perdió ante el azar y apenas evitó una pérdida de más del 1 % adicional frente al pasivo calibrado en diseño. Comparar siempre con invertir menos de forma pasiva.",
    "rasgos": ["carteras paralelas", "riesgo contextual", "frecuencia de pérdidas"],
    "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "LAB-PR1",
+   "que": "practicar a ciegas predicciones de sube/baja y de ganarle al grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea de 35 herramientas de gráficos en dos temporalidades",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "deriva"
+   ],
+   "porque": "3,4 millones de predicciones. En 2022–24 «sube o baja» acierta 51 a 53 %, igual o menos que decir siempre sube. «Le gana a su grupo» queda cerca a una hora (+0,60 puntos, p 0,007 con umbral 0,005) y al cierre (+0,66, p 0,011), positivo los nueve años, pero no pasa con diez pruebas. Las herramientas que mejor iban en 2016–21 no siguieron yendo mejor (correlación +0,08) y el acierto no subió con los años de práctica.",
+   "rasgos": [
+    "muchas herramientas",
+    "aprendizaje en línea",
+    "horas a días",
+    "sube o baja",
+    "indicadores"
+   ],
+   "referencia": "L-PR1"
+  },
+  {
+   "id": "LAB-PR2",
+   "que": "qué acción le gana a su grupo a una hora y al cierre, con el método de LAB-PR1 congelado, en 44 acciones nuevas (2017–2024), y cobrarlo comprando 5 y vendiendo en corto 5",
+   "resultado": "mixto",
+   "causas": [
+    "costos"
+   ],
+   "porque": "Acertar sí se repite: +0,57 puntos a una hora y +1,17 al cierre sobre decir siempre lo mismo (p < 0,001; 51,2 % al cierre, 52,9 % en el 20 % más seguro), positivo los ocho años. Pero vale 1,2 pb por operación antes de costos y operar cuesta unos 5: pierde 3,8 pb por operación. En 2023–24 la ventaja fue menor.",
+   "rasgos": [
+    "relativo al grupo",
+    "intradía",
+    "aprendizaje en línea",
+    "muchas herramientas"
+   ],
+   "referencia": "L-PR2"
   }
  ]
 }

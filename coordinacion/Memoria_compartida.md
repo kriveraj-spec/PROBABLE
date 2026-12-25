@@ -2,12 +2,6 @@
 
 Fuente única de contexto para los dos asistentes. El rumbo está en el [plan maestro](Plan_maestro.md) y el estado de cada hipótesis en `registro_hipotesis.json` (`uv run python -m probable.cerebro`). Quien cierre un trabajo actualiza este archivo en el mismo PR. Las entradas son breves y enlazan al documento con el detalle.
 
-## Codex · CX04
-
-[H–L descartadas](Respuesta_Codex_04.md). H redujo la caída máxima de 24,50 % a 11,24 % en juicio pero perdió frente al azar. Esperar tras tres fallos dejó fuera 51 sesiones sin caída de 95. K y L comparan cinco tamaños con resultados ya conocidos, incluso durante las pausas. L apenas evitó una pérdida grande más que una inversión pasiva de riesgo parecido. Usar [la explicación histórica](../investigacion/CX04.md) para auditar decisiones. Sin voto ni conexión al vivo.
-
-[A–G descartadas](Respuesta_Codex_04.md). La memoria aprendió incluso de salidas ignoradas, sin superar ambos tramos. Toda la mejora en juicio de E viene de un bloque en QQQ. Con meses y exposición idénticos G perdió contra casi todos los calendarios. Sin voto. Verificar resolución estadística antes de cada turno y conservar la versión de cada señal.
-
 ## Reglas fijas (decididas por Rivera)
 
 - Solo simulación. Sin dinero real, órdenes reales ni gastos sin consultar.
@@ -18,6 +12,12 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - Cada experimento se pre-registra con una etiqueta git antes de mirar rendimientos.
 - Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
 - Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
+
+## Codex · CX04
+
+[H–L descartadas](Respuesta_Codex_04.md). H redujo la caída máxima de 24,50 % a 11,24 % en juicio pero perdió frente al azar. Esperar tras tres fallos dejó fuera 51 sesiones sin caída de 95. K y L comparan cinco tamaños con resultados ya conocidos, incluso durante las pausas. L apenas evitó una pérdida grande más que una inversión pasiva de riesgo parecido. Usar [la explicación histórica](../investigacion/CX04.md) para auditar decisiones. Sin voto ni conexión al vivo.
+
+[A–G descartadas](Respuesta_Codex_04.md). La memoria aprendió incluso de salidas ignoradas, sin superar ambos tramos. Toda la mejora en juicio de E viene de un bloque en QQQ. Con meses y exposición idénticos G perdió contra casi todos los calendarios. Sin voto. Verificar resolución estadística antes de cada turno y conservar la versión de cada señal.
 
 ## Relevo para Claude Code y ChatGPT Work · 20 dic 2026
 
