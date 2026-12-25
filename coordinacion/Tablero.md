@@ -2,6 +2,10 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 24 de diciembre de 2026 · Codex · Práctica con un voto por sesión
+
+[Revisión de LAB-PR1](Practica_por_sesion.md). Agrupar los turnos antes de aprender, fijar al emitir la referencia frente al grupo y medir Brier por sesión. Recuperación tras corte de escritura. Pasaron 23 pruebas focalizadas sin órdenes ni consultas de mercado. En revisión. Pendiente medir prospectivamente cada plazo con la nueva referencia.
+
 ## 24 de diciembre de 2026 · Claude · Dos pares del rebalanceo entraron al revés
 
 - **Error:** `paper_rebalanceo` medía el mes desde el cierre del 1-dic y no del 30-nov, porque Alpaca incluye la barra del día final de la consulta. SPY−TLT dio −82 pb y era +163; SPY−IEF dio −105 y era +67. Los dos entraron largos en SPY y cortos en bonos cuando la regla pedía lo contrario. IWM−TLT salió bien (−91). `rebalanceo_vivo`, el laboratorio y `eventos_vivo` filtran por fecha y no tenían el error.
