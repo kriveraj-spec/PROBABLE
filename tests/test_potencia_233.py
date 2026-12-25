@@ -32,12 +32,9 @@ def test_limite_de_resolucion_del_placebo():
     r = p.fuera_de_resolucion()
     assert r["prueba"] == 42
     assert p.ex.nivel_lord(r["prueba"] - 1, []) >= r["suelo"] > r["nivel_lord"]
-    # En la versión de #237 el redondeo produce un PASA espurio. Una versión
-    # corregida debe comparar el p sin redondear y dejar de aprobar este caso.
-    if r["p"] < r["suelo"]:
-        assert r["p"] == 0 and r["veredicto"].startswith("PASA")
-    else:
-        assert not r["veredicto"].startswith("PASA")
+    # Corregido en el PR 262: los sorteos llegan a la resolución del nivel y p va sin redondear. La señal perfecta de
+    # este caso ahora pasa por mérito propio, no porque su p se redondeara a cero.
+    assert 0 < r["p"] <= r["nivel_lord"] and r["veredicto"].startswith("PASA")
 
 
 def test_potencia_cuenta_tambien_descartes_de_diseno():
