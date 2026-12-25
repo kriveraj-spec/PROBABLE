@@ -202,6 +202,21 @@
     "modo": "revierte5",
     "filtro": "ninguno"
    }
+  },
+  "X-9137d46e07": {
+   "estado": "promovida",
+   "desde": "2026-12-25T14:07:32+00:00",
+   "motivo": "prometedora en 2022–24 y gana en 6 de 9 años",
+   "nivel": "prometedora",
+   "descripcion": "Comprar CVX contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "CVX",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_TLT",
+    "filtro": "tend_arriba"
+   }
   }
  },
  "abiertas": {
@@ -223,7 +238,8 @@
  "energia": 50.0,
  "noches": [
   "2026-12-23",
-  "2026-12-24"
+  "2026-12-24",
+  "2026-12-25"
  ],
  "faltas": [],
  "sombra_vista": 0
