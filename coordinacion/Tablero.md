@@ -2,11 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
-## 25 de diciembre de 2026 · Claude · Operar solo donde esté segura (LAB-PR3, no se puede cobrar)
+## 25 de diciembre de 2026 · Claude · Operar solo donde esté segura (LAB-PR3, queda en tablas)
 
 - **Pedido de Rivera:** «solo donde esté segura, pero igual pruebe y pruebe».
 - **Prueba:** [protocolo](../investigacion/LAB_PR3.md) subido antes de bajar datos. 54 acciones movidas nuevas, aprendiendo cuánto le ganará cada una a su grupo y operando solo si espera más que el costo (8 pb).
-- **[Resultado](../investigacion/LAB_PR3_resultados.md) (2017–2024):** acertar se repite (+0,71 puntos, p < 0,001). Cobrarlo no: las 360 operaciones en que se sentía segura perdieron 14 pb cada una tras costos. Con más de 12 pb esperados salió +11, pero son 52 operaciones en 18 sesiones: ruido, y el protocolo prohíbe elegir el umbral después.
+- **[Resultado](../investigacion/LAB_PR3_resultados.md) (2017–2024):** acertar se repite (+0,71 puntos, p < 0,001). Cobrarlo no pasa: las 360 operaciones en que se sentía segura quedaron en +0,3 pb tras costos (de −36 a +37, p 0,46), contra −8,5 de operar siempre. Desde 2021 solo hubo 14, así que no alcanza para concluir que gane ni que pierda. El umbral de 12 pb da +10, pero son 52 operaciones y el protocolo prohíbe elegirlo después.
+- **Corregido por la revisión de Codex:** la primera corrida promediaba por día y daba −14; el protocolo pide por operación.
 - **Decisión fijada en el protocolo:** se deja de buscar cómo cobrar sola la lectura de gráficos en horas. La práctica diaria sigue, para medir en vivo y escoger entre compras que igual se harían.
 - **Pendiente:** el lunes 28 comprobar que cuentas y práctica arrancan con el código nuevo (probado el 25 con la memoria real y precios inventados).
 
