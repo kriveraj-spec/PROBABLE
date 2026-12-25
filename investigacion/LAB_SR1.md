@@ -35,3 +35,7 @@ Pasar da vigilancia **sin órdenes** con fondos de sectores de EE. UU. Pasar ade
 ## Adenda C7
 
 Objeción: «LAB-4 ya probó fuerza relativa». Respuesta: comparaba pocos fondos de EE. UU. en pocos años. Objeción: «es buscar hasta que algo pase». Respuesta: es una sola prueba, con la regla ya fijada en LAB-R5, y cuenta en la barra dura.
+
+## Revisión después de ver el resultado (25-dic)
+
+LAB-SR1 pasa por poco (p 0,045). Antes de creerlo, `herramientas/labsr1b.py` lo ataca: costo doble, otros plazos, 2 o 4 sectores, sin tecnología, sin el país que más aporta, por años y contra EE. UU. Se escribió **después** de ver el resultado, así que solo describe: no cambia el veredicto y no se elige ninguna de esas versiones.

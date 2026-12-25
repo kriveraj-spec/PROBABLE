@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from herramientas import labsr1 as sr
+from herramientas import labsr1b as sb
 
 GICS = [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]
 
@@ -57,3 +58,13 @@ def test_azar_no_pasa_e_impulso_plantado_si():
         assert res["juicio"]["n"] == 360
         assert sr.veredicto(res, pais) is esperado
         assert ("no pasa" in sr.informe(res, pais, esperado)) is not esperado
+
+
+def test_robustez_parte_de_la_misma_regla():
+    datos = {k: _pais(i) for i, k in enumerate(list(sr.PAISES)[:3])}
+    base = sb.version(datos)
+    for k, d in datos.items():
+        pd.testing.assert_frame_equal(base[k], sr.medir_pais(*d)[["neto", "x", "costo"]])
+    r = sb.estudiar(datos, _pais(9))
+    assert r["filas"]["costo doble"]["x"] < r["filas"]["tal como se registró"]["x"] and r["anos"] == 30
+    assert "describe, no decide" in sb.informe(r, sb.cobertura({**datos, "usa": _pais(9)}))
