@@ -1,29 +1,30 @@
 # Footprint: quién compra y quién vende con apuro
 
-Mirada de las 18:44 de Lima del 24-12-2026. Es simulación y no manda órdenes.
+Mirada de las 20:28 de Lima del 24-12-2026. Es simulación y no manda órdenes.
 
 **¿Sirve para anticipar?** No anticipa la dirección: en 2022–2024, con Bitcoin y Ether, añadir el footprint no mejoró la predicción a 15 minutos ni a 1 hora, y operar con él acertó 49 % y no pagó los costes. Solo mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota. En acciones aún no se ha medido.
 
-Una hora después de ver cada patrón: absorción: 4 veces, 50 % a favor, +9.4 pb de media; zona de desequilibrios: 4 veces, 25 % a favor, -29.2 pb de media; divergencia: 8 veces, 50 % a favor, -5.5 pb de media. Sin descontar costes.
+Una hora después de ver cada patrón: absorción: 4 veces, 50 % a favor, +9.4 pb de media; zona de desequilibrios: 4 veces, 25 % a favor, -29.2 pb de media; divergencia: 10 veces, 60 % a favor, -0.2 pb de media. Sin descontar costes.
 
 ## Bitcoin
 
-Vela cerrada a las 18:30 de Lima del 24-12, precio US$ 49,130. Datos al momento, solo de Binance.
+Vela cerrada a las 20:15 de Lima del 24-12, precio US$ 49,513. Datos al momento, solo de Binance.
 
-- En la vela mandaron los vendedores: delta -30.5 de 272 (-11 %).
-- El precio con más volumen fue US$ 49,110.
-- En las últimas 16 velas dominan los compradores (+12 % del volumen).
-- En todo lo que veo, el precio con más volumen es US$ 49,770 y el 70 % del volumen está entre US$ 48,620 y US$ 49,900.
+- En la vela mandaron los compradores: delta 100 de 330 (+30 %).
+- El precio con más volumen fue US$ 49,510.
+- En las últimas 16 velas dominan los compradores (+16 % del volumen).
+- En todo lo que veo, el precio con más volumen es US$ 48,490 y el 70 % del volumen está entre US$ 48,320 y US$ 49,240.
 
 ![Footprint de Bitcoin](https://raw.githubusercontent.com/kriveraj-spec/PROBABLE/footprint-dibujos/BTCUSDT.png)
 
 ## Ether
 
-Vela cerrada a las 18:30 de Lima del 24-12, precio US$ 1,559.02. Datos al momento, solo de Binance.
+Vela cerrada a las 20:15 de Lima del 24-12, precio US$ 1,566.95. Datos al momento, solo de Binance.
 
-- En la vela mandaron los compradores: delta 214 de 1 497 (+14 %), y aun así el precio bajó.
-- El precio con más volumen fue US$ 1,559.50.
-- En todo lo que veo, el precio con más volumen es US$ 1,546.50 y el 70 % del volumen está entre US$ 1,533.00 y US$ 1,571.00.
+- En la vela casi parejo: delta 64.6 de 2 417 (+3 %).
+- El precio con más volumen fue US$ 1,565.50.
+- En las últimas 16 velas dominan los compradores (+3 % del volumen).
+- En todo lo que veo, el precio con más volumen es US$ 1,546.50 y el 70 % del volumen está entre US$ 1,537.00 y US$ 1,563.00.
 
 ![Footprint de Ether](https://raw.githubusercontent.com/kriveraj-spec/PROBABLE/footprint-dibujos/ETHUSDT.png)
 
