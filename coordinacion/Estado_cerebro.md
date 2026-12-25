@@ -668,3 +668,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CAL1.md`.
+
+### LAB-CAL2: Qué votaría y cuánto apostaría el consejo con la certeza corregida (previa de 2,5 pb y evidencia de 1994–2015); descriptivo, no aplica cambios
+
+Usa industrias y mercado de Kenneth French, curva del Tesoro 1994–2015; fechas oficiales, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CAL2.md`.

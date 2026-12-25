@@ -7,10 +7,13 @@ import pandas as pd
 import pytest
 
 from herramientas import labcal1 as lab
+from herramientas import labcal2 as lab2
 from probable import certeza as ce
 from probable import consejo as co
 from probable import experimentador as ex
+from probable import memoria_larga as ml
 from probable import mente
+from probable import retador as rt
 from probable.conversacion import senales
 
 
@@ -78,3 +81,24 @@ def test_la_mente_confiesa_que_exagera_solo_si_se_midio():
     for t in ("\n".join(senales(s)), "\n".join(mente.contar_consejo(s))):
         assert "exagero" in t and "74 de cada 100" in t and "ganaron 46" in t
     assert "exagero" not in "\n".join(senales(mente.Saber(piezas=co.leer_piezas())))
+
+
+def test_la_cuenta_de_hoy_da_lo_mismo_que_el_consejo_y_corregirla_solo_baja():
+    w = co.pesos(co.leer_piezas(), [])
+    ses = [d.date() for d in pd.bdate_range("1993-06-01", "2016-06-30")]
+    rng = np.random.default_rng(5)
+    c = pd.DataFrame((1 + rng.normal(0, 0.005, (len(ses), 7))).cumprod(0), index=ses, columns=["SPY", "TLT", "QQQ", "IWM", "DIA", "IEF", "EFA"])
+    m = ml.armar(c, {})
+    piezas = co.leer_piezas()
+    s = {p["id"]: x for p in piezas if (x := lab2.FED if p["id"] == "fed" else rt.de_pieza(p))}
+    r = {x["id"]: x for x in ce.comparar(m, piezas, s)}
+    assert set(r) == {"fed", "empleo", "rebalanceo", "rebalanceo_pares"} and r["empleo"]["vieja"] is None
+    for k, x in r.items():
+        assert x["hoy"]["vota"] == w[k]["vota"] and x["hoy"]["certeza"] == pytest.approx(w[k]["prob"], abs=0.001)
+        assert x["solo_previa"]["tamano"] <= x["hoy"]["tamano"]
+    una, dos = ce.cuenta([(20.0, 9.0)], 2.5, 0), ce.cuenta([(20.0, 9.0), (30.0, 9.0)], 2.5, 0)
+    assert dos["certeza"] > una["certeza"]
+    d = _inventados(4.0)
+    pct = ce.medir(d, "una", 2.5, 0.0)
+    nota = {"hoy": pct, "corregida": pct}
+    assert "¿Deja de exagerar?" in lab2.informe({"piezas": list(r.values()), "comprobacion": nota})

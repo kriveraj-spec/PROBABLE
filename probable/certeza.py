@@ -92,12 +92,12 @@ def casos(m: ex.Mercado, activos=ml.REPRESENTANTES, inicios=INICIOS) -> pd.DataF
     return pd.DataFrame(filas)
 
 
-def votan(d: pd.DataFrame, poblacion: str) -> pd.DataFrame:
+def votan(d: pd.DataFrame, poblacion: str, tau: float = co.TAU, desde: float = co.VOTA_DESDE) -> pd.DataFrame:
     """Las que votarían, con lo prometido: certeza, pb esperados y probabilidad de que el futuro salga positivo."""
-    mu, sd, prob = creer(d.media, d.error)
+    mu, sd, prob = creer(d.media, d.error, tau)
     d = d.assign(espero=mu, certeza=prob, promete=stats.norm.cdf(mu / np.sqrt(sd**2 + d.error_futuro**2)),
                  cumple=(d.futuro > 0).astype(float))
-    d = d.loc[d.certeza >= co.VOTA_DESDE]
+    d = d.loc[d.certeza >= desde]
     if poblacion == "mil":
         d = d.loc[d.elegida].sort_values("espero", ascending=False).drop_duplicates(["causa", "inicio"])
     return d
@@ -115,8 +115,8 @@ def intervalo(celdas: pd.DataFrame, col: str) -> tuple[float, float, float]:
     return m, m - h, m + h
 
 
-def medir(d: pd.DataFrame, poblacion: str) -> dict:
-    v = votan(d, poblacion)
+def medir(d: pd.DataFrame, poblacion: str, tau: float = co.TAU, desde: float = co.VOTA_DESDE) -> dict:
+    v = votan(d, poblacion, tau, desde)
     if v.empty:
         return {"reglas": 0, "casos": 0, "veredicto": "sin casos"}
     v = v.assign(dif_acierto=v.cumple - v.promete, dif_pb=v.futuro - v.espero)
@@ -152,4 +152,50 @@ def estudio(m: ex.Mercado, activos=ml.REPRESENTANTES) -> dict:
     nuevas = d.loc[~d.evento.isin(YA_VISTAS)]
     out["sin_conocidas"] = {k: medir(nuevas, k) for k in POBLACIONES}
     out["previa"] = previa_mejor(d) if out["una"]["veredicto"] == "exagera" else None
+    return out
+
+
+# ---------------------------------------------------------------- LAB-CAL2: qué cambiaría si se corrige
+PREVIA_CORREGIDA = 2.5
+YA_ES_VIEJA = ("empleo",)  # su evidencia ya es de 1994–2015: no se cuenta dos veces
+OTRA_VENTANA = {"fed": 2.0}  # medida de cierre a cierre: se le cree con el doble de error
+
+
+def evidencia_vieja(m: ex.Mercado, s) -> tuple[float, float, int]:
+    """Ventaja (pb) de la señal en 1994–2015 sobre días cualquiera, su error y sus casos."""
+    from probable import retador as rt
+
+    def netos(anclas) -> np.ndarray:
+        d = rt.casos(m, s, anclas)
+        d = d.loc[(d.fecha >= ml.VIEJO[0]) & (d.sale < ml.VIEJO[1])]
+        return 1e4 * (d.bruto - d.costo).to_numpy()
+    g, base = netos(m.eventos[s.evento]), netos(m.ses)
+    return float(g.mean() - max(0.0, base.mean())), float(g.std(ddof=1) / math.sqrt(len(g))), len(g)
+
+
+def cuenta(evidencias: list[tuple[float, float]], tau: float, dudas: int) -> dict:
+    """Certeza, voto y tamaño con varias evidencias, igual que `consejo.pesar` y `consejo.decidir`."""
+    w = sum(1 / e**2 for _, e in evidencias)
+    mu, _, prob = creer(sum(x / e**2 for x, e in evidencias) / w, math.sqrt(1 / w), tau)
+    vota = bool(prob >= co.VOTA_DESDE and mu > 0)
+    tam = co.MULTIPLO * co.TAMANO_MAX * 0.5**dudas * (2 * prob - 1) if vota else 0.0
+    return {"espero_pb": round(float(mu), 1), "certeza": round(float(prob), 3), "vota": vota, "tamano": round(float(tam), 3)}
+
+
+def comparar(m: ex.Mercado, piezas: list[dict], senales: dict) -> list[dict]:
+    out = []
+    for p in piezas:
+        if p["papel"] != "direccion" or p.get("paso") is not True:
+            continue
+        ev, dudas = p["evidencia"], len(p.get("dudas") or [])
+        hoy = [(ev["media_pb"], co.error_pb(ev))]
+        x = {"id": p["id"], "nombre": p["nombre"], "vieja": None}
+        suma = hoy
+        if p["id"] not in YA_ES_VIEJA and p["id"] in senales:
+            media, error, n = evidencia_vieja(m, senales[p["id"]])
+            error *= OTRA_VENTANA.get(p["id"], 1.0)
+            x["vieja"] = {"media_pb": round(media, 1), "error_pb": round(error, 1), "n": n}
+            suma = [*hoy, (media, error)]
+        out.append({**x, "hoy": cuenta(hoy, co.TAU, dudas), "solo_previa": cuenta(hoy, PREVIA_CORREGIDA, dudas),
+                    "corregida": cuenta(suma, PREVIA_CORREGIDA, dudas)})
     return out
