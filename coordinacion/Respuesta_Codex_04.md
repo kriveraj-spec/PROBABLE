@@ -57,3 +57,10 @@ Juicio 29,25 % frente a SPY 28,17 %, pasivo 25,29 %, azar 39,18 % y efectivo 0 %
 Descartada. p 0,9068. Sin cinco días favorables pierde 12,09 % relativo. El pasivo de calibración resultó más volátil.
 [Registro](../investigacion/CX04-H_resultado.json). Pérdidas diarias mayores de 1 % en 48 de 752 frente a 110 de SPY.
 El tamaño bajó, pero no esperó en efectivo ni una sesión de juicio. Sigue detectar cuándo deja de acertar el límite.
+
+## Vuelta 9 · CX04-I
+[Esperar tras tres fallos en diez días](../investigacion/CX04-I.md) y seguir aprendiendo de SPY mientras se espera.
+Diseño 50,46 % frente a SPY 140,41 %, pasivo 122,18 %, azar 94,29 % y efectivo 0 %.
+Juicio 23,39 % frente a SPY 28,17 %, pasivo 24,51 %, azar 32,94 % y efectivo 0 %. Caída máxima 12,10 %.
+[Descartada](../investigacion/CX04-I_resultado.json). p 0,8013. De 95 días fuera sólo 44 fueron caídas de SPY.
+Evitó 12 pérdidas diarias de más del 1 % frente a H, pero perdió rendimiento y aumentó la caída máxima. Sigue limitar la pausa a dos horas.

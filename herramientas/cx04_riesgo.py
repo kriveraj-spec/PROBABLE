@@ -32,6 +32,11 @@ def dimensionar(q,tope=.01):
     return w
 
 
+def vetar(r,q):
+    exceso=(-r>q).where(q.notna()&r.notna()).astype(float)
+    return exceso.shift(2).rolling(10).sum()>=3
+
+
 def negociar(antes,objetivo,c=COSTE):
     """Compra positiva y venta negativa, ambas sobre capital anterior al coste."""
     cambio=objetivo-antes
@@ -107,13 +112,23 @@ def medir(df,peso,k):
     sin5=np.sort(a-b)[:-5].sum()
     act,spy,pasivo=map(estadisticas,[a,b,ref])
     control=azar(df.index.year.to_numpy(),r,w,k,a.sum())
+    extra={}
+    supera=True
+    if k==9:
+        h=dimensionar(df.q).to_numpy()
+        sin_veto=cartera(r,h)
+        cambio=w!=h
+        extra.update(cambio=int(cambio.sum()),evito=int(sum(cambio&(r<0))),
+            relativo_h=float(100*np.expm1((a-sin_veto).sum())))
+        supera=act["caida"]<estadisticas(sin_veto)["caida"] and a.sum()>sin_veto.sum()
     return {"desde":str(df.index[0].date()),"hasta":str(df.index[-1].date()),
         "n":len(df),"pesos":{str(i):int(sum(w==i/100)) for i in (0,25,50,75,100)},
         "exposicion":float(w.mean()*100),"cambios":int(np.count_nonzero(np.diff(w))),
         "excede_q":int(sum(-df.r>df.q)),"sin5_rel":float(100*np.expm1(sin5)),
         "doble_rel":float(100*np.expm1(doble)),"regla":act,"spy":spy,"pasivo":pasivo,"efectivo":0.,
         "mejora_perdidas":act["perdidas"]<min(spy["perdidas"],pasivo["perdidas"]),
-        "robusta":bool(act["neto"]>max(0,spy["neto"],pasivo["neto"])
+        **extra,
+        "robusta":bool(supera and act["neto"]>max(0,spy["neto"],pasivo["neto"])
                       and act["caida"]<spy["caida"] and min(sin5,doble)>0),
         **control}
 
@@ -126,7 +141,9 @@ def preparar(spy,k):
     r=spy.pct_change(fill_method=None)
     q=aprender(r)
     w=dimensionar(q)
-    if k!=8:
+    if k==9:
+        w=w.mask(vetar(r,q),0.)
+    elif k!=8:
         raise ValueError("Turno no registrado")
     return pd.DataFrame({"r":r,"q":q,"w":w})
 
@@ -156,6 +173,6 @@ def laboratorio(datos,k):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("datos",type=Path)
-    p.add_argument("turno",type=int,choices=[8])
+    p.add_argument("turno",type=int,choices=[8,9])
     args=p.parse_args()
     print(json.dumps(laboratorio(args.datos,args.turno),indent=2,allow_nan=False))
