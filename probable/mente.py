@@ -133,7 +133,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     lab = _leer_json(raiz / "calibraciones" / "labml1.json", {})
     s.larga = (_leer_json(estado / "salidas" / "experimentador_estado.json", {}).get("larga") or lab.get("larga")
                or {}).get("ideas", {})
-    s.retos = _leer_json(raiz / "calibraciones" / "labrt1.json", [])
+    s.retos = [x for n in ("labrt1", "labrt2") for x in _leer_json(raiz / "calibraciones" / f"{n}.json", [])]
     for x in _leer_jsonl(estado / "salidas" / "pronosticos.jsonl"):
         if x.get("activo") and x.get("h") and x.get("cierre"):
             s.rangos.setdefault(x["activo"], {})[x["h"]] = x
