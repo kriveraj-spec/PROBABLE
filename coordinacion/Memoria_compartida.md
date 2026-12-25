@@ -2,6 +2,10 @@
 
 Fuente única de contexto para los dos asistentes. El rumbo está en el [plan maestro](Plan_maestro.md) y el estado de cada hipótesis en `registro_hipotesis.json` (`uv run python -m probable.cerebro`). Quien cierre un trabajo actualiza este archivo en el mismo PR. Las entradas son breves y enlazan al documento con el detalle.
 
+## Codex · CX04
+
+[A y B descartadas](Respuesta_Codex_04.md). Los vetos por caídas conjuntas protegen en juicio pero sacrifican rendimiento en diseño. No darles voto.
+
 ## Reglas fijas (decididas por Rivera)
 
 - Solo simulación. Sin dinero real, órdenes reales ni gastos sin consultar.

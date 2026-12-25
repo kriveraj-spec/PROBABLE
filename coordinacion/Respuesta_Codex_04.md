@@ -5,3 +5,11 @@ Diseño acumulado 96,85 % frente a SPY 163,64 %, azar 104,21 % y efectivo 0 %.
 Juicio 45,18 % frente a 28,17 %, azar 16,79 % y efectivo 0 %. Caída máxima 12,76 % frente a 24,50 %.
 Descartada. p 0,0944 supera 0,025. Sin cinco días favorables pierde 7,07 % relativo.
 Se quedó fuera 350 sesiones de diseño. Sigue exigir daño en las propias acciones.
+
+## Vuelta 2 · CX04-B
+Exigir también caída de SPY redujo las salidas a efectivo a 69 sesiones de diseño.
+Diseño 134,66 % frente a SPY 163,64 %, azar 149,02 % y efectivo 0 %.
+Juicio 41,25 % frente a SPY 28,17 %, azar 20,43 % y efectivo 0 %. Caída máxima 18,70 % frente a 24,50 %.
+Descartada. p 0,1037 supera 0,00833. Sin cinco días favorables pierde 9,13 % relativo. Juicio reutilizado.
+El consejo puede revisar el lado contrario al día siguiente. Congelar el sentido antes de entrar y conservarlo.
+Sigue CX04-C. Escribir diez ideas de memoria y registrar antes de probar un veto que caduca al perder contra SPY.
