@@ -104,13 +104,15 @@ def leer(d: pd.DataFrame, fuera: np.ndarray) -> dict:
     x = e - a
     g, n, k = giros(fuera, x), len(x), int(fuera.sum())
     ep = np.sort(episodios(fuera, x))[::-1]
+    # Sin las cinco mejores, el azar también se queda sin esos días: cada salida se mide contra su propia duración.
+    ep_azar = np.sort(episodios(fuera, x - x.mean()))[::-1]
     return {
         "sesiones": n, "dias_fuera": k, "salidas": len(ep),
         "p": float((g >= g[0] - 1e-9).mean()),
         "pb_por_dia_fuera": round(1e4 * x[fuera].mean(), 2) if k else 0.0,
         "pb_por_dia_cualquiera": round(1e4 * x.mean(), 2),
         "mejor_que_azar_pct": round(100 * float(g[0] - k * x.mean()), 2),
-        "mejor_que_azar_sin_5_salidas_pct": round(100 * float(ep[5:].sum() - k * x.mean()), 2),
+        "mejor_que_azar_sin_5_salidas_pct": round(100 * float(ep_azar[5:].sum()), 2),
         "contra_no_salir_pct": round(100 * ventaja(fuera, x, LADO), 2),
         "contra_no_salir_estres_pct": round(100 * ventaja(fuera, x, ESTRES), 2),
         "caida_max_pct": round(100 * caida(np.where(fuera, e, a)), 1), "caida_max_sin_salir_pct": round(100 * caida(a), 1),

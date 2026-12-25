@@ -30,6 +30,15 @@ def test_giros_iguales_a_la_fuerza_bruta():
     assert np.isclose(lab.episodios(f, x).sum(), x[f].sum())
 
 
+def test_sin_las_cinco_mejores_no_queda_ventaja_de_dias_ya_quitados():
+    d = _datos()
+    f = np.zeros(len(d), bool)
+    for i in range(5):
+        f[100 * i + 50:100 * i + 60] = True
+    d["accion"] += 0.002  # con acciones que suben, comparar contra los días quitados inventaba ventaja
+    assert lab.leer(d, f)["mejor_que_azar_sin_5_salidas_pct"] == 0
+
+
 def test_bono_sube_cuando_baja_el_rendimiento_y_paga_cupon():
     i = pd.bdate_range("1970-01-01", periods=3)
     z = pd.Series(0.0, index=i)
