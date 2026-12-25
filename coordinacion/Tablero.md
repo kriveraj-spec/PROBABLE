@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 23 de diciembre de 2026 · Claude · Señales en más mercados (LAB-MM1, no pasa)
+
+- **Pedido de Rivera:** por qué solo hay una señal, si no deberían ser varias, en varios mercados y activos, también de horas. Se probaron cinco causas distintas entre sí con reglas subidas antes de ver resultados ([protocolo](../investigacion/LAB_MM1.md), [resultados](../investigacion/LAB_MM1_resultados.md)).
+- **Resultado:** ninguna pasa en 2022–24. Países de noche −3,9 pb por evento, volatilidad +6,2, cripto +32,9 por semana sobre su subida media, petróleo y gas +5,6, parejas +6,8; el menor p es 0,21. Volatilidad, inventarios y parejas además pierden en 2016–21.
+- **Lo menos malo:** la tendencia semanal en BTC/ETH/LTC es positiva en los dos tramos, pero su error típico (42 pb) es mayor que la ganancia. No se adopta ni se ajusta con estos años.
+- **Lección:** L-MM1. No toca órdenes ni nada en vivo.
+
 ## 25 de diciembre de 2026 · Claude · La escuela: PROBABLE sabe todo lo que hemos desarrollado
 
 - **Pedido de Rivera:** meterle todos los conocimientos «como si fuera una clase», sin que sea un examen, y que aprenda.
