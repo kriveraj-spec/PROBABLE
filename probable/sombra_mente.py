@@ -35,25 +35,48 @@ from probable import experimentador as ex
 RAIZ = Path(__file__).resolve().parents[1]
 NY = ZoneInfo("America/New_York")
 HORIZONTE = 5  # sesiones hacia adelante en las que se anota una entrada
+SOLTAR = ("se cae", "eco", "regla vieja")  # lo que la memoria larga (LAB-ML1) tumbó deja de anotarse
 NIVELES = ("candidata", "prometedora", "pasó el diseño", "pista")
 # Eventos sin fecha futura publicada en una fuente que la nube lea a diario: no se anotan (sin adivinar fechas).
 SIN_FECHA_FUTURA = ("reembolso", "russell")
 
 
+def halladas_en_lo_viejo(raiz: Path = RAIZ) -> list[ex.Espec]:
+    """Ideas nuevas de la búsqueda en 1994–2015 que pasaron 2016–24 y además resistieron al retador (LAB-RT1, adenda 1)."""
+    try:
+        ideas = json.loads((raiz / "calibraciones" / "labml1.json").read_text(encoding="utf-8"))["descubrir"]
+        retos = {r["id"]: r for r in json.loads((raiz / "calibraciones" / "labrt1.json").read_text(encoding="utf-8"))}
+    except (OSError, ValueError, KeyError):
+        return []
+    return [ex.Espec(**x["espec"]) for x in ideas if x["pasa"] and not x["ya_conocido"]
+            and (r := retos.get(x["id"], {})).get("resistencia", 0) >= 4 and r.get("eco", {}).get("propia")]
+
+
 def candidatos(libro: list[dict], estado: dict) -> list[tuple[ex.Espec, str]]:
     """Lo que vale la pena seguir, del más fuerte al más débil, sin repetir un mismo experimento."""
+    larga = {k: x["veredicto"] for k, x in estado.get("larga", {}).get("ideas", {}).items()}
     out: dict[str, tuple[ex.Espec, str]] = {}
     for r in libro:
         if "espec" not in r or not r.get("verificacion"):
             continue
         v = str(r.get("veredicto", ""))
+        if v == ex.CAE:
+            continue
         nivel = ("candidata" if v.startswith("PASA") else "prometedora" if v.startswith("prometedora")
                  else "pasó el diseño")
         e = ex.Espec(**r["espec"])
+        if larga.get(e.id) in SOLTAR:
+            continue
+        if larga.get(e.id) == "confirmada":
+            nivel = "candidata"
         if e.id not in out or NIVELES.index(nivel) < NIVELES.index(out[e.id][1]):
             out[e.id] = (e, nivel)
+    for e in halladas_en_lo_viejo():
+        out.setdefault(e.id, (e, "pasó el diseño"))  # se sigue sin apostar: ese nivel no entra a su libro
     for p in estado.get("pistas", []):
         e = ex.Espec(**p["espec"])
+        if larga.get(e.id) in SOLTAR:
+            continue
         out.setdefault(e.id, (e, "pista"))
     return sorted(out.values(), key=lambda x: NIVELES.index(x[1]))
 

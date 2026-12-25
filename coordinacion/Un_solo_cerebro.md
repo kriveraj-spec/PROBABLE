@@ -8,7 +8,7 @@ Código: `probable/consejo.py` (reglas) y `herramientas/consejo.py` (nube). Corr
 
 | papel | qué hace | hoy |
 |---|---|---|
-| `direccion` | puede votar sube o baja | Fed, rebalanceo (2 versiones) y empleo votan; subastas, indicadores de TradingView, gráficos, titulares e ideas propias no |
+| `direccion` | puede votar sube o baja | empleo vota; Fed (78 %) y rebalanceo (68 %, y 60 % en 4 pares) pasaron su prueba y se siguen sin apostar; subastas, indicadores de TradingView, gráficos, titulares e ideas propias no |
 | `extremos` | dice hasta dónde puede llegar el día | ojos (LAB-OJ1) |
 | `riesgo` | dice cuánto se puede mover | rango de 2 horas (LAB-38) |
 | `memoria` | contrasta razones | cuentas simuladas (LAB-CM1) |
@@ -17,14 +17,14 @@ Solo `direccion` vota. Las demás se muestran al lado de la decisión y no la ca
 
 ## Cómo se calcula el peso
 
-1. Los puntos básicos medidos se encogen con una previa escéptica N(0, 20 pb). El error sale del que declara la prueba o del que implica su p.
+1. Los puntos básicos medidos se encogen con una previa escéptica N(0, 2,5 pb). El error sale del que declara la prueba o del que implica su p. Si la pieza trae `evidencia_vieja` (1994–2015), se suma como otra muestra.
 2. Lo calificado en vivo se suma con su propio error, desde 5 casos.
 3. Cada duda abierta de una auditoría deja el peso en la mitad.
 4. Vota si la probabilidad de que la ventaja media sea mayor que cero es de 80 % o más. No es su porcentaje de aciertos.
 5. Lo que no pasó su prueba vale 0 hasta juntar 20 casos en vivo con p < 0,05 dividido por las piezas que lo intentan.
 6. De un mismo grupo (misma causa) solo manda la más fuerte.
 
-Los números 20 pb, 80 %, mitad y 20 casos son decisiones de diseño, no resultados. Se fijaron antes de la primera decisión y no se cambian mirando el marcador.
+Los números 80 %, mitad y 20 casos son decisiones de diseño, no resultados. Se fijaron antes de la primera decisión y no se cambian mirando el marcador. La previa era de 20 pb hasta el 25-dic-2026: [LAB-CAL1](../investigacion/LAB_CAL1_resultados.md) mostró en 1994–2015 que así la certeza exageraba, y Rivera dejó en manos de Claude corregirla ([LAB-CAL2](../investigacion/LAB_CAL2_resultados.md)). Las decisiones llevan `version` 1 o 2 según la cuenta usada.
 
 ## Cómo se sabe si sirve
 
