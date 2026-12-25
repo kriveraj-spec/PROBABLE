@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from herramientas import cuenta_paper as cp
-from herramientas import subastas
+from herramientas import orden_neta, subastas
 from herramientas.lab4 import RAIZ
 from herramientas.paper_fomc import ACTIVO_DESDE, sesiones
 
@@ -81,10 +81,10 @@ def abiertas(ops: list[dict] | None = None) -> dict[str, float]:
     return total
 
 
-def _orden(cli, cantidad: float, compra: bool) -> str:
+def _orden(cli, simbolo: str, cantidad: float, compra: bool) -> str:
     from alpaca.trading.enums import OrderSide, TimeInForce
     from alpaca.trading.requests import MarketOrderRequest
-    r = cli.submit_order(MarketOrderRequest(symbol=SIMBOLO, qty=cantidad, time_in_force=TimeInForce.DAY,
+    r = cli.submit_order(MarketOrderRequest(symbol=simbolo, qty=cantidad, time_in_force=TimeInForce.DAY,
                                             side=OrderSide.BUY if compra else OrderSide.SELL,
                                             client_order_id=f"probable-h-sub-{uuid.uuid4().hex[:12]}"))
     return str(r.id)
@@ -101,7 +101,7 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precio: float |
         if (hoy == prevista and t >= CIERRE) or hoy > prevista:
             o["salida_hora"], o["tardia"] = ny.isoformat(), hoy > prevista
             if enviar:
-                o["salida_id"] = _orden(cli, o["cantidad"], compra=True)
+                o["salida_id"], _ = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), SIMBOLO, o["cantidad"])
                 guardar(ops)  # la orden aceptada se guarda antes de cualquier otra llamada que pueda fallar
             hecho.append(f"recompra {o['cantidad']} {SIMBOLO} ({o['estrategia']})")
     for p in planes:  # ventas en corto
@@ -115,18 +115,18 @@ def paso(cli, ahora: datetime, enviar: bool, planes: list[dict], precio: float |
              "salida_prevista": p["salida"].isoformat()}
         ops.append(o)
         if enviar and q > 0:
-            o["entrada_id"] = _orden(cli, q, compra=False)
+            # La cuenta es una sola: si otro libro tiene TLT en largo, el corto va en dos órdenes (ver orden_neta).
+            o["entrada_id"], hechas = orden_neta.enviar(cli, lambda *a: _orden(cli, *a), SIMBOLO, -q)
+            o["cantidad"] = abs(hechas)
             guardar(ops)
         hecho.append(f"vende en corto {q} {SIMBOLO} ({p['estrategia']})")
     for o in ops:
         for clave, pid in (("precio_entrada", "entrada_id"), ("precio_salida", "salida_id")):
             if o.get(pid) and o.get(clave) is None:
                 try:
-                    r = cli.get_order_by_id(o[pid])
+                    o[clave] = orden_neta.precio(cli, o[pid])
                 except Exception as e:  # noqa: BLE001 — se reintenta en la próxima corrida
                     hecho.append(f"precio de {o[pid]} aún no disponible ({e})")
-                    continue
-                o[clave] = float(r.filled_avg_price) if r.filled_avg_price else None
     if enviar:
         guardar(ops)
     return hecho

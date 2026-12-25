@@ -1,0 +1,24 @@
+{
+ "id": "subastas",
+ "nombre": "bonos antes de subastas largas del Tesoro",
+ "grupo": "subastas",
+ "papel": "direccion",
+ "lab": "LAB-SUB1",
+ "paso": false,
+ "evidencia": {
+  "media_pb": 44.0,
+  "p": 0.142,
+  "n": 132,
+  "tramo": "2022–2024",
+  "nota": "8,85 pb por día × 5 días, solo con subastas que ya eran públicas; LAB-50 había pasado sin exigirlo"
+ },
+ "dudas": [],
+ "regla": {
+  "evento": "subasta_larga",
+  "entra": -5,
+  "sale": 0,
+  "patas": {
+   "TLT": -1
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "rebalanceo",
+ "nombre": "rebalanceo de fin de mes",
+ "grupo": "fin de mes",
+ "papel": "direccion",
+ "lab": "LAB-74 H1",
+ "paso": true,
+ "evidencia": {
+  "media_pb": 83.2,
+  "p": 0.014,
+  "n": 36,
+  "tramo": "2022–2024",
+  "nota": "neto por mes; 2016–21 +58,5 pb con p 0,053"
+ },
+ "dudas": [
+  "no se repite en Europa ni en Japón (auditoría MENTE-03)"
+ ],
+ "regla": {
+  "evento": "fin_mes",
+  "entra": -5,
+  "sale": 0,
+  "patas": {
+   "SPY": 1,
+   "TLT": -1
+  },
+  "sentido": "contra_mes"
+ }
+}
