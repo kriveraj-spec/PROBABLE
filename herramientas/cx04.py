@@ -1,7 +1,9 @@
 """Laboratorio privado, sin conexión. Protocolo en investigacion/CX04.md."""
 
 import argparse
+import hashlib
 import io
+import itertools
 import json
 from collections import deque
 from pathlib import Path
@@ -27,7 +29,7 @@ def cortar(f):
 def leer(d, k=1):
     calendario = mc.get_calendar("NYSE").valid_days("2016-01-01", "2024-12-31").tz_localize(None)
     panel = {}
-    for a in ("spy", "gld", "tlt") + (("qqq",) if k==5 else ()):
+    for a in ("spy", "gld", "tlt") + (("qqq",) if k in (5, 6) else ()):
         with (d / "stooq" / f"{a}_us_d.csv").open("rb") as f:
             x = pd.read_csv(
                 io.BytesIO(b"".join(cortar(f))), parse_dates=["Date"], index_col="Date"
@@ -40,25 +42,32 @@ def leer(d, k=1):
 
 def memoria(veto, precios):
     """Devuelve exposiciones y un diario auditable. Al cierre i sólo conocemos i−1."""
-    w = np.ones(len(precios)-1,dtype=int)
+    w = np.ones(len(precios) - 1, dtype=int)
     ventana = deque(maxlen=5)
     diario = []
     inicio = None
-    for i, sale in enumerate(veto[:len(w)]):
+    for i, sale in enumerate(veto[: len(w)]):
         # Registrar el regreso de ayer. Nunca usar el cierre de ejecución de hoy.
-        if inicio is not None and not veto[i-1]:
-            ahorro = float(np.log(precios[inicio]/precios[i-1]) + 2*np.log1p(-0.000118))
-            diario[-1].update(fin=i-1, ahorro=ahorro)
+        if inicio is not None and not veto[i - 1]:
+            ahorro = float(np.log(precios[inicio] / precios[i - 1]) + 2 * np.log1p(-0.000118))
+            diario[-1].update(fin=i - 1, ahorro=ahorro)
             ventana.append(ahorro)
             inicio = None
         if sale:
             if inicio is None:
                 inicio = i
-                aciertos = sum(z>0 for z in ventana)
-                aceptar = len(ventana)==5 and aciertos>=3 and sum(ventana)>0
-                diario.append(dict(inicio=i, positivos=aciertos, previos=len(ventana),
-                                   saldo=sum(ventana), aceptar=aceptar))
-            w[i]=int(not diario[-1]["aceptar"])
+                aciertos = sum(z > 0 for z in ventana)
+                aceptar = len(ventana) == 5 and aciertos >= 3 and sum(ventana) > 0
+                diario.append(
+                    {
+                        "inicio": i,
+                        "positivos": aciertos,
+                        "previos": len(ventana),
+                        "saldo": sum(ventana),
+                        "aceptar": aceptar,
+                    }
+                )
+            w[i] = int(not diario[-1]["aceptar"])
     return w, diario
 
 
@@ -76,44 +85,87 @@ def posiciones(x, k):
         return (~veto).astype(int).to_numpy()[:-1]
     if k == 2:
         return (~(veto & baja)).astype(int).to_numpy()[:-1]
-    if k==3:
-        return memoria(veto.to_numpy(),x.spy.to_numpy())[0]
+    if k == 3:
+        return memoria(veto.to_numpy(), x.spy.to_numpy())[0]
     raise ValueError(k)
+
+
+def argumentos(datos):
+    if datos.shape != (63, 2):
+        raise ValueError("Se necesitan los 63 retornos anteriores")
+    friccion = -2 * (np.log1p(-0.000118) + np.log1p(-0.0003))
+    exceso = np.log1p(datos[:, 1]) - np.log1p(datos[:, 0])
+    propone = bool(np.sort(exceso)[:-2].sum() > friccion)
+    a, b = np.sqrt(np.mean(np.minimum(datos, 0) ** 2, axis=0))
+    return propone, bool(b > 1.25 * a)
+
+
+def cuota(x):
+    w = np.ones(len(x) - 1, dtype=int)
+    r = x[["spy", "qqq"]].pct_change(fill_method=None).to_numpy()
+    bloques = []
+    veces = [0, 0, 0]
+    for ii in x.groupby(x.index.to_period("M")).indices.values():
+        if ii[0] < 64 or len(ii) < 17:
+            continue
+        opciones = [ii[j] for j in (1, 6, 11)]
+        bloques.append(opciones)
+        for j, i in enumerate(opciones):
+            if j == 2 or argumentos(r[i - 63 : i]) == (True, False):
+                w[i : i + 5] = 2
+                veces[j] += 1
+                break
+    return w, bloques, veces
+
+
+def controles(bloques, r):
+    # Cinco intervalos por bloque. Los tres calendarios tienen dos
+    # transiciones interiores por mes. Sólo cambian los retornos.
+    fijo = np.ones(len(r), dtype=int)
+    for i, _, _ in bloques:
+        fijo[i : i + 5] = 2
+    if not bloques:
+        raise ValueError("Sin oportunidades comparables")
+    dif = np.log1p(r[:, 1]) - np.log1p(r[:, 0])
+    valor = libro(fijo, r).sum()
+    tabla = np.array([[dif[i : i + 5].sum() for i in b] for b in bloques])
+    idx = np.random.default_rng(261).integers(0, 3, (10000, len(bloques)))
+    giros = valor + (tabla[np.arange(len(bloques)), idx] - tabla[:, 0]).sum(axis=1)
+    return float(np.expm1(valor) * 100), float(np.median(np.expm1(giros)) * 100)
 
 
 def debate(x):
     """Posiciones 1 SPY, 2 QQQ. El argumento y la objeción sólo ven cierres anteriores."""
-    w=np.ones(len(x)-1,dtype=int)
-    r=x[["spy","qqq"]].pct_change(fill_method=None).to_numpy()
-    meses=x.index.to_period("M")
-    estado=1
-    friccion=-2*(np.log1p(-.000118)+np.log1p(-.0003))
-    cuentas={"consultas":0,"propuestas":0,"rechazos_riesgo":0}
-    for i in range(64,len(w)):
-        if meses[i]!=meses[i-1]:
-            datos=r[i-63:i]
-            exceso=np.log1p(datos[:,1])-np.log1p(datos[:,0])
-            propone=bool(np.sort(exceso)[:-2].sum()>friccion)
-            a,b=np.sqrt(np.mean(np.minimum(datos,0)**2,axis=0))
-            objeta=bool(b>1.25*a)
-            cuentas["consultas"]+=1
-            cuentas["propuestas"]+=int(propone)
-            cuentas["rechazos_riesgo"]+=int(propone and objeta)
-            estado=2 if propone and not objeta else 1
-        w[i]=estado
-    return w,cuentas
+    w = np.ones(len(x) - 1, dtype=int)
+    r = x[["spy", "qqq"]].pct_change(fill_method=None).to_numpy()
+    meses = x.index.to_period("M")
+    estado = 1
+    cuentas = {"consultas": 0, "propuestas": 0, "rechazos_riesgo": 0}
+    for i in range(64, len(w)):
+        if meses[i] != meses[i - 1]:
+            propone, objeta = argumentos(r[i - 63 : i])
+            cuentas["consultas"] += 1
+            cuentas["propuestas"] += int(propone)
+            cuentas["rechazos_riesgo"] += int(propone and objeta)
+            estado = 2 if propone and not objeta else 1
+        w[i] = estado
+    return w, cuentas
 
 
 def libro(w, r, m=1):
     # Código 0 para efectivo. Comprar y vender cada pata una única vez.
+    if r.ndim not in (1, 2) or (r.ndim == 2 and r.shape[1] != 2) or len(w) != len(r) or not len(w):
+        raise ValueError("Longitudes o número de activos incorrectos")
+    if not np.isin(w, [0, 1] if r.ndim == 1 else [1, 2]).all():
+        raise ValueError("Activo sin cotización")
     antes = np.r_[0, w[:-1]]
-    coste = np.log1p(-m*np.array([0,.000118,.0003]))
-    if r.ndim==1:
-        bruto=w*r
+    coste = np.log1p(-m * np.array([0, 0.000118, 0.0003]))
+    if r.ndim == 1:
+        bruto = w * r
     else:
-        bruto=r[np.arange(len(w)),w-1]
-    pasos=np.log1p(bruto)+(antes!=w)*(coste[antes]+coste[w])
-    pasos[-1]+=coste[w[-1]]
+        bruto = r[np.arange(len(w)), w - 1]
+    pasos = np.log1p(bruto) + (antes != w) * (coste[antes] + coste[w])
+    pasos[-1] += coste[w[-1]]
     return pasos
 
 
@@ -124,49 +176,71 @@ def resumen(y):
 
 def analogos(x, archivo):
     """El calendario es conocido. Ninguna consulta incluye su propio resultado."""
-    w=np.ones(len(x)-1,dtype=int)
-    meses=x.index.to_period("M")
-    inicios=np.flatnonzero(~meses.duplicated())
-    diario=[]
-    for anterior,i in zip(inicios[1:-1],inicios[2:]):
-        clave=tuple((x.iloc[i-1]>x.iloc[anterior-1]).tolist())
-        previos=archivo.setdefault(clave,[])
-        if previos and previos[-1][0]>=x.index[i]:
+    if archivo is None:
+        archivo = {}
+    w = np.ones(len(x) - 1, dtype=int)
+    meses = x.index.to_period("M")
+    inicios = np.flatnonzero(~meses.duplicated())
+    diario = []
+    # Nunca usar inicios[0] como referencia. Al restar 1 se leería el final del tramo.
+    for anterior, i in itertools.pairwise(inicios[1:]):
+        clave = tuple((x.iloc[i - 1] > x.iloc[anterior - 1]).tolist())
+        previos = archivo.setdefault(clave, [])
+        if any(d >= x.index[i] for d, _ in previos):
             raise ValueError("El recuerdo pertenece al presente o al futuro")
-        valores=[a for _,a in previos]
-        acepta=bool(len(valores)>=3 and np.median(valores)>0 and sum(valores)>0)
-        fin=np.flatnonzero(meses==meses[i])[-1]
+        valores = [a for _, a in previos]
+        acepta = bool(len(valores) >= 3 and np.median(valores) > 0 and sum(valores) > 0)
+        fin = np.flatnonzero(meses == meses[i])[-1]
         if acepta:
-            w[i:fin]=0
+            w[i:fin] = 0
         # Calificación posterior al último cierre, disponible en el siguiente ciclo.
-        ahorro=float(np.log(x.spy.iloc[i]/x.spy.iloc[fin])+2*np.log1p(-.000118))
-        diario.append({"entrada":str(x.index[i].date()),"previos":len(valores),
-                       "acepta":acepta,"positivo":ahorro>0})
-        previos.append((x.index[fin],ahorro))
-    return w, {"consultas":len(diario),"sin_tres":sum(d["previos"]<3 for d in diario),
-               "vetos":sum(d["acepta"] for d in diario),
-               "favorables":sum(d["acepta"] and d["positivo"] for d in diario)}
+        ahorro = float(np.log(x.spy.iloc[i] / x.spy.iloc[fin]) + 2 * np.log1p(-0.000118))
+        diario.append(
+            {
+                "entrada": str(x.index[i].date()),
+                "previos": len(valores),
+                "acepta": acepta,
+                "positivo": ahorro > 0,
+            }
+        )
+        previos.append((x.index[fin], ahorro))
+    return w, {
+        "consultas": len(diario),
+        "sin_tres": sum(d["previos"] < 3 for d in diario),
+        "vetos": sum(d["acepta"] for d in diario),
+        "favorables": sum(d["acepta"] and d["positivo"] for d in diario),
+    }
 
 
 def medir(x, k, archivo=None):
-    extra={}
-    if k==5:
-        w,extra=debate(x)
-    elif k==4:
-        w,extra=analogos(x,archivo)
-    elif k==3:
-        w, diario=memoria(alerta(x)[0].to_numpy(),x.spy.to_numpy())
-        for elegido,nombre in [(True,"aceptados"),(False,"ignorados")]:
-            episodios=[d for d in diario if d["aceptar"]==elegido]
-            cerrados=[d["ahorro"] for d in episodios if "ahorro" in d]
-            extra[nombre]={"n":len(episodios),"cerrados":len(cerrados),
-                           "positivos":sum(z>0 for z in cerrados)}
+    extra = {}
+    if k == 6:
+        w, bloques, veces = cuota(x)
+        extra["veces"] = veces
+    elif k == 5:
+        w, extra = debate(x)
+    elif k == 4:
+        w, extra = analogos(x, archivo)
+    elif k == 3:
+        w, diario = memoria(alerta(x)[0].to_numpy(), x.spy.to_numpy())
+        for elegido, nombre in [(True, "aceptados"), (False, "ignorados")]:
+            episodios = [d for d in diario if d["aceptar"] == elegido]
+            cerrados = [d["ahorro"] for d in episodios if "ahorro" in d]
+            extra[nombre] = {
+                "n": len(episodios),
+                "cerrados": len(cerrados),
+                "positivos": sum(z > 0 for z in cerrados),
+            }
     else:
-        w=posiciones(x,k)
+        w = posiciones(x, k)
     r = x.spy.pct_change().to_numpy()[1:]
-    if k==5:
-        r=x[["spy","qqq"]].pct_change(fill_method=None).to_numpy()[1:]
-        extra.update(qqq=resumen(libro(np.full_like(w,2),r)), cambios=int(np.count_nonzero(np.diff(w))), en_qqq=int(sum(w==2)))
+    if k in (5, 6):
+        r = x[["spy", "qqq"]].pct_change(fill_method=None).to_numpy()[1:]
+        extra.update(
+            qqq=resumen(libro(np.full_like(w, 2), r)),
+            cambios=int(np.count_nonzero(np.diff(w))),
+            en_qqq=int(sum(w == 2)),
+        )
     base = np.ones_like(w)
     a, b = libro(w, r), libro(base, r)
     giros = np.array([libro(np.roll(w, i), r).sum() for i in range(len(w))])
@@ -174,6 +248,13 @@ def medir(x, k, archivo=None):
     estres = np.sort(dif)[:-5].sum()
     doble = (libro(w, r, 2) - libro(base, r, 2)).sum()
     propio, spy = resumen(a), resumen(b)
+    supera = True
+    if k == 6:
+        fijo, azar_cuota = controles(bloques, r)
+        meses = pd.Series(dif, index=x.index[:-1].to_period("M")).groupby(level=0).sum()
+        sin_mes = float(np.expm1(dif.sum() - meses.max()) * 100)
+        extra.update(fijo=fijo, azar_cuota=azar_cuota, sin_mes_rel=sin_mes)
+        supera = propio[0] > max(fijo, azar_cuota) and sin_mes > 0
     return {
         "regla": propio,
         "spy": spy,
@@ -186,26 +267,50 @@ def medir(x, k, archivo=None):
         "sin_cinco_pp_rel": float(100 * np.expm1(estres)),
         "doble_pp_rel": float(100 * np.expm1(doble)),
         "robusta": bool(
-            propio[0] > max(0, spy[0]) and propio[1] < spy[1] and min(estres, doble) > 0
+            supera and propio[0] > max(0, spy[0]) and propio[1] < spy[1] and min(estres, doble) > 0
         ),
     }
 
 
-def vuelta(x, k):
-    archivo={}
-    a, b = [medir(x.loc[i:j], k,archivo) for i, j in [("2016", "2021"), ("2022", "2024")]]
+def presupuesto(k, n):
+    """Resolución necesaria antes de gastar otro turno con giros de calendario."""
+    if k < 1 or n < 1:
+        raise ValueError("Turno y muestra deben ser positivos")
     alfa = 0.05 / (k * (k + 1))
+    return {"alfa": alfa, "minimo_p": 1 / n, "resolucion_suficiente": 1 / n < alfa}
+
+
+def vuelta(x, k):
+    archivo = {}
+    a, b = [medir(x.loc[i:j], k, archivo) for i, j in [("2016", "2021"), ("2022", "2024")]]
+    limites = presupuesto(k, b["n"])
     return {
         "diseno": a,
         "juicio": b,
-        "alfa": alfa,
-        "pasa": a["robusta"] and b["robusta"] and b["p"] < alfa,
+        **limites,
+        "pasa": limites["resolucion_suficiente"]
+        and a["robusta"]
+        and b["robusta"]
+        and b["p"] < limites["alfa"],
+    }
+
+
+def registro(datos):
+    x = leer(datos, 6)
+    resultados = {}
+    for k, nombre in enumerate("ABCDEF", 1):
+        panel = x if k >= 5 else x.drop(columns="qqq")
+        resultados[nombre] = vuelta(panel, k)
+    return {
+        "sha256": hashlib.sha256(x.to_csv(lineterminator="\n").encode()).hexdigest(),
+        "vueltas": resultados,
     }
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("datos", type=Path)
-    p.add_argument("k", type=int)
+    p.add_argument("k", type=int, choices=range(1, 7), nargs="?")
     args = p.parse_args()
-    print(json.dumps(vuelta(leer(args.datos,args.k), args.k), allow_nan=False))
+    resultado = registro(args.datos) if args.k is None else vuelta(leer(args.datos, args.k), args.k)
+    print(json.dumps(resultado, allow_nan=False, indent=2))

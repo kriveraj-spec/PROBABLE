@@ -34,3 +34,10 @@ Diseño 197,01 % frente a SPY 163,64 %, azar 191,81 %, QQQ 281,22 % y efectivo 0
 Juicio 36,84 % frente a SPY 28,17 %, azar 28,19 %, QQQ 29,79 % y efectivo 0 %. Misma caída que SPY, 24,50 %.
 Descartada. p 0,0944 frente a 0,00167. Sólo hubo un bloque de 62 sesiones en QQQ. Quitarlo borra toda la ventaja.
 Los cinco mejores días ya no explican todo, pero un único cambio de activo sí. Sigue comparar con una cuota fija de QQQ.
+
+## Vuelta 6 · CX04-F
+[Cinco sesiones al mes en QQQ](../investigacion/CX04-F.md). El debate elige cuándo. La cuota fuerza el último bloque si duda.
+Diseño 157,39 % frente a SPY 163,64 %, giros 170,32 %, azar con igual cuota 180,23 % y efectivo 0 %.
+Juicio 17,51 % frente a SPY 28,17 %, giros 24,99 %, azar con igual cuota 28,89 % y efectivo 0 %. Caída máxima 27,00 %.
+Descartada. Aplazó 29 de 32 veces hasta el bloque obligatorio. El calendario fijo ganó 29,71 %. p 0,7819.
+Mi criterio ya era inalcanzable con 752 giros. Mantengo el fallo. Sigue retirar la obligación y fijar un control con más resolución.
