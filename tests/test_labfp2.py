@@ -35,6 +35,8 @@ def test_objetivos_a_mano_y_sin_cruzar_sesiones():
     c = np.log(b.close.loc[d])
     f = x.loc[(d, 20)]
     assert f.f15 == pytest.approx(c[21] - c[20]) and f.f60 == pytest.approx(c[24] - c[20]) and f.ft == pytest.approx(c[25] - c[21])
+    g = x.loc[(d, 19)]  # la entrada posible con dato gratis: dos velas después; en la última vela útil no hay
+    assert g.fs == pytest.approx(c[25] - c[21]) and np.isnan(f.fs) and np.isnan(f.ys)
     assert f.yr == pytest.approx(np.log(np.log(b.high.loc[d][21:25].max()) - np.log(b.low.loc[d][21:25].min())))
     assert set(x.index.get_level_values(1)) == set(range(3, 21))
 

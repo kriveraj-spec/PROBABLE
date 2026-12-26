@@ -34,7 +34,8 @@ HUELLA = ["delta_rel", "delta_vrel", "cvd_corta", "cvd_larga", "vuelta", "absorc
           "divergencia", "poc_pos", "sin_terminar", "grandes"]
 RANGO = ["rg1", "rg4", "rgdia", "rgmes", "rgluego", "vrel", "nrel", "seno", "coseno"]
 RANGO_HUELLA = ["a_delta", "a_corta", "a_larga", "a_deseq", "a_vuelta", "racha", "concentra", "parte_grandes"]
-OBJETIVOS = {"y15": (PRECIO, HUELLA), "y60": (PRECIO, HUELLA), "yt": (PRECIO, HUELLA), "yr": (RANGO, RANGO_HUELLA)}
+OBJETIVOS = {"y15": (PRECIO, HUELLA), "y60": (PRECIO, HUELLA), "yt": (PRECIO, HUELLA), "ys": (PRECIO, HUELLA),
+             "yr": (RANGO, RANGO_HUELLA)}
 
 
 # ---------------------------------------------------------------- velas y muestra
@@ -149,7 +150,8 @@ def rasgos(b: pd.DataFrame, l: pd.DataFrame) -> pd.DataFrame:
     x["yr"] = yr.stack()
     x["s"] = s.reindex(x.index, level=0)
     x["f15"], x["f60"] = (c.shift(-1, axis=1) - c).stack(), (c.shift(-4, axis=1) - c).stack()
-    # Lo que de verdad se podría operar con datos gratis: se ve 16 minutos tarde, así que entra una vela después.
+    # Con datos gratis la vela se ve 16 minutos tarde. `ft` es lo pre-registrado: entra 15 minutos después, un minuto antes de
+    # poder verla. `fs` (corrección posterior) entra 30 minutos después: siempre posible.
     x["ft"] = (c.shift(-5, axis=1) - c.shift(-1, axis=1)).stack()
     x["y15"], x["y60"], x["yt"] = recorte(x.f15 / x.s), recorte(x.f60 / (2 * x.s)), recorte(x.ft / (2 * x.s))
     l = l.reindex(x.index)
@@ -162,7 +164,10 @@ def rasgos(b: pd.DataFrame, l: pd.DataFrame) -> pd.DataFrame:
         x[a] = x[q].abs()
     x["racha"] = np.minimum(np.maximum(l.racha_compra, l.racha_venta).astype(float), 8)
     kk = x.index.get_level_values(1)
-    return x.loc[(kk >= 3) & (kk <= VELAS - 6)].dropna()
+    x = x.loc[(kk >= 3) & (kk <= VELAS - 6)].dropna()
+    x["fs"] = (c.shift(-6, axis=1) - c.shift(-2, axis=1)).stack().reindex(x.index)  # vacío en la última vela útil del día
+    x["ys"] = recorte(x.fs / (2 * x.s))
+    return x
 
 
 def sum_max(x: pd.DataFrame, desde: int) -> pd.DataFrame:
@@ -179,7 +184,8 @@ def juzgar(datos: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, dict]:
     modelos = {}
     for y, (base, mas) in OBJETIVOS.items():
         for nombre, cols in (("base", base), ("huella", base + mas)):
-            modelos[y, nombre] = m = ridge(dis, dis[y], cols)
+            hay = dis.loc[dis[y].notna()]
+            modelos[y, nombre] = m = ridge(hay, hay[y], cols)
             ver[f"{y}_{nombre}"] = aplicar(m, ver)
         ver[f"{y}_nada"] = dis[y].mean()
     return ver, modelos
@@ -196,6 +202,7 @@ def mejora(e: pd.DataFrame, y: str) -> dict:
 
 def dinero(e: pd.DataFrame, coste: float, modelo: str = "huella", y: str = "yt", f: str = "ft") -> dict:
     """Una hora cuando el movimiento esperado supera el coste; cada entrada usa un cuarto del capital de su activo."""
+    e = e.loc[e[f].notna()]
     esperado = 1e4 * e[f"{y}_{modelo}"] * 2 * e.s
     entra = esperado.abs() > coste
     bruto = np.sign(esperado) * 1e4 * e[f]
@@ -238,12 +245,15 @@ def escribir(e: pd.DataFrame, modelos: dict, datos: dict[str, pd.DataFrame]) -> 
     L.append(f"| H3 | ganar entrando una vela tarde, 1 hora ({v['ops']:,} operaciones, acierto {100 * v['acierto']:.1f} %) | {v['bruto']:+.1f} pb brutos | "
              f"coste {COSTE:.0f} | {v['media']:+.2f} pb/día | {v['p']:.4f} | {'pasa' if pasa['H3'] else 'no pasa'} |")
     L += ["", "## Operar una hora según el coste (descriptivo)", "", "| entrada | modelo | coste | operaciones | acierto | bruto | neto por día | p |", "|---|---|---|---|---|---|---|---|"]
-    for donde, y, f in (("al cierre de la vela", "y60", "f60"), ("una vela tarde (dato gratis)", "yt", "ft")):
+    for donde, y, f in (("al cierre de la vela", "y60", "f60"), ("una vela tarde (la de H3)", "yt", "ft"),
+                        ("dos velas tarde (posible con dato gratis)", "ys", "fs")):
         for m in ("base", "huella"):
             for c in (1.0, 3.0, 5.0):
                 v = dinero(e, c, m, y, f)
                 L.append(f"| {donde} | {'con footprint' if m == 'huella' else 'solo precio'} | {c:.0f} pb | {v['ops']:,} | {100 * v['acierto']:.1f} % | "
                          f"{v['bruto']:+.1f} pb | {v['media']:+.2f} pb | {v['p']:.3f} |")
+    L += ["", ("Corrección del 26-dic, después de ver el resultado: H3 entra 15 minutos después de la vela, pero el dato gratuito llega a "
+                "los 16. Ese minuto solo podía ayudar a la prueba, que no pasa. Las filas «dos velas tarde» entran cuando el dato ya se puede ver.")]
     L += ["", "## Patrones clásicos (descriptivo)", "", "Con 12 pruebas, |t| por debajo de 3 es ruido.", "",
           "| patrón | plazo | años | veces | acierto | a favor (pb) | exceso (pb) | t |", "|---|---|---|---|---|---|---|---|"]
     todo = pd.concat(datos, names=["activo"]).reset_index("activo")

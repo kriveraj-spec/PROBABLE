@@ -36,6 +36,10 @@ Comprobado antes con datos inventados: con azar no pasa; con un efecto plantado,
 - Tres activos muy líquidos. No dice nada de acciones pequeñas.
 - El sondeo previo solo mide cuántos pedidos y minutos cuesta una sesión. No calcula ningún resultado.
 
+## Corrección posterior (26-dic, después de ver el resultado)
+
+Codex señaló que H3 entra 15 minutos después de cerrar la vela y el dato gratuito llega a los 16: usa un precio de un minuto antes de poder ver la lectura. El error favorece a la prueba, así que su «no pasa» se mantiene y la tabla de hipótesis no se rehace. Se añade como descripción la entrada dos velas tarde, que sí es posible.
+
 ## Adenda C7
 
 Objeción: «potencia insuficiente: con estos datos el efecto esperado no se detectaría». Respuesta: esa potencia corresponde a H3, la prueba con dinero. H1, H2 y H4 comparan errores sobre unas 16.000 velas juzgadas. Un «no pasa» en H3 se leerá como «no paga los costes de forma demostrable», no como «no existe».
