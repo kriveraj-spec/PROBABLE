@@ -19,12 +19,20 @@ Operaciones SIP con el lado estimado por la regla del tick, velas de 15 min. Apr
 | al cierre de la vela | con footprint | 1 pb | 10,452 | 50.6 % | +0.0 pb | -2.87 pb | 0.791 |
 | al cierre de la vela | con footprint | 3 pb | 4,284 | 50.2 % | -0.3 pb | -3.90 pb | 0.928 |
 | al cierre de la vela | con footprint | 5 pb | 1,960 | 49.7 % | -2.7 pb | -4.21 pb | 0.992 |
-| una vela tarde (dato gratis) | solo precio | 1 pb | 9,708 | 51.0 % | -0.6 pb | -4.36 pb | 0.883 |
-| una vela tarde (dato gratis) | solo precio | 3 pb | 3,434 | 50.9 % | -0.8 pb | -3.64 pb | 0.907 |
-| una vela tarde (dato gratis) | solo precio | 5 pb | 1,503 | 50.3 % | -2.2 pb | -3.02 pb | 0.945 |
-| una vela tarde (dato gratis) | con footprint | 1 pb | 10,128 | 50.9 % | -0.2 pb | -3.47 pb | 0.825 |
-| una vela tarde (dato gratis) | con footprint | 3 pb | 3,878 | 50.3 % | -0.4 pb | -3.70 pb | 0.904 |
-| una vela tarde (dato gratis) | con footprint | 5 pb | 1,707 | 48.9 % | -2.8 pb | -3.70 pb | 0.970 |
+| una vela tarde (la de H3) | solo precio | 1 pb | 9,708 | 51.0 % | -0.6 pb | -4.36 pb | 0.883 |
+| una vela tarde (la de H3) | solo precio | 3 pb | 3,434 | 50.9 % | -0.8 pb | -3.64 pb | 0.907 |
+| una vela tarde (la de H3) | solo precio | 5 pb | 1,503 | 50.3 % | -2.2 pb | -3.02 pb | 0.945 |
+| una vela tarde (la de H3) | con footprint | 1 pb | 10,128 | 50.9 % | -0.2 pb | -3.47 pb | 0.825 |
+| una vela tarde (la de H3) | con footprint | 3 pb | 3,878 | 50.3 % | -0.4 pb | -3.70 pb | 0.904 |
+| una vela tarde (la de H3) | con footprint | 5 pb | 1,707 | 48.9 % | -2.8 pb | -3.70 pb | 0.970 |
+| dos velas tarde (posible con dato gratis) | solo precio | 1 pb | 9,440 | 50.7 % | -0.5 pb | -3.95 pb | 0.878 |
+| dos velas tarde (posible con dato gratis) | solo precio | 3 pb | 3,535 | 50.4 % | -0.9 pb | -3.83 pb | 0.944 |
+| dos velas tarde (posible con dato gratis) | solo precio | 5 pb | 1,640 | 50.6 % | -1.5 pb | -2.95 pb | 0.967 |
+| dos velas tarde (posible con dato gratis) | con footprint | 1 pb | 9,866 | 51.2 % | +0.2 pb | -2.23 pb | 0.743 |
+| dos velas tarde (posible con dato gratis) | con footprint | 3 pb | 3,940 | 50.0 % | -0.5 pb | -3.87 pb | 0.934 |
+| dos velas tarde (posible con dato gratis) | con footprint | 5 pb | 1,838 | 50.5 % | -0.3 pb | -2.72 pb | 0.932 |
+
+Corrección del 26-dic, después de ver el resultado: H3 entra 15 minutos después de la vela, pero el dato gratuito llega a los 16. Ese minuto solo podía ayudar a la prueba, que no pasa. Las filas «dos velas tarde» entran cuando el dato ya se puede ver.
 
 ## Patrones clásicos (descriptivo)
 
