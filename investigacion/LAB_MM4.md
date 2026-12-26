@@ -44,3 +44,5 @@ Ninguna prueba pasó. Queda una duda que abrió mi propio diseño: fuera de Esta
 ## Corrección (26-dic-2026, revisión de Codex)
 
 El código trataba un rendimiento que falta como un día sin bolsa y corría la ventana al día siguiente. Ahora el hueco se conserva y la ventana que lo usa queda como «faltan datos». El informe cuenta los huecos. Las reglas no cambian; se repite la corrida para comprobar las cifras.
+
+**Resultado:** no falta ningún rendimiento en las cuatro regiones y todas las cifras quedan iguales.

@@ -22,6 +22,7 @@ Generado por `herramientas/labmm4.py` con el protocolo de `investigacion/LAB_MM4
 
 ## Detalle (descriptivo)
 
+- Rendimientos que faltan en sesiones abiertas: Europe 0 · Japan 0 · Asia_Pacific_ex_Japan 0 · US 0
 - P1 Europa, enero contra los otros cambios de mes: +18 pb (p 0.2138)
 - P2 Japón, enero contra los otros cambios de mes: +14 pb (p 0.3232)
 - P1 Europa, enero: 1992: -27 · 1993: +86 · 1994: -21 · 1995: -43 · 1996: -76 · 1997: -90 · 1998: -35 · 1999: -284 · 2000: +197 · 2001: +306 · 2002: +48 · 2003: +18 · 2004: -171 · 2005: -27 · 2006: -53 · 2007: -75 · 2008: -176 · 2009: +122 · 2010: -276 · 2011: +13 · 2012: -48 · 2013: -72 · 2014: -79 · 2015: -162 · 2016: -80 · 2017: -57 · 2018: -28 · 2019: +48 · 2020: +2 · 2021: +8 · 2022: +55 · 2023: +169 · 2024: -82
