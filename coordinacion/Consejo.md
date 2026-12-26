@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-26 10:38 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-26 11:49 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -10,7 +10,7 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 | mis cuentas simuladas que aprenden por razón | no | 0.0 | no vota dirección: la uso para contrastar |
 | mis propias ideas de cada noche | no | 0.0 | no pasó su prueba (experimentador); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | víspera de la Fed | no | 0.0 | espero +1.9 pb tras encoger (78 % de que la ventaja sea real); no alcanza para votar |
-| footprint: quién compra y quién vende con apuro en cada precio | no | 0.0 | no pasó su prueba (LAB-FP1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| footprint: quién compra y quién vende con apuro en cada precio | no | 0.0 | no pasó su prueba (LAB-FP2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | figuras, tendencias y velas del gráfico | no | 0.0 | no pasó su prueba (LAB-59 a LAB-79); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | indicadores de TradingView (Supertrend, UT Bot, Chandelier, Squeeze, WaveTrend, Hull) | no | 0.0 | no pasó su prueba (LAB-85); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | titulares del día | no | 0.0 | todavía no tiene una prueba terminada; la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
