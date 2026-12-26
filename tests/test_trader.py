@@ -107,3 +107,23 @@ def test_entiende_cuando_le_piden_decidir(q, tipo):
 def test_la_mente_contesta_con_la_decision(s):
     r = mente.responder(s, "¿qué harías con SPY?", AHORA)
     assert r["respuesta"].startswith("SPY: COMPRAR (simulación)") and "9 de cada 10" in r["respuesta"]
+
+
+def test_con_la_bolsa_abierta_una_vela_vieja_del_mismo_dia_no_sirve(s):
+    s.ojos["cierre_vela"] = "2027-01-07T15:00:00+00:00"  # 10:00 en Nueva York; ya son las 14:00
+    assert "vencidos" in trader.decidir(s, "SPY", AHORA).porque
+    s.ojos["cierre_vela"] = "2027-01-07T21:00:00+00:00"  # tras el cierre, la última vela del día sigue valiendo
+    assert not trader.voces(s, "SPY", datetime(2027, 1, 7, 23, 30, tzinfo=UTC))[0].vieja
+
+
+def test_en_un_dia_corto_la_operacion_termina_a_la_una(s):
+    s.consejo = [{"tipo": "decision", "accion": "APOSTAR", "clave": "k", "pieza": "z", "nombre": "x", "entrada": "2026-11-20",
+                  "salida": "2026-11-27", "hora_entra": "cierre", "hora_sale": "cierre", "regla": PIEZA["regla"]}]
+    assert trader.abiertas(s, datetime(2026, 11, 27, 17, 30, tzinfo=UTC))
+    assert not trader.abiertas(s, datetime(2026, 11, 27, 19, 0, tzinfo=UTC))
+
+
+def test_al_vender_el_riesgo_es_que_suba(s):
+    s.rangos["TLT"] = {1: {"fecha": "2027-01-06", "cierre": 80.0, "p05": -0.005, "p95": 0.02, "h": 1}}
+    assert "vendidos, 1 día de cada 20 perderías más de 2.00" in " ".join(trader.contar(s, "TLT", AHORA))
+    assert "comprados, 1 día de cada 20 perderías más de 1.30" in " ".join(trader.contar(s, "SPY", AHORA))

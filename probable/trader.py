@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
+from functools import lru_cache
 
 from probable import mente
 
@@ -22,6 +23,7 @@ LADO = {1: "sube", -1: "baja", 0: "nada claro"}
 MIN_VOCES = 2  # con una sola familia no hay inclinación
 MIN_CASOS = 200  # antes de eso, el marcador en vivo no dice nada
 FOOTPRINT_MIN = 0.05  # parte del volumen que tiene que dominar un lado
+EDAD_MAX = 50 / 60  # horas: con la bolsa abierta, una vela más vieja es para repasar, no para decidir (observador)
 CRIPTO = {"BTC/USD": "BTCUSDT", "ETH/USD": "ETHUSDT"}
 
 
@@ -46,7 +48,8 @@ class Decision:
     precio: float | None = None
     soporte: float | None = None
     resistencia: float | None = None
-    baja_un_dia: float | None = None  # peor caso de 1 en 20, en fracción
+    lado: int = 1  # de qué lado se mide el riesgo: −1 si vende
+    pierde: dict[int, float] = field(default_factory=dict)  # por lado, lo que se pierde 1 día de cada 20, en fracción
     banda: tuple[float, float] = (0.0, 0.0)  # entre qué precios queda en ese plazo, 9 de cada 10 veces
     recorre: float | None = None  # lo que recorre un día normal, si no hay rango medido
     al_extremo: str = ""
@@ -64,6 +67,17 @@ def ultima_sesion(ahora: datetime) -> date:
     return mente.sesiones(hasta - timedelta(days=12), hasta)[-1]
 
 
+@lru_cache(maxsize=64)
+def cierre(dia: date) -> datetime:
+    """Hora real de cierre de esa sesión: 13:00 en los días cortos."""
+    try:
+        import pandas_market_calendars as mcal
+        h = mcal.get_calendar("XNYS").schedule(dia.isoformat(), dia.isoformat())
+        return h["market_close"].iloc[0].tz_convert(mente.NY).to_pydatetime()
+    except Exception:  # noqa: BLE001 - sin calendario o sin sesión, la hora normal
+        return datetime.combine(dia, time(16), mente.NY)
+
+
 def _signo(x: float) -> int:
     return (x > 0) - (x < 0)
 
@@ -77,13 +91,17 @@ def voces(s: mente.Saber, a: str, ahora: datetime) -> list[Voz]:
     ses = ultima_sesion(ahora)
     # Los indicadores diarios se calculan tras el cierre: durante la sesión, lo vigente es el cierre anterior.
     cerrada = ses if ses < ahora.astimezone(mente.NY).date() or ahora.astimezone(mente.NY).hour >= 20 else _previa(ses)
+    abierta = ses == ahora.astimezone(mente.NY).date() and ahora < cierre(ses)
+
+    def pasada(t: str | None) -> bool:
+        return _dia_ny(t) < ses.isoformat() or (abierta and _horas(t, ahora) > EDAD_MAX)
     out = []
     m = (s.ojos.get("miradas") or {}).get(a) or {}
     if m.get("tendencia"):
         t = m["tendencia"]
-        dia = _dia_ny(s.ojos.get("cierre_vela") or s.ojos.get("cuando"))
+        vela = s.ojos.get("cierre_vela") or s.ojos.get("cuando")
         out.append(Voz("gráfico", _signo(sum({"sube": 1, "baja": -1}.get(x, 0) for x in t.values())),
-                       ", ".join(f"{k} {v}" for k, v in t.items()), dia, dia < ses.isoformat()))
+                       ", ".join(f"{k} {v}" for k, v in t.items()), _dia_ny(vela), pasada(vela)))
     g = s.graficos.get(a)
     if g:
         x = list(g["senales"].values())
@@ -101,7 +119,7 @@ def voces(s: mente.Saber, a: str, ahora: datetime) -> list[Voz]:
         cvd = (f.get("lecturas") or {}).get("cvd_larga") or 0.0
         lado = _signo(cvd) if abs(cvd) >= FOOTPRINT_MIN else 0
         dia = _dia_ny(f.get("cierre_vela"))
-        vieja = _horas(f.get("cierre_vela"), ahora) > 2 if a in CRIPTO else dia < ses.isoformat()
+        vieja = _horas(f.get("cierre_vela"), ahora) > 2 if a in CRIPTO else pasada(f.get("cierre_vela"))
         out.append(Voz("footprint", lado, {1: "empujan los compradores", -1: "empujan los vendedores", 0: "parejo"}[lado], dia, vieja))
     return out
 
@@ -146,7 +164,8 @@ def abiertas(s: mente.Saber, ahora: datetime) -> list[tuple[dict, list[tuple[str
     """Operaciones simuladas del consejo que siguen abiertas, con sus lados si ya están fijados."""
     from probable import consejo as co
     def hora(dia: str, h: str) -> datetime:
-        return datetime.combine(date.fromisoformat(dia), time(16) if h == "cierre" else time.fromisoformat(h), mente.NY)
+        d = date.fromisoformat(dia)
+        return cierre(d) if h == "cierre" else datetime.combine(d, time.fromisoformat(h), mente.NY)
     fin = {r["clave"] for r in s.consejo if r.get("tipo") == "calificada"}
     freno = set(co.detenidas(s.consejo))
 
@@ -180,8 +199,9 @@ def decidir(s: mente.Saber, a: str, ahora: datetime, votos: list[dict] | None = 
     d = Decision(a, "ESPERAR", "", vs, *inclinacion(vs), cuando=ahora.isoformat(timespec="seconds"))
     d.precio = m.get("precio") or (s.graficos.get(a) or {}).get("cierre") or x1.get("cierre")
     d.soporte, d.resistencia = ((m.get(k) or {}).get("precio") for k in ("soporte", "resistencia"))
-    d.baja_un_dia, d.recorre = x1.get("p05"), m.get("rango_tipico")
+    d.recorre = m.get("rango_tipico")
     if x1:
+        d.pierde = {1: max(-x1["p05"], 0.0), -1: max(x1["p95"], 0.0)}
         d.banda = (x1["cierre"] * (1 + x1["p05"]), x1["cierre"] * (1 + x1["p95"]))
     q = m.get("posicion")
     if q is not None:
@@ -191,7 +211,7 @@ def decidir(s: mente.Saber, a: str, ahora: datetime, votos: list[dict] | None = 
     for z, lados in abiertas(s, ahora):
         mios = [n for b, n in lados if b == a]
         if mios:
-            d.accion, d.salida = "MANTENER", z["salida"]
+            d.accion, d.salida, d.lado = "MANTENER", z["salida"], _signo(sum(mios)) or 1
             d.porque = (f"ya tengo abierta en simulación la señal «{z['nombre']}» desde el {z['entrada']} "
                         f"({'compré' if sum(mios) > 0 else 'vendí'} {a}); sale el {z['salida']}. No la muevo por lo que diga el gráfico.")
             return d
@@ -206,14 +226,14 @@ def decidir(s: mente.Saber, a: str, ahora: datetime, votos: list[dict] | None = 
             d.porque = f"hoy tocaba «{v['nombre']}», pero no entro: {no}."
         elif v["regla"].get("filtro") and not mirada:
             d.porque = f"hoy toca «{v['nombre']}», pero todavía no comprobé su condición de tendencia y sin eso no entro."
-        elif not co.a_tiempo(v["entrada"], v["hora_entra"], ahora):
+        elif not co.a_tiempo(v["entrada"], v["hora_entra"], ahora, cierre(date.fromisoformat(hoy)).time()):
             d.porque = f"hoy tocaba «{v['nombre']}», pero ya pasó la hora de decidirla y no persigo el precio."
         elif not any(z.familia == "gráfico" and not z.vieja for z in vs):
             d.porque = f"hoy toca «{v['nombre']}», pero mis datos de {a} están vencidos y así no entro."
         elif lado == 0:
             d.porque = f"hoy toca «{v['nombre']}», pero de qué lado va {a} se sabe recién con el cierre."
         else:
-            d.accion, d.salida = "COMPRAR" if lado > 0 else "VENDER", v["salida"]
+            d.accion, d.salida, d.lado = "COMPRAR" if lado > 0 else "VENDER", v["salida"], lado
             d.porque = (f"hoy toca «{v['nombre']}», la clase de señal que ganó su voto ({100 * v['prob']:.0f} % de que su ventaja sea real, "
                         f"no de acertar esta vez). Entro {mente._hora(v['hora_entra'])} y salgo el {v['salida']}.{_otras(v['regla'], a, lado)}")
         return d
@@ -235,9 +255,9 @@ def marcador(filas: list[dict]) -> str:
 
 
 def _monto(d: Decision, monto: float = 100) -> str:
-    if d.baja_un_dia is not None:
-        return (f"Riesgo: 9 de cada 10 días queda entre {d.banda[0]:,.2f} y {d.banda[1]:,.2f}. Con {monto:.0f} puestos, 1 día de cada 20 "
-                f"perderías más de {-monto * min(d.baja_un_dia, 0):.2f}.")
+    if d.pierde:
+        return (f"Riesgo: 9 de cada 10 días queda entre {d.banda[0]:,.2f} y {d.banda[1]:,.2f}. Con {monto:.0f} {'vendidos' if d.lado < 0 else 'comprados'}, 1 día de cada 20 "
+                f"perderías más de {monto * d.pierde[d.lado]:.2f}{', porque al vender pierdes si sube' if d.lado < 0 else ''}.")
     if d.recorre:
         return f"Riesgo: no tengo su rango medido; en un día normal recorre {100 * d.recorre:.1f} % de punta a punta."
     return "Riesgo: no tengo su rango medido, así que no te invento cuánto puedes perder."
