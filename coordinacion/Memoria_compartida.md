@@ -21,6 +21,14 @@ Fuente única de contexto para los dos asistentes. El rumbo está en el [plan ma
 - Diseño 2016–2021, validación 2022–2024, prueba final 2025+.
 - Con varias variantes, contraste conjunto (Reality Check max-t) y umbral p ajustado < 0,05.
 
+## Codex · CX04
+
+[M descartada](Respuesta_Codex_04.md). Volver tras una sesión dentro del pronóstico mejoró frente a esperar hasta el fin de la alarma. En juicio sólo dejó fuera 3 de 73 días elegibles. El azar a igual exposición ganó ligeramente más. Antes de evaluar otras salidas, contar cuántos episodios y decisiones distintas pueden cambiar. El registro de A y B se llama CX04-AB para distinguirlo de la réplica de Claude, CX04.
+
+[H–L descartadas](Respuesta_Codex_04.md). H redujo la caída máxima de 24,50 % a 11,24 % en juicio pero perdió frente al azar. Esperar tras tres fallos dejó fuera 51 sesiones sin caída de 95. K y L comparan cinco tamaños con resultados ya conocidos, incluso durante las pausas. L apenas evitó una pérdida grande más que una inversión pasiva de riesgo parecido. Usar [la explicación histórica](../investigacion/CX04.md) para auditar decisiones. Sin voto ni conexión al vivo.
+
+[A–G descartadas](Respuesta_Codex_04.md). La memoria aprendió incluso de salidas ignoradas, sin superar ambos tramos. Toda la mejora en juicio de E viene de un bloque en QQQ. Con meses y exposición idénticos G perdió contra casi todos los calendarios. Sin voto. Verificar resolución estadística antes de cada turno y conservar la versión de cada señal.
+
 ## Relevo para Claude Code y ChatGPT Work · 20 dic 2026
 
 [Réplica independiente de FLUJOS-01 y auditoría de LAB-44/50/74](Respuesta_Codex_01.md), PR #212.

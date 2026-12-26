@@ -1196,6 +1196,74 @@
    "referencia": "L-CM3"
   },
   {
+   "id": "CX04-AB",
+   "que": "Veto de SPY por caída conjunta de oro y bonos correlacionados a 20 sesiones, con o sin caída de SPY",
+   "resultado": "no_pasa",
+   "causas": [
+    "sin_replica"
+   ],
+   "porque": "A y B pierden en diseño y dependen de cinco días en juicio. No dar voto.",
+   "rasgos": [
+    "refugios correlacionados",
+    "veto conjunto GLD TLT"
+   ],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-CD",
+   "que": "Memoria de cinco episodios completos del veto de refugios o meses anteriores con los mismos signos de SPY, GLD y TLT",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica", "muestra_pequena"],
+   "porque": "C pierde en diseño y depende de cinco días en juicio. D sólo activó cuatro salidas entre ambos periodos, todas perjudiciales. En revisión una transformación automática introdujo una consulta indebida de febrero al cierre final. Regeneración anulada y error corregido con prueba de invariancia.",
+   "rasgos": ["veto de refugios", "memoria por episodios", "análogos mensuales"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-EFG",
+   "que": "Debate mensual SPY QQQ por exceso resistente sin dos máximos, veto de riesgo bajista y cinco sesiones con cuota o espera",
+   "resultado": "no_pasa",
+   "causas": ["muestra_pequena", "sin_replica"],
+   "porque": "E depende de un único bloque en juicio. F pierde frente al azar con igual exposición y su umbral era inalcanzable con 752 giros. En G 2510 de 2520 calendarios equiparables igualaron o superaron al selector. No recuperar estos resultados cambiando la ventana.",
+   "rasgos": ["cuota QQQ", "liderazgo resistente", "veto bajista"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-HI",
+   "que": "Elegir la fracción de SPY con un presupuesto diario de pérdida del 1 % o esperar tras tres excesos en diez sesiones",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica"],
+   "porque": "H perdió frente al azar en ambos tramos. Sin los cinco mejores días relativos también perdió contra SPY en juicio. La pausa de I evitó sólo 44 caídas en 95 días fuera y empeoró la caída máxima frente a H.",
+   "rasgos": ["cuantil de pérdida diaria", "pausa por exceso de riesgo"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-J",
+   "que": "Reducir SPY dos horas al mediodía según el riesgo observado por la mañana",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica"],
+   "porque": "Con 363 reducciones en juicio perdió contra SPY y contra el azar. La caída máxima aumentó. Cubrir el rango de pérdidas no implica acertar la dirección.",
+   "rasgos": ["LAB-38", "pausa de dos horas", "riesgo intradía"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-KL",
+   "que": "Memoria de cinco tamaños por nivel de riesgo con castigo por pérdidas o margen de Wilson",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica"],
+   "porque": "K esperó 179 días y ganó sólo 7,26 % en juicio. L perdió ante el azar y apenas evitó una pérdida de más del 1 % adicional frente al pasivo calibrado en diseño. Comparar siempre con invertir menos de forma pasiva.",
+   "rasgos": ["carteras paralelas", "riesgo contextual", "frecuencia de pérdidas"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-M",
+   "que": "Volver al tamaño de H durante la pausa de I en cuanto una pérdida ya observada respeta el cuantil",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica", "muestra_pequena"],
+   "porque": "En juicio recuperó 70 de 73 sesiones elegibles y ganó 33,40 % contra 28,17 % de SPY, pero 235 de 455 calendarios equivalentes igualaron o superaron la regla. Perdió en diseño y sin los cinco mejores días relativos. La resolución era insuficiente. No atribuir a elegir fechas la ventaja de pasar menos tiempo fuera.",
+   "rasgos": ["reentrada durante alarma", "primer error dentro del cuantil", "calendario de igual exposición"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
    "id": "LAB-PR1",
    "que": "practicar a ciegas predicciones de sube/baja y de ganarle al grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea de 35 herramientas de gráficos en dos temporalidades",
    "resultado": "no_pasa",

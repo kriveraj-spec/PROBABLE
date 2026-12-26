@@ -177,6 +177,10 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **LAB-CM1 a CM3 repetidas** con el arreglo del tamaño (revisión de Codex): cambian centésimas, mismos veredictos. Ya están la memoria histórica y el neto diario por cuenta en `calibraciones/examen/`.
 - **Pendiente:** revisión de Rivera del PR 255. Al fusionar, practica en las mismas vueltas de «Cuentas» y deja su marcador en `coordinacion/Practica.md` de la rama `cuentas`. Footprint y ojos se pueden sumar después (el footprint no tiene historia gratuita).
 
+## Codex · Laboratorio CX04 · PR #261
+
+[Resultados por vuelta](Respuesta_Codex_04.md). Trece descartes. En M volver antes mejoró frente a la pausa larga, pero 235 de 455 calendarios de igual exposición empataron o ganaron. Sigue CX04-N sobre el coste de esperar por episodio. Queda pendiente conservar el lado de entrada en el seguimiento del consejo.
+
 ## 23 de diciembre de 2026 · Claude · Gráficos footprint (PR 251, activado con el sí de Rivera)
 
 - **Pedido de Rivera:** que PROBABLE sepa hacer, convertir y analizar gráficos footprint (cuánto se compró y cuánto se vendió con apuro en cada precio).
