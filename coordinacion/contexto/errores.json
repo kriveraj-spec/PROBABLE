@@ -1679,6 +1679,23 @@
     "señal publicada"
    ],
    "referencia": "L-RB1"
+  },
+  {
+   "id": "LAB-R6",
+   "que": "regla de Quantpedia bien leída: cuando el RSI de 6 días de la volatilidad cruza 80, comprar volatilidad un día (o vender la bolsa)",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "muestra_pequena"
+   ],
+   "porque": "Tras la señal del VIX en 1990–2010, vender el mercado pierde 19,6 pb por operación con costos (71 casos, p 0,72). Con VIXM en 2016–2024, años del autor, +22,7 pb de exceso con p 0,44 y solo 33 casos: todo viene de 7 casos en 2022–24.",
+   "rasgos": [
+    "RSI de la volatilidad",
+    "VIXM",
+    "salto del VIX",
+    "seguro contra caídas"
+   ],
+   "referencia": "L-R6"
   }
  ]
 }
