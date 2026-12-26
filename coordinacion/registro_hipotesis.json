@@ -2171,5 +2171,15 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-R6",
+    "descripcion": "Corrección de LAB-R5: el RSI de 6 días del VIX cruza 80 y se vende el mercado al día siguiente (1990–2010); aparte, la regla de Quantpedia con VIXM en 2016–2024",
+    "familia": "volatilidad",
+    "informacion": "VIX diario de Cboe, mercado de Kenneth French y barras diarias SIP de VIXM; una sola prueba",
+    "frecuencia": "diaria",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_R6.md",
+    "fases": {}
   }
 ]
