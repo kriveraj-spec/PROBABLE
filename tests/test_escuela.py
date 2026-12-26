@@ -67,7 +67,7 @@ def test_lo_escrito_se_contesta_y_lo_que_no_esta_no_se_inventa(s):
 
 def test_usa_su_historia_al_objetar(s):
     r = mente.responder(s, "propongo usar el footprint en acciones", AHORA)
-    assert "No estoy de acuerdo" in r["respuesta"] and "LAB-FP1" in r["evidencia"] and "L-FP1" in r["evidencia"]
+    assert "No estoy de acuerdo" in r["respuesta"] and "LAB-FP2" in r["evidencia"] and "L-FP1" in r["evidencia"]
     assert "Mi historia con «Footprint" in r["respuesta"]
 
 
