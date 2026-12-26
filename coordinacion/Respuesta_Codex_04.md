@@ -86,3 +86,11 @@ Juicio 17,50 % frente a SPY 28,17 %, azar 25,65 % y efectivo 0 %. Caída máxima
 [Descartada](../investigacion/CX04-L_resultado.json). p 0,8869. La incertidumbre redujo la inversión en 460 de 752 sesiones. Nunca esperó por completo.
 Hubo 33 pérdidas de más del 1 % frente a 110 de SPY, pero una posición pasiva de riesgo parecido ganó 15,65 % y tuvo sólo una pérdida más.
 Sigue CX04-M. Consultar la mente, escribir diez ideas y fijar cómo volver a invertir tras una pausa antes de comparar con H, SPY, azar y una posición pasiva de riesgo parecido.
+
+## Vuelta 13 · CX04-M
+[Volver durante la alarma](../investigacion/CX04-M.md) al conocer una sesión fuera cuya pérdida quedó dentro del pronóstico.
+Diseño 57,55 % frente a SPY 140,41 %, azar 63,97 % y efectivo 0 %.
+Juicio 33,40 % frente a SPY 28,17 %, azar 33,49 %, H 29,25 %, I 23,39 % y efectivo 0 %. Caída máxima 9,72 % frente a 24,50 % de SPY.
+[Descartada](../investigacion/CX04-M_resultado.json). 235 de 455 calendarios igualaron o superaron M. Sin sus cinco mejores días relativos perdió 9,70 % frente a SPY.
+Volvió en 70 de 73 sesiones posibles. Pasar menos tiempo fuera ayudó frente a I, pero tan pocas fechas distintas impedían demostrar una ventaja.
+Sigue CX04-N. Preguntar a la mente por el coste de esperar, escribir diez ideas y fijar cómo medirlo por episodios antes de abrir resultados.

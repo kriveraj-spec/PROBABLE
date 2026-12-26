@@ -1196,7 +1196,7 @@
    "referencia": "L-CM3"
   },
   {
-   "id": "CX04",
+   "id": "CX04-AB",
    "que": "Veto de SPY por caída conjunta de oro y bonos correlacionados a 20 sesiones, con o sin caída de SPY",
    "resultado": "no_pasa",
    "causas": [
@@ -1252,6 +1252,15 @@
    "causas": ["sin_replica"],
    "porque": "K esperó 179 días y ganó sólo 7,26 % en juicio. L perdió ante el azar y apenas evitó una pérdida de más del 1 % adicional frente al pasivo calibrado en diseño. Comparar siempre con invertir menos de forma pasiva.",
    "rasgos": ["carteras paralelas", "riesgo contextual", "frecuencia de pérdidas"],
+   "referencia": "Respuesta_Codex_04.md"
+  },
+  {
+   "id": "CX04-M",
+   "que": "Volver al tamaño de H durante la pausa de I en cuanto una pérdida ya observada respeta el cuantil",
+   "resultado": "no_pasa",
+   "causas": ["sin_replica", "muestra_pequena"],
+   "porque": "En juicio recuperó 70 de 73 sesiones elegibles y ganó 33,40 % contra 28,17 % de SPY, pero 235 de 455 calendarios equivalentes igualaron o superaron la regla. Perdió en diseño y sin los cinco mejores días relativos. La resolución era insuficiente. No atribuir a elegir fechas la ventaja de pasar menos tiempo fuera.",
+   "rasgos": ["reentrada durante alarma", "primer error dentro del cuantil", "calendario de igual exposición"],
    "referencia": "Respuesta_Codex_04.md"
   },
   {

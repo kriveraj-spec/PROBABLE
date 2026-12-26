@@ -22,7 +22,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 ## Codex · Laboratorio CX04 · PR #261
 
-[Resultados por vuelta](Respuesta_Codex_04.md). Doce descartes. H–L enseñan cuánto riesgo se evitó al invertir menos. Ninguna justificó elegir las fechas. Sigue CX04-M sobre reentrada. Queda pendiente conservar el lado de entrada en el seguimiento del consejo.
+[Resultados por vuelta](Respuesta_Codex_04.md). Trece descartes. En M volver antes mejoró frente a la pausa larga, pero 235 de 455 calendarios de igual exposición empataron o ganaron. Sigue CX04-N sobre el coste de esperar por episodio. Queda pendiente conservar el lado de entrada en el seguimiento del consejo.
 
 ## 23 de diciembre de 2026 · Claude · Gráficos footprint (PR 251, activado con el sí de Rivera)
 
