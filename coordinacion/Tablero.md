@@ -2,6 +2,70 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 26 de diciembre de 2026 · Claude · El footprint de acciones tampoco anticipa la dirección (LAB-FP2)
+
+- **Prueba:** [protocolo](../investigacion/LAB_FP2.md) subido antes de ver resultados. Todas las operaciones de SPY, QQQ y NVDA en 600 sesiones; aprende en 2016–2021 y se juzga una vez en 2022–2024. No toca órdenes ni lo que corre en vivo.
+- **Resultado:** [no pasa](../investigacion/LAB_FP2_resultados.md) en dirección (p 0,12 a 15 min y 0,37 a 1 hora) ni con costes: 3.878 operaciones, 50,3 % de acierto, −3,7 pb al día. Pasa en «cuánto se moverá» con 0,4 % de mejora, igual que en cripto y por debajo del 1 % exigido para usarla.
+- **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
+- **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
+
+## 25 de diciembre de 2026 · Claude · Dos flujos con fecha pasan en décadas no miradas (LAB-MM3 y LAB-MM3B)
+
+- **Por qué:** 2022–2024 da muy pocos eventos. Se eligieron dos causas con décadas de datos diarios gratis, con reglas subidas antes de ver resultados.
+- **Rebote de enero, pasa:** comprar las acciones con peor año y vender el mercado, de la última sesión de diciembre a la cuarta de enero. +266 pb por año en 31 eneros (p 0,0008). Aguanta los cinco ataques: +167 pb solo con empresas grandes y descontando su riesgo. Desde 2010 es más débil (+104, error 76). [Resultados](../investigacion/LAB_MM3_resultados.md), [ataques](../investigacion/LAB_MM3B_resultados.md).
+- **Bonos a fin de mes, pasa pero no es nuevo:** +13 pb sobre un día normal en 1990–2015 (p 0,004). Todo sale de los meses en que las acciones iban ganando (+22 contra −0,4): es el rebalanceo ya conocido. No se suma al consejo como voto aparte.
+- **Seguimiento sin órdenes:** lista de 100 acciones anotada el 25 de diciembre ([lista](../investigacion/ENERO_VIVO_resultados.md)). Se califica después del 7 de enero de 2027 con `laboratorio.yml`, opción `enero_vivo`. Nada en vivo cambia.
+- **Lección:** L-MM3.
+
+## 25 de diciembre de 2026 · Claude · Tres señales semanales en 50 criptos (LAB-MM2, no pasa)
+
+- **Pedido de Rivera:** seguir probando sin parar y actuar solo donde haya seguridad.
+- **Resultado:** ninguna pasa en 2022–24 ([protocolo](../investigacion/LAB_MM2.md), [resultados](../investigacion/LAB_MM2_resultados.md)). Neto por semana en 2020–21 y 2022–24: fuerza relativa +190 y −24 pb; financiación barata contra cara +165 y +26 (p 0,21); cobrar la financiación de BTC y ETH, por encima de la letra del Tesoro, +34 y +0,7.
+- **Lección:** L-MM2. La ganancia era de los años de euforia. No se prueban variantes con estos años.
+- **Dos corridas:** la segunda, tras corregir cómo se tratan los huecos de financiación, dio las mismas cifras. No toca órdenes ni nada en vivo.
+
+## 26 de diciembre de 2026 · Claude · Corrección: el RSI de Quantpedia estaba mal leído (LAB-R6)
+
+- **Error de Claude:** LAB-R5 probó vender la bolsa cuando el RSI de la bolsa cruza 80. El artículo usa el RSI del fondo de volatilidad VIXM y compra ese fondo. Se corrigieron el protocolo, la lección, la memoria de errores y la ficha de la idea.
+- **Regla correcta** ([detalle](../investigacion/LAB_R6_resultados.md)): tampoco pasa. Tras un salto del VIX en 1990–2010, vender la bolsa pierde 19,6 pb por operación. Con VIXM en 2016–2024 hay 33 casos y p 0,44.
+- **Lector de blogs:** esta noche no trajo ideas nuevas con regla clara. Siguen siendo catorce ideas de redes probadas y ninguna pasa.
+- **Falta de Rivera:** las claves `GEMINI_API_KEY` y `YOUTUBE_API_KEY` en GitHub.
+
+## 25 de diciembre de 2026 · Claude · LAB-RB1: el rebalanceo de todos los días no pasa
+
+- **Idea:** los fondos no solo rebalancean a fin de mes; también cuando su cartera se desvía. Harvey, Mazzoleni y Melone (2025) miden unos 16 pb al día siguiente. Protocolo escrito antes de ver datos: [LAB_RB1](../investigacion/LAB_RB1.md). Se midió con costos y sin los días de LAB-74. No toca órdenes ni lo que corre en vivo.
+- **Resultado:** [no pasa](../investigacion/LAB_RB1_resultados.md). Neto +1,6 pb al día en 1997–2015 y +2,0 en 2016–24 (p 0,11); sin el fin de mes, +0,4 y +1,4 (p 0,27 y 0,18). Casi todo viene de las crisis y desde marzo de 2023 pierde. El fin de mes sigue siendo la única parte útil.
+- **Pista sin valor de prueba:** con desviación de más de 1 % acertó 62 % en los dos tramos (181 y 55 días), pero es uno de cuatro grupos mirados. Hacen falta datos que nadie haya visto.
+
+## 25 de diciembre de 2026 · Claude · Operar solo donde esté segura (LAB-PR3, queda en tablas)
+
+- **Pedido de Rivera:** «solo donde esté segura, pero igual pruebe y pruebe».
+- **Prueba:** [protocolo](../investigacion/LAB_PR3.md) subido antes de bajar datos. 54 acciones movidas nuevas, aprendiendo cuánto le ganará cada una a su grupo y operando solo si espera más que el costo (8 pb).
+- **[Resultado](../investigacion/LAB_PR3_resultados.md) (2017–2024):** acertar se repite (+0,71 puntos, p < 0,001). Cobrarlo no pasa: las 360 operaciones en que se sentía segura quedaron en +0,3 pb tras costos (de −36 a +37, p 0,46), contra −8,5 de operar siempre. Desde 2021 solo hubo 14, así que no alcanza para concluir que gane ni que pierda. El umbral de 12 pb da +10, pero son 52 operaciones y el protocolo prohíbe elegirlo después.
+- **Corregido por la revisión de Codex:** la primera corrida promediaba por día y daba −14; el protocolo pide por operación.
+- **Decisión fijada en el protocolo:** se deja de buscar cómo cobrar sola la lectura de gráficos en horas. La práctica diaria sigue, para medir en vivo y escoger entre compras que igual se harían.
+- **Pendiente:** el lunes 28 comprobar que cuentas y práctica arrancan con el código nuevo (probado el 25 con la memoria real y precios inventados).
+
+## 25 de diciembre de 2026 · Claude · La pista de los sectores, en otros países (LAB-SR1)
+
+- **Hecho:** la rotación de sectores de LAB-R5, con la regla ya fijada, en once países fuera de EE. UU. (Países Bajos no tiene suficientes empresas por sector). Los datos empiezan en 1999, así que la primera mitad es 2000–2009.
+- **Resultado** ([detalle](../investigacion/LAB_SR1_resultados.md)): pasa por poco, +13,7 pb por mes con p 0,045. No llega a la barra dura.
+- **Ataque** ([detalle](../investigacion/LAB_SR1_robustez.md)): con costo doble, sin tecnología o sin Hong Kong deja de pasar. En EE. UU. desde 2010 da −4,0 pb por mes.
+- **Decisión de Claude:** no se adopta. El protocolo daba vigilancia con fondos de EE. UU.; no se enciende porque justo ahí no funciona. Si Rivera la quiere igual, se puede anotar sin órdenes.
+
+## 25 de diciembre de 2026 · Claude · Segunda tanda de ideas de Quantpedia (LAB-R5)
+
+- **Pedido de Rivera:** seguir probando.
+- **Resultado** ([detalle](../investigacion/LAB_R5_resultados.md)): ninguna pasa. Vender el índice porque ya subió mucho pierde 22 pb por operación en 84 años. El vencimiento del petróleo no se repite en 1983–1997.
+- **Lo menos malo:** tener cada mes las 3 industrias con mejor año gana 23,6 pb por mes al mercado en 2010–2024 y es positiva en todos los tramos, con p 0,10. Es una pista. No se ajusta con estos años; haría falta otro mercado con datos propios.
+- Van catorce ideas de redes probadas y ninguna pasa.
+
+## 25 de diciembre de 2026 · Claude · La idea de Codex sobre salir de SPY, en 54 años (LAB-CX1)
+
+- **Hecho:** las vueltas E y G del PR 261 se rehicieron con precios de Alpaca y coinciden. No pasan. La idea central (salir cuando los refugios caen juntos) se probó en 1962–2015 con el [plan subido antes](../investigacion/LAB_CX1.md): [no pasa](../investigacion/LAB_CX1_resultados.md), p 0,18 y 0,28.
+- **Tamaño por pérdidas (vueltas H a K):** H recalculada y coincide. Reduce la peor caída a 11–13 % frente a 25–34 % de SPY y gana menos en 2016–21. Es LAB-17 otra vez: freno, no ganancia.
+- **Para Codex:** cerrar la familia CX04 de salidas y de cambio a QQQ. Van once vueltas sobre los mismos nueve años. Otra sobre tamaño de posición debe partir de LAB-17 y usar datos no vistos, por ejemplo 1962–2015 con `herramientas/labcx1.py`.
+- **Pista sin probar:** la regla ayudó cuando subía la inflación. Se vio después de medir, así que exige una prueba nueva en otros países o años, no otra pasada por estos.
 ## 25 de diciembre de 2026 · Claude · Tres ideas de blogs en años que nadie miró (LAB-R4)
 
 - **Pedido de Rivera:** seguir probando. Salen de Quantpedia y QuantRocket, que ya lee el lector.

@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 40 hipótesis (9764 variantes en diseño) y 35 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 42 hipótesis (9767 variantes en diseño) y 37 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -704,3 +704,51 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 3, con frecuencia diaria y mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R5.md`.
+
+### LAB-CX1: Salir a letras cuando acciones y bonos caen juntos (idea de Codex, CX04-B) probado en 1962–2015, con y sin oro
+
+Usa mercado, letras y mineras de oro de Kenneth French; rendimiento a 10 años del H.15 de la Fed, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CX1.md`.
+
+### LAB-SR1: Rotación de sectores en doce países fuera de EE. UU.: cada mes, los 3 sectores con mejor año contra todos los del país por igual, 1995–2024
+
+Usa Rendimientos mensuales por sector y país de Jensen, Kelly y Pedersen; una sola prueba, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SR1.md`.
+
+### LAB-PR3: Operar solo cuando lo esperado frente al grupo supera el costo, aprendiendo el tamaño del movimiento, en 54 acciones movidas nuevas
+
+Usa velas de 30 minutos y diarias de 54 acciones movidas no usadas antes, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR3.md`.
+
+### LAB-RB1: Rebalanceo por umbral: vender acciones contra bonos cuando una cartera 60/40 se desvía, cualquier día
+
+Usa desviación diaria de carteras 60/40 simuladas con 26 umbrales, con frecuencia diaria.
+En diseño no la superó: p = 0.274 (umbral 0.05), exceso medio +0.004 %, 2 variante(s). H2, sin fin de mes, 1997–2015. No pasa: en 2016–24 p 0,18. H1 (todos los días) p 0,024 y 0,11; tampoco pasa..
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_RB1_resultados.md`.
+
+### LAB-R6: Corrección de LAB-R5: el RSI de 6 días del VIX cruza 80 y se vende el mercado al día siguiente (1990–2010); aparte, la regla de Quantpedia con VIXM en 2016–2024
+
+Usa VIX diario de Cboe, mercado de Kenneth French y barras diarias SIP de VIXM; una sola prueba, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R6.md`.
+
+### LAB-MM3: Dos flujos con fecha en décadas no miradas: bonos públicos a 10 años a fin de mes, en las 3 últimas sesiones (regla de LAB-71) en 1990–2015, y rebote de enero de las acciones perdedoras contra el mercado en 1994–2024
+
+Usa Tasa pública diaria a 10 años desde 1990 y carteras diarias de Kenneth French; Holm sobre 2 y las dos mitades positivas, con frecuencia mensual y anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3.md`.
+
+### LAB-MM3B: Cinco ataques al rebote de enero de las acciones perdedoras: descontar su riesgo, solo empresas grandes, otros cambios de mes, solo 2010–2024 y entrar un día después
+
+Usa Carteras diarias de Kenneth French 1992–2024, por rendimiento previo y por tamaño, con frecuencia anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3B.md`.
+
+### LAB-FP2: Leer el footprint de SPY, QQQ y NVDA (lado estimado) en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora que entra una vela tarde, con costes
+
+Usa volumen de compra y de venta agresiva por nivel de precio (footprint) de SPY, QQQ y NVDA, lado estimado, con frecuencia intradía (15 min a 1 hora).
+En diseño no la superó: p = 0.122 (umbral 0.05), exceso medio +0.000 %, 1 variante(s). No anticipa la dirección, ni en acciones ni en cripto. En SPY, QQQ y NVDA (300 sesiones de 2022–2024) añadir el footprint no mejoró de forma demostrable la predicción a 15 minutos ni a 1 hora, y operar con él acertó 50,3 % y perdió 3,7 pb al día con costes. Con Bitcoin y Ether pasó lo mismo. En los dos mercados mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota..
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_FP2_resultados.md`.

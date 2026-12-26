@@ -1484,7 +1484,7 @@
     "regimen",
     "sin_replica"
    ],
-   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y obligar cinco sesiones al mes en QQQ pierde en ambos tramos. Recalculado con precios de Alpaca, salvo QQQ. No dar voto.",
+   "porque": "Protegen en 2022–24 (45 % contra 28 % de SPY, p 0,09 a 0,11) y pierden en 2016–21. En los nueve años ninguna salida a efectivo le gana a SPY ni evita la caída de 2020. El cambio a QQQ depende de un solo bloque de 62 sesiones y llevar QQQ cinco sesiones al mes, obligado o solo cuando convence, pierde contra SPY en ambos tramos. Recalculado con precios de Alpaca, salvo la versión obligada. No dar voto.",
    "rasgos": [
     "refugios correlacionados",
     "veto conjunto GLD TLT"
@@ -1581,6 +1581,164 @@
     "gap down"
    ],
    "referencia": "L-R4"
+  },
+  {
+   "id": "LAB-CX1",
+   "que": "Salir de acciones a letras del Tesoro cuando acciones y bonos caen juntos a 20 sesiones, con y sin oro, en 1962–2015",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "sin_replica"
+   ],
+   "porque": "En 54 años elegir esos días no supera al azar (p 0,18 sin oro y 0,28 con mineras de oro) y salir cuesta 3,4 % y 2,0 % acumulado. Ayudó en 1962–79 y en 2022, y perdió o no sumó desde 1980. En 2008 los bonos subieron y la alarma casi no sonó. Pista vista después de medir, sin probar: quizá solo sirva con inflación en subida.",
+   "rasgos": [
+    "acciones y bonos caen juntos",
+    "salida a efectivo"
+   ],
+   "referencia": "L-CX1"
+  },
+  {
+   "id": "CX04-H",
+   "que": "Ajustar cuánto SPY tener según el tamaño de sus pérdidas recientes, esperar tras varios fallos del pronóstico, recortar a mediodía o aprender el tamaño castigando pérdidas",
+   "resultado": "no_pasa",
+   "causas": [
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "La versión base reduce la peor caída a 13 % y 11 % frente a 34 % y 24,5 % de SPY, pero gana 80 % contra 139 % en 2016–21 y casi igual en 2022–24 (29,3 % contra 28,2 %). Las variantes ganan menos. Repite LAB-17: el tamaño por riesgo es un freno, no una fuente de ganancia. Base recalculada con precios de Alpaca; las variantes solo leídas.",
+   "rasgos": [
+    "tamaño por volatilidad",
+    "presupuesto de pérdidas"
+   ],
+   "referencia": "L12"
+  },
+  {
+   "id": "LAB-R5",
+   "que": "tres ideas en años que sus autores no miraron: vender el índice cuando su RSI de 6 días cruza 80 (lectura equivocada de Quantpedia, corregida en LAB-R6), venderlo en el vencimiento del petróleo WTI, y tener cada mes las 3 industrias con mejor año",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sin_replica"
+   ],
+   "porque": "RSI sobre 80, 1927–2010: vender pierde 22,0 pb por operación con costos; tras la señal el mercado sube más que en un día normal y se mueve menos. Vencimiento del petróleo, 1983–1997: +2,5 pb de exceso, p 0,40, negativo en 1983–89. Rotación de sectores, 2010–2024: +23,6 pb por mes sobre el mercado, p 0,10; positiva en todos los tramos, pero no alcanza.",
+   "rasgos": [
+    "RSI sobrecomprado",
+    "sobrecompra",
+    "índice muy subido",
+    "vencimiento del petróleo",
+    "rotación de sectores",
+    "impulso de industrias"
+   ],
+   "referencia": "L-R5"
+  },
+  {
+   "id": "LAB-SR1",
+   "que": "rotación de sectores en once países fuera de EE. UU.: cada mes, los 3 sectores con mejor año contra todos los del país por igual, julio de 2000 a 2024",
+   "resultado": "mixto",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "Pasa por poco la prueba registrada: +13,7 pb por mes, p 0,045, 9 de 11 países con datos a favor. No aguanta el ataque posterior: con costo doble p 0,10, sin tecnología p 0,12, sin Hong Kong p 0,08, y en EE. UU., donde se podría operar con fondos, −4,0 pb por mes en 2010–2024. No se adopta.",
+   "rasgos": [
+    "rotación de sectores",
+    "impulso de industrias",
+    "sectores por país"
+   ],
+   "referencia": "L-SR1"
+  },
+  {
+   "id": "LAB-PR3",
+   "que": "operar solo cuando lo esperado frente al grupo supera el costo de 8 pb, aprendiendo el tamaño del movimiento y no solo el signo, en 54 acciones movidas nuevas (2017–2024)",
+   "resultado": "mixto",
+   "causas": [
+    "costos"
+   ],
+   "porque": "Acertar se repite por tercera vez (+0,71 puntos al cierre, p < 0,001; 50,9 %), pero no hay prueba de que se cobre. Las 360 operaciones en que esperaba más de 8 pb quedaron en tablas tras costos (+0,3 pb cada una, de −36 a +37, p 0,46) y desde 2021 solo hubo 14. Operar siempre pierde 8,5 y con el umbral en 4 pb, 10,9. Casi nunca espera más que el costo.",
+   "rasgos": [
+    "relativo al grupo",
+    "intradía",
+    "aprendizaje en línea",
+    "muchas herramientas",
+    "abstención"
+   ],
+   "referencia": "L-PR3"
+  },
+  {
+   "id": "LAB-RB1",
+   "que": "rebalanceo por umbral: ir contra las acciones cuando una cartera 60/40 se desvía de su peso, cualquier día, con costos (1997–2024)",
+   "resultado": "no_pasa",
+   "causas": [
+    "efecto_publicado_desaparecido",
+    "costos"
+   ],
+   "porque": "Neto +1,63 pb al día en 1997–2015 (p 0,024) y +2,01 en 2016–24 (p 0,11); sin los días de fin de mes, +0,43 (p 0,27) y +1,39 (p 0,18). Casi todo sale de 2008, 2009 y 2020, y con un día de retraso pierde desde 2016. Después de la muestra del artículo (mar-2023 a 2024) da −0,82. El efecto útil ya lo toma el rebalanceo de fin de mes.",
+   "rasgos": [
+    "rebalanceo",
+    "flujos",
+    "diario",
+    "señal publicada"
+   ],
+   "referencia": "L-RB1"
+  },
+  {
+   "id": "LAB-R6",
+   "que": "regla de Quantpedia bien leída: cuando el RSI de 6 días de la volatilidad cruza 80, comprar volatilidad un día (o vender la bolsa)",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "muestra_pequena"
+   ],
+   "porque": "Tras la señal del VIX en 1990–2010, vender el mercado pierde 19,6 pb por operación con costos (71 casos, p 0,72). Con VIXM en 2016–2024, años del autor, +22,7 pb de exceso con p 0,44 y solo 33 casos: todo viene de 7 casos en 2022–24.",
+   "rasgos": [
+    "RSI de la volatilidad",
+    "VIXM",
+    "salto del VIX",
+    "seguro contra caídas"
+   ],
+   "referencia": "L-R6"
+  },
+  {
+   "id": "LAB-MM2",
+   "que": "tres señales semanales en contratos perpetuos de 50 criptos: fuerza relativa de 21 días, financiación barata contra cara, y cobrar la financiación de BTC y ETH con contado comprado y perpetuo vendido",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "ruido"
+   ],
+   "porque": "Las tres ganan mucho en 2020–21 (+190, +165 y +34 pb netos por semana) y ninguna pasa en 2022–24: fuerza relativa −24 (p 0,83), financiación barata contra cara +26 (p 0,21, error 31, y sin su mejor 10 % pierde), cobrar la financiación +0,7 sobre la letra del Tesoro (p 0,35). El costo no fue el problema (10 pb): la ganancia era de los años de euforia.",
+   "rasgos": [
+    "cripto",
+    "perpetuos",
+    "financiación",
+    "funding",
+    "fuerza relativa",
+    "impulso entre monedas",
+    "acarreo",
+    "base",
+    "contado contra futuro",
+    "bitcoin",
+    "ethereum",
+    "Binance"
+   ],
+   "referencia": "L-MM2"
+  },
+  {
+   "id": "LAB-MM3",
+   "que": "dos flujos con fecha en décadas no miradas: bonos a 10 años en las 3 últimas sesiones del mes (1990–2015) y rebote de enero de las acciones con peor año contra el mercado (1994–2024)",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "Bonos a fin de mes: +15 pb netos por mes y +13 sobre un día normal en 312 meses (p 0,004), positivos en las dos mitades; pero todo sale de los meses en que las acciones iban ganando (+22 contra −0,4), así que es sobre todo el rebalanceo ya conocido y no una señal aparte. Rebote de enero: +266 pb por año en 31 eneros (p 0,0008), +313 en 1994–2008 y +221 en 2009–2024.",
+   "rasgos": [],
+   "referencia": "L-MM3"
+  },
+  {
+   "id": "LAB-MM3B",
+   "que": "cinco ataques al rebote de enero: descontar su riesgo, solo empresas grandes, otros cambios de mes, solo 2010–2024 y entrar un día después",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "Aguanta los cinco: +228 pb descontando el riesgo (p 0,0008), +167 solo en empresas grandes (p 0,0008), +275 contra los otros cambios de mes (p 0,0003), +165 entrando un día después (p 0,01) y +104 en 2010–2024. Se está debilitando: en 2010–2024 el error es 76 y la p 0,09, y el peor enero perdió 443 pb. Falta verlo en eneros futuros.",
+   "rasgos": [],
+   "referencia": "L-MM3"
   }
  ]
 }
