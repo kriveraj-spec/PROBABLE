@@ -9,6 +9,16 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
 - **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
 
+## 26 de diciembre de 2026 · Claude · PROBABLE decide como un trader (y qué pasa si elige con todos los indicadores)
+
+- **Pedido de Rivera:** «que use todos los indicadores posibles para tomar decisiones o por lo menos los necesarios, y con toda la información como un trader experto busque lo mejor».
+- **Decisión única por activo** (`probable/trader.py`): junta gráfico por plazos, 24 estrategias, 6 indicadores de TradingView, footprint, titulares, fechas y rango, y termina en COMPRAR, VENDER, MANTENER o ESPERAR, con el porqué, dónde se cae la lectura, cuánto se arriesga y cuándo vuelve a mirar. Primero lo abierto. Con datos vencidos no entra. Se le pregunta «¿qué harías con SPY?» o «¿cuál es la mejor oportunidad?».
+- **Quién manda:** solo abre una señal que ganó su voto en el consejo (hoy, el informe de empleo). Los indicadores dan una inclinación que no apuesta. Cada madrugada se anota la de los 79 activos antes de abrir y se califica al día siguiente (`salidas/trader.jsonl` y `Trader.md`, rama `experimentador`, desde que se fusione).
+- **Prueba nueva, no pasa:** [LAB-TR1](../investigacion/LAB_TR1_resultados.md) no pregunta si sube o baja, sino cuál es mejor entre 49 industrias. Con 16 lecturas juntas, +1,7 pb por semana con costo en 2010–2024 (p 0,37). Hacían falta los dos tramos y falló el reciente.
+- **Pista:** la comparación más simple, la subida de 12 meses, dio +9,5 (p 0,047) y sale positiva en todos los [ataques](../investigacion/LAB_TR1_robustez.md), aunque sin el carbón baja a +5,5 (p 0,12). Se vio después, así que no vota. Siguiente paso: anotarla en sombra con fondos de sectores.
+- **Hueco cerrado:** antes de entrar, la señal de empleo exige que el mercado venga al alza. Eso solo se miraba al calificar; ahora la revisión previa lo comprueba y, si no se cumple, no entra.
+- **No toca** paper.yml, órdenes ni libros. Lección: L-TR1.
+
 ## 25 de diciembre de 2026 · Claude · Dos flujos con fecha pasan en décadas no miradas (LAB-MM3 y LAB-MM3B)
 
 - **Por qué:** 2022–2024 da muy pocos eventos. Se eligieron dos causas con décadas de datos diarios gratis, con reglas subidas antes de ver resultados.
