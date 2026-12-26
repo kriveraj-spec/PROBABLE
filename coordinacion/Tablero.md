@@ -9,6 +9,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
 - **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
 
+## 26 de diciembre de 2026 · Claude · Corrección: el RSI de Quantpedia estaba mal leído (LAB-R6)
+
+- **Error de Claude:** LAB-R5 probó vender la bolsa cuando el RSI de la bolsa cruza 80. El artículo usa el RSI del fondo de volatilidad VIXM y compra ese fondo. Se corrigieron el protocolo, la lección, la memoria de errores y la ficha de la idea.
+- **Regla correcta** ([detalle](../investigacion/LAB_R6_resultados.md)): tampoco pasa. Tras un salto del VIX en 1990–2010, vender la bolsa pierde 19,6 pb por operación. Con VIXM en 2016–2024 hay 33 casos y p 0,44.
+- **Lector de blogs:** esta noche no trajo ideas nuevas con regla clara. Siguen siendo catorce ideas de redes probadas y ninguna pasa.
+- **Falta de Rivera:** las claves `GEMINI_API_KEY` y `YOUTUBE_API_KEY` en GitHub.
+
 ## 25 de diciembre de 2026 · Claude · LAB-RB1: el rebalanceo de todos los días no pasa
 
 - **Idea:** los fondos no solo rebalancean a fin de mes; también cuando su cartera se desvía. Harvey, Mazzoleni y Melone (2025) miden unos 16 pb al día siguiente. Protocolo escrito antes de ver datos: [LAB_RB1](../investigacion/LAB_RB1.md). Se midió con costos y sin los días de LAB-74. No toca órdenes ni lo que corre en vivo.

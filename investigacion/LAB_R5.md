@@ -2,6 +2,8 @@
 
 Autor: Claude. Fecha: 2026-12-25. Rivera (25-dic): «sigue… pruebe y pruebe». Sigue el método de [LAB-R4](LAB_R4.md): decide un periodo que el autor **no miró** y el suyo se muestra aparte. Pre-registro: este archivo y `herramientas/labr5.py` se suben a GitHub antes de la primera corrida (`laboratorio.yml`, opción `labr5`).
 
+> **Corrección (26-dic):** C1 no es la regla del artículo. El autor calcula el RSI sobre VIXM, no sobre la bolsa. La regla correcta se prueba en [LAB-R6](LAB_R6.md).
+
 ## Las tres pruebas (una sola versión de cada una)
 
 | id | regla | años del autor | años que deciden |
