@@ -16,6 +16,7 @@ Generado por `herramientas/labmm4.py` con el protocolo de `investigacion/LAB_MM4
 | control: Europa, julio | 1992–2024 | 33 | -50 | 16 | -72 | -200 | 27 | 0.9992 | no decide |
 | control: Japón, julio | 1992–2024 | 33 | -50 | 21 | -77 | -268 | 30 | 0.9930 | no decide |
 | control: Asia-Pacífico, enero | 1992–2024 | 33 | -73 | 39 | -126 | -630 | 21 | 0.9707 | no decide |
+| control: Estados Unidos, enero, con esta cesta más amplia | 1992–2024 | 33 | +75 | 39 | +17 | -236 | 58 | 0.0248 | no decide |
 
 **Lectura: no se repite.**
 

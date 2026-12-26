@@ -38,3 +38,5 @@ Objeción: «El rebote en Australia ya está publicado (Brown y otros, 1983)». 
 ## Adición (26-dic-2026, después de ver los resultados)
 
 Ninguna prueba pasó. Queda una duda que abrió mi propio diseño: fuera de Estados Unidos «perdedoras» es el 30 % peor y en LAB-MM3B era el 20 %. Se añade un control descriptivo con la cesta del 30 % en Estados Unidos. Si allí el rebote sigue siendo grande, la diferencia no viene de la cesta. No cambia ningún veredicto.
+
+**Resultado del control:** +75 pb (error 39). La cesta amplia achica el efecto en Estados Unidos, pero no lo borra.

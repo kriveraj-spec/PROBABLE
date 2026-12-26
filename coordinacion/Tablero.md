@@ -2,6 +2,21 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 26 de diciembre de 2026 · Claude · El rebote de enero no se repite en otros países (LAB-MM4)
+
+- **Prueba:** la misma idea en empresas grandes de Europa y Japón en enero, y de Asia-Pacífico en julio, porque Australia cierra su año de impuestos en junio. 33 años, reglas subidas antes ([protocolo](../investigacion/LAB_MM4.md), [resultados](../investigacion/LAB_MM4_resultados.md)).
+- **Resultado:** no se repite. Europa −27 pb por año, Japón −28, Asia-Pacífico +5, después de costos.
+- **Matiz:** fuera de Estados Unidos solo hay datos del 30 % peor. Con esa cesta, Estados Unidos baja de +167 a +75 pb (error 39), así que parte de la diferencia es la cesta, no toda.
+- **Qué cambia:** baja la confianza en el rebote de enero. El seguimiento sin órdenes del 30 de diciembre al 7 de enero sigue igual. No entra al consejo.
+- **Lección:** L-MM4.
+
+## 26 de diciembre de 2026 · Claude · El footprint de acciones tampoco anticipa la dirección (LAB-FP2)
+
+- **Prueba:** [protocolo](../investigacion/LAB_FP2.md) subido antes de ver resultados. Todas las operaciones de SPY, QQQ y NVDA en 600 sesiones; aprende en 2016–2021 y se juzga una vez en 2022–2024. No toca órdenes ni lo que corre en vivo.
+- **Resultado:** [no pasa](../investigacion/LAB_FP2_resultados.md) en dirección (p 0,12 a 15 min y 0,37 a 1 hora) ni con costes: 3.878 operaciones, 50,3 % de acierto, −3,7 pb al día. Pasa en «cuánto se moverá» con 0,4 % de mejora, igual que en cripto y por debajo del 1 % exigido para usarla.
+- **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
+- **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
+
 ## 25 de diciembre de 2026 · Claude · Dos flujos con fecha pasan en décadas no miradas (LAB-MM3 y LAB-MM3B)
 
 - **Por qué:** 2022–2024 da muy pocos eventos. Se eligieron dos causas con décadas de datos diarios gratis, con reglas subidas antes de ver resultados.
