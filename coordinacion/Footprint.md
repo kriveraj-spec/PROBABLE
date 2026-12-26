@@ -1,8 +1,8 @@
 # Footprint: quién compra y quién vende con apuro
 
-Mirada de las 11:31 de Lima del 26-12-2026. Es simulación y no manda órdenes.
+Mirada de las 11:38 de Lima del 26-12-2026. Es simulación y no manda órdenes.
 
-**¿Sirve para anticipar?** No anticipa la dirección: en 2022–2024, con Bitcoin y Ether, añadir el footprint no mejoró la predicción a 15 minutos ni a 1 hora, y operar con él acertó 49 % y no pagó los costes. Solo mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota. En acciones aún no se ha medido.
+**¿Sirve para anticipar?** No anticipa la dirección, ni en acciones ni en cripto. En SPY, QQQ y NVDA (300 sesiones de 2022–2024) añadir el footprint no mejoró de forma demostrable la predicción a 15 minutos ni a 1 hora, y operar con él acertó 50,3 % y perdió 3,7 pb al día con costes. Con Bitcoin y Ether pasó lo mismo. En los dos mercados mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota.
 
 Una hora después de ver cada patrón: absorción: 11 veces, 55 % a favor, +8.8 pb de media; zona de desequilibrios: 12 veces, 50 % a favor, +8.5 pb de media; divergencia: 17 veces, 59 % a favor, +14.5 pb de media. Sin descontar costes.
 
