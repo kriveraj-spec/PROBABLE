@@ -101,7 +101,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Habilidades:** convierte una idea dicha en palabras en un experimento exacto. Si ya la probó, cuenta cómo salió; si no, la anota y entra primero en la tanda de la noche con el mismo juez. Calcula cuánto se puede perder con un monto usando su rango medido y compara el riesgo de dos activos. No dice cuál subirá.
 - **Error corregido:** al leer sin mayúsculas confundía «día» con el fondo DIA.
 - **No cambia:** órdenes, límites, pesos del consejo ni `paper.yml`. Los pedidos ocupan lugar en la tanda, no la agrandan.
-- **Pendiente:** revisión de Rivera. Los pedidos solo llegan a la noche cuando `pedidos_mente.jsonl` está en `main`.
+- **Fusión:** Rivera la aprobó el 26 de diciembre. Los pedidos solo llegan a la noche cuando `pedidos_mente.jsonl` está en `main`.
 
 ## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
 
