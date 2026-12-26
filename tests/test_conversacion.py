@@ -72,4 +72,5 @@ def test_admite_sus_errores_y_da_la_fecha_de_la_fed(saber):
 
 def test_no_confunde_palabras_con_activos():
     assert cv.activo_de("qué cat compro") is None
+    assert cv.activo_de("qué hago el dia de hoy") is cv.activo_de("qué día es") is None and cv.activo_de("compro DIA?") == "DIA"
     assert cv.activo_de("compro BTC?") == cv.activo_de("bitcoin sube?") == "BTC/USD"

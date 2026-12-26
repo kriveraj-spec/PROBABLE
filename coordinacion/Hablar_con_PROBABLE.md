@@ -22,6 +22,8 @@ Pedido de Rivera (20-dic-2026): que el cerebro pueda «comunicarse con Claude y 
 | 13 | Retador | `probable/retador.py` | Intenta romper lo que cree con siete ataques fijos. Con menos de 4 aguantados, retira la idea. Aguantar no suma peso ([LAB-RT1](../investigacion/LAB_RT1_resultados.md)) |
 | 14 | Conversación | `probable/conversacion.py` | Preguntas de persona a persona: qué opina de un activo, sus señales, sus errores, cuánto acierta, qué le falta, dinero real, fechas y definiciones. El examen de 36 preguntas está en `tests/test_conversacion.py` |
 | 15 | Escuela | `probable/escuela.py`, `herramientas/escuela.py` | Lee todos los documentos del proyecto y ordena pruebas y lecciones en 18 temas. Contesta «¿qué sabes de…?», «enséñame…» y «todo lo que sabes», y lo usa al objetar. Cada noche estudia lo nuevo y reescribe su cuaderno. Leer no da votos: los pesos solo cambian con pruebas |
+| 16 | Carácter | `probable/caracter.py` | Saluda con novedades, opina y toma partido, sostiene o cede si no estás de acuerdo, sigue el hilo («¿y por qué?», «¿y Tesla?») y pone un tema suyo. Sus opiniones salen de contar sus pruebas, así que cambian solas |
+| 17 | Habilidades | `probable/habilidades.py` | Prueba ideas dichas en palabras («prueba comprar QQQ un día antes de la Fed»), calcula cuánto se puede perder con un monto y compara el riesgo de dos activos |
 | 9 | Voz local (opcional) | `herramientas/mente.py --voz` | Un modelo de lenguaje gratis en la laptop redacta con lo que la mente le da. Si cita algo fuera de la evidencia, se descarta |
 
 ## Comandos
@@ -30,6 +32,8 @@ Pedido de Rivera (20-dic-2026): que el cerebro pueda «comunicarse con Claude y 
 uv run python -m herramientas.mente --estado-git pensar          # reflexiona y escribe coordinacion/Mente.md
 uv run python -m herramientas.mente --estado-git preguntar --de codex "¿ya probaste el RSI?"
 uv run python -m herramientas.mente preguntar --de claude "probemos soportes en 5 minutos"   # objeta si ya falló
+uv run python -m herramientas.mente --estado-git preguntar "prueba comprar QQQ un día antes de la Fed"   # la anota para la noche
+uv run python -m herramientas.mente --estado-git preguntar "¿y por qué?"   # sigue el hilo de lo último que preguntó la misma persona (--de)
 uv run python -m herramientas.mente --estado-git agenda          # sus metas con plazo
 uv run python -m herramientas.mente --estado-git calificar P-xxxxxxxx sirvio --de codex --nota-texto "PR 230"
 uv run python -m herramientas.escuela "qué sabes de la Fed"         # la clase de un tema; sin pregunta, el índice
@@ -45,6 +49,8 @@ uv run python -m herramientas.mente experimentar                 # borrador de s
 3. Cuando una propuesta suya se haga o se descarte, calificarla. Así aprende qué propuestas valen la pena.
 4. Todo resultado nuevo (también si pasa) va a `coordinacion/contexto/errores.json` y a las lecciones: es lo que la mente lee.
 5. Las conversaciones quedan en `coordinacion/contexto/dialogo_mente.jsonl` y las calificaciones en `coordinacion/contexto/calificaciones_mente.jsonl`. Se versionan en Git.
+
+6. Los pedidos de prueba quedan en `coordinacion/contexto/pedidos_mente.jsonl`. El experimentador los pone primero en la tanda de la noche (hasta 20) cuando ese archivo está en `main`: quien converse con ella debe subirlo. Pasan por el mismo juez y ocupan lugar en la tanda, no lo agrandan. Lo ya probado no se repite.
 
 ## Voz local (opcional, sin gasto)
 
