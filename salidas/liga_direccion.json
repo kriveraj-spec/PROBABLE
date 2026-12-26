@@ -1,0 +1,193 @@
+{
+ "siempre sube (deriva)": {
+  "apuestas": 541,
+  "sesiones": 9,
+  "sube_%": 100.0,
+  "acierto_%": 60.62846580406654,
+  "bruto_pb": 12.1954649658557,
+  "neto_pb": 8.320418755134815,
+  "sobre_deriva_pb": 0.0,
+  "neto_diario_pb": 3.647169586595991,
+  "sobre_deriva_diario_pb": 0.0,
+  "candidato": false
+ },
+ "moneda (control)": {
+  "apuestas": 541,
+  "sesiones": 9,
+  "sube_%": 48.428835489833645,
+  "acierto_%": 47.874306839186694,
+  "bruto_pb": -1.7350578298889816,
+  "neto_pb": -5.610104040609868,
+  "sobre_deriva_pb": -13.930522795744684,
+  "neto_diario_pb": -4.681626746593438,
+  "sobre_deriva_diario_pb": -8.328796333189429,
+  "candidato": false
+ },
+ "ruptura sigue (LAB-40)": {
+  "apuestas": 27,
+  "sesiones": 7,
+  "sube_%": 74.07407407407408,
+  "acierto_%": 44.44444444444444,
+  "bruto_pb": 5.8393160599440534,
+  "neto_pb": 1.965982726610721,
+  "sobre_deriva_pb": -5.45299895564013,
+  "neto_diario_pb": 6.576348567624307,
+  "sobre_deriva_diario_pb": 0.6463097629632886,
+  "candidato": false
+ },
+ "rincones-v1 (LAB-43)": {
+  "apuestas": 0,
+  "sesiones": 0
+ },
+ "noticias-v1 (LAB-47)": {
+  "apuestas": 15,
+  "sesiones": 3,
+  "sube_%": 0.0,
+  "acierto_%": 46.666666666666664,
+  "bruto_pb": -25.92499788697289,
+  "neto_pb": -31.924997886972903,
+  "sobre_deriva_pb": -51.84999577394578,
+  "neto_diario_pb": -31.924997886972896,
+  "sobre_deriva_diario_pb": -51.849995773945786,
+  "candidato": false
+ },
+ "subastas-v1 (LAB-50)": {
+  "apuestas": 0,
+  "sesiones": 0
+ },
+ "integral-v1 (LAB-T8)": {
+  "apuestas": 0,
+  "sesiones": 0,
+  "tamano_medio": 0.0,
+  "frenos": 0,
+  "vetos_noticias": 0
+ },
+ "forzado-v1 (LAB-48)": {
+  "apuestas": 541,
+  "sesiones": 9,
+  "sube_%": 91.68207024029574,
+  "acierto_%": 59.70425138632163,
+  "bruto_pb": 9.198174806529194,
+  "neto_pb": 5.323128595808305,
+  "sobre_deriva_pb": -2.9972901593265093,
+  "neto_diario_pb": 1.8064324657323605,
+  "sobre_deriva_diario_pb": -1.8407371208636305,
+  "candidato": false,
+  "brier": 0.24627005545286507,
+  "brier_moneda": 0.25,
+  "acierto_confianza_baja (<55 %)": "60 % en 517",
+  "acierto_confianza_media (55–60 %)": "58 % en 24"
+ },
+ "claude (en vivo)": {
+  "apuestas": 113,
+  "sesiones": 8,
+  "sube_%": 74.33628318584071,
+  "acierto_%": 45.13274336283185,
+  "bruto_pb": -2.562874997115426,
+  "neto_pb": -5.583582961717196,
+  "sobre_deriva_pb": -9.074373597699255,
+  "neto_diario_pb": -10.109039483263269,
+  "sobre_deriva_diario_pb": -22.06696882340525,
+  "candidato": false,
+  "tardias": 0
+ },
+ "codex (en vivo)": {
+  "apuestas": 0,
+  "sesiones": 0,
+  "tardias": 0
+ },
+ "mano-caliente-v1 (LAB-T1)": {
+  "apuestas": 0,
+  "sesiones": 0,
+  "copio": {}
+ },
+ "autoaprendiz-v1 (LAB-54 a 57, velas :15/:45)": {
+  "apuestas": 655,
+  "sesiones": 6,
+  "sube_%": 66.5648854961832,
+  "acierto_%": 54.19847328244275,
+  "bruto_pb": 5.093444688147366,
+  "neto_pb": 0.9978721690633967,
+  "sobre_deriva_pb": -9.684642229984723,
+  "neto_diario_pb": -0.911415249920522,
+  "sobre_deriva_diario_pb": -8.380920875079262,
+  "candidato": false,
+  "tardias": 0,
+  "brier": 0.2716823588244275
+ },
+ "contrario de autoaprendiz-v1 (post-hoc, solo vivo)": {
+  "apuestas": 655,
+  "sesiones": 6,
+  "sube_%": 33.43511450381679,
+  "acierto_%": 44.732824427480914,
+  "bruto_pb": -5.093444688147366,
+  "neto_pb": -9.189017207231336,
+  "sobre_deriva_pb": -19.871531606279454,
+  "neto_diario_pb": -7.257789295534023,
+  "sobre_deriva_diario_pb": -14.727294920692765,
+  "candidato": false
+ },
+ "autoaprendiz-v2 (LAB-54 a 57, velas :15/:45)": {
+  "apuestas": 0,
+  "sesiones": 0,
+  "tardias": 0
+ },
+ "autoaprendiz-v3 (LAB-54 a 57, velas :15/:45)": {
+  "apuestas": 0,
+  "sesiones": 0,
+  "tardias": 0
+ },
+ "chartista-v1 (LAB-54 a 57, velas :15/:45)": {
+  "apuestas": 504,
+  "sesiones": 6,
+  "sube_%": 53.57142857142857,
+  "acierto_%": 49.404761904761905,
+  "bruto_pb": -2.7063798977305096,
+  "neto_pb": -6.769713231063843,
+  "sobre_deriva_pb": -12.79367923029145,
+  "neto_diario_pb": -6.651248773494278,
+  "sobre_deriva_diario_pb": -10.528117386086281,
+  "candidato": false,
+  "tardias": 0
+ },
+ "explorador-v1 (LAB-54 a 57, velas :15/:45)": {
+  "apuestas": 463,
+  "sesiones": 5,
+  "sube_%": 65.87473002159827,
+  "acierto_%": 50.323974082073434,
+  "bruto_pb": 1.7473146672977515,
+  "neto_pb": -2.3282792851860497,
+  "sobre_deriva_pb": -5.015481423747156,
+  "neto_diario_pb": -4.072672449773478,
+  "sobre_deriva_diario_pb": -4.446303102019225,
+  "candidato": false,
+  "tardias": 0,
+  "brier": 0.25592928943844495
+ },
+ "explorador-v2 (LAB-54 a 57, velas :15/:45)": {
+  "apuestas": 527,
+  "sesiones": 5,
+  "sube_%": 67.36242884250474,
+  "acierto_%": 52.75142314990512,
+  "bruto_pb": 3.5762706133160913,
+  "neto_pb": -0.5076003544258443,
+  "sobre_deriva_pb": -8.020328917707202,
+  "neto_diario_pb": -2.5347525677437805,
+  "sobre_deriva_diario_pb": -6.751535913985453,
+  "candidato": false,
+  "tardias": 0,
+  "brier": 0.2522674482542695
+ },
+ "siempre sube en esas ventanas (referencia)": {
+  "apuestas": 655,
+  "sesiones": 6,
+  "sube_%": 100.0,
+  "acierto_%": 64.27480916030535,
+  "bruto_pb": 14.77808691813209,
+  "neto_pb": 10.682514399048122,
+  "sobre_deriva_pb": 0.0,
+  "neto_diario_pb": 7.4695056251587415,
+  "sobre_deriva_diario_pb": 0.0,
+  "candidato": false
+ }
+}
