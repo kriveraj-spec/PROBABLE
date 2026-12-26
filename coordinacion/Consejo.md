@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-25 13:40 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-26 10:38 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -21,10 +21,18 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 | rebalanceo de fin de mes en 4 pares | no | 0.0 | espero +0.6 pb tras encoger (60 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); no alcanza para votar |
 | bala de plata de ICT, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | barrido de liquidez (CRT / Turtle Soup), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| correlaciones que se aceleran, de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| vender el hueco a la baja, de QuantRocket | no | 0.0 | no pasó su prueba (LAB-R4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | cierre pegado al mínimo (IBS), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | lunes de caída en acciones con tendencia, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | martes de rebote, de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| mes de resultados, de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | Oops de Larry Williams, de redes | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| vencimiento del petróleo, de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R5); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| POC intacto (naked POC), de redes | no | 0.0 | no pasó su prueba (LAB-R3); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| índice muy subido (RSI), mal leído de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R5); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| volatilidad en alza (RSI del VIX), de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R6); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| rotación de sectores (Faber), de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R5); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | Smash Day de Larry Williams, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | bonos antes de subastas largas del Tesoro | no | 0.0 | no pasó su prueba (LAB-SUB1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 
