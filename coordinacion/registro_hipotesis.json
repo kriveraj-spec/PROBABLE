@@ -2203,6 +2203,29 @@
     "fases": {}
   },
   {
+    "id": "LAB-FP2",
+    "descripcion": "Leer el footprint de SPY, QQQ y NVDA (lado estimado) en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora que entra una vela tarde, con costes",
+    "familia": "microestructura",
+    "informacion": "volumen de compra y de venta agresiva por nivel de precio (footprint) de SPY, QQQ y NVDA, lado estimado",
+    "frecuencia": "intradía (15 min a 1 hora)",
+    "etiqueta": "LAB-FP2",
+    "documento": "investigacion/LAB_FP2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.1222,
+        "exceso": 0.0,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "No anticipa la dirección, ni en acciones ni en cripto. En SPY, QQQ y NVDA (300 sesiones de 2022–2024) añadir el footprint no mejoró de forma demostrable la predicción a 15 minutos ni a 1 hora, y operar con él acertó 50,3 % y perdió 3,7 pb al día con costes. Con Bitcoin y Ether pasó lo mismo. En los dos mercados mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota.",
+        "umbral": 0.05,
+        "t": [
+          1.16
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
     "id": "LAB-MM4",
     "descripcion": "El rebote de las acciones perdedoras en otros países según su año de impuestos: Europa y Japón en enero, Asia-Pacífico sin Japón en julio",
     "familia": "direccion",
