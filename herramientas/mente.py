@@ -39,7 +39,7 @@ CALIFICACIONES = RAIZ / "coordinacion" / "contexto" / "calificaciones_mente.json
 PEDIDOS = RAIZ / habilidades.PEDIDOS
 BORRADORES = RAIZ / "investigacion" / "borradores"
 DESDE_ESTADO = ("salidas/liga_direccion.json", "salidas/paper_latidos.json", "salidas/subastas_proximas.jsonl",
-                "salidas/mente_estado.json", "salidas/mente_propuestas.json")
+                "salidas/mente_estado.json", "salidas/mente_propuestas.json", "salidas/pronosticos.jsonl")
 OLLAMA = os.environ.get("PROBABLE_VOZ_URL", "http://localhost:11434")
 MODELO = os.environ.get("PROBABLE_VOZ_MODELO", "qwen2.5:7b")
 

@@ -311,7 +311,8 @@ def contestar(s: mente.Saber, h: Hilo, tipo: str) -> tuple[list[str], list[str],
         return lineas, ev, "alta en lo que ya probé; nada prometido en lo que falta probar", pedido
     if tipo == "riesgo":
         a = next(iter(conversacion.activos_en(h.pregunta)), None)
-        return habilidades.riesgo(s, h.pregunta, a), ["salidas/pronosticos.jsonl", "L20"], "alta en el rango; ninguna en la dirección", None
+        return habilidades.riesgo(s, h.pregunta, a), ["salidas/pronosticos.jsonl", "L20"], (
+            "alta en el rango; ninguna en la dirección" if s.rangos.get(a) else "ninguna: no tengo ese rango"), None
     if tipo == "comparar":
         a, b = conversacion.activos_en(h.pregunta)[:2]
         return habilidades.comparar(s, a, b), ["salidas/pronosticos.jsonl", "salidas/experimentos_mente.jsonl"], "alta en cuánto se mueven; ninguna en cuál sube", None
