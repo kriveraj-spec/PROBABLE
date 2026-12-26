@@ -2,6 +2,21 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 25 de diciembre de 2026 · Claude · Dos flujos con fecha pasan en décadas no miradas (LAB-MM3 y LAB-MM3B)
+
+- **Por qué:** 2022–2024 da muy pocos eventos. Se eligieron dos causas con décadas de datos diarios gratis, con reglas subidas antes de ver resultados.
+- **Rebote de enero, pasa:** comprar las acciones con peor año y vender el mercado, de la última sesión de diciembre a la cuarta de enero. +266 pb por año en 31 eneros (p 0,0008). Aguanta los cinco ataques: +167 pb solo con empresas grandes y descontando su riesgo. Desde 2010 es más débil (+104, error 76). [Resultados](../investigacion/LAB_MM3_resultados.md), [ataques](../investigacion/LAB_MM3B_resultados.md).
+- **Bonos a fin de mes, pasa pero no es nuevo:** +13 pb sobre un día normal en 1990–2015 (p 0,004). Todo sale de los meses en que las acciones iban ganando (+22 contra −0,4): es el rebalanceo ya conocido. No se suma al consejo como voto aparte.
+- **Seguimiento sin órdenes:** lista de 100 acciones anotada el 25 de diciembre ([lista](../investigacion/ENERO_VIVO_resultados.md)). Se califica después del 7 de enero de 2027 con `laboratorio.yml`, opción `enero_vivo`. Nada en vivo cambia.
+- **Lección:** L-MM3.
+
+## 25 de diciembre de 2026 · Claude · Tres señales semanales en 50 criptos (LAB-MM2, no pasa)
+
+- **Pedido de Rivera:** seguir probando sin parar y actuar solo donde haya seguridad.
+- **Resultado:** ninguna pasa en 2022–24 ([protocolo](../investigacion/LAB_MM2.md), [resultados](../investigacion/LAB_MM2_resultados.md)). Neto por semana en 2020–21 y 2022–24: fuerza relativa +190 y −24 pb; financiación barata contra cara +165 y +26 (p 0,21); cobrar la financiación de BTC y ETH, por encima de la letra del Tesoro, +34 y +0,7.
+- **Lección:** L-MM2. La ganancia era de los años de euforia. No se prueban variantes con estos años.
+- **Dos corridas:** la segunda, tras corregir cómo se tratan los huecos de financiación, dio las mismas cifras. No toca órdenes ni nada en vivo.
+
 ## 26 de diciembre de 2026 · Claude · Corrección: el RSI de Quantpedia estaba mal leído (LAB-R6)
 
 - **Error de Claude:** LAB-R5 probó vender la bolsa cuando el RSI de la bolsa cruza 80. El artículo usa el RSI del fondo de volatilidad VIXM y compra ese fondo. Se corrigieron el protocolo, la lección, la memoria de errores y la ficha de la idea.
