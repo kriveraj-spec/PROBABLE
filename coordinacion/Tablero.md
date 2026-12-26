@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 26 de diciembre de 2026 · Claude · Dos ideas más de Quantpedia (LAB-R7)
+
+- **Pedido de Rivera:** hacer lo mejor sin YouTube por ahora. Se leyeron 50 títulos más del blog; solo dos ideas tenían regla clara y años que su autor no miró.
+- **Resultado** ([detalle](../investigacion/LAB_R7_resultados.md)): ninguna pasa. El ciclo de los sectores dentro del mes gana en los años del autor (+41,8 pb por mes) y pierde en los 72 anteriores (−24,1). Comprar tres caídas seguidas en tendencia alcista pierde en 1927–2005.
+- Van dieciséis ideas de redes probadas y ninguna pasa. YouTube queda en pausa hasta que Rivera lo retome.
+
 ## 26 de diciembre de 2026 · Claude · Corrección: el RSI de Quantpedia estaba mal leído (LAB-R6)
 
 - **Error de Claude:** LAB-R5 probó vender la bolsa cuando el RSI de la bolsa cruza 80. El artículo usa el RSI del fondo de volatilidad VIXM y compra ese fondo. Se corrigieron el protocolo, la lección, la memoria de errores y la ficha de la idea.
