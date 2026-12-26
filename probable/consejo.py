@@ -266,6 +266,30 @@ def lados_definitivos(clave: str, registros: list[dict]) -> list[tuple[str, int]
                  if r.get("tipo") == "revision" and r.get("clave") == clave and r.get("definitivo") and r.get("lados")), None)
 
 
+def cumple_filtro(regla: dict, diarias: dict, entrada: date) -> bool | None:
+    """¿Se cumple la condición de la señal con los cierres de hasta la sesión anterior a la entrada? None: no se pudo mirar.
+    Es la misma cuenta con que se califica."""
+    f = regla.get("filtro")
+    if not f:
+        return True
+    if f["activo"] not in diarias:
+        return None
+    x = diarias[f["activo"]]
+    c = x.loc[[d < entrada for d in x.fecha]].close.tail(50)
+    return bool(c.iloc[-1] > c.mean()) if len(c) == 50 and c.notna().all() else None
+
+
+def detenidas(registros: list[dict]) -> dict[str, str]:
+    """Entradas que la mirada previa mandó no hacer, con su motivo."""
+    out = {}
+    for r in registros:
+        if r.get("tipo") == "revision" and r.get("frena"):
+            out[r["clave"]] = "sería perseguir el precio en su extremo"
+        elif r.get("tipo") == "revision" and r.get("condicion") is False:
+            out[r["clave"]] = "no se cumple su condición de tendencia"
+    return out
+
+
 def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora: datetime,
             cierres: dict[str, time] | None = None) -> list[dict]:
     """La mirada a los plazos: el día de la entrada, antes de operar, y cada sesión mientras la operación sigue abierta.
@@ -292,6 +316,8 @@ def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora:
                 x["cambio_de_lado"] = True
         except (KeyError, IndexError, ValueError):
             x = {"lecturas": 0}
+        if d["regla"].get("filtro"):
+            x["condicion"] = cumple_filtro(d["regla"], diarias, entra)
         out.append({"tipo": "revision", "momento": "seguimiento" if abierta else "entrada", "clave": d["clave"],
                     "pieza": d["pieza"], "accion": d["accion"], "entrada": d["entrada"], "salida": d["salida"],
                     "dia": hoy.isoformat(), **x, "frena": not abierta and bool(x.get("en_extremo")), "registrada": ahora.isoformat(timespec="seconds")})
@@ -310,6 +336,8 @@ def frase_plazos(r: dict) -> str:
         t += "; el cierre de entrada dio vuelta al mes, así que el lado no es el que miré antes de entrar"
     if r.get("va_pb") is not None:
         t += f"; va {r['va_pb']:+.0f} pb sin contar costos"
+    if r.get("condicion") is False:
+        return t + ". No aplica: no se cumplía su condición de tendencia."
     if r.get("frena"):
         return t + ". No entro: sería perseguir el precio en su extremo. Igual la califico, para saber si frenar ayudó."
     return t + ("." if sigue else ". No está pegado al extremo: puedo entrar.")

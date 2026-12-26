@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 42 hipótesis (9767 variantes en diseño) y 37 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 43 hipótesis (9768 variantes en diseño) y 38 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -756,5 +756,5 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-TR1: Dieciséis lecturas de gráfico juntas para elegir cada semana las 5 mejores de 49 industrias, sin decir si el mercado sube o baja, 1975–2024
 
 Usa orden semanal entre 49 industrias con 16 lecturas de gráfico juntas y pesos aprendidos, con frecuencia semanal.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TR1.md`.
+En diseño no la superó: p = 0.371 (umbral 0.05), exceso medio +0.017 %, 1 variante(s). No pasa: hacían falta los dos tramos. 1975–2024: +6,4 pb por semana con costo, p 0,018. 2010–2024: +1,7, p 0,37. La subida de 12 meses sola, que era la comparación, dio +9,5 (p 0,047) en 2010–2024 y sigue como pista..
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TR1_resultados.md`.

@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from probable import escuela, mente
+from probable import escuela, mente, trader
 from probable.memoria_larga import APODOS
 
 NOMBRES = {
@@ -264,6 +264,11 @@ def intencion(pregunta: str) -> str | None:
     return None
 
 
+_FUENTES = ["calibraciones/piezas", "salidas/ojos_resumen.json (rama observador)", "salidas/graficos_diario.jsonl",
+            "salidas/indicadores_tv.json (rama indicadores)", "salidas/footprint_resumen.json (rama footprint)",
+            "salidas/pronosticos.jsonl", "salidas/titulares.jsonl", "LAB-61", "LAB-78", "LAB-85"]
+
+
 def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime) -> tuple[list[str], list[str], str] | None:
     """(líneas, evidencia, confianza) o None si ese tipo lo contesta la mente misma."""
     if tipo == "gracias":
@@ -288,6 +293,11 @@ def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime) -> tupl
         return me_falta(s), ["salidas/consejo.jsonl"], "alta"
     if tipo == "dinero_real":
         return dinero_real(s, ahora), ["CLAUDE.md"], "alta: es una regla"
+    if tipo == "oportunidad":
+        return trader.oportunidades(s, ahora), _FUENTES, "alta en que hoy hay o no una señal; ninguna en la lista para mirar"
     if tipo == "activo":
+        a = activo_de(pregunta) or next(iter(activos_en(pregunta)))
+        if trader.voces(s, a, ahora) or trader.decidir(s, a, ahora).accion != "ESPERAR":
+            return trader.contar(s, a, ahora), _FUENTES, "alta en el riesgo y en si hay señal; ninguna en la inclinación"
         return sobre_activo(s, activo_de(pregunta), ahora), ["salidas/experimentos_mente.jsonl", "calibraciones/piezas"], "alta en lo que no sé; media en lo demás"
     return None

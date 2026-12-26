@@ -83,6 +83,10 @@ class Saber:
     retos: list[dict] = field(default_factory=list)  # ataques a sus propias señales (probable/retador.py)
     certeza: dict = field(default_factory=dict)  # si su certeza se cumple (LAB-CAL1, probable/certeza.py)
     rangos: dict = field(default_factory=dict)  # último rango probable por activo y número de sesiones
+    graficos: dict = field(default_factory=dict)  # último cierre de las 24 estrategias diarias, por activo
+    indicadores: dict = field(default_factory=dict)  # indicadores de TradingView en sombra (rama indicadores)
+    titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
+    trader: list[dict] = field(default_factory=list)  # sus inclinaciones anotadas antes de cada sesión (probable/trader.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
 
@@ -128,6 +132,10 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.liga = _leer_json(estado / "salidas" / "liga_direccion.json", {})
     s.latidos = _leer_json(estado / "salidas" / "paper_latidos.json", {})
     s.previo = _leer_json(estado / "salidas" / "mente_estado.json", {})
+    s.graficos = {x["activo"]: x for x in sorted(_leer_jsonl(estado / "salidas" / "graficos_diario.jsonl"), key=lambda x: x["fecha"])}
+    s.indicadores = _leer_json(estado / "salidas" / "indicadores_tv.json", {})
+    s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
+    s.trader = _leer_jsonl(estado / "salidas" / "trader.jsonl")
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
     s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
     s.experimentos = _leer_jsonl(estado / "salidas" / "experimentos_mente.jsonl")
@@ -1101,11 +1109,11 @@ def juntar(s: Saber, ahora: datetime) -> list[str]:
     hoy = ahora.astimezone(NY).date()
     w, voces = co.pesos(s.piezas, s.consejo), voces_proximas(s, hoy)
     votos = [v for v in voces if w[v["pieza"]]["vota"]]
-    frenadas = {r["clave"] for r in s.consejo if r.get("tipo") == "revision" and r.get("frena")}
+    frenadas = co.detenidas(s.consejo)
     de_hoy = [v for v in votos if v["entrada"] == hoy.isoformat() and v["clave"] not in frenadas]
     paro = [v for v in votos if v["entrada"] == hoy.isoformat() and v["clave"] in frenadas]
     if paro and not de_hoy:
-        out = [f"Hoy tocaba {paro[0]['nombre']}, pero no entro: sería perseguir el precio en su extremo."]
+        out = [f"Hoy tocaba {paro[0]['nombre']}, pero no entro: {frenadas[paro[0]['clave']]}."]
     elif de_hoy:
         manda = max(de_hoy, key=lambda v: w[v["pieza"]]["peso"])
         out = [f"Hoy sí hay algo que pesa: {manda['nombre']}. En simulación, entra {_hora(manda['hora_entra'])} y sale el {manda['salida']}."]
@@ -1173,10 +1181,10 @@ def contar_footprint(s: Saber, pregunta: str, ahora: datetime) -> list[str]:
 
 
 def intencion(pregunta: str) -> str:
-    from probable import caracter, conversacion
+    from probable import caracter, conversacion, trader
     q = _norm(pregunta)
     tipo = next((nombre for nombre, patron in INTENCIONES if re.search(patron, q)), "buscar")
-    pide = caracter.intencion(pregunta)
+    pide = caracter.intencion(pregunta) or trader.intencion(pregunta, conversacion.activos_en(pregunta))
     if tipo == "objetar" and pide != "riesgo":  # «y si pongo 100 en SPY» no es una propuesta
         return tipo
     if pide:

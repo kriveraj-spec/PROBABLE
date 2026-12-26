@@ -2232,7 +2232,20 @@
     "informacion": "orden semanal entre 49 industrias con 16 lecturas de gráfico juntas y pesos aprendidos",
     "frecuencia": "semanal",
     "etiqueta": "LAB-TR1",
-    "documento": "investigacion/LAB_TR1.md",
-    "fases": {}
+    "documento": "investigacion/LAB_TR1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.37073,
+        "exceso": 0.00017,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "No pasa: hacían falta los dos tramos. 1975–2024: +6,4 pb por semana con costo, p 0,018. 2010–2024: +1,7, p 0,37. La subida de 12 meses sola, que era la comparación, dio +9,5 (p 0,047) en 2010–2024 y sigue como pista.",
+        "umbral": 0.05,
+        "t": [
+          0.33
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
