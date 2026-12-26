@@ -3,14 +3,14 @@
  "nombre": "footprint: quién compra y quién vende con apuro en cada precio",
  "grupo": "footprint",
  "papel": "direccion",
- "lab": "LAB-FP1",
+ "lab": "LAB-FP2",
  "paso": false,
  "evidencia": {
-  "media_pb": 0.04,
-  "p": 0.4313,
-  "n": 1096,
+  "media_pb": -3.7,
+  "p": 0.9038,
+  "n": 300,
   "tramo": "2022–2024",
-  "nota": "BTC y ETH, neto de 20 pb por operación, media por día (138 operaciones de una hora, 49 % de acierto); añadir el footprint no mejora la dirección a 15 min ni a 1 hora, y mejora 0,4 % la estimación del rango de la próxima hora. En acciones no se ha medido"
+  "nota": "SPY, QQQ y NVDA, neto de 3 pb por operación, media por día en 300 sesiones (3.878 operaciones de una hora entrando una vela tarde, 50,3 % de acierto); añadir el footprint no mejora de forma demostrable la dirección a 15 min ni a 1 hora, y mejora 0,4 % la estimación del rango de la próxima hora. En BTC y ETH (LAB-FP1) salió lo mismo: +0,04 pb por día con 20 pb de coste, p 0,43"
  },
  "dudas": []
 }
