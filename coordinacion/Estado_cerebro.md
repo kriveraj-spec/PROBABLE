@@ -734,3 +734,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa VIX diario de Cboe, mercado de Kenneth French y barras diarias SIP de VIXM; una sola prueba, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R6.md`.
+
+### LAB-R7: Dos ideas más de Quantpedia en años que sus autores no miraron: ciclo de impulso y reversión de los sectores dentro del mes (1927–1998) y comprar tres caídas seguidas sobre la media de 200 días (1927–2005)
+
+Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2, con frecuencia diaria y mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R7.md`.
