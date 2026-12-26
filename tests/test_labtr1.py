@@ -45,3 +45,12 @@ def test_decide_antes_de_entrar_y_sin_dato_no_se_elige():
     _, _, vale, *_ = tr.preparar(c)
     w = tr.elegir(np.random.default_rng(0).normal(size=vale.shape), vale)
     assert not w[:, 0].any() and set(np.round(w.sum(axis=1), 9)) <= {0.0, 1.0}
+
+
+def test_el_ataque_mide_lo_mismo_que_la_regla():
+    from herramientas import labtr1b as tb
+    c = _precios(0.0015, 5)
+    r = tb.ataques(c, c.mean(axis=1), date(2010, 1, 1))
+    x = tr.estudio(c, date(2010, 1, 1))["solo_12_meses"]["neto"]["1975–2024"]
+    assert round(r["la regla"]["1975–2024"][0], 2) == x["pb"]
+    assert r["costo doble"]["1975–2024"][0] < r["la regla"]["1975–2024"][0]
