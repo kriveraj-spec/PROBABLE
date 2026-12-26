@@ -34,3 +34,7 @@ Objeción: «Hong Kong y Singapur no cobran impuesto por ganancias». Respuesta:
 Objeción: «Los precios están en dólares». Respuesta: las dos patas están en las mismas monedas y se compensan casi todo; en Europa y Asia queda algo de ruido porque mezclan varias.
 
 Objeción: «El rebote en Australia ya está publicado (Brown y otros, 1983)». Respuesta: sus datos son anteriores a 1990. Estos años son posteriores.
+
+## Adición (26-dic-2026, después de ver los resultados)
+
+Ninguna prueba pasó. Queda una duda que abrió mi propio diseño: fuera de Estados Unidos «perdedoras» es el 30 % peor y en LAB-MM3B era el 20 %. Se añade un control descriptivo con la cesta del 30 % en Estados Unidos. Si allí el rebote sigue siendo grande, la diferencia no viene de la cesta. No cambia ningún veredicto.

@@ -75,6 +75,11 @@ def main(carpeta: str) -> None:
     ev = {h: eventos(*series[r], r, m) for h, (r, m) in PRUEBAS.items()}
     control = {h: resumir(eventos(*series[r], r, m)) for h, (r, m) in CONTROLES.items()}
     res, pasa = juzgar(ev)
+    # Añadido después de ver los resultados (fe de adición del protocolo): la misma cesta amplia, en Estados Unidos
+    f = leer_french(FRENCH, dir_, None)
+    c = leer_french(FRENCH.replace(ARCHIVO, "6_Portfolios_ME_Prior_12_2_Daily"), dir_, TITULO)["BIG LoPRIOR"]
+    c = c[c.index >= date(1990, 11, 1)]
+    control["Estados Unidos, enero, con esta cesta más amplia"] = resumir(eventos(c, f["Mkt-RF"] + f["RF"], "US", ENERO))
     otros = {}
     for h, (r, m) in PRUEBAS.items():
         if m == ENERO:
