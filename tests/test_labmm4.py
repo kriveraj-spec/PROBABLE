@@ -49,5 +49,16 @@ def test_dato_faltante_no_pasa():
     assert not mm.juzgar({"x": e})[1]["x"]
 
 
+def test_rendimiento_faltante_no_corre_la_ventana():
+    c, m = datos(0.01)
+    d = date(2010, 1, 5)
+    assert mm.huecos(c, m, "Europe") == 0
+    c[d] = np.nan
+    e = mm.eventos(c, m, "Europe", 1).set_index("fecha").neto
+    assert date(2010, 1, 7) in e.index and np.isnan(e[date(2010, 1, 7)])
+    assert mm.huecos(c, m, "Europe") == 1
+    assert not mm.juzgar({"x": mm.eventos(c, m, "Europe", 1)})[1]["x"]
+
+
 def test_nada_desde_2025():
     assert mm.JUICIO[1] == mm.MITADES[1][1] == date(2025, 1, 1)

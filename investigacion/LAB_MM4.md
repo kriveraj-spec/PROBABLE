@@ -40,3 +40,7 @@ Objeción: «El rebote en Australia ya está publicado (Brown y otros, 1983)». 
 Ninguna prueba pasó. Queda una duda que abrió mi propio diseño: fuera de Estados Unidos «perdedoras» es el 30 % peor y en LAB-MM3B era el 20 %. Se añade un control descriptivo con la cesta del 30 % en Estados Unidos. Si allí el rebote sigue siendo grande, la diferencia no viene de la cesta. No cambia ningún veredicto.
 
 **Resultado del control:** +75 pb (error 39). La cesta amplia achica el efecto en Estados Unidos, pero no lo borra.
+
+## Corrección (26-dic-2026, revisión de Codex)
+
+El código trataba un rendimiento que falta como un día sin bolsa y corría la ventana al día siguiente. Ahora el hueco se conserva y la ventana que lo usa queda como «faltan datos». El informe cuenta los huecos. Las reglas no cambian; se repite la corrida para comprobar las cifras.

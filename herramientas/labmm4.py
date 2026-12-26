@@ -38,11 +38,19 @@ def cerrado(d: date, region: str) -> bool:
 
 
 def abierto(s: pd.Series, region: str) -> pd.Series:
-    return s[[not cerrado(d, region) for d in s.index]].dropna()
+    """Quita solo los días sin bolsa. Un rendimiento que falta se queda como NaN e invalida las ventanas que lo usan."""
+    return s[[not cerrado(d, region) for d in s.index]]
 
 
 def eventos(perdedoras: pd.Series, mercado: pd.Series, region: str, mes: int) -> pd.DataFrame:
     return bloque(ventanas(abierto(perdedoras, region), mercado, COSTO_GRANDES, mes=mes), JUICIO)
+
+
+def huecos(cartera: pd.Series, mercado: pd.Series, region: str) -> int:
+    """Rendimientos que faltan en sesiones abiertas, desde el primer dato de la cartera hasta 2024."""
+    c = abierto(cartera, region)
+    c = c[(c.index >= c.first_valid_index()) & (c.index < JUICIO[1])]
+    return int((c.isna() | mercado.reindex(c.index).isna()).sum())
 
 
 def juzgar(ev: dict[str, pd.DataFrame]) -> tuple[dict, dict[str, bool]]:
@@ -99,6 +107,8 @@ def main(carpeta: str) -> None:
                 fila(h, "2009–2024", r["mitad2"], "")]
     txt += [fila(f"control: {h}", "1992–2024", r, "no decide") for h, r in control.items()]
     txt += ["", f"**Lectura: {lectura(res, pasa)}.**", "", "## Detalle (descriptivo)", ""]
+    txt += ["- Rendimientos que faltan en sesiones abiertas: "
+            + " · ".join(f"{r} {huecos(*s, r)}" for r, s in {**series, "US": (c, f["Mkt-RF"] + f["RF"])}.items())]
     txt += [f"- {h} contra los otros cambios de mes: {r['neto']:+.0f} pb (p {r['p']:.4f})" for h, r in otros.items()]
     txt += [f"- {h}: " + " · ".join(f"{d.year}: {1e4 * x:+.0f}" for d, x in zip(e.fecha, e.neto)) for h, e in ev.items()]
     RESULTADOS.write_text("\n".join(txt) + "\n", encoding="utf-8")
