@@ -728,3 +728,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa desviación diaria de carteras 60/40 simuladas con 26 umbrales, con frecuencia diaria.
 En diseño no la superó: p = 0.274 (umbral 0.05), exceso medio +0.004 %, 2 variante(s). H2, sin fin de mes, 1997–2015. No pasa: en 2016–24 p 0,18. H1 (todos los días) p 0,024 y 0,11; tampoco pasa..
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_RB1_resultados.md`.
+
+### LAB-R6: Corrección de LAB-R5: el RSI de 6 días del VIX cruza 80 y se vende el mercado al día siguiente (1990–2010); aparte, la regla de Quantpedia con VIXM en 2016–2024
+
+Usa VIX diario de Cboe, mercado de Kenneth French y barras diarias SIP de VIXM; una sola prueba, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R6.md`.
