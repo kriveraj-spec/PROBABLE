@@ -735,6 +735,18 @@ Usa VIX diario de Cboe, mercado de Kenneth French y barras diarias SIP de VIXM; 
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R6.md`.
 
+### LAB-MM3: Dos flujos con fecha en décadas no miradas: bonos públicos a 10 años a fin de mes, en las 3 últimas sesiones (regla de LAB-71) en 1990–2015, y rebote de enero de las acciones perdedoras contra el mercado en 1994–2024
+
+Usa Tasa pública diaria a 10 años desde 1990 y carteras diarias de Kenneth French; Holm sobre 2 y las dos mitades positivas, con frecuencia mensual y anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3.md`.
+
+### LAB-MM3B: Cinco ataques al rebote de enero de las acciones perdedoras: descontar su riesgo, solo empresas grandes, otros cambios de mes, solo 2010–2024 y entrar un día después
+
+Usa Carteras diarias de Kenneth French 1992–2024, por rendimiento previo y por tamaño, con frecuencia anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3B.md`.
+
 ### LAB-R7: Dos ideas más de Quantpedia en años que sus autores no miraron: ciclo de impulso y reversión de los sectores dentro del mes (1927–1998) y comprar tres caídas seguidas sobre la media de 200 días (1927–2005)
 
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2, con frecuencia diaria y mensual.
