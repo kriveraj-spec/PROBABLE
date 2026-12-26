@@ -746,3 +746,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Carteras diarias de Kenneth French 1992–2024, por rendimiento previo y por tamaño, con frecuencia anual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3B.md`.
+
+### LAB-MM4: El rebote de las acciones perdedoras en otros países según su año de impuestos: Europa y Japón en enero, Asia-Pacífico sin Japón en julio
+
+Usa Carteras diarias regionales de Kenneth French 1990–2024, empresas grandes; Holm sobre 3 y las dos mitades positivas, con frecuencia anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM4.md`.
