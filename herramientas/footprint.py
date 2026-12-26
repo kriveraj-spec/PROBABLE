@@ -45,7 +45,6 @@ RESUMEN = RAIZ / "salidas" / "footprint_resumen.json"
 DIARIO = RAIZ / "salidas" / "footprint"
 NOTAS = RAIZ / "salidas" / "footprint_notas.json"
 PRIVADO = RAIZ / "datos" / "footprint"
-RESULTADOS = RAIZ / "investigacion" / "LAB_FP1_resultados.md"
 VELA = timedelta(minutes=15)
 REGLA = "patrones del diario"
 GUARDA = ["delta_rel", "cvd_corta", "cvd_larga", "vuelta", "absorcion", "deseq", "apilados", "divergencia", "poc_pos",
@@ -213,10 +212,11 @@ def marcador(notas: dict) -> str:
 
 def veredicto() -> str:
     from probable.cerebro import Registro
-    h = Registro.cargar().hipotesis.get("LAB-FP1")
-    if h is None or not h.fases or not RESULTADOS.exists():
-        return "Todavía se está midiendo si estas lecturas anticipan algo (LAB-FP1). Hasta entonces solo describen."
-    return next(iter(h.fases.values())).nota
+    hs = Registro.cargar().hipotesis
+    for i in ("LAB-FP2", "LAB-FP1"):  # el más nuevo cuenta también lo anterior
+        if i in hs and hs[i].fases:
+            return next(iter(hs[i].fases.values())).nota
+    return "Todavía se está midiendo si estas lecturas anticipan algo (LAB-FP1). Hasta entonces solo describen."
 
 
 def mirar(ahora: datetime) -> dict:

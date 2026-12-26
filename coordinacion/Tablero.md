@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 26 de diciembre de 2026 · Claude · El footprint de acciones tampoco anticipa la dirección (LAB-FP2)
+
+- **Prueba:** [protocolo](../investigacion/LAB_FP2.md) subido antes de ver resultados. Todas las operaciones de SPY, QQQ y NVDA en 600 sesiones; aprende en 2016–2021 y se juzga una vez en 2022–2024. No toca órdenes ni lo que corre en vivo.
+- **Resultado:** [no pasa](../investigacion/LAB_FP2_resultados.md) en dirección (p 0,12 a 15 min y 0,37 a 1 hora) ni con costes: 3.878 operaciones, 50,3 % de acierto, −3,7 pb al día. Pasa en «cuánto se moverá» con 0,4 % de mejora, igual que en cripto y por debajo del 1 % exigido para usarla.
+- **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado.
+- **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
+
 ## 25 de diciembre de 2026 · Claude · LAB-RB1: el rebalanceo de todos los días no pasa
 
 - **Idea:** los fondos no solo rebalancean a fin de mes; también cuando su cartera se desvía. Harvey, Mazzoleni y Melone (2025) miden unos 16 pb al día siguiente. Protocolo escrito antes de ver datos: [LAB_RB1](../investigacion/LAB_RB1.md). Se midió con costos y sin los días de LAB-74. No toca órdenes ni lo que corre en vivo.
