@@ -1172,63 +1172,32 @@ def contar_footprint(s: Saber, pregunta: str, ahora: datetime) -> list[str]:
     return out
 
 
-def charla(s: Saber, pens: list, props: list, ahora: datetime) -> list[str]:
-    """Respuesta a un saludo o charla simple: estado real en palabras sencillas (cómo voy, qué hago hoy, qué dudo).
-    Sin fingir emociones: no las tengo, pero sí un estado que puedo contar."""
-    m = marcador_acierto(s)
-    out = ["¡Hola! No tengo sentimientos, pero sí te puedo contar cómo estoy por dentro."]
-    if m["experimentos"]:
-        out.append(f"Cómo voy: llevo {m['experimentos']} experimentos propios; {m['pasan_diseno']} pasaron la primera "
-                   f"prueba, {m['pasan']} la prueba estricta y {m['prometedoras']} quedaron prometedoras.")
-        temas = sorted(temas_prometedores(s).values(), key=lambda t: -len(t["activos"]))
-        if temas and len(temas[0]["activos"]) >= 2:
-            t = temas[0]
-            out.append(f"Lo más interesante: una misma idea me sale en {len(t['activos'])} activos "
-                       f"({', '.join(t['activos'])}): {t['ejemplo']}.")
-    else:
-        out.append("Cómo voy: todavía no he corrido experimentos propios.")
-    hoy = ahora.astimezone(NY).date()
-    ev = proximos_eventos(s, hoy)
-    pend = [r for r in s.sombra if r.get("tipo") == "anotada"]
-    calif = {r.get("clave") for r in s.sombra if r.get("tipo") == "calificada"}
-    abiertas = [r for r in pend if r.get("clave") not in calif]
-    hago = ["esta noche elijo y pruebo otra tanda de experimentos a ciegas"]
-    if abiertas:
-        hago.append(f"sigo en sombra {len(abiertas)} señal(es) anotadas antes de que pasen")
-    if ev:
-        c, q, _ = ev[0]
-        hago.append(f"la próxima señal con evidencia es el {c.isoformat()} ({q})")
-    else:
-        hago.append("no hay señales con evidencia en las próximas dos semanas, así que lo correcto es esperar")
-    out.append("Qué hago hoy: " + "; ".join(hago) + ".")
-    alerta = next((t.texto for t in pens if t.tipo == "alerta"), None)
-    if alerta:
-        out.append(f"Lo que me preocupa: {alerta}")
-    elif props:
-        out.append(f"Mi duda principal: {props[0].titulo}. {props[0].porque.split('. ')[0]}.")
-    if s.libro:
-        out.append(contar_libro(s)[0])
-    out.append("Puedes preguntarme qué probé, cómo va mi libro, qué sigue o qué hacer hoy.")
-    return out
-
-
 def intencion(pregunta: str) -> str:
-    from probable import conversacion
+    from probable import caracter, conversacion
     q = _norm(pregunta)
     tipo = next((nombre for nombre, patron in INTENCIONES if re.search(patron, q)), "buscar")
-    if tipo == "objetar":
+    pide = caracter.intencion(pregunta)
+    if tipo == "objetar" and pide != "riesgo":  # «y si pongo 100 en SPY» no es una propuesta
         return tipo
+    if pide:
+        return pide
     persona = conversacion.intencion(pregunta)
+    if persona in (None, "activo") and caracter.es_opinion(pregunta, con_activo=persona == "activo"):
+        return "opinion"
     if persona == "activo" and tipo not in ("hoy", "buscar", "pensamientos", "estado"):
         return tipo  # preguntó por lo que ven los ojos, el footprint o las cuentas
     return persona or tipo
 
 
 def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None = None,
-              calificaciones: list[dict] | None = None) -> dict:
+              calificaciones: list[dict] | None = None, de: str | None = None) -> dict:
     """Respuesta con evidencia citada. Nunca inventa: si no encuentra nada en su memoria, lo dice.
+    Entiende las preguntas que siguen a otra («¿y por qué?», «¿y Tesla?») con el diálogo de la misma persona (`de`).
     Con `historial` y `calificaciones` aplica lo aprendido a sus propuestas (sin contar la pregunta como reflexión)."""
-    tipo = intencion(pregunta)
+    from probable import caracter, conversacion, escuela, habilidades
+    hilo = caracter.seguir_hilo(s, pregunta, ahora, de)
+    original, pregunta = pregunta, hilo.pregunta
+    tipo = hilo.tipo or intencion(pregunta)
     pens = pensar(s, ahora)
     props = seguir(proponer(s, pens, ahora), copy.deepcopy(historial or {}), calificaciones or [],
                    ahora.astimezone(LIMA).strftime("%Y-%m-%d %H:%M"))
@@ -1236,12 +1205,13 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
     lineas: list[str] = []
     evidencia: list[str] = []
     confianza = "alta"
-    from probable import conversacion, escuela
-    persona = conversacion.contestar(s, tipo, pregunta, ahora)
+    suya = caracter.contestar(s, hilo, tipo)
+    pedido = suya[3] if suya else None
+    persona = suya or conversacion.contestar(s, tipo, pregunta, ahora)
     if persona:
-        lineas, evidencia, confianza = list(persona[0]), list(persona[1]), persona[2]
+        lineas, evidencia, confianza = [caracter.llano(x) for x in persona[0]], list(persona[1]), persona[2]
     elif tipo == "saludo":
-        lineas = charla(s, pens, props, ahora)
+        lineas = caracter.saludar(s, original, ahora, next((t.texto for t in pens if t.tipo == "alerta"), None))
         evidencia += ["salidas/experimentos_mente.jsonl", "salidas/sombra_mente.jsonl"]
         confianza = "alta: cuento mi estado desde mis propios registros"
     elif tipo == "quien":
@@ -1328,13 +1298,15 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
             confianza = "baja"
         record, reglas = escuela.antecedentes(s, pregunta)
         lineas += record
+        if habilidades.leer_idea(pregunta)[0]:  # cabe en mi laboratorio: lo ofrezco, no lo anoto sin que me lo pidan
+            lineas += [caracter.llano(x) for x in habilidades.pedir(s, pregunta, anotar=False)[0]]
         evidencia += malos + buenos + reglas
     if tipo == "buscar" or not lineas:
         hallados = buscar(s, pregunta)
         leido = escuela.consultar(pregunta, k=2)
         exactos = [(sc, h) for sc, h in hallados if h.id.upper() in _ids(pregunta)]
         if not hallados and not leido:
-            return {"pregunta": pregunta, "tipo": tipo, "respuesta": "No encuentro nada sobre eso en mi memoria. "
+            return {"pregunta": original, "tipo": tipo, "respuesta": "No encuentro nada sobre eso en mi memoria. "
                     "No lo he probado o no quedó escrito; no voy a inventar.", "evidencia": [], "confianza": "ninguna",
                     "limites": LIMITES}
         q = set(fichas(re.sub(IDS, " ", _norm(pregunta))))
@@ -1365,8 +1337,13 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         evidencia += [p.doc for _, p in leido]
         if fuertes:
             confianza = "media: búsqueda por palabras en mi memoria, revisa las fuentes"
-    return {"pregunta": pregunta, "tipo": tipo, "respuesta": "\n".join(lineas), "evidencia": list(dict.fromkeys(evidencia)),
-            "confianza": confianza, "limites": LIMITES}
+    r = {"pregunta": original, "tipo": tipo, "respuesta": "\n".join(lineas), "evidencia": list(dict.fromkeys(evidencia)),
+         "confianza": confianza, "limites": LIMITES}
+    if pregunta != original:
+        r["entendi"] = pregunta
+    if pedido:
+        r["pedido"] = pedido
+    return r
 
 
 # ---------------------------------------------------------------- informe
