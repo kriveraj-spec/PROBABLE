@@ -47,6 +47,7 @@ def test_macd_dice_que_la_caida_pierde_fuerza():
 
 def test_anota_y_cuenta_en_la_decision(tmp_path, monkeypatch):
     monkeypatch.setattr(hl, "SALIDA", tmp_path / "salidas" / "lectura.json")
+    monkeypatch.setattr(hl, "PLANES", tmp_path / "salidas" / "planes.jsonl")
     d, v = _barras(-0.002)
     ahora = datetime(2027, 1, 7, 19, 0, tzinfo=UTC)
     hl.anotar(ahora, lambda _: ({"SPY": d}, {"SPY": v}))
@@ -60,3 +61,35 @@ def test_anota_y_cuenta_en_la_decision(tmp_path, monkeypatch):
     assert "En el gráfico diario (cierre del 2027-01-06)" in " ".join(trader.contar(s, "SPY", ahora))
     s.lectura["SPY"]["fecha"] = "2027-01-04"  # vieja: no cuenta
     assert trader.voces(s, "SPY", ahora)[0].lado == 1
+
+
+def _planes(tmp_path, monkeypatch, d, ahora):
+    monkeypatch.setattr(hl, "SALIDA", tmp_path / "salidas" / "lectura.json")
+    monkeypatch.setattr(hl, "PLANES", tmp_path / "salidas" / "planes.jsonl")
+    hl.anotar(ahora, lambda _: ({"SPY": d}, {}))
+    return mente._leer_jsonl(hl.PLANES)
+
+
+def test_el_plan_se_anota_una_vez_y_se_califica_diez_sesiones_despues(tmp_path, monkeypatch):
+    d, _ = _barras(0.002, 1011, "2027-01-20")
+    antes = d.iloc[:-10]
+    ahora = datetime(2027, 1, 7, 9, 0, tzinfo=UTC)
+    (f,) = _planes(tmp_path, monkeypatch, antes, ahora)
+    assert f["fecha"] == "2027-01-06" and f["lado"] == 1 and "fin" not in f
+    assert len(_planes(tmp_path, monkeypatch, antes, ahora)) == 1
+    d[["open", "high", "low", "close"]] /= 2  # división de acciones: no es una caída
+    filas = _planes(tmp_path, monkeypatch, d, datetime(2027, 1, 21, 9, 0, tzinfo=UTC))
+    assert len(filas) == 2 and filas[0]["fin"] in ("objetivo", "tiempo") and filas[0]["pct"] > 0
+    assert "En vivo terminaron 1" in trader.marcador_planes(filas)
+
+
+def test_la_decision_cuenta_el_plan_con_lo_que_hace_falta_acertar(tmp_path, monkeypatch):
+    ahora = datetime(2027, 1, 7, 19, 0, tzinfo=UTC)
+    _planes(tmp_path, monkeypatch, _barras()[0], ahora)
+    s = mente.Saber(lectura=json.loads(hl.SALIDA.read_text(encoding="utf-8"))["activos"])
+    s.rangos = {"SPY": {1: {"fecha": "2027-01-06", "cierre": 700.0, "p05": -0.9, "p95": 0.9, "h": 1}}}
+    x = " ".join(trader.contar(s, "SPY", ahora))
+    assert "si comprara, entrada" in x and "para empatar" in x and "un solo día malo" in x and "SPY: ESPERAR" in x
+    s.lectura["SPY"]["plan"] = {"fecha": "2027-01-06", "lado": 0, "sin_plan": "no hay un lado claro"}
+    assert "Sin plan de gráfico: no hay un lado claro." in trader.contar(s, "SPY", ahora)
+    assert trader.intencion("¿qué plan tienes para SPY?", ["SPY"]) == "activo"

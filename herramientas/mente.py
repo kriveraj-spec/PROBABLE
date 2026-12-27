@@ -85,7 +85,7 @@ def _estado_git() -> Path:
     subprocess.run(["git", "fetch", "-q", "origin", "experimentador"], cwd=RAIZ, check=False, capture_output=True)
     for f in ("salidas/experimentos_mente.jsonl", "salidas/sombra_mente.jsonl", "salidas/libro_mente.jsonl",
               "salidas/libro_mente_estado.json", "salidas/consejo.jsonl", "salidas/trader.jsonl",
-              "salidas/rangos.jsonl", "salidas/lectura.json"):
+              "salidas/rangos.jsonl", "salidas/lectura.json", "salidas/planes.jsonl"):
         r = subprocess.run(["git", "show", f"origin/experimentador:{f}"], cwd=RAIZ, check=False, capture_output=True)
         if r.returncode == 0:
             (d / f).write_bytes(r.stdout)
