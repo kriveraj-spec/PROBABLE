@@ -11,12 +11,40 @@ on:
       presupuesto:
         description: "Temas por tanda"
         default: "3"
+      solo_conexion:
+        description: "Solo probar las claves de YouTube y Gemini"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
+  # Dice en palabras si cada clave sirve. No guarda nada ni muestra las claves.
+  conexion:
+    if: inputs.solo_conexion
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch)
+        run: uv sync --locked --no-install-package torch
+      - name: Probar las claves
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          set -o pipefail
+          uv run --locked --no-sync python -m herramientas.redes conexion | tee -a "$GITHUB_STEP_SUMMARY"
   investigar:
+    if: ${{ !inputs.solo_conexion }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Listo para leer YouTube: canales y prueba de conexión
+
+- **Pedido de Rivera:** «hagamos lo de yt tmb». Termina la pausa del 26 de diciembre.
+- **Hecho:** el lector nocturno sigue 11 canales que enseñan reglas con prueba, dos en español, además de sus búsquedas. Una prueba de conexión dice en palabras si cada clave sirve y qué arreglar ([guía](Aprender_de_redes.md)).
+- **Falta:** los secretos `GEMINI_API_KEY` y `YOUTUBE_API_KEY` en GitHub (Rivera). Con ellos se corre la prueba real; hasta hoy solo se comprobó con respuestas simuladas.
+- No toca órdenes ni lo que corre en vivo.
+
 ## 26 de diciembre de 2026 · Claude · El calendario de energía de otro blog (LAB-R8)
 
 - **Pedido de Rivera:** «sigue con todo», con YouTube en pausa. Se miraron cinco blogs gratis más; solo uno (Lay Quant) daba una regla completa, sin probar aquí y con años que su autor no miró.

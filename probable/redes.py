@@ -36,7 +36,7 @@ AGENTE = "PROBABLE-investigador/1.0 (proyecto de investigación)"
 MAX_BYTES = 5_000_000
 YOUTUBE = "https://www.googleapis.com/youtube/v3/"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
-MODELOS = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite")  # si uno no está en el plan gratis, el siguiente
+MODELOS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")  # si uno no está en el plan gratis, el siguiente
 DURACION = (120, 45 * 60)  # segundos: ni shorts sin contenido ni clases de horas
 SEGUNDOS_POR_TANDA = 2 * 3600  # el plan gratis de Gemini permite 8 horas de YouTube al día
 DIAS_DATOS_YOUTUBE = 30  # las reglas de YouTube piden borrar o refrescar sus datos a los 30 días
@@ -50,6 +50,10 @@ BLOGS = {
     "Rogue Quant": "https://roguequant.substack.com/feed",
     "Unger Academy": "https://ungeracademy.com/blog/rss.xml",
 }
+# Canales que muestran la regla y la prueba, no solo el resultado. Se miran todos cada noche; estar aquí no da confianza,
+# solo un poco de prioridad para leerlos. La confianza se gana igual que las demás: con ideas probadas.
+CANALES = ("QuantifiedStrategies", "Algovibes", "QuantPy", "neurotrader888", "CodeTradingCafe", "AlgoTradingWithKevinDavey",
+           "UnbiasedTrading", "QuantInsti", "flirtingwithmodels", "jacksbacktest", "EscoQuant")
 # (consulta, idioma). Se rotan por tanda; piden reglas y pruebas, que es donde los videos dicen algo comprobable.
 CONSULTAS = [
     ("estrategia de trading reglas exactas backtest resultados", "es"),
@@ -144,6 +148,7 @@ class Publicacion:
     publicado: str = ""
     segundos: int = 0
     pegado: bool = False  # lo trajo Rivera: va primero
+    seguido: bool = False  # es de un canal de CANALES
 
 
 @dataclass
@@ -291,6 +296,34 @@ def buscar_youtube(consultas: list[tuple[str, str]], clave: str, traer: Callable
     return fichas_youtube(list(ids), clave, traer)
 
 
+def ultimos_de_canales(canales: tuple[str, ...], clave: str, traer: Callable = pedir, por_canal: int = 50) -> tuple[list[Publicacion], list[str]]:
+    """Los últimos videos de cada canal, por su lista oficial de subidas. Cuesta 1 unidad de 10.000 por pedido, no una de
+    las 100 búsquedas. Un canal que falla no detiene a los demás; devuelve (videos, canales que no se encontraron)."""
+    ids: dict[str, None] = {}
+    sin_leer = []
+    for c in canales:
+        try:
+            r = _youtube("channels", clave, traer, part="contentDetails", forHandle=c)
+            subidas = r["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+            r = _youtube("playlistItems", clave, traer, part="contentDetails", playlistId=subidas, maxResults=por_canal)
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 401, 403, 429):  # la clave o el cupo: fallaría igual con todos
+                raise
+            sin_leer.append(c)
+            continue
+        except (KeyError, IndexError):
+            sin_leer.append(c)
+            continue
+        for x in r.get("items", []):
+            v = x.get("contentDetails", {}).get("videoId", "")
+            if re.fullmatch(r"[A-Za-z0-9_-]{11}", v):
+                ids[v] = None
+    videos = fichas_youtube(list(ids), clave, traer)
+    for v in videos:
+        v.seguido = True
+    return videos, sin_leer
+
+
 # ---------------------------------------------------------------- extraer reglas
 CAMPOS = ("nombre", "entrada", "salida", "mercado", "plazo", "dice", "minuto")
 ESQUEMA = {"type": "object", "required": ["resumen", "vende", "ideas"], "properties": {
@@ -315,10 +348,10 @@ def extraer(p: Publicacion, clave: str, traer: Callable = pedir, modelos: tuple[
         material = {"type": "video", "uri": f"https://www.youtube.com/watch?v={p.id[3:]}"}
     else:
         material = {"type": "text", "text": f"MATERIAL DE UN TERCERO:\n{p.titulo}\n{p.texto}"}
-    ultimo = "sin modelos"
+    ultimo, causa = "sin modelos", None
     for modelo in modelos:
         cuerpo = {"model": modelo, "input": [{"type": "text", "text": ENCARGO}, material],
-                  "response_format": {"type": "text", "mime_type": "application/json", "schema": ESQUEMA}}
+                  "store": False, "response_format": {"type": "text", "mime_type": "application/json", "schema": ESQUEMA}}
         try:
             r = json.loads(traer(GEMINI, {"x-goog-api-key": clave, "Content-Type": "application/json",
                                           "Api-Revision": "2026-05-20"}, cuerpo, 600))
@@ -326,12 +359,12 @@ def extraer(p: Publicacion, clave: str, traer: Callable = pedir, modelos: tuple[
                             for c in s.get("content", []) if c.get("type") == "text")
             return validar(json.loads(texto))
         except urllib.error.HTTPError as e:
-            ultimo = f"{modelo}: HTTP {e.code}"
+            ultimo, causa = f"{modelo}: HTTP {e.code}", e
             if e.code not in (403, 404, 429, 500, 503):
                 break
         except (ValueError, AttributeError, TypeError) as e:
-            ultimo = f"{modelo}: respuesta que no se entiende ({type(e).__name__})"
-    raise OSError(ultimo)
+            ultimo, causa = f"{modelo}: respuesta que no se entiende ({type(e).__name__})", e
+    raise OSError(ultimo) from causa
 
 
 def validar(d: object) -> dict:
@@ -357,7 +390,7 @@ def interes(p: Publicacion, ideas: list[dict]) -> float:
     """Qué leer primero: lo que pegó Rivera, lo que habla de algo sin probar y trae números; menos lo que vende o exagera."""
     t = f"{p.titulo} {p.texto}"
     nombre, lab = concepto(t)
-    x = 10.0 * p.pegado + 2 * confianza(ideas, p.autor)["confianza"] + 1.0 * bool(MEDIBLE.search(t))
+    x = 10.0 * p.pegado + 0.5 * p.seguido + 2 * confianza(ideas, p.autor)["confianza"] + 1.0 * bool(MEDIBLE.search(t))
     x += 1.0 if nombre and not lab else (0.0 if lab else 0.3)
     return round(x - 0.7 * bool(VENDE.search(t)) - 1.0 * bool(EXAGERA.search(t)), 3)
 
@@ -454,8 +487,11 @@ def tanda(estado: dict, ideas: list[dict], pegados: list[dict], cuando: str, cla
         turno = [CONSULTAS[(2 * n + k) % len(CONSULTAS)] for k in range(2)]
         try:
             videos = buscar_youtube(turno, yt, traer)
-            pubs += videos
-            notas.append(f"YouTube: {len(videos)} videos para «{turno[0][0]}» y «{turno[1][0]}»")
+            # Los de los canales van al final: si un video sale en los dos, queda marcado como seguido.
+            seguidos, sin_leer = ultimos_de_canales(CANALES, yt, traer)
+            pubs += [*videos, *seguidos]
+            notas.append(f"YouTube: {len(videos)} videos para «{turno[0][0]}» y «{turno[1][0]}», y {len(seguidos)} de los canales que se siguen"
+                         + (f"; no se encontró {', '.join(sin_leer)}" if sin_leer else ""))
         except (OSError, ValueError) as err:
             notas.append(f"YouTube: la búsqueda falló ({_motivo(err)})")
     else:
@@ -519,6 +555,68 @@ def a_hallazgo(i: dict) -> dict:
                     "enlace": i["enlace"], "fuente": i["fuente"]},
             "tema": "redes", "veredicto": f"idea de redes: {veredicto}", "relacion": i["relacion"],
             "util": hecho == "pasa" if hecho else i["veredicto"] == "nueva y comprobable", "visto": i["visto"]}
+
+
+# ---------------------------------------------------------------- prueba de conexión
+def _explicar(e: Exception, nombre: str, servicio: str) -> str:
+    """El fallo en palabras de Rivera y qué hacer. Nunca repite el mensaje de Google, que puede traer datos de la cuenta."""
+    if not isinstance(e, urllib.error.HTTPError):
+        return f"{servicio} no respondió ({type(e).__name__}). Vuelve a intentarlo en un rato."
+    try:
+        detalle = e.read(20_000).decode("utf-8", "replace")
+    except OSError:
+        detalle = ""
+    if re.search(r"API_KEY_INVALID|API key not valid|keyInvalid", detalle):
+        return f"Google dice que la clave no es válida. Cópiala de nuevo, completa, en el secreto {nombre}."
+    if re.search(r"SERVICE_DISABLED|accessNotConfigured", detalle):
+        return f"La clave existe, pero «{servicio}» no está activado en ese proyecto de Google. Actívalo y espera unos minutos."
+    if "API_KEY_SERVICE_BLOCKED" in detalle:
+        return f"La clave está limitada a otros servicios. En Google, permite «{servicio}» en sus restricciones."
+    if e.code == 429 or re.search(r"quotaExceeded|RESOURCE_EXHAUSTED", detalle):
+        return "La clave sirve, pero se acabó el cupo gratis de hoy. Vuelve mañana."
+    return f"Google respondió HTTP {e.code}."
+
+
+def conexion(claves: dict[str, str], traer: Callable = pedir, canales: tuple[str, ...] = CANALES) -> tuple[bool, list[str]]:
+    """¿Sirven las claves? Pide poco: los canales a YouTube, y a Gemini un video corto de ellos. (todo bien, notas)."""
+    notas, bien, corto = [], True, None
+    if not claves.get("youtube"):
+        bien = False
+        notas.append("YouTube: falta el secreto YOUTUBE_API_KEY.")
+    else:
+        try:
+            videos, sin_leer = ultimos_de_canales(canales, claves["youtube"], traer, 10)
+            notas.append(f"YouTube: funciona. {len(videos)} videos de {len({v.autor for v in videos})} canales: {', '.join(sorted({v.autor for v in videos}))}.")
+            if sin_leer:
+                notas.append(f"YouTube: no se encontró {', '.join(sin_leer)}.")
+            corto = min((v for v in videos if DURACION[0] <= v.segundos <= DURACION[1]), key=lambda v: v.segundos, default=None)
+        except (OSError, ValueError) as e:
+            bien = False
+            notas.append("YouTube: " + _explicar(e, "YOUTUBE_API_KEY", "YouTube Data API v3"))
+    if not claves.get("gemini"):
+        return False, [*notas, "Gemini: falta el secreto GEMINI_API_KEY."]
+    texto = Publicacion("prueba", "prueba", "prueba", "Prueba", "Regla: comprar SPY si cae tres días seguidos y vender al cierre siguiente.", "")
+    sirve = None
+    for modelo in MODELOS:
+        try:
+            extraer(texto, claves["gemini"], traer, (modelo,))
+        except OSError as e:
+            causa = e.__cause__ if isinstance(e.__cause__, urllib.error.HTTPError) else e
+            notas.append(f"Gemini, {modelo}: " + (_explicar(causa, "GEMINI_API_KEY", "Gemini API") if causa is not e else f"no sirvió ({limpio(e, 80)})."))
+            continue
+        sirve = modelo
+        notas.append(f"Gemini: funciona con {modelo}.")
+        break
+    if sirve is None:
+        return False, notas
+    if corto:
+        try:
+            r = extraer(corto, claves["gemini"], traer, (sirve,))
+            notas.append(f"Video: Gemini vio «{corto.titulo}» ({corto.segundos // 60} min) y sacó {len(r['ideas'])} ideas. {r['resumen']}")
+        except OSError as e:
+            bien = False
+            notas.append(f"Video: Gemini no pudo ver «{corto.titulo}» ({limpio(e, 80)}).")
+    return bien, notas
 
 
 # ---------------------------------------------------------------- informe
