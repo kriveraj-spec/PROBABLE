@@ -10,7 +10,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from probable import lectura, mente, trader
+from probable import lectura, mente, mundo, trader
 from probable.estrategias_diarias import ESTRATEGIAS
 from probable.observador import GRUPOS
 
@@ -62,9 +62,13 @@ def indicadores(s: mente.Saber, a: str) -> list[dict]:
 
 
 def noticias(s: mente.Saber, a: str, ahora: datetime, dias: int = 7) -> list[dict]:
-    """Los titulares de la última semana sobre el activo, del más nuevo al más viejo. Son contexto: no votan."""
+    """Lo publicado la última semana sobre el activo (titulares y lector de novedades, sin trámites), del más nuevo al más viejo.
+    Es contexto: no vota."""
     desde_ = (ahora.astimezone(UTC) - timedelta(days=dias)).isoformat()
     xs = {t["titular"]: t["publicado"] for t in s.titulares if a in (t.get("simbolos") or []) and (t.get("publicado") or "") >= desde_}
+    xs |= {n["titulo"]: datetime.fromisoformat(n["publicado"]).astimezone(UTC).isoformat() for n in s.mundo.get("novedades", [])
+           if a in n["activos"] and n["titulo"] and (n["fuente"] == "Noticias" or set(n["clases"]) - mundo.TRAMITE)
+           and datetime.fromisoformat(n["publicado"]) >= ahora - timedelta(days=dias)}
     return [{"titulo": t, "cuando": c} for t, c in sorted(xs.items(), key=lambda x: x[1], reverse=True)[:4]]
 
 
@@ -88,7 +92,7 @@ def activo(s: mente.Saber, d: trader.Decision, ahora: datetime) -> dict:
     return {
         "a": a, "nombre": NOMBRES.get(a, a), "grupo": _grupo(a), "precio": d.precio, "dia": m.get("dia"), "accion": d.accion, "porque": d.porque,
         "inclina": d.inclina, "a_favor": d.a_favor, "opinan": d.opinan, "lado": d.lado, "salida": d.salida, "proxima": d.proxima,
-        "extremo": d.al_extremo, "noticias": noticias(s, a, ahora),
+        "extremo": d.al_extremo, "noticias": noticias(s, a, ahora), "espera": mundo.frase_esperado(e) if (e := mundo.esperado(s, a, ahora)) else "",
         "voces": [{"familia": v.familia, "lado": v.lado, "texto": v.texto, "vieja": v.vieja, "fecha": v.fecha} for v in d.voces],
         "indicadores": indicadores(s, a),
         "rangos": [{"h": h, "de": x["cierre"], "lo": x["cierre"] * (1 + x["p05"]), "hi": x["cierre"] * (1 + x["p95"]), "fecha": x["fecha"]}

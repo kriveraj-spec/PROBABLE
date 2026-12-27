@@ -100,3 +100,14 @@ def test_noticias_solo_del_activo_y_de_la_semana():
     s = mente.Saber(titulares=[{"titular": x, "publicado": f, "simbolos": [a]} for x, f, a in
                                [("vieja", "2026-12-01T10:00:00Z", "SPY"), ("ajena", "2026-12-24T10:00:00Z", "TLT"), ("suya", "2026-12-24T10:00:00Z", "SPY")]])
     assert [n["titulo"] for n in interfaz.noticias(s, "SPY", datetime(2026, 12, 27, tzinfo=UTC))] == ["suya"]
+
+
+def test_lo_que_pasa_afuera_entra_como_contexto():
+    ahora = datetime(2027, 1, 6, 15, tzinfo=UTC)
+    n = {"publicado": "2027-01-06T12:00:00+00:00", "activos": ["SPY"], "fuente": "SEC"}
+    s = _saber()
+    s.mundo = {"cuando": ahora.isoformat(), "novedades": [n | {"titulo": "resultados", "clases": ["resultados"]}, n | {"titulo": "papeleo", "clases": ["interno"]}],
+               "expectativas": [{"activo": "SPY", "sesion": "2027-01-06", "registrada": "x", "vara": 0.26, "prob": 0.72, "manda": "resultados"}]}
+    spy = next(x for x in interfaz.estado(s, ahora)["activos"] if x["a"] == "SPY")
+    assert [x["titulo"] for x in spy["noticias"]] == ["resultados"]
+    assert "72 % de que se mueva fuerte" in spy["espera"]

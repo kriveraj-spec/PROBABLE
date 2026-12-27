@@ -249,6 +249,7 @@ const PANEL = {
     if (yo.frases.length) h += `<h3>Lectura del día</h3>${yo.frases.map(f => `<p>${esc(frase(f))}.</p>`).join('')}`;
     if (yo.extremo) h += `<p class="ojo">Está pegado al ${esc(yo.extremo)} del día: entrar ahí es perseguir el precio.</p>`;
     h += `<h3>Noticias de la semana</h3>${yo.noticias.map(t => `<p><small class="nada">${dia(t.cuando)}</small> ${esc(t.titulo)}</p>`).join('') || '<p class="suave">Ningún titular suyo.</p>'}<p class="suave">Las noticias son contexto: no votan.</p>`;
+    if (yo.espera) h += `<p>Por lo publicado, ${esc(yo.espera)}.</p>`;
     if (datos.fechas.length) h += `<h3>Fechas que vienen</h3>${datos.fechas.map(f => `<p><small class="nada">${dia(f.fecha)}</small> ${esc(frase(f.nombre))}</p>`).join('')}`;
     return h;
   },
@@ -279,6 +280,7 @@ function pasos() { // [qué mira, qué encontró, qué enciende]
   if (yo.rangos[0]) out.push(['Cuánto se puede mover en un día', `de ${num(yo.rangos[0].lo)} a ${num(yo.rangos[0].hi)}`, {capa: ['rango']}]);
   if (yo.rangos[0]) { const q = yo.rangos[0], b = yo.lado < 0 ? q.hi / q.de - 1 : 1 - q.lo / q.de; out.push(['Riesgo', `con 100, 1 día de cada 20 perderías más de ${(100 * Math.max(b, 0)).toFixed(2)}`]); }
   out.push(['Noticias de la semana', yo.noticias.length ? `${yo.noticias.length}, la última: ${yo.noticias[0].titulo}` : 'ningún titular suyo']);
+  if (yo.espera) out.push(['Qué tan movido puede estar', yo.espera]);
   if (datos.fechas[0]) out.push(['Fechas que vienen', `${dia(datos.fechas[0].fecha)}, ${datos.fechas[0].nombre}`]);
   out.push(['Señales con evidencia', yo.accion === 'ESPERAR' ? 'ninguna hoy sobre él' : yo.salida ? `una activa, hasta el ${dia(yo.salida)}` : 'una activa']);
   if (yo.opinan) out.push(['Juntando las fuentes', yo.inclina ? `${yo.a_favor} de ${yo.opinan} dicen que ${palabra(yo.inclina)}` : 'no se ponen de acuerdo']);
