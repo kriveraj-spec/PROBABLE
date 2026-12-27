@@ -111,3 +111,13 @@ def test_lo_que_pasa_afuera_entra_como_contexto():
     spy = next(x for x in interfaz.estado(s, ahora)["activos"] if x["a"] == "SPY")
     assert [x["titulo"] for x in spy["noticias"]] == ["resultados"]
     assert "72 % de que se mueva fuerte" in spy["espera"]
+
+
+def test_los_grandes_salen_solo_en_su_activo():
+    s = _saber()
+    s.movimientos = {"recientes": [{"fuente": "13F", "quien": "Fondo X", "que": "compra nueva", "activo": "SPY", "publicado": "2026-11-14"}]}
+    s.cot = {"semanas": 26, "lectura": {"SPY": {"posicion": "2027-01-05", "publicado": "2027-01-08", "indice": 85.0, "lado": 1}},
+             "historia": {"pasa": False, "diseño": 0.1, "juicio": -0.1}}
+    x = {x["a"]: x for x in interfaz.estado(s, AHORA)["activos"]}
+    assert len(x["SPY"]["grandes"]) == 1 and "85 de 100" in x["SPY"]["cot"]
+    assert x["TLT"]["grandes"] == [] and x["TLT"]["cot"] == ""

@@ -10,7 +10,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from probable import lectura, mente, mundo, trader
+from probable import cot, lectura, mente, movimientos, mundo, trader
 from probable.estrategias_diarias import ESTRATEGIAS
 from probable.observador import GRUPOS
 
@@ -72,6 +72,12 @@ def noticias(s: mente.Saber, a: str, ahora: datetime, dias: int = 7) -> list[dic
     return [{"titulo": t, "cuando": c} for t, c in sorted(xs.items(), key=lambda x: x[1], reverse=True)[:4]]
 
 
+def grandes(s: mente.Saber, a: str) -> list[str]:
+    """Lo último que fondos, activistas, directivos y congresistas hicieron público sobre el activo. Contexto: copiarlos no pasó las pruebas."""
+    xs = [x for x in s.movimientos.get("recientes") or [] if x.get("activo") == a]
+    return [movimientos.frase(x) for x in sorted(xs, key=lambda x: x["publicado"], reverse=True)[:4]]
+
+
 def fechas(s: mente.Saber, ahora: datetime, dias: int = 35) -> list[dict]:
     """Lo que viene en el calendario y PROBABLE vigila: sus señales con evidencia y los anuncios de la Fed."""
     hoy = ahora.astimezone(mente.NY).date()
@@ -93,6 +99,7 @@ def activo(s: mente.Saber, d: trader.Decision, ahora: datetime) -> dict:
         "a": a, "nombre": NOMBRES.get(a, a), "grupo": _grupo(a), "precio": d.precio, "dia": m.get("dia"), "accion": d.accion, "porque": d.porque,
         "inclina": d.inclina, "a_favor": d.a_favor, "opinan": d.opinan, "lado": d.lado, "salida": d.salida, "proxima": d.proxima,
         "extremo": d.al_extremo, "noticias": noticias(s, a, ahora), "espera": mundo.frase_esperado(e) if (e := mundo.esperado(s, a, ahora)) else "",
+        "cot": cot.contar(s.cot, a, ahora.astimezone(mente.NY).date()) or "", "grandes": grandes(s, a),
         "voces": [{"familia": v.familia, "lado": v.lado, "texto": v.texto, "vieja": v.vieja, "fecha": v.fecha} for v in d.voces],
         "indicadores": indicadores(s, a),
         "rangos": [{"h": h, "de": x["cierre"], "lo": x["cierre"] * (1 + x["p05"]), "hi": x["cierre"] * (1 + x["p95"]), "fecha": x["fecha"]}

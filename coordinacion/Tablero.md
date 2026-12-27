@@ -50,7 +50,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Hecho:** aspecto de app de trading, sin adorno. Al abrir un activo se ven las velas y el botón **Analizar**. Pasa por plazos, medias, Bollinger, RSI, MACD, los 30 indicadores, footprint, niveles, figura, rango, riesgo, noticias, fechas, señales con evidencia, plan y probabilidad, y cierra con la decisión. Cada paso muestra lo que midió, no un relleno. «Recorrer solo» analiza un activo tras otro.
 - **Corregido:** en días de media sesión salían velas de después del cierre; ahora manda el horario real del NYSE.
 - **Límites:** sigue sin señales nuevas, órdenes ni claves en la página. RSI, MACD y medias del dibujo se calculan de las velas; lo que dice cada indicador viene de la mente.
-- **Sigue:** sumar COT y movimientos de inversores cuando entren a main.
+- **También entra:** el informe COT, lo que publican fondos, directivos y congresistas, y el lector de novedades. Solo como contexto: no votan.
 
 ## 27 de diciembre de 2026 · Claude · Primera versión de la app de PROBABLE
 

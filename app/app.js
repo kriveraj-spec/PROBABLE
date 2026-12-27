@@ -249,6 +249,7 @@ const PANEL = {
     if (yo.frases.length) h += `<h3>Lectura del día</h3>${yo.frases.map(f => `<p>${esc(frase(f))}.</p>`).join('')}`;
     if (yo.extremo) h += `<p class="ojo">Está pegado al ${esc(yo.extremo)} del día: entrar ahí es perseguir el precio.</p>`;
     h += `<h3>Noticias de la semana</h3>${yo.noticias.map(t => `<p><small class="nada">${dia(t.cuando)}</small> ${esc(t.titulo)}</p>`).join('') || '<p class="suave">Ningún titular suyo.</p>'}<p class="suave">Las noticias son contexto: no votan.</p>`;
+    if (yo.cot || yo.grandes.length) h += `<h3>Qué hacen los grandes</h3>${[yo.cot, ...yo.grandes].filter(Boolean).map(t => `<p>${esc(frase(t))}</p>`).join('')}<p class="suave">Contexto: copiarlos no pasó mis pruebas, así que no votan.</p>`;
     if (yo.espera) h += `<p>Por lo publicado, ${esc(yo.espera)}.</p>`;
     if (datos.fechas.length) h += `<h3>Fechas que vienen</h3>${datos.fechas.map(f => `<p><small class="nada">${dia(f.fecha)}</small> ${esc(frase(f.nombre))}</p>`).join('')}`;
     return h;
@@ -277,6 +278,8 @@ function pasos() { // [qué mira, qué encontró, qué enciende]
   if (tv.length) out.push(['6 de TradingView'.replace('6', tv[0].lista.length), cuenta(tv), {grupos: 9}]);
   if (voz('footprint')) out.push(['Compras y ventas por precio', voz('footprint').texto]);
   if (p.soportes) out.push(['Soporte y resistencia', `${giro(p.soportes[0])} y ${giro(p.resistencias[0])}`, {capa: ['niveles']}], ['Figura', p.figura || 'ninguna clara']);
+  if (yo.cot) out.push(['Informe COT', yo.cot.split('): ').at(-1).split(';')[0]]);
+  if (yo.grandes.length) out.push(['Fondos, directivos y congresistas', yo.grandes[0]]);
   if (yo.rangos[0]) out.push(['Cuánto se puede mover en un día', `de ${num(yo.rangos[0].lo)} a ${num(yo.rangos[0].hi)}`, {capa: ['rango']}]);
   if (yo.rangos[0]) { const q = yo.rangos[0], b = yo.lado < 0 ? q.hi / q.de - 1 : 1 - q.lo / q.de; out.push(['Riesgo', `con 100, 1 día de cada 20 perderías más de ${(100 * Math.max(b, 0)).toFixed(2)}`]); }
   out.push(['Noticias de la semana', yo.noticias.length ? `${yo.noticias.length}, la última: ${yo.noticias[0].titulo}` : 'ningún titular suyo']);
