@@ -2398,6 +2398,82 @@
     }
   },
   {
+    "id": "LAB-GB1",
+    "descripcion": "Práctica a ciegas de operaciones completas: esperar o entrar, lado, stop, objetivo y salida en 79 activos",
+    "familia": "aprendizaje",
+    "informacion": "resultado de operaciones completas con stop, objetivo y plazo en 79 activos diarios",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-GB1",
+    "documento": "investigacion/LAB_GB1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.469,
+        "exceso": -0.029,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "H2, contra el mismo lado y plan un día cualquiera, 2022–2024, en R por operación. H1 (gana neto) p 0,116. No pasa: aprendió a comprar (99 %). La práctica repetía días dentro de una vida; corregido en LAB-GB1b. LAB-GB1b, sin días repetidos: en 40.000 vidas la forma elegida es no operar; la mejor que opera pierde 1,02 milésimas de R contra un día cualquiera (error 0,21). Sin examen.",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-TI1",
+    "descripcion": "Todo integrado: gráfico más noticias, miedo, crédito, empleo semanal, posiciones y fechas en un modelo semanal que solo actúa con convicción, 2005–2024",
+    "familia": "informacion_externa",
+    "informacion": "sentimiento de noticias, incertidumbre, VIX, crédito, curva, solicitudes de desempleo, COT y fechas junto al precio, 1993–2024",
+    "frecuencia": "semanal",
+    "etiqueta": "LAB-TI1",
+    "documento": "investigacion/LAB_TI1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.509,
+        "exceso": -0.0001,
+        "variantes": 2,
+        "potencia": 0.7,
+        "nota": "H2, todo contra solo gráfico, 2005–2024, en volatilidades semanales. H1 (contra ese lado cualquier semana) p 0,469. No pasa: acierta 61,5 % pero ese lado acierta 58,0 % cualquier semana.",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-CC1",
+    "descripcion": "Experto en cuándo comprar: diez momentos poco frecuentes del índice contra comprar un día cualquiera, de uno a seis meses, y si conviene esperarlos",
+    "familia": "direccion",
+    "informacion": "diez momentos poco frecuentes del índice y su rendimiento de uno a seis meses, 1926–2024 y otros países",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-CC1",
+    "documento": "investigacion/LAB_CC1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0792,
+        "exceso": 0.023,
+        "variantes": 2,
+        "potencia": 0.7,
+        "nota": "p ajustada por Holm (0,0396 sin ajustar). «Nuevo máximo» a seis meses en cuatro mercados, 1991–2024. «Noviembre» p 0,21. No pasa ninguno. Esperar un momento sale peor que comprar ya en los diez.",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-CC2",
+    "descripcion": "Comprar cuando el índice hace su primer máximo anual tras tres meses sin ninguno y mantener seis meses, en otros países antes de 1991",
+    "familia": "tendencia",
+    "informacion": "primer máximo anual tras tres meses sin ninguno en índices mensuales de otros países, 1960–1990",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-CC2",
+    "documento": "investigacion/LAB_CC2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.1564,
+        "exceso": 0.0102,
+        "variantes": 1,
+        "potencia": 0.7,
+        "nota": "15 países, 1960–1990, 259 compras a seis meses; gana en 10 de 15, pero no se distingue del azar. En mundos sin ventaja la prueba aprobaba 7,5 % en vez de 5 %: era algo blanda y aun así no pasa.",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-COT1",
     "descripcion": "Índice COT de los comerciales («smart money»): comprar en 80 o más y vender en 20 o menos, en 13 mercados 1993–2015 y otra vez en 21 ETF 2016–2024, contra la misma regla solo con el precio",
     "familia": "direccion",
