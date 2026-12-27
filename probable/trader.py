@@ -17,9 +17,10 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 
-from probable import mente
+from probable import lectura, mente
 
 LADO = {1: "sube", -1: "baja", 0: "nada claro"}
+VERSION = 2  # 2: el gráfico suma 4 horas, día, semana y mes ya cerrados (27-dic-2026)
 MIN_VOCES = 2  # con una sola familia no hay inclinación
 MIN_CASOS = 200  # antes de eso, el marcador en vivo no dice nada
 FOOTPRINT_MIN = 0.05  # parte del volumen que tiene que dominar un lado
@@ -98,11 +99,18 @@ def voces(s: mente.Saber, a: str, ahora: datetime) -> list[Voz]:
         return _dia_ny(t) < ses.isoformat() or (abierta and _horas(t, ahora) > EDAD_MAX)
     out = []
     m = (s.ojos.get("miradas") or {}).get(a) or {}
+    lec = s.lectura.get(a) or {}
+    cerrados = lectura.lados(lec) if lec.get("fecha", "") >= cerrada.isoformat() else {}
     if m.get("tendencia"):
         t = m["tendencia"]
         vela = s.ojos.get("cierre_vela") or s.ojos.get("cuando")
+        if cerrados and not pasada(vela):  # los plazos largos, de sus velas cerradas; sigue siendo una sola voz
+            t = {k: v for k, v in t.items() if k not in ("semana", "mes")} | {k: lectura.PALABRA[v] for k, v in cerrados.items()}
         out.append(Voz("gráfico", _signo(sum({"sube": 1, "baja": -1}.get(x, 0) for x in t.values())),
                        ", ".join(f"{k} {v}" for k, v in t.items()), _dia_ny(vela), pasada(vela)))
+    if cerrados and not (out and not out[0].vieja):  # sin vela al día orienta, pero no alcanza para entrar
+        out.append(Voz("gráfico al cierre", _signo(sum(cerrados.values())), ", ".join(f"{k} {lectura.PALABRA[v]}" for k, v in cerrados.items()),
+                       lec["fecha"]))
     g = s.graficos.get(a)
     if g:
         x = list(g["senales"].values())
@@ -279,6 +287,9 @@ def contar(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
     if vivas:
         out.append("Lo que miré:")
         out += [f"- {v.familia[0].upper() + v.familia[1:]}: {v.texto} → {LADO[v.lado]}." for v in vivas]
+    lec = s.lectura.get(a) or {}
+    if lec.get("fecha", "") >= _ultimo_cierre(ahora).isoformat() and (fr := lectura.frases(lec)):
+        out.append(f"En el gráfico diario (cierre del {lec['fecha']}), " + "; ".join(fr) + ".")
     if d.inclina:
         out.append(f"Si me obligas a elegir, me inclino a que {LADO[d.inclina]} ({d.a_favor} de {d.opinan} fuentes). Tómalo como una "
                    f"moneda: en mis pruebas juntar indicadores acertó entre 46 y 51 %. {marcador(s.trader)}")
@@ -348,7 +359,7 @@ def anotar(s: mente.Saber, ahora: datetime, filas: list[dict]) -> list[dict]:
     ya = {(f["sesion"], f["activo"]) for f in filas}
     return [{"sesion": sesion.isoformat(), "activo": d.activo, "accion": d.accion, "inclina": d.inclina, "a_favor": d.a_favor,
              "opinan": d.opinan, "base": base, "cierre_base": g["cierre"], "voces": {v.familia: v.lado for v in d.voces if not v.vieja},
-             "registrada": d.cuando}
+             "registrada": d.cuando, "version": VERSION}
             for d in todas(s, ahora) if (g := s.graficos.get(d.activo)) and g["fecha"] == base and (sesion.isoformat(), d.activo) not in ya]
 
 
