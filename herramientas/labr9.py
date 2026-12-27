@@ -175,11 +175,13 @@ def cargar(h: pd.DatetimeIndex, carpeta: Path) -> tuple[dict, dict]:
 def sondeo(carpeta: Path) -> None:
     """Formato, cobertura y margen entre compra y venta en unos días sueltos. No calcula ningún resultado."""
     carpeta.mkdir(parents=True, exist_ok=True)
-    for d in (date(2004, 3, 10), date(2007, 6, 20), date(2010, 5, 12), date(2015, 9, 9), date(2020, 2, 19)):
-        t0 = time.monotonic()
+    pagos = gotobi(habiles())
+    for d in (x.date() for x in pagos[::18]):  # uno por trimestre
         b, a = bajar(d, "BID", carpeta), bajar(d, "ASK", carpeta)
-        m = (a.abre - b.abre).loc[FIJACION:CIERRE]
-        print(d, "minutos", len(b), len(a), "en la ventana", len(m.dropna()), f"margen mediano {m.median() / PIP:.2f} pips, {time.monotonic() - t0:.1f} s")
+        m = (a.abre - b.abre).loc[FIJACION:CIERRE] / PIP
+        dia = (a.abre - b.abre) / PIP
+        print(f"{d} minutos {len(b)} {len(a)} ventana {len(m.dropna())} margen {m.median():.2f} (de {m.min():.2f} a {m.max():.2f}); "
+              f"día {dia.median():.2f}, cruzado {100 * (dia < 0).mean():.0f} %")
 
 
 def main(carpeta: str) -> None:
