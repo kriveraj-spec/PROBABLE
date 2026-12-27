@@ -304,6 +304,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.labmm3b` · CMD `uv run python -m herramientas.labmm3b` · LAB-MM3B: cinco ataques al rebote de enero que pasó en LAB-MM3 (protocolo en investigacion/LAB_MM3B.md). 2025+ sellado.
 - MOD `herramientas.labmm4` · CMD `uv run python -m herramientas.labmm4` · LAB-MM4: el rebote de las perdedoras en otros países, según su año de impuestos (protocolo en investigacion/LAB_MM4.md). 2025+ sellado.
 - MOD `herramientas.labmm5` · CMD `uv run python -m herramientas.labmm5` · LAB-MM5: arriesgadas contra tranquilas, a favor el último día de la semana y en contra el lunes (investigacion/LAB_MM5.md). 2025+ sellado.
+- MOD `herramientas.labmm6` · CMD `uv run python -m herramientas.labmm6` · LAB-MM6: sectores que rinden más en el mismo mes del año (protocolo en investigacion/LAB_MM6.md). 2025+ sellado.
 - MOD `herramientas.laboj1` · CMD `uv run python -m herramientas.laboj1` · LAB-OJ1: ¿se puede saber, mirando el gráfico, si el máximo y el mínimo del día ya se hicieron, y hasta dónde podrían llegar? (protocolo en investigacion/LAB_OJ1…
 - MOD `herramientas.laboratorio` · CMD `uv run python -m herramientas.laboratorio` · Laboratorio de simulaciones, tanda 1 (investigacion/Laboratorio.md).
 - MOD `herramientas.labpl1` · CMD `uv run python -m herramientas.labpl1` · LAB-PL1: ¿ganan los planes de un gráfico (sesgo, entrada, stop y objetivos en los niveles), y son ciertas sus probabilidades? (protocolo en investigacion/LAB_PL…
@@ -518,3 +519,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-PV1` [gráficos] Prever qué precios tocará el gráfico hoy y mañana con gráficos parecidos, y esperar un mejor precio para entrar · p 0.963, no pasa · decisión descartar · `investigacion/LAB_PV1_resultados.md`
 - HIP `LAB-PL1` [gráficos] Planes de un gráfico diario: sesgo, entrada, stop y objetivos en soportes y resistencias; si ganan tras costos y si sus probabilidades son ciertas · p 0.755, no pasa · decisión descartar · `investigacion/LAB_PL1_resultados.md`
 - HIP `LAB-MM5` [direccion] Acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes · sin resultado · decisión seguir investigando · `investigacion/LAB_MM5.md`
+- HIP `LAB-MM6` [calendario] Estacionalidad de sectores: cada mes, los 2 de 17 sectores que mejor rindieron en ese mismo mes de los 20 años anteriores contra los 2 peores · sin resultado · decisión seguir investigando · `investigacion/LAB_MM6.md`
