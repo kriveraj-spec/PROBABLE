@@ -289,7 +289,9 @@ def contar(r: dict, pregunta: str, ahora: datetime) -> list[str]:
     elif por_persona:
         elegidos, titulo = por_persona, ", ".join(sorted({x["quien"] for x in por_persona}))
     elif nombrados:
-        return [f"No tengo un movimiento publicado reciente de {', '.join(sorted(nombrados))}.", AVISO]
+        cart = r.get("carteras") or {}
+        return [*(f"La última cartera de {n} (cerró el {cart[n]['cierre']}, publicada el {cart[n]['publicado']}) no trae cambios grandes."
+                  if n in cart else f"No tengo un movimiento publicado reciente de {n}." for n in sorted(nombrados)), AVISO]
     else:
         elegidos, titulo = [], ""
         for f in tipos or FUENTES:
@@ -315,7 +317,7 @@ def informe(r: dict) -> str:
     if r.get("fallas"):
         L += ["No se pudo leer esta vez: " + ", ".join(r["fallas"]) + ".", ""]
     notas = {"13F": ("Lo que cambió en su última cartera publicada. Es una foto de fin de trimestre que sale hasta 45 días después; "
-                     "no muestra apuestas a la baja."),
+                     "no muestra apuestas a la baja. Entre paréntesis, cuánto pesa hoy en su cartera."),
              "13D": "Quien pasa del 5 % de una empresa y quiere influir debe avisar en pocos días. Últimos 30 días.",
              "directivo": "Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.",
              "congreso": "Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un rango; aquí va el mínimo. Últimos 30 días."}
@@ -327,6 +329,8 @@ def informe(r: dict) -> str:
                 L += [f"- **{quien}** (publicado el {next(y['publicado'] for y in x if y['quien'] == quien)}): " + "; ".join(
                     f"{y['que']} {y.get('activo') or y['empresa']}" + (f" ({100 * y['peso']:.1f} %)" if y["peso"] else "")
                     for y in x if y["quien"] == quien) + "."]
+            if quietos := sorted((r.get("carteras") or {}).keys() - {y["quien"] for y in x}):
+                L.append(f"- Sin cambios grandes en su última cartera: {', '.join(quietos)}.")
         else:
             L += [f"- {frase(y)}. [documento]({y['enlace']})" for y in x[:40]]
             if len(x) > 40:

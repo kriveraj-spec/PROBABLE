@@ -84,3 +84,20 @@ def test_sin_lector_lo_dice_y_no_roba_otras_preguntas():
     assert "Todavía no puedo ver" in m.responder(m.Saber(), "¿qué hacen los activistas?", AHORA)["respuesta"]
     assert m.intencion("¿quién compra en SPY ahora?") == "footprint"
     assert m.intencion("¿qué harías con NVDA?") != "movimientos"
+
+
+def test_no_confunde_un_cambio_de_codigo_ni_muestra_declaraciones_de_hace_anios():
+    c = [{"empresa": "TEVA PHARMACEUTICAL", "que": "vende todo"}, {"empresa": "TEVA PHARM", "que": "compra nueva"},
+         {"empresa": "AMERICAN AIRLINES", "que": "vende todo"}, {"empresa": "AMERICAN EXPRESS", "que": "compra nueva"}]
+    assert sg.sin_renombres(c) == c[2:]
+    assert sg.vieja({"publicado": "2026-12-22", "operado": "2019-08-23"})
+    assert not sg.vieja({"publicado": "2026-12-22", "operado": "2026-11-27"}) and not sg.vieja({"publicado": "2026-12-22"})
+
+
+def test_dice_que_la_cartera_no_cambio():
+    r = {"recientes": [{"quien": "X", "fuente": "13D"}], "generado": "2026-12-23T08:00:00+00:00",
+         "carteras": {"Warren Buffett": {"cierre": "2026-09-30", "publicado": "2026-11-14", "cambios": 0}}}
+    from datetime import UTC, datetime
+
+    from probable import movimientos as mv
+    assert "no trae cambios grandes" in mv.contar(r, "¿qué compró Buffett?", datetime(2026, 12, 23, 9, tzinfo=UTC))[0]

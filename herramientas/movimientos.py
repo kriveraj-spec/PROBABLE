@@ -35,6 +35,8 @@ INFORME = RAIZ / "coordinacion" / "Movimientos.md"
 MIN_DIRECTIVO = 500_000  # US$ comprados en bolsa en una presentación
 DIAS_ATRAS, A_TIEMPO = 10, 4  # cuánto mira hacia atrás la primera vez; días entre publicarse y verse para que cuente
 PLAZOS, COSTO = (5, 21, 63), 0.003
+TARDISIMO = 90  # días entre operar y publicar: más que eso es una declaración muy atrasada, se guarda pero no se muestra ni cuenta
+GENERICAS = {"AMERICAN", "FIRST", "UNITED", "GENERAL", "NATIONAL", "NEW", "THE", "INTERNATIONAL", "GLOBAL", "ISHARES", "SPDR", "VANGUARD"}
 COMPRAS = ("compra", "compra nueva", "entra con más de 5 %")
 
 
@@ -54,14 +56,32 @@ def _escribir(ruta: Path, texto: str) -> None:
     ruta.write_text(texto, encoding="utf-8")
 
 
+def vieja(x: dict) -> bool:
+    try:
+        return (date.fromisoformat(x["publicado"]) - date.fromisoformat(x["operado"])).days > TARDISIMO
+    except (KeyError, TypeError, ValueError):
+        return False  # los 13F dicen «antes del …» y los 13D no traen fecha de operación
+
+
 def _de(archivo: str) -> str:
     return fp.EDGAR + archivo
 
 
 # ---------------- fuentes ----------------
 
-def carteras(filas: list[tuple], conocidas: set[str], cod: Callable[[], fp.Codigos]) -> list[dict]:
-    """13F nuevos de la lista, comparados con la foto del trimestre anterior."""
+def sin_renombres(cambios: list[dict]) -> list[dict]:
+    """Quita el par «vende todo» + «compra nueva» de la misma empresa: solo le cambió el código, no hubo operación."""
+    def raiz(c: dict) -> str:
+        x = c["empresa"].upper().split()
+        return x[0] if x and x[0] not in GENERICAS else c["empresa"].upper()
+    lados = {que: {raiz(c) for c in cambios if c["que"] == que} for que in ("vende todo", "compra nueva")}
+    ambos = lados["vende todo"] & lados["compra nueva"]
+    return [c for c in cambios if c["que"] not in lados or raiz(c) not in ambos]
+
+
+def carteras(filas: list[tuple], conocidas: set[str], cod: Callable[[], fp.Codigos], estado: dict | None = None) -> list[dict]:
+    """13F nuevos de la lista, comparados con la foto del trimestre anterior. En `estado` queda la última cartera de cada uno,
+    también si no trajo cambios grandes."""
     por_quien: dict[str, dict[str, tuple]] = {}
     for forma, nombre, _cik, dia, archivo in filas:
         if forma == "13F-HR" and (q := mv.persona(nombre, mv.FONDOS)):
@@ -77,7 +97,10 @@ def carteras(filas: list[tuple], conocidas: set[str], cod: Callable[[], fp.Codig
             print(f"13F de {quien}: sin dos trimestres seguidos, no se compara", flush=True)
             continue
         dia, archivo, ahora = fotos[periodos[0]]
-        for c in mv.cambios_13f(fotos[periodos[1]][2], ahora):
+        cambios = sin_renombres(mv.cambios_13f(fotos[periodos[1]][2], ahora))
+        if estado is not None:
+            estado[quien] = {"publicado": str(dia), "cierre": str(periodos[0]), "cambios": len(cambios)}
+        for c in cambios:
             s = cod().simbolo(c["cusip"])
             out.append({"id": f"{archivo}#{c['cusip']}", "fuente": "13F", "quien": quien, "que": c["que"],
                         "activo": fp.en_alpaca(s) if s else None, "empresa": c["empresa"].title(), "peso": round(c["peso"], 4),
@@ -108,7 +131,8 @@ def directivos(filas: list[tuple]) -> list[dict]:
             lambda y: mv.compra_directivo(fp.texto(_de(y[1]))), unicos.values()), strict=True):
         if x and x["monto"] >= MIN_DIRECTIVO:
             out.append({"id": acceso, "fuente": "directivo", "quien": x["quien"], "puesto": x["puesto"], "que": "compra",
-                        "activo": x["simbolo"], "empresa": x["empresa"].title(), "monto": round(x["monto"]),
+                        "activo": None if (x["simbolo"] or "NONE").upper() in ("NONE", "N/A", "NA") else x["simbolo"],
+                        "empresa": x["empresa"].title(), "monto": round(x["monto"]),
                         "operado": x["operado"], "publicado": str(dia), "enlace": _de(a)})
     return out
 
@@ -177,7 +201,7 @@ def seguir(ahora: datetime) -> list[dict]:
     def trece_f() -> list[dict]:
         t = hoy.year * 4 + (hoy.month - 1) // 3
         filas = [f for k in range(t - 2, t + 1) for f in fp.indice_trimestral(k // 4, k % 4 + 1)]
-        return carteras([*filas, *diarias], conocidas, cod)
+        return carteras([*filas, *diarias], conocidas, cod, est.setdefault("carteras", {}))
 
     if not est.get("documentos") or any(f[0] == "13F-HR" and mv.persona(f[1], mv.FONDOS) for f in diarias):
         intentar("grandes fondos (13F)", trece_f)
@@ -189,7 +213,7 @@ def seguir(ahora: datetime) -> list[dict]:
         if x["id"] not in ya:
             ya.add(x["id"])
             tarde = (hoy - date.fromisoformat(x["publicado"])).days
-            agregados.append(x | {"visto": ahora.isoformat(timespec="seconds"), "a_tiempo": tarde <= A_TIEMPO})
+            agregados.append(x | {"visto": ahora.isoformat(timespec="seconds"), "a_tiempo": tarde <= A_TIEMPO and not vieja(x)})
     _escribir(DIARIO, "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in [*diario, *agregados]))
     _escribir(ESTADO, json.dumps(est | {"documentos": sorted(conocidas), "fallas": fallas, "corrida": ahora.isoformat()},
                                  ensure_ascii=False, indent=1))
@@ -254,7 +278,9 @@ def marcador(diario: list[dict]) -> dict:
     out = {}
     for f in ("13F", "13D", "directivo", "congreso"):
         for p in PLAZOS:
-            n = [x["notas"][str(p)] for x in diario if x["fuente"] == f and str(p) in x.get("notas", {})]
+            # la misma compra declarada por varios (socios, un fondo y su consejero) cuenta una vez
+            n = list({(x["activo"], x["visto"][:10]): x["notas"][str(p)] for x in diario
+                      if x["fuente"] == f and str(p) in x.get("notas", {})}.values())
             if n:
                 out.setdefault(f, {})[str(p)] = {"compras": len(n), "media_%": round(float(np.mean(n)), 2),
                                                  "ganan_%": round(100 * float(np.mean(np.array(n) > 0)))}
@@ -264,16 +290,16 @@ def marcador(diario: list[dict]) -> dict:
 def publicar(diario: list[dict], ahora: datetime) -> None:
     est = _json(ESTADO)
     corte = str(ahora.date() - timedelta(days=30))
-    recientes = [x for x in diario if x["publicado"] >= corte and x["fuente"] != "13F"]
+    recientes = [x for x in diario if x["publicado"] >= corte and x["fuente"] != "13F" and not vieja(x)]
     ultimo13f = {}
     for x in diario:
         if x["fuente"] == "13F":
             ultimo13f[x["quien"]] = max(ultimo13f.get(x["quien"], ""), x["publicado"])
     recientes += [x for x in diario if x["fuente"] == "13F" and x["publicado"] == ultimo13f[x["quien"]]]
     r = {"generado": ahora.isoformat(timespec="seconds"), "vota": False, "fallas": est.get("fallas", []),
-         "sec_hasta": est.get("sec_hasta"), "marcador": marcador(diario),
+         "sec_hasta": est.get("sec_hasta"), "carteras": est.get("carteras", {}), "marcador": marcador(diario),
          "recientes": sorted(recientes, key=lambda x: (x["publicado"], x.get("monto") or 0), reverse=True)}
-    _escribir(RESUMEN, json.dumps(r, ensure_ascii=False, indent=1))
+    _escribir(RESUMEN, json.dumps(r, ensure_ascii=False))
     _escribir(INFORME, mv.informe(r))
 
 
