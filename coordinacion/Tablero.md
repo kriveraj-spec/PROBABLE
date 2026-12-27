@@ -9,6 +9,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
 - **Lección:** L-MM7.
 
+## 27 de diciembre de 2026 · Claude · PROBABLE ya ve videos de YouTube: canales y claves probadas
+
+- **Pedido de Rivera:** «hagamos lo de yt tmb». Termina la pausa del 26 de diciembre.
+- **Que no pare** (Rivera, 27-dic): lee cuatro veces al día en vez de una, sin pasar del cupo gratis.
+- **Hecho:** el lector sigue 10 canales que enseñan reglas con prueba, dos en español, además de sus búsquedas. Una prueba de conexión dice en palabras si cada clave sirve y qué arreglar ([guía](Aprender_de_redes.md)).
+- **Conexión real:** Rivera guardó las dos claves y funcionan. YouTube encontró los 10 canales y Gemini vio un video de 2 minutos y sacó 2 ideas.
+- **Falta:** revisar las ideas de la primera tanda y probar las que tengan regla completa y no se hayan probado.
+- No toca órdenes ni lo que corre en vivo.
+
 ## 27 de diciembre de 2026 · Claude · Seguir a los grandes: PROBABLE ya los mira, pero copiarlos no gana (LAB-T4)
 
 - **Pedido de Rivera:** ver los movimientos de los mejores traders y de gente influyente, si conviene seguirlos, y que PROBABLE haga lo que hacen esas aplicaciones.
