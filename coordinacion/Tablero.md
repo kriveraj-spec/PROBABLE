@@ -2,6 +2,26 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Todo integrado y práctica a ciegas: ninguna pasa (LAB-TI1, GB1, CC1 y CC2)
+
+- **Pedido de Rivera:** subir el acierto usando todo, no solo gráficos, y practicar muchísimas operaciones sin saber el resultado.
+- **Todo integrado** ([protocolo](../investigacion/LAB_TI1.md), [resultados](../investigacion/LAB_TI1_resultados.md)): gráfico, noticias desde 1980, miedo, crédito, empleo, posiciones y fechas en un modelo que solo actúa con convicción. Acierta 61,5 % en 2005–2024, pero casi siempre compra, y comprar cualquier semana acierta 58,0 %. No pasa.
+- **Práctica a ciegas** ([protocolo](../investigacion/LAB_GB1.md), [resultados](../investigacion/LAB_GB1_resultados.md)): 40.112 vidas y 27,6 millones de operaciones. En 2022–2024 gana algo, pero menos que comprar un día cualquiera. No pasa.
+- **Error encontrado y corregido:** una vida podía repetir los mismos días, y PROBABLE los memorizaba. También pasaba en LAB-64, 64b y 65; sus veredictos no cambian. La práctica corregida ([LAB-GB1b](../investigacion/LAB_GB1b_resultados.md), 40.000 vidas) aprendió que lo mejor es no operar: toda forma que opera rinde menos que comprar un día cualquiera. No pasa.
+- **Cuándo comprar** (pedido de Rivera; [LAB-CC1](../investigacion/LAB_CC1_resultados.md) y [LAB-CC2](../investigacion/LAB_CC2_resultados.md)): diez momentos desde 1927 contra comprar un día cualquiera. Ninguno pasa. Comprar tras caídas no ayuda y esperar sale peor que comprar ya. «Nuevo máximo» casi pasa en 1991–2024 (+2,3 % a seis meses), pero en 15 países de 1960–1990 baja a +1,0 % (p 0,16). Queda cerrado.
+- **Decide Rivera:** guardar el PR 283 en main.
+- Lecciones: L-GB1, L-TI1, L-CC1 y L-CC2. No toca órdenes ni lo que corre en vivo.
+
+## 27 de diciembre de 2026 · Claude · PROBABLE se entera de lo que pasa afuera (LAB-NV1 y LAB-NV2)
+
+- **Pedido de Rivera:** «sigue investigando todo innovando y mejorando el pensamiento de probable, su conciencia en internet que funcione».
+- **Qué se encontró:** los titulares solo se recogían de lunes a viernes con la bolsa abierta (los últimos, del 25), casi todos de NVDA, AAPL y MSFT; el reloj de GitHub se salta corridas y nadie avisaba.
+- **Qué hay ahora:** un lector propio (`novedades.yml`, rama `novedades`) con once fuentes gratis, que también se despierta con la cuenta paper, el footprint, el experimentador y el investigador. Si una fuente cae, las demás siguen y PROBABLE dice de qué no está enterada.
+- **Qué piensa con eso:** qué salió desde la última vez, a quién toca, si toca algo que tiene abierto y qué tan probable es un día fuerte. Lo anota antes de que abra la bolsa y lo revisa después.
+- **Qué mueve de verdad:** de las empresas, solo los resultados del trimestre (72 % de días fuertes contra 26 % normal, [LAB-NV1](../investigacion/LAB_NV1_resultados.md)); los demás documentos juntos no ayudan. El bono del Tesoro en días de empleo (53 % contra 29 %), Fed e inflación, y la bolsa en días de empleo, comprobado en 1994–2015 ([LAB-NV2](../investigacion/LAB_NV2_resultados.md)). Nada de esto dice hacia dónde: no vota ni abre operaciones.
+- **Probado:** lectura completa con internet y precios reales desde GitHub: 95 novedades en cuatro días, ninguna fuente caída, y la segunda lectura no repitió nada.
+- **Falta:** el flujo nuevo solo puede correr cuando esté en main. Después, ver cuántas veces al día lee de verdad y la primera nota de sus expectativas. **Decide Rivera:** fusionar el PR.
+
 ## 27 de diciembre de 2026 · Claude · La app con botón «Analizar» y los indicadores a la vista
 
 - **Pedido de Rivera:** «tmpc tan futuriste, q se vea como q los indicadores todo automatizado» y «q halla como un botoncito de analisis y pum le mete todo mi probable».
@@ -17,16 +37,6 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **De dónde sale:** `probable/interfaz.py` solo junta lo que ya deciden `trader`, `lectura`, `plan` y `rangos`. No calcula señales nuevas.
 - **Límites:** solo lee. No tiene botones de órdenes, las claves no salen del servidor y solo atiende a la laptop. Dice «esperar» y cuánto falta para empatar, no solo «alcista». `exportar` deja una foto fija; lleva precios con licencia y no va a Git.
 - **Sigue:** Rivera dice qué cambiar del aspecto. No toca paper.yml, órdenes ni lo que corre en vivo.
-
-## 27 de diciembre de 2026 · Claude · PROBABLE se entera de lo que pasa afuera (LAB-NV1 y LAB-NV2)
-
-- **Pedido de Rivera:** «sigue investigando todo innovando y mejorando el pensamiento de probable, su conciencia en internet que funcione».
-- **Qué se encontró:** los titulares solo se recogían de lunes a viernes con la bolsa abierta (los últimos, del 25), casi todos de NVDA, AAPL y MSFT; el reloj de GitHub se salta corridas y nadie avisaba.
-- **Qué hay ahora:** un lector propio (`novedades.yml`, rama `novedades`) con once fuentes gratis, que también se despierta con la cuenta paper, el footprint, el experimentador y el investigador. Si una fuente cae, las demás siguen y PROBABLE dice de qué no está enterada.
-- **Qué piensa con eso:** qué salió desde la última vez, a quién toca, si toca algo que tiene abierto y qué tan probable es un día fuerte. Lo anota antes de que abra la bolsa y lo revisa después.
-- **Qué mueve de verdad:** de las empresas, solo los resultados del trimestre (72 % de días fuertes contra 26 % normal, [LAB-NV1](../investigacion/LAB_NV1_resultados.md)); los demás documentos juntos no ayudan. El bono del Tesoro en días de empleo (53 % contra 29 %), Fed e inflación, y la bolsa en días de empleo, comprobado en 1994–2015 ([LAB-NV2](../investigacion/LAB_NV2_resultados.md)). Nada de esto dice hacia dónde: no vota ni abre operaciones.
-- **Probado:** lectura completa con internet y precios reales desde GitHub: 95 novedades en cuatro días, ninguna fuente caída, y la segunda lectura no repitió nada.
-- **Falta:** el flujo nuevo solo puede correr cuando esté en main. Después, ver cuántas veces al día lee de verdad y la primera nota de sus expectativas. **Decide Rivera:** fusionar el PR.
 
 ## 26 de diciembre de 2026 · Claude · El calendario de energía de otro blog (LAB-R8)
 

@@ -74,4 +74,5 @@ jobs:
           git push -q origin "$RAMA"
       - name: ¿Falló alguna fuente importante?
         if: steps.antes.outputs.leer == 'true'
-        run: if [ -f salidas/novedades_fallo ]; then echo "::error::Fallaron: $(cat salidas/novedades_fallo). Lo demás quedó guardado."; exit 1; fi
+        run: |
+          if [ -f salidas/novedades_fallo ]; then echo "::error::Fallaron: $(cat salidas/novedades_fallo). Lo demás quedó guardado."; exit 1; fi
