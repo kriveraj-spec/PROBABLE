@@ -1,346 +1,346 @@
 {
- "preregistrado": "2026-12-27T20:10:13+00:00",
+ "preregistrado": "2026-12-27T20:41:06+00:00",
  "semilla": 20261227,
  "tanda": [
   {
-   "id": "X-1a6fe40ee3",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "empleo",
-    "activo": "XLV",
-    "desfase": -1,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "tend_arriba"
-   },
-   "descripcion": "Comprar XLV contra TLT 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.997,
-   "porque": "sigo la pista de X-9594588bbe (p 0.003 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
-  },
-  {
-   "id": "X-83041f9bd3",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "empleo",
-    "activo": "XLV",
-    "desfase": 1,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "tend_arriba"
-   },
-   "descripcion": "Comprar XLV contra TLT 1 sesión(es) después del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.997,
-   "porque": "sigo la pista de X-9594588bbe (p 0.003 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
-  },
-  {
-   "id": "X-d4aa39e490",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "empleo",
-    "activo": "XLV",
-    "desfase": 0,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar XLV contra TLT el mismo día del evento (informe de empleo (8:30 NY)), y mantener 1 sesión(es)",
-   "curiosidad": 0.997,
-   "porque": "sigo la pista de X-9594588bbe (p 0.003 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
-  },
-  {
-   "id": "X-737d742c5a",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "empleo",
-    "activo": "XLV",
-    "desfase": 0,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "tend_abajo"
-   },
-   "descripcion": "Comprar XLV contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.997,
-   "porque": "sigo la pista de X-9594588bbe (p 0.003 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
-  },
-  {
-   "id": "X-e617554a8b",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "empleo",
-    "activo": "XLV",
-    "desfase": 0,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Comprar XLV contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
-   "curiosidad": 0.997,
-   "porque": "sigo la pista de X-9594588bbe (p 0.003 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
-  },
-  {
-   "id": "X-3099c2f3f4",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "empleo",
-    "activo": "XLV",
-    "desfase": 0,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "vol_baja"
-   },
-   "descripcion": "Comprar XLV contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
-   "curiosidad": 0.997,
-   "porque": "sigo la pista de X-9594588bbe (p 0.003 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
-  },
-  {
-   "id": "X-0ccc5552f3",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
+   "id": "X-10fdaf2ff5",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
    "version": 1,
    "semilla": 20261227,
    "espec": {
     "evento": "inicio_mes",
     "activo": "TLT",
-    "desfase": -5,
+    "desfase": -2,
     "dias": 1,
     "modo": "vs_SPY",
     "filtro": "tend_abajo"
    },
-   "descripcion": "Comprar TLT contra SPY 5 sesión(es) antes del evento (primer día hábil del mes), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "descripcion": "Comprar TLT contra SPY 2 sesión(es) antes del evento (primer día hábil del mes), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
    "curiosidad": 0.991,
    "porque": "sigo la pista de X-8193676e51 (p 0.009 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
   },
   {
-   "id": "X-94aa6629ab",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
+   "id": "X-dff5938bf1",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
    "version": 1,
    "semilla": 20261227,
    "espec": {
-    "evento": "subasta_larga",
-    "activo": "TSLA",
+    "evento": "inicio_mes",
+    "activo": "TLT",
     "desfase": -3,
-    "dias": 5,
-    "modo": "vs_TLT",
-    "filtro": "tend_arriba"
-   },
-   "descripcion": "Comprar TSLA contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-   "curiosidad": 0.36,
-   "porque": "curiosidad 0.36; vecino de LAB-50; mi memoria dice que X-eacebb5394 se parece y falló: lo pruebo igual con el protocolo nuevo"
-  },
-  {
-   "id": "X-8535c46f22",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "silencio",
-    "activo": "KRE",
-    "desfase": 1,
-    "dias": 5,
-    "modo": "vs_TLT",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Comprar KRE contra TLT 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
-   "curiosidad": 0.346,
-   "porque": "curiosidad 0.35; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
-  },
-  {
-   "id": "X-43c654058e",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "cupones",
-    "activo": "BAC",
-    "desfase": 0,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "tend_arriba"
-   },
-   "descripcion": "Comprar BAC contra TLT el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.333,
-   "porque": "curiosidad 0.33"
-  },
-  {
-   "id": "X-dba777ad9e",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "fin_trimestre",
-    "activo": "QQQ",
-    "desfase": 1,
     "dias": 2,
-    "modo": "largo",
+    "modo": "vs_SPY",
     "filtro": "tend_abajo"
    },
-   "descripcion": "Comprar QQQ 1 sesión(es) después del evento (último día hábil del trimestre), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.332,
-   "porque": "curiosidad 0.33; mi memoria dice que X-e9e39d4dc9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+   "descripcion": "Comprar TLT contra SPY 3 sesión(es) antes del evento (primer día hábil del mes), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.991,
+   "porque": "sigo la pista de X-8193676e51 (p 0.009 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
   },
   {
-   "id": "X-eff1fd8703",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
+   "id": "X-999f7da8ab",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
    "version": 1,
    "semilla": 20261227,
    "espec": {
-    "evento": "cupones",
-    "activo": "MS",
-    "desfase": -1,
-    "dias": 2,
-    "modo": "largo",
-    "filtro": "tend_arriba"
-   },
-   "descripcion": "Comprar MS 1 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.331,
-   "porque": "curiosidad 0.33"
-  },
-  {
-   "id": "X-309d000a26",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "silencio",
-    "activo": "SMH",
-    "desfase": 1,
-    "dias": 1,
-    "modo": "largo",
-    "filtro": "tend_arriba"
-   },
-   "descripcion": "Comprar SMH 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.329,
-   "porque": "curiosidad 0.33; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
-  },
-  {
-   "id": "X-449b0ade1b",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "silencio",
-    "activo": "SBUX",
-    "desfase": -5,
+    "evento": "inicio_mes",
+    "activo": "TLT",
+    "desfase": -3,
     "dias": 5,
-    "modo": "revierte5",
+    "modo": "vs_SPY",
+    "filtro": "tend_abajo"
+   },
+   "descripcion": "Comprar TLT contra SPY 3 sesión(es) antes del evento (primer día hábil del mes), solo si el activo está bajo su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.991,
+   "porque": "sigo la pista de X-8193676e51 (p 0.009 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
+  },
+  {
+   "id": "X-836a27e45a",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "TLT",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_SPY",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Comprar TLT contra SPY 3 sesión(es) antes del evento (primer día hábil del mes), y mantener 1 sesión(es)",
+   "curiosidad": 0.991,
+   "porque": "sigo la pista de X-8193676e51 (p 0.009 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
+  },
+  {
+   "id": "X-be949eeac3",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "TLT",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_SPY",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Comprar TLT contra SPY 3 sesión(es) antes del evento (primer día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.991,
+   "porque": "sigo la pista de X-8193676e51 (p 0.009 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
+  },
+  {
+   "id": "X-a90f93ec01",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "TLT",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_SPY",
+    "filtro": "vol_alta"
+   },
+   "descripcion": "Comprar TLT contra SPY 3 sesión(es) antes del evento (primer día hábil del mes), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.991,
+   "porque": "sigo la pista de X-8193676e51 (p 0.009 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
+  },
+  {
+   "id": "X-f109073faa",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "TLT",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_SPY",
     "filtro": "vol_baja"
    },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de SBUX 5 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 5 sesión(es)",
-   "curiosidad": 0.324,
-   "porque": "curiosidad 0.32; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+   "descripcion": "Comprar TLT contra SPY 3 sesión(es) antes del evento (primer día hábil del mes), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.991,
+   "porque": "sigo la pista de X-8193676e51 (p 0.009 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
   },
   {
-   "id": "X-a1547b51d3",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "quincena",
-    "activo": "XLE",
-    "desfase": -5,
-    "dias": 3,
-    "modo": "vs_TLT",
-    "filtro": "tend_abajo"
-   },
-   "descripcion": "Comprar XLE contra TLT 5 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si el activo está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.323,
-   "porque": "curiosidad 0.32"
-  },
-  {
-   "id": "X-b0b0ecaef0",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
-   "version": 1,
-   "semilla": 20261227,
-   "espec": {
-    "evento": "silencio",
-    "activo": "BAC",
-    "desfase": -5,
-    "dias": 5,
-    "modo": "vs_TLT",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Comprar BAC contra TLT 5 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
-   "curiosidad": 0.322,
-   "porque": "curiosidad 0.32; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
-  },
-  {
-   "id": "X-6ad8987fe2",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
+   "id": "X-6bfc78dc3c",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
    "version": 1,
    "semilla": 20261227,
    "espec": {
     "evento": "cupones",
-    "activo": "F",
+    "activo": "C",
     "desfase": -3,
     "dias": 3,
-    "modo": "sigue5",
+    "modo": "vs_TLT",
     "filtro": "tend_arriba"
    },
-   "descripcion": "Seguir el movimiento de 5 sesiones de F 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.321,
-   "porque": "curiosidad 0.32"
+   "descripcion": "Comprar C contra TLT 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.356,
+   "porque": "curiosidad 0.36"
   },
   {
-   "id": "X-b67bfa0a9a",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
+   "id": "X-33bb8a6557",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "cupones",
+    "activo": "BAC",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "vs_TLT",
+    "filtro": "vol_baja"
+   },
+   "descripcion": "Comprar BAC contra TLT 1 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 3 sesión(es)",
+   "curiosidad": 0.348,
+   "porque": "curiosidad 0.35"
+  },
+  {
+   "id": "X-149d80246a",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
    "version": 1,
    "semilla": 20261227,
    "espec": {
     "evento": "opex_trimestral",
-    "activo": "TSLA",
-    "desfase": -2,
+    "activo": "XLE",
+    "desfase": 0,
     "dias": 2,
     "modo": "sigue5",
-    "filtro": "vol_baja"
+    "filtro": "tend_arriba"
    },
-   "descripcion": "Seguir el movimiento de 5 sesiones de TSLA 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es)",
-   "curiosidad": 0.319,
-   "porque": "curiosidad 0.32"
+   "descripcion": "Seguir el movimiento de 5 sesiones de XLE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.338,
+   "porque": "curiosidad 0.34; mi memoria dice que M-927330c6ba se parece y falló: lo pruebo igual con el protocolo nuevo"
   },
   {
-   "id": "X-0596c3739a",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
+   "id": "X-0512d47100",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "dividendo_spy",
+    "activo": "IWM",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "sigue5",
+    "filtro": "tend_abajo"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de IWM 2 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.335,
+   "porque": "curiosidad 0.33"
+  },
+  {
+   "id": "X-45c07b5125",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "SMH",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "vol_baja"
+   },
+   "descripcion": "Vender SMH 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.334,
+   "porque": "curiosidad 0.33; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-27a3d4c69d",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
    "version": 1,
    "semilla": 20261227,
    "espec": {
     "evento": "fin_mes",
-    "activo": "F",
-    "desfase": 1,
-    "dias": 3,
-    "modo": "sigue5",
-    "filtro": "vol_baja"
+    "activo": "XLY",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "tend_arriba"
    },
-   "descripcion": "Seguir el movimiento de 5 sesiones de F 1 sesión(es) después del evento (último día hábil del mes), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 3 sesión(es)",
-   "curiosidad": 0.316,
-   "porque": "curiosidad 0.32; vecino de LAB-74; mi memoria dice que X-e9e39d4dc9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+   "descripcion": "Comprar XLY 1 sesión(es) antes del evento (último día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.33,
+   "porque": "curiosidad 0.33; vecino de LAB-74; mi memoria dice que X-8dcd13d1f4 se parece y falló: lo pruebo igual con el protocolo nuevo"
   },
   {
-   "id": "X-1c0252f158",
-   "preregistrado": "2026-12-27T20:10:13+00:00",
+   "id": "X-730a9d87ea",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "GLD",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "vol_baja"
+   },
+   "descripcion": "Comprar GLD contra TLT el mismo día del evento (sesión antes de un feriado bursátil), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es)",
+   "curiosidad": 0.322,
+   "porque": "curiosidad 0.32; mi memoria dice que X-e9e39d4dc9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-f754edc634",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "HYG",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "sigue5",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de HYG 3 sesión(es) antes del evento (primer día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.319,
+   "porque": "curiosidad 0.32; mi memoria dice que X-8dcd13d1f4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-0b9cbdb4ff",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "silencio",
+    "activo": "F",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "vol_baja"
+   },
+   "descripcion": "Comprar F contra TLT 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 5 sesión(es)",
+   "curiosidad": 0.317,
+   "porque": "curiosidad 0.32; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-7c0878b64b",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
    "version": 1,
    "semilla": 20261227,
    "espec": {
     "evento": "cupones",
-    "activo": "LQD",
-    "desfase": -2,
-    "dias": 3,
+    "activo": "MCD",
+    "desfase": -3,
+    "dias": 5,
     "modo": "vs_TLT",
     "filtro": "tend_arriba"
    },
-   "descripcion": "Comprar LQD contra TLT 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "descripcion": "Comprar MCD contra TLT 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
    "curiosidad": 0.315,
    "porque": "curiosidad 0.32"
+  },
+  {
+   "id": "X-efc70f4117",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "opex",
+    "activo": "PEP",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "tend_abajo"
+   },
+   "descripcion": "Comprar PEP contra TLT 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.315,
+   "porque": "curiosidad 0.31; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-cbf500be6c",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "silencio",
+    "activo": "EWZ",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "revierte5",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de EWZ el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.315,
+   "porque": "curiosidad 0.31; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-35a36e62ab",
+   "preregistrado": "2026-12-27T20:41:06+00:00",
+   "version": 1,
+   "semilla": 20261227,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "QQQ",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Comprar QQQ 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.315,
+   "porque": "curiosidad 0.31; mi memoria dice que X-d14d7e97df se parece y falló: lo pruebo igual con el protocolo nuevo"
   }
  ]
 }
