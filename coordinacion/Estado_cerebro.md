@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 49 hipótesis (9777 variantes en diseño) y 43 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 50 hipótesis (9778 variantes en diseño) y 44 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -822,5 +822,5 @@ Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-CC2: Comprar cuando el índice hace su primer máximo anual tras tres meses sin ninguno y mantener seis meses, en otros países antes de 1991
 
 Usa primer máximo anual tras tres meses sin ninguno en índices mensuales de otros países, 1960–1990, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CC2.md`.
+En diseño no la superó: p = 0.156 (umbral 0.05), exceso medio +1.020 %, 1 variante(s). 15 países, 1960–1990, 259 compras a seis meses; gana en 10 de 15, pero no se distingue del azar. En mundos sin ventaja la prueba aprobaba 7,5 % en vez de 5 %: era algo blanda y aun así no pasa..
+Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CC2_resultados.md`.

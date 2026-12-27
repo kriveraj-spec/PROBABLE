@@ -2418,8 +2418,17 @@
     "familia": "tendencia",
     "informacion": "primer máximo anual tras tres meses sin ninguno en índices mensuales de otros países, 1960–1990",
     "frecuencia": "mensual",
-    "etiqueta": "",
-    "documento": "investigacion/LAB_CC2.md",
-    "fases": {}
+    "etiqueta": "LAB-CC2",
+    "documento": "investigacion/LAB_CC2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.1564,
+        "exceso": 0.0102,
+        "variantes": 1,
+        "potencia": 0.7,
+        "nota": "15 países, 1960–1990, 259 compras a seis meses; gana en 10 de 15, pero no se distingue del azar. En mundos sin ventaja la prueba aprobaba 7,5 % en vez de 5 %: era algo blanda y aun así no pasa.",
+        "umbral": 0.05
+      }
+    }
   }
 ]
