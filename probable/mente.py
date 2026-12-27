@@ -148,6 +148,10 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     for x in _leer_jsonl(estado / "salidas" / "pronosticos.jsonl"):
         if x.get("activo") and x.get("h") and x.get("cierre"):
             s.rangos.setdefault(x["activo"], {})[x["h"]] = x
+    con_vix = set(s.rangos)  # los fondos con pronóstico propio siguen con el suyo
+    for x in _leer_jsonl(estado / "salidas" / "rangos.jsonl"):
+        if x["activo"] not in con_vix:
+            s.rangos.setdefault(x["activo"], {})[x["h"]] = x
     from probable import experimentador as ex
     est = _leer_json(estado / "salidas" / "experimentador_estado.json", {})
     s.experimentos = ex.vigente(s.experimentos, est if est.get("corregidas") else lab)

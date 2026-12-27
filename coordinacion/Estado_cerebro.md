@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 43 hipótesis (9768 variantes en diseño) y 38 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 44 hipótesis (9769 variantes en diseño) y 38 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -770,6 +770,12 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2, con frecuencia diaria y mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R7.md`.
+
+### LAB-RG1: Rango de 1, 2 y 5 sesiones para 79 activos con su volatilidad reciente y sus errores pasados
+
+Usa rango de 1, 2 y 5 sesiones de 79 activos con volatilidad reciente y cuantiles de sus errores, con frecuencia diaria.
+En diseño la superó: p = 0.0016 (umbral 0.05), exceso medio +2.300 %, 1 variante(s). Prueba única en 2022–2024. Pasa a 1 sesión (90,1 % dentro, puntaje +3,1 %, p 0,00005) y a 2 (89,6 %, +2,3 %, p 0,0016). A 5 no (89,4 %, +1,6 %, p 0,055). Es rango, no dirección: no da ventaja para operar. Se anota la p de 2 sesiones..
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_RG1_resultados.md`.
 
 ### LAB-MM5: Acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes
 

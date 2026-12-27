@@ -1796,6 +1796,21 @@
    "referencia": "L-R7"
   },
   {
+   "id": "LAB-RG1",
+   "que": "rango de 1, 2 y 5 sesiones para 79 activos con su volatilidad reciente y los errores pasados de todos",
+   "resultado": "mixto",
+   "causas": [
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "Pasa a 1 y 2 sesiones en los 79 activos: en 2022–2024 quedó dentro el 90,1 % y el 89,6 % de lo prometido (90 %), y mejora a los límites fijos 3,1 % y 2,3 %. A 5 sesiones queda dentro el 89,4 % pero la mejora no alcanza (p 0,055) y no se usa. Dice cuánto se puede perder, no hacia dónde va.",
+   "rasgos": [
+    "cuánto puede moverse",
+    "rango de cada activo",
+    "volatilidad reciente"
+   ],
+   "referencia": "L-RG1"
+  },
+  {
    "id": "LAB-MM5",
    "que": "acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes",
    "resultado": "no_pasa",
