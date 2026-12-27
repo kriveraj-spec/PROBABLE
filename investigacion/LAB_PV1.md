@@ -55,4 +55,4 @@ Objeción: «2022–2024 ya se miró muchas veces». Respuesta: nunca con esta p
 
 ## Corrección del 27 de diciembre, después de la primera corrida
 
-Codex señaló dos fugas pequeñas: el aprendizaje «hasta mañana» usaba como respuesta la primera sesión del tramo siguiente, y el perfil horario usado para elegir en 2021 incluía 2021. Se quitan las dos y se repite la corrida entera, sin cambiar nada más. Las dos favorecían al método, que ya no se adoptaba.
+Codex señaló dos fugas pequeñas: el aprendizaje «hasta mañana» usaba como respuesta la primera sesión del tramo siguiente, y el perfil horario usado para elegir en 2021 incluía 2021. Se quitan las dos y se repite la corrida entera, sin cambiar nada más. Si acaso favorecían al método, que ya no se adoptaba. La repetición dio las mismas cuatro conclusiones: H1 y H4 iguales, H2 de −0,03 a −0,04 % y H3 de −0,17 a −0,15 %.
