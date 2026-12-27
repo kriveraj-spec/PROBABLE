@@ -19,6 +19,7 @@ from pathlib import Path
 
 from probable import experimentador as ex
 from probable import mente
+from probable.dias import EMPRESAS
 
 PEDIDOS = Path("coordinacion") / "contexto" / "pedidos_mente.jsonl"
 POR_NOCHE = 20  # pedidos por tanda: cada prueba gasta un poco de la exigencia de las siguientes
@@ -224,6 +225,8 @@ def riesgo(s: mente.Saber, pregunta: str, activo: str | None) -> list[str]:
         pierde, gana = -monto * min(x["p05"], 0), monto * max(x["p95"], 0)
         out.append(f"- En {h} {'día' if h == 1 else 'días'} de mercado: 9 de cada 10 veces quedas entre perder {pierde:,.2f} y "
                    f"ganar {gana:,.2f}. Una de cada 20 pierdes más que eso.")
+    if activo in EMPRESAS:
+        out.append("Ojo: si en esos días publica sus resultados del trimestre, suele moverse más de lo que dice esta cuenta.")
     out += ["No hay un tope: una mala noticia puede llevarte más abajo. Tampoco sé si va a subir o bajar.",
             "Es solo la cuenta del riesgo, no una invitación a poner dinero: yo solo practico con dinero ficticio."]
     return out
@@ -236,12 +239,13 @@ def comparar(s: mente.Saber, a: str, b: str) -> list[str]:
     comunes = sorted(set(s.rangos.get(a, {})) & set(s.rangos.get(b, {})))
     if comunes:
         h = comunes[-1]
+        plazo = f"{h} {'día' if h == 1 else 'días'}"
         ancho = {x: 100 * (s.rangos[x][h]["p95"] - s.rangos[x][h]["p05"]) / 2 for x in (a, b)}
         mas, menos = sorted((a, b), key=lambda x: -ancho[x])
         if ancho[mas] < 1.1 * ancho[menos]:
-            out.append(f"En riesgo van parejos: en {h} días los dos pueden moverse cerca de {ancho[mas]:.1f} % para cualquier lado.")
+            out.append(f"En riesgo van parejos: en {plazo} los dos pueden moverse cerca de {ancho[mas]:.1f} % para cualquier lado.")
         else:
-            out.append(f"El más bravo es {mas}: en {h} días puede moverse cerca de {ancho[mas]:.1f} % para cualquier lado, y {menos}, "
+            out.append(f"El más bravo es {mas}: en {plazo} puede moverse cerca de {ancho[mas]:.1f} % para cualquier lado, y {menos}, "
                        f"{ancho[menos]:.1f} %. Si te importa dormir tranquilo, el tranquilo es {menos}.")
     else:
         sin = [x for x in (a, b) if not s.rangos.get(x)]
