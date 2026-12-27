@@ -61,3 +61,12 @@ La mejor forma que sí opera (30 operaciones o más por vida, por si lo aprendid
 ```propuesta
 {"id": "LAB-GB1", "mecanismo": "La tendencia, la reversión y los flujos con fecha dependen de cuándo se sale; aprender juntos lado, stop, objetivo y espera puede cobrar un efecto que «sube o baja» a hora fija diluye", "referencia": "Moskowitz, Ooi y Pedersen 2012 (Time series momentum, JFE); Kaminski y Lo 2014 (When do stop-loss rules stop losses?, J. Financial Markets)", "informacion": "resultado de operaciones completas con stop, objetivo y plazo en 79 activos diarios", "frecuencia": "diaria", "variantes": 2, "n_esperado": 750, "sigma": 0.6, "efecto_esperado": 0.07}
 ```
+
+## Adenda 1 · LAB-GB1b (27-dic-2026, después de ver el primer examen)
+
+La primera corrida [no pasa](LAB_GB1_resultados.md). Al revisar por qué la práctica daba nota positiva y el examen no, apareció una trampa en el método: los tramos de una vida se elegían al azar **y podían repetirse**. Quien memoriza un día acierta la segunda vez que lo vive. Con precios inventados, donde no hay nada que aprender, la forma elegida ganaba +2,8 milésimas de R sobre un día cualquiera (error 0,2); sin días repetidos gana −0,1. La ventaja que mostraba en la práctica (+2,2) era eso. LAB-64, 64b y 65 usaban los mismos tramos: sus veredictos siguen en pie, porque el examen iba en orden de reloj, pero lo que eligieron estaba sesgado hacia memorizar.
+
+**Corrección, fijada antes de volver a correr:** ninguna vida repite días, y entre dos tramos queda otro de hueco, porque una operación de 20 sesiones enseñaba lo que pasa en el tramo vecino. En 32 historias inventadas, sin el hueco aún quedaban +0,5 (error 0,2); con él, −0,1. Todo lo demás queda igual, con hasta 40.000 vidas. Como 2022–2024 ya se miró una vez con esta pregunta:
+
+- Solo se examina si lo elegido gana algo en vidas nuevas: nota mayor que dos veces su error. Si no, no pasa y no se mira.
+- Si se examina, el nivel baja a 2,5 % (Holm sobre 2).

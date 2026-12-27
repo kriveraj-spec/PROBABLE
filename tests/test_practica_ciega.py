@@ -99,11 +99,14 @@ def test_aprende_si_hay_algo_que_aprender(datos):
     assert labgb1.veredicto(labgb1.medir(pc.examen(p, ("TradingView", 0.99995, 200.0, 0.0))))["pasa"]
 
 
-def test_estudio_corto_de_punta_a_punta(datos):
+def test_estudio_corto_de_punta_a_punta(datos, monkeypatch):
     spy = pd.Series(np.linspace(100, 110, len(datos.d.fechas)), index=pd.DatetimeIndex(datos.d.fechas))
     r = labgb1.estudio(datos, spy, vidas=16, repaso=4, minutos=2)
     assert r["vidas"] == 16 and r["ops"] > 0
-    assert "Veredicto" in labgb1.informe(r)
+    assert ("examen" in r) == ("## Cortes del examen" in labgb1.informe(r))
+    r["repaso"]["elegida"] |= {"nota": 1.0, "error": 0.1}
+    monkeypatch.setattr(labgb1, "repasar", lambda *a: r["repaso"]["elegida"])
+    assert "Cortes del examen" in labgb1.informe(labgb1.estudio(datos, spy, vidas=8, repaso=4, minutos=2))
 
 
 def test_cuenta():
@@ -111,3 +114,10 @@ def test_cuenta():
     r = pc.cuenta(ops, 5, puestos=1)
     # la segunda no cabe; la primera cierra en 3 y deja sitio a la tercera
     assert r["tomadas"] == 2 and np.isclose(r["final"], 10000 * (1 + 0.10 * 0.01) * (1 + 0.005 * 2))
+
+
+def test_ninguna_vida_repite_dias_ni_junta_tramos_vecinos():
+    for n in (1500, 700, 30):
+        ini = np.sort(gm.tramos(n, np.random.default_rng(n)))
+        assert (np.diff(ini) >= 2 * gm.BLOQUE).all() and ini[-1] + gm.BLOQUE <= n
+    assert len(gm.tramos(1300, np.random.default_rng(0))) == gm.BLOQUES

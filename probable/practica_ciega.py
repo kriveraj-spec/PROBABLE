@@ -232,8 +232,7 @@ def comparar(p: Datos, ops: pd.DataFrame, filas: np.ndarray) -> np.ndarray:
 def vida(p: Datos, c: tuple, rng: np.random.Generator) -> dict:
     """Una vida a ciegas en un mundo de 2016–2021. Nota: el menor de R neto y R sobre un día cualquiera, por oportunidad."""
     pool = np.flatnonzero(p.d.fechas < np.datetime64(gm.CORTE - pd.Timedelta(days=35)))  # ninguna operación llega a 2022
-    ini = rng.integers(0, max(len(pool) - gm.BLOQUE, 1), size=gm.BLOQUES)
-    sesiones = np.concatenate([pool[i:i + gm.BLOQUE] for i in ini])
+    sesiones = np.concatenate([pool[i:i + gm.BLOQUE] for i in gm.tramos(len(pool), rng)])
     activos = np.zeros(len(p.d.activos), bool)
     activos[rng.choice(len(activos), size=min(ACTIVOS_VIDA, len(activos)), replace=False)] = True
     filas, pred = gm.vivir(p.d, sesiones, gm.columnas(p.d, c[0]), c[1], c[2], activos)

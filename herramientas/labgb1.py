@@ -1,5 +1,6 @@
 """LAB-GB1 · miles de vidas practicando operaciones completas a ciegas y un examen final en 2022–2024.
 
+Desde la adenda 1 (LAB-GB1b) ninguna vida repite días, y solo se examina si lo elegido gana algo en vidas nuevas.
 Protocolo: investigacion/LAB_GB1.md. Corre en la nube (laboratorio.yml, opción `labgb1`). No opera.
 
     uv run python -m herramientas.labgb1 datos
@@ -23,11 +24,11 @@ from probable import gimnasio as gm
 from probable import practica_ciega as pc
 
 RAIZ = Path(__file__).resolve().parents[1]
-RESUMEN = RAIZ / "calibraciones" / "labgb1_resumen.json"
-RESULTADOS = RAIZ / "investigacion" / "LAB_GB1_resultados.md"
-VIDAS, REPASO, TANDA, MINUTOS = 50000, 400, 8, 60
+RESUMEN = RAIZ / "calibraciones" / "labgb1b_resumen.json"
+RESULTADOS = RAIZ / "investigacion" / "LAB_GB1b_resultados.md"
+VIDAS, REPASO, TANDA, MINUTOS = 40000, 400, 8, 60
 SEMILLA = 20261227
-MIN_OPS, MIN_SESIONES, ALFA = 100, 60, 0.05
+MIN_OPS, MIN_SESIONES, ALFA = 100, 60, 0.025  # segundo examen con los mismos años: la mitad del 5 %
 HITOS = (300, 1000, 3000, 10000, 30000, 50000)
 MIN_ACTIVA = 30  # operaciones por vida para contar como «la mejor que sí opera»
 _P: pc.Datos | None = None  # lo heredan los procesos hijos
@@ -119,8 +120,16 @@ def estudio(p: pc.Datos, spy: pd.Series, vidas: int = VIDAS, repaso: int = REPAS
         g, curva, total, por_vida = practicar(ej, vidas, minutos)
         c, activa = g.mejor(), mejor_activa(g, por_vida)
         rep = {"elegida": repasar(ej, c, repaso), "activa": repasar(ej, activa, repaso), "defecto": repasar(ej, pc.DEFECTO, repaso)}
+    res = {"vidas": g.corridas, **total, "elegida": g.clave(c), "activa": g.clave(activa), "curva": curva, "repaso": rep}
+    miradas: dict[str, list[float]] = {}
+    for k, (m, suma, _) in g.stats.items():
+        z = miradas.setdefault(k.split("|")[0], [0, 0.0])
+        z[0], z[1] = z[0] + m, z[1] + suma
+    res["miradas"] = {k: {"vidas": int(m), "nota": x / m} for k, (m, x) in miradas.items()}
+    if rep["elegida"]["nota"] <= 2 * rep["elegida"]["error"]:
+        return res  # no aprendió nada que examinar: 2022–2024 no se vuelve a mirar
     ops = pc.examen(p, c)
-    res = {"vidas": g.corridas, **total, "elegida": g.clave(c), "activa": g.clave(activa), "curva": curva, "repaso": rep, "examen": medir(ops)}
+    res["examen"] = medir(ops)
     res["veredicto"] = veredicto(res["examen"])
     res["referencias"] = {"la mejor que sí opera": medir(pc.examen(p, activa)), "forma por defecto": medir(pc.examen(p, pc.DEFECTO)), **{k: medir(x) for k, x in referencias(p).items()}}
     n = int((p.d.fechas >= np.datetime64(gm.CORTE)).sum())
@@ -129,21 +138,12 @@ def estudio(p: pc.Datos, spy: pd.Series, vidas: int = VIDAS, repaso: int = REPAS
     grupos = {"plan y lado": ops.col.map(lambda k: pc.NOMBRES[k]), "año": pd.DatetimeIndex(ops.fecha).year}
     res["cortes"] = {k: {str(v): {"ops": len(x), "gana_%": 100 * float((x.R > 0).mean()), "R": float(x.R.mean()), "extra": float(x.extra.mean())}
                          for v, x in ops.groupby(np.asarray(q))} for k, q in grupos.items()}
-    miradas: dict[str, list[float]] = {}
-    for k, (m, suma, _) in g.stats.items():
-        z = miradas.setdefault(k.split("|")[0], [0, 0.0])
-        z[0], z[1] = z[0] + m, z[1] + suma
-    res["miradas"] = {k: {"vidas": int(m), "nota": x / m} for k, (m, x) in miradas.items()}
     return res
 
 
-def informe(r: dict) -> str:
-    e, v, q = r["examen"], r["veredicto"], r["repaso"]
-    t = ["# LAB-GB1 · Práctica a ciegas de operaciones completas (resultados)", "",
-         "Generado por `herramientas/labgb1.py` con el protocolo de `investigacion/LAB_GB1.md`, escrito antes de la corrida. R = ganancia neta entre lo arriesgado.", "",
-         (f"Vivió **{r['vidas']:,} vidas** a ciegas en 2016–2021: {r['oportunidades']:,} decisiones y {r['ops']:,} operaciones simuladas, "
-         f"{100 * r['ganadas'] / max(r['ops'], 1):.1f} % ganadoras."), "", f"**Forma elegida:** {nombre(r['elegida'])}. **La mejor que sí opera:** {nombre(r['activa'])}.", "",
-         "## Examen en 2022–2024, una sola vez", "",
+def examen_en_tabla(r: dict) -> list[str]:
+    e, v = r["examen"], r["veredicto"]
+    t = ["", "## Examen en 2022–2024, una sola vez", "",
          "| quién decide | operaciones | gana | compras | R por operación | sobre un día cualquiera | p gana | p sobre un día cualquiera |",
          "|---|---:|---:|---:|---:|---:|---:|---:|"]
 
@@ -155,8 +155,21 @@ def informe(r: dict) -> str:
     t += ["", f"**H1 (gana después de costos): {'pasa' if v['H1'] else 'no pasa'}. H2 (mejor que un día cualquiera): {'pasa' if v['H2'] else 'no pasa'}. "
               f"Veredicto: {'PASA' if v['pasa'] else 'NO PASA'}.** {v['motivo']}".rstrip(), "",
           (f"Cuenta ficticia de US$ 10.000: termina en {r['cuenta']['final']:,.0f} con {r['cuenta']['tomadas']:,} operaciones y una caída de {100 * r['cuenta']['caida']:.1f} % "
-           f"(medida solo al cerrar cada operación). SPY: {r['cuenta']['spy']:,.0f}, caída {100 * r['cuenta']['spy_caida']:.1f} %."), "",
-          "## ¿Mejoró practicando?", "", "Nota: milésimas de R por oportunidad; el menor entre lo ganado y lo ganado sobre un día cualquiera.", "",
+           f"(medida solo al cerrar cada operación). SPY: {r['cuenta']['spy']:,.0f}, caída {100 * r['cuenta']['spy_caida']:.1f} %.")]
+    t += ["", "## Cortes del examen (describen, no deciden)", ""]
+    for k, d in r["cortes"].items():
+        t += [f"| {k} | operaciones | gana | R | sobre un día cualquiera |", "|---|---:|---:|---:|---:|"]
+        t += [f"| {n} | {x['ops']:,} | {x['gana_%']:.1f} % | {x['R']:+.3f} | {x['extra']:+.3f} |" for n, x in d.items()] + [""]
+    return t
+
+
+def informe(r: dict) -> str:
+    q = r["repaso"]
+    t = ["# LAB-GB1b · Práctica a ciegas sin días repetidos (resultados)", "",
+         "Generado por `herramientas/labgb1.py` con el protocolo de `investigacion/LAB_GB1.md`, escrito antes de la corrida. R = ganancia neta entre lo arriesgado.", "",
+         (f"Vivió **{r['vidas']:,} vidas** a ciegas en 2016–2021: {r['oportunidades']:,} decisiones y {r['ops']:,} operaciones simuladas, "
+         f"{100 * r['ganadas'] / max(r['ops'], 1):.1f} % ganadoras."), "", f"**Forma elegida:** {nombre(r['elegida'])}. **La mejor que sí opera:** {nombre(r['activa'])}.", "",
+         "## ¿Mejoró practicando?", "", "Nota: milésimas de R por oportunidad; el menor entre lo ganado y lo ganado sobre un día cualquiera.", "",
           "| vidas | mejor forma hasta ahí | su nota |", "|---:|---|---:|"]
     t += [f"| {c['vidas']:,} | {nombre(c['config'])} | {c['nota']:+.2f} |" for c in r["curva"]]
     t += ["", "| en vidas nuevas | nota | error | R neto | sobre un día cualquiera | operaciones por vida |", "|---|---:|---:|---:|---:|---:|"]
@@ -164,11 +177,11 @@ def informe(r: dict) -> str:
           for k, x in (("la elegida", q["elegida"]), ("la mejor que sí opera", q["activa"]), ("la de defecto", q["defecto"]))]
     t += ["", "| qué mira | vidas | nota media |", "|---|---:|---:|"]
     t += [f"| {k} | {x['vidas']:,} | {x['nota']:+.2f} |" for k, x in sorted(r["miradas"].items(), key=lambda z: -z[1]["nota"])]
-    t += ["", "## Cortes del examen (describen, no deciden)", ""]
-    for k, d in r["cortes"].items():
-        t += [f"| {k} | operaciones | gana | R | sobre un día cualquiera |", "|---|---:|---:|---:|---:|"]
-        t += [f"| {n} | {x['ops']:,} | {x['gana_%']:.1f} % | {x['R']:+.3f} | {x['extra']:+.3f} |" for n, x in d.items()] + [""]
-    t += ["Quedan fuera los titulares, el footprint, los ojos dentro del día y los niveles del PR 280. Fuente: velas diarias SIP de Alpaca; solo se publican agregados."]
+    if "examen" not in r:
+        t += ["", "**No hubo examen.** Lo elegido no gana nada en vidas nuevas (su nota no llega a dos errores sobre cero), así que 2022–2024 no se volvió a mirar. Veredicto: **NO PASA**."]
+    else:
+        t += examen_en_tabla(r)
+    t += ["", "Quedan fuera los titulares, el footprint, los ojos dentro del día y los niveles del PR 280. Fuente: velas diarias SIP de Alpaca; solo se publican agregados."]
     return "\n".join(t) + "\n"
 
 

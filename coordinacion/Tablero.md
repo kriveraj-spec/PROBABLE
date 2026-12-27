@@ -2,16 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
-## 27 de diciembre de 2026 · Claude · Todo integrado, con lo que no sale del gráfico (LAB-TI1, por correr)
+## 27 de diciembre de 2026 · Claude · Todo integrado y práctica a ciegas: ninguna pasa todavía (LAB-TI1 y LAB-GB1)
 
-- **Pedido de Rivera:** subir el acierto usando todo, no solo gráficos.
-- **Reglas subidas antes de ver resultados** ([protocolo](../investigacion/LAB_TI1.md)): un solo modelo semanal con gráfico, noticias desde 1980, miedo, crédito, empleo, posiciones y fechas. Solo actúa cuando está más seguro que en el 75 % de sus semanas anteriores. Se juzga una vez en 2005–2024.
-
-## 27 de diciembre de 2026 · Claude · Práctica a ciegas de operaciones completas (LAB-GB1, por correr)
-
-- **Pedido de Rivera:** muchísimas simulaciones de operaciones reales sin saber el resultado, con todo lo integrado.
-- **Reglas subidas antes de ver datos** ([protocolo](../investigacion/LAB_GB1.md)): hasta 50.000 vidas en 2016–2021, donde PROBABLE elige esperar o entrar, lado, stop, objetivo y salida, y un examen único en 2022–2024. Comprar siempre no puntúa.
-- **Fuera:** titulares, footprint, lectura dentro del día y los niveles del PR 280. No toca órdenes ni lo que corre en vivo.
+- **Pedido de Rivera:** subir el acierto usando todo, no solo gráficos, y practicar muchísimas operaciones sin saber el resultado.
+- **Todo integrado** ([protocolo](../investigacion/LAB_TI1.md), [resultados](../investigacion/LAB_TI1_resultados.md)): gráfico, noticias desde 1980, miedo, crédito, empleo, posiciones y fechas en un modelo que solo actúa con convicción. Acierta 61,5 % en 2005–2024, pero casi siempre compra, y comprar cualquier semana acierta 58,0 %. No pasa.
+- **Práctica a ciegas** ([protocolo](../investigacion/LAB_GB1.md), [resultados](../investigacion/LAB_GB1_resultados.md)): 40.112 vidas y 27,6 millones de operaciones. En 2022–2024 gana algo, pero menos que comprar un día cualquiera. No pasa.
+- **Error encontrado y corregido:** una vida podía repetir los mismos días, y PROBABLE los memorizaba. También pasaba en LAB-64, 64b y 65; sus veredictos no cambian. La práctica corregida (LAB-GB1b) corre ahora.
+- Lecciones: L-GB1 y L-TI1. No toca órdenes ni lo que corre en vivo.
 
 ## 26 de diciembre de 2026 · Claude · Arriesgadas el viernes y tranquilas el lunes: existió, pero ya no paga (LAB-MM5)
 
