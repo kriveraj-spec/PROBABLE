@@ -80,7 +80,7 @@ def test_el_plan_se_anota_una_vez_y_se_califica_diez_sesiones_despues(tmp_path, 
     d[["open", "high", "low", "close"]] /= 2  # división de acciones: no es una caída
     filas = _planes(tmp_path, monkeypatch, d, datetime(2027, 1, 21, 9, 0, tzinfo=UTC))
     assert len(filas) == 2 and filas[0]["fin"] in ("objetivo", "tiempo") and filas[0]["pct"] > 0
-    assert "En vivo terminaron 1" in trader.marcador_planes(filas)
+    assert "En vivo terminaron 1" in (m := trader.marcador_planes(filas)) and "En promedio, +" in m
 
 
 def test_la_decision_cuenta_el_plan_con_lo_que_hace_falta_acertar(tmp_path, monkeypatch):
@@ -89,7 +89,7 @@ def test_la_decision_cuenta_el_plan_con_lo_que_hace_falta_acertar(tmp_path, monk
     s = mente.Saber(lectura=json.loads(hl.SALIDA.read_text(encoding="utf-8"))["activos"])
     s.rangos = {"SPY": {1: {"fecha": "2027-01-06", "cierre": 700.0, "p05": -0.9, "p95": 0.9, "h": 1}}}
     x = " ".join(trader.contar(s, "SPY", ahora))
-    assert "si comprara, entrada" in x and "para empatar" in x and "un solo día malo" in x and "SPY: ESPERAR" in x
+    assert "si comprara, entrada" in x and "entero en el objetivo 1" in x and "para empatar" in x and "un solo día malo" in x and "SPY: ESPERAR" in x
     s.lectura["SPY"]["plan"] = {"fecha": "2027-01-06", "lado": 0, "sin_plan": "no hay un lado claro"}
     assert "Sin plan de gráfico: no hay un lado claro." in trader.contar(s, "SPY", ahora)
     assert trader.intencion("¿qué plan tienes para SPY?", ["SPY"]) == "activo"

@@ -284,7 +284,7 @@ def marcador_planes(filas: list[dict]) -> str:
     if not x:
         return "Los anoto cada noche y los califico a los 10 días; todavía no venció ninguno."
     return (f"En vivo terminaron {len(x):,}: {100 * sum(f['fin'] == 'objetivo' for f in x) / len(x):.0f} % llegó al objetivo 1 y "
-            f"{100 * sum(f['fin'] == 'stop' for f in x) / len(x):.0f} % cayó al stop.")
+            f"{100 * sum(f['fin'] == 'stop' for f in x) / len(x):.0f} % cayó al stop. En promedio, {sum(f['pct'] for f in x) / len(x):+.2%} por plan, sin costos.")
 
 
 def plan_en_palabras(d: Decision, p: dict, filas: list[dict]) -> list[str]:
@@ -297,8 +297,8 @@ def plan_en_palabras(d: Decision, p: dict, filas: list[dict]) -> list[str]:
     out.append(f"Plan del gráfico (lo describe, no abre nada): si {'comprara' if p['lado'] > 0 else 'vendiera'}, entrada {p['entrada']:,.2f}, stop {p['stop']:,.2f}, "
                f"objetivos {t1:,.2f} y {t2:,.2f}. Arriesgo {p['riesgo_pct']:.1f} % para buscar {p['beneficio_riesgo'][0]:.2f} veces eso.")
     if ch := p.get("chances"):
-        out.append(f"Ojo con esa proporción: llega antes al objetivo 1 el {100 * ch['objetivo']:.0f} % de las veces y al stop el {100 * ch['stop']:.0f} %. De los que "
-                   f"tocan uno de los dos gana el {100 * ch['objetivo'] / max(ch['objetivo'] + ch['stop'], 1e-9):.0f} %, y hace falta {100 * p['base']:.0f} % para empatar. En 2022–2024 estos planes perdieron un poco tras costos. {marcador_planes(filas)}")
+        out.append(f"Ojo con esa proporción: llega antes al objetivo 1 el {100 * ch['objetivo']:.0f} % de las veces y al stop el {100 * ch['stop']:.0f} %. Si saliera "
+                   f"entero en el objetivo 1, de los que tocan uno de los dos ganaría el {100 * ch['objetivo'] / max(ch['objetivo'] + ch['stop'], 1e-9):.0f} %, y hace falta {100 * p['base']:.0f} % para empatar. En 2022–2024 estos planes, que cobran la mitad en cada objetivo, perdieron un poco tras costos. {marcador_planes(filas)}")
     if d.pierde and p["riesgo_pct"] / 100 < d.pierde[p["lado"]]:
         out.append("El stop queda dentro de lo que se mueve en un solo día malo: puede saltar sin que la lectura haya cambiado.")
     if d.inclina and d.inclina != p["lado"]:
