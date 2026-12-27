@@ -1,6 +1,6 @@
 # Qué haría PROBABLE como trader
 
-Hora de Lima: 27-12-2026 11:00. Todo es simulación.
+Hora de Lima: 27-12-2026 15:10. Todo es simulación.
 
 - Primero lo abierto (simulación): «rebalanceo de fin de mes en 4 pares», vendí QQQ, compré TLT, compré IWM, vendí EFA, vendí SPY, compré IEF; sale el 2026-12-31.
 - Miré 79 activos y hoy ninguno tiene una razón que haya ganado su voto: lo mejor es ESPERAR. Lo próximo es el 2027-01-07: acciones contra bonos el día del informe de empleo, con el mercado al alza.
@@ -46,5 +46,5 @@ Lo que miré:
 Si me obligas a elegir, me inclino a que baja (2 de 2 fuentes). Tómalo como una moneda: en mis pruebas juntar indicadores acertó entre 46 y 51 %. Mis inclinaciones se anotan antes de cada sesión; todavía no hay ninguna calificada.
 Esa lectura se cae si cierra encima de 79.71.
 Ojo: está pegado al mínimo del día. Entrar ahí es perseguir el precio.
-Riesgo: no tengo su rango medido; en un día normal recorre 0.5 % de punta a punta.
+Riesgo: 9 de cada 10 días queda entre 78.83 y 80.52. Con 100 comprados, 1 día de cada 20 perderías más de 1.05.
 Próxima revisión: El 2026-12-31, su salida.
