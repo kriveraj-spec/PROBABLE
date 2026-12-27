@@ -53,7 +53,7 @@ BLOGS = {
 # Canales que muestran la regla y la prueba, no solo el resultado. Se miran todos cada noche; estar aquí no da confianza,
 # solo un poco de prioridad para leerlos. La confianza se gana igual que las demás: con ideas probadas.
 CANALES = ("QuantifiedStrategies", "Algovibes", "QuantPy", "neurotrader888", "CodeTradingCafe", "AlgoTradingWithKevinDavey",
-           "UnbiasedTrading", "QuantInsti", "flirtingwithmodels", "jacksbacktest", "EscoQuant")
+           "QuantInsti", "flirtingwithmodels", "jacksbacktest", "EscoQuant")
 # (consulta, idioma). Se rotan por tanda; piden reglas y pruebas, que es donde los videos dicen algo comprobable.
 CONSULTAS = [
     ("estrategia de trading reglas exactas backtest resultados", "es"),
