@@ -2505,13 +2505,34 @@
     }
   },
   {
+    "id": "LAB-T4",
+    "descripcion": "Copiar a los grandes desde que se publica: 13F de 20 inversores famosos (compras nuevas y 5 mayores), 13D de activistas y compras de congresistas, 3 meses",
+    "familia": "traders",
+    "informacion": "carteras 13F, participaciones 13D y operaciones de la Cámara de Representantes, desde su fecha de publicación: dato que no sale del precio",
+    "frecuencia": "trimestral",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_T4.md",
+    "fases": {}
+  },
+  {
     "id": "LAB-NV3",
     "descripcion": "Saltos de una empresa sin noticia en la SEC, en contra; con noticia, a favor (5 sesiones, cubierto con SPY)",
     "familia": "eventos",
     "informacion": "saltos diarios propios de 48 empresas separados según haya o no documento en la SEC",
     "frecuencia": "semanal",
     "etiqueta": "LAB-NV3",
-    "documento": "investigacion/LAB_NV3.md",
-    "fases": {}
+    "documento": "investigacion/LAB_NV3_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.35103,
+        "exceso": 0.0,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "Juzgado en 2022–2024 con umbral 0,025. Sin documento en la SEC, en contra del salto: +38,2 pb netos en 2017–2021 (1164 saltos) y −38,7 pb en 2022–2024 (588, p 0,97). Con documento, a favor: +17,1 pb (537) y +6,6 pb (367, p 0,35). Ninguna pasa",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
   }
 ]

@@ -2,6 +2,23 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · PROBABLE se hace preguntas y busca las respuestas
+
+- **Pedido de Rivera:** «tienes mi si para seguir averiguando y informandose como una perssona probable… como un ultron, q no pare».
+- **Qué hace en cada lectura de internet** (`probable/curiosidad.py`, `herramientas/curiosidad.py`): se pregunta por qué se movieron los activos que salieron de lo normal, separa bolsa, grupo y lo propio, y busca qué se publicó. Si no lo encuentra, vuelve a mirar durante 5 sesiones y después admite que no sabe. Lee la ganancia por acción de cada informe trimestral o anual. Busca en Wikipedia los términos que le preguntaron y no conocía, y conceptos de los titulares oficiales, y los guarda en un cuaderno con su enlace.
+- **Límites:** a internet sale solo el término suelto, nunca la pregunta entera. Máximo 4 búsquedas por lectura; si Wikipedia pide ir más despacio, espera 6 horas. Dice «coincide con», no «la causa fue». No vota ni abre operaciones.
+- **Prueba con historia (LAB-NV3, [protocolo](../investigacion/LAB_NV3.md), [resultados](../investigacion/LAB_NV3_resultados.md)):** no pasa. Ir en contra de un salto sin noticia ganó 38,2 pb netos en 2017–2021 y perdió 38,7 en 2022–2024. Ir a favor de un salto con noticia dejó 6,6 pb (p 0,35).
+- **Pregúntale:** «¿qué te preguntas?», «¿por qué bajó NVDA?», «¿qué es el contango?».
+- **Falta:** la revisión de Rivera. Lo que se le pregunte llega a su lista cuando la conversación está en `main`.
+
+## 27 de diciembre de 2026 · Claude · Seguir a los grandes: PROBABLE ya los mira, pero copiarlos no gana (LAB-T4)
+
+- **Pedido de Rivera:** ver los movimientos de los mejores traders y de gente influyente, si conviene seguirlos, y que PROBABLE haga lo que hacen esas aplicaciones.
+- **Prueba:** copiar 3 meses, desde que se publica, a 20 inversores famosos, 22 activistas y los congresistas de la Cámara, 2016–2024 ([protocolo](../investigacion/LAB_T4.md), [resultados](../investigacion/LAB_T4_resultados.md)). La primera corrida quedó con cifras vacías por un fallo de cálculo; se corrigió sin tocar las reglas y está dicho en el protocolo.
+- **Resultado:** no pasa. US$1.000 terminan entre US$2.299 y US$2.635; en SPY, US$3.368. Lección L-T4.
+- **Seguidor:** `movimientos.yml` lee cada madrugada (2:41 Lima, martes a sábado) carteras 13F, activistas, directivos y congresistas, lo guarda en la rama `movimientos` y califica lo que vio a tiempo. La mente contesta «¿qué compró Buffett?». No vota ni ordena. Dos ensayos en la nube salieron bien.
+- **Rivera dijo que sí** el 27-dic a las 18:00 de Lima. El seguidor corre solo desde que esto está en main.
+
 ## 27 de diciembre de 2026 · Claude · El «smart money» del informe COT como indicador (LAB-COT1)
 
 - **Pedido de Rivera:** «Usa el smart money inteligence como indicador», «supuestamente es algo de COT». No se encontró un indicador con ese nombre exacto; se probó lo que calculan los de esa familia (posición de los comerciales en su rango, avisos en 80 y 20).

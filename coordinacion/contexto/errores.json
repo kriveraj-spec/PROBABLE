@@ -2029,6 +2029,45 @@
     "índice COT"
    ],
    "referencia": "L-COT1"
+  },
+  {
+   "id": "LAB-T4",
+   "que": "copiar durante 3 meses, desde la apertura siguiente a publicarse, las compras de 20 inversores famosos (13F), las entradas de 22 activistas (13D) y las compras de congresistas de la Cámara, 2016–2024",
+   "resultado": "no_pasa",
+   "causas": [
+    "retraso_datos",
+    "ruido"
+   ],
+   "porque": "Las cuatro carteras rinden menos que SPY (−1,2 a −3,9 % al año; US$1.000 llegan a 2.299–2.635 contra 3.368) y no se distinguen de acciones parecidas al azar (p 0,23 a 0,72). En 2022–2024 las cuatro pierden contra SPY. Solo se podían ver ventajas de 5 a 9 % al año o más: queda como no demostrado.",
+   "rasgos": [
+    "copiar inversores famosos",
+    "13F",
+    "13D",
+    "activistas",
+    "congresistas",
+    "Buffett",
+    "Pelosi",
+    "seguir a influyentes"
+   ],
+   "referencia": "L-T4"
+  },
+  {
+   "id": "LAB-NV3",
+   "que": "si el salto de una empresa sin documento en la SEC se devuelve y el salto con documento sigue, a 5 sesiones y cubierto con SPY",
+   "resultado": "no_pasa",
+   "causas": [
+    "sin_replica",
+    "ruido"
+   ],
+   "porque": "Ir en contra del salto sin noticia ganaba 38 pb netos por operación en 2017–2021 y perdió 39 en 2022–2024. Ir a favor del salto con noticia deja 7 pb netos en 2022–2024 con p 0,35, que no se distingue de la suerte. Saber si hubo noticia ayuda a entender el movimiento, no a operarlo.",
+   "rasgos": [
+    "salto sin noticia",
+    "salto con noticia",
+    "reversión de corto plazo",
+    "documento de la SEC",
+    "empresas grandes"
+   ],
+   "referencia": "L-NV3"
   }
  ]
 }
