@@ -15,9 +15,9 @@ Día de pago: el 5, 10, 15, 20, 25 y 30; si no es hábil en Japón, el hábil an
 
 ## Prueba
 
-- USD/JPY por minuto, compra y venta, de Dukascopy. Entrada y salida al primer precio del minuto. Tokio no cambia de hora.
+- USD/JPY por minuto, precio de venta, de [HistData](https://www.histdata.com/). Entrada y salida al primer precio del minuto; si no hubo, el primero de los cinco siguientes. Tokio no cambia de hora.
 - **Deciden 2004–2015**, en dos mitades: 2004–2009 y 2010–2015. De 2016 a 2024 solo se describe. 2025–2026 sigue sellado.
-- **Costo:** la diferencia real entre compra y venta de ese día (G1 al salir, G2 a las 09:55) más 0,2 pips.
+- **Costo:** 2 pips en 2004–2009, 1 en 2010–2015 y 0,4 desde 2016, más 0,2 de deslizamiento. Son redondeos del margen de 18 días sueltos de Dukascopy (ninguno de 2008, 2009 ni 2011–2014).
 - **Exceso** = operación − costo − lo que da la misma regla el mismo día de la semana sin pagos, en los mismos años. Los pagos que caen en fin de semana se adelantan al viernes, y así el viernes no sesga.
 - p por permutación de signos por mes, unilateral, Holm al 5 % sobre las dos.
 - **Además hace falta:** exceso positivo en las dos mitades y neto positivo. **Barra dura:** p < 0,05/53 = 0,0009.
@@ -27,11 +27,13 @@ Día de pago: el 5, 10, 15, 20, 25 y 30; si no es hábil en Japón, el hábil an
 
 - 2004–2015 no lo miró el autor del video, pero la idea es conocida y hay estudios académicos sobre el precio de las 09:55 que incluyen parte de esos años. Que se repita ahí confirma menos que años nuevos de verdad.
 - El stop se mira con el precio de venta, sin sumar el margen: puede saltar un poco antes en la realidad.
-- El margen es el de Dukascopy. Otro bróker, y Alpaca no ofrece divisas, puede costar más.
+- El margen es fijo por tramo y el de verdad cambia cada día. Otro bróker puede costar más, y Alpaca no ofrece divisas.
 
 ## Comprobado antes con precios inventados
 
-849 casos deciden. Con un ruido supuesto de 8 pb por operación y un costo supuesto de 1,2 pb, 100 historias al azar dan −1,2 pb por operación, justo el costo, y no pasa ninguna. Con 1 pb de ganancia neta plantado se detecta en 87 de 100; con 2 pb, en 100 de 100. Antes de escribir esto no se miró ningún precio.
+849 casos deciden. Con un ruido supuesto de 8 pb por operación y un costo supuesto de 1,2 pb, 100 historias al azar dan −1,2 pb por operación, justo el costo, y no pasa ninguna. Con 1 pb de ganancia neta plantado se detecta en 87 de 100; con 2 pb, en 100 de 100. Antes de escribir esto no se miró ningún resultado.
+
+**Cambio de fuente, antes de cualquier resultado.** La primera versión usaba Dukascopy. Un sondeo que solo miró el margen y el número de minutos mostró que limita las descargas (son miles de archivos) y que en tres días de 2004 el precio de compra era igual o menor que el de venta, lo que habría inflado la ganancia. HistData da un archivo por año.
 
 ## Adopción
 

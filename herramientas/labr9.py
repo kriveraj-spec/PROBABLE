@@ -3,18 +3,19 @@
 G1 vender dólares a las 09:55 de Tokio y cerrar a las 10:30, con stop de 12 pips.
 G2 comprar dólares a las 03:00 de Tokio y cerrar a las 09:55, de martes a viernes.
 Deciden 2004–2015; el autor del video miró desde 2016. 2025+ sellado.
-Uso: uv run python -m herramientas.labr9 CARPETA_DATOS (SONDEO=1: solo revisar formato y velocidad)"""
+Uso: uv run python -m herramientas.labr9 CARPETA_DATOS (SONDEO=1: solo revisar formato y cobertura)"""
 
 from __future__ import annotations
 
+import io
 import json
-import lzma
 import os
+import re
 import sys
 import time
-import urllib.error
+import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -27,48 +28,48 @@ from herramientas.labr4 import historico
 RAIZ = Path(__file__).resolve().parents[1]
 RESULTADOS = RAIZ / "investigacion" / "LAB_R9_resultados.md"
 RESUMEN = RAIZ / "calibraciones" / "labr9_resumen.json"
-FUENTE = "https://datafeed.dukascopy.com/datafeed/USDJPY/{:04d}/{:02d}/{:02d}/{}_candles_min_1.bi5"  # el mes empieza en 00
+PAGINA = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/usdjpy/{}"
+BAJADA = "https://www.histdata.com/get.php"
 # (primera mitad, segunda mitad, años que el autor ya miró)
 TRAMOS = ((date(2004, 1, 1), date(2010, 1, 1)), (date(2010, 1, 1), date(2016, 1, 1)), (date(2016, 1, 1), date(2025, 1, 1)))
-# Minutos UTC. Tokio va nueve horas adelante todo el año.
-FIJACION, CIERRE, MADRUGADA = 55, 90, 18 * 60
-PIP, STOP, DESLIZ = 0.01, 0.12, 0.002  # 12 pips de stop; 0,2 pips de deslizamiento por operación completa
+# Minutos del día en Tokio: 09:55, 10:30 y 03:00. La fuente viene en UTC−5 fijo, catorce horas detrás de Tokio todo el año.
+FIJACION, CIERRE, MADRUGADA, TOKIO = 595, 630, 180, pd.Timedelta(hours=14)
+ESPERA = 5  # si en ese minuto no hubo precio vale el primero de los cinco siguientes
+STOP = 0.12  # 12 pips
+# Yenes por operación completa: margen entre compra y venta de cada tramo (2, 1 y 0,4 pips) más 0,2 de deslizamiento.
+COSTOS = (0.022, 0.012, 0.006)
 PRUEBAS_ACUMULADAS = 53
 MINIMO = 0.95  # parte de los días hábiles que debe tener precio
 G1, G2 = "G1 vender a las 09:55", "G2 comprar a las 03:00"
-CAMPOS = np.dtype([("s", ">u4"), ("abre", ">u4"), ("cierra", ">u4"), ("bajo", ">u4"), ("alto", ">u4"), ("vol", ">f4")])
 
 
 def leer(crudo: bytes) -> pd.DataFrame:
-    """Velas de un minuto de un día UTC, solo los minutos con negociación."""
-    if not crudo:
-        return pd.DataFrame(columns=["abre", "alto"], dtype=float)
-    v = np.frombuffer(lzma.decompress(crudo), CAMPOS)
-    if len(v) > 1440 or (v["s"] % 60).any() or (v["alto"] < v["bajo"]).any() or not ((v["abre"] > 50_000) & (v["abre"] < 250_000)).all():
+    """Zip anual de HistData, «20040102 000000;abre;alto;bajo;cierra;0» en UTC−5, pasado a hora de Tokio."""
+    with zipfile.ZipFile(io.BytesIO(crudo)) as z:
+        nombre = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+        d = pd.read_csv(io.BytesIO(z.read(nombre)), sep=";", header=None, names=["t", "abre", "alto", "bajo", "cierra", "vol"])
+    d.index = pd.DatetimeIndex(pd.to_datetime(d.pop("t"), format="%Y%m%d %H%M%S")) + TOKIO
+    if d.empty or not d.abre.between(50, 250).all() or (d.alto < d.bajo).any():
         raise ValueError("el archivo no tiene el formato esperado")
-    d = pd.DataFrame({"abre": v["abre"] / 1000, "alto": v["alto"] / 1000}, index=(v["s"] // 60).astype(int))
-    return d[v["vol"] > 0]
+    return d.loc[~d.index.duplicated(), ["abre", "alto"]].sort_index()
 
 
-def bajar(dia: date, lado: str, carpeta: Path) -> pd.DataFrame:
-    ruta = carpeta / f"usdjpy_{dia:%Y%m%d}_{lado}.bi5"
-    for intento in range(6):
-        if ruta.exists():
-            break
-        try:
-            with urllib.request.urlopen(FUENTE.format(dia.year, dia.month - 1, dia.day, lado), timeout=60) as f:
-                ruta.write_bytes(f.read())
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                ruta.write_bytes(b"")
-            elif e.code not in (429, 500, 502, 503, 504) or intento == 5:
-                raise
-            else:
-                time.sleep(5 * 2**intento)
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if intento == 5:
-                raise
-            time.sleep(5 * 2**intento)
+def bajar(anio: int, carpeta: Path) -> pd.DataFrame:
+    """Un zip por año, como lo ofrece la página: se abre la página, se envía su formulario y se espera entre años."""
+    ruta = carpeta / f"usdjpy_{anio}.zip"
+    if not ruta.exists():
+        url = PAGINA.format(anio)
+        with urllib.request.urlopen(url, timeout=60) as f:
+            pagina = f.read().decode("utf-8", "replace")
+        campos = {k: m[1] for k in ("tk", "date", "datemonth", "platform", "timeframe", "fxpair")
+                  if (m := re.search(rf'<input[^>]*name="{k}"[^>]*value="([^"]*)"', pagina))}
+        if len(campos) < 6:
+            raise ValueError(f"la página de {anio} no trae el formulario esperado")
+        time.sleep(5)
+        pedido = urllib.request.Request(BAJADA, urllib.parse.urlencode(campos).encode(), {"Referer": url})
+        with urllib.request.urlopen(pedido, timeout=180) as f:
+            ruta.write_bytes(f.read())
+        time.sleep(5)
     return leer(ruta.read_bytes())
 
 
@@ -85,44 +86,48 @@ def gotobi(h: pd.DatetimeIndex) -> pd.DatetimeIndex:
     return h[pos[pos >= 0]].unique()
 
 
+def precio(v: pd.DataFrame, minuto: int) -> float:
+    m = v.abre[(v.index >= minuto) & (v.index < minuto + ESPERA)]
+    return float(m.iloc[0]) if len(m) else np.nan
+
+
 def vender(v: pd.DataFrame) -> tuple[float, bool]:
     """Yenes por dólar ganados (sin costo) y si saltó el stop. El stop se paga a su precio, o peor si el minuto ya abrió más allá."""
-    if not {FIJACION, CIERRE} <= set(v.index):
+    entra, sale = precio(v, FIJACION), precio(v, CIERRE)
+    if np.isnan(entra + sale):
         return np.nan, False
-    entra = v.abre[FIJACION]
     m = v[(v.index >= FIJACION) & (v.index < CIERRE)]
     toca = m[m.alto >= entra + STOP]
     if len(toca):
         return entra - max(entra + STOP, toca.abre.iloc[0]), True
-    return entra - v.abre[CIERRE], False
+    return entra - sale, False
 
 
-def tabla(h: pd.DatetimeIndex, compra: dict, venta: dict) -> pd.DataFrame:
-    """Una fila por día hábil: rendimiento bruto de G1 y G2 y, en los gotobi, lo que cuesta de verdad (compra − venta)."""
-    es, filas = set(gotobi(h)), []
+def tabla(h: pd.DatetimeIndex, velas: pd.DataFrame) -> pd.DataFrame:
+    """Una fila por día hábil de Japón: rendimiento bruto de G1 y G2 y costo de su tramo, todo en hora de Tokio."""
+    minuto = velas.index.hour * 60 + velas.index.minute
+    velas = velas.assign(minuto=minuto)[(minuto >= MADRUGADA) & (minuto < CIERRE + ESPERA)]
+    dias = {d: g.set_index("minuto") for d, g in velas.groupby(velas.index.normalize())}
+    es, vacio, filas = set(gotobi(h)), pd.DataFrame({"abre": [], "alto": []}), []
     for d in h:
-        v = compra[d.date()]
-        ayer = compra.get((d - pd.Timedelta(days=1)).date())
+        v = dias.get(d, vacio)
         g1, stop = vender(v)
-        base = v.abre.get(FIJACION, np.nan)
-        g2 = base - ayer.abre.get(MADRUGADA, np.nan) if ayer is not None and d.day_of_week else np.nan
-        c1 = c2 = np.nan
-        if d in es:
-            a = venta[d.date()]
-            c1, c2 = (a.abre.get(m, np.nan) - v.abre.get(m, np.nan) for m in (CIERRE, FIJACION))
-        filas.append((d.date(), d.day_of_week, d in es, stop, *(x / base for x in (g1, g2, c1 + DESLIZ, c2 + DESLIZ))))
-    return pd.DataFrame(filas, columns=["fecha", "dia", "gotobi", "stop", "g1", "g2", "c1", "c2"])
+        base = precio(v, FIJACION)
+        g2 = base - precio(v, MADRUGADA) if d.day_of_week else np.nan  # el lunes a las 03:00 no hay mercado
+        costo = COSTOS[next(i for i, (a, b) in enumerate(TRAMOS) if a <= d.date() < b)]
+        filas.append((d.date(), d.day_of_week, d in es, stop, g1 / base, g2 / base, costo / base))
+    return pd.DataFrame(filas, columns=["fecha", "dia", "gotobi", "stop", "g1", "g2", "costo"])
 
 
-def operaciones(t: pd.DataFrame, regla: str, costo: str) -> pd.DataFrame:
+def operaciones(t: pd.DataFrame, regla: str) -> pd.DataFrame:
     """Una fila por gotobi. Exceso: además del costo, resta lo que da el mismo día de la semana sin gotobi, en el mismo tramo."""
     partes = []
     for a, b in TRAMOS:
         s = t[(t.fecha >= a) & (t.fecha < b)]
         control = s[~s.gotobi].groupby("dia")[regla].mean()
-        g = s[s.gotobi].dropna(subset=[regla, costo])
-        partes.append(pd.DataFrame({"fecha": g.fecha, "neto": g[regla] - g[costo], "x": g[regla] - g.dia.map(control) - g[costo],
-                                    "costo": g[costo], "bruto": g[regla], "stop": g.stop}))
+        g = s[s.gotobi].dropna(subset=[regla, "costo"])
+        partes.append(pd.DataFrame({"fecha": g.fecha, "neto": g[regla] - g.costo, "x": g[regla] - g.dia.map(control) - g.costo,
+                                    "costo": g.costo, "bruto": g[regla], "stop": g.stop}))
     return pd.concat(partes, ignore_index=True)
 
 
@@ -159,50 +164,44 @@ def informe(res: dict[str, dict], desc: dict[str, dict], pasa: dict[str, bool]) 
                  + (f"; barra dura (p < {dura:.4f}): {'sí' if v['juicio']['p'] < dura else 'no'}" if pasa[k] else ""))
     t += ["", "## Antes de costos (pb; solo describe)", "", "| idea y años | casos | bruto | costo | salta el stop |", "|---|---:|---:|---:|---:|"]
     t += [f"| {c} | {a['n']} | {a['bruto']:+.2f} | {a['costo']:.2f} | {a['stop']:.1f} % |" for c, a in desc.items()]
-    return "\n".join([*t, "", "## Datos", "", "- USD/JPY por minuto, compra y venta (Dukascopy); días hábiles de la bolsa de Japón", ""])
+    return "\n".join([*t, "", "## Datos", "", "- USD/JPY por minuto, precio de venta (HistData); días hábiles de la bolsa de Japón", ""])
 
 
-def cargar(h: pd.DatetimeIndex, carpeta: Path) -> tuple[dict, dict]:
+def cargar(carpeta: Path, anios: range) -> pd.DataFrame:
     carpeta.mkdir(parents=True, exist_ok=True)
-    dias = sorted({x.date() for d in h for x in (d, d - pd.Timedelta(days=1)) if x.day_of_week < 5})
-    pagos = [d.date() for d in gotobi(h)]
-    with ThreadPoolExecutor(3) as ex:
-        compra = dict(zip(dias, ex.map(lambda d: bajar(d, "BID", carpeta), dias), strict=True))
-        venta = dict(zip(pagos, ex.map(lambda d: bajar(d, "ASK", carpeta), pagos), strict=True))
-    return compra, venta
+    return pd.concat([bajar(a, carpeta) for a in anios]).sort_index()
 
 
-def sondeo(carpeta: Path) -> None:
-    """Formato, cobertura y margen entre compra y venta en unos días sueltos. No calcula ningún resultado."""
-    carpeta.mkdir(parents=True, exist_ok=True)
-    pagos = gotobi(habiles())
-    for d in (x.date() for x in pagos[::18]):  # uno por trimestre
-        b, a = bajar(d, "BID", carpeta), bajar(d, "ASK", carpeta)
-        m = (a.abre - b.abre).loc[FIJACION:CIERRE] / PIP
-        dia = (a.abre - b.abre) / PIP
-        print(f"{d} minutos {len(b)} {len(a)} ventana {len(m.dropna())} margen {m.median():.2f} (de {m.min():.2f} a {m.max():.2f}); "
-              f"día {dia.median():.2f}, cruzado {100 * (dia < 0).mean():.0f} %")
+def cobertura(t: pd.DataFrame) -> dict[str, dict]:
+    r = {}
+    for a, b in TRAMOS:
+        s = t[(t.fecha >= a) & (t.fecha < b)]
+        if len(s):
+            r[str(a)] = {"dias": len(s), "g1": s.g1.notna().mean(), "g2": s[s.dia > 0].g2.notna().mean()}
+    return r
 
 
 def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    datos = Path(carpeta) / "labr9"
-    if os.environ.get("SONDEO"):
-        return sondeo(datos)
-    h = habiles()
-    t = tabla(h, *cargar(h, datos))
-    for a, b in TRAMOS:
-        s = t[(t.fecha >= a) & (t.fecha < b)]
-        falta = {"g1": s.g1.notna().mean(), "g2": s[s.dia > 0].g2.notna().mean(), "costo": s[s.gotobi].c1.notna().mean()}
-        print(a, {k: round(v, 3) for k, v in falta.items()})
-        if min(falta.values()) < MINIMO:
-            raise SystemExit(f"Faltan demasiados días desde {a}: no se juzga")
-    ops = {G1: operaciones(t, "g1", "c1"), G2: operaciones(t, "g2", "c2")}
+    datos, h = Path(carpeta) / "labr9", habiles()
+    if os.environ.get("SONDEO"):  # formato y cobertura de dos años; no enseña ningún resultado
+        for anio in (2004, 2012):
+            v = cargar(datos, range(anio, anio + 1))
+            minutos = v.groupby(v.index.hour).size()
+            print(anio, len(v), v.index[0], v.index[-1], "minutos por hora de Tokio:", minutos.to_dict())
+            print("movimiento típico de un minuto:", v.abre.diff().abs().median(), cobertura(tabla(h[h.year == anio], v)))
+        return
+    t = tabla(h, cargar(datos, range(2004, 2025)))
+    cob = cobertura(t)
+    print(cob)
+    if min(min(c["g1"], c["g2"]) for c in cob.values()) < MINIMO:
+        raise SystemExit("Faltan demasiados días: no se juzga")
+    ops = {G1: operaciones(t, "g1"), G2: operaciones(t, "g2")}
     res = {k: historico(v, TRAMOS) for k, v in ops.items()}
     pasa, desc = veredicto(res), describir(ops)
     txt = informe(res, desc, pasa)
     RESULTADOS.write_text(txt, encoding="utf-8")
-    RESUMEN.write_text(json.dumps({"pasa": pasa, "detalle": res, "antes_de_costos": desc}, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    RESUMEN.write_text(json.dumps({"pasa": pasa, "detalle": res, "antes_de_costos": desc, "cobertura": cob}, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     print(txt)
 
 
