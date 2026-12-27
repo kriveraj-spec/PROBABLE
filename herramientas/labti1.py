@@ -42,17 +42,17 @@ GRUPOS = {
 FUERA = [x for g, xs in GRUPOS.items() if g != "gráfico" for x in xs]
 APUESTAS = ("acciones contra efectivo", "acciones contra bonos")
 COT = "https://publicreporting.cftc.gov/resource/6dca-aqww.csv"
-FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}&cosd=1985-01-01&coed=2024-12-31"
+FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}&cosd={}&coed=2024-12-31"
 ANIMO = "https://www.frbsf.org/wp-content/uploads/news_sentiment_data.xlsx"
 
 
 # ---------------------------------------------------------------- datos
-def fred(codigo: str, carpeta: Path) -> pd.Series:
+def fred(codigo: str, carpeta: Path, desde: str = "1985-01-01") -> pd.Series:
     """FRED no contesta desde la nube a quien dice ser un navegador; al cliente de Python sin disfraz, sí (LAB-COT1)."""
     ruta = carpeta / f"{codigo}.csv"
     if not ruta.exists():
         time.sleep(2)
-        with urllib.request.urlopen(urllib.request.Request(FRED.format(codigo), headers={"Accept": "*/*"}), timeout=120) as r:
+        with urllib.request.urlopen(urllib.request.Request(FRED.format(codigo, desde), headers={"Accept": "*/*"}), timeout=120) as r:
             ruta.write_bytes(r.read())
     d = pd.read_csv(ruta)
     return pd.Series(pd.to_numeric(d.iloc[:, 1], errors="coerce").to_numpy(), pd.to_datetime(d.iloc[:, 0])).dropna()

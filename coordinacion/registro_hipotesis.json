@@ -2399,8 +2399,27 @@
     "familia": "direccion",
     "informacion": "diez momentos poco frecuentes del índice y su rendimiento de uno a seis meses, 1926–2024 y otros países",
     "frecuencia": "mensual",
+    "etiqueta": "LAB-CC1",
+    "documento": "investigacion/LAB_CC1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0792,
+        "exceso": 0.023,
+        "variantes": 2,
+        "potencia": 0.7,
+        "nota": "p ajustada por Holm (0,0396 sin ajustar). «Nuevo máximo» a seis meses en cuatro mercados, 1991–2024. «Noviembre» p 0,21. No pasa ninguno. Esperar un momento sale peor que comprar ya en los diez.",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-CC2",
+    "descripcion": "Comprar cuando el índice hace su primer máximo anual tras tres meses sin ninguno y mantener seis meses, en otros países antes de 1991",
+    "familia": "tendencia",
+    "informacion": "primer máximo anual tras tres meses sin ninguno en índices mensuales de otros países, 1960–1990",
+    "frecuencia": "mensual",
     "etiqueta": "",
-    "documento": "investigacion/LAB_CC1.md",
+    "documento": "investigacion/LAB_CC2.md",
     "fases": {}
   }
 ]

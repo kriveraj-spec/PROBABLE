@@ -106,7 +106,7 @@ def tramo(d: pd.DataFrame, r: tuple[str, str]) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- prueba
-def ventajas(series: list[tuple[np.ndarray, np.ndarray]], rng: np.random.Generator, sorteos: int = SORTEOS) -> dict:
+def ventajas(series: list[tuple[np.ndarray, np.ndarray]], rng: np.random.Generator, sorteos: int = SORTEOS, anio: int = 250) -> dict:
     """`series`: por mercado, (señal, rendimiento futuro) del tramo. Media de la ventaja y p corriendo el calendario.
 
     El salto es la misma fracción del tramo en todos los mercados, para que sus pánicos sigan coincidiendo. Se compara la
@@ -115,13 +115,13 @@ def ventajas(series: list[tuple[np.ndarray, np.ndarray]], rng: np.random.Generat
     for s, y in series:
         ok = np.isfinite(y)
         i = np.flatnonzero(s[ok])
-        partes.append((i, y[ok] - y[ok].mean(), i * GRUPOS_POR_ANIO // 250))
+        partes.append((i, y[ok] - y[ok].mean(), i * GRUPOS_POR_ANIO // anio))
     n = sum(len(i) for i, _, _ in partes)
     if n < 5:
         return {"n": n, "ventaja": 0.0, "p": 1.0}
     k = 1 + max(int(g.max()) for i, _, g in partes if len(i))
     corto = min(len(e) for _, e, _ in partes)
-    salto = np.r_[0.0, rng.uniform(min(250 / corto, 0.25), 1 - min(250 / corto, 0.25), sorteos)]  # el primero es lo real
+    salto = np.r_[0.0, rng.uniform(min(anio / corto, 0.25), 1 - min(anio / corto, 0.25), sorteos)]  # el primero es lo real
     grupos = np.zeros((len(salto), k))
     for i, e, g in partes:
         v = e[(i[None, :] + (salto * len(e)).astype(int)[:, None]) % len(e)]

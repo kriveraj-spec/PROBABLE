@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 48 hipótesis (9775 variantes en diseño) y 42 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 49 hipótesis (9777 variantes en diseño) y 43 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -816,5 +816,11 @@ Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-CC1: Experto en cuándo comprar: diez momentos poco frecuentes del índice contra comprar un día cualquiera, de uno a seis meses, y si conviene esperarlos
 
 Usa diez momentos poco frecuentes del índice y su rendimiento de uno a seis meses, 1926–2024 y otros países, con frecuencia mensual.
+En diseño no la superó: p = 0.0792 (umbral 0.05), exceso medio +2.300 %, 2 variante(s). P ajustada por Holm (0,0396 sin ajustar). «Nuevo máximo» a seis meses en cuatro mercados, 1991–2024. «Noviembre» p 0,21. No pasa ninguno. Esperar un momento sale peor que comprar ya en los diez..
+Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CC1_resultados.md`.
+
+### LAB-CC2: Comprar cuando el índice hace su primer máximo anual tras tres meses sin ninguno y mantener seis meses, en otros países antes de 1991
+
+Usa primer máximo anual tras tres meses sin ninguno en índices mensuales de otros países, 1960–1990, con frecuencia mensual.
 Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CC1.md`.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CC2.md`.
