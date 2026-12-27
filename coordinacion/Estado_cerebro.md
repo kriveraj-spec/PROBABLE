@@ -759,6 +759,12 @@ Usa orden semanal entre 49 industrias con 16 lecturas de gráfico juntas y pesos
 En diseño no la superó: p = 0.371 (umbral 0.05), exceso medio +0.017 %, 1 variante(s). No pasa: hacían falta los dos tramos. 1975–2024: +6,4 pb por semana con costo, p 0,018. 2010–2024: +1,7, p 0,37. La subida de 12 meses sola, que era la comparación, dio +9,5 (p 0,047) en 2010–2024 y sigue como pista..
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TR1_resultados.md`.
 
+### LAB-MM4: El rebote de las acciones perdedoras en otros países según su año de impuestos: Europa y Japón en enero, Asia-Pacífico sin Japón en julio
+
+Usa Carteras diarias regionales de Kenneth French 1990–2024, empresas grandes; Holm sobre 3 y las dos mitades positivas, con frecuencia anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM4.md`.
+
 ### LAB-RG1: Rango de 1, 2 y 5 sesiones para 79 activos con su volatilidad reciente y sus errores pasados
 
 Usa rango de 1, 2 y 5 sesiones de 79 activos con volatilidad reciente y cuantiles de sus errores, con frecuencia diaria.

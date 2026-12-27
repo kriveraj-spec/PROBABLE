@@ -29,15 +29,15 @@ P_MAX = 0.05
 
 
 def ventanas(cartera: pd.Series, mercado: pd.Series, costo: float, *, solo_enero: bool = True, cubrir: bool = True,
-             saltar_primera: bool = False) -> pd.DataFrame:
+             saltar_primera: bool = False, mes: int = 1) -> pd.DataFrame:
     """Cartera menos β veces el mercado desde la última sesión de un mes hasta la cuarta del siguiente.
-    β sale de las 250 sesiones anteriores a la entrada. `saltar_primera` entra un día después."""
+    β sale de las 250 sesiones anteriores a la entrada. `saltar_primera` entra un día después; `mes` cambia enero por otro mes."""
     ses = list(cartera.index)
     p, m = cartera.to_numpy(float), mercado.reindex(cartera.index).to_numpy(float)
     filas = []
     for i in range(VENTANA_BETA + 1, len(ses) - SESIONES_ENERO + 1):
         # i = primera sesión del mes; i−1 = última del mes anterior
-        if ses[i].month == ses[i - 1].month or (solo_enero and ses[i].month != 1):
+        if ses[i].month == ses[i - 1].month or (solo_enero and ses[i].month != mes):
             continue
         a, b = p[i - 1 - VENTANA_BETA:i - 1], m[i - 1 - VENTANA_BETA:i - 1]
         beta = np.cov(a, b)[0, 1] / np.var(b, ddof=1) if cubrir else 1.0
