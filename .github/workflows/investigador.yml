@@ -1,22 +1,50 @@
-# Investigador autónomo de PROBABLE (pedido de Rivera, 21-dic-2026): cada noche elige por curiosidad qué leer en
+# Investigador autónomo de PROBABLE (pedido de Rivera, 21-dic-2026): cuatro veces al día elige por curiosidad qué leer en
 # fuentes abiertas que permiten acceso automático (API pública de arXiv), lo cruza con su memoria y guarda los
-# hallazgos con fuente y fecha en la rama `investigador`. No usa claves, no decide ni opera. ~1 minuto por noche.
+# hallazgos con fuente y fecha en la rama `investigador`. No usa claves, no decide ni opera. Unos minutos por tanda.
 name: Investigador
 
 on:
   schedule:
-    - cron: "41 6 * * *"
+    - cron: "41 */6 * * *"  # Rivera, 27-dic-2026: «que no pare»; cuatro tandas caben en el cupo gratis
   workflow_dispatch:
     inputs:
       presupuesto:
         description: "Temas por tanda"
         default: "3"
+      solo_conexion:
+        description: "Solo probar las claves de YouTube y Gemini"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
+  # Dice en palabras si cada clave sirve. No guarda nada ni muestra las claves.
+  conexion:
+    if: inputs.solo_conexion
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch)
+        run: uv sync --locked --no-install-package torch
+      - name: Probar las claves
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          set -o pipefail
+          uv run --locked --no-sync python -m herramientas.redes conexion | tee -a "$GITHUB_STEP_SUMMARY"
   investigar:
+    if: ${{ !inputs.solo_conexion }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
