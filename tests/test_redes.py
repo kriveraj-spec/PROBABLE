@@ -130,6 +130,25 @@ def test_canales_seguidos_sin_gastar_busquedas():
     assert redes.interes(videos[0], []) == pytest.approx(redes.interes(suelto, []) + 0.5)
 
 
+def test_lo_pegado_no_pierde_su_lugar_si_sale_en_un_canal():
+    red = Red()
+    pegado = [{"enlace": "https://youtu.be/bbbbbbbbbbb"}]  # dura 30 s: solo se lee porque lo pegó Rivera
+    redes.tanda({}, [], pegado, "x", {"youtube": "K1", "gemini": "K2"}, traer=red, pausa=0)
+    assert "bbbbbbbbbbb" in next(str(q) for q in red.pedidos if q[0].startswith(redes.GEMINI))
+
+
+def test_si_fallan_los_canales_queda_la_busqueda():
+    class SinCanales(Red):
+        def __call__(self, url, *a, **k):
+            if "/channels?" in url:
+                raise TimeoutError
+            return super().__call__(url, *a, **k)
+    red = SinCanales()
+    _, notas = redes.tanda({}, [], [], "x", {"youtube": "K1", "gemini": "K2"}, traer=red, pausa=0)
+    assert any("aaaaaaaaaaa" in str(q) for q in red.pedidos if q[0].startswith(redes.GEMINI))
+    assert any("los canales fallaron" in n for n in notas)
+
+
 def test_conexion_dice_que_falta_y_que_arreglar():
     bien, notas = redes.conexion({"youtube": "K1", "gemini": "K2"}, Red(), ("Uno",))
     assert bien and any("YouTube: funciona" in n for n in notas) and any(n.startswith("Video: Gemini vio") for n in notas)

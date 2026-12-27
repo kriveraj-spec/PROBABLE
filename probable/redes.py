@@ -487,13 +487,22 @@ def tanda(estado: dict, ideas: list[dict], pegados: list[dict], cuando: str, cla
         turno = [CONSULTAS[(2 * n + k) % len(CONSULTAS)] for k in range(2)]
         try:
             videos = buscar_youtube(turno, yt, traer)
-            # Los de los canales van al final: si un video sale en los dos, queda marcado como seguido.
-            seguidos, sin_leer = ultimos_de_canales(CANALES, yt, traer)
-            pubs += [*videos, *seguidos]
-            notas.append(f"YouTube: {len(videos)} videos para «{turno[0][0]}» y «{turno[1][0]}», y {len(seguidos)} de los canales que se siguen"
-                         + (f"; no se encontró {', '.join(sin_leer)}" if sin_leer else ""))
+            pubs += videos
+            notas.append(f"YouTube: {len(videos)} videos para «{turno[0][0]}» y «{turno[1][0]}»")
         except (OSError, ValueError) as err:
             notas.append(f"YouTube: la búsqueda falló ({_motivo(err)})")
+        # Aparte: si los canales fallan, lo que encontró la búsqueda se queda.
+        try:
+            seguidos, sin_leer = ultimos_de_canales(CANALES, yt, traer)
+            pubs += seguidos
+            notas.append(f"YouTube: {len(seguidos)} videos de los canales que se siguen"
+                         + (f"; no se encontró {', '.join(sin_leer)}" if sin_leer else ""))
+        except (OSError, ValueError) as err:
+            notas.append(f"YouTube: los canales fallaron ({_motivo(err)})")
+        # Lo que pegó Rivera sigue siendo suyo aunque también salga en la búsqueda o en un canal.
+        de_rivera = {p.id for p in pubs if p.pegado}
+        for p in pubs:
+            p.pegado = p.id in de_rivera
     else:
         notas.append("YouTube: falta la clave YOUTUBE_API_KEY; no se buscaron videos")
     estado["tandas"] = estado.get("tandas", 0) + 1
