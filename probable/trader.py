@@ -17,9 +17,14 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 
+<<<<<<< HEAD
 from probable import cot, mente
+=======
+from probable import lectura, mente
+>>>>>>> origin/main
 
 LADO = {1: "sube", -1: "baja", 0: "nada claro"}
+VERSION = 2  # 2: el gráfico suma 4 horas, día, semana y mes ya cerrados (27-dic-2026)
 MIN_VOCES = 2  # con una sola familia no hay inclinación
 MIN_CASOS = 200  # antes de eso, el marcador en vivo no dice nada
 FOOTPRINT_MIN = 0.05  # parte del volumen que tiene que dominar un lado
@@ -98,11 +103,18 @@ def voces(s: mente.Saber, a: str, ahora: datetime) -> list[Voz]:
         return _dia_ny(t) < ses.isoformat() or (abierta and _horas(t, ahora) > EDAD_MAX)
     out = []
     m = (s.ojos.get("miradas") or {}).get(a) or {}
+    lec = s.lectura.get(a) or {}
+    cerrados = lectura.lados(lec) if lec.get("fecha", "") >= cerrada.isoformat() else {}
     if m.get("tendencia"):
         t = m["tendencia"]
         vela = s.ojos.get("cierre_vela") or s.ojos.get("cuando")
+        if cerrados and not pasada(vela):  # los plazos largos, de sus velas cerradas; sigue siendo una sola voz
+            t = {k: v for k, v in t.items() if k not in ("semana", "mes")} | {k: lectura.PALABRA[v] for k, v in cerrados.items()}
         out.append(Voz("gráfico", _signo(sum({"sube": 1, "baja": -1}.get(x, 0) for x in t.values())),
                        ", ".join(f"{k} {v}" for k, v in t.items()), _dia_ny(vela), pasada(vela)))
+    if cerrados and not (out and not out[0].vieja):  # sin vela al día orienta, pero no alcanza para entrar
+        out.append(Voz("gráfico al cierre", _signo(sum(cerrados.values())), ", ".join(f"{k} {lectura.PALABRA[v]}" for k, v in cerrados.items()),
+                       lec["fecha"]))
     g = s.graficos.get(a)
     if g:
         x = list(g["senales"].values())
@@ -271,6 +283,33 @@ def _monto(d: Decision, monto: float = 100) -> str:
     return "Riesgo: no tengo su rango medido, así que no te invento cuánto puedes perder."
 
 
+def marcador_planes(filas: list[dict]) -> str:
+    x = [f for f in filas if f.get("fin") in ("objetivo", "stop", "tiempo")]
+    if not x:
+        return "Los anoto cada noche y los califico a los 10 días; todavía no venció ninguno."
+    return (f"En vivo terminaron {len(x):,}: {100 * sum(f['fin'] == 'objetivo' for f in x) / len(x):.0f} % llegó al objetivo 1 y "
+            f"{100 * sum(f['fin'] == 'stop' for f in x) / len(x):.0f} % cayó al stop. En promedio, {sum(f['pct'] for f in x) / len(x):+.2%} por plan, sin costos.")
+
+
+def plan_en_palabras(d: Decision, p: dict, filas: list[dict]) -> list[str]:
+    """El plan de la app de análisis, con lo que ella no dice: cuántas veces hace falta acertar y cuántas se acierta (LAB-PL1)."""
+    veces = lambda x: f"{x[0]['precio']:,.2f} ({x[0]['toques']} {'giro' if x[0]['toques'] == 1 else 'giros'})" if x else "no veo"
+    out = [f"Niveles: soporte {veces(p.get('soportes'))}, resistencia {veces(p.get('resistencias'))}. Figura: {p.get('figura') or 'ninguna clara'}."] if p.get("cierre") else []
+    if not p["lado"]:
+        return [*out, f"Sin plan de gráfico: {p['sin_plan']}."]
+    t1, t2 = p["objetivos"]
+    out.append(f"Plan del gráfico (lo describe, no abre nada): si {'comprara' if p['lado'] > 0 else 'vendiera'}, entrada {p['entrada']:,.2f}, stop {p['stop']:,.2f}, "
+               f"objetivos {t1:,.2f} y {t2:,.2f}. Arriesgo {p['riesgo_pct']:.1f} % para buscar {p['beneficio_riesgo'][0]:.2f} veces eso.")
+    if ch := p.get("chances"):
+        out.append(f"Ojo con esa proporción: llega antes al objetivo 1 el {100 * ch['objetivo']:.0f} % de las veces y al stop el {100 * ch['stop']:.0f} %. Si saliera "
+                   f"entero en el objetivo 1, de los que tocan uno de los dos ganaría el {100 * ch['objetivo'] / max(ch['objetivo'] + ch['stop'], 1e-9):.0f} %, y hace falta {100 * p['base']:.0f} % para empatar. En 2022–2024 estos planes, que cobran la mitad en cada objetivo, perdieron un poco tras costos. {marcador_planes(filas)}")
+    if d.pierde and p["riesgo_pct"] / 100 < d.pierde[p["lado"]]:
+        out.append("El stop queda dentro de lo que se mueve en un solo día malo: puede saltar sin que la lectura haya cambiado.")
+    if d.inclina and d.inclina != p["lado"]:
+        out.append("El plan va al revés de mi inclinación: otra razón para esperar.")
+    return out
+
+
 def contar(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
     """La decisión en palabras: qué hago, por qué, qué dice cada fuente, dónde se cae la lectura y cuánto se arriesga."""
     d = decidir(s, a, ahora)
@@ -279,11 +318,16 @@ def contar(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
     if vivas:
         out.append("Lo que miré:")
         out += [f"- {v.familia[0].upper() + v.familia[1:]}: {v.texto} → {LADO[v.lado]}." for v in vivas]
+    lec = s.lectura.get(a) or {}
+    if lec.get("fecha", "") >= _ultimo_cierre(ahora).isoformat() and (fr := lectura.frases(lec)):
+        out.append(f"En el gráfico diario (cierre del {lec['fecha']}), " + "; ".join(fr) + ".")
+    pl = lec.get("plan") or {}
+    pl = pl if pl.get("fecha", "") >= _ultimo_cierre(ahora).isoformat() else {}
     if d.inclina:
         out.append(f"Si me obligas a elegir, me inclino a que {LADO[d.inclina]} ({d.a_favor} de {d.opinan} fuentes). Tómalo como una "
                    f"moneda: en mis pruebas juntar indicadores acertó entre 46 y 51 %. {marcador(s.trader)}")
         nivel = d.soporte if d.inclina > 0 else d.resistencia
-        if nivel:
+        if nivel and not pl:
             out.append(f"Esa lectura se cae si cierra {'debajo' if d.inclina > 0 else 'encima'} de {nivel:,.2f}.")
     elif vivas:
         out.append("Las fuentes no se ponen de acuerdo: ni siquiera tengo una inclinación.")
@@ -291,6 +335,8 @@ def contar(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
         out.append("No tengo una lectura al día de su gráfico ni de sus indicadores.")
     if d.al_extremo:
         out.append(f"Ojo: está pegado al {d.al_extremo} del día. Entrar ahí es perseguir el precio.")
+    if pl:
+        out += plan_en_palabras(d, pl, s.planes)
     out.append(_monto(d))
     if posiciones := cot.contar(s.cot, a, ahora.astimezone(mente.NY).date()):
         out.append(posiciones)
@@ -350,7 +396,7 @@ def anotar(s: mente.Saber, ahora: datetime, filas: list[dict]) -> list[dict]:
     ya = {(f["sesion"], f["activo"]) for f in filas}
     return [{"sesion": sesion.isoformat(), "activo": d.activo, "accion": d.accion, "inclina": d.inclina, "a_favor": d.a_favor,
              "opinan": d.opinan, "base": base, "cierre_base": g["cierre"], "voces": {v.familia: v.lado for v in d.voces if not v.vieja},
-             "registrada": d.cuando}
+             "registrada": d.cuando, "version": VERSION}
             for d in todas(s, ahora) if (g := s.graficos.get(d.activo)) and g["fecha"] == base and (sesion.isoformat(), d.activo) not in ya]
 
 
@@ -370,7 +416,7 @@ def calificar(filas: list[dict], cierres: dict[tuple[str, str], float]) -> int:
 _MEJOR = re.compile(r"mejor (oportunidad|jugada|activo|operacion|entrada|trade)|busca (lo|el|la) mejor|oportunidad(es)?\b|"
                     r"que (compro|compras|comprarias|vendo|vendes|venderias|activo)\b|donde (entro|entras|entrarias|esta lo mejor)")
 _DECIDE = re.compile(r"que (hago|harias|haces) con|compro o vendo|comprar o vender|(sube|subira|subir) o (baja|bajara|bajar)|analiza|"
-                     r"(compro|vendo|entro|compras|vendes|comprarias|venderias|entrarias)\b|indicador|como (lo|la) ves|que dice[ns]?\b|decide|decision")
+                     r"(compro|vendo|entro|compras|vendes|comprarias|venderias|entrarias)\b|indicador|como (lo|la) ves|que dice[ns]?\b|decide|decision|\bplan\b|\bstop\b|objetivos?\b|soporte|resistencia|\bmacd\b")
 
 
 def intencion(pregunta: str, activos: list[str]) -> str | None:

@@ -43,6 +43,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
 - **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
 
+## 27 de diciembre de 2026 · Claude · Lo que muestra una app de análisis ya cuenta en la decisión
+
+- **Pedido de Rivera (con capturas de una app):** «primero q cuente todo ello integralo… y sigue mejorando el cerebro, indicadores y ello». La interfaz queda para después.
+- **Plazos:** `probable/lectura.py` lee 4 horas, día, semana y mes en los 79 activos, solo con velas cerradas, con media de 20 y MACD en palabras. Entra en la voz del gráfico, que sigue siendo una sola. Las inclinaciones anotadas llevan `version: 2` para no mezclar el marcador.
+- **Plan:** la decisión muestra soportes y resistencias con sus toques, figura, entrada, stop, dos objetivos y beneficio/riesgo (`probable/plan.py`, del PR 280). Al lado dice cuántas veces llega al objetivo y cuántas hacen falta para empatar, y avisa si el stop cabe en un solo día malo.
+- **No abre nada:** en LAB-PL1 seguir esos planes perdió unos 7 pb por operación en 2022–2024. Se anota cada plan y a las 10 sesiones se califica (`salidas/planes.jsonl`, rama `experimentador`).
+- **PR 277 fusionado** con el sí de Rivera. La corrida desde main terminó bien: los pasos de la sombra y del libro ya no fallan; no había señales nuevas que anotar.
+- **No toca** paper.yml, órdenes ni límites de ningún libro.
+
 ## 26 de diciembre de 2026 · Claude · Riesgo medido en los 79 activos y un arreglo de la noche (LAB-RG1)
 
 - **Pedido de Rivera:** «sigue con todo».
