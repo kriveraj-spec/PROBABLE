@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Práctica a ciegas de operaciones completas (LAB-GB1, por correr)
+
+- **Pedido de Rivera:** muchísimas simulaciones de operaciones reales sin saber el resultado, con todo lo integrado.
+- **Reglas subidas antes de ver datos** ([protocolo](../investigacion/LAB_GB1.md)): hasta 50.000 vidas en 2016–2021, donde PROBABLE elige esperar o entrar, lado, stop, objetivo y salida, y un examen único en 2022–2024. Comprar siempre no puntúa.
+- **Fuera:** titulares, footprint, lectura dentro del día y los niveles del PR 280. No toca órdenes ni lo que corre en vivo.
+
 ## 26 de diciembre de 2026 · Claude · Dos ideas más de Quantpedia (LAB-R7)
 
 - **Pedido de Rivera:** hacer lo mejor sin YouTube por ahora. Se leyeron 50 títulos más del blog; solo dos ideas tenían regla clara y años que su autor no miró.
