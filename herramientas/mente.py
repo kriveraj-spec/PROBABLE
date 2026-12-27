@@ -66,6 +66,7 @@ def sentir(s: mente.Saber) -> None:
     s.footprint = s.footprint or _de_rama("footprint", "salidas/footprint_resumen.json")
     s.movimientos = s.movimientos or _de_rama("movimientos", "salidas/movimientos_resumen.json")
     s.indicadores = s.indicadores or _de_rama("indicadores", "salidas/indicadores_tv.json")
+    s.mundo = s.mundo or _de_rama("novedades", "salidas/novedades_resumen.json")
     s.cuentas = s.cuentas or _de_rama("cuentas", "salidas/cuentas/resumen.json")
 
 

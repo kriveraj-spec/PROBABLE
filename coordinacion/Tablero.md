@@ -10,6 +10,16 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Seguidor:** `movimientos.yml` lee cada madrugada (2:41 Lima, martes a sábado) carteras 13F, activistas, directivos y congresistas, lo guarda en la rama `movimientos` y califica lo que vio a tiempo. La mente contesta «¿qué compró Buffett?». No vota ni ordena. Dos ensayos en la nube salieron bien.
 - **Decide Rivera:** fusionar el PR. El seguidor empieza a correr solo después de eso.
 
+## 27 de diciembre de 2026 · Claude · PROBABLE se entera de lo que pasa afuera (LAB-NV1 y LAB-NV2)
+
+- **Pedido de Rivera:** «sigue investigando todo innovando y mejorando el pensamiento de probable, su conciencia en internet que funcione».
+- **Qué se encontró:** los titulares solo se recogían de lunes a viernes con la bolsa abierta (los últimos, del 25), casi todos de NVDA, AAPL y MSFT; el reloj de GitHub se salta corridas y nadie avisaba.
+- **Qué hay ahora:** un lector propio (`novedades.yml`, rama `novedades`) con once fuentes gratis, que también se despierta con la cuenta paper, el footprint, el experimentador y el investigador. Si una fuente cae, las demás siguen y PROBABLE dice de qué no está enterada.
+- **Qué piensa con eso:** qué salió desde la última vez, a quién toca, si toca algo que tiene abierto y qué tan probable es un día fuerte. Lo anota antes de que abra la bolsa y lo revisa después.
+- **Qué mueve de verdad:** de las empresas, solo los resultados del trimestre (72 % de días fuertes contra 26 % normal, [LAB-NV1](../investigacion/LAB_NV1_resultados.md)); los demás documentos juntos no ayudan. El bono del Tesoro en días de empleo (53 % contra 29 %), Fed e inflación, y la bolsa en días de empleo, comprobado en 1994–2015 ([LAB-NV2](../investigacion/LAB_NV2_resultados.md)). Nada de esto dice hacia dónde: no vota ni abre operaciones.
+- **Probado:** lectura completa con internet y precios reales desde GitHub: 95 novedades en cuatro días, ninguna fuente caída, y la segunda lectura no repitió nada.
+- **Falta:** el flujo nuevo solo puede correr cuando esté en main. Después, ver cuántas veces al día lee de verdad y la primera nota de sus expectativas. **Decide Rivera:** fusionar el PR.
+
 ## 26 de diciembre de 2026 · Claude · El calendario de energía de otro blog (LAB-R8)
 
 - **Pedido de Rivera:** «sigue con todo», con YouTube en pausa. Se miraron cinco blogs gratis más; solo uno (Lay Quant) daba una regla completa, sin probar aquí y con años que su autor no miró.

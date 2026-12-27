@@ -334,6 +334,9 @@ def contar(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
     if pl:
         out += plan_en_palabras(d, pl, s.planes)
     out.append(_monto(d))
+    if s.mundo:
+        from probable import mundo
+        out += mundo.de_activo(s, a, ahora)
     if d.titulares:
         out.append("Titulares recientes (los leo como contexto, no como señal): " + " · ".join(d.titulares))
     if viejas:
