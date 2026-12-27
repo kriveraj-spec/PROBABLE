@@ -816,7 +816,7 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 ### LAB-GB1: Práctica a ciegas de operaciones completas: esperar o entrar, lado, stop, objetivo y salida en 79 activos
 
 Usa resultado de operaciones completas con stop, objetivo y plazo en 79 activos diarios, con frecuencia diaria.
-En diseño no la superó: p = 0.469 (umbral 0.05), exceso medio -2.900 %, 2 variante(s). H2, contra el mismo lado y plan un día cualquiera, 2022–2024, en R por operación. H1 (gana neto) p 0,116. No pasa: aprendió a comprar (99 %). La práctica repetía días dentro de una vida; corregido en LAB-GB1b..
+En diseño no la superó: p = 0.469 (umbral 0.05), exceso medio -2.900 %, 2 variante(s). H2, contra el mismo lado y plan un día cualquiera, 2022–2024, en R por operación. H1 (gana neto) p 0,116. No pasa: aprendió a comprar (99 %). La práctica repetía días dentro de una vida; corregido en LAB-GB1b. LAB-GB1b, sin días repetidos: en 40.000 vidas la forma elegida es no operar; la mejor que opera pierde 1,02 milésimas de R contra un día cualquiera (error 0,21). Sin examen..
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_GB1_resultados.md`.
 
 ### LAB-TI1: Todo integrado: gráfico más noticias, miedo, crédito, empleo semanal, posiciones y fechas en un modelo semanal que solo actúa con convicción, 2005–2024

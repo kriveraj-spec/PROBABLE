@@ -2,13 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
-## 27 de diciembre de 2026 · Claude · Todo integrado y práctica a ciegas: ninguna pasa todavía (LAB-TI1 y LAB-GB1)
+## 27 de diciembre de 2026 · Claude · Todo integrado y práctica a ciegas: ninguna pasa (LAB-TI1, GB1, CC1 y CC2)
 
 - **Pedido de Rivera:** subir el acierto usando todo, no solo gráficos, y practicar muchísimas operaciones sin saber el resultado.
 - **Todo integrado** ([protocolo](../investigacion/LAB_TI1.md), [resultados](../investigacion/LAB_TI1_resultados.md)): gráfico, noticias desde 1980, miedo, crédito, empleo, posiciones y fechas en un modelo que solo actúa con convicción. Acierta 61,5 % en 2005–2024, pero casi siempre compra, y comprar cualquier semana acierta 58,0 %. No pasa.
 - **Práctica a ciegas** ([protocolo](../investigacion/LAB_GB1.md), [resultados](../investigacion/LAB_GB1_resultados.md)): 40.112 vidas y 27,6 millones de operaciones. En 2022–2024 gana algo, pero menos que comprar un día cualquiera. No pasa.
-- **Error encontrado y corregido:** una vida podía repetir los mismos días, y PROBABLE los memorizaba. También pasaba en LAB-64, 64b y 65; sus veredictos no cambian. La práctica corregida (LAB-GB1b) corre ahora.
+- **Error encontrado y corregido:** una vida podía repetir los mismos días, y PROBABLE los memorizaba. También pasaba en LAB-64, 64b y 65; sus veredictos no cambian. La práctica corregida ([LAB-GB1b](../investigacion/LAB_GB1b_resultados.md), 40.000 vidas) aprendió que lo mejor es no operar: toda forma que opera rinde menos que comprar un día cualquiera. No pasa.
 - **Cuándo comprar** (pedido de Rivera; [LAB-CC1](../investigacion/LAB_CC1_resultados.md) y [LAB-CC2](../investigacion/LAB_CC2_resultados.md)): diez momentos desde 1927 contra comprar un día cualquiera. Ninguno pasa. Comprar tras caídas no ayuda y esperar sale peor que comprar ya. «Nuevo máximo» casi pasa en 1991–2024 (+2,3 % a seis meses), pero en 15 países de 1960–1990 baja a +1,0 % (p 0,16). Queda cerrado.
+- **Decide Rivera:** guardar el PR 283 en main.
 - Lecciones: L-GB1, L-TI1, L-CC1 y L-CC2. No toca órdenes ni lo que corre en vivo.
 
 ## 27 de diciembre de 2026 · Claude · PROBABLE se entera de lo que pasa afuera (LAB-NV1 y LAB-NV2)
