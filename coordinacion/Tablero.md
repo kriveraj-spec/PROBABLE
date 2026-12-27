@@ -2,6 +2,11 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Todo integrado, con lo que no sale del gráfico (LAB-TI1, por correr)
+
+- **Pedido de Rivera:** subir el acierto usando todo, no solo gráficos.
+- **Reglas subidas antes de ver resultados** ([protocolo](../investigacion/LAB_TI1.md)): un solo modelo semanal con gráfico, noticias desde 1980, miedo, crédito, empleo, posiciones y fechas. Solo actúa cuando está más seguro que en el 75 % de sus semanas anteriores. Se juzga una vez en 2005–2024.
+
 ## 27 de diciembre de 2026 · Claude · Práctica a ciegas de operaciones completas (LAB-GB1, por correr)
 
 - **Pedido de Rivera:** muchísimas simulaciones de operaciones reales sin saber el resultado, con todo lo integrado.
