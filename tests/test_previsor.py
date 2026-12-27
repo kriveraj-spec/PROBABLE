@@ -81,3 +81,8 @@ def test_azar_no_pasa_y_un_efecto_plantado_se_ve(efecto, monkeypatch):
     r = labpv1.estudiar(falsa(efecto), vueltas=40, hoja=100)
     assert r["pasa"]["H1"] == r["pasa"]["H2"] == bool(efecto) and not r["pasa"]["H3"]
     assert any("Holm" in x for x in labpv1.escribir(r, 1))
+
+
+def test_no_aprende_de_respuestas_que_aun_no_se_saben():
+    t = pd.DataFrame({"fecha": pd.to_datetime(["2021-12-30", "2021-12-31", "2021-12-31"])})
+    assert len(labpv1.conocido(t, "hoy")) == 3 and len(labpv1.conocido(t, "manana")) == 1

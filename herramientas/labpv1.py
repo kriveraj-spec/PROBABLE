@@ -38,21 +38,28 @@ def prueba(x: np.ndarray) -> dict:
     return bootstrap(x, bloque=10, semilla=SEMILLA)
 
 
-def estudiar(t: pd.DataFrame, **ajuste) -> dict:
-    """Toda la prueba sobre una tabla con los dos lados. Devuelve lo que hace falta para el informe."""
+def conocido(t: pd.DataFrame, plazo: str) -> pd.DataFrame:
+    """Quita la última sesión cuando la respuesta se sabe al cierre de la siguiente: esa ya es del tramo que se juzga."""
+    return t if plazo == "hoy" else t.loc[t.fecha < t.fecha.max()]
+
+
+def estudiar(t: pd.DataFrame, previa: pd.DataFrame | None = None, **ajuste) -> dict:
+    """Toda la prueba sobre una tabla con los dos lados. `previa` es la misma tabla con el perfil horario medido solo hasta
+    2020, para elegir en 2021. Devuelve lo que hace falta para el informe."""
+    previa = t if previa is None else previa
     r = {"h": {}, "eleccion": {}, "ver": {}}
-    antes, eleg, dis, ver = (t.loc[t.fecha < ELIGE], t.loc[(t.fecha >= ELIGE) & (t.fecha < CORTE)],
+    antes, eleg, dis, ver = (previa.loc[previa.fecha < ELIGE], previa.loc[(previa.fecha >= ELIGE) & (previa.fecha < CORTE)],
                              t.loc[t.fecha < CORTE], t.loc[t.fecha >= CORTE])
     for n, plazo in enumerate(pv.PLAZOS):
         u = f"u_{plazo}"
         e = eleg.loc[eleg[u].notna()]
-        p = pv.prever(pv.aprender(antes, plazo, SEMILLA, **ajuste), e, NOTA)
+        p = pv.prever(pv.aprender(conocido(antes, plazo), plazo, SEMILLA, **ajuste), e, NOTA)
         notas = {f: float(por_dia(e.fecha, brier(q, e[u].to_numpy())).mean()) for f, q in p.items()}
         forma = min(pv.FORMAS, key=notas.get)
         base = min(pv.BASES, key=notas.get)
         r["eleccion"][plazo] = {"forma": forma, "base": base, "notas": notas}
         print(plazo, forma, base, notas, flush=True)
-        sabe = pv.aprender(dis, plazo, SEMILLA, **ajuste)
+        sabe = pv.aprender(conocido(dis, plazo), plazo, SEMILLA, **ajuste)
         v = ver.loc[ver[u].notna()]
         p = pv.prever(sabe, v, NOTA)
         b = {f: brier(q, v[u].to_numpy()) for f, q in p.items()}
@@ -68,7 +75,7 @@ def estudiar(t: pd.DataFrame, **ajuste) -> dict:
             r["h"]["H4"] = prueba(por_dia(r["espera"][forma].fecha, r["espera"][forma].gana.to_numpy()))
             r["forma_espera"] = forma
         del sabe
-    m, tasa = pv.ajustar_primero(dis, **({"hoja": ajuste["hoja"]} if "hoja" in ajuste else {}))
+    m, tasa = pv.ajustar_primero(conocido(dis, "manana"), **({"hoja": ajuste["hoja"]} if "hoja" in ajuste else {}))
     v = ver.loc[(ver.lado == 1) & ver.primero.notna()]
     q, y = m.predict_proba(v[["k", *pv.RASGOS]].to_numpy(np.float32))[:, 1], v.primero.to_numpy(float)
     a, b = (q - y) ** 2, (tasa - y) ** 2
@@ -146,10 +153,10 @@ def main(carpeta: Path) -> None:
         barras = dict(zip(dias.UNIVERSO, ej.map(lambda a: laboj1.velas(a, carpeta), dias.UNIVERSO)))
     paneles = [ojos.panel(b, a, cts) for a, b in barras.items()]
     del barras
-    prf = ojos.perfil(paneles, "2021-12-31")
-    t = pd.concat([pv.tabla(paneles, prf, lado) for lado in ojos.LADOS.values()], ignore_index=True)
+    t, previa = (pd.concat([pv.tabla(paneles, prf, lado) for lado in ojos.LADOS.values()], ignore_index=True)
+                 for prf in (ojos.perfil(paneles, "2021-12-31"), ojos.perfil(paneles, "2020-12-31")))
     print(f"{len(paneles)} activos, {len(t):,} miradas", flush=True)
-    L = escribir(estudiar(t), int((t.fecha < CORTE).sum()))
+    L = escribir(estudiar(t, previa), int((t.fecha < CORTE).sum()))
     RESULTADOS.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L), flush=True)
 

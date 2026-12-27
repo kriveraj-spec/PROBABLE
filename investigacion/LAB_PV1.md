@@ -52,3 +52,7 @@ Objeción: «2022–2024 ya se miró muchas veces». Respuesta: nunca con esta p
 ```propuesta
 {"id": "LAB-PV1", "mecanismo": "La volatilidad se agrupa y sigue un horario, así que el recorrido que queda depende de lo que el gráfico ya hizo; el precio podría volver a niveles cercanos si quien da liquidez cobra por absorber prisas", "referencia": "Andersen y Bollerslev 1997 (Intraday periodicity and volatility persistence, J. Empirical Finance); Lo, MacKinlay y Zhang 2002 (Econometric models of limit-order executions, J. Financial Economics)", "informacion": "velas SIP de 15 minutos de 79 activos: recorrido hasta el cierre de hoy y de mañana", "frecuencia": "intradía", "variantes": 4, "n_esperado": 740, "sigma": 0.02, "efecto_esperado": 0.002}
 ```
+
+## Corrección del 27 de diciembre, después de la primera corrida
+
+Codex señaló dos fugas pequeñas: el aprendizaje «hasta mañana» usaba como respuesta la primera sesión del tramo siguiente, y el perfil horario usado para elegir en 2021 incluía 2021. Se quitan las dos y se repite la corrida entera, sin cambiar nada más. Las dos favorecían al método, que ya no se adoptaba.
