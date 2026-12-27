@@ -40,6 +40,10 @@ class Red:
             texto = self.gemini if isinstance(self.gemini, str) else json.dumps(self.gemini)
             return json.dumps({"steps": [{"type": "user_input", "content": []},
                                          {"type": "model_output", "content": [{"type": "text", "text": texto}]}]}).encode()
+        if "/channels?" in url:
+            return json.dumps({"items": [] if "NoExiste" in url else [{"contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]}).encode()
+        if "/playlistItems?" in url:
+            return json.dumps({"items": [{"contentDetails": {"videoId": "aaaaaaaaaaa"}}]}).encode()
         if "/search?" in url:
             return json.dumps({"items": [{"id": {"videoId": "aaaaaaaaaaa"}}, {"id": {"videoId": "bbbbbbbbbbb"}}]}).encode()
         if "/videos?" in url:
@@ -117,6 +121,69 @@ def test_tanda_completa():
     assert "Hueco de valor a las 10" in texto and "sin comprobar" in texto
 
 
+def test_canales_seguidos_sin_gastar_busquedas():
+    red = Red()
+    videos, sin_leer = redes.ultimos_de_canales(("Uno", "NoExiste"), "K1", red)
+    assert sin_leer == ["NoExiste"] and all(v.seguido for v in videos) and videos[0].id == "yt:aaaaaaaaaaa"
+    assert not any("/search?" in q[0] or "K1" in q[0] for q in red.pedidos)
+    suelto = redes.Publicacion("yt:x", "YouTube", videos[0].autor, videos[0].titulo, videos[0].texto, "")
+    assert redes.interes(videos[0], []) == pytest.approx(redes.interes(suelto, []) + 0.5)
+
+
+def test_lo_pegado_no_pierde_su_lugar_si_sale_en_un_canal():
+    red = Red()
+    pegado = [{"enlace": "https://youtu.be/bbbbbbbbbbb"}]  # dura 30 s: solo se lee porque lo pegó Rivera
+    redes.tanda({}, [], pegado, "x", {"youtube": "K1", "gemini": "K2"}, traer=red, pausa=0)
+    assert "bbbbbbbbbbb" in next(str(q) for q in red.pedidos if q[0].startswith(redes.GEMINI))
+
+
+def test_si_fallan_los_canales_queda_la_busqueda():
+    class SinCanales(Red):
+        def __call__(self, url, *a, **k):
+            if "/channels?" in url:
+                raise TimeoutError
+            return super().__call__(url, *a, **k)
+    red = SinCanales()
+    _, notas = redes.tanda({}, [], [], "x", {"youtube": "K1", "gemini": "K2"}, traer=red, pausa=0)
+    assert any("aaaaaaaaaaa" in str(q) for q in red.pedidos if q[0].startswith(redes.GEMINI))
+    assert any("los canales fallaron" in n for n in notas)
+
+
+def test_conexion_dice_que_falta_y_que_arreglar():
+    bien, notas = redes.conexion({"youtube": "K1", "gemini": "K2"}, Red(), ("Uno",))
+    assert bien and any("YouTube: funciona" in n for n in notas) and any(n.startswith("Video: Gemini vio") for n in notas)
+    bien, notas = redes.conexion({}, Red())
+    assert not bien and "YOUTUBE_API_KEY" in notas[0] and "GEMINI_API_KEY" in notas[1]
+
+    def con(codigo, cuerpo):
+        def traer(*a, **k):
+            raise urllib.error.HTTPError("https://x", codigo, "x", {}, io.BytesIO(cuerpo))
+        return " ".join(redes.conexion({"youtube": "K1", "gemini": "K2"}, traer, ("Uno",))[1])
+    assert "no es válida" in con(400, b'{"reason": "API_KEY_INVALID", "key": "K1"}')
+    assert "no está activado" in con(403, b'{"reason": "SERVICE_DISABLED"}')
+    assert "cupo gratis" in con(429, b"")
+    assert "K1" not in con(400, b"API key not valid: K1")
+
+
+def test_claves_sin_espacios(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", " abc\n")
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    assert cli.claves() == {"gemini": "abc", "youtube": ""}
+
+
+def test_un_modelo_lento_pasa_al_siguiente_y_la_tanda_tiene_reloj(monkeypatch):
+    class Lento(Red):
+        def __call__(self, url, cabeceras=None, cuerpo=None, espera=60):
+            if cuerpo and cuerpo["model"] == redes.MODELOS[0]:
+                raise TimeoutError
+            return super().__call__(url, cabeceras, cuerpo, espera)
+    assert redes.extraer(redes.Publicacion("yt:aaaaaaaaaaa", "YouTube", "A", "t", "x", ""), "K", Lento())["ideas"]
+    monkeypatch.setattr(redes, "MINUTOS_POR_TANDA", -1)
+    red, estado = Red(), {}
+    _, notas = redes.tanda(estado, [], [{"texto": "idea"}], "x", {"gemini": "K"}, traer=red, pausa=0)
+    assert not any(q[0].startswith(redes.GEMINI) for q in red.pedidos) and not estado["vistos"] and "minutos" in notas[-1]
+
+
 def test_sin_claves_lee_blogs_y_no_inventa():
     estado = {}
     nuevas, notas = redes.tanda(estado, [], [], "x", {}, traer=Red(), pausa=0)
@@ -127,7 +194,7 @@ def test_tres_fallos_seguidos_paran_la_tanda():
     red = Red(caidos=redes.MODELOS)
     estado = {}
     nuevas, _ = redes.tanda(estado, [], [{"texto": f"idea {k}"} for k in range(6)], "x", {"gemini": "K"}, traer=red, pausa=0)
-    assert nuevas == [] and sum(q[0].startswith(redes.GEMINI) for q in red.pedidos) == 9 and not estado["vistos"]
+    assert nuevas == [] and sum(q[0].startswith(redes.GEMINI) for q in red.pedidos) == 3 * len(redes.MODELOS) and not estado["vistos"]
 
 
 def test_confianza_solo_cambia_con_ideas_probadas_y_sobrevive_al_borrado():

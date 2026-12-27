@@ -2,6 +2,7 @@
 Corre cada noche en `.github/workflows/investigador.yml` y guarda su estado en la rama `investigador`.
 
     uv run python -m herramientas.redes tanda                       # una tanda (usa GEMINI_API_KEY y YOUTUBE_API_KEY si están)
+    uv run python -m herramientas.redes conexion                    # ¿sirven las dos claves? no guarda nada
     uv run python -m herramientas.redes agregar ENLACE [--fuente Instagram --autor X --texto "…"]   # para la próxima tanda
     uv run python -m herramientas.redes resultado I-1234abcd no_pasa "LAB-R1: qué dio"              # tras probar una idea
     uv run python -m herramientas.redes informe                     # rehace el informe con lo guardado, sin red"""
@@ -38,15 +39,19 @@ def juntar(curadas: list[dict], nocturnas: list[dict]) -> list[dict]:
     return list(por_id.values())
 
 
+def claves() -> dict[str, str]:
+    """Los dos secretos, sin los espacios o saltos de línea que se cuelan al pegarlos."""
+    return {"gemini": os.getenv("GEMINI_API_KEY", "").strip(), "youtube": os.getenv("YOUTUBE_API_KEY", "").strip()}
+
+
 def tanda(ahora: datetime, cuantas: int, sin_red: bool = False) -> list[dict]:
     cuando = ahora.astimezone(mente.LIMA).strftime("%Y-%m-%d %H:%M Lima")
     estado, nocturnas, curadas = mente._leer_json(ESTADO, {}), mente._leer_jsonl(IDEAS), mente._leer_jsonl(CURADAS)
     s = mente.conocer(RAIZ, RAIZ)
     nuevas, notas = [], ["Informe rehecho sin red"]
     if not sin_red:
-        claves = {"gemini": os.getenv("GEMINI_API_KEY", ""), "youtube": os.getenv("YOUTUBE_API_KEY", "")}
         nuevas, notas = redes.tanda(
-            estado, juntar(curadas, nocturnas), mente._leer_jsonl(BANDEJA), cuando, claves, cuantas,
+            estado, juntar(curadas, nocturnas), mente._leer_jsonl(BANDEJA), cuando, claves(), cuantas,
             lambda idea: mente.ya_probado(s, idea) if len(mente.fichas(idea)) >= 2 else None)
     nocturnas += nuevas
     redes.caducar(nocturnas, ahora)
@@ -92,6 +97,7 @@ def main(argv: list[str] | None = None) -> None:
     t = sub.add_parser("tanda")
     t.add_argument("--cuantas", type=int, default=6, help="videos o textos por tanda")
     sub.add_parser("informe")
+    sub.add_parser("conexion")
     g = sub.add_parser("agregar")
     g.add_argument("enlace")
     for x in ("--fuente", "--autor", "--texto"):
@@ -104,6 +110,10 @@ def main(argv: list[str] | None = None) -> None:
     ahora = datetime.now(UTC)
     if a.orden == "agregar":
         agregar(a, ahora)
+    elif a.orden == "conexion":
+        bien, notas = redes.conexion(claves())
+        print("\n".join(notas))
+        raise SystemExit(0 if bien else 1)
     elif a.orden == "resultado":
         resultado(a.id, a.veredicto, a.prueba)
     else:

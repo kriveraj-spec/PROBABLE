@@ -2,12 +2,12 @@
 
 Rivera, 23-dic-2026: que PROBABLE esté siempre atento a lo que explican los traders en YouTube, Instagram y Facebook, lo recopile, lo desarrolle y lo implemente. Es una fuente más del investigador nocturno. No manda órdenes ni cambia nada de lo que corre en vivo.
 
-Código: `probable/redes.py` y `herramientas/redes.py`. Corre cada noche en `.github/workflows/investigador.yml`; el informe queda en `coordinacion/Redes.md` de la rama `investigador`.
+Código: `probable/redes.py` y `herramientas/redes.py`. Corre cuatro veces al día en `.github/workflows/investigador.yml`; el informe queda en `coordinacion/Redes.md` de la rama `investigador`.
 
 ## El camino de una idea
 
-1. **Buscar.** Dos búsquedas de YouTube por noche, en español y en inglés, más los blogs que lo permiten y lo que pegue Rivera.
-2. **Elegir.** Hasta 6 por noche y 2 horas de video. Suben las que traen reglas y números o hablan de algo sin probar. Bajan las que venden cursos o prometen de más.
+1. **Buscar.** Dos búsquedas de YouTube por tanda, en español y en inglés, lo último de los 10 canales de `CANALES`, más los blogs que lo permiten y lo que pegue Rivera.
+2. **Elegir.** Hasta 6 por tanda y 1 hora 45 minutos de video, unas 7 horas al día. Suben las que traen reglas y números o hablan de algo sin probar. Bajan las que venden cursos o prometen de más.
 3. **Mirar.** Gemini, de Google, ve el video y saca las reglas: cuándo entrar, cuándo salir, en qué mercado y qué dice ganar el autor. Lo que el autor no dijo queda vacío.
 4. **Cruzar.** Si la idea se llama como algo ya probado, se marca y no se repite. `CONCEPTOS` tiene la lista: agrega ahí cada familia nueva.
 5. **Probar.** La cola se prueba con un protocolo escrito antes de ver precios, con costos y con corrección por muchas pruebas. Esto lo hace Claude o Codex, no es automático.
@@ -33,11 +33,17 @@ uv run python -m herramientas.redes agregar ENLACE --fuente Instagram --autor NO
 
 Un enlace de YouTube se pega solo, sin texto. La bandeja es `coordinacion/contexto/redes_bandeja.jsonl` y se lee la noche siguiente a que llegue a `main`.
 
-## Claves que faltan
+## Las claves
 
-Dos secretos en GitHub, los dos gratis y sin tarjeta: `GEMINI_API_KEY` (de Google AI Studio) y `YOUTUBE_API_KEY` (de Google Cloud, con «YouTube Data API v3» activada). Nunca van en un chat ni en un archivo. No hay que activar la facturación del proyecto de Google: sin ella, si se acaba el cupo gratis, la lectura para hasta el día siguiente. En el plan gratis, Google puede usar lo enviado para mejorar sus productos; aquí solo se envían enlaces públicos y textos de publicaciones.
+Guardadas por Rivera el 27-dic-2026. Son dos secretos en GitHub, los dos gratis y sin tarjeta: `GEMINI_API_KEY` (de Google AI Studio) y `YOUTUBE_API_KEY` (de Google Cloud, con «YouTube Data API v3» activada). Nunca van en un chat ni en un archivo. No hay que activar la facturación del proyecto de Google: sin ella, si se acaba el cupo gratis, la lectura para hasta el día siguiente. En el plan gratis, Google puede usar lo enviado para mejorar sus productos; aquí solo se envían enlaces públicos y textos de publicaciones.
 
-Sin las claves, el lector solo revisa blogs y dice cuáles conviene leer. La conexión real con Google todavía no se probó: está programada según su documentación y probada con respuestas simuladas.
+Sin las claves, el lector solo revisa blogs y dice cuáles conviene leer.
+
+**Comprobar que sirven.** En GitHub, Actions → Investigador → Run workflow, marcar «Solo probar las claves». Dice por separado si YouTube y Gemini responden, qué canales encontró y si pudo ver un video; si algo falla, dice qué arreglar. No guarda nada. El 27-dic-2026 las dos claves funcionaron: YouTube encontró los 10 canales y Gemini (`gemini-3.6-flash`; el 3.8 estaba saturado) vio un video de 2 minutos y sacó 2 ideas.
+
+## Los canales que se siguen
+
+Se eligieron el 27-dic-2026 porque enseñan la regla y la prueba, no por sus visitas: Quantified Strategies, Algovibes, QuantPy, neurotrader, CodeTrading, Kevin Davey, QuantInsti, Flirting with Models y, en español, Jack's Backtesting y EscoQuant. Estar en la lista los pone un poco antes en la fila y no les da confianza: esa solo se gana cuando una idea suya pasa la prueba. Para agregar uno, se pone su nombre (lo que va tras la @) en `CANALES`.
 
 ## Seguridad
 
