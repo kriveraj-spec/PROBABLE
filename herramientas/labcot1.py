@@ -44,7 +44,8 @@ EIA = "https://www.eia.gov/dnav/{}/hist/{}D.htm"
 ENERGIA = {"PETROLEO": ("pet", "rclc1", "rclc2"), "GAS": ("ng", "rngc1", "rngc2"),
            "CALEFACCION": ("pet", "eer_epd2f_pe1_y35ny_dpg", "eer_epd2f_pe2_y35ny_dpg")}
 # 2016–2024: los ETF que PROBABLE sí puede operar
-NUEVOS = {"SPY": ("13874A",), "QQQ": ("209742",), "IWM": ("239742",), "DIA": ("124603",), "TLT": ("020601",),
+# El futuro del Russell 2000 estuvo en ICE (23977A) entre 2008 y 2018: se suman los dos
+NUEVOS = {"SPY": ("13874A",), "QQQ": ("209742",), "IWM": ("239742", "23977A"), "DIA": ("124603",), "TLT": ("020601",),
           "IEF": ("043602",), "SHY": ("042601",), "GLD": ("088691",), "SLV": ("084691",), "CPER": ("085692",),
           "USO": ("067651",), "UNG": ("023651",), "CORN": ("002602",), "SOYB": ("005602",), "WEAT": ("001602",),
           "FXE": ("099741",), "FXB": ("096742",), "FXY": ("097741",), "FXA": ("232741",), "FXC": ("090741",),
