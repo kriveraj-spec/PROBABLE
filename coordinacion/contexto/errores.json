@@ -1811,6 +1811,63 @@
    "referencia": "L-RG1"
   },
   {
+   "id": "LAB-PV1",
+   "que": "prever qué precios tocará el gráfico hoy y mañana comparándolo con gráficos parecidos, y esperar un mejor precio para entrar",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida",
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "La probabilidad de tocar cada precio se cumple, pero sale de la distancia, la hora y la volatilidad del día. El dibujo añade 0,32 % hoy y nada mañana. Esperar mejor precio: −0,95 pb por entrada, porque cuando la orden no se cumple se entra peor.",
+   "rasgos": [
+    "qué precio tocará",
+    "gráficos parecidos",
+    "esperar mejor precio",
+    "orden límite para entrar",
+    "objetivo antes que stop"
+   ],
+   "referencia": "L-PV1"
+  },
+  {
+   "id": "LAB-PL1",
+   "que": "planes de un gráfico diario como los de una app de análisis: sesgo, entrada, stop y objetivos en soportes y resistencias",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos",
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "El sesgo no acierta el lado: −7 pb por plan en 52.179 planes de 2022–2024. Los niveles no mejoran a un stop y un objetivo a distancia fija (+1,5 pb, p 0,19). Comprar siempre rinde más. La probabilidad de tocar stop u objetivo sí es cierta.",
+   "rasgos": [
+    "plan de entrada",
+    "beneficio/riesgo",
+    "stop en soporte",
+    "objetivo en resistencia",
+    "sesgo alcista",
+    "app de análisis"
+   ],
+   "referencia": "L-PL1"
+  },
+  {
+   "id": "LAB-MM5",
+   "que": "acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes",
+   "resultado": "no_pasa",
+   "causas": [
+    "regimen",
+    "costos"
+   ],
+   "porque": "Existió y se fue. Pequeñas contra grandes: +9,3 pb por semana en 1928–1962 (p < 0,001) y +14,0 en 1964–2013, antes de costos; en 2014–2024 da −0,7 antes de costos y −10,7 después. Grandes que ganan poco contra las que ganan mucho: +11,0 en 1964–2013, +5,9 en 2014–2024 antes de costos y −14,1 después.",
+   "rasgos": [
+    "día de la semana",
+    "viernes",
+    "lunes",
+    "acciones pequeñas",
+    "acciones especulativas",
+    "ánimo"
+   ],
+   "referencia": "L-MM5"
+  },
+  {
    "id": "LAB-R8",
    "que": "calendario de energía de Lay Quant en años que su autor no miró: comprar gasolina en febrero y mayo, gas en abril y agosto y petróleo en junio; vender petróleo en noviembre y gas en diciembre, con y sin filtro del VIX",
    "resultado": "no_pasa",
