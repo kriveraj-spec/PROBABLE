@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 46 hipótesis (9771 variantes en diseño) y 40 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 48 hipótesis (9779 variantes en diseño) y 41 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -800,3 +800,15 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Futuros NYMEX diarios de la EIA y VIX; Holm sobre 2, con frecuencia mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R8.md`.
+
+### LAB-NV1: Qué publicaciones (SEC, Fed, empleo, inflación) avisan que un activo se va a mover más de lo normal
+
+Usa clase y hora de cada documento presentado a la SEC y días de Fed, empleo e inflación, contra la frecuencia de días fuertes, con frecuencia diaria.
+En diseño no la superó: p = 0.941 (umbral 0.05), exceso medio -0.460 %, 2 variante(s). 2022–2024, 15.511 casos. Con todas las publicaciones pasa (error −5 %, p 0,00005: prometió 30,6 % de días fuertes y hubo 30,4 %), pero solo por los resultados del trimestre (72 % contra 26 % normal). Sin ellos no pasa (error +0,5 %, p 0,94). Se anota la p de la segunda. Es riesgo, no dirección.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_NV1_resultados.md`.
+
+### LAB-NV2: Si la bolsa y el bono del Tesoro se mueven más de lo normal los días de Fed, empleo e inflación, en 1994–2015
+
+Usa días de Fed, empleo e inflación de 1994–2015 y cierres diarios de la bolsa y del bono a 10 años, con frecuencia mensual.
+En diseño la superó: p = 0.0047 (umbral 0.05), exceso medio +5.000 %, 6 variante(s). 1994–2015. Pasan 4 de 6 con umbral 0,0083: bono en día de empleo (53,1 % de días fuertes contra 29,2 %, p 0,00005), bono con la Fed (36,9 %, p 0,0023), bolsa con empleo (37,5 % contra 29,8 %, p 0,0012) y bono con inflación (34,2 %, p 0,0047). No pasan la bolsa con la Fed (p 0,031) ni con inflación (p 0,011). Se anota la p más alta de las que pasan. Es riesgo, no dirección.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_NV2_resultados.md`.

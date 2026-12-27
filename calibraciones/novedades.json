@@ -1,0 +1,385 @@
+{
+ "todas": {
+  "casos": 15511,
+  "dias": 753,
+  "prometido": 0.3058,
+  "paso": 0.3042,
+  "vara": 0.2744,
+  "mejora_%": 5.03,
+  "p": 5e-05,
+  "pasa": true
+ },
+ "sin_resultados": {
+  "casos": 14912,
+  "dias": 753,
+  "prometido": 0.2914,
+  "paso": 0.2876,
+  "vara": 0.2749,
+  "mejora_%": -0.46,
+  "p": 0.9407,
+  "pasa": false
+ },
+ "por_clase": {
+  "resultados": {
+   "n_antes": 992,
+   "suma": 0.3988,
+   "n": 599,
+   "paso": 0.7195,
+   "vara": 0.2634
+  },
+  "anuncio": {
+   "n_antes": 1720,
+   "suma": 0.1026,
+   "n": 780,
+   "paso": 0.3949,
+   "vara": 0.264
+  },
+  "empleo:bonos": {
+   "n_antes": 236,
+   "suma": 0.0896,
+   "n": 140,
+   "paso": 0.5071,
+   "vara": 0.3212
+  },
+  "ipc:bonos": {
+   "n_antes": 232,
+   "suma": 0.0896,
+   "n": 144,
+   "paso": 0.4861,
+   "vara": 0.3206
+  },
+  "informe": {
+   "n_antes": 931,
+   "suma": 0.0687,
+   "n": 564,
+   "paso": 0.3936,
+   "vara": 0.2639
+  },
+  "junta": {
+   "n_antes": 231,
+   "suma": 0.0497,
+   "n": 137,
+   "paso": 0.1898,
+   "vara": 0.2634
+  },
+  "empleo:fondos": {
+   "n_antes": 1298,
+   "suma": 0.045,
+   "n": 770,
+   "paso": 0.3883,
+   "vara": 0.3093
+  },
+  "fed:otros": {
+   "n_antes": 195,
+   "suma": 0.044,
+   "n": 120,
+   "paso": 0.3667,
+   "vara": 0.2973
+  },
+  "deuda": {
+   "n_antes": 113,
+   "suma": 0.0411,
+   "n": 49,
+   "paso": 0.3265,
+   "vara": 0.269
+  },
+  "directivos": {
+   "n_antes": 682,
+   "suma": 0.0343,
+   "n": 349,
+   "paso": 0.298,
+   "vara": 0.2619
+  },
+  "fed:fondos": {
+   "n_antes": 858,
+   "suma": 0.0302,
+   "n": 528,
+   "paso": 0.447,
+   "vara": 0.309
+  },
+  "acuerdo": {
+   "n_antes": 191,
+   "suma": 0.0273,
+   "n": 88,
+   "paso": 0.3182,
+   "vara": 0.2648
+  },
+  "empleo:otros": {
+   "n_antes": 295,
+   "suma": 0.0194,
+   "n": 175,
+   "paso": 0.3886,
+   "vara": 0.2962
+  },
+  "fed:empresa": {
+   "n_antes": 1872,
+   "suma": 0.0123,
+   "n": 1152,
+   "paso": 0.3411,
+   "vara": 0.2638
+  },
+  "fed:bonos": {
+   "n_antes": 156,
+   "suma": 0.0119,
+   "n": 96,
+   "paso": 0.5208,
+   "vara": 0.32
+  },
+  "emision": {
+   "n_antes": 7215,
+   "suma": 0.0108,
+   "n": 4176,
+   "paso": 0.2615,
+   "vara": 0.2764
+  },
+  "otro 8-K": {
+   "n_antes": 618,
+   "suma": 0.0091,
+   "n": 125,
+   "paso": 0.208,
+   "vara": 0.2723
+  },
+  "empleo:empresa": {
+   "n_antes": 2832,
+   "suma": 0.0086,
+   "n": 1680,
+   "paso": 0.2857,
+   "vara": 0.2641
+  },
+  "interno": {
+   "n_antes": 6827,
+   "suma": 0.0069,
+   "n": 3777,
+   "paso": 0.2446,
+   "vara": 0.2613
+  },
+  "grave": {
+   "n_antes": 3,
+   "suma": 0.0,
+   "n": 0,
+   "paso": null,
+   "vara": null
+  },
+  "recorte": {
+   "n_antes": 19,
+   "suma": 0.0,
+   "n": 14,
+   "paso": 0.6429,
+   "vara": 0.2431
+  },
+  "accionista": {
+   "n_antes": 507,
+   "suma": -0.0041,
+   "n": 182,
+   "paso": 0.2418,
+   "vara": 0.2719
+  },
+  "ipc:fondos": {
+   "n_antes": 1276,
+   "suma": -0.0091,
+   "n": 792,
+   "paso": 0.3851,
+   "vara": 0.3094
+  },
+  "ipc:empresa": {
+   "n_antes": 2784,
+   "suma": -0.0115,
+   "n": 1728,
+   "paso": 0.2818,
+   "vara": 0.2642
+  },
+  "ipc:otros": {
+   "n_antes": 290,
+   "suma": -0.014,
+   "n": 180,
+   "paso": 0.2611,
+   "vara": 0.2969
+  },
+  "votacion": {
+   "n_antes": 236,
+   "suma": -0.0221,
+   "n": 142,
+   "paso": 0.2183,
+   "vara": 0.2636
+  }
+ },
+ "medidas": {
+  "accionista": {
+   "n": 507,
+   "de_mas": -2.3074,
+   "opina": true
+  },
+  "acuerdo": {
+   "n": 191,
+   "de_mas": 6.5882,
+   "opina": true
+  },
+  "anuncio": {
+   "n": 1720,
+   "de_mas": 181.6235,
+   "opina": true
+  },
+  "deuda": {
+   "n": 113,
+   "de_mas": 6.7045,
+   "opina": true
+  },
+  "directivos": {
+   "n": 682,
+   "de_mas": 25.0801,
+   "opina": true
+  },
+  "emision": {
+   "n": 7215,
+   "de_mas": 78.3942,
+   "opina": true
+  },
+  "empleo:bonos": {
+   "n": 236,
+   "de_mas": 25.6377,
+   "opina": true
+  },
+  "empleo:empresa": {
+   "n": 2832,
+   "de_mas": 24.7763,
+   "opina": true
+  },
+  "empleo:fondos": {
+   "n": 1298,
+   "de_mas": 60.6933,
+   "opina": true
+  },
+  "empleo:otros": {
+   "n": 295,
+   "de_mas": 6.6816,
+   "opina": true
+  },
+  "fed:bonos": {
+   "n": 156,
+   "de_mas": 2.4512,
+   "opina": true
+  },
+  "fed:empresa": {
+   "n": 1872,
+   "de_mas": 23.6161,
+   "opina": true
+  },
+  "fed:fondos": {
+   "n": 858,
+   "de_mas": 27.4278,
+   "opina": true
+  },
+  "fed:otros": {
+   "n": 195,
+   "de_mas": 10.7818,
+   "opina": true
+  },
+  "grave": {
+   "n": 3,
+   "de_mas": -0.78,
+   "opina": false
+  },
+  "informe": {
+   "n": 931,
+   "de_mas": 67.3882,
+   "opina": true
+  },
+  "interno": {
+   "n": 6827,
+   "de_mas": 47.1135,
+   "opina": true
+  },
+  "ipc:bonos": {
+   "n": 232,
+   "de_mas": 25.2783,
+   "opina": true
+  },
+  "ipc:empresa": {
+   "n": 2784,
+   "de_mas": -32.5394,
+   "opina": true
+  },
+  "ipc:fondos": {
+   "n": 1276,
+   "de_mas": -12.0583,
+   "opina": true
+  },
+  "ipc:otros": {
+   "n": 290,
+   "de_mas": -4.7767,
+   "opina": true
+  },
+  "junta": {
+   "n": 231,
+   "de_mas": 13.9789,
+   "opina": true
+  },
+  "otro 8-K": {
+   "n": 618,
+   "de_mas": 6.0967,
+   "opina": true
+  },
+  "recorte": {
+   "n": 19,
+   "de_mas": 2.1615,
+   "opina": false
+  },
+  "resultados": {
+   "n": 992,
+   "de_mas": 415.5017,
+   "opina": true
+  },
+  "votacion": {
+   "n": 236,
+   "de_mas": -6.3345,
+   "opina": true
+  }
+ },
+ "escalera": [
+  {
+   "de": 0,
+   "a": 0.2,
+   "n": 267,
+   "prometido": 0.1838,
+   "paso": 0.2247
+  },
+  {
+   "de": 0.2,
+   "a": 0.25,
+   "n": 2629,
+   "prometido": 0.2315,
+   "paso": 0.2434
+  },
+  {
+   "de": 0.25,
+   "a": 0.3,
+   "n": 6060,
+   "prometido": 0.2749,
+   "paso": 0.2682
+  },
+  {
+   "de": 0.3,
+   "a": 0.4,
+   "n": 5578,
+   "prometido": 0.3338,
+   "paso": 0.3248
+  },
+  {
+   "de": 0.4,
+   "a": 0.5,
+   "n": 378,
+   "prometido": 0.4244,
+   "paso": 0.3995
+  },
+  {
+   "de": 0.5,
+   "a": 1.01,
+   "n": 599,
+   "prometido": 0.6621,
+   "paso": 0.7195
+  }
+ ],
+ "hora_edgar": "utc",
+ "documentos": 346865,
+ "empresas": 47
+}
