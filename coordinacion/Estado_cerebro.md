@@ -764,3 +764,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa Carteras diarias regionales de Kenneth French 1990–2024, empresas grandes; Holm sobre 3 y las dos mitades positivas, con frecuencia anual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM4.md`.
+
+### LAB-MM5: Acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes
+
+Usa Carteras diarias de Kenneth French; años fuera del artículo de Birru (1928–1962 y 2014–2024); Holm sobre 3 y las dos mitades positivas, con frecuencia semanal.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM5.md`.
