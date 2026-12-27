@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 
-from probable import lectura, mente
+from probable import cot, lectura, mente
 
 LADO = {1: "sube", -1: "baja", 0: "nada claro"}
 VERSION = 2  # 2: el gráfico suma 4 horas, día, semana y mes ya cerrados (27-dic-2026)
@@ -334,6 +334,8 @@ def contar(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
     if pl:
         out += plan_en_palabras(d, pl, s.planes)
     out.append(_monto(d))
+    if posiciones := cot.contar(s.cot, a, ahora.astimezone(mente.NY).date()):
+        out.append(posiciones)
     if s.mundo:
         from probable import mundo
         out += mundo.de_activo(s, a, ahora)

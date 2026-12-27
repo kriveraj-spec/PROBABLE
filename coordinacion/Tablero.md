@@ -2,6 +2,28 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Seguir a los grandes: PROBABLE ya los mira, pero copiarlos no gana (LAB-T4)
+
+- **Pedido de Rivera:** ver los movimientos de los mejores traders y de gente influyente, si conviene seguirlos, y que PROBABLE haga lo que hacen esas aplicaciones.
+- **Prueba:** copiar 3 meses, desde que se publica, a 20 inversores famosos, 22 activistas y los congresistas de la Cámara, 2016–2024 ([protocolo](../investigacion/LAB_T4.md), [resultados](../investigacion/LAB_T4_resultados.md)). La primera corrida quedó con cifras vacías por un fallo de cálculo; se corrigió sin tocar las reglas y está dicho en el protocolo.
+- **Resultado:** no pasa. US$1.000 terminan entre US$2.299 y US$2.635; en SPY, US$3.368. Lección L-T4.
+- **Seguidor:** `movimientos.yml` lee cada madrugada (2:41 Lima, martes a sábado) carteras 13F, activistas, directivos y congresistas, lo guarda en la rama `movimientos` y califica lo que vio a tiempo. La mente contesta «¿qué compró Buffett?». No vota ni ordena. Dos ensayos en la nube salieron bien.
+- **Rivera dijo que sí** el 27-dic a las 18:00 de Lima. El seguidor corre solo desde que esto está en main.
+
+## 27 de diciembre de 2026 · Claude · El «smart money» del informe COT como indicador (LAB-COT1)
+
+- **Pedido de Rivera:** «Usa el smart money inteligence como indicador», «supuestamente es algo de COT». No se encontró un indicador con ese nombre exacto; se probó lo que calculan los de esa familia (posición de los comerciales en su rango, avisos en 80 y 20).
+- **Resultado** ([protocolo](../investigacion/LAB_COT1.md), [resultados](../investigacion/LAB_COT1_resultados.md)): no pasa. Con la ventana de 52 semanas, Sharpe −0,14 en 13 mercados 1993–2015 y +0,19 en 21 ETF 2016–2024 (p 0,28). Le gana a la misma regla hecha solo con el precio, que pierde.
+- **Dentro de PROBABLE, sin decidir:** `herramientas/cot_vivo.py` guarda el informe de cada semana en la rama `indicadores` desde que el PR 281 esté en `main`. La mente lo cuenta con su historial («¿qué dice el smart money del oro?»). No cuenta en su inclinación ni en el consejo y no manda órdenes.
+- **Falta:** que Rivera pase el enlace o el código del indicador que vio, para comparar las fórmulas.
+
+## 27 de diciembre de 2026 · Claude · Los meses buenos de cada sector: existieron, pero ya no pagan (LAB-MM6)
+
+- **Prueba:** cada mes, comprar los 2 sectores que mejor lo hicieron en ese mismo mes durante 20 años y vender los 2 peores. Regla publicada, sin cambios, juzgada en años que los autores no midieron. Reglas subidas antes ([protocolo](../investigacion/LAB_MM6.md), [resultados](../investigacion/LAB_MM6_resultados.md)).
+- **Resultado, antes de costos:** +95,0 pb por mes en 1947–1962, +69,6 en 1963–2011 (los autores publican 70) y −49,8 en 2012–2024. Con costos, −69,8.
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM6. Es la segunda idea seguida que se apaga al terminar los años del artículo.
+
 ## 27 de diciembre de 2026 · Claude · Todo integrado y práctica a ciegas: ninguna pasa (LAB-TI1, GB1, CC1 y CC2)
 
 - **Pedido de Rivera:** subir el acierto usando todo, no solo gráficos, y practicar muchísimas operaciones sin saber el resultado.

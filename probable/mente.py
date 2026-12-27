@@ -35,6 +35,8 @@ from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from probable import movimientos as mv
+
 RAIZ = Path(__file__).resolve().parents[1]
 NY, LIMA = ZoneInfo("America/New_York"), ZoneInfo("America/Lima")
 LIMITES = ("Solo opero mi propio libro de dinero ficticio: no toco la cuenta paper de los demás libros, sus órdenes "
@@ -76,6 +78,7 @@ class Saber:
     libro_registros: list[dict] = field(default_factory=list)
     ojos: dict = field(default_factory=dict)  # lo que ve el observador de gráficos (rama observador, PR 244)
     footprint: dict = field(default_factory=dict)  # quién empuja dentro de cada vela (rama footprint, PR 251)
+    movimientos: dict = field(default_factory=dict)  # qué compran otros: fondos, activistas, directivos y congresistas (rama movimientos)
     cuentas: dict = field(default_factory=dict)  # cuentas simuladas que aprenden por razón (rama cuentas, PR 248)
     piezas: list[dict] = field(default_factory=list)  # las piezas del consejo (calibraciones/piezas)
     consejo: list[dict] = field(default_factory=list)  # lo que el consejo decidió antes y cómo salió
@@ -86,6 +89,7 @@ class Saber:
     rangos: dict = field(default_factory=dict)  # último rango probable por activo y número de sesiones
     graficos: dict = field(default_factory=dict)  # último cierre de las 24 estrategias diarias, por activo
     indicadores: dict = field(default_factory=dict)  # indicadores de TradingView en sombra (rama indicadores)
+    cot: dict = field(default_factory=dict)  # informe COT, «smart money», solo como contexto (rama indicadores)
     lectura: dict = field(default_factory=dict)  # 4 horas, día, semana, mes y plan por activo (probable/lectura.py)
     planes: list[dict] = field(default_factory=list)  # planes del gráfico anotados antes y cómo terminaron
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
@@ -138,6 +142,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.previo = _leer_json(estado / "salidas" / "mente_estado.json", {})
     s.graficos = {x["activo"]: x for x in sorted(_leer_jsonl(estado / "salidas" / "graficos_diario.jsonl"), key=lambda x: x["fecha"])}
     s.indicadores = _leer_json(estado / "salidas" / "indicadores_tv.json", {})
+    s.cot = _leer_json(estado / "salidas" / "cot.json", {})
     s.lectura = _leer_json(estado / "salidas" / "lectura.json", {}).get("activos", {})
     s.planes = _leer_jsonl(estado / "salidas" / "planes.jsonl")
     s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
@@ -168,6 +173,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
     s.footprint = _leer_json(estado / "salidas" / "footprint_resumen.json", {})
+    s.movimientos = _leer_json(estado / "salidas" / "movimientos_resumen.json", {})
     s.cuentas = _leer_json(estado / "salidas" / "cuentas" / "resumen.json", {})
     s.consejo = _leer_jsonl(estado / "salidas" / "consejo.jsonl")
     from probable import consejo
@@ -933,6 +939,10 @@ def buscar(s: Saber, pregunta: str, k: int = 6) -> list[tuple[float, Hecho]]:
 
 INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
+    ("movimientos", (r"buffett|ackman|druckenmiller|\bsoros\b|tepper|\bloeb\b|icahn|klarman|einhorn|\bburry\b|cathie wood|\bdalio\b|"
+                     r"tudor jones|\bpeltz\b|pelosi|13 ?[fd]\b|activistas?\b|congresistas?|\bcongreso\b|politicos|"
+                     r"\binsiders?\b|(que|cuales?) .*(directivos|ejecutivos)|(directivos|ejecutivos).*(compr|vend)|formulario 4|"
+                     r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a")),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
                r"tu diario|tu energia|tus ideas promovidas|que operaste")),
     ("consejo", (r"tienes en cuenta|(cuanto|que|cual) .*pes[ao]|le haces caso|haces caso|en que te basas|consejo|"
@@ -1204,11 +1214,15 @@ def intencion(pregunta: str) -> str:
     q = _norm(pregunta)
     tipo = next((nombre for nombre, patron in INTENCIONES if re.search(patron, q)), "buscar")
     pide = caracter.intencion(pregunta) or trader.intencion(pregunta, conversacion.activos_en(pregunta))
+    if tipo == "movimientos":  # nombró a alguien o a una fuente: quiere saber qué hizo otro, no qué haría PROBABLE
+        return tipo
     if tipo == "objetar" and pide != "riesgo":  # «y si pongo 100 en SPY» no es una propuesta
         return tipo
+    persona = conversacion.intencion(pregunta)
+    if persona == "cot" and pide != "pedido":  # quiere lo que dice el informe; «investiga…» sigue siendo un encargo
+        return persona
     if pide:
         return pide
-    persona = conversacion.intencion(pregunta)
     if persona in (None, "activo") and caracter.es_opinion(pregunta, con_activo=persona == "activo"):
         return "opinion"
     if persona == "activo" and tipo not in ("hoy", "buscar", "pensamientos", "estado"):
@@ -1276,6 +1290,13 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += contar_footprint(s, pregunta, ahora)
         evidencia.append("salidas/footprint_resumen.json (rama footprint)")
         confianza = "media: describe quién empujó, no predice dirección"
+    elif tipo == "movimientos":
+        lineas += mv.contar(s.movimientos, pregunta, ahora)
+        prueba = next((p for p in s.piezas if p["id"] == "copiar_grandes"), None)
+        if prueba:
+            lineas.append(f"¿Conviene copiarlos? {prueba['evidencia']['nota']}.")
+        evidencia += ["salidas/movimientos_resumen.json (rama movimientos)", "LAB-T4", "LAB-81"]
+        confianza = "alta en qué declararon; que copiarlos dé ventaja no está demostrado"
     elif tipo == "ojos":
         lineas += contar_ojos(s, pregunta)
         evidencia.append("salidas/ojos_resumen.json (rama observador)")
