@@ -65,3 +65,9 @@ def test_dato_faltante_no_pasa():
 
 def test_nada_desde_2025():
     assert max(b for _, t, _ in mm.PRUEBAS.values() for _, b in t) == date(2025, 1, 1)
+
+
+def test_titulo_con_otros_espacios():
+    assert mm.titulo_real("a\n  Average Value Weighted Returns  -- Daily\n,A\n") == "Average Value Weighted Returns  -- Daily"
+    with pytest.raises(ValueError, match="título no reconocido"):
+        mm.titulo_real("Average Equal Weighted Returns -- Daily")

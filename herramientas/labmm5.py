@@ -4,8 +4,10 @@
 
 from __future__ import annotations
 
+import io
 import json
 import sys
+import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -14,7 +16,7 @@ import pandas as pd
 
 from herramientas.lab45 import holm
 from herramientas.lab76 import bloque
-from herramientas.labe1 import FRENCH
+from herramientas.labe1 import FRENCH, _bajar
 from herramientas.labmm1 import resumir
 from herramientas.labmm3 import RAIZ, leer_french
 from herramientas.labmm3b import TITULO
@@ -67,9 +69,24 @@ def lectura(res: dict, pasa: dict[str, bool]) -> str:
     return "existió, pero no paga hoy" if pasa[P3] else "no"
 
 
+def titulo_real(texto: str) -> str:
+    """El título de rendimientos diarios ponderados por valor, aunque cambien los espacios o las mayúsculas."""
+    lineas = [x.strip() for x in texto.splitlines()]
+    hallados = [x for x in lineas if " ".join(x.split()).lower() in (TITULO.lower(), TITULO.lower().replace(" weighted", " weight"))]
+    if len(hallados) != 1:
+        raise ValueError(f"título no reconocido; el archivo trae {[x for x in lineas if 'verage' in x][:8]}")
+    return hallados[0]
+
+
+def carteras(nombre: str, dir_: Path) -> pd.DataFrame:
+    url = FRENCH.replace(ARCHIVO, nombre)
+    with zipfile.ZipFile(io.BytesIO(_bajar(url, dir_ / url.rsplit("/", 1)[1]))) as z:
+        return leer_french(url, dir_, titulo_real(z.read(z.namelist()[0]).decode("latin-1")))
+
+
 def cargar(dir_: Path) -> dict[str, tuple[pd.Series, pd.Series]]:
-    t = leer_french(FRENCH.replace(ARCHIVO, "6_Portfolios_2x3_daily"), dir_, TITULO)
-    g = leer_french(FRENCH.replace(ARCHIVO, "6_Portfolios_ME_OP_2x3_daily"), dir_, TITULO)
+    t = carteras("6_Portfolios_2x3_daily", dir_)
+    g = carteras("6_Portfolios_ME_OP_2x3_daily", dir_)
     chicas = [k for k in t if k.startswith(("SMALL", "ME1"))]
     grandes = [k for k in t if k.startswith(("BIG", "ME2"))]
     if len(chicas) != 3 or len(grandes) != 3:

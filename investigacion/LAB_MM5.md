@@ -37,3 +37,7 @@ Objeción: «Las carteras de French no se pueden comprar». Respuesta: cierto. L
 Objeción: «El cierre es a la vez señal y precio de entrada». Respuesta: el día de la semana se sabe de antemano y la cobertura usa sesiones anteriores a la entrada.
 
 Objeción: «En las pequeñas de antes de 1963 el último precio podía ser viejo». Respuesta: cierto, puede inflar o retrasar movimientos. P3 no decide si sirve hoy.
+
+## Primer intento (27-dic-2026)
+
+La primera corrida se cortó al leer el título de un archivo, antes de calcular nada. Se corrige solo la lectura. Las reglas no cambian.
