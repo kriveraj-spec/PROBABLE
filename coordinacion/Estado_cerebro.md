@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 44 hipótesis (9769 variantes en diseño) y 39 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 45 hipótesis (9770 variantes en diseño) y 40 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -780,5 +780,5 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-PL1: Planes de un gráfico diario: sesgo, entrada, stop y objetivos en soportes y resistencias; si ganan tras costos y si sus probabilidades son ciertas
 
 Usa velas diarias SIP de 79 activos: niveles, líneas y figuras con stop y objetivos, con frecuencia diaria (10 sesiones).
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PL1.md`.
+En diseño no la superó: p = 0.755 (umbral 0.05), exceso medio -0.072 %, 1 variante(s). 52.179 planes en 2022–2024: −7 pb por plan con costos, llega al objetivo 29 % y cae al stop 46 %. Mirar niveles suma 1,5 pb (p 0,19) y comprar siempre rinde más. Sus probabilidades sí son ciertas (H1 pasa): sirven para medir riesgo. No vota.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PL1_resultados.md`.

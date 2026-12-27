@@ -2298,7 +2298,20 @@
     "informacion": "velas diarias SIP de 79 activos: niveles, líneas y figuras con stop y objetivos",
     "frecuencia": "diaria (10 sesiones)",
     "etiqueta": "LAB-PL1",
-    "documento": "investigacion/LAB_PL1.md",
-    "fases": {}
+    "documento": "investigacion/LAB_PL1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.7548,
+        "exceso": -0.00072,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "52.179 planes en 2022–2024: −7 pb por plan con costos, llega al objetivo 29 % y cae al stop 46 %. Mirar niveles suma 1,5 pb (p 0,19) y comprar siempre rinde más. Sus probabilidades sí son ciertas (H1 pasa): sirven para medir riesgo. No vota",
+        "umbral": 0.05,
+        "t": [
+          -0.69
+        ],
+        "ncp": 0.0
+      }
+    }
   }
 ]
