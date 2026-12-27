@@ -68,7 +68,7 @@ jobs:
         if: steps.antes.outputs.leer == 'true'
         run: |
           E="$RUNNER_TEMP/nov"; mkdir -p "$E/salidas"
-          cp salidas/novedades.jsonl salidas/expectativas.jsonl salidas/novedades_resumen.json "$E/salidas/"
+          cp salidas/novedades.jsonl salidas/expectativas.jsonl salidas/novedades_resumen.json salidas/curiosidad.json "$E/salidas/"
           cd "$E" && git add -A
           git -c user.name=probable-novedades -c user.email=probable-novedades@users.noreply.github.com commit -q -m "Lectura $(date -u +%FT%H:%MZ)"
           git push -q origin "$RAMA"

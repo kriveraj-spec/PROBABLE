@@ -31,6 +31,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -92,6 +93,7 @@ class Saber:
     lectura: dict = field(default_factory=dict)  # 4 horas, día, semana, mes y plan por activo (probable/lectura.py)
     planes: list[dict] = field(default_factory=list)  # planes del gráfico anotados antes y cómo terminaron
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
+    curiosidad: dict = field(default_factory=dict)  # sus preguntas y su cuaderno (rama novedades, probable/curiosidad.py)
     mundo: dict = field(default_factory=dict)  # lo que leyó de internet y lo que espera (rama novedades, probable/mundo.py)
     trader: list[dict] = field(default_factory=list)  # sus inclinaciones anotadas antes de cada sesión (probable/trader.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
@@ -146,6 +148,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.planes = _leer_jsonl(estado / "salidas" / "planes.jsonl")
     s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
     s.mundo = _leer_json(estado / "salidas" / "novedades_resumen.json", {})
+    s.curiosidad = _leer_json(estado / "salidas" / "curiosidad.json", {})
     s.trader = _leer_jsonl(estado / "salidas" / "trader.jsonl")
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
     s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
@@ -325,11 +328,17 @@ def familias(s: Saber) -> dict[str, dict]:
     return out
 
 
+@lru_cache(maxsize=512)
+def _sesiones_nyse(desde: date, hasta: date) -> tuple[date, ...]:
+    """El calendario tarda 0,1 s por consulta y la decisión de 79 activos lo pide cientos de veces con las mismas fechas."""
+    import pandas_market_calendars as mcal
+    return tuple(d.date() for d in mcal.get_calendar("XNYS").schedule(desde.isoformat(), hasta.isoformat()).index)
+
+
 def sesiones(desde: date, hasta: date) -> list[date]:
     """Sesiones reales del NYSE (mismo calendario que los libros paper); si falta la librería, lunes a viernes."""
     try:
-        import pandas_market_calendars as mcal
-        return [d.date() for d in mcal.get_calendar("XNYS").schedule(desde.isoformat(), hasta.isoformat()).index]
+        return list(_sesiones_nyse(desde, hasta))
     except Exception:  # noqa: BLE001 - sin calendario, aproximación prudente
         n = (hasta - desde).days
         return [desde + timedelta(days=i) for i in range(n + 1) if (desde + timedelta(days=i)).weekday() < 5]
@@ -572,8 +581,8 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
     elif ultimo:
         p.append(Pensamiento("observo", f"La cuenta paper corrió por última vez el {ultimo}: datos al día.",
                              ["salidas/paper_latidos.json"]))
-    from probable import mundo
-    p += mundo.pensamientos(s, ahora)
+    from probable import curiosidad, mundo
+    p += mundo.pensamientos(s, ahora) + curiosidad.pensamientos(s, ahora)
     deriva = s.liga.get("siempre sube (deriva)", {})
     vivos = [(k, v) for k, v in s.liga.items() if isinstance(v, dict) and v.get("apuestas", 0) >= 20
              and not k.startswith(("siempre", "moneda"))]

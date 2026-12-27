@@ -100,7 +100,7 @@ def leer(tmp_path, monkeypatch):
         ahora = datetime.fromisoformat(cuando).replace(tzinfo=UTC)
         hoy = ahora.astimezone(mente.NY).date()
         lectores = {"SEC": (lambda: items) if not callable(items) else items}
-        return hn.leer(ahora, tmp_path, lectores, lambda _: _precios(hoy - timedelta(days=1), salto))
+        return hn.leer(ahora, tmp_path, lectores, lambda _: _precios(hoy - timedelta(days=1), salto), salir=False)
     f.carpeta = tmp_path
     return f
 
