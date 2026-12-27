@@ -248,6 +248,9 @@ def estudiar(ev: pd.DataFrame, vistos: pd.DataFrame, o: pd.DataFrame, c: pd.Data
     dia = (c / o - 1).to_numpy()
     jspy = c.columns.get_loc("SPY")
     spy = total[:, jspy]
+    desde = max(desde, int(np.argmax(np.isfinite(spy))))  # Alpaca empieza el 4-ene-2016: ese día no hay cierre anterior
+    if not np.isfinite(spy[desde:]).all():
+        raise ValueError("SPY tiene huecos: la comparación no vale")
     primera = vistos.groupby("simbolo").publicado.min().reindex(c.columns)
     conocido = np.array([np.searchsorted(fechas, x, side="right") if isinstance(x, date) else len(fechas) for x in primera])
     dol, pre = dolares.to_numpy(), o.to_numpy()
@@ -289,6 +292,8 @@ def estudiar(ev: pd.DataFrame, vistos: pd.DataFrame, o: pd.DataFrame, c: pd.Data
     out["fondos"] = {}
     for s, que in FONDOS_QUE_COPIAN.items():
         if s in c.columns and (y := c[s].dropna()).size > 200:
+            huecos = np.flatnonzero(np.diff(pd.to_datetime(y.index)).astype("timedelta64[D]").astype(int) > 15)
+            y = y.iloc[:huecos[0] + 1] if len(huecos) else y  # tras cerrar un fondo, su símbolo puede pasar a otro
             z = c["SPY"].reindex(y.index)
             out["fondos"][s] = {"que": que, "desde": str(y.index[0]), "hasta": str(y.index[-1]),
                                 "mil": 1000 * float(y.iloc[-1] / y.iloc[0]), "spy_mil": 1000 * float(z.iloc[-1] / z.iloc[0])}

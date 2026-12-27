@@ -164,7 +164,7 @@ def indice_camara(xml: bytes) -> list[dict]:
             return (m.findtext(n) or "").strip()
         if campo("FilingType") != "P" or not campo("FilingDate"):
             continue
-        out.append({"quien": f"{campo('First')} {campo('Last')}".strip(), "distrito": campo("StateDst"),
+        out.append({"quien": " ".join(f"{campo('First')} {campo('Last')}".replace("Honorable", "").split()), "distrito": campo("StateDst"),
                     "publicado": datetime.strptime(campo("FilingDate"), "%m/%d/%Y").date(), "doc": campo("DocID")})
     return out
 

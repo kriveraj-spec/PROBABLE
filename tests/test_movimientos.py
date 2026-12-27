@@ -94,7 +94,7 @@ def test_codigos_sigue_cambios_de_simbolo_y_descarta_los_reciclados():
 # ---------------- laboratorio ----------------
 
 def _mercado(n=2300, m=60, efecto=0.0):
-    fechas = [d.date() for d in pd.bdate_range("2015-11-02", periods=n)]
+    fechas = [d.date() for d in pd.bdate_range("2016-01-04", periods=n)]
     rng = np.random.default_rng(3)
     r = rng.normal(0.0004, 0.01, (n, 1)) + rng.normal(0, 0.01, (n, m + 1))
     r[:, 0] = r[:, 1:].mean(axis=1)
@@ -130,4 +130,4 @@ def test_estudio_encuentra_un_efecto_plantado_y_no_inventa_uno():
     sin = labt4.estudiar(*_mercado())
     assert all(x["pasa"] for x in con["carteras"].values())
     assert not any(x["pasa"] for x in sin["carteras"].values())
-    assert "¿pasa?" in labt4.redactar(con)
+    assert "¿pasa?" in labt4.redactar(con) and "nan" not in labt4.redactar(con)  # los precios empiezan el mismo día que el estudio

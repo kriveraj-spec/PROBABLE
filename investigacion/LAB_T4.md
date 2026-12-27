@@ -57,3 +57,7 @@ Entrada en la apertura de la primera sesión **posterior** a la fecha de publica
 
 1. Sondeo (`SONDEO=1`): cuenta lo que se lee de cada fuente, sin precios ni rendimientos. Solo sirve para arreglar la lectura.
 2. Una corrida completa. Su resultado es el que vale.
+
+## Corrección después de la primera corrida completa
+
+La corrida 52167901307 (27-dic, 15:36 Lima) leyó bien los datos, pero no pudo calcular las carteras: los precios de Alpaca empiezan el 4 de enero de 2016 y el rendimiento de ese primer día quedó vacío, lo que dejó vacías las cifras de 2016–2021 y las p. Sí se vieron la tabla compra por compra y el tramo 2022–2024 (las cuatro carteras por debajo de SPY). El arreglo empieza a contar el 5 de enero de 2016 y no toca ninguna regla, lista, plazo, costo ni umbral. Además, el fondo KNOW se corta donde deja de cotizar, porque su símbolo pudo pasar a otro. Se vuelve a correr una vez.
