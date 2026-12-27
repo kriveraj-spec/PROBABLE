@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 48 hipótesis (9779 variantes en diseño) y 41 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 52 hipótesis (9786 variantes en diseño) y 45 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -812,6 +812,30 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa días de Fed, empleo e inflación de 1994–2015 y cierres diarios de la bolsa y del bono a 10 años, con frecuencia mensual.
 En diseño la superó: p = 0.0047 (umbral 0.05), exceso medio +5.000 %, 6 variante(s). 1994–2015. Pasan 4 de 6 con umbral 0,0083: bono en día de empleo (53,1 % de días fuertes contra 29,2 %, p 0,00005), bono con la Fed (36,9 %, p 0,0023), bolsa con empleo (37,5 % contra 29,8 %, p 0,0012) y bono con inflación (34,2 %, p 0,0047). No pasan la bolsa con la Fed (p 0,031) ni con inflación (p 0,011). Se anota la p más alta de las que pasan. Es riesgo, no dirección.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_NV2_resultados.md`.
+
+### LAB-GB1: Práctica a ciegas de operaciones completas: esperar o entrar, lado, stop, objetivo y salida en 79 activos
+
+Usa resultado de operaciones completas con stop, objetivo y plazo en 79 activos diarios, con frecuencia diaria.
+En diseño no la superó: p = 0.469 (umbral 0.05), exceso medio -2.900 %, 2 variante(s). H2, contra el mismo lado y plan un día cualquiera, 2022–2024, en R por operación. H1 (gana neto) p 0,116. No pasa: aprendió a comprar (99 %). La práctica repetía días dentro de una vida; corregido en LAB-GB1b. LAB-GB1b, sin días repetidos: en 40.000 vidas la forma elegida es no operar; la mejor que opera pierde 1,02 milésimas de R contra un día cualquiera (error 0,21). Sin examen..
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_GB1_resultados.md`.
+
+### LAB-TI1: Todo integrado: gráfico más noticias, miedo, crédito, empleo semanal, posiciones y fechas en un modelo semanal que solo actúa con convicción, 2005–2024
+
+Usa sentimiento de noticias, incertidumbre, VIX, crédito, curva, solicitudes de desempleo, COT y fechas junto al precio, 1993–2024, con frecuencia semanal.
+En diseño no la superó: p = 0.509 (umbral 0.05), exceso medio -0.010 %, 2 variante(s). H2, todo contra solo gráfico, 2005–2024, en volatilidades semanales. H1 (contra ese lado cualquier semana) p 0,469. No pasa: acierta 61,5 % pero ese lado acierta 58,0 % cualquier semana..
+Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TI1_resultados.md`.
+
+### LAB-CC1: Experto en cuándo comprar: diez momentos poco frecuentes del índice contra comprar un día cualquiera, de uno a seis meses, y si conviene esperarlos
+
+Usa diez momentos poco frecuentes del índice y su rendimiento de uno a seis meses, 1926–2024 y otros países, con frecuencia mensual.
+En diseño no la superó: p = 0.0792 (umbral 0.05), exceso medio +2.300 %, 2 variante(s). P ajustada por Holm (0,0396 sin ajustar). «Nuevo máximo» a seis meses en cuatro mercados, 1991–2024. «Noviembre» p 0,21. No pasa ninguno. Esperar un momento sale peor que comprar ya en los diez..
+Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CC1_resultados.md`.
+
+### LAB-CC2: Comprar cuando el índice hace su primer máximo anual tras tres meses sin ninguno y mantener seis meses, en otros países antes de 1991
+
+Usa primer máximo anual tras tres meses sin ninguno en índices mensuales de otros países, 1960–1990, con frecuencia mensual.
+En diseño no la superó: p = 0.156 (umbral 0.05), exceso medio +1.020 %, 1 variante(s). 15 países, 1960–1990, 259 compras a seis meses; gana en 10 de 15, pero no se distingue del azar. En mundos sin ventaja la prueba aprobaba 7,5 % en vez de 5 %: era algo blanda y aun así no pasa..
+Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CC2_resultados.md`.
 
 ### LAB-T4: Copiar a los grandes desde que se publica: 13F de 20 inversores famosos (compras nuevas y 5 mayores), 13D de activistas y compras de congresistas, 3 meses
 
