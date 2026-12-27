@@ -9,6 +9,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
 - **Lección:** L-MM6. Es la segunda idea seguida que se apaga al terminar los años del artículo.
 
+## 26 de diciembre de 2026 · Claude · El calendario de energía de otro blog (LAB-R8)
+
+- **Pedido de Rivera:** «sigue con todo», con YouTube en pausa. Se miraron cinco blogs gratis más; solo uno (Lay Quant) daba una regla completa, sin probar aquí y con años que su autor no miró.
+- **Prueba:** comprar o vender gasolina, gas o petróleo en siete meses fijos del año, con futuros de la EIA ([protocolo](../investigacion/LAB_R8.md), [resultados](../investigacion/LAB_R8_resultados.md)).
+- **Resultado:** no pasa. Gana 4,85 % por operación en 2012–2024, los años del autor, y hasta 2011 acierta 51 % y no se distingue del azar (p 0,55). El filtro del VIX tampoco la salva (p 0,30).
+- Van diecisiete ideas de redes probadas y ninguna pasa. No quedan reglas gratis y completas en los blogs revisados; el lector nocturno sigue y avisa si aparece una. **Decide Rivera:** guardar el PR.
+
 ## 26 de diciembre de 2026 · Claude · Arriesgadas el viernes y tranquilas el lunes: existió, pero ya no paga (LAB-MM5)
 
 - **Prueba:** acciones pequeñas contra grandes, a favor el último día de la semana y en contra el lunes. Se juzga en años que el autor de la idea no miró. Reglas subidas antes ([protocolo](../investigacion/LAB_MM5.md), [resultados](../investigacion/LAB_MM5_resultados.md)).
