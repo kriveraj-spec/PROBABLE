@@ -1,44 +1,44 @@
-# Experimentos propios de la mente · 2026-12-26 16:49 UTC
+# Experimentos propios de la mente · 2026-12-27 03:01 UTC
 
 Generado por `herramientas/experimentador.py` (protocolo en `probable/experimentador.py`). La mente elige sola qué probar, lo pre-registra y lo prueba a ciegas: diseño 2016–21, verificación 2022–24 con control de falsos descubrimientos en línea (LORD++, 5 %), 2025+ sellado. Nada de esto opera: lo que pase queda como candidata para vigilar en sombra.
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **3328** en 16 noche(s).
-- Pasaron el diseño: 94. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
+- Experimentos probados en total: **3348** en 17 noche(s).
+- Pasaron el diseño: 96. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento esta noche: 7.
-- Pruebas de verificación gastadas: 94 (nivel de la próxima: 0.0000).
+- Pruebas de verificación gastadas: 96 (nivel de la próxima: 0.0000).
 
 ## Esta noche
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-41c25c49e4 | Comprar MCD contra TLT 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 3 sesión(es) | 51 vs 53 %, +21.1, 0.213 | — | descartada en el diseño |
-| X-6c3a9e5286 | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 1 sesión(es) | 57 vs 51 %, +25.5, 0.006 | 59 vs 51 %, +12.7 pb, p 0.132 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-4851055141 | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es) | 62 vs 51 %, +56.0, 0.000 | 56 vs 52 %, +6.7 pb, p 0.485 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-66630cd95e | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 5 sesión(es) | 56 vs 56 %, +50.1, 0.065 | — | descartada en el diseño |
-| X-87009f2576 | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está bajo su media de 50 sesiones, y mantener 3 sesión(es) | 62 vs 52 %, +96.5, 0.021 | — | descartada en el diseño |
-| X-acaf83061f | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 3 sesión(es) | 53 vs 53 %, +36.0, 0.087 | — | descartada en el diseño |
-| X-2b89dabf61 | Comprar MCD contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 1 sesión(es) | 53 vs 51 %, -12.0, 0.762 | — | descartada en el diseño |
-| X-f67c3da253 | Ir contra el movimiento de 5 sesiones de XLE 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está bajo su media de 50 sesiones, y mantener 3 sesión(es) | 40 vs 52 %, -58.3, 0.667 | — | descartada en el diseño |
-| X-706913e5d9 | Comprar XLF 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es) | 50 vs 51 %, +32.3, 0.226 | — | descartada en el diseño |
-| X-5218ea0014 | Comprar QQQ 5 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 68 vs 62 %, +64.5, 0.290 | — | descartada en el diseño |
-| X-1e7ca4e27f | Vender SPY 1 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 21 vs 37 %, -82.6, 0.988 | — | descartada en el diseño |
-| X-1a7be55701 | Seguir el movimiento de 5 sesiones de MRK el mismo día del evento (sesión antes de un feriado bursátil), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 41 vs 45 %, +11.8, 0.280 | — | descartada en el diseño |
-| X-7ef4e3065e | Comprar XLK contra TLT 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 3 sesión(es) | 43 vs 55 %, -130.0, 0.952 | — | descartada en el diseño |
-| X-db405138fa | Comprar KRE el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es) | 71 vs 48 %, +29.6, 0.206 | — | descartada en el diseño |
-| X-acf32de357 | Comprar IWM 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 50 vs 53 %, -62.0, 0.987 | — | descartada en el diseño |
-| X-32863e34eb | Ir contra el movimiento de 5 sesiones de DIS 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es) | 60 vs 53 %, +24.2, 0.277 | — | descartada en el diseño |
-| X-b9f552fc2f | Vender XLF el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 35 vs 44 %, -33.6, 0.803 | — | descartada en el diseño |
-| X-9f21accec1 | Seguir el movimiento de 5 sesiones de TLT 5 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 40 vs 48 %, +1.6, 0.407 | — | descartada en el diseño |
-| X-aba7a84e31 | Seguir el movimiento de 5 sesiones de IWM 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 40 vs 52 %, -110.6, 0.981 | — | descartada en el diseño |
-| X-bb0d07ef4a | Seguir el movimiento de 5 sesiones de BA el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 71 vs 51 %, +99.8, 0.157 | — | descartada en el diseño |
+| X-56cc594dcf | Comprar MCD contra TLT 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es) | 50 vs 51 %, +22.1, 0.077 | — | descartada en el diseño |
+| X-507130cccc | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es) | 68 vs 52 %, +102.3, 0.003 | 59 vs 53 %, +18.8 pb, p 0.410 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-f5ef083ba5 | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 65 vs 51 %, +73.0, 0.003 | 53 vs 52 %, -4.6 pb, p 0.753 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-16e58eb9c8 | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es) | 56 vs 52 %, +26.1, 0.111 | — | descartada en el diseño |
+| X-83b0721c8b | Comprar MCD contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es) | 53 vs 51 %, -2.4, 0.589 | — | descartada en el diseño |
+| X-2447ae24bd | Comprar MCD contra TLT 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 1 sesión(es) | 52 vs 51 %, +20.8, 0.021 | — | descartada en el diseño |
+| X-e45ce9c386 | Comprar MCD contra TLT 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 60 vs 50 %, +48.1, 0.054 | — | descartada en el diseño |
+| X-2a5a499b35 | Comprar VNQ contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 52 vs 51 %, +3.3, 0.339 | — | descartada en el diseño |
+| X-39420a577e | Comprar XLK 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 1 sesión(es) | 62 vs 57 %, -9.4, 0.722 | — | descartada en el diseño |
+| X-a34a120f19 | Comprar SPY contra TLT el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 67 vs 53 %, +55.7, 0.099 | — | descartada en el diseño |
+| X-5c2cdbdde9 | Comprar XLE contra SPY el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 67 vs 43 %, +72.5, 0.115 | — | descartada en el diseño |
+| X-5666ef6460 | Vender AAPL 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 3 sesión(es) | 38 vs 37 %, -66.5, 0.527 | — | descartada en el diseño |
+| X-c46ee21745 | Seguir el movimiento de 5 sesiones de XLV 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es) | 60 vs 49 %, +33.0, 0.110 | — | descartada en el diseño |
+| X-b238949dc0 | Comprar XLK contra TLT 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 5 sesión(es) | 50 vs 58 %, +34.4, 0.431 | — | descartada en el diseño |
+| X-e0c78195d3 | Ir contra el movimiento de 5 sesiones de GDX 2 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 78 vs 52 %, +150.8, 0.180 | — | descartada en el diseño |
+| X-3606f29b8c | Ir contra el movimiento de 5 sesiones de SMH 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está bajo su media de 50 sesiones, y mantener 5 sesión(es) | 33 vs 56 %, -250.7, 0.947 | — | descartada en el diseño |
+| X-6df8d45655 | Comprar XLF el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 53 vs 55 %, -27.6, 0.747 | — | descartada en el diseño |
+| X-e53cae17f5 | Seguir el movimiento de 5 sesiones de UNG 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 3 sesión(es) | 67 vs 49 %, +33.8, 0.354 | — | descartada en el diseño |
+| X-8d5c231fca | Comprar AAPL contra TLT 5 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 44 vs 55 %, +38.3, 0.484 | — | descartada en el diseño |
+| X-70366cb2a1 | Comprar IEF contra SPY 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 33 vs 38 %, -26.6, 0.549 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
 Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto (LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: `investigacion/LAB_ML1.md`.
 
-Juzgadas 92: no alcanza 45, regla vieja 26, se cae 12, sin sustituto 6, confirmada 2, eco 1.
+Juzgadas 94: no alcanza 47, regla vieja 26, se cae 12, sin sustituto 6, confirmada 2, eco 1.
 
 - **confirmada** · X-84fd881af1 Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00001 (nivel 0.00017)
 - **eco** · X-48c2487988 Comprar MCD contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00003 (nivel 0.00006)
@@ -74,18 +74,18 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 
 ## Qué familias le están dando más (pasan el diseño / probadas)
 
-- activo:MCD: 14/65
+- activo:MCD: 16/72
 - activo:SBUX: 12/75
 - activo:XLP: 7/52
 - activo:DIS: 10/74
 - activo:XLB: 12/88
 - activo:CVX: 5/45
 - activo:XLY: 5/50
-- activo:AAPL: 3/36
-- evento:subasta_larga: 32/315
+- evento:subasta_larga: 34/323
+- activo:AAPL: 3/38
 - activo:MSFT: 5/69
-- activo:XLV: 1/22
 - activo:IBM: 2/35
+- activo:XLV: 1/23
 
 ## Seguimiento en sombra (hacia adelante, sin órdenes)
 
