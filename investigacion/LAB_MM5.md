@@ -41,3 +41,7 @@ Objeción: «En las pequeñas de antes de 1963 el último precio podía ser viej
 ## Primeros intentos (27-dic-2026)
 
 Las dos primeras corridas se cortaron al leer el título de un archivo, antes de calcular nada: la fuente rotula «Monthly» una tabla diaria. Se corrige solo la lectura y se exige que las fechas sean diarias. Las reglas no cambian.
+
+## Corrección (26-dic-2026, revisión de Codex)
+
+El código solo pedía 40 semanas por año en promedio, así que una fila ausente en la fuente podía pasar sin aviso. Ahora compara cada semana con el calendario histórico de la bolsa de Nueva York, y una sola que falte invalida la prueba. Las reglas no cambian; se repite la corrida para comprobar las cifras.

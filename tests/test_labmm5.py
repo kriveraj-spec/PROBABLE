@@ -5,10 +5,11 @@ import pandas as pd
 import pytest
 
 from herramientas import labmm5 as mm
+from probable.adaptador_comparador import calendario_nyse
 
 
 def datos(extra=0.0, desde="1926-07-01", hasta="2024-12-31", semilla=5):
-    ses = [t.date() for t in pd.bdate_range(desde, hasta)]
+    ses = calendario_nyse(date.fromisoformat(desde), date.fromisoformat(hasta))
     rng = np.random.default_rng(semilla)
     c = pd.Series(rng.normal(3e-4, 0.01, len(ses)), ses)
     r = 1.2 * c + rng.normal(0, 0.005, len(ses))
@@ -28,11 +29,11 @@ def test_semana_suma_viernes_y_resta_lunes():
 
 def test_solo_semanas_con_viernes_y_lunes():
     r, c = datos(desde="2015-01-01", hasta="2016-12-30")
-    sin_lunes = [d for d in r.index if d != date(2016, 5, 30)]
-    sin_viernes = [d for d in r.index if d != date(2016, 3, 25)]
+    sin_lunes = [d for d in r.index if d != date(2016, 5, 23)]
+    sin_viernes = [d for d in r.index if d != date(2016, 3, 18)]
     todas = set(mm.semanas(r, c, 0.0).fecha)
-    assert todas - set(mm.semanas(r[sin_lunes], c[sin_lunes], 0.0).fecha) == {date(2016, 5, 30)}
-    assert todas - set(mm.semanas(r[sin_viernes], c[sin_viernes], 0.0).fecha) == {date(2016, 3, 28)}
+    assert todas - set(mm.semanas(r[sin_lunes], c[sin_lunes], 0.0).fecha) == {date(2016, 5, 23)}
+    assert todas - set(mm.semanas(r[sin_viernes], c[sin_viernes], 0.0).fecha) == {date(2016, 3, 21)}
 
 
 def test_beta_no_mira_el_dia_que_se_opera():
@@ -61,6 +62,14 @@ def test_dato_faltante_no_pasa():
     r[date(2020, 6, 5)] = np.nan
     res, pasa = mm.juzgar({h: mm.semanas(r, c, k[2]) for h, k in mm.PRUEBAS.items()})
     assert not pasa[mm.P1] and pasa[mm.P3] and mm.lectura(res, pasa) == "faltan datos"
+
+
+def test_filas_ausentes_no_pasan():
+    r, c = datos(0.003)
+    quedan = [d for d in r.index if d.year != 2018]
+    res, pasa = mm.juzgar({h: mm.semanas(r[quedan], c[quedan], k[2]) for h, k in mm.PRUEBAS.items()})
+    assert not pasa[mm.P1] and len(res[mm.P1]["ausentes"]) > 40 and not res[mm.P3]["ausentes"]
+    assert mm.lectura(res, pasa) == "faltan datos"
 
 
 def test_nada_desde_2025():
