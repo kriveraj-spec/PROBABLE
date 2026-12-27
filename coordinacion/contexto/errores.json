@@ -2013,6 +2013,24 @@
    "referencia": "L-MM6"
   },
   {
+   "id": "LAB-COT1",
+   "que": "el índice COT de los comerciales («smart money»): comprar en 80 o más y vender en 20 o menos, en 13 mercados 1993–2015 y 21 ETF 2016–2024",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "sin_replica"
+   ],
+   "porque": "Pierde un poco en 1993–2015 con las tres ventanas (Sharpe −0,14 la mejor, 52 semanas) y en 2016–2024 da +0,19 con p 0,28, que no se distingue de la suerte. Le gana a la misma regla hecha solo con el precio (p 0,018), pero porque esa pierde mucho.",
+   "rasgos": [
+    "informe COT",
+    "smart money",
+    "posiciones de los comerciales",
+    "posición extrema en futuros",
+    "índice COT"
+   ],
+   "referencia": "L-COT1"
+  },
+  {
    "id": "LAB-MM7",
    "que": "acciones que más suben de noche en un mes: comprarlas cada noche contra las que menos, y al revés de día",
    "resultado": "no_pasa",

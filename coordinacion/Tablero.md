@@ -9,6 +9,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
 - **Lección:** L-MM7.
 
+## 27 de diciembre de 2026 · Claude · El «smart money» del informe COT como indicador (LAB-COT1)
+
+- **Pedido de Rivera:** «Usa el smart money inteligence como indicador», «supuestamente es algo de COT». No se encontró un indicador con ese nombre exacto; se probó lo que calculan los de esa familia (posición de los comerciales en su rango, avisos en 80 y 20).
+- **Resultado** ([protocolo](../investigacion/LAB_COT1.md), [resultados](../investigacion/LAB_COT1_resultados.md)): no pasa. Con la ventana de 52 semanas, Sharpe −0,14 en 13 mercados 1993–2015 y +0,19 en 21 ETF 2016–2024 (p 0,28). Le gana a la misma regla hecha solo con el precio, que pierde.
+- **Dentro de PROBABLE, sin decidir:** `herramientas/cot_vivo.py` guarda el informe de cada semana en la rama `indicadores` desde que el PR 281 esté en `main`. La mente lo cuenta con su historial («¿qué dice el smart money del oro?»). No cuenta en su inclinación ni en el consejo y no manda órdenes.
+- **Falta:** que Rivera pase el enlace o el código del indicador que vio, para comparar las fórmulas.
+
 ## 27 de diciembre de 2026 · Claude · Los meses buenos de cada sector: existieron, pero ya no pagan (LAB-MM6)
 
 - **Prueba:** cada mes, comprar los 2 sectores que mejor lo hicieron en ese mismo mes durante 20 años y vender los 2 peores. Regla publicada, sin cambios, juzgada en años que los autores no midieron. Reglas subidas antes ([protocolo](../investigacion/LAB_MM6.md), [resultados](../investigacion/LAB_MM6_resultados.md)).

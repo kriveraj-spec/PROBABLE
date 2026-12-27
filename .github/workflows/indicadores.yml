@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: "20 22 * * 1-5" # 17:20 en Nueva York en invierno, 18:20 en verano
   workflow_dispatch:
+    inputs:
+      probar:
+        description: "Leer y mostrar sin guardar nada en la rama indicadores"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,6 +30,7 @@ jobs:
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       PYTHONIOENCODING: utf-8
       RAMA: indicadores
+      PROBAR: ${{ inputs.probar || false }}
       URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
     steps:
       - uses: actions/checkout@v5
@@ -49,6 +55,7 @@ jobs:
       - name: Anotar y calificar
         run: uv run --locked --no-sync python -m herramientas.indicadores_vivo anotar
       - name: Guardar
+        if: env.PROBAR != 'true'
         run: |
           E="$RUNNER_TEMP/ind"; mkdir -p "$E/salidas" "$E/coordinacion"
           cp salidas/indicadores_tv.json salidas/indicadores_tv.jsonl "$E/salidas/"
@@ -56,4 +63,15 @@ jobs:
           cd "$E" && git add -A
           git diff --cached --quiet && exit 0
           git -c user.name=probable-indicadores -c user.email=probable-indicadores@users.noreply.github.com commit -q -m "Cierre anotado $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"
+      # Aparte y al final: si la CFTC no responde, lo de arriba ya quedó guardado y la corrida sale en rojo
+      - name: Informe COT de la CFTC («smart money», una vez por semana)
+        run: |
+          uv run --locked --no-sync python -m herramientas.cot_vivo anotar
+          if [ "$PROBAR" = true ]; then exit 0; fi
+          E="$RUNNER_TEMP/ind"
+          cp salidas/cot.json salidas/cot.jsonl "$E/salidas/"
+          cd "$E" && git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name=probable-indicadores -c user.email=probable-indicadores@users.noreply.github.com commit -q -m "Informe COT $(date -u +%FT%H:%MZ)"
           git push -q origin "$RAMA"

@@ -2484,6 +2484,27 @@
     "fases": {}
   },
   {
+    "id": "LAB-COT1",
+    "descripcion": "Índice COT de los comerciales («smart money»): comprar en 80 o más y vender en 20 o menos, en 13 mercados 1993–2015 y otra vez en 21 ETF 2016–2024, contra la misma regla solo con el precio",
+    "familia": "direccion",
+    "informacion": "Posiciones semanales de los comerciales (informe COT clásico) en 13 mercados 1993–2015 y 21 ETF 2016–2024",
+    "frecuencia": "semanal",
+    "etiqueta": "LAB-COT1",
+    "documento": "investigacion/LAB_COT1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.7582,
+        "exceso": -0.0032,
+        "variantes": 3,
+        "potencia": 0.6,
+        "nota": "Ventana de 52 semanas, la mejor de tres, 13 mercados 1993–2015: Sharpe −0,14. En 21 ETF 2016–2024, Sharpe +0,19 y p 0,28: no pasa.",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
     "id": "LAB-MM7",
     "descripcion": "Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día",
     "familia": "direccion",
