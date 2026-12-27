@@ -24,6 +24,7 @@ Pedido de Rivera (20-dic-2026): que el cerebro pueda «comunicarse con Claude y 
 | 15 | Escuela | `probable/escuela.py`, `herramientas/escuela.py` | Lee todos los documentos del proyecto y ordena pruebas y lecciones en 18 temas. Contesta «¿qué sabes de…?», «enséñame…» y «todo lo que sabes», y lo usa al objetar. Cada noche estudia lo nuevo y reescribe su cuaderno. Leer no da votos: los pesos solo cambian con pruebas |
 | 16 | Carácter | `probable/caracter.py` | Saluda con novedades, opina y toma partido, sostiene o cede si no estás de acuerdo, sigue el hilo («¿y por qué?», «¿y Tesla?») y pone un tema suyo. Sus opiniones salen de contar sus pruebas, así que cambian solas |
 | 17 | Habilidades | `probable/habilidades.py` | Prueba ideas dichas en palabras («prueba comprar QQQ un día antes de la Fed»), calcula cuánto se puede perder con un monto y compara el riesgo de dos activos |
+| 18 | Decisión de trader | `probable/trader.py`, `herramientas/trader.py` | Junta por activo gráfico, indicadores, footprint, titulares, fechas y rango, y termina en COMPRAR, VENDER, MANTENER o ESPERAR (simulación), con motivo, dónde se cae la lectura, riesgo y próxima revisión. Solo abre con una señal que votó; su inclinación se anota antes de abrir y se califica |
 | 9 | Voz local (opcional) | `herramientas/mente.py --voz` | Un modelo de lenguaje gratis en la laptop redacta con lo que la mente le da. Si cita algo fuera de la evidencia, se descarta |
 
 ## Comandos
@@ -36,6 +37,7 @@ uv run python -m herramientas.mente --estado-git preguntar "prueba comprar QQQ u
 uv run python -m herramientas.mente --estado-git preguntar "¿y por qué?"   # sigue el hilo de lo último que preguntó la misma persona (--de)
 uv run python -m herramientas.mente --estado-git agenda          # sus metas con plazo
 uv run python -m herramientas.mente --estado-git calificar P-xxxxxxxx sirvio --de codex --nota-texto "PR 230"
+uv run python -m herramientas.trader ver SPY                       # su decisión sobre un activo; sin nombre, la mejor oportunidad
 uv run python -m herramientas.escuela "qué sabes de la Fed"         # la clase de un tema; sin pregunta, el índice
 uv run python -m herramientas.mente experimentar                 # borrador de su propuesta de investigación
 ```

@@ -39,7 +39,8 @@ CALIFICACIONES = RAIZ / "coordinacion" / "contexto" / "calificaciones_mente.json
 PEDIDOS = RAIZ / habilidades.PEDIDOS
 BORRADORES = RAIZ / "investigacion" / "borradores"
 DESDE_ESTADO = ("salidas/liga_direccion.json", "salidas/paper_latidos.json", "salidas/subastas_proximas.jsonl",
-                "salidas/mente_estado.json", "salidas/mente_propuestas.json", "salidas/pronosticos.jsonl")
+                "salidas/mente_estado.json", "salidas/mente_propuestas.json", "salidas/pronosticos.jsonl",
+                "salidas/graficos_diario.jsonl", "salidas/titulares.jsonl")
 OLLAMA = os.environ.get("PROBABLE_VOZ_URL", "http://localhost:11434")
 MODELO = os.environ.get("PROBABLE_VOZ_MODELO", "qwen2.5:7b")
 
@@ -63,6 +64,7 @@ def sentir(s: mente.Saber) -> None:
     """Trae lo último que ven sus ojos y lo que aprenden sus cuentas simuladas, si no estaba ya en el estado."""
     s.ojos = s.ojos or _de_rama("observador", "salidas/ojos_resumen.json")
     s.footprint = s.footprint or _de_rama("footprint", "salidas/footprint_resumen.json")
+    s.indicadores = s.indicadores or _de_rama("indicadores", "salidas/indicadores_tv.json")
     s.cuentas = s.cuentas or _de_rama("cuentas", "salidas/cuentas/resumen.json")
 
 
@@ -82,7 +84,7 @@ def _estado_git() -> Path:
         (d / "salidas" / "investigador_hallazgos.jsonl").write_bytes(r.stdout)
     subprocess.run(["git", "fetch", "-q", "origin", "experimentador"], cwd=RAIZ, check=False, capture_output=True)
     for f in ("salidas/experimentos_mente.jsonl", "salidas/sombra_mente.jsonl", "salidas/libro_mente.jsonl",
-              "salidas/libro_mente_estado.json", "salidas/consejo.jsonl"):
+              "salidas/libro_mente_estado.json", "salidas/consejo.jsonl", "salidas/trader.jsonl"):
         r = subprocess.run(["git", "show", f"origin/experimentador:{f}"], cwd=RAIZ, check=False, capture_output=True)
         if r.returncode == 0:
             (d / f).write_bytes(r.stdout)
