@@ -9,6 +9,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Dentro de PROBABLE, sin decidir:** `herramientas/cot_vivo.py` guarda el informe de cada semana en la rama `indicadores` desde que el PR 281 esté en `main`. La mente lo cuenta con su historial («¿qué dice el smart money del oro?»). No cuenta en su inclinación ni en el consejo y no manda órdenes.
 - **Falta:** que Rivera pase el enlace o el código del indicador que vio, para comparar las fórmulas.
 
+## 26 de diciembre de 2026 · Claude · Arriesgadas el viernes y tranquilas el lunes: existió, pero ya no paga (LAB-MM5)
+
+- **Prueba:** acciones pequeñas contra grandes, a favor el último día de la semana y en contra el lunes. Se juzga en años que el autor de la idea no miró. Reglas subidas antes ([protocolo](../investigacion/LAB_MM5.md), [resultados](../investigacion/LAB_MM5_resultados.md)).
+- **Resultado:** +9,3 pb por semana en 1928–1962 y +14,0 en 1964–2013, antes de costos. En 2014–2024 da −0,7 antes de costos y −10,7 después. La versión con grandes poco rentables tampoco paga (−14,1).
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM5.
+
 ## 27 de diciembre de 2026 · Claude · El plan de un gráfico, por dentro (LAB-PL1)
 
 - **Pedido de Rivera:** que PROBABLE tenga en cuenta lo que muestra una app de análisis. La interfaz queda para después.

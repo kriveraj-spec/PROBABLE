@@ -789,6 +789,12 @@ Usa velas diarias SIP de 79 activos: niveles, líneas y figuras con stop y objet
 En diseño no la superó: p = 0.755 (umbral 0.05), exceso medio -0.072 %, 1 variante(s). 52.179 planes en 2022–2024: −7 pb por plan con costos, llega al objetivo 29 % y cae al stop 46 %. Mirar niveles suma 1,5 pb (p 0,19) y comprar siempre rinde más. Sus probabilidades sí son ciertas (H1 pasa): sirven para medir riesgo. No vota.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PL1_resultados.md`.
 
+### LAB-MM5: Acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes
+
+Usa Carteras diarias de Kenneth French; años fuera del artículo de Birru (1928–1962 y 2014–2024); Holm sobre 3 y las dos mitades positivas, con frecuencia semanal.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM5.md`.
+
 ### LAB-COT1: Índice COT de los comerciales («smart money»): comprar en 80 o más y vender en 20 o menos, en 13 mercados 1993–2015 y otra vez en 21 ETF 2016–2024, contra la misma regla solo con el precio
 
 Usa Posiciones semanales de los comerciales (informe COT clásico) en 13 mercados 1993–2015 y 21 ETF 2016–2024, con frecuencia semanal.
