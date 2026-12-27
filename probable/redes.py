@@ -39,6 +39,7 @@ GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODELOS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")  # si uno no está en el plan gratis, el siguiente
 DURACION = (120, 45 * 60)  # segundos: ni shorts sin contenido ni clases de horas
 SEGUNDOS_POR_TANDA = 105 * 60  # cuatro tandas al día son 7 horas; el plan gratis de Gemini permite 8 de YouTube
+MINUTOS_POR_TANDA = 25  # Google a veces responde lento: pasado esto no se empieza otro y se guarda lo leído
 DIAS_DATOS_YOUTUBE = 30  # las reglas de YouTube piden borrar o refrescar sus datos a los 30 días
 
 # Blogs con historia de publicar reglas y números. El robots.txt de cada uno se consulta antes de leer.
@@ -354,7 +355,7 @@ def extraer(p: Publicacion, clave: str, traer: Callable = pedir, modelos: tuple[
                   "store": False, "response_format": {"type": "text", "mime_type": "application/json", "schema": ESQUEMA}}
         try:
             r = json.loads(traer(GEMINI, {"x-goog-api-key": clave, "Content-Type": "application/json",
-                                          "Api-Revision": "2026-05-20"}, cuerpo, 600))
+                                          "Api-Revision": "2026-05-20"}, cuerpo, 240))
             texto = "".join(c.get("text", "") for s in r.get("steps", []) if s.get("type") == "model_output"
                             for c in s.get("content", []) if c.get("type") == "text")
             return validar(json.loads(texto))
@@ -362,6 +363,8 @@ def extraer(p: Publicacion, clave: str, traer: Callable = pedir, modelos: tuple[
             ultimo, causa = f"{modelo}: HTTP {e.code}", e
             if e.code not in (403, 404, 429, 500, 503):
                 break
+        except TimeoutError as e:
+            ultimo, causa = f"{modelo}: no respondió a tiempo", e
         except (ValueError, AttributeError, TypeError) as e:
             ultimo, causa = f"{modelo}: respuesta que no se entiende ({type(e).__name__})", e
     raise OSError(ultimo) from causa
@@ -514,8 +517,11 @@ def tanda(estado: dict, ideas: list[dict], pegados: list[dict], cuando: str, cla
                               for p in sorted(por_leer, key=lambda p: -interes(p, ideas))[:10]]
         return nuevas, notas
     estado.pop("por_leer", None)
-    fallos = 0
+    fallos, empezo = 0, time.monotonic()
     for p in elegir(pubs, ideas, vistos, cuantas):
+        if time.monotonic() - empezo > 60 * MINUTOS_POR_TANDA:
+            notas.append(f"Se acabaron los {MINUTOS_POR_TANDA} minutos de la tanda; lo que faltó queda para la próxima")
+            break
         try:
             r = extraer(p, gem, traer)
         except OSError as err:

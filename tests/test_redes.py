@@ -171,6 +171,19 @@ def test_claves_sin_espacios(monkeypatch):
     assert cli.claves() == {"gemini": "abc", "youtube": ""}
 
 
+def test_un_modelo_lento_pasa_al_siguiente_y_la_tanda_tiene_reloj(monkeypatch):
+    class Lento(Red):
+        def __call__(self, url, cabeceras=None, cuerpo=None, espera=60):
+            if cuerpo and cuerpo["model"] == redes.MODELOS[0]:
+                raise TimeoutError
+            return super().__call__(url, cabeceras, cuerpo, espera)
+    assert redes.extraer(redes.Publicacion("yt:aaaaaaaaaaa", "YouTube", "A", "t", "x", ""), "K", Lento())["ideas"]
+    monkeypatch.setattr(redes, "MINUTOS_POR_TANDA", -1)
+    red, estado = Red(), {}
+    _, notas = redes.tanda(estado, [], [{"texto": "idea"}], "x", {"gemini": "K"}, traer=red, pausa=0)
+    assert not any(q[0].startswith(redes.GEMINI) for q in red.pedidos) and not estado["vistos"] and "minutos" in notas[-1]
+
+
 def test_sin_claves_lee_blogs_y_no_inventa():
     estado = {}
     nuevas, notas = redes.tanda(estado, [], [], "x", {}, traer=Red(), pausa=0)
