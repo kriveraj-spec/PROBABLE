@@ -173,7 +173,7 @@ def _guardar(ruta: Path, filas: list[dict]) -> None:
     ruta.write_text("".join(json.dumps(f, ensure_ascii=False) + "\n" for f in filas), encoding="utf-8")
 
 
-def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None, cierres=None) -> dict:
+def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None, cierres=None, salir: bool = True) -> dict:
     medido = mente._leer_json(MEDIDAS, {})
     medidas, usan = nv.con_numero(medido, mente._leer_json(MACRO, {}))
     resumen = mente._leer_json(carpeta / "novedades_resumen.json", {})
@@ -188,7 +188,7 @@ def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None,
         n["juzga"] = d.isoformat() if d else None
     todas = [n for n in previas if n["publicado"] >= (ahora - timedelta(days=DIAS_GUARDA)).isoformat()] + nuevas
     proxima = nv.sesion_que_juzga(ahora.astimezone(mente.NY), ses)
-    f = salud.setdefault("precios", {})
+    f, c = salud.setdefault("precios", {}), None
     try:
         if cierres is None:
             from herramientas.rangos import cierres_alpaca as cierres
@@ -207,9 +207,24 @@ def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None,
     _guardar(carpeta / "novedades.jsonl", todas)
     _guardar(carpeta / "expectativas.jsonl", esperadas)
     (carpeta / "novedades_resumen.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    _curiosear(ahora, todas, c, carpeta, salir)
     caidas = [k for k, v in salud.items() if v.get("fallas")]
     print(f"{len(nuevas)} novedades nuevas; {sum('fuerte' not in e for e in esperadas)} expectativas abiertas; fallaron: {', '.join(caidas) or 'ninguna'}")
     return out
+
+
+def _curiosear(ahora: datetime, novedades: list[dict], c, carpeta: Path, salir: bool) -> None:
+    """Se hace preguntas y busca respuestas. Si algo falla queda dicho y lo ya averiguado se conserva; la lectura no se pierde."""
+    from herramientas import curiosidad
+    archivo = carpeta / "curiosidad.json"
+    previo = mente._leer_json(archivo, {})
+    try:
+        r = curiosidad.averiguar(ahora, novedades, c, previo, busca=curiosidad.BUSCA if salir else 0)
+    except Exception as e:  # noqa: BLE001 - pensar mal no debe tumbar la lectura
+        r = {**previo, "fallos": [f"{type(e).__name__}: {str(e)[:160]}"]}
+    for x in r.get("fallos", []):
+        print(f"::warning::curiosidad: {x}", flush=True)
+    archivo.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
 
 
 def ensayar(ahora: datetime) -> None:

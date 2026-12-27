@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 import sys
+import time
+import urllib.error
 import urllib.parse
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -20,11 +22,21 @@ RAIZ = Path(__file__).resolve().parents[1]
 DIALOGO = RAIZ / "coordinacion" / "contexto" / "dialogo_mente.jsonl"
 WIKI = "https://{}.wikipedia.org/w/api.php"
 BUSCA, GUARDA = 4, 400
+ESPERA = 6  # horas sin volver a Wikipedia después de que diga «demasiadas consultas»
+
+
+class Limite(Exception):
+    """La fuente pidió ir más despacio: se le hace caso."""
 
 
 def _wiki(idioma: str, **q) -> dict:
     from herramientas.novedades import _get
-    return json.loads(_get(f"{WIKI.format(idioma)}?{urllib.parse.urlencode({'format': 'json', 'formatversion': 2, 'action': 'query', **q})}"))
+    try:
+        return json.loads(_get(f"{WIKI.format(idioma)}?{urllib.parse.urlencode({'format': 'json', 'formatversion': 2, 'action': 'query', 'maxlag': 5, **q})}"))
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            raise Limite(f"Wikipedia respondió {e.code}") from e
+        raise
 
 
 def _paginas(idioma: str, titulos: list[str]) -> list[dict]:
@@ -43,8 +55,16 @@ def buscar_termino(t: str, ahora: datetime) -> dict | None:
             palabras = set(mente._norm(t).split())
             x = _paginas(idioma, [z["title"] for z in r if palabras <= set(mente._norm(z["title"]).split())][:1]) if r else []
         if x and cu.DE_ECONOMIA.search(x[0]["extract"][:1500]):
+            if idioma == "en" and (es := _en_espanol(x[0])):
+                x = [es]
             return cu.nota(x[0]["title"], x[0]["extract"], x[0]["fullurl"], t, ahora)
     return None
+
+
+def _en_espanol(p: dict) -> dict | None:
+    """El mismo artículo en español, si existe."""
+    t = next((x["title"] for x in p.get("langlinks", [])), None)
+    return next(iter(_paginas("es", [t])), None) if t else None
 
 
 def concepto_de(titulo: str, cuaderno: list[dict], ahora: datetime) -> dict | None:
@@ -55,10 +75,8 @@ def concepto_de(titulo: str, cuaderno: list[dict], ahora: datetime) -> dict | No
     for p in sorted(_paginas("en", frases), key=lambda p: -len(p["title"])):
         if not cu.DE_ECONOMIA.search(p["extract"][:600]) or cu.en_cuaderno(cuaderno, p["title"]):
             continue
-        if es := next((x["title"] for x in p.get("langlinks", [])), None):
-            q = _paginas("es", [es])
-            if q and not cu.en_cuaderno(cuaderno, q[0]["title"]):
-                return cu.nota(q[0]["title"], q[0]["extract"], q[0]["fullurl"], p["title"], ahora)
+        if (q := _en_espanol(p)) and not cu.en_cuaderno(cuaderno, q["title"]):
+            return cu.nota(q["title"], q["extract"], q["fullurl"], p["title"], ahora)
     return None
 
 
@@ -90,21 +108,25 @@ def dudas(dialogo: list[dict], hechas: set[str], ahora: datetime) -> list[dict]:
     return list(out.values())
 
 
-def averiguar(ahora: datetime, novedades: list[dict], c, previo: dict, dialogo: list[dict] | None = None) -> dict:
+def averiguar(ahora: datetime, novedades: list[dict], c, previo: dict, dialogo: list[dict] | None = None, busca: int = BUSCA) -> dict:
     """Nuevas preguntas, otra mirada a las abiertas y hasta BUSCA salidas a internet. Un fallo deja la pregunta para la próxima."""
     preguntas = {q["id"]: q for q in previo.get("preguntas", [])}
     cuaderno, vistos, fallos = list(previo.get("cuaderno", [])), set(previo.get("vistos", [])), []
-    nuevas = [{**q, "nacio": ahora.isoformat(timespec="seconds")} for q in cu.raros(c)] + _informes(novedades, set(preguntas))
+    nuevas = [{**q, "nacio": ahora.isoformat(timespec="seconds")} for q in (cu.raros(c) if c is not None else [])] + _informes(novedades, set(preguntas))
     nuevas += dudas(mente._leer_jsonl(DIALOGO) if dialogo is None else dialogo, set(preguntas), ahora)
     for q in nuevas:
         preguntas.setdefault(q["id"], q)
-    salidas = 0
+    salidas, pausa = 0, previo.get("pausa_wiki", "")
 
     def intenta(f, *x):
-        nonlocal salidas
+        nonlocal salidas, pausa
         salidas += 1
         try:
             return f(*x)
+        except Limite as e:
+            pausa = (ahora + timedelta(hours=ESPERA)).isoformat(timespec="seconds")
+            fallos.append(f"{e}; no vuelvo antes de {ESPERA} horas")
+            return None
         except Exception as e:  # noqa: BLE001 - internet falla; la pregunta sigue abierta y se avisa
             fallos.append(f"{f.__name__}: {type(e).__name__}: {str(e)[:100]}")
             return None
@@ -112,10 +134,10 @@ def averiguar(ahora: datetime, novedades: list[dict], c, previo: dict, dialogo: 
         if q["estado"] != "abierta":
             continue
         if q["tipo"] == "por_que":
-            preguntas[i] = cu.responder_por_que(q, c, novedades, ahora)
-        elif salidas < BUSCA and q["tipo"] == "como_le_fue":
+            preguntas[i] = cu.responder_por_que(q, c, novedades, ahora) if c is not None else q
+        elif salidas < busca and q["tipo"] == "como_le_fue":
             preguntas[i] = intenta(_como_le_fue, q, ahora) or q
-        elif salidas < BUSCA and q["tipo"] == "que_es":
+        elif salidas < busca and q["tipo"] == "que_es" and ahora.isoformat() >= pausa:
             antes = len(fallos)
             n = cu.en_cuaderno(cuaderno, q["termino"]) or intenta(buscar_termino, q["termino"], ahora)
             if n:
@@ -124,7 +146,7 @@ def averiguar(ahora: datetime, novedades: list[dict], c, previo: dict, dialogo: 
             elif len(fallos) == antes:
                 preguntas[i] = {**q, "estado": "sin respuesta"}
     for n in sorted((n for n in novedades if "oficial" in n["clases"] and n["id"] not in vistos), key=lambda n: n["publicado"], reverse=True):
-        if salidas >= BUSCA:
+        if salidas >= busca or ahora.isoformat() < pausa:
             break
         antes = len(fallos)
         x = intenta(concepto_de, n["titulo"], cuaderno, ahora)
@@ -132,10 +154,11 @@ def averiguar(ahora: datetime, novedades: list[dict], c, previo: dict, dialogo: 
             vistos.add(n["id"])
         if x:
             cuaderno.append(x)
+        break  # un titular por lectura: aprende de a poco y no carga a nadie
     corte = (ahora - timedelta(days=120)).isoformat()
     vivos = {n["id"] for n in novedades}
     return {"cuando": ahora.isoformat(timespec="seconds"), "preguntas": [q for q in preguntas.values() if q["nacio"] >= corte][-GUARDA:],
-            "cuaderno": cuaderno[-GUARDA:], "vistos": sorted(vistos & vivos), "fallos": fallos}
+            "cuaderno": cuaderno[-GUARDA:], "vistos": sorted(vistos & vivos), "pausa_wiki": pausa, "fallos": fallos}
 
 
 def main() -> None:
@@ -149,8 +172,9 @@ def main() -> None:
     r: dict = {}
     dialogo = [{"pregunta": "¿qué es el gamma squeeze?"}, {"pregunta": "¿qué es la curva de rendimiento?"}, {"pregunta": "¿qué significa asdfgh?"}]
     c = cierres_alpaca(ahora)
-    for _ in range(3):
-        r = averiguar(ahora, ns + canal, c, r, dialogo)
+    for k in range(4):
+        r = averiguar(ahora, ns + canal, c.iloc[:len(c) - 3 + k] if k < 3 else c, r, dialogo)
+        time.sleep(5)
     # Un informe viejo conocido, para comprobar la lectura de la ganancia por acción.
     f = hn.edgar(f"CIK{hn.CIK['AAPL']:010d}.json")["filings"]["recent"]
     i = f["form"].index("10-Q")

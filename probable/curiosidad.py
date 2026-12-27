@@ -15,12 +15,14 @@ from __future__ import annotations
 import hashlib
 import re
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 
 from probable import novedades as nv
 
+NY = ZoneInfo("America/New_York")
 SERIAS = {"resultados", "anuncio", "acuerdo", "directivos", "recorte", "grave", "deuda", "informe", "otro 8-K"}
 RARO, MITAD, INSISTE, POR_DIA = 2.0, 0.5, 5, 6
 GRUPOS = {"chips": ("SMH", "NVDA", "AMD", "INTC"), "tecnología": ("XLK", "QQQ", "AAPL", "MSFT", "GOOGL", "ORCL", "IBM", "CSCO"), "bancos": ("KRE", "XLF", "JPM", "BAC", "WFC", "C", "GS", "MS"),
@@ -65,8 +67,7 @@ def raros(c: pd.DataFrame) -> list[dict]:
 
 def publicado_ese_dia(novedades: list[dict], a: str, sesion: date, anterior: date) -> list[dict]:
     """Lo publicado sobre el activo entre el cierre anterior y el cierre de esa sesión."""
-    from probable import mente
-    lo, hi = (datetime(d.year, d.month, d.day, 16, tzinfo=mente.NY) for d in (anterior, sesion))
+    lo, hi = (datetime(d.year, d.month, d.day, 16, tzinfo=NY) for d in (anterior, sesion))
     return [n for n in novedades if a in n["activos"] and lo <= datetime.fromisoformat(n["publicado"]) < hi]
 
 
@@ -93,6 +94,13 @@ def responder_por_que(q: dict, c: pd.DataFrame, novedades: list[dict], ahora: da
     if serias:
         causas.append("publicación")
         prueba.append("coincide con " + "; ".join(n["titulo"] for n in serias[:2]))
+    elif not causas:  # la empresa tiene hasta cuatro días hábiles para contar algunos hechos
+        fin = datetime(*ses[min(i + INSISTE, len(ses) - 1)].timetuple()[:3], 16, tzinfo=NY)
+        serias = [n for n in novedades if a in n["activos"] and set(n["clases"]) & (SERIAS - {"resultados", "informe"})
+                  and datetime(d.year, d.month, d.day, 16, tzinfo=NY) <= datetime.fromisoformat(n["publicado"]) <= fin]
+        if serias:
+            causas.append("publicación posterior")
+            prueba.append(f"días después la empresa publicó {'; '.join(n['titulo'] for n in serias[:2])}, y podría tratarse de lo mismo")
     if macro := nv.agenda(d):
         causas.append("dato oficial")
         prueba.append("ese día hubo " + " y ".join(nv.NOMBRES[k] for k in macro))
@@ -109,9 +117,9 @@ def en_palabras(q: dict) -> str:
         return f"{q['pregunta']} {q.get('respuesta') or 'Todavía no lo encuentro.'}"
     if q.get("prueba"):
         return f"{q['pregunta']} " + ". Además, ".join(q["prueba"]) + ". Que coincidan no prueba que sea la causa."
-    nota = f" Hay {q['prensa']} notas de prensa ese día que no puedo leer enteras." if q.get("prensa") else ""
+    nota = f" Hay {q['prensa']} notas de prensa de ese día, pero de ellas solo guardo el enlace." if q.get("prensa") else ""
     cierre = "No lo encontré y dejé de buscar" if q["estado"] == "sin respuesta" else "Todavía no sé, sigo buscando"
-    return f"{q['pregunta']} {cierre}: no fue la bolsa ni su grupo, y no vi nada publicado que lo explique.{nota}"
+    return f"{q['pregunta']} {cierre}: {'no fue la bolsa ni su grupo' if grupo(q['activo'])[0] else 'no fue la bolsa'}, y no vi nada publicado que lo explique.{nota}"
 
 
 # ---------------------------------------------------------------- ¿qué es esto?
@@ -124,7 +132,7 @@ def termino(pregunta: str) -> str | None:
     from probable import mente
     m = _QUE_ES.search(mente._norm(pregunta).strip())
     t = m[1].strip() if m else ""
-    return t if t and len(t.split()) <= 4 and not re.search(r"\d{4,}|\b(mi|tu|su|esto|eso|yo)\b", t) else None
+    return t if t and len(t.split()) <= 4 and not re.search(r"\d{4,}|\b(mi|tu|su|esto|eso|yo|me|te|lo|que|mejor|peor|hacer|hoy|nuevo|probable)\b", t) else None
 
 
 def frases_de(titulo: str) -> list[str]:
@@ -178,3 +186,58 @@ def frase_ganancia(a: str, g: dict) -> str:
     plazo = "el trimestre" if g["dias"] < 120 else "el año" if g["dias"] > 300 else f"los {round(g['dias'] / 30)} meses"
     verbo = "ganó" if g["ahora"] >= 0 else "perdió"
     return f"En {plazo} que terminó el {date.fromisoformat(g['fin']):%d/%m/%Y}, {a} {verbo} US${abs(g['ahora']):.2f} por acción, {como} un año antes (US${g['antes']:.2f})."
+
+
+# ---------------------------------------------------------------- lo que cuenta
+PREGUNTAN = re.compile(r"que te (preguntas|intriga|da curiosidad|llama la atencion)|que (estas )?(averiguando|investigando|averiguaste|buscando)|tu(s)? (dudas?|preguntas|curiosidad|cuaderno)\b|"
+                       r"que (aprendiste|has aprendido) (hoy|ayer|esta semana|de internet|afuera|leyendo)|que no entiendes|tienes (dudas|preguntas)|que leiste")
+POR_QUE = re.compile(r"por ?que .*\b(movio|mueve|subio|sube|subiendo|bajo|baja|bajando|cayo|cae|cayendo|salto|desplomo|disparo|exploto)\b|que (le )?paso (a|con) ")
+
+
+def _recientes(s, tipo: str, ahora: datetime, dias: int) -> list[dict]:
+    lim = (ahora - pd.Timedelta(days=dias)).isoformat()
+    return sorted((q for q in s.curiosidad.get("preguntas", []) if q["tipo"] == tipo and q["nacio"] >= lim), key=lambda q: q["nacio"], reverse=True)
+
+
+def contar(s, ahora: datetime) -> list[str]:
+    """Lo que se pregunta, lo que encontró y lo que sigue sin saber."""
+    if not s.curiosidad:
+        return ["Todavía no tengo preguntas guardadas: empiezo a anotarlas en mi próxima lectura de internet."]
+    out = []
+    movs = _recientes(s, "por_que", ahora, 7)
+    if movs:
+        out += ["Movimientos que me llamaron la atención:", *(f"- {en_palabras(q)}" for q in sorted(movs, key=lambda q: (q["sesion"], q["veces"]), reverse=True)[:4])]
+    if inf := [q for q in _recientes(s, "como_le_fue", ahora, 14) if q.get("respuesta")]:
+        out += ["Leí informes de empresas:", *(f"- {q['respuesta']}" for q in inf[:3])]
+    if c := s.curiosidad.get("cuaderno"):
+        out += ["Lo último que aprendí de una fuente abierta:", *(f"- {n['tema']}: {n['dice']} ({n['enlace']})" for n in c[-2:][::-1])]
+    abiertas = [q["pregunta"] for q in s.curiosidad.get("preguntas", []) if q["estado"] == "abierta"]
+    out.append(f"Me quedan {len(abiertas)} preguntas sin respuesta y sigo buscando." if len(abiertas) > 1 else
+               f"Me queda una pregunta sin respuesta: {abiertas[0]}" if abiertas else "No me queda ninguna pregunta abierta por ahora.")
+    out.append("Entender por qué algo se movió me sirve para medir riesgo; no abro operaciones por eso.")
+    return out
+
+
+def por_que(s, a: str, ahora: datetime) -> list[str]:
+    from probable import mundo
+    mias = [q for q in _recientes(s, "por_que", ahora, 30) if q["activo"] == a]
+    out = [en_palabras(q) + (f" ({', '.join(q['fuentes'])})" if q.get("fuentes") else "") for q in sorted(mias, key=lambda q: q["sesion"], reverse=True)[:2]]
+    if not out:
+        out = [f"No me llamó la atención ningún movimiento de {a} en los últimos 30 días que tengo anotados: solo me pregunto por los que salen de lo normal en él."]
+    return [*out, *(mundo.de_activo(s, a, ahora) if s.mundo else [])]
+
+
+def que_es(s, pregunta: str) -> list[str]:
+    t = termino(pregunta) or ""
+    if n := en_cuaderno(s.curiosidad.get("cuaderno", []), t):
+        return [f"{n['dice']}", f"Lo leí en Wikipedia, «{n['tema']}» ({n['enlace']}, texto CC BY-SA)."]
+    if any(q["estado"] == "sin respuesta" and q.get("termino") == t for q in s.curiosidad.get("preguntas", [])):
+        return [f"Busqué «{t}» y no encontré una explicación de economía en la que confíe. Si me cuentas en qué contexto lo viste, lo miro mejor."]
+    return [f"No sé qué es «{t}». Lo anoto y lo busco en una de mis próximas lecturas de internet."]
+
+
+def pensamientos(s, ahora: datetime) -> list:
+    """Lo que le intriga sin que nadie pregunte: el movimiento más raro que sigue sin explicación."""
+    from probable import mente
+    x = [q for q in _recientes(s, "por_que", ahora, 7) if q["estado"] != "respondida" and q.get("miradas")]
+    return [mente.Pensamiento("observo", en_palabras(max(x, key=lambda q: q["veces"])), ["salidas/curiosidad.json (rama novedades)"])] if x else []

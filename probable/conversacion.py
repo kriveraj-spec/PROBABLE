@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from probable import cot, escuela, mente, mundo, trader
+from probable import cot, curiosidad, escuela, mente, mundo, trader
 from probable.memoria_larga import APODOS
 
 NOMBRES = {
@@ -255,6 +255,10 @@ def intencion(pregunta: str) -> str | None:
         return "cot"
     if explicar(pregunta):
         return "explicar"
+    if curiosidad.PREGUNTAN.search(q):
+        return "curiosidad"
+    if curiosidad.POR_QUE.search(q) and activo_de(pregunta):
+        return "por_que"
     if _CLASE.search(q) and escuela.temas_de(pregunta):
         return "clase"
     if _TODO.search(q):
@@ -266,9 +270,12 @@ def intencion(pregunta: str) -> str | None:
             return nombre
     if activo_de(pregunta) and _SOBRE.search(q):
         return "activo"
+    if not activo_de(pregunta) and curiosidad.termino(pregunta):
+        return "que_es"
     return None
 
 
+_CURIOSA = ["salidas/curiosidad.json (rama novedades)"]
 _FUENTES = ["calibraciones/piezas", "salidas/ojos_resumen.json (rama observador)", "salidas/graficos_diario.jsonl",
             "salidas/indicadores_tv.json (rama indicadores)", "salidas/cot.json (rama indicadores)", "salidas/footprint_resumen.json (rama footprint)",
             "salidas/pronosticos.jsonl", "salidas/titulares.jsonl", "LAB-61", "LAB-78", "LAB-85"]
@@ -295,6 +302,12 @@ def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime, de: str
         return proximas_fechas(s, pregunta, ahora), ["calibraciones/fomc_proximas.json", "calibraciones/macro_proximas.json"], "alta: calendarios oficiales"
     if tipo == "mundo":
         return mundo.contar(s, ahora, de, activo_de(pregunta)), ["salidas/novedades_resumen.json (rama novedades)", "LAB-NV1"], "alta en lo publicado; ninguna en hacia dónde va el precio"
+    if tipo == "curiosidad":
+        return curiosidad.contar(s, ahora), _CURIOSA, "alta en lo que busqué; que algo coincida no prueba que sea la causa"
+    if tipo == "por_que":
+        return curiosidad.por_que(s, activo_de(pregunta), ahora), _CURIOSA, "media: digo con qué coincide, no la causa"
+    if tipo == "que_es":
+        return curiosidad.que_es(s, pregunta), _CURIOSA, "media: es lo que dice la fuente que cito"
     if tipo == "senales":
         return senales(s), ["calibraciones/piezas", "calibraciones/labrt1.json", "LAB-ML1"], "media: pasaron pruebas históricas; falta verlas en vivo"
     if tipo == "equivocada":
