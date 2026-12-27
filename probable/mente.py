@@ -85,6 +85,8 @@ class Saber:
     rangos: dict = field(default_factory=dict)  # último rango probable por activo y número de sesiones
     graficos: dict = field(default_factory=dict)  # último cierre de las 24 estrategias diarias, por activo
     indicadores: dict = field(default_factory=dict)  # indicadores de TradingView en sombra (rama indicadores)
+    lectura: dict = field(default_factory=dict)  # 4 horas, día, semana, mes y plan por activo (probable/lectura.py)
+    planes: list[dict] = field(default_factory=list)  # planes del gráfico anotados antes y cómo terminaron
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
     trader: list[dict] = field(default_factory=list)  # sus inclinaciones anotadas antes de cada sesión (probable/trader.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
@@ -134,6 +136,8 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.previo = _leer_json(estado / "salidas" / "mente_estado.json", {})
     s.graficos = {x["activo"]: x for x in sorted(_leer_jsonl(estado / "salidas" / "graficos_diario.jsonl"), key=lambda x: x["fecha"])}
     s.indicadores = _leer_json(estado / "salidas" / "indicadores_tv.json", {})
+    s.lectura = _leer_json(estado / "salidas" / "lectura.json", {}).get("activos", {})
+    s.planes = _leer_jsonl(estado / "salidas" / "planes.jsonl")
     s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
     s.trader = _leer_jsonl(estado / "salidas" / "trader.jsonl")
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
