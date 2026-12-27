@@ -253,10 +253,19 @@ def sesiones_aprendizaje(d: Datos) -> np.ndarray:
     return np.flatnonzero(d.fechas < np.datetime64(CORTE))
 
 
+def tramos(n: int, rng: np.random.Generator) -> np.ndarray:
+    """Inicios de los bloques de una vida, sin repetir días y con otro bloque de hueco entre dos. Hasta LAB-GB1 se
+    repetían: quien memorizaba un día «acertaba» la segunda vez, incluso con precios inventados. El hueco evita que una
+    operación de un bloque enseñe lo que pasa en el que le sigue en el calendario."""
+    paso = 2 * BLOQUE
+    inicios = np.arange(rng.integers(max(min(paso, n - BLOQUE + 1), 1)), n - BLOQUE + 1, paso)
+    return rng.permutation(inicios if len(inicios) else np.array([0]))[:BLOQUES]
+
+
 def mundo(d: Datos, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
     """Un mundo remuestreado: bloques de 20 sesiones del tramo de aprendizaje, en orden al azar, y 8 activos."""
     pool = sesiones_aprendizaje(d)
-    inicios = rng.integers(0, max(len(pool) - BLOQUE, 1), size=BLOQUES)
+    inicios = tramos(len(pool), rng)
     sesiones = np.concatenate([pool[i:i + BLOQUE] for i in inicios])
     activos = np.zeros(len(d.activos), bool)
     activos[rng.choice(len(d.activos), size=min(ACTIVOS_POR_MUNDO, len(d.activos)), replace=False)] = True
