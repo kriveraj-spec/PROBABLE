@@ -18,7 +18,7 @@ AHORA = datetime(2027, 1, 7, 19, 0, tzinfo=UTC)
 def _saber():
     s = mente.Saber()
     s.ojos = {"cierre_vela": "2027-01-07T18:45:00+00:00", "miradas": {"SPY": {"precio": 740.0, "dia": 0.01, "tendencia": {"hoy": "sube"}}}}
-    s.graficos = {"TLT": {"fecha": "2027-01-06", "cierre": 84.0, "senales": {"a": -1}}}
+    s.graficos = {"TLT": {"fecha": "2027-01-06", "cierre": 84.0, "senales": {"macd": -1}}}
     s.rangos = {"SPY": {1: {"fecha": "2027-01-06", "cierre": 700.0, "p05": -0.01, "p95": 0.02, "h": 1}}}
     s.lectura = {"SPY": {"fecha": "2027-01-06", "plazos": {}, "plan": {"fecha": "2027-01-06", "lado": 1, "entrada": 700.0, "stop": 690.0, "objetivos": [710.0, 720.0],
                                                          "chances": {"objetivo": 0.4, "stop": 0.5, "ninguno": 0.1}, "base": 0.5}}}
@@ -38,6 +38,8 @@ def test_la_ficha_dice_lo_medido_y_deja_vacio_lo_que_falta():
     spy, tlt = d["SPY"], d["TLT"]
     assert spy["accion"] == "ESPERAR" and spy["rangos"][0]["lo"] == pytest.approx(693) and spy["rangos"][0]["hi"] == pytest.approx(714)
     assert spy["plan"]["gana"] == pytest.approx(0.4 / 0.9)
+    assert [(g["grupo"], [(i["n"], i["lado"]) for i in g["lista"]]) for g in tlt["indicadores"]] == [("Tendencia", [("MACD", -1)])]
+    assert spy["indicadores"] == []
     assert tlt["plan"] is None and tlt["rangos"] == [] and tlt["dia"] is None
 
 
@@ -51,9 +53,9 @@ def test_las_velas_cortas_se_agrupan_desde_la_apertura_y_sin_horario_extendido()
 
 @pytest.fixture
 def url():
-    s = app.atender(app.Central(MercadoFalso(), _saber), 18765)
+    s = app.atender(app.Central(MercadoFalso(), _saber), 0)
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    yield "http://127.0.0.1:18765"
+    yield f"http://127.0.0.1:{s.server_address[1]}"
     s.shutdown()
     s.server_close()
 
@@ -82,3 +84,19 @@ def test_la_foto_fija_lleva_velas_y_se_marca_como_foto(tmp_path):
     assert app.exportar(tmp_path, app.Central(MercadoFalso(), _saber)) == 2
     assert json.loads((tmp_path / "datos.json").read_text(encoding="utf-8"))["vivo"] is False
     assert (tmp_path / "velas" / "SPY.json").exists() and (tmp_path / "index.html").exists()
+
+
+def test_cada_indicador_diario_tiene_un_lugar_en_pantalla():
+    assert sorted(k for g in interfaz.INDICADORES.values() for k in g) == sorted(interfaz.ESTRATEGIAS)
+
+
+def test_en_media_sesion_no_hay_velas_despues_del_cierre():
+    t = pd.date_range("2026-12-24 14:30", "2026-12-24 20:45", freq="15min", tz="UTC")  # cerró a las 13:00 de Nueva York
+    d = pd.DataFrame({"timestamp": t, "open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0, "volume": 1})
+    assert [len(interfaz.velas(d, m)) for m in (15, 60, 240)] == [14, 4, 1]
+
+
+def test_noticias_solo_del_activo_y_de_la_semana():
+    s = mente.Saber(titulares=[{"titular": x, "publicado": f, "simbolos": [a]} for x, f, a in
+                               [("vieja", "2026-12-01T10:00:00Z", "SPY"), ("ajena", "2026-12-24T10:00:00Z", "TLT"), ("suya", "2026-12-24T10:00:00Z", "SPY")]])
+    assert [n["titulo"] for n in interfaz.noticias(s, "SPY", datetime(2026, 12, 27, tzinfo=UTC))] == ["suya"]

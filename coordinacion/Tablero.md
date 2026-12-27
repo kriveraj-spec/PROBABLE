@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · La app con botón «Analizar» y los indicadores a la vista
+
+- **Pedido de Rivera:** «tmpc tan futuriste, q se vea como q los indicadores todo automatizado» y «q halla como un botoncito de analisis y pum le mete todo mi probable».
+- **Hecho:** aspecto de app de trading, sin adorno. Al abrir un activo se ven las velas y el botón **Analizar**. Pasa por plazos, medias, Bollinger, RSI, MACD, los 30 indicadores, footprint, niveles, figura, rango, riesgo, noticias, fechas, señales con evidencia, plan y probabilidad, y cierra con la decisión. Cada paso muestra lo que midió, no un relleno. «Recorrer solo» analiza un activo tras otro.
+- **Corregido:** en días de media sesión salían velas de después del cierre; ahora manda el horario real del NYSE.
+- **Límites:** sigue sin señales nuevas, órdenes ni claves en la página. RSI, MACD y medias del dibujo se calculan de las velas; lo que dice cada indicador viene de la mente.
+- **Sigue:** sumar COT y movimientos de inversores cuando entren a main.
+
 ## 27 de diciembre de 2026 · Claude · Primera versión de la app de PROBABLE
 
 - **Pedido de Rivera:** «trabaja haber en una interfaz asi medio futurista xd», con las capturas de una app de análisis como referencia de estilo. Reemplaza el «eso después» de la mañana.

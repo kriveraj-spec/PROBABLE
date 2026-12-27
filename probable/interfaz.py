@@ -5,11 +5,13 @@ La página (`app/`) solo dibuja esto. Todo es simulación y lectura: aquí no ha
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from functools import lru_cache
 
 import pandas as pd
 
 from probable import lectura, mente, trader
+from probable.estrategias_diarias import ESTRATEGIAS
 from probable.observador import GRUPOS
 
 NOMBRES = {
@@ -27,6 +29,16 @@ NOMBRES = {
     "BA": "Boeing", "GE": "GE Aerospace", "MMM": "3M", "F": "Ford", "GM": "General Motors", "FCX": "Freeport-McMoRan", "SCCO": "Southern Copper",
     "NEM": "Newmont",
 }
+INDICADORES = {  # grupo en pantalla → indicador diario → nombre corto
+    "Tendencia": {"precio_media_200": "Media de 200", "medias_50_200": "Medias 50 y 200", "medias_10_30": "Medias 10 y 30", "macd": "MACD",
+                  "supertrend": "Supertrend", "adx_dmi": "ADX", "ichimoku_nube": "Nube Ichimoku", "ichimoku_tenkan_kijun": "Cruce Ichimoku",
+                  "sar_parabolico": "SAR parabólico", "heikin_ashi": "Heikin-Ashi", "impulso_20": "Impulso 20 días"},
+    "Fuerza y rebote": {"rsi_tendencia": "RSI tendencia", "rsi_reversion": "RSI extremos", "estocastico": "Estocástico",
+                        "bollinger_ruptura": "Bollinger ruptura", "bollinger_reversion": "Bollinger rebote", "reversion_5": "Rebote 5 días"},
+    "Precio y volumen": {"soporte_resistencia": "Soporte y resist.", "fibonacci": "Fibonacci", "donchian_20": "Canal 20 días", "volumen_ruptura": "Volumen",
+                         "velas_envolvente": "Vela envolvente", "hueco": "Hueco", "gann_cuadrado9": "Gann"},
+}
+TRADINGVIEW = {"supertrend": "Supertrend", "ut_bot": "UT Bot", "chandelier": "Chandelier", "squeeze": "Squeeze", "wavetrend": "WaveTrend", "hull": "Hull"}
 MARCOS = {"15m": 15, "1H": 60, "4H": 240}  # minutos por vela
 PLAN = ("fecha", "cierre", "lado", "figura", "soportes", "resistencias", "maximo", "minimo", "linea_soporte", "linea_resistencia", "entrada", "stop",
         "objetivos", "riesgo_pct", "beneficio_riesgo", "sesiones", "chances", "base", "sin_plan")
@@ -34,6 +46,34 @@ PLAN = ("fecha", "cierre", "lado", "figura", "soportes", "resistencias", "maximo
 
 def _grupo(a: str) -> str:
     return next((g for g, xs in GRUPOS.items() if a in xs), "otros")
+
+
+def indicadores(s: mente.Saber, a: str) -> list[dict]:
+    """Lo que dice cada indicador en su último cierre, por grupo. `que` explica su regla. El que no se midió no aparece."""
+    x = (s.graficos.get(a) or {}).get("senales") or {}
+    out = [{"grupo": g, "fecha": s.graficos[a]["fecha"], "lista": [{"id": k, "n": n, "lado": x[k], "que": ESTRATEGIAS[k]} for k, n in ns.items() if k in x]}
+           for g, ns in INDICADORES.items() if any(k in x for k in ns)]
+    tv = (s.indicadores.get("lectura") or {}).get(a) or {}
+    que = s.indicadores.get("que_hace") or {}
+    if tv:
+        out.append({"grupo": "TradingView", "fecha": s.indicadores.get("cierre", ""),
+                    "lista": [{"id": "tv_" + k, "n": n, "lado": tv[k].get("lado") or 0, "que": que.get(k, "")} for k, n in TRADINGVIEW.items() if k in tv]})
+    return out
+
+
+def noticias(s: mente.Saber, a: str, ahora: datetime, dias: int = 7) -> list[dict]:
+    """Los titulares de la última semana sobre el activo, del más nuevo al más viejo. Son contexto: no votan."""
+    desde_ = (ahora.astimezone(UTC) - timedelta(days=dias)).isoformat()
+    xs = {t["titular"]: t["publicado"] for t in s.titulares if a in (t.get("simbolos") or []) and (t.get("publicado") or "") >= desde_}
+    return [{"titulo": t, "cuando": c} for t, c in sorted(xs.items(), key=lambda x: x[1], reverse=True)[:4]]
+
+
+def fechas(s: mente.Saber, ahora: datetime, dias: int = 35) -> list[dict]:
+    """Lo que viene en el calendario y PROBABLE vigila: sus señales con evidencia y los anuncios de la Fed."""
+    hoy = ahora.astimezone(mente.NY).date()
+    xs = {(v["entrada"], v["nombre"]) for v in trader._votos(s, ahora)} | {(d.isoformat(), n) for d, n, _ in mente.proximos_eventos(s, hoy, dias)}
+    xs |= {(d.isoformat(), "anuncio de la Fed") for d in s.fomc if hoy <= d <= hoy + timedelta(days=dias)}
+    return [{"fecha": f, "nombre": n} for f, n in sorted(xs)]
 
 
 def activo(s: mente.Saber, d: trader.Decision, ahora: datetime) -> dict:
@@ -48,8 +88,9 @@ def activo(s: mente.Saber, d: trader.Decision, ahora: datetime) -> dict:
     return {
         "a": a, "nombre": NOMBRES.get(a, a), "grupo": _grupo(a), "precio": d.precio, "dia": m.get("dia"), "accion": d.accion, "porque": d.porque,
         "inclina": d.inclina, "a_favor": d.a_favor, "opinan": d.opinan, "lado": d.lado, "salida": d.salida, "proxima": d.proxima,
-        "extremo": d.al_extremo, "titulares": d.titulares,
+        "extremo": d.al_extremo, "noticias": noticias(s, a, ahora),
         "voces": [{"familia": v.familia, "lado": v.lado, "texto": v.texto, "vieja": v.vieja, "fecha": v.fecha} for v in d.voces],
+        "indicadores": indicadores(s, a),
         "rangos": [{"h": h, "de": x["cierre"], "lo": x["cierre"] * (1 + x["p05"]), "hi": x["cierre"] * (1 + x["p95"]), "fecha": x["fecha"]}
                    for h, x in sorted((s.rangos.get(a) or {}).items())],
         "plazos": {n: {"lado": x["tendencia"], "media20": x["media20"], "macd": x["macd"]} for n, x in (lec.get("plazos") or {}).items()},
@@ -79,9 +120,18 @@ def estado(s: mente.Saber, ahora: datetime) -> dict:
         "abiertas": [{"nombre": z["nombre"], "entrada": z["entrada"], "salida": z["salida"], "lados": [[a, n] for a, n in dict(lados).items()]}
                      for z, lados in trader.abiertas(s, ahora)],
         "proxima": {"fecha": prox["entrada"], "nombre": prox["nombre"]} if prox else None,
+        "fechas": fechas(s, ahora),
         "marcador": {"inclina": trader.marcador(s.trader), "planes": trader.marcador_planes(s.planes)},
         "cuentas": _cuentas(s), "activos": [activo(s, d, ahora) for d in ds],
     }
+
+
+@lru_cache(maxsize=64)
+def _minutos(desde_: date, hasta: date) -> dict[date, int]:
+    """Minutos de cada sesión del NYSE: 390, o 210 en los días que cierran a las 13:00."""
+    import pandas_market_calendars as mcal
+    h = mcal.get_calendar("XNYS").schedule(desde_.isoformat(), hasta.isoformat())
+    return {f.date(): int(m) for f, m in ((h.market_close - h.market_open).dt.total_seconds() // 60).items()}
 
 
 def velas(d: pd.DataFrame, minutos: int | None = None) -> list[list]:
@@ -94,7 +144,9 @@ def velas(d: pd.DataFrame, minutos: int | None = None) -> list[list]:
                 for f, o, h, lo, c, v in d[["fecha", "open", "high", "low", "close", "volume"]].itertuples(index=False)]
     t = pd.to_datetime(d.timestamp, utc=True).dt.tz_convert(mente.NY)
     m = t.dt.hour * 60 + t.dt.minute - 570
-    x = d.assign(t=t, dia=t.dt.date, k=m // minutos).loc[(m >= 0) & (m < 390)].sort_values("t")
+    dia = t.dt.date
+    abierto = dia.map(_minutos(dia.min(), dia.max())).fillna(0)
+    x = d.assign(t=t, dia=dia, k=m // minutos).loc[(m >= 0) & (m < abierto)].sort_values("t")
     g = x.groupby(["dia", "k"]).agg(t=("t", "first"), o=("open", "first"), h=("high", "max"), lo=("low", "min"), c=("close", "last"), v=("volume", "sum"))
     return [[int(r.t.timestamp()), *(round(float(z), 4) for z in (r.o, r.h, r.lo, r.c)), int(r.v)] for r in g.itertuples()]
 

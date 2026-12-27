@@ -14,13 +14,14 @@ const frase = t => t ? t[0].toUpperCase() + t.slice(1) : '';
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const dia = f => { const [, m, d] = String(f).slice(0, 10).split('-'); return +d + ' ' + MES[m - 1]; };
 const lima = (t, op) => new Date(t).toLocaleString('es-PE', {timeZone: 'America/Lima', hour12: false, ...op});
-const COLOR = {COMPRAR: C.sube, VENDER: C.baja, MANTENER: C.manten, ESPERAR: C.hielo};
+const COLOR = {COMPRAR: '#7fe3ad', VENDER: '#ff9d96', MANTENER: '#d3bcff', ESPERAR: '#b7c3ff'};
 const CORTOS = ['15m', '1H', '4H'], PLAZOS = [...CORTOS, 'D', 'S', 'M'];
-const CAPAS = {niveles: 'Niveles', medias: 'Medias', plan: 'Plan', rango: 'Rango probable'};
+const CAPAS = {medias: 'Medias', bandas: 'Bollinger', rsi: 'RSI', macd: 'MACD', niveles: 'Niveles', plan: 'Plan', rango: 'Rango'};
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let datos, yo, plazo = 'D', velas = [], ficha = 'plan', filtro = 'todos', leyendo = 0, ultimo = null, carga = 0, falta = '';
-const ver = {niveles: true, medias: true, plan: true, rango: true};
+const ver = Object.fromEntries(Object.keys(CAPAS).map(k => [k, true])), analizados = new Set();
+let recorriendo = false;
 const guardadas = {};
 let vista = {n: 90, atras: 0}, raton = null, escena = null;
 
@@ -59,18 +60,28 @@ async function cargarVelas(callado) {
 
 // ------------------------------------------------------------ gráfico
 const media = (v, n) => { let s = 0; return v.map((x, i) => (s += x[4], i >= n && (s -= v[i - n][4]), i >= n - 1 ? s / n : null)); };
+const ema = (xs, k) => { const a = 2 / (k + 1); let e; return xs.map(x => e = e == null ? x : e + a * (x - e)); };
+function calcular(v) { // RSI 14, MACD 12-26-9 y Bollinger 20-2 sobre los cierres que se ven en este plazo
+  const c = v.map(z => z[4]), n = c.length; let u = 0, d = 0;
+  const rsi = c.map((x, i) => { if (!i) return null; const k = x - c[i - 1], a = Math.max(1 / i, 1 / 14); u += a * (Math.max(k, 0) - u); d += a * (Math.max(-k, 0) - d); return i < 14 ? null : u + d ? 100 * u / (u + d) : 50; });
+  const r = ema(c, 12), l = ema(c, 26), linea = r.map((x, i) => x - l[i]), senal = ema(linea, 9), m20 = media(v, 20);
+  const s20 = m20.map((m, i) => m == null ? null : Math.sqrt(c.slice(i - 19, i + 1).reduce((q, x) => q + (x - m) ** 2, 0) / 20));
+  const vol = v.map(z => z[5]), vm = n > 20 ? vol.slice(-21, -1).reduce((q, x) => q + x, 0) / 20 : null;
+  return {rsi, linea, senal, barra: linea.map((x, i) => i < 34 ? null : x - senal[i]), m20, s20, m50: media(v, 50), m200: media(v, 200), vol: vm ? vol.at(-1) / vm : null};
+}
 function dibujar() {
   const cv = $('grafico'), W = cv.clientWidth, H = cv.clientHeight;
   if (!yo || !W) return;
   const r = devicePixelRatio || 1, g = cv.getContext('2d');
   cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
-  const p = yo.plan || {}, chico = W < 560, eje = chico ? 62 : 74, pie = 24, volH = velas.length ? 44 : 0;
+  const p = yo.plan || {}, chico = W < 560, eje = chico ? 62 : 74, pie = 24, volH = velas.length ? 40 : 0;
+  const calc = velas.length ? calcular(velas) : null, hojas = calc ? ['rsi', 'macd'].filter(k => ver[k]) : [], hojaH = chico ? 62 : 84;
   const n = Math.min(vista.n, velas.length || 1), fin = velas.length - Math.min(vista.atras, Math.max(0, velas.length - n));
   const ini = Math.max(0, fin - n), v = velas.slice(ini, fin), actual = fin === velas.length;
   const futuro = actual ? (W - eje) * (velas.length ? (chico ? .27 : .24) : .7) : 0;
   const ancho = W - eje - futuro, paso = ancho / Math.max(n, 1), x = i => i * paso + paso / 2;
   const precio = ultimo?.precio ?? (velas.length ? velas.at(-1)[4] : yo.precio);
-  const diario = plazo === 'D', conRango = ver.rango && actual && yo.rangos.length, conPlan = ver.plan && p.lado;
+  const conRango = ver.rango && actual && yo.rangos.length, conPlan = ver.plan && p.lado;
 
   // escala: velas a la vista, y si se ve el presente, lo que el plan y el rango alcanzan
   let ys = v.flatMap(z => [z[2], z[3]]);
@@ -81,7 +92,7 @@ function dibujar() {
   ys = ys.filter(Number.isFinite);
   if (!ys.length) { aviso('No tengo lecturas de este activo.'); return; }
   let lo = Math.min(...ys), hi = Math.max(...ys); const aire = (hi - lo || hi * .01) * .07; lo -= aire; hi += aire;
-  const alto = H - pie - volH, y = z => 8 + (hi - z) / (hi - lo) * (alto - 16);
+  const base = H - pie - hojas.length * hojaH, alto = base - volH, y = z => 8 + (hi - z) / (hi - lo) * (alto - 16);
   g.font = '13px ' + css('--num'); g.textBaseline = 'middle';
 
   // rejilla
@@ -90,7 +101,7 @@ function dibujar() {
   for (let z = Math.ceil(lo / cada) * cada; z < hi; z += cada) {
     g.fillStyle = C.linea; g.fillRect(0, Math.round(y(z)), W - eje, 1); etiquetas.push([y(z), num(z)]);
   }
-  if (futuro) { const f = g.createLinearGradient(ancho, 0, W - eje, 0); f.addColorStop(0, '#9fe8f512'); f.addColorStop(1, '#9fe8f503'); g.fillStyle = f; g.fillRect(ancho, 0, futuro, alto); }
+  if (futuro) { const f = g.createLinearGradient(ancho, 0, W - eje, 0); f.addColorStop(0, '#ffffff10'); f.addColorStop(1, '#ffffff04'); g.fillStyle = f; g.fillRect(ancho, 0, futuro, alto); }
 
   // rango probable: dónde queda 9 de cada 10 veces, medido desde el último cierre
   const pastillas = [], rotulos = [];
@@ -98,7 +109,7 @@ function dibujar() {
     const hs = yo.rangos, tope = 10, fx = h => ancho + futuro * Math.min(1, Math.sqrt(h / tope)), de = hs[0].de, x0 = ancho - paso / 2;
     const fig = new Path2D(); fig.moveTo(x0, y(de)); hs.forEach(z => fig.lineTo(fx(z.h), y(z.hi))); [...hs].reverse().forEach(z => fig.lineTo(fx(z.h), y(z.lo))); fig.closePath();
     g.save(); g.beginPath(); g.rect(0, 0, W - eje, alto); g.clip();
-    g.fillStyle = '#9fe8f526'; g.fill(fig); g.strokeStyle = '#9fe8f599'; g.lineWidth = 1; g.setLineDash([3, 4]); g.stroke(fig); g.setLineDash([]);
+    g.fillStyle = '#a9b8ff2b'; g.fill(fig); g.strokeStyle = '#a9b8ff99'; g.lineWidth = 1; g.setLineDash([3, 4]); g.stroke(fig); g.setLineDash([]);
     if (!chico) { g.fillStyle = C.hielo; g.textAlign = 'center'; hs.forEach(z => { if (y(z.hi) > 22) g.fillText(z.h + ' d', fx(z.h), y(z.hi) - 10); }); }
     g.restore();
   }
@@ -128,23 +139,38 @@ function dibujar() {
     const c = z[4] >= z[1] ? C.sube : C.baja, cx = x(i);
     g.fillStyle = c; g.fillRect(cx - .6, y(z[2]), 1.2, Math.max(1, y(z[3]) - y(z[2])));
     g.fillRect(cx - cuerpo / 2, Math.min(y(z[1]), y(z[4])), cuerpo, Math.max(1.2, Math.abs(y(z[1]) - y(z[4]))));
-    g.globalAlpha = .32; const h = z[5] / vmax * (volH - 8); g.fillRect(cx - cuerpo / 2, H - pie - h, cuerpo, h); g.globalAlpha = 1;
+    g.globalAlpha = .32; const h = z[5] / vmax * (volH - 8); g.fillRect(cx - cuerpo / 2, base - h, cuerpo, h); g.globalAlpha = 1;
   });
-  if (ver.medias && velas.length) [[20, C.tinta], [50, C.manten]].forEach(([k, c], j) => {
-    const m = media(velas, k).slice(ini, fin); g.strokeStyle = c; g.lineWidth = 1.4; g.globalAlpha = .75; g.beginPath(); let hay = false;
-    m.forEach((z, i) => { if (z != null) { hay ? g.lineTo(x(i), y(z)) : g.moveTo(x(i), y(z)); hay = true; } });
-    g.save(); g.clip(new Path2D(`M0 0H${ancho}V${alto}H0Z`)); g.stroke(); g.restore(); g.globalAlpha = 1;
-    if (hay) rotulos.push(['Media ' + k, 10 + j * 78, alto + 8, 66, c]);
-  });
-
+  const linea = (m, yy, c, ancha = 1.4) => { g.strokeStyle = c; g.lineWidth = ancha; g.beginPath(); let hay = false; m.forEach((z, i) => { if (z != null) { hay ? g.lineTo(x(i), yy(z)) : g.moveTo(x(i), yy(z)); hay = true; } }); g.stroke(); return hay; };
+  if (calc) {
+    const tr = m => m.slice(ini, fin);
+    g.save(); g.clip(new Path2D(`M0 0H${ancho}V${alto}H0Z`));
+    if (ver.bandas) { const up = tr(calc.m20.map((m, i) => m == null ? null : m + 2 * calc.s20[i])), dn = tr(calc.m20.map((m, i) => m == null ? null : m - 2 * calc.s20[i])); linea(up, y, '#a9b8ff88', 1); linea(dn, y, '#a9b8ff88', 1); }
+    let rx = 10;
+    if (ver.medias) [['m20', 'Media 20', C.tinta], ['m50', 'Media 50', C.manten], ['m200', 'Media 200', C.resist]].forEach(([k, s, c]) => { if (linea(tr(calc[k]), y, c)) { const w = g.measureText(s).width; rotulos.push([s, rx, alto + 8, w, c]); rx += w + 14; } });
+    if (ver.bandas) rotulos.push(['Bollinger', rx, alto + 8, g.measureText('Bollinger').width, C.hielo]);
+    g.restore();
+    hojas.forEach((k, j) => {
+      const y0 = base + j * hojaH + 8, h = hojaH - 12, u = fin - 1; g.fillStyle = C.linea; g.fillRect(0, y0 - 5, W, 1);
+      if (k === 'rsi') {
+        const yy = z => y0 + (100 - z) / 100 * h, z = calc.rsi[u];
+        g.fillStyle = '#a9b8ff12'; g.fillRect(0, yy(70), ancho, yy(30) - yy(70)); [70, 30].forEach(q => { g.fillStyle = C.linea; g.fillRect(0, yy(q), ancho, 1); g.fillStyle = C.suave; g.textAlign = 'left'; g.fillText(q, ancho + 8, yy(q)); });
+        linea(tr(calc.rsi), yy, C.hielo, 1.6); if (z != null) rotulos.push([`RSI 14 · ${z.toFixed(0)}`, 10, y0 + 8, 74, C.hielo]);
+      } else {
+        const b = tr(calc.barra), l = tr(calc.linea.map((q, i) => i < 34 ? null : q)), s = tr(calc.senal.map((q, i) => i < 34 ? null : q)), m = Math.max(...[...b, ...l, ...s].map(q => Math.abs(q || 0)), 1e-9), yy = z => y0 + h / 2 - z / m * h / 2;
+        b.forEach((q, i) => { if (q != null) { g.globalAlpha = .55; g.fillStyle = q >= 0 ? C.sube : C.baja; g.fillRect(x(i) - cuerpo / 2, Math.min(yy(0), yy(q)), cuerpo, Math.max(1, Math.abs(yy(q) - yy(0)))); g.globalAlpha = 1; } });
+        linea(l, yy, C.tinta, 1.4); linea(s, yy, C.resist, 1.2); const t = `MACD · ${num(calc.linea[u], 2)}`; rotulos.push([t, 10, y0 + 8, g.measureText(t).width, C.tinta]);
+      }
+    });
+  }
   g.textAlign = 'left'; // los nombres van encima de las velas
-  rotulos.forEach(([s, rx, ry, w, c]) => { g.fillStyle = C.fondo + 'd9'; g.fillRect(rx - 4, ry - 9, w + 8, 18); g.fillStyle = c; g.fillText(s, rx, ry); });
+  rotulos.forEach(([s, rx, ry, w, c]) => { g.fillStyle = C.fondo + 'e6'; g.fillRect(rx - 4, ry - 9, w + 8, 18); g.fillStyle = c; g.fillText(s, rx, ry); });
 
   // fechas
   g.fillStyle = C.suave; g.textAlign = 'center';
   const salto = Math.max(1, Math.ceil(84 / paso));
   for (let i = salto >> 1; i < v.length; i += salto) if (x(i) < ancho - 34) g.fillText(cuando(v[i][0], true), x(i), H - 11);
-  if (futuro) g.fillText(chico ? 'Futuro' : 'Lo que podría pasar', ancho + futuro / 2, H - 11);
+  if (futuro) g.fillText(chico ? 'Futuro' : conRango ? 'Próximos días de bolsa' : 'Lo que viene', ancho + futuro / 2, H - 11);
 
   // precio actual y pastillas del eje, separadas para que no se pisen
   if (actual && precio) {
@@ -171,7 +197,7 @@ function dibujar() {
     if (z) { $('vela').hidden = false; $('vela').textContent = `${cuando(z[0])} · abre ${num(z[1])} · máx ${num(z[2])} · mín ${num(z[3])} · cierra ${num(z[4])}`; }
   }
   escena = {paso, ancho};
-  aviso(falta || (conRango && !diario ? 'El rango probable se mide en sesiones (d = días de bolsa).' : ''));
+  aviso(falta);
 }
 function aviso(t) { $('aviso').hidden = !t; $('aviso').textContent = t; }
 function cuando(t, corto) {
@@ -180,15 +206,21 @@ function cuando(t, corto) {
 }
 
 // ------------------------------------------------------------ decisión
-const arco = (r, a, b) => { const q = t => [150 + r * Math.sin(t * 2 * Math.PI), 150 - r * Math.cos(t * 2 * Math.PI)], [x0, y0] = q(a), [x1, y1] = q(b); return `M${x0} ${y0}A${r} ${r} 0 ${b - a > .5 ? 1 : 0} 1 ${x1} ${y1}`; };
-function orbe() {
-  const p = yo.plan, ch = p?.lado ? p.chances : null, c = COLOR[yo.accion];
-  let t = 0; const partes = ch ? [[ch.objetivo, C.sube], [ch.stop, C.baja], [ch.ninguno, C.suave]].map(([q, col]) => { const s = q > .012 ? `<path d="${arco(118, t + .004, t + q - .004)}" stroke="${col}"/>` : ''; t += q; return s; }).join('') : `<circle cx="150" cy="150" r="118" stroke="${C.linea}"/>`;
-  const marcas = Array.from({length: 60}, (_, i) => `<path d="${`M150 ${i % 5 ? 14 : 8}V20`}" transform="rotate(${i * 6} 150 150)"/>`).join('');
-  $('orbe').innerHTML = `<svg viewBox="0 0 300 300" fill="none" role="img" aria-label="Decisión: ${esc(yo.accion)}${ch ? `. Llega antes al objetivo ${pct(ch.objetivo)}, al stop ${pct(ch.stop)}` : ''}">
-    <defs><radialGradient id="brillo"><stop offset="0" stop-color="${c}" stop-opacity=".34"/><stop offset=".75" stop-color="${c}" stop-opacity=".07"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="150" cy="150" r="112" fill="url(#brillo)"/><g class="giro" stroke="#46616a" stroke-width="1.5">${marcas}</g><g stroke-width="13">${partes}</g><circle cx="150" cy="150" r="100" stroke="${C.linea}"/></svg>
-    <div class="dice"><b style="color:${c}">${frase(yo.accion.toLowerCase())}</b><span>${ch ? `<b class="sube" style="font-size:20px">${pct(ch.objetivo)}</b> llegaría al objetivo si se ${p.lado > 0 ? 'comprara' : 'vendiera'}` : p ? 'El gráfico no tiene un lado claro' : 'Sin plan medido'}</span></div>`;
+function veredicto(avance) {
+  const v = $('veredicto'), p = yo.plan, ch = p?.lado ? p.chances : null; v.className = avance == null ? '' : 'lee'; v.style.setProperty('--v', avance == null ? COLOR[yo.accion] : '#232327');
+  v.innerHTML = avance != null ? `<p>${esc(yo.a)} · ${esc(yo.nombre)}</p><b>Analizando…</b><div class="avance"><i style="width:${100 * avance}%"></i></div>`
+    : `<p>${esc(yo.a)}, en simulación</p><b>${frase(yo.accion.toLowerCase())}</b><p>${yo.accion === 'MANTENER' ? `Ya está ${yo.lado < 0 ? 'vendido' : 'comprado'}${yo.salida ? ` hasta el ${dia(yo.salida)}` : ''}.` : ch ? `Si se ${p.lado > 0 ? 'comprara' : 'vendiera'}, ${pct(ch.objetivo)} llega antes al objetivo y ${pct(ch.stop)} al stop.` : p ? 'El gráfico no tiene un lado claro.' : 'Sin plan medido.'}</p>`;
+}
+function indicadores(hasta = 99) {
+  $('indicadores').hidden = $('capas').hidden = false;
+  const c = velas.length && plazo === 'D' ? calcular(velas) : null, val = {};
+  if (c) { const r = c.rsi.at(-1); val.rsi_tendencia = val.rsi_reversion = r == null ? '' : r.toFixed(0); val.macd = num(c.linea.at(-1), 2); val.volumen_ruptura = c.vol ? c.vol.toFixed(1) + '×' : ''; val.precio_media_200 = c.m200.at(-1) ? num(c.m200.at(-1)) : ''; }
+  $('indicadores').innerHTML = yo.indicadores.map((g, i) => {
+    const n = k => g.lista.filter(x => x.lado === k).length, vieja = g.fecha < datos.cierre;
+    return `<section class="${i >= hasta ? 'espera' : ''}"><h2>${esc(g.grupo)}<small class="nada">${vieja ? 'del ' + dia(g.fecha) : ''}</small></h2>
+      <div class="cuenta"><i style="flex:${n(1)};background:${C.sube}"></i><i style="flex:${n(0)};background:#4a4a52"></i><i style="flex:${n(-1)};background:${C.baja}"></i></div>
+      <ul>${g.lista.map(x => `<li title="${esc(x.que)}"><span>${esc(x.n)}${val[x.id] ? ` <span class="nada">${val[x.id]}</span>` : ''}</span><span class="${clase(x.lado)}">${x.lado ? flecha(x.lado) + ' ' + frase(palabra(x.lado)) : 'Neutral'}</span></li>`).join('')}</ul></section>`;
+  }).join('');
 }
 const cartas = xs => `<div class="cartas">${xs.map(([t, b, s, c]) => `<div class="carta" style="--c:${c}">${t}<b>${b}</b><small>${s}</small></div>`).join('')}</div>`;
 const PANEL = {
@@ -216,7 +248,8 @@ const PANEL = {
     if (yo.plan?.figura) h += `<h3>Figura</h3><p>${esc(frase(yo.plan.figura))}.</p>`;
     if (yo.frases.length) h += `<h3>Lectura del día</h3>${yo.frases.map(f => `<p>${esc(frase(f))}.</p>`).join('')}`;
     if (yo.extremo) h += `<p class="ojo">Está pegado al ${esc(yo.extremo)} del día: entrar ahí es perseguir el precio.</p>`;
-    if (yo.titulares.length) h += `<h3>Titulares (contexto, no señal)</h3>${yo.titulares.map(t => `<p class="suave">${esc(t)}</p>`).join('')}`;
+    h += `<h3>Noticias de la semana</h3>${yo.noticias.map(t => `<p><small class="nada">${dia(t.cuando)}</small> ${esc(t.titulo)}</p>`).join('') || '<p class="suave">Ningún titular suyo.</p>'}<p class="suave">Las noticias son contexto: no votan.</p>`;
+    if (datos.fechas.length) h += `<h3>Fechas que vienen</h3>${datos.fechas.map(f => `<p><small class="nada">${dia(f.fecha)}</small> ${esc(frase(f.nombre))}</p>`).join('')}`;
     return h;
   },
   preguntar: () => `<form id="charla"><input id="pregunta" autocomplete="off" aria-label="Pregunta" placeholder="¿Qué harías con ${esc(yo.a)}?"><button>Preguntar</button></form><div id="respuesta" role="status"></div>`,
@@ -228,24 +261,63 @@ function lado() {
   $('panel').innerHTML = PANEL[ficha]();
 }
 
-// ------------------------------------------------------------ leer el gráfico paso a paso
-async function releer() {
-  const turno = ++leyendo, p = yo.plan || {}, antes = {...ver}, pz = yo.plazos, giro = z => z ? `${num(z.precio)} (${z.toques} ${z.toques === 1 ? 'giro' : 'giros'})` : 'no veo';
-  const pasos = [
-    [`Leyendo el gráfico diario · ${num(yo.precio)}`, () => {}], [`Tendencias: ${Object.entries(pz).map(([k, z]) => k + ' ' + palabra(z.lado)).join(', ') || 'sin datos'}`, () => ver.medias = true],
-    [`Soporte ${giro(p.soportes?.[0])}, resistencia ${giro(p.resistencias?.[0])}`, () => ver.niveles = true], [`Figura: ${p.figura || 'ninguna clara'}`, () => {}],
-    ['Midiendo cuánto se puede mover', () => ver.rango = true], [p.lado ? 'Probando el plan en 2,000 futuros simulados' : 'Sin un lado claro para un plan', () => ver.plan = true], [`Decisión: ${yo.accion.toLowerCase()}`, () => {}]];
-  Object.keys(ver).forEach(k => ver[k] = false); $('pasos').hidden = false; $('pasos').innerHTML = ''; $('releer').disabled = true; botones(); dibujar();
-  if (datos.vivo) cargarVelas(true);
-  for (const [t, hacer] of pasos) {
-    const li = document.createElement('li'); li.textContent = t; $('pasos').append(li);
-    await new Promise(r => setTimeout(r, quieto ? 0 : 520));
-    if (turno !== leyendo) return void Object.assign(ver, antes);
-    hacer(); li.className = 'hecho'; botones(); dibujar();
-  }
-  $('releer').disabled = false;
+// ------------------------------------------------------------ botón Analizar: pasa por todo lo que PROBABLE tiene, paso a paso
+function pasos() { // [qué mira, qué encontró, qué enciende]
+  const p = yo.plan || {}, z = yo.plazos, c = velas.length && plazo === 'D' ? calcular(velas) : null, g = yo.indicadores, voz = k => yo.voces.find(v => v.familia === k);
+  const giro = q => q ? `${num(q.precio)} (${q.toques} ${q.toques === 1 ? 'giro' : 'giros'})` : 'no veo', m = z['día']?.macd, r = c?.rsi.at(-1);
+  const cuenta = xs => { const q = xs.flatMap(k => k.lista); return `${q.filter(k => k.lado > 0).length} suben, ${q.filter(k => k.lado < 0).length} bajan, ${q.filter(k => !k.lado).length} neutrales`; };
+  const out = [['Leyendo el gráfico', velas.length ? `${velas.length} velas, precio ${num(yo.precio)}` : `precio ${num(yo.precio)}`]];
+  for (const [k, t] of [['4 h', 'Estructura de 4 horas'], ['día', 'Tendencia del día'], ['semana', 'Tendencia de la semana'], ['mes', 'Tendencia del mes']]) if (z[k]) out.push([t, palabra(z[k].lado), {plazo: k}]);
+  if (z['día']?.media20) out.push(['Medias', `precio ${yo.precio >= z['día'].media20 ? 'sobre' : 'bajo'} la de 20 (${num(z['día'].media20)})`, {capa: ['medias', 'bandas']}]);
+  if (r != null) out.push(['RSI 14', `${r.toFixed(0)}, ${r > 70 ? 'sobrecomprado' : r < 30 ? 'sobrevendido' : 'sin extremo'}`, {capa: ['rsi']}]);
+  if (m) out.push(['MACD', m.va ? `${m.velas} ${m.velas === 1 ? 'día' : 'días'} ${m.va > 0 ? 'creciendo' : 'bajando'}` : 'plano', {capa: ['macd']}]);
+  const propios = g.filter(k => k.grupo !== 'TradingView'), tv = g.filter(k => k.grupo === 'TradingView');
+  if (propios.length) out.push([`${propios.flatMap(k => k.lista).length} indicadores clásicos`, cuenta(propios), {grupos: propios.length}]);
+  if (tv.length) out.push(['6 de TradingView'.replace('6', tv[0].lista.length), cuenta(tv), {grupos: 9}]);
+  if (voz('footprint')) out.push(['Compras y ventas por precio', voz('footprint').texto]);
+  if (p.soportes) out.push(['Soporte y resistencia', `${giro(p.soportes[0])} y ${giro(p.resistencias[0])}`, {capa: ['niveles']}], ['Figura', p.figura || 'ninguna clara']);
+  if (yo.rangos[0]) out.push(['Cuánto se puede mover en un día', `de ${num(yo.rangos[0].lo)} a ${num(yo.rangos[0].hi)}`, {capa: ['rango']}]);
+  if (yo.rangos[0]) { const q = yo.rangos[0], b = yo.lado < 0 ? q.hi / q.de - 1 : 1 - q.lo / q.de; out.push(['Riesgo', `con 100, 1 día de cada 20 perderías más de ${(100 * Math.max(b, 0)).toFixed(2)}`]); }
+  out.push(['Noticias de la semana', yo.noticias.length ? `${yo.noticias.length}, la última: ${yo.noticias[0].titulo}` : 'ningún titular suyo']);
+  if (datos.fechas[0]) out.push(['Fechas que vienen', `${dia(datos.fechas[0].fecha)}, ${datos.fechas[0].nombre}`]);
+  out.push(['Señales con evidencia', yo.accion === 'ESPERAR' ? 'ninguna hoy sobre él' : yo.salida ? `una activa, hasta el ${dia(yo.salida)}` : 'una activa']);
+  if (yo.opinan) out.push(['Juntando las fuentes', yo.inclina ? `${yo.a_favor} de ${yo.opinan} dicen que ${palabra(yo.inclina)}` : 'no se ponen de acuerdo']);
+  out.push(['Escribiendo el plan', p.lado ? `stop ${num(p.stop)}, objetivo ${num(p.objetivos[0])}` : p.sin_plan || 'sin datos para un plan', {capa: ['plan']}]);
+  if (p.lado && p.chances) out.push(['Probabilidad', `${pct(p.chances.objetivo)} llega al objetivo, ${pct(p.chances.stop)} al stop`]);
+  out.push(['Decisión', yo.accion.toLowerCase()]);
+  return out;
 }
-function cortarLectura() { leyendo++; Object.keys(ver).forEach(k => ver[k] = true); $('pasos').hidden = true; $('releer').disabled = false; }
+function porAnalizar() { // el activo recién abierto: velas limpias y el botón
+  leyendo++; Object.keys(ver).forEach(k => ver[k] = false); $('capas').hidden = $('pasos').hidden = $('fichas').hidden = $('panel').hidden = $('indicadores').hidden = true;
+  const v = $('veredicto'); v.className = 'lee'; v.style.setProperty('--v', '#1b1b1f'); $('releer').textContent = 'Analizar ' + yo.a; $('releer').parentNode.classList.add('listo');
+  v.innerHTML = `<p>${esc(yo.nombre)}</p><p>Toca el botón y PROBABLE le mete todo: gráfico en varios plazos, ${yo.indicadores.flatMap(g => g.lista).length} indicadores, niveles, noticias, fechas, riesgo y probabilidad.</p>`;
+  botones(); tiempos({}); dibujar();
+}
+async function analizar() {
+  if (plazo !== 'D') { plazo = 'D'; vista.atras = 0; }
+  $('releer').parentNode.classList.remove('listo');
+  const turno = ++leyendo, a = yo.a, ol = $('pasos'), espera = ms => new Promise(r => setTimeout(r, ms));
+  Object.keys(ver).forEach(k => ver[k] = false); ol.innerHTML = ''; ol.hidden = false; $('fichas').hidden = $('panel').hidden = true; $('releer').textContent = 'Saltar';
+  veredicto(0); botones(); indicadores(0); tiempos({}); dibujar();
+  await cargarVelas(true); if (turno !== leyendo) return;
+  const xs = pasos(), vistos = {}; let gs = 0;
+  for (const [i, [t, res, pone = {}]] of xs.entries()) {
+    const li = document.createElement('li'); li.textContent = t; ol.append(li);
+    ol.scrollTop = 1e5; await espera(quieto ? 0 : 300); if (turno !== leyendo) return;
+    li.className = 'hecho'; li.innerHTML = `${esc(t)}: <b>${esc(res)}</b>`; veredicto((i + 1) / xs.length);
+    (pone.capa || []).forEach(k => ver[k] = true); if (pone.grupos) gs = pone.grupos; if (pone.plazo) vistos[pone.plazo] = 1;
+    indicadores(gs); tiempos(vistos); botones(); dibujar();
+  }
+  await espera(quieto ? 0 : 700); if (turno !== leyendo) return;
+  terminar(a);
+}
+function terminar(a) {
+  leyendo++; analizados.add(a); $('releer').parentNode.classList.remove('listo'); Object.keys(ver).forEach(k => ver[k] = true); $('pasos').hidden = true; $('fichas').hidden = $('panel').hidden = false; $('releer').textContent = 'Volver a analizar';
+  veredicto(); botones(); indicadores(); tiempos(); lado(); dibujar();
+  if (recorriendo) { const t = leyendo; setTimeout(() => { if (t === leyendo && recorriendo) siguiente(); }, 6000); }
+}
+function siguiente() { const xs = [...$('activos').querySelectorAll('a')].map(x => x.hash.slice(1)); if (xs.length) location.hash = xs[(xs.indexOf(yo.a) + 1) % xs.length]; }
+const tiempos = vistos => $('tiempos').innerHTML = Object.entries(yo.plazos).map(([k, z]) => { const si = !vistos || vistos[k]; return `<div>${esc(frase(k))}<b class="${si ? clase(z.lado) : 'nada'}">${si ? flecha(z.lado) + ' ' + frase(palabra(z.lado)) : '…'}</b></div>`; }).join('') || '<div>Sin lectura por plazos</div>';
 
 // ------------------------------------------------------------ pantalla del activo
 const FILTROS = {todos: ['Todos', () => true], abiertas: ['Abiertas', x => x.accion !== 'ESPERAR'], alza: ['Al alza', x => x.inclina > 0], baja: ['A la baja', x => x.inclina < 0]};
@@ -266,11 +338,12 @@ function cabeza() {
 }
 function abrir(a) {
   const x = datos.activos.find(z => z.a === a); if (!x) return;
-  if (yo?.a !== a) { cortarLectura(); ultimo = null; vista = {n: innerWidth < 700 ? 55 : 95, atras: 0}; raton = null; }
+  const otro = yo?.a !== a;
+  if (otro) { ultimo = null; vista = {n: innerWidth < 700 ? 55 : 95, atras: 0}; raton = null; }
   yo = x; $('ir-grafico').href = '#' + a; $('lista').classList.remove('abierta');
-  cabeza(); botones(); orbe(); lado(); lista();
-  $('tiempos').innerHTML = Object.entries(yo.plazos).map(([k, z]) => `<div>${esc(frase(k))}<b class="${clase(z.lado)}">${flecha(z.lado)} ${frase(palabra(z.lado))}</b></div>`).join('') || '<div>Sin lectura por plazos</div>';
-  cargarVelas(); verPrecio();
+  cabeza(); lista(); verPrecio();
+  if (otro) plazo = 'D';
+  if (analizados.has(a) && !recorriendo) { terminar(a); cargarVelas().then(() => yo.a === a && indicadores()); } else if (recorriendo) analizar(); else { porAnalizar(); cargarVelas(); }
   $('activos').querySelector('[aria-current]')?.scrollIntoView({block: 'nearest'});
 }
 async function verPrecio() {
@@ -304,11 +377,11 @@ function ruta() {
   const h = location.hash.slice(1), a = datos.activos.some(x => x.a === h) ? h : null, enMercado = !a && h === 'mercado';
   $('vista-mercado').hidden = !enMercado; $('vista-grafico').hidden = enMercado;
   $('ir-mercado').toggleAttribute('aria-current', enMercado); $('ir-grafico').toggleAttribute('aria-current', !enMercado);
-  if (enMercado) { cortarLectura(); mercado(); } else abrir(a || yo?.a || 'SPY');
+  if (enMercado) { leyendo++; mercado(); } else abrir(a || yo?.a || 'SPY');
 }
 function fuente() {
   const f = $('fuente'); f.className = datos.vivo && datos.mercado ? 'vivo' : '';
-  f.textContent = datos.vivo ? `${datos.mercado ? 'Conectada al mercado' : 'Sin claves de Alpaca: no hay velas'} · mente leída ${lima(datos.cuando, {hour: '2-digit', minute: '2-digit'})}` : `Foto fija · cierre del ${datos.cierre ? dia(datos.cierre) : '—'}`;
+  f.textContent = datos.vivo ? `${datos.mercado ? 'Conectada al mercado' : 'Sin claves de Alpaca: no hay velas'} · analizado ${lima(datos.cuando, {hour: '2-digit', minute: '2-digit'})}, se repite solo` : `Foto fija · cierre del ${datos.cierre ? dia(datos.cierre) : '—'}`;
 }
 $('buscar').oninput = lista;
 $('abrir-lista').onclick = () => { $('lista').classList.toggle('abierta'); $('buscar').focus(); };
@@ -316,7 +389,8 @@ $('filtros').onclick = e => { const k = e.target.dataset.k; if (k) { filtro = k;
 $('plazos').onclick = e => { const k = e.target.dataset.p; if (k) { plazo = k; vista.atras = 0; botones(); cargarVelas(); } };
 $('capas').onclick = e => { const k = e.target.dataset.c; if (k) { ver[k] = !ver[k]; botones(); dibujar(); } };
 $('fichas').onclick = e => { const k = e.target.dataset.f; if (k) { ficha = k; lado(); $('pregunta')?.focus(); } };
-$('releer').onclick = releer;
+$('releer').onclick = () => $('pasos').hidden ? analizar() : terminar(yo.a);
+$('recorrer').onclick = () => { recorriendo = !recorriendo; $('recorrer').setAttribute('aria-pressed', recorriendo); $('recorrer').textContent = recorriendo ? 'Detener' : 'Recorrer solo'; if (recorriendo && $('pasos').hidden) analizados.has(yo.a) ? siguiente() : analizar(); };
 $('panel').addEventListener('submit', async e => {
   e.preventDefault(); const q = $('pregunta').value.trim() || $('pregunta').placeholder, d = $('respuesta'); d.className = 'suave'; d.textContent = 'Pensando…';
   try { const r = await traer('preguntar?q=' + encodeURIComponent(q)); d.className = 'dicho'; d.textContent = r.respuesta; } catch (x) { d.textContent = 'No pude responder: ' + x.message; }
@@ -348,7 +422,7 @@ async function empezar() {
   setInterval(async () => {
     try { datos = await traer('datos.json'); } catch { return; }
     fuente(); if ($('vista-grafico').hidden) return mercado();
-    yo = datos.activos.find(z => z.a === yo.a) || yo; cabeza(); orbe(); lista(); if (ficha !== 'preguntar') lado(); dibujar();
+    yo = datos.activos.find(z => z.a === yo.a) || yo; cabeza(); lista(); if (!$('pasos').hidden || !analizados.has(yo.a)) return; veredicto(); indicadores(); tiempos(); if (ficha !== 'preguntar') lado(); dibujar();
   }, 120e3);
 }
 empezar();

@@ -122,8 +122,6 @@ class Central:
 
 
 def atender(central: Central, puerto: int = PUERTO) -> ThreadingHTTPServer:
-    propios = {f"127.0.0.1:{puerto}", f"localhost:{puerto}"}
-
     class Pedido(BaseHTTPRequestHandler):
         def _dar(self, codigo: int, cuerpo: bytes, tipo: str) -> None:
             self.send_response(codigo)
@@ -138,7 +136,8 @@ def atender(central: Central, puerto: int = PUERTO) -> ThreadingHTTPServer:
             self._dar(codigo, json.dumps(x, ensure_ascii=False).encode(), "application/json")
 
         def do_GET(self) -> None:
-            if self.headers.get("Host") not in propios:  # otra página no puede leerla con un nombre de dominio prestado
+            n = self.server.server_address[1]
+            if self.headers.get("Host") not in (f"127.0.0.1:{n}", f"localhost:{n}"):  # otra página no puede leerla con un nombre de dominio prestado
                 return self._json({"error": "solo este equipo"}, 403)
             u = urlparse(self.path)
             q = {k: v[0] for k, v in parse_qs(u.query).items()}

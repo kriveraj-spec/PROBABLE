@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>PROBABLE</title>
-<meta name="claude:search" content="Panel de análisis de mercado en simulación, con aspecto de cabina futurista oscura. Se elige un activo entre 79 y se ve su gráfico de velas con soportes, resistencias, plan de entrada, stop y objetivos, un anillo con la probabilidad de llegar al objetivo y la decisión: comprar, vender, mantener o esperar. Incluye un mapa de todo el mercado. También: app de trading, terminal financiera, lector de gráficos.">
+<meta name="claude:search" content="Panel de análisis de mercado en simulación, oscuro y limpio. Se elige uno de 79 activos y el botón Analizar corre todo, paso a paso: velas con RSI, MACD, medias, soportes y resistencias, 30 indicadores con lo que dice cada uno, noticias, fechas que vienen, riesgo, plan de entrada, stop y objetivos con su probabilidad, y la decisión: comprar, vender, mantener o esperar. Incluye un mapa de todo el mercado. También: app de trading, terminal financiera, lector de gráficos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header>
-  <a class="marca" href="#mercado" aria-label="PROBABLE, ir al mercado"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 3a13 13 0 0 1 11.3 19.4"/><circle class="punto" cx="16" cy="16" r="3.5"/></svg>PROBABLE</a>
+  <a class="marca" href="#mercado" aria-label="PROBABLE, ir al mercado">PROBABLE</a>
   <nav><a href="#mercado" id="ir-mercado">Mercado</a><a href="#SPY" id="ir-grafico">Gráfico</a></nav>
   <p id="fuente" role="status">Leyendo la mente…</p>
   <span class="sim">Simulación</span>
@@ -35,11 +35,12 @@
     </div>
     <div id="lienzo"><canvas id="grafico" tabindex="0" aria-label="Gráfico de velas con niveles y plan"></canvas><div id="vela" hidden></div><p id="aviso" hidden></p></div>
     <div id="tiempos" aria-label="Tendencia por plazo"></div>
+    <div id="indicadores"></div>
   </section>
 
   <section id="lado">
-    <div id="orbe"></div>
-    <button id="releer" type="button">Volver a leer el gráfico</button>
+    <div id="veredicto" role="status"></div>
+    <div class="acciones"><button id="releer" type="button">Analizar</button><button id="recorrer" type="button" aria-pressed="false" title="Analiza un activo tras otro, sin que toques nada">Recorrer solo</button></div>
     <ol id="pasos" hidden></ol>
     <div class="fichas" id="fichas" role="tablist"></div>
     <div id="panel"></div>
