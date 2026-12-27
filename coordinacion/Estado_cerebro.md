@@ -848,3 +848,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Posiciones semanales de los comerciales (informe COT clásico) en 13 mercados 1993–2015 y 21 ETF 2016–2024, con frecuencia semanal.
 En diseño no la superó: p = 0.758 (umbral 0.05), exceso medio -0.320 %, 3 variante(s). Ventana de 52 semanas, la mejor de tres, 13 mercados 1993–2015: Sharpe −0,14. En 21 ETF 2016–2024, Sharpe +0,19 y p 0,28: no pasa..
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB_COT1_resultados.md`.
+
+### LAB-NV3: Saltos de una empresa sin noticia en la SEC, en contra; con noticia, a favor (5 sesiones, cubierto con SPY)
+
+Usa saltos diarios propios de 48 empresas separados según haya o no documento en la SEC, con frecuencia semanal.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_NV3.md`.
