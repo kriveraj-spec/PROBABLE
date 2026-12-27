@@ -17,11 +17,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 
-<<<<<<< HEAD
-from probable import cot, mente
-=======
-from probable import lectura, mente
->>>>>>> origin/main
+from probable import cot, lectura, mente
 
 LADO = {1: "sube", -1: "baja", 0: "nada claro"}
 VERSION = 2  # 2: el gráfico suma 4 horas, día, semana y mes ya cerrados (27-dic-2026)
