@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Los meses buenos de cada sector: existieron, pero ya no pagan (LAB-MM6)
+
+- **Prueba:** cada mes, comprar los 2 sectores que mejor lo hicieron en ese mismo mes durante 20 años y vender los 2 peores. Regla publicada, sin cambios, juzgada en años que los autores no midieron. Reglas subidas antes ([protocolo](../investigacion/LAB_MM6.md), [resultados](../investigacion/LAB_MM6_resultados.md)).
+- **Resultado, antes de costos:** +95,0 pb por mes en 1947–1962, +69,6 en 1963–2011 (los autores publican 70) y −49,8 en 2012–2024. Con costos, −69,8.
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM6. Es la segunda idea seguida que se apaga al terminar los años del artículo.
+
 ## 27 de diciembre de 2026 · Claude · Todo integrado y práctica a ciegas: ninguna pasa (LAB-TI1, GB1, CC1 y CC2)
 
 - **Pedido de Rivera:** subir el acierto usando todo, no solo gráficos, y practicar muchísimas operaciones sin saber el resultado.

@@ -836,3 +836,9 @@ Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `inv
 Usa primer máximo anual tras tres meses sin ninguno en índices mensuales de otros países, 1960–1990, con frecuencia mensual.
 En diseño no la superó: p = 0.156 (umbral 0.05), exceso medio +1.020 %, 1 variante(s). 15 países, 1960–1990, 259 compras a seis meses; gana en 10 de 15, pero no se distingue del azar. En mundos sin ventaja la prueba aprobaba 7,5 % en vez de 5 %: era algo blanda y aun así no pasa..
 Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CC2_resultados.md`.
+
+### LAB-MM6: Estacionalidad de sectores: cada mes, los 2 de 17 sectores que mejor rindieron en ese mismo mes de los 20 años anteriores contra los 2 peores
+
+Usa Sectores de Kenneth French; años fuera del artículo de Keloharju, Linnainmaa y Nyberg (1947–1962 y 2012–2024); Holm sobre 2 y los dos tramos positivos, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM6.md`.
