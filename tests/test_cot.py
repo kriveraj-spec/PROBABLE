@@ -1,14 +1,15 @@
 """Informe COT: índice, fecha en que se conoce, futuros continuos y el estudio LAB-COT1 sin mirar adelante."""
 
 import io
+from datetime import UTC, date, datetime
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from herramientas import lab39
+from herramientas import cot_vivo, lab39
 from herramientas import labcot1 as lab
-from probable import cot
+from probable import cot, mente, trader
 
 
 def semanas(n: int, inicio: str = "2010-01-05") -> pd.DatetimeIndex:
@@ -130,3 +131,44 @@ def test_suma_el_mismo_futuro_en_dos_bolsas():
     t = pd.DataFrame([{cot.FECHA: f, cot.CODIGO: c} | {x: str(v) for x, v in zip(lados, (a, b) * 3, strict=True)}
                       for f, c, a, b in filas])
     assert cot.netos(t, ("A", "B")).comerciales.tolist() == [76, 5]
+
+
+HISTORIA = {"pasa": False, "diseño": -0.14, "juicio": 0.19}
+
+
+def _leido(lado, indice, publicado="2027-01-08"):
+    return {"posicion": "2027-01-05", "publicado": publicado, "indice": indice, "lado": lado}
+
+
+def test_la_lectura_va_con_su_historial_y_caduca():
+    d = {"semanas": 52, "historia": HISTORIA, "lectura": {"GLD": _leido(-1, 5.0), "USO": _leido(1, 93.0), "SPY": _leido(0, 50.0)}}
+    hoy = date(2027, 1, 11)
+    assert "leen que baja" in cot.contar(d, "GLD", hoy) and "no pasó" in cot.contar(d, "GLD", hoy)
+    assert cot.contar(d, "NVDA", hoy) is None and cot.contar({}, "GLD", hoy) is None
+    assert "caducó" in cot.contar(d, "GLD", date(2027, 2, 15))
+    t = " ".join(cot.extremos(d, hoy))
+    assert "USO (93)" in t and "GLD (5)" in t and "SPY" not in t and "No es motivo" in t
+    assert "No tengo" in cot.extremos({}, hoy)[0]
+
+
+def test_en_vivo_anota_cada_informe_una_vez(monkeypatch):
+    lados = [c for g in cot.GRUPOS.values() for c in g]
+    fechas = pd.date_range("2025-06-03", periods=60, freq="7D")
+    t = pd.DataFrame([{cot.FECHA: f"{f:%Y-%m-%d}", cot.CODIGO: "088691"} | {x: str(k if i % 2 == 0 else 0) for i, x in enumerate(lados)}
+                      for k, f in enumerate(fechas)])
+    x = cot_vivo.lectura(t, 52, fechas[-1] + pd.Timedelta(days=1))
+    assert all(len(c) == 1 for c in cot_vivo.CODIGOS.values())
+    assert list(x) == ["GLD"] and x["GLD"]["indice"] == 100 and x["GLD"]["lado"] == 1
+    assert x["GLD"]["publicado"] == f"{fechas[-1] + pd.Timedelta(days=1):%Y-%m-%d}"  # ya se bajó: es público
+    f = cot_vivo.nuevos([], x, "ahora")
+    assert len(f) == 1 and not cot_vivo.nuevos(f, x, "luego")
+
+
+def test_la_mente_contesta_por_el_cot_sin_que_cuente_como_voz():
+    ahora = datetime(2027, 1, 11, 19, 0, tzinfo=UTC)
+    s = mente.Saber(cot={"semanas": 52, "historia": HISTORIA, "lectura": {"GLD": _leido(-1, 5.0)}})
+    r = mente.responder(s, "¿qué dice el smart money del oro?", ahora)["respuesta"]
+    assert "5 de 100" in r and "no pasó" in r
+    assert "GLD (5)" in mente.responder(s, "¿qué dice el COT?", ahora)["respuesta"]
+    assert mente.intencion("prueba comprar QQQ cuando el COT esté en 80") == "pedido"
+    assert not trader.voces(s, "GLD", ahora) and "smart money" in " ".join(trader.contar(s, "GLD", ahora))

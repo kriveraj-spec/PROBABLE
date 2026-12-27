@@ -85,6 +85,7 @@ class Saber:
     rangos: dict = field(default_factory=dict)  # último rango probable por activo y número de sesiones
     graficos: dict = field(default_factory=dict)  # último cierre de las 24 estrategias diarias, por activo
     indicadores: dict = field(default_factory=dict)  # indicadores de TradingView en sombra (rama indicadores)
+    cot: dict = field(default_factory=dict)  # informe COT, «smart money», solo como contexto (rama indicadores)
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
     trader: list[dict] = field(default_factory=list)  # sus inclinaciones anotadas antes de cada sesión (probable/trader.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
@@ -134,6 +135,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.previo = _leer_json(estado / "salidas" / "mente_estado.json", {})
     s.graficos = {x["activo"]: x for x in sorted(_leer_jsonl(estado / "salidas" / "graficos_diario.jsonl"), key=lambda x: x["fecha"])}
     s.indicadores = _leer_json(estado / "salidas" / "indicadores_tv.json", {})
+    s.cot = _leer_json(estado / "salidas" / "cot.json", {})
     s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
     s.trader = _leer_jsonl(estado / "salidas" / "trader.jsonl")
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
@@ -1187,9 +1189,11 @@ def intencion(pregunta: str) -> str:
     pide = caracter.intencion(pregunta) or trader.intencion(pregunta, conversacion.activos_en(pregunta))
     if tipo == "objetar" and pide != "riesgo":  # «y si pongo 100 en SPY» no es una propuesta
         return tipo
+    persona = conversacion.intencion(pregunta)
+    if persona == "cot":  # nombra el informe: quiere lo que dice, no una decisión
+        return persona
     if pide:
         return pide
-    persona = conversacion.intencion(pregunta)
     if persona in (None, "activo") and caracter.es_opinion(pregunta, con_activo=persona == "activo"):
         return "opinion"
     if persona == "activo" and tipo not in ("hoy", "buscar", "pensamientos", "estado"):

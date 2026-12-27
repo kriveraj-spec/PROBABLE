@@ -14,6 +14,7 @@ import io
 import time
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -87,7 +88,7 @@ def publicado(posicion: pd.Timestamp) -> pd.Timestamp:
     for a, b, listo in RETRASADOS:
         if pd.Timestamp(a) <= posicion <= pd.Timestamp(b):
             return pd.Timestamp(listo)
-    viernes = posicion + pd.Timedelta(days=(4 - posicion.dayofweek) % 7)
+    viernes = posicion + pd.Timedelta(days=(4 - posicion.day_of_week) % 7)
     return viernes + pd.Timedelta(days=7 if posicion < SEMANAL else 0)
 
 
@@ -107,3 +108,43 @@ def en_sesiones(valor: pd.Series, sesiones: pd.DatetimeIndex) -> pd.Series:
     edad = (sesiones[ok] - pd.DatetimeIndex(d.conocido.to_numpy()[k[ok]])).days
     out[ok] = np.where(edad <= VIGENCIA, d.valor.to_numpy(float)[k[ok]], np.nan)
     return pd.Series(out, index=sesiones)
+
+
+# ---------------- lectura de hoy, siempre con su historial ----------------
+DICE = {1: "leen que sube", -1: "leen que baja", 0: "no dan aviso"}
+
+
+def vigente(x: dict, hoy: date) -> bool:
+    """El informe del martes sirve hasta que caduca, contando desde que se publicó."""
+    return (hoy - date.fromisoformat(x["publicado"])).days <= VIGENCIA
+
+
+def historial(d: dict) -> str:
+    h = d["historia"]
+    if h["pasa"]:
+        return "En mis pruebas pasó en 1993–2015 y en 2016–2024."
+    return (f"En mis pruebas no pasó: con costos, Sharpe {h['diseño']:+.2f} en 1993–2015 y {h['juicio']:+.2f} en 2016–2024 "
+            "(hace falta algo claro y repetido). No es motivo para entrar.")
+
+
+def contar(d: dict, activo: str, hoy: date) -> str | None:
+    """Una línea sobre un activo, o None si no hay informe de su futuro."""
+    x = (d.get("lectura") or {}).get(activo)
+    if not x:
+        return None
+    if not vigente(x, hoy):
+        return f"Informe COT («smart money»): el último es del {x['posicion']} y ya caducó; no lo uso."
+    return (f"Informe COT («smart money»), posiciones del {x['posicion']}: los comerciales están en {x['indice']:.0f} de 100 en su "
+            f"rango de {d['semanas']} semanas; los indicadores de este tipo {DICE[x['lado']]}. {historial(d)}")
+
+
+def extremos(d: dict, hoy: date) -> list[str]:
+    """Todos los mercados que hoy están en zona de aviso."""
+    v = {a: x for a, x in (d.get("lectura") or {}).items() if vigente(x, hoy)}
+    if not v:
+        return ["No tengo un informe COT al día."]
+    out = [f"Es el informe semanal de quién tiene los futuros. Miro a los comerciales, el «smart money», en su rango de {d['semanas']} semanas."]
+    for lado_, nombre in ((1, f"{ALTO:.0f} o más (se lee como que sube)"), (-1, f"{BAJO:.0f} o menos (se lee como que baja)")):
+        x = sorted((a for a in v if v[a]["lado"] == lado_), key=lambda a: -lado_ * v[a]["indice"])
+        out.append(f"En {nombre}: " + (", ".join(f"{a} ({v[a]['indice']:.0f})" for a in x) or "ninguno") + ".")
+    return [*out, historial(d)]

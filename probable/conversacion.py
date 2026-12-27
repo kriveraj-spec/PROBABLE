@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from probable import escuela, mente, trader
+from probable import cot, escuela, mente, trader
 from probable.memoria_larga import APODOS
 
 NOMBRES = {
@@ -237,6 +237,7 @@ INTENCIONES = (
 _FECHA = re.compile(r"cuando (es|son|sale|toca|hay|sera|viene)|que fechas|proxim[ao]s? (fed|subasta|empleo|ipc|inflacion|fecha)")
 _SOBRE = re.compile(r"\b(sabes|sub\w+|baj\w+|compr\w+|vend\w+|opinas|piensas|crees|ves|va a|como (va|esta)|entro|sirve)\b")
 
+_COT = re.compile(r"\b(cot|smart money|dinero inteligente|cftc)\b")
 
 _CLASE = re.compile(r"que (mas )?sabes (de|del|sobre|acerca)\b|ensename|(cuentame|hablame|dime) (de|del|sobre|lo que sabes)\b|"
                     r"que (aprendiste|has aprendido|aprendimos|estudiaste|hemos (probado|hecho)) (de|del|sobre|con|en)\b|"
@@ -248,6 +249,8 @@ _TODO = re.compile(r"todo lo que (sabes|has aprendido|aprendiste|hemos)|que has 
 def intencion(pregunta: str) -> str | None:
     """Tipo de pregunta de persona a persona, o None si no es una de estas."""
     q = _norm(pregunta)
+    if _COT.search(q) and not re.search(r"\bprueb", q):
+        return "cot"
     if explicar(pregunta):
         return "explicar"
     if _CLASE.search(q) and escuela.temas_de(pregunta):
@@ -265,7 +268,7 @@ def intencion(pregunta: str) -> str | None:
 
 
 _FUENTES = ["calibraciones/piezas", "salidas/ojos_resumen.json (rama observador)", "salidas/graficos_diario.jsonl",
-            "salidas/indicadores_tv.json (rama indicadores)", "salidas/footprint_resumen.json (rama footprint)",
+            "salidas/indicadores_tv.json (rama indicadores)", "salidas/cot.json (rama indicadores)", "salidas/footprint_resumen.json (rama footprint)",
             "salidas/pronosticos.jsonl", "salidas/titulares.jsonl", "LAB-61", "LAB-78", "LAB-85"]
 
 
@@ -273,6 +276,11 @@ def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime) -> tupl
     """(líneas, evidencia, confianza) o None si ese tipo lo contesta la mente misma."""
     if tipo == "gracias":
         return ["A ti. Sigo trabajando: esta noche elijo y pruebo otra tanda de ideas."], [], "alta"
+    if tipo == "cot":
+        a, hoy = activo_de(pregunta), ahora.astimezone(mente.NY).date()
+        una = cot.contar(s.cot, a, hoy) if a else None
+        return [una] if una else cot.extremos(s.cot, hoy), ["salidas/cot.json (rama indicadores)", "LAB-COT1"], (
+            "alta en lo que dice el informe; ninguna en que anticipe el precio")
     if tipo == "clase":
         lineas, evidencia = escuela.clase(s, pregunta)
         return lineas, evidencia, "alta: cuento mis propias pruebas y lo que dejaron"

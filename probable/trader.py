@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 
-from probable import mente
+from probable import cot, mente
 
 LADO = {1: "sube", -1: "baja", 0: "nada claro"}
 MIN_VOCES = 2  # con una sola familia no hay inclinación
@@ -284,6 +284,8 @@ def contar(s: mente.Saber, a: str, ahora: datetime) -> list[str]:
     if d.al_extremo:
         out.append(f"Ojo: está pegado al {d.al_extremo} del día. Entrar ahí es perseguir el precio.")
     out.append(_monto(d))
+    if posiciones := cot.contar(s.cot, a, ahora.astimezone(mente.NY).date()):
+        out.append(posiciones)
     if d.titulares:
         out.append("Titulares recientes (los leo como contexto, no como señal): " + " · ".join(d.titulares))
     if viejas:
