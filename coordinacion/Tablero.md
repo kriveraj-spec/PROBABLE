@@ -8,6 +8,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Resultado** ([detalle](../investigacion/LAB_R7_resultados.md)): ninguna pasa. El ciclo de los sectores dentro del mes gana en los años del autor (+41,8 pb por mes) y pierde en los 72 anteriores (−24,1). Comprar tres caídas seguidas en tendencia alcista pierde en 1927–2005.
 - Van dieciséis ideas de redes probadas y ninguna pasa. YouTube queda en pausa hasta que Rivera lo retome.
 
+## 26 de diciembre de 2026 · Claude · El rebote de enero no se repite en otros países (LAB-MM4)
+
+- **Prueba:** la misma idea en empresas grandes de Europa y Japón en enero, y de Asia-Pacífico en julio, porque Australia cierra su año de impuestos en junio. 33 años, reglas subidas antes ([protocolo](../investigacion/LAB_MM4.md), [resultados](../investigacion/LAB_MM4_resultados.md)).
+- **Resultado:** no se repite. Europa −27 pb por año, Japón −28, Asia-Pacífico +5, después de costos.
+- **Matiz:** fuera de Estados Unidos solo hay datos del 30 % peor. Con esa cesta, Estados Unidos baja de +167 a +75 pb (error 39), así que parte de la diferencia es la cesta, no toda.
+- **Qué cambia:** baja la confianza en el rebote de enero. El seguimiento sin órdenes del 30 de diciembre al 7 de enero sigue igual. No entra al consejo.
+- **Lección:** L-MM4.
+
 ## 26 de diciembre de 2026 · Claude · El footprint de acciones tampoco anticipa la dirección (LAB-FP2)
 
 - **Prueba:** [protocolo](../investigacion/LAB_FP2.md) subido antes de ver resultados. Todas las operaciones de SPY, QQQ y NVDA en 600 sesiones; aprende en 2016–2021 y se juzga una vez en 2022–2024. No toca órdenes ni lo que corre en vivo.
