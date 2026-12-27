@@ -1794,6 +1794,24 @@
     "comprar la caída"
    ],
    "referencia": "L-R7"
+  },
+  {
+   "id": "LAB-PV1",
+   "que": "prever qué precios tocará el gráfico hoy y mañana comparándolo con gráficos parecidos, y esperar un mejor precio para entrar",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida",
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "La probabilidad de tocar cada precio se cumple, pero sale de la distancia, la hora y la volatilidad del día. El dibujo añade 0,32 % hoy y nada mañana. Esperar mejor precio: −0,95 pb por entrada, porque cuando la orden no se cumple se entra peor.",
+   "rasgos": [
+    "qué precio tocará",
+    "gráficos parecidos",
+    "esperar mejor precio",
+    "orden límite para entrar",
+    "objetivo antes que stop"
+   ],
+   "referencia": "L-PV1"
   }
  ]
 }

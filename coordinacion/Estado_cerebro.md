@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 43 hipótesis (9768 variantes en diseño) y 38 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 44 hipótesis (9769 variantes en diseño) y 39 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -774,5 +774,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-PV1: Prever qué precios tocará el gráfico hoy y mañana con gráficos parecidos, y esperar un mejor precio para entrar
 
 Usa velas SIP de 15 minutos de 79 activos: recorrido hasta el cierre de hoy y de mañana, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PV1.md`.
+En diseño no la superó: p = 0.963 (umbral 0.05), exceso medio -0.009 %, 1 variante(s). Esperar un mejor precio sale 0,95 pb peor que entrar ya, y no se sabe qué precio toca primero (51,4 %). La probabilidad de tocar cada precio sí se cumple (dijo 62 %, pasó 63 %), pero sale de la distancia, la hora y cuánto se mueve el día. El dibujo añade 0,32 % hasta el cierre de hoy (p 0,0003), por debajo del 1 % exigido, y nada hasta mañana. No se adopta.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PV1_resultados.md`.
