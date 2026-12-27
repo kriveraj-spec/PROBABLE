@@ -57,9 +57,11 @@ def desde_ultima(s: mente.Saber, ahora: datetime, de: str | None = None) -> date
     return min(max(d, lim[0]), lim[1])
 
 
-def esperado(s: mente.Saber, a: str) -> dict | None:
-    """La expectativa abierta más reciente de ese activo."""
-    x = [e for e in s.mundo.get("expectativas", []) if e["activo"] == a and "fuerte" not in e]
+def esperado(s: mente.Saber, a: str, ahora: datetime) -> dict | None:
+    """La última expectativa de ese activo para una sesión que todavía no cerró."""
+    ny = ahora.astimezone(mente.NY)
+    x = [e for e in s.mundo.get("expectativas", []) if e["activo"] == a and "fuerte" not in e
+         and datetime.combine(date.fromisoformat(e["sesion"]), time(16), mente.NY) > ny]
     return max(x, key=lambda e: (e["sesion"], e["registrada"]), default=None)
 
 
@@ -121,7 +123,7 @@ def contar(s: mente.Saber, ahora: datetime, de: str | None = None, activo: str |
                 prensa[a] = prensa.get(a, 0) + 1
     if prensa:
         out.append("De quien más habla la prensa: " + ", ".join(f"{a} ({n})" for a, n in sorted(prensa.items(), key=lambda z: -z[1])[:4]) + ".")
-    esp = [e for a in {e["activo"] for e in s.mundo.get("expectativas", [])} if (e := esperado(s, a)) and e.get("manda") and abs(e["prob"] - e["vara"]) >= 0.03]
+    esp = [e for a in {e["activo"] for e in s.mundo.get("expectativas", [])} if (e := esperado(s, a, ahora)) and e.get("manda") and abs(e["prob"] - e["vara"]) >= 0.03]
     esp.sort(key=lambda e: (e["activo"] not in mios, -abs(e["prob"] - e["vara"])))
     out += [f"Qué espero, {e['activo']}: {frase_esperado(e)}." for e in esp[:3]]
     if not esp:
@@ -133,7 +135,7 @@ def contar(s: mente.Saber, ahora: datetime, de: str | None = None, activo: str |
 
 def de_activo(s: mente.Saber, a: str, ahora: datetime, largo: bool = False) -> list[str]:
     """Lo publicado sobre un activo y lo que espera de él. Corto para la decisión de trader."""
-    x = [n for n in s.mundo.get("novedades", []) if a in n["activos"]]
+    x = [n for n in s.mundo.get("novedades", []) if a in n["activos"] and _t(n["publicado"]) >= ahora - timedelta(days=4)]
     serias = [n for n in x if set(n["clases"]) - TRAMITE and n["titulo"]]
     out = [f"- {_una(n, ahora, {})}" for n in sorted(serias, key=lambda n: n["publicado"], reverse=True)[:5 if largo else 2]]
     prensa = sum(n["fuente"] == "Noticias" for n in x)
@@ -144,8 +146,10 @@ def de_activo(s: mente.Saber, a: str, ahora: datetime, largo: bool = False) -> l
         out.append(f"No vi nada importante de {a} en los últimos 4 días.")
     if largo and (prensa or tramites):
         out.append(f"Además, {prensa} notas de prensa y {tramites} trámites.")
-    if (e := esperado(s, a)) and (largo or e.get("manda")):
+    if (e := esperado(s, a, ahora)) and (largo or e.get("manda")):
         out.append(f"Por lo publicado, {frase_esperado(e)}.")
+    if not largo and (horas_sin_leer(s, ahora) or 0) > SUENO_MAX:  # `contar` ya lo avisa arriba
+        out.insert(0, salud(s, ahora))
     return out
 
 
@@ -160,7 +164,7 @@ def pensamientos(s: mente.Saber, ahora: datetime) -> list[mente.Pensamiento]:
         return out
     mios = abiertos(s, ahora)
     for a in mios:
-        if (e := esperado(s, a)) and e.get("manda") and e["prob"] >= e["vara"] + 0.05:
+        if (e := esperado(s, a, ahora)) and e.get("manda") and e["prob"] >= e["vara"] + 0.05:
             out.append(mente.Pensamiento("alerta", f"Tengo {a} abierto en simulación y {frase_esperado(e)}. No cambio la operación, pero el riesgo de ese día es mayor.", ev))
     buenas = importantes(s, ahora - timedelta(hours=24), mios)
     if buenas:

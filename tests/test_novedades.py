@@ -181,6 +181,13 @@ def test_avisa_si_se_quedo_dormida():
     assert "no sé qué pasó" in mundo.contar(mente.Saber(), AHORA)[0]
 
 
+def test_al_hablar_de_un_activo_no_repite_lo_vencido():
+    fresco, viejo = (mundo.de_activo(_saber(), "AAPL", x) for x in (AHORA, datetime(2027, 1, 10, 20, 0, tzinfo=UTC)))
+    assert "70 %" in fresco[-1] and "Llevo" not in fresco[0]
+    assert len(viejo) == 1 and "horas sin leer" in viejo[0]
+    assert mundo.esperado(_saber(), "AAPL", datetime(2026, 12, 29, 21, 0, tzinfo=UTC)) is None  # 16:00: esa sesión ya cerró
+
+
 def test_avisa_del_riesgo_en_lo_que_tiene_abierto(monkeypatch):
     monkeypatch.setattr(mundo, "abiertos", lambda s, a: {"AAPL": "fin de mes"})
     p = mundo.pensamientos(_saber(), AHORA)
