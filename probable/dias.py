@@ -21,6 +21,7 @@ UNIVERSO = [
     "WFC", "GS", "MS", "C", "V", "MA", "XOM", "CVX", "JNJ", "PFE", "UNH", "MRK", "PG", "KO", "PEP", "WMT", "HD",
     "COST", "MCD", "NKE", "SBUX", "DIS", "T", "VZ", "CAT", "DE", "BA", "GE", "MMM", "F", "GM", "FCX", "SCCO", "NEM",
 ]
+EMPRESAS = UNIVERSO[UNIVERSO.index("AAPL"):]  # las que publican resultados cada trimestre
 IMPULSO = ["r20", "r60", "mom12", "dist_max52", "tendencia50", "rank_r20", "rank_r60", "rel_spy20"]
 REVERSION = ["r1", "r5", "hueco", "cierre_extremo", "rank_r1"]
 RIESGO = ["volumen", "vol_regimen", "cierre_extremo", "amplitud"]

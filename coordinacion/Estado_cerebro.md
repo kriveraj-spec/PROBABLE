@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 43 hipótesis (9768 variantes en diseño) y 38 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 45 hipótesis (9772 variantes en diseño) y 39 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -771,8 +771,14 @@ Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2, con frecue
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R7.md`.
 
+### LAB-RG1: Rango de 1, 2 y 5 sesiones para 79 activos con su volatilidad reciente y sus errores pasados
+
+Usa rango de 1, 2 y 5 sesiones de 79 activos con volatilidad reciente y cuantiles de sus errores, con frecuencia diaria.
+En diseño la superó: p = 0.0016 (umbral 0.05), exceso medio +2.300 %, 1 variante(s). Prueba única en 2022–2024. Pasa a 1 sesión (90,1 % dentro, puntaje +3,1 %, p 0,00005) y a 2 (89,6 %, +2,3 %, p 0,0016). A 5 no (89,4 %, +1,6 %, p 0,055). Es rango, no dirección: no da ventaja para operar. Se anota la p de 2 sesiones..
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_RG1_resultados.md`.
+
 ### LAB-COT1: Índice COT de los comerciales («smart money»): comprar en 80 o más y vender en 20 o menos, en 13 mercados 1993–2015 y otra vez en 21 ETF 2016–2024, contra la misma regla solo con el precio
 
 Usa Posiciones semanales de los comerciales (informe COT clásico) en 13 mercados 1993–2015 y 21 ETF 2016–2024, con frecuencia semanal.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_COT1.md`.
+En diseño no la superó: p = 0.758 (umbral 0.05), exceso medio -0.320 %, 3 variante(s). Ventana de 52 semanas, la mejor de tres, 13 mercados 1993–2015: Sharpe −0,14. En 21 ETF 2016–2024, Sharpe +0,19 y p 0,28: no pasa..
+Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB_COT1_resultados.md`.
