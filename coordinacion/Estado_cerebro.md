@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 44 hipótesis (9769 variantes en diseño) y 38 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 46 hipótesis (9771 variantes en diseño) y 40 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -776,3 +776,15 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa rango de 1, 2 y 5 sesiones de 79 activos con volatilidad reciente y cuantiles de sus errores, con frecuencia diaria.
 En diseño la superó: p = 0.0016 (umbral 0.05), exceso medio +2.300 %, 1 variante(s). Prueba única en 2022–2024. Pasa a 1 sesión (90,1 % dentro, puntaje +3,1 %, p 0,00005) y a 2 (89,6 %, +2,3 %, p 0,0016). A 5 no (89,4 %, +1,6 %, p 0,055). Es rango, no dirección: no da ventaja para operar. Se anota la p de 2 sesiones..
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_RG1_resultados.md`.
+
+### LAB-PV1: Prever qué precios tocará el gráfico hoy y mañana con gráficos parecidos, y esperar un mejor precio para entrar
+
+Usa velas SIP de 15 minutos de 79 activos: recorrido hasta el cierre de hoy y de mañana, con frecuencia intradía.
+En diseño no la superó: p = 0.963 (umbral 0.05), exceso medio -0.009 %, 1 variante(s). Esperar un mejor precio sale 0,95 pb peor que entrar ya, y no se sabe qué precio toca primero (51,3 %). La probabilidad de tocar cada precio sí se cumple (dijo 62 %, pasó 63 %), pero sale de la distancia, la hora y cuánto se mueve el día. El dibujo añade 0,32 % hasta el cierre de hoy (p 0,0003), por debajo del 1 % exigido, y nada hasta mañana. No se adopta.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PV1_resultados.md`.
+
+### LAB-PL1: Planes de un gráfico diario: sesgo, entrada, stop y objetivos en soportes y resistencias; si ganan tras costos y si sus probabilidades son ciertas
+
+Usa velas diarias SIP de 79 activos: niveles, líneas y figuras con stop y objetivos, con frecuencia diaria (10 sesiones).
+En diseño no la superó: p = 0.755 (umbral 0.05), exceso medio -0.072 %, 1 variante(s). 52.179 planes en 2022–2024: −7 pb por plan con costos, llega al objetivo 29 % y cae al stop 46 %. Mirar niveles suma 1,5 pb (p 0,19) y comprar siempre rinde más. Sus probabilidades sí son ciertas (H1 pasa): sirven para medir riesgo. No vota.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PL1_resultados.md`.
