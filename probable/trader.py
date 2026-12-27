@@ -51,6 +51,7 @@ class Decision:
     lado: int = 1  # de qué lado se mide el riesgo: −1 si vende
     pierde: dict[int, float] = field(default_factory=dict)  # por lado, lo que se pierde 1 día de cada 20, en fracción
     banda: tuple[float, float] = (0.0, 0.0)  # entre qué precios queda en ese plazo, 9 de cada 10 veces
+    rango_de: str = ""  # cierre desde el que se midió, si no es el último
     recorre: float | None = None  # lo que recorre un día normal, si no hay rango medido
     al_extremo: str = ""
     titulares: list[str] = field(default_factory=list)
@@ -90,7 +91,7 @@ def voces(s: mente.Saber, a: str, ahora: datetime) -> list[Voz]:
     """Una voz por familia, con la fecha de su dato. Una vieja se muestra pero no cuenta."""
     ses = ultima_sesion(ahora)
     # Los indicadores diarios se calculan tras el cierre: durante la sesión, lo vigente es el cierre anterior.
-    cerrada = ses if ses < ahora.astimezone(mente.NY).date() or ahora.astimezone(mente.NY).hour >= 20 else _previa(ses)
+    cerrada = _ultimo_cierre(ahora)
     abierta = ses == ahora.astimezone(mente.NY).date() and ahora < cierre(ses)
 
     def pasada(t: str | None) -> bool:
@@ -136,6 +137,12 @@ def _horas(t: str | None, ahora: datetime) -> float:
         return (ahora - datetime.fromisoformat(t)).total_seconds() / 3600
     except (TypeError, ValueError):
         return float("inf")
+
+
+def _ultimo_cierre(ahora: datetime) -> date:
+    """La sesión cuyos datos de cierre ya deberían estar: la de hoy, solo desde las 20:00 de Nueva York."""
+    ny, ses = ahora.astimezone(mente.NY), ultima_sesion(ahora)
+    return ses if ses < ny.date() or ny.hour >= 20 else _previa(ses)
 
 
 def inclinacion(vs: list[Voz]) -> tuple[int, int, int]:
@@ -201,6 +208,7 @@ def decidir(s: mente.Saber, a: str, ahora: datetime, votos: list[dict] | None = 
     d.soporte, d.resistencia = ((m.get(k) or {}).get("precio") for k in ("soporte", "resistencia"))
     d.recorre = m.get("rango_tipico")
     if x1:
+        d.rango_de = x1["fecha"] if x1["fecha"] < _ultimo_cierre(ahora).isoformat() else ""
         d.pierde = {1: max(-x1["p05"], 0.0), -1: max(x1["p95"], 0.0)}
         d.banda = (x1["cierre"] * (1 + x1["p05"]), x1["cierre"] * (1 + x1["p95"]))
     q = m.get("posicion")
@@ -256,7 +264,7 @@ def marcador(filas: list[dict]) -> str:
 
 def _monto(d: Decision, monto: float = 100) -> str:
     if d.pierde:
-        return (f"Riesgo: 9 de cada 10 días queda entre {d.banda[0]:,.2f} y {d.banda[1]:,.2f}. Con {monto:.0f} {'vendidos' if d.lado < 0 else 'comprados'}, 1 día de cada 20 "
+        return (f"Riesgo{' (medido el ' + d.rango_de + ', está viejo)' if d.rango_de else ''}: 9 de cada 10 días queda entre {d.banda[0]:,.2f} y {d.banda[1]:,.2f}. Con {monto:.0f} {'vendidos' if d.lado < 0 else 'comprados'}, 1 día de cada 20 "
                 f"perderías más de {monto * d.pierde[d.lado]:.2f}{', porque al vender pierdes si sube' if d.lado < 0 else ''}.")
     if d.recorre:
         return f"Riesgo: no tengo su rango medido; en un día normal recorre {100 * d.recorre:.1f} % de punta a punta."
