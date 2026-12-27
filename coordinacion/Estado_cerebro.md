@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 46 hipótesis (9771 variantes en diseño) y 40 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 48 hipótesis (9775 variantes en diseño) y 42 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -795,14 +795,20 @@ Usa Carteras diarias de Kenneth French; años fuera del artículo de Birru (1928
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM5.md`.
 
+### LAB-R8: Calendario de energía de Lay Quant (gasolina, gas y petróleo, un mes fijo cada uno), con y sin filtro del VIX, en años que su autor no miró (hasta 2011)
+
+Usa Futuros NYMEX diarios de la EIA y VIX; Holm sobre 2, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R8.md`.
+
 ### LAB-GB1: Práctica a ciegas de operaciones completas: esperar o entrar, lado, stop, objetivo y salida en 79 activos
 
 Usa resultado de operaciones completas con stop, objetivo y plazo en 79 activos diarios, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_GB1.md`.
+En diseño no la superó: p = 0.469 (umbral 0.05), exceso medio -2.900 %, 2 variante(s). H2, contra el mismo lado y plan un día cualquiera, 2022–2024, en R por operación. H1 (gana neto) p 0,116. No pasa: aprendió a comprar (99 %). La práctica repetía días dentro de una vida; corregido en LAB-GB1b..
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_GB1_resultados.md`.
 
 ### LAB-TI1: Todo integrado: gráfico más noticias, miedo, crédito, empleo semanal, posiciones y fechas en un modelo semanal que solo actúa con convicción, 2005–2024
 
 Usa sentimiento de noticias, incertidumbre, VIX, crédito, curva, solicitudes de desempleo, COT y fechas junto al precio, 1993–2024, con frecuencia semanal.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TI1.md`.
+En diseño no la superó: p = 0.509 (umbral 0.05), exceso medio -0.010 %, 2 variante(s). H2, todo contra solo gráfico, 2005–2024, en volatilidades semanales. H1 (contra ese lado cualquier semana) p 0,469. No pasa: acierta 61,5 % pero ese lado acierta 58,0 % cualquier semana..
+Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TI1_resultados.md`.
