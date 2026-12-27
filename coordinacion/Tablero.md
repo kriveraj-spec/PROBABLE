@@ -9,6 +9,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
 - **Lección:** L-MM5.
 
+## 26 de diciembre de 2026 · Claude · Dos ideas más de Quantpedia (LAB-R7)
+
+- **Pedido de Rivera:** hacer lo mejor sin YouTube por ahora. Se leyeron 50 títulos más del blog; solo dos ideas tenían regla clara y años que su autor no miró.
+- **Resultado** ([detalle](../investigacion/LAB_R7_resultados.md)): ninguna pasa. El ciclo de los sectores dentro del mes gana en los años del autor (+41,8 pb por mes) y pierde en los 72 anteriores (−24,1). Comprar tres caídas seguidas en tendencia alcista pierde en 1927–2005.
+- Van dieciséis ideas de redes probadas y ninguna pasa. YouTube queda en pausa hasta que Rivera lo retome.
+
 ## 26 de diciembre de 2026 · Claude · El rebote de enero no se repite en otros países (LAB-MM4)
 
 - **Prueba:** la misma idea en empresas grandes de Europa y Japón en enero, y de Asia-Pacífico en julio, porque Australia cierra su año de impuestos en junio. 33 años, reglas subidas antes ([protocolo](../investigacion/LAB_MM4.md), [resultados](../investigacion/LAB_MM4_resultados.md)).
