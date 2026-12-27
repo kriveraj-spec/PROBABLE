@@ -812,3 +812,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa sentimiento de noticias, incertidumbre, VIX, crédito, curva, solicitudes de desempleo, COT y fechas junto al precio, 1993–2024, con frecuencia semanal.
 En diseño no la superó: p = 0.509 (umbral 0.05), exceso medio -0.010 %, 2 variante(s). H2, todo contra solo gráfico, 2005–2024, en volatilidades semanales. H1 (contra ese lado cualquier semana) p 0,469. No pasa: acierta 61,5 % pero ese lado acierta 58,0 % cualquier semana..
 Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TI1_resultados.md`.
+
+### LAB-CC1: Experto en cuándo comprar: diez momentos poco frecuentes del índice contra comprar un día cualquiera, de uno a seis meses, y si conviene esperarlos
+
+Usa diez momentos poco frecuentes del índice y su rendimiento de uno a seis meses, 1926–2024 y otros países, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CC1.md`.
