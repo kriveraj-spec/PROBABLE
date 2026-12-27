@@ -84,9 +84,11 @@ jobs:
           cp "$E"/salidas/experimentador_estado.json "$E"/salidas/experimentos_mente.jsonl salidas/ 2>/dev/null || true
           cp "$E"/salidas/sombra_mente.jsonl "$E"/salidas/libro_mente.jsonl "$E"/salidas/libro_mente_estado.json salidas/ 2>/dev/null || true
           cp "$E"/salidas/experimentos_preregistro.json salidas/ 2>/dev/null || true
-          cp "$E"/salidas/consejo.jsonl salidas/ 2>/dev/null || true
+          cp "$E"/salidas/consejo.jsonl "$E"/salidas/trader.jsonl salidas/ 2>/dev/null || true
           # Subastas largas ya anunciadas (las guarda la cuenta paper en estado-paper) para el calendario de la sombra.
           git fetch -q --depth 1 origin estado-paper && git show FETCH_HEAD:salidas/subastas_proximas.jsonl > salidas/subastas_proximas.jsonl || rm -f salidas/subastas_proximas.jsonl
+          # Lo que miró la cuenta paper (indicadores diarios, rangos y titulares), para la decisión de trader.
+          for f in graficos_diario pronosticos titulares; do git show "FETCH_HEAD:salidas/$f.jsonl" > "salidas/$f.jsonl" || rm -f "salidas/$f.jsonl"; done
       - name: 1 · Elegir y pre-registrar (sin mirar precios)
         run: |
           uv run --locked --no-sync python -m herramientas.experimentador preregistrar --presupuesto "${{ inputs.presupuesto || 'auto' }}"
@@ -98,8 +100,12 @@ jobs:
           uv run --locked --no-sync python -m herramientas.consejo decidir || echo "::warning::consejo decidir falló"
           # Y si hoy toca operar o hay algo abierto, mira día, semana y mes de cada activo y lo anota (frena si está pegado al extremo: LAB-EX2).
           uv run --locked --no-sync python -m herramientas.consejo revisar || echo "::warning::consejo revisar falló"
+          # Decisión de trader: junta todo por activo y anota hacia dónde se inclina antes de abrir; califica lo de ayer. Sin órdenes.
+          uv run --locked --no-sync python -m herramientas.trader anotar || echo "::warning::trader anotar falló"
           E="$RUNNER_TEMP/exp"
           mkdir -p "$E/salidas" "$E/coordinacion"
+          cp salidas/trader.jsonl "$E/salidas/" 2>/dev/null || true
+          cp coordinacion/Trader.md "$E/coordinacion/" 2>/dev/null || true
           cp salidas/experimentos_preregistro.json "$E/salidas/"
           cp salidas/sombra_mente.jsonl salidas/libro_mente.jsonl salidas/libro_mente_estado.json "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Diario_PROBABLE.md "$E/coordinacion/" 2>/dev/null || true

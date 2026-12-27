@@ -3,6 +3,8 @@
     uv run python -m herramientas.mente pensar                         # reflexiona sola y escribe coordinacion/Mente.md
     uv run python -m herramientas.mente preguntar --de codex "¿ya probaste el RSI?"
     uv run python -m herramientas.mente preguntar --de claude "probemos Fibonacci en 5 min" --voz
+    uv run python -m herramientas.mente preguntar "prueba comprar QQQ un día antes de la Fed"   # la anota para la noche
+    uv run python -m herramientas.mente preguntar "¿y por qué?"         # sigue el hilo de la última pregunta
     uv run python -m herramientas.mente calificar P-1a2b3c4d sirvio --de claude --nota-texto "se hizo en PR 220"
     uv run python -m herramientas.mente agenda                         # sus metas abiertas
     uv run python -m herramientas.mente experimentar                   # redacta el borrador de su propuesta de investigación
@@ -28,15 +30,17 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
-from probable import mente
+from probable import habilidades, mente
 
 RAIZ = mente.RAIZ
 INFORME = RAIZ / "coordinacion" / "Mente.md"
 DIALOGO = RAIZ / "coordinacion" / "contexto" / "dialogo_mente.jsonl"
 CALIFICACIONES = RAIZ / "coordinacion" / "contexto" / "calificaciones_mente.jsonl"
+PEDIDOS = RAIZ / habilidades.PEDIDOS
 BORRADORES = RAIZ / "investigacion" / "borradores"
 DESDE_ESTADO = ("salidas/liga_direccion.json", "salidas/paper_latidos.json", "salidas/subastas_proximas.jsonl",
-                "salidas/mente_estado.json", "salidas/mente_propuestas.json")
+                "salidas/mente_estado.json", "salidas/mente_propuestas.json", "salidas/pronosticos.jsonl",
+                "salidas/graficos_diario.jsonl", "salidas/titulares.jsonl")
 OLLAMA = os.environ.get("PROBABLE_VOZ_URL", "http://localhost:11434")
 MODELO = os.environ.get("PROBABLE_VOZ_MODELO", "qwen2.5:7b")
 
@@ -60,6 +64,7 @@ def sentir(s: mente.Saber) -> None:
     """Trae lo último que ven sus ojos y lo que aprenden sus cuentas simuladas, si no estaba ya en el estado."""
     s.ojos = s.ojos or _de_rama("observador", "salidas/ojos_resumen.json")
     s.footprint = s.footprint or _de_rama("footprint", "salidas/footprint_resumen.json")
+    s.indicadores = s.indicadores or _de_rama("indicadores", "salidas/indicadores_tv.json")
     s.cuentas = s.cuentas or _de_rama("cuentas", "salidas/cuentas/resumen.json")
 
 
@@ -79,7 +84,7 @@ def _estado_git() -> Path:
         (d / "salidas" / "investigador_hallazgos.jsonl").write_bytes(r.stdout)
     subprocess.run(["git", "fetch", "-q", "origin", "experimentador"], cwd=RAIZ, check=False, capture_output=True)
     for f in ("salidas/experimentos_mente.jsonl", "salidas/sombra_mente.jsonl", "salidas/libro_mente.jsonl",
-              "salidas/libro_mente_estado.json", "salidas/consejo.jsonl"):
+              "salidas/libro_mente_estado.json", "salidas/consejo.jsonl", "salidas/trader.jsonl"):
         r = subprocess.run(["git", "show", f"origin/experimentador:{f}"], cwd=RAIZ, check=False, capture_output=True)
         if r.returncode == 0:
             (d / f).write_bytes(r.stdout)
@@ -183,12 +188,16 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Borrador escrito: {ruta.relative_to(RAIZ)}")
     elif a.que == "preguntar":
         r = mente.responder(s, a.pregunta, ahora, mente._leer_json(estado / "salidas" / "mente_propuestas.json", {}),
-                            _jsonl(CALIFICACIONES))
+                            _jsonl(CALIFICACIONES), de=a.de)
         if a.voz:
             v = voz(r, s)
             r["voz"] = v or "(sin voz local disponible o la voz citó algo fuera de la evidencia; respuesta mecánica)"
-        _anexar(DIALOGO, {"cuando": ahora.astimezone(mente.LIMA).strftime("%Y-%m-%d %H:%M"), "de": a.de,
-                          "pregunta": a.pregunta, "tipo": r["tipo"], "evidencia": r["evidencia"][:10]})
+        cuando = ahora.astimezone(mente.LIMA).strftime("%Y-%m-%d %H:%M")
+        _anexar(DIALOGO, {"cuando": cuando, "de": a.de, "pregunta": a.pregunta, "tipo": r["tipo"],
+                          "evidencia": r["evidencia"][:10], "confianza": r["confianza"],
+                          **({"entendi": r["entendi"]} if "entendi" in r else {})})
+        if "pedido" in r and r["pedido"]["id"] not in {p.get("id") for p in _jsonl(PEDIDOS)}:
+            _anexar(PEDIDOS, {"cuando": cuando, "de": a.de, **r["pedido"]})
         if a.json:
             print(json.dumps(r, ensure_ascii=False, indent=1))
         else:

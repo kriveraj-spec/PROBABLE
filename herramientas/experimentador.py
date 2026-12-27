@@ -170,14 +170,15 @@ def _escribir_diario(est: dict) -> None:
 
 
 def preregistrar(presupuesto: int | None, ahora: datetime) -> list[dict]:
-    from probable import dias
+    from probable import dias, habilidades
     semilla = int(ahora.strftime("%Y%m%d"))
     if presupuesto is None:  # lo decide su energía
         presupuesto = lm.presupuesto(_estado_p(ahora))
     estado = _estado()
     if "verif" not in estado:  # estado anterior: aprende de todo lo ya verificado antes de elegir
         ex.reconstruir_aprendizaje(estado, _libro())
-    regs = ex.preregistrar(list(dias.UNIVERSO), estado, presupuesto, ahora, semilla, _objetar())
+    pedidos = habilidades.pendientes(RAIZ, estado, list(dias.UNIVERSO))
+    regs = ex.preregistrar(list(dias.UNIVERSO), estado, presupuesto, ahora, semilla, _objetar(), pedidos)
     PREREG.parent.mkdir(parents=True, exist_ok=True)
     PREREG.write_text(json.dumps({"preregistrado": ahora.isoformat(timespec="seconds"), "semilla": semilla,
                                   "tanda": regs}, ensure_ascii=False, indent=1), encoding="utf-8")

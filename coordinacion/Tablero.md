@@ -15,6 +15,16 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
 - **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
 
+## 26 de diciembre de 2026 · Claude · PROBABLE decide como un trader (y qué pasa si elige con todos los indicadores)
+
+- **Pedido de Rivera:** «que use todos los indicadores posibles para tomar decisiones o por lo menos los necesarios, y con toda la información como un trader experto busque lo mejor».
+- **Decisión única por activo** (`probable/trader.py`): junta gráfico por plazos, 24 estrategias, 6 indicadores de TradingView, footprint, titulares, fechas y rango, y termina en COMPRAR, VENDER, MANTENER o ESPERAR, con el porqué, dónde se cae la lectura, cuánto se arriesga y cuándo vuelve a mirar. Primero lo abierto. Con datos vencidos no entra. Se le pregunta «¿qué harías con SPY?» o «¿cuál es la mejor oportunidad?».
+- **Quién manda:** solo abre una señal que ganó su voto en el consejo (hoy, el informe de empleo). Los indicadores dan una inclinación que no apuesta. Cada madrugada se anota la de los 79 activos antes de abrir y se califica al día siguiente (`salidas/trader.jsonl` y `Trader.md`, rama `experimentador`, desde que se fusione).
+- **Prueba nueva, no pasa:** [LAB-TR1](../investigacion/LAB_TR1_resultados.md) no pregunta si sube o baja, sino cuál es mejor entre 49 industrias. Con 16 lecturas juntas, +1,7 pb por semana con costo en 2010–2024 (p 0,37). Hacían falta los dos tramos y falló el reciente.
+- **Pista:** la comparación más simple, la subida de 12 meses, dio +9,5 (p 0,047) y sale positiva en todos los [ataques](../investigacion/LAB_TR1_robustez.md), aunque sin el carbón baja a +5,5 (p 0,12). Se vio después, así que no vota. Siguiente paso: anotarla en sombra con fondos de sectores.
+- **Hueco cerrado:** antes de entrar, la señal de empleo exige que el mercado venga al alza. Eso solo se miraba al calificar; ahora la revisión previa lo comprueba y, si no se cumple, no entra.
+- **No toca** paper.yml, órdenes ni libros. Lección: L-TR1.
+
 ## 25 de diciembre de 2026 · Claude · Dos flujos con fecha pasan en décadas no miradas (LAB-MM3 y LAB-MM3B)
 
 - **Por qué:** 2022–2024 da muy pocos eventos. Se eligieron dos causas con décadas de datos diarios gratis, con reglas subidas antes de ver resultados.
@@ -99,6 +109,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **La misma apuesta siempre:** el consejo guarda qué lado tomó al fijarse el cierre de entrada. Con ese lado sigue y califica, y avisa si no es el que miró antes de entrar.
 - **LAB-CAL1, la mente exagera su certeza:** en 1994–2015, donde prometía 74 % de futuros positivos salieron 46 % (121 casos con una sola comprobación) y donde prometía 77 % salieron 53 % (58 casos elegidos entre miles). Lo dice cuando habla de su certeza. [Tablas](../investigacion/LAB_CAL1_resultados.md).
 - **Certeza corregida (versión 2 del consejo):** previa de 2,5 pb y evidencia de 1994–2015. Vota solo el empleo; la Fed (78 %) y el rebalanceo (68 %; en 4 pares, 60 %) se anotan y califican sin apostar. La exageración baja de 24 a unos 5 puntos. Solo cambia el libro ficticio de la mente; la apuesta de rebalanceo ya anotada para el 31 de diciembre sigue igual. [Tablas](../investigacion/LAB_CAL2_resultados.md).
+
+## 25 de diciembre de 2026 · Claude · Carácter y habilidades de PROBABLE
+
+- **Pedido de Rivera:** seguir trabajando en la personalidad y las habilidades.
+- **Carácter:** opina y toma partido según cuántas de sus pruebas pasaron, sostiene o cede si le discuten, sigue el hilo de la conversación («¿y por qué?», «¿y Tesla?»), saluda con lo que hizo anoche y pone un tema suyo. Habla en porcentajes y no en puntos básicos. No dice que siente ni que está viva.
+- **Habilidades:** convierte una idea dicha en palabras en un experimento exacto. Si ya la probó, cuenta cómo salió; si no, la anota y entra primero en la tanda de la noche con el mismo juez. Calcula cuánto se puede perder con un monto usando su rango medido y compara el riesgo de dos activos. No dice cuál subirá.
+- **Error corregido:** al leer sin mayúsculas confundía «día» con el fondo DIA.
+- **No cambia:** órdenes, límites, pesos del consejo ni `paper.yml`. Los pedidos ocupan lugar en la tanda, no la agrandan.
+- **Fusión:** Rivera la aprobó el 26 de diciembre. Los pedidos solo llegan a la noche cuando `pedidos_mente.jsonl` está en `main`.
 
 ## 25 de diciembre de 2026 · Claude · La mente recuerda 31 años, se reta sola y conversa mejor
 

@@ -553,14 +553,18 @@ def _limpio(d: dict | None) -> dict | None:
 
 
 def preregistrar(activos: list[str], estado: dict, presupuesto: int, ahora: datetime, semilla: int,
-                 objetar=None) -> list[dict]:
+                 objetar=None, pedidos: list[tuple[Espec, str]] = ()) -> list[dict]:
     """Paso 1: elige la tanda y la deja escrita (especificación, motivo y hora) ANTES de calcular nada. En la nube
-    este archivo se sube a la rama `experimentador` antes del paso 2, así la hora del commit prueba la anticipación."""
+    este archivo se sube a la rama `experimentador` antes del paso 2, así la hora del commit prueba la anticipación. `pedidos` (idea, quién la pidió) van primero y ocupan lugar en la tanda, con el mismo juez."""
     rng = np.random.default_rng(semilla)
     cuando = ahora.isoformat(timespec="seconds")
+    pedidos = list(pedidos)[:max(presupuesto, 0)]  # los que no caben esperan a la noche siguiente
+    suyas = {e.id for e, _ in pedidos}
+    propias = [x for x in elegir(gramatica(activos), estado, presupuesto, rng, objetar=objetar) if x[0].id not in suyas]
+    tanda = [(e, 1.0, porque) for e, porque in pedidos] + propias[:max(presupuesto - len(pedidos), 0)]
     return [{"id": e.id, "preregistrado": cuando, "version": VERSION, "semilla": semilla, "espec": asdict(e),
              "descripcion": e.describir(), "curiosidad": round(punt, 3), "porque": porque}
-            for e, punt, porque in elegir(gramatica(activos), estado, presupuesto, rng, objetar=objetar)]
+            for e, punt, porque in tanda]
 
 
 def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tuple[list[dict], dict]:
