@@ -12,6 +12,7 @@ import os
 import sys
 import time
 import urllib.parse
+import urllib.request
 import zipfile
 from pathlib import Path
 from statistics import NormalDist
@@ -47,7 +48,13 @@ ANIMO = "https://www.frbsf.org/wp-content/uploads/news_sentiment_data.xlsx"
 
 # ---------------------------------------------------------------- datos
 def fred(codigo: str, carpeta: Path) -> pd.Series:
-    d = pd.read_csv(io.BytesIO(ml._bajar(FRED.format(codigo), carpeta / f"{codigo}.csv")))
+    """FRED no contesta desde la nube a quien dice ser un navegador; al cliente de Python sin disfraz, sí (LAB-COT1)."""
+    ruta = carpeta / f"{codigo}.csv"
+    if not ruta.exists():
+        time.sleep(2)
+        with urllib.request.urlopen(urllib.request.Request(FRED.format(codigo), headers={"Accept": "*/*"}), timeout=120) as r:
+            ruta.write_bytes(r.read())
+    d = pd.read_csv(ruta)
     return pd.Series(pd.to_numeric(d.iloc[:, 1], errors="coerce").to_numpy(), pd.to_datetime(d.iloc[:, 0])).dropna()
 
 
