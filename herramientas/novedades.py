@@ -21,6 +21,7 @@ from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from herramientas.labnv1 import AGENTE as AGENTE_SEC
 from herramientas.labnv1 import CIK, edgar
 from probable import dias, mente
 from probable import novedades as nv
@@ -28,6 +29,7 @@ from probable import novedades as nv
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDAS = RAIZ / "salidas"
 MEDIDAS = RAIZ / "calibraciones" / "novedades.json"
+MACRO = RAIZ / "calibraciones" / "novedades_macro.json"
 AGENTE = "PROBABLE-investigacion/1.0 (research bot)"
 DIAS_ATRAS, DIAS_GUARDA = 4, 45
 OFICIALES = {
@@ -35,10 +37,10 @@ OFICIALES = {
     "Empleo": "https://www.bls.gov/feed/empsit.rss",
     "Inflación": "https://www.bls.gov/feed/cpi.rss",
     "Precios al productor": "https://www.bls.gov/feed/ppi.rss",
-    "BEA": "https://apps.bea.gov/rss/rss.xml",
-    "BCE": "https://www.ecb.europa.eu/rss/press.html",
-    "EIA": "https://www.eia.gov/rss/todayinenergy.xml",
-    "EIA prensa": "https://www.eia.gov/rss/press_rss.xml",
+    "PIB e ingresos": "https://apps.bea.gov/rss/rss.xml",
+    "Banco Central Europeo": "https://www.ecb.europa.eu/rss/press.html",
+    "Energía": "https://www.eia.gov/rss/todayinenergy.xml",
+    "Energía, prensa": "https://www.eia.gov/rss/press_rss.xml",
     "Casa Blanca": "https://www.whitehouse.gov/presidential-actions/feed/",
 }
 ALPACA = "https://data.alpaca.markets/v1beta1/news"
@@ -58,7 +60,7 @@ def _hora(x: str) -> datetime:
     return (d if d.tzinfo else d.replace(tzinfo=UTC)).astimezone(UTC)
 
 
-def leer_canal(crudo: str, fuente: str) -> list[dict]:
+def leer_canal(crudo: str, fuente: str, base: str = "") -> list[dict]:
     """RSS o Atom → novedades. Una entrada sin fecha o sin enlace no cuenta."""
     out = []
     for x in re.findall(r"<(?:item|entry)\b.*?</(?:item|entry)>", crudo, re.DOTALL):
@@ -69,6 +71,7 @@ def leer_canal(crudo: str, fuente: str) -> list[dict]:
                     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
             return ""
         enlace = campo("link") or next(iter(re.findall(r"<link[^>]*href=\"([^\"]+)\"", x)), "")
+        enlace = urllib.parse.urljoin(base, enlace)
         cuando = campo("pubDate", "published", "updated", "dc:date")
         try:
             hora = _hora(cuando)
@@ -80,8 +83,14 @@ def leer_canal(crudo: str, fuente: str) -> list[dict]:
     return out
 
 
-def leer_sec(activo: str, desde: datetime, utc: bool = True) -> list[dict]:
-    d = edgar(f"CIK{CIK[activo]:010d}.json")["filings"]["recent"]
+def cik_vigentes() -> dict[str, int]:
+    """Número de cada empresa según la SEC hoy: cambia cuando una se reorganiza (Disney en 2019, Exxon después de 2024)."""
+    d = json.loads(_get("https://www.sec.gov/files/company_tickers.json", {"User-Agent": AGENTE_SEC}))
+    return {**CIK, **{x["ticker"]: x["cik_str"] for x in d.values() if x["ticker"] in CIK}}
+
+
+def leer_sec(activo: str, cik: int, desde: datetime, utc: bool = True) -> list[dict]:
+    d = edgar(f"CIK{cik:010d}.json")["filings"]["recent"]
     out = []
     for n, acepta, forma, items, doc in zip(d["accessionNumber"], d["acceptanceDateTime"], d["form"], d["items"], d["primaryDocument"], strict=True):
         hora = datetime.fromisoformat(acepta[:19]).replace(tzinfo=UTC if utc else mente.NY).astimezone(UTC)
@@ -89,7 +98,7 @@ def leer_sec(activo: str, desde: datetime, utc: bool = True) -> list[dict]:
         if hora >= desde and clases:
             out.append({"id": f"SEC:{n}", "fuente": "SEC", "clases": clases, "titulo": f"{activo}: {', '.join(nv.NOMBRES[k] for k in clases)} ({forma})",
                         "activos": [activo], "publicado": hora.isoformat(timespec="seconds"),
-                        "url": f"https://www.sec.gov/Archives/edgar/data/{CIK[activo]}/{n.replace('-', '')}/{doc}"})
+                        "url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{n.replace('-', '')}/{doc}"})
     return out
 
 
@@ -115,9 +124,14 @@ def fuentes(desde: datetime, utc: bool) -> dict:
     """nombre → función que la lee."""
     def sec() -> list[dict]:
         out, malas = [], []
-        for a in CIK:
+        try:
+            numeros = cik_vigentes()
+        except (OSError, ValueError) as e:
+            print(f"::warning::sin la lista de la SEC ({e}): uso los números guardados", flush=True)
+            numeros = CIK
+        for a, k in numeros.items():
             try:
-                out += leer_sec(a, desde, utc)
+                out += leer_sec(a, k, desde, utc)
             except (OSError, KeyError, ValueError):
                 malas.append(a)
         if len(malas) > len(CIK) // 4:
@@ -129,7 +143,7 @@ def fuentes(desde: datetime, utc: bool) -> dict:
 
 def _canal(nombre: str, url: str) -> list[dict]:
     crudo = _get(url).decode("utf-8", "replace")
-    x = leer_canal(crudo, nombre)
+    x = leer_canal(crudo, nombre, url)
     if not x:
         raise ValueError(f"respondió, pero sin ninguna entrada legible: {re.sub(r'\s+', ' ', crudo[:4000])[-900:]!r}")
     return x
@@ -161,6 +175,7 @@ def _guardar(ruta: Path, filas: list[dict]) -> None:
 
 def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None, cierres=None) -> dict:
     medido = mente._leer_json(MEDIDAS, {})
+    medidas, usan = nv.con_numero(medido, mente._leer_json(MACRO, {}))
     resumen = mente._leer_json(carpeta / "novedades_resumen.json", {})
     previas, esperadas = (mente._leer_jsonl(carpeta / f"{n}.jsonl") for n in ("novedades", "expectativas"))
     salud = {k: v for k, v in resumen.get("fuentes", {}).items() if k == "precios" or k in {"SEC", "Noticias", *OFICIALES}}
@@ -179,7 +194,7 @@ def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None,
             from herramientas.rangos import cierres_alpaca as cierres
         c = cierres(ahora)
         nv.calificar(esperadas, c, ahora)
-        esperadas += nv.esperar(todas, proxima, c, nv.sumar_vivo(medido.get("medidas", {}), nv.validas(esperadas)), esperadas, ahora, medido)
+        esperadas += nv.esperar(todas, proxima, c, nv.sumar_vivo(medidas, nv.validas(esperadas)), usan, esperadas, ahora)
         f.update(ultimo_ok=ahora.isoformat(timespec="seconds"), fallas=0, error="")
     except Exception as e:  # noqa: BLE001 - sin precios igual se guarda lo leído y se avisa
         f.update(fallas=f.get("fallas", 0) + 1, error=f"{type(e).__name__}: {str(e)[:160]}")

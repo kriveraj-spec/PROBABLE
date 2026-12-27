@@ -10,6 +10,7 @@ en internet que funcione». Funciones puras: el lector está en `herramientas/no
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from datetime import date, datetime, time, timedelta
 
@@ -55,6 +56,21 @@ def clases_sec(forma: str, items: str = "") -> list[str]:
 
 def clave(clase: str, activo: str) -> str:
     return f"{clase}:{grupo(activo)}" if clase in MACRO else clase
+
+
+def clave_viva(clase: str, activo: str) -> str:
+    """Como `clave`, pero los fondos amplios y los del Tesoro usan lo medido en 1994–2015 (LAB-NV2)."""
+    amplio = "bolsa" if activo in ("SPY", "QQQ", "IWM", "DIA") else "tesoro" if activo in ("TLT", "IEF") else None
+    return f"{clase}:{amplio}" if amplio and clase in MACRO else clave(clase, activo)
+
+
+def con_numero(medido: dict, macro: dict) -> tuple[dict[str, dict], set[str]]:
+    """(lo medido, clases que se ganaron poner número): resultados si pasó LAB-NV1 y las fechas que pasaron LAB-NV2."""
+    usan = {k for k, x in macro.items() if x["pasa"]}
+    medidas = {**medido.get("medidas", {}), **{k: {"n": macro[k]["n"], "de_mas": macro[k]["de_mas"], "opina": True} for k in usan}}
+    if medido.get("todas", {}).get("pasa"):
+        usan |= set(medido["medidas"]) if medido.get("sin_resultados", {}).get("pasa") else {"resultados"}
+    return medidas, usan
 
 
 def sesion_que_juzga(cuando: datetime, sesiones: list[date]) -> date | None:
@@ -112,14 +128,21 @@ def expectativa(vara: float, claves: Iterable[str], medidas: dict[str, dict]) ->
 def toca_oficial(fuente: str, titulo: str, categoria: str = "") -> list[str]:
     """Activos que toca un comunicado oficial. Vacío: se lee, pero no apunta a nada de lo que miro."""
     t = titulo.lower()
+    tiene = lambda *xs: any(re.search(rf"\b{x}", t) for x in xs)
     if fuente == "Fed":
-        return ["SPY", "QQQ", "TLT", "IEF"] if "monetary" in categoria.lower() or "fomc" in t or "federal open market" in t else []
-    if fuente == "Tesoro":
-        return ["TLT", "IEF"] if any(x in t for x in ("refunding", "borrowing", "auction", "treasury securities")) else []
-    if fuente in ("BLS", "BEA"):
-        grande = ("employment situation", "consumer price", "producer price", "personal income", "gross domestic", "gdp", "payroll", "cpi")
-        return ["SPY", "QQQ", "TLT"] if any(x in t for x in grande) else []
-    return {"BCE": ["EFA"] if "monetary policy" in t else [], "EIA": ["USO", "UNG", "XLE"]}.get(fuente, [])
+        return ["SPY", "QQQ", "TLT", "IEF"] if "monetary" in categoria.lower() or tiene("fomc", "federal open market") else []
+    if fuente in ("Empleo", "Inflación", "Precios al productor"):
+        return ["SPY", "QQQ", "TLT"]
+    if fuente == "PIB e ingresos":
+        return ["SPY", "QQQ", "TLT"] if tiene("personal income", "gdp", "gross domestic") else []
+    if fuente == "Banco Central Europeo":
+        return ["EFA"] if tiene("monetary policy decision", "monetary policy statement") else []
+    if fuente.startswith("Energía"):
+        return (["USO"] if tiene("oil", "crude", "petroleum", "gasoline", "diesel") else []) + (["UNG"] if tiene("natural gas", "lng") else [])
+    if fuente == "Casa Blanca":
+        return [a for a, xs in {"SPY": ("tariff", "trade", "import"), "FXI": ("china", "chinese"), "SMH": ("semiconductor", "chip", "artificial intelligence"),
+                                "XLE": ("oil", "energy", "drilling"), "CPER": ("copper",), "XBI": ("drug", "pharmaceutical")}.items() if tiene(*xs)]
+    return []
 
 
 def apertura(d: date) -> datetime:
@@ -138,7 +161,7 @@ def agenda(d: date) -> list[str]:
             if d.isoformat() in xs]
 
 
-def esperar(novedades: list[dict], sesion: date | None, c: pd.DataFrame, medidas: dict, previas: list[dict], ahora: datetime, medido: dict) -> list[dict]:
+def esperar(novedades: list[dict], sesion: date | None, c: pd.DataFrame, medidas: dict, usan: set[str], previas: list[dict], ahora: datetime) -> list[dict]:
     """Lo que espera de la próxima sesión, solo de lo ya publicado y visto antes de que abra. Si llega algo más se anota otra
     versión: la anterior no se toca y se juzga la última."""
     if sesion is None or ahora >= apertura(sesion):
@@ -148,16 +171,14 @@ def esperar(novedades: list[dict], sesion: date | None, c: pd.DataFrame, medidas
         if n.get("juzga") == sesion.isoformat():
             for a in n["activos"]:
                 x = toca.setdefault(a, {"claves": set(), "por": []})
-                x["claves"] |= {clave(k, a) for k in n["clases"]}
+                x["claves"] |= {clave_viva(k, a) for k in n["clases"]}
                 x["por"].append(n["id"])
     for k in agenda(sesion):
         for a in c.columns:
-            toca.setdefault(a, {"claves": set(), "por": []})["claves"].add(clave(k, a))
+            toca.setdefault(a, {"claves": set(), "por": []})["claves"].add(clave_viva(k, a))
     ultima = {(e["sesion"], e["activo"]): e for e in previas}
     f, _ = fuertes(c)
     vara = f.rolling(MEMORIA, min_periods=MINIMO).mean().iloc[-1]
-    pasa = medido.get("todas", {}).get("pasa", False)
-    solo_resultados = not medido.get("sin_resultados", {}).get("pasa", False)
     out = []
     for a, x in sorted(toca.items()):
         if a not in vara.index or not np.isfinite(vara[a]):
@@ -166,8 +187,7 @@ def esperar(novedades: list[dict], sesion: date | None, c: pd.DataFrame, medidas
         antes = ultima.get((sesion.isoformat(), a))
         if antes and antes["claves"] == claves:
             continue
-        usa = [k for k in claves if pasa and (not solo_resultados or k == "resultados")]
-        p, manda = expectativa(float(vara[a]), usa, medidas)
+        p, manda = expectativa(float(vara[a]), [k for k in claves if k in usan], medidas)
         out.append({"sesion": sesion.isoformat(), "activo": a, "claves": claves, "por": x["por"][-5:], "vara": round(float(vara[a]), 4),
                     "prob": round(p, 4), "manda": manda, "hasta": str(c.index[-1]), "registrada": ahora.isoformat(timespec="seconds")})
     return out
