@@ -31,6 +31,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -317,11 +318,17 @@ def familias(s: Saber) -> dict[str, dict]:
     return out
 
 
+@lru_cache(maxsize=512)
+def _sesiones_nyse(desde: date, hasta: date) -> tuple[date, ...]:
+    """El calendario tarda 0,1 s por consulta y la decisión de 79 activos lo pide cientos de veces con las mismas fechas."""
+    import pandas_market_calendars as mcal
+    return tuple(d.date() for d in mcal.get_calendar("XNYS").schedule(desde.isoformat(), hasta.isoformat()).index)
+
+
 def sesiones(desde: date, hasta: date) -> list[date]:
     """Sesiones reales del NYSE (mismo calendario que los libros paper); si falta la librería, lunes a viernes."""
     try:
-        import pandas_market_calendars as mcal
-        return [d.date() for d in mcal.get_calendar("XNYS").schedule(desde.isoformat(), hasta.isoformat()).index]
+        return list(_sesiones_nyse(desde, hasta))
     except Exception:  # noqa: BLE001 - sin calendario, aproximación prudente
         n = (hasta - desde).days
         return [desde + timedelta(days=i) for i in range(n + 1) if (desde + timedelta(days=i)).weekday() < 5]
