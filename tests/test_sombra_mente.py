@@ -102,7 +102,9 @@ def test_candidatos_por_nivel(monkeypatch):
              {"espec": {"evento": "fomc", "activo": "XLB", "desfase": 0, "dias": 5, "modo": "corto"},
               "verificacion": {"p": 0.3}, "veredicto": "pasó el diseño, no la verificación"},
              {"espec": {"evento": "fomc", "activo": "SPY", "desfase": 0, "dias": 5, "modo": "corto"},
-              "verificacion": None, "veredicto": "descartada en el diseño"}]
+              "verificacion": None, "veredicto": "descartada en el diseño"},
+             {"tipo": "amplio", "espec": {"evento": "silencio", "desfase": -3, "dias": 1}, "verificacion": {"p_direccion": 0.4},
+              "veredicto": "pasó el diseño, no la verificación"}]  # sin activo: del 25 al 27-dic esto tumbó la sombra y su libro
     estado = {"pistas": [{"id": "x", "espec": {"evento": "opex", "activo": "QQQ", "desfase": 1, "dias": 2,
                                                 "modo": "largo"}, "p": 0.02}]}
     c = sm.candidatos(libro, estado)

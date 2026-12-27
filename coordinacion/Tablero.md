@@ -9,6 +9,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
 - **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
 
+## 26 de diciembre de 2026 · Claude · Riesgo medido en los 79 activos y un arreglo de la noche (LAB-RG1)
+
+- **Pedido de Rivera:** «sigue con todo».
+- **Riesgo:** «¿cuánto puedo perder?» solo tenía respuesta en 8 fondos. [LAB-RG1](../investigacion/LAB_RG1_resultados.md) pasa a 1 y 2 sesiones en los 79 activos: en 2022–2024 quedó dentro el 90,1 % y el 89,6 % (se prometía 90 %). A 5 sesiones no pasa (p 0,055) y no se usa. Es cuánto se mueve, no hacia dónde.
+- **Conectado:** cada madrugada `herramientas.rangos` anota los rangos y califica los vencidos (`salidas/rangos.jsonl`, rama `experimentador`). Los usan «cuánto puedo perder», «A o B» y la decisión de trader. Los 8 fondos siguen con su pronóstico propio.
+- **Fallo encontrado y corregido:** desde la tanda del 25-dic, un estudio sobre todos los activos sin activo propio tumbaba dos pasos de la noche: anotar señales en sombra y decidir su libro ficticio. La corrida salía en verde. No se perdió ninguna señal nueva; sin arreglo se habría perdido la del empleo del 7 de enero. Ahora, si un paso falla, la corrida guarda lo demás y termina en rojo.
+- **No toca** paper.yml, órdenes ni los límites de ningún libro. Lección: L-RG1.
+
 ## 26 de diciembre de 2026 · Claude · PROBABLE decide como un trader (y qué pasa si elige con todos los indicadores)
 
 - **Pedido de Rivera:** «que use todos los indicadores posibles para tomar decisiones o por lo menos los necesarios, y con toda la información como un trader experto busque lo mejor».

@@ -2255,7 +2255,18 @@
     "informacion": "rango de 1, 2 y 5 sesiones de 79 activos con volatilidad reciente y cuantiles de sus errores",
     "frecuencia": "diaria",
     "etiqueta": "LAB-RG1",
-    "documento": "investigacion/LAB_RG1.md",
-    "fases": {}
+    "documento": "investigacion/LAB_RG1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0016,
+        "exceso": 0.023,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Prueba única en 2022–2024. Pasa a 1 sesión (90,1 % dentro, puntaje +3,1 %, p 0,00005) y a 2 (89,6 %, +2,3 %, p 0,0016). A 5 no (89,4 %, +1,6 %, p 0,055). Es rango, no dirección: no da ventaja para operar. Se anota la p de 2 sesiones.",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
   }
 ]

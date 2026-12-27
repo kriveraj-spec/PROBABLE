@@ -57,7 +57,7 @@ def candidatos(libro: list[dict], estado: dict) -> list[tuple[ex.Espec, str]]:
     larga = {k: x["veredicto"] for k, x in estado.get("larga", {}).get("ideas", {}).items()}
     out: dict[str, tuple[ex.Espec, str]] = {}
     for r in libro:
-        if "espec" not in r or not r.get("verificacion"):
+        if "espec" not in r or not r.get("verificacion") or r.get("tipo") == "amplio":  # «amplio» habla de todos los activos: no es una operación
             continue
         v = str(r.get("veredicto", ""))
         if v == ex.CAE:

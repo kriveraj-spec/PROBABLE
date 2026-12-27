@@ -628,7 +628,7 @@ def robustez(m: Mercado, estado: dict, libro: list[dict]) -> dict:
     out = {}
     for r in libro:
         v = str(r.get("veredicto", ""))
-        if "espec" in r and (v.startswith(("PASA", "prometedora"))):
+        if "espec" in r and r.get("tipo") != "amplio" and v.startswith(("PASA", "prometedora")):
             e = Espec(**r["espec"])
             anios = por_anio(m, e)
             out[e.id] = {"descripcion": r["descripcion"], "anios": anios,
