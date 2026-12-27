@@ -146,6 +146,8 @@ def congreso(hoy: date, desde: date, conocidas: set[str]) -> list[dict]:
             url = fp.url_camara(d | {"anio": anio})
             juntas: dict[tuple, dict] = {}
             for o in mv.operaciones_camara(fp.texto_pdf(url)):
+                if (d["publicado"] - o["operado"]).days > TARDISIMO:
+                    continue  # operaciones de hace años en una corrección tardía: no son un movimiento de ahora
                 k = (o["simbolo"], o["que"])
                 x = juntas.setdefault(k, {"monto": 0, "operado": o["operado"]})
                 x["monto"] += o["monto_min"]

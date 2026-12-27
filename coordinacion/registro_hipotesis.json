@@ -2290,6 +2290,52 @@
     }
   },
   {
+    "id": "LAB-PV1",
+    "descripcion": "Prever qué precios tocará el gráfico hoy y mañana con gráficos parecidos, y esperar un mejor precio para entrar",
+    "familia": "gráficos",
+    "informacion": "velas SIP de 15 minutos de 79 activos: recorrido hasta el cierre de hoy y de mañana",
+    "frecuencia": "intradía",
+    "etiqueta": "LAB-PV1",
+    "documento": "investigacion/LAB_PV1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9627,
+        "exceso": -9.5e-05,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Esperar un mejor precio sale 0,95 pb peor que entrar ya, y no se sabe qué precio toca primero (51,3 %). La probabilidad de tocar cada precio sí se cumple (dijo 62 %, pasó 63 %), pero sale de la distancia, la hora y cuánto se mueve el día. El dibujo añade 0,32 % hasta el cierre de hoy (p 0,0003), por debajo del 1 % exigido, y nada hasta mañana. No se adopta",
+        "umbral": 0.05,
+        "t": [
+          -1.78
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-PL1",
+    "descripcion": "Planes de un gráfico diario: sesgo, entrada, stop y objetivos en soportes y resistencias; si ganan tras costos y si sus probabilidades son ciertas",
+    "familia": "gráficos",
+    "informacion": "velas diarias SIP de 79 activos: niveles, líneas y figuras con stop y objetivos",
+    "frecuencia": "diaria (10 sesiones)",
+    "etiqueta": "LAB-PL1",
+    "documento": "investigacion/LAB_PL1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.7548,
+        "exceso": -0.00072,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "52.179 planes en 2022–2024: −7 pb por plan con costos, llega al objetivo 29 % y cae al stop 46 %. Mirar niveles suma 1,5 pb (p 0,19) y comprar siempre rinde más. Sus probabilidades sí son ciertas (H1 pasa): sirven para medir riesgo. No vota",
+        "umbral": 0.05,
+        "t": [
+          -0.69
+        ],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
     "id": "LAB-T4",
     "descripcion": "Copiar a los grandes desde que se publica: 13F de 20 inversores famosos (compras nuevas y 5 mayores), 13D de activistas y compras de congresistas, 3 meses",
     "familia": "traders",

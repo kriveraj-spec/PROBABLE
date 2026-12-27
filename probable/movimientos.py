@@ -13,7 +13,7 @@ from datetime import date, datetime
 # Nombre conocido → cómo aparece quien declara en EDGAR. Listas fijadas el 27-dic-2026, antes de ver resultados.
 FONDOS = {
     "Warren Buffett": r"^BERKSHIRE HATHAWAY INC",
-    "Bill Ackman": r"^PERSHING SQUARE CAPITAL MANAGEMENT",
+    "Bill Ackman": r"^PERSHING SQUARE",
     "Stanley Druckenmiller": r"^DUQUESNE FAMILY OFFICE",
     "George Soros": r"^SOROS FUND MANAGEMENT",
     "David Tepper": r"^APPALOOSA (MANAGEMENT )?L\.?P",
