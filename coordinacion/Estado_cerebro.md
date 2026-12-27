@@ -800,3 +800,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Futuros NYMEX diarios de la EIA y VIX; Holm sobre 2, con frecuencia mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R8.md`.
+
+### LAB-NV1: Qué publicaciones (SEC, Fed, empleo, inflación) avisan que un activo se va a mover más de lo normal
+
+Usa clase y hora de cada documento presentado a la SEC y días de Fed, empleo e inflación, contra la frecuencia de días fuertes, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_NV1.md`.
