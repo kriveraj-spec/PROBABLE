@@ -1,0 +1,117 @@
+"""Informe COT: índice, fecha en que se conoce, futuros continuos y el estudio LAB-COT1 sin mirar adelante."""
+
+import io
+import zipfile
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from herramientas import lab39
+from herramientas import labcot1 as lab
+from probable import cot
+
+
+def semanas(n: int, inicio: str = "2010-01-05") -> pd.DatetimeIndex:
+    return pd.date_range(inicio, periods=n, freq="7D")  # martes
+
+
+def test_indice_va_de_cero_a_cien_y_espera_su_ventana():
+    s = pd.Series([1.0, 3, 2, 5, 0], semanas(5))
+    assert cot.indice(s, 3).tolist() == pytest.approx([np.nan, np.nan, 50, 100, 0], nan_ok=True)
+    assert cot.lado(pd.Series([100.0, 80, 79.9, 20.1, 20, 0, np.nan])).tolist() == [1, 1, 0, 0, -1, -1, 0]
+
+
+@pytest.mark.parametrize(("posicion", "listo"), [
+    ("2015-03-03", "2015-03-06"), ("2015-12-28", "2016-01-01"),  # martes normal; lunes por feriado
+    ("1999-03-02", "1999-03-12"),  # antes de octubre de 2000 salía cada dos semanas
+    ("2019-01-08", "2019-03-15"), ("2013-10-08", "2013-11-15"), ("2023-02-07", "2023-03-24")])
+def test_dia_en_que_se_conoce(posicion, listo):
+    assert cot.publicado(pd.Timestamp(posicion)) == pd.Timestamp(listo)
+
+
+def test_el_viernes_todavia_no_se_usa_y_la_lectura_vieja_caduca():
+    ses = pd.bdate_range("2015-03-02", "2015-04-10")
+    s = cot.en_sesiones(pd.Series([1.0], [pd.Timestamp("2015-03-03")]), ses)
+    assert s.loc[:"2015-03-06"].isna().all() and s["2015-03-09"] == 1
+    assert s["2015-03-27"] == 1 and s.loc["2015-03-30":].isna().all()
+
+
+def test_lee_el_archivo_de_la_cftc(tmp_path):
+    filas = {cot.FECHA: ["2015-03-03", "2015-03-03", "2015-03-10"], cot.CODIGO: ["088691 ", "1602", "088691"]}
+    for k, (a, b) in enumerate(cot.GRUPOS.values()):
+        filas |= {a: [100 + k, 7, 200], b: ["1,040", 2, 50]}
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("annual.txt", pd.DataFrame(filas).to_csv(index=False))
+    (tmp_path / "deacot2015.zip").write_bytes(b.getvalue())
+    t = cot.descargar("deacot2015", tmp_path)
+    n = cot.netos(t, ("088691",))
+    assert n.comerciales.tolist() == [-940, 150] and n["especuladores"].iloc[0] == -939
+    assert cot.netos(t, ("001602",)).comerciales.tolist() == [5]
+
+
+def test_futuro_continuo_compara_el_mismo_contrato():
+    ses = pd.bdate_range("2015-01-01", "2015-03-31")
+    # El segundo contrato vale siempre 10 % más; al vencer el primero, pasa a ser el primero sin moverse.
+    for producto in ("PETROLEO", "GAS", "CALEFACCION"):
+        k = lab.cambios_de_contrato(producto, ses)
+        escalon = np.zeros(len(ses))
+        escalon[k] = 1
+        c1 = pd.Series(100 * 1.1 ** np.cumsum(escalon), ses)
+        assert len(k) == (2 if producto == "CALEFACCION" else 3)
+        assert lab.futuro_continuo(producto, c1, c1 * 1.1).to_numpy() == pytest.approx(1)
+
+
+def test_vencimiento_del_petroleo():
+    ses = pd.bdate_range("2015-01-01", "2015-03-31")
+    # Tres días hábiles antes del 25: el 25 de enero de 2015 es domingo, así que se cuenta desde el viernes 23.
+    assert [f"{ses[k - 1]:%m-%d}" for k in lab.cambios_de_contrato("PETROLEO", ses)] == ["01-20", "02-20", "03-20"]
+
+
+def test_la_decision_cuenta_desde_el_dia_siguiente_y_paga_costos():
+    ses = pd.bdate_range("2015-01-01", periods=100)
+    p = pd.Series(100 * np.cumprod(1 + np.tile([0.001, -0.001], 50)), ses)
+    p.iloc[80:] *= 1.05
+    d = pd.Series(0.0, ses)
+    d.iloc[80:] = 1.0  # se decide el mismo día del salto: el salto no se gana
+    r = lab.rendimiento(p, d, 0.0)
+    assert r.iloc[:81].abs().sum() == 0 and abs(r.iloc[81:].sum()) < 0.01
+    assert lab.rendimiento(p, d, 0.01).sum() < r.sum()
+
+
+def inventado(semilla: int, sesgo: float = 0.0):
+    rng = np.random.default_rng(semilla)
+    ses = pd.bdate_range("1993-01-04", "2015-12-31")
+    mar = pd.date_range("1993-01-05", "2015-12-29", freq="7D")
+    p, n = {}, {}
+    for a in ("A", "B", "C", "D"):
+        neto = pd.Series(np.cumsum(rng.normal(size=len(mar))), mar)
+        lado = cot.en_sesiones(cot.lado(cot.indice(neto, 26)), ses).shift(1).fillna(0)
+        p[a] = 100 * (1 + pd.Series(rng.normal(0, 0.01, len(ses)), ses) + sesgo * lado).cumprod()
+        n[a] = pd.DataFrame({g: neto for g in cot.GRUPOS})
+    return p, n, {a: 5e-4 for a in p}
+
+
+def test_sin_relacion_no_gana():
+    carteras = []
+    for s in range(6):
+        p, n, c = inventado(s)
+        carteras.append(lab.sharpe(lab.cartera(p, lab.decisiones(p, n, 26), dict.fromkeys(c, 0.0), lab.DISENO).mean(axis=1)))
+    assert abs(np.mean(carteras)) < 0.3  # seis tiradas de 23 años: error típico cercano a 0,09
+
+
+def test_con_relacion_la_encuentra(monkeypatch):
+    monkeypatch.setattr(lab, "bootstrap", lambda x, semilla: lab39.bootstrap(x, replicas=300, semilla=semilla))
+    si = lab.estudio({"diseño": (*inventado(1, 0.001), lab.DISENO), "juicio": (*inventado(2, 0.001), lab.DISENO)})
+    assert si["elegida"] == 26 and si["pasa_h1"] and si["pasa_h2"]
+    assert "Veredicto: PASA" in lab.informe(si)
+
+
+def test_no_mira_adelante():
+    p, n, c = inventado(4)
+    corte = pd.Timestamp("2010-06-30")
+    todo = lab.cartera(p, lab.decisiones(p, n, 26), c, lab.DISENO).loc[:corte]
+    antes = {a: x.loc[:corte] for a, x in p.items()}
+    parte = lab.cartera(antes, lab.decisiones(antes, {a: x.loc[:corte] for a, x in n.items()}, 26), c, lab.DISENO)
+    pd.testing.assert_frame_equal(todo, parte)
