@@ -33,3 +33,7 @@ Solo velas cerradas, entrar en la vela siguiente y no subir la apuesta para recu
 - Para una persona: `coordinacion/Indicadores.md` de esa rama, o `uv run python -m herramientas.indicadores_vivo leer SPY` con esos archivos en `salidas/`.
 - Para la mente: `salidas/indicadores_tv.json`. `lectura[activo][indicador]` trae `lado` (1, −1, 0), `desde`, `nuevo`, `stop` y `parte` de la cuenta; `historia.candidatos["supertrend · diario"]` trae el historial de LAB-85; `en_vivo[indicador]` trae el marcador desde el 24-dic-2026.
 - Regla al citarlo: el aviso va siempre con su historial. LAB-85 no pasó, así que un aviso no es motivo para entrar.
+
+## El informe COT («smart money»)
+
+La misma corrida guarda cada semana dónde están los comerciales en los futuros de 21 ETF (`salidas/cot.json`, y `salidas/cot.jsonl` con cada informe y la hora en que se vio). [LAB-COT1](../investigacion/LAB_COT1_resultados.md) no pasó: la mente lo muestra como contexto y no lo suma a su inclinación. Para leerlo: `uv run python -m herramientas.cot_vivo leer GLD`, o preguntarle «¿qué dice el smart money del oro?».

@@ -38,7 +38,7 @@ YOUTUBE = "https://www.googleapis.com/youtube/v3/"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODELOS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")  # si uno no está en el plan gratis, el siguiente
 DURACION = (120, 45 * 60)  # segundos: ni shorts sin contenido ni clases de horas
-SEGUNDOS_POR_TANDA = 2 * 3600  # el plan gratis de Gemini permite 8 horas de YouTube al día
+SEGUNDOS_POR_TANDA = 105 * 60  # cuatro tandas al día son 7 horas; el plan gratis de Gemini permite 8 de YouTube
 DIAS_DATOS_YOUTUBE = 30  # las reglas de YouTube piden borrar o refrescar sus datos a los 30 días
 
 # Blogs con historia de publicar reglas y números. El robots.txt de cada uno se consulta antes de leer.

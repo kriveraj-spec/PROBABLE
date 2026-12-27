@@ -2,12 +2,12 @@
 
 Rivera, 23-dic-2026: que PROBABLE esté siempre atento a lo que explican los traders en YouTube, Instagram y Facebook, lo recopile, lo desarrolle y lo implemente. Es una fuente más del investigador nocturno. No manda órdenes ni cambia nada de lo que corre en vivo.
 
-Código: `probable/redes.py` y `herramientas/redes.py`. Corre cada noche en `.github/workflows/investigador.yml`; el informe queda en `coordinacion/Redes.md` de la rama `investigador`.
+Código: `probable/redes.py` y `herramientas/redes.py`. Corre cuatro veces al día en `.github/workflows/investigador.yml`; el informe queda en `coordinacion/Redes.md` de la rama `investigador`.
 
 ## El camino de una idea
 
-1. **Buscar.** Dos búsquedas de YouTube por noche, en español y en inglés, lo último de los 10 canales de `CANALES`, más los blogs que lo permiten y lo que pegue Rivera.
-2. **Elegir.** Hasta 6 por noche y 2 horas de video. Suben las que traen reglas y números o hablan de algo sin probar. Bajan las que venden cursos o prometen de más.
+1. **Buscar.** Dos búsquedas de YouTube por tanda, en español y en inglés, lo último de los 10 canales de `CANALES`, más los blogs que lo permiten y lo que pegue Rivera.
+2. **Elegir.** Hasta 6 por tanda y 1 hora 45 minutos de video, unas 7 horas al día. Suben las que traen reglas y números o hablan de algo sin probar. Bajan las que venden cursos o prometen de más.
 3. **Mirar.** Gemini, de Google, ve el video y saca las reglas: cuándo entrar, cuándo salir, en qué mercado y qué dice ganar el autor. Lo que el autor no dijo queda vacío.
 4. **Cruzar.** Si la idea se llama como algo ya probado, se marca y no se repite. `CONCEPTOS` tiene la lista: agrega ahí cada familia nueva.
 5. **Probar.** La cola se prueba con un protocolo escrito antes de ver precios, con costos y con corrección por muchas pruebas. Esto lo hace Claude o Codex, no es automático.

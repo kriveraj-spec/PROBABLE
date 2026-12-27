@@ -61,8 +61,8 @@ Conclusión para PROBABLE: los 40+ laboratorios fallidos son lo normal, no un er
 
 | Fuente | Gratis | Retraso | ¿Sirve para horas o días? | Estado |
 |---|---|---|---|---|
-| 13F (SEC EDGAR) | Sí | hasta 45 días | No; horizonte trimestral | Idea en reserva (LAB-T4) |
-| Form 4, compras de directivos (EDGAR) | Sí | 2 días | Semanas | Idea en reserva (LAB-T5), ya en el plan de dirección |
+| 13F (SEC EDGAR) | Sí | hasta 45 días | No; horizonte trimestral | **Probada: [LAB-T4](../investigacion/LAB_T4_resultados.md), no pasa** |
+| Form 4, compras de directivos (EDGAR) | Sí | 2 días | Semanas | **Probada: LAB-81, no pasa** |
 | COT de la CFTC | Sí | 3 días | Semanas | **Probada: LAB-T3, no pasa** (la nube de GitHub sí descarga la CFTC) |
 | Flujos de ETF | Parcial, de pago casi siempre | 1 día | Días | Sin fuente gratuita fiable |
 | Campeonatos (USIC, World Cup) | Solo rankings | — | No hay operaciones detalladas | Solo como advertencia de supervivencia |
@@ -100,3 +100,13 @@ Las reglas L37–L44 se agregaron a [lecciones del cerebro](contexto/lecciones.m
 - Princeton Newport Partners: https://en.wikipedia.org/wiki/Princeton_Newport_Partners
 - Reglas de las Tortugas: https://www.turtletrader.com/rules
 - Paul Tudor Jones y la media de 200 días: https://thereformedbroker.com/2015/07/27/ptj-on-being-on-the-right-side-of-the-trend/
+
+## 27-dic-2026: ¿conviene seguir sus movimientos?
+
+Pedido de Rivera: encontrar los movimientos de los mejores traders y de gente influyente, ver si seguirlos es buena idea y que PROBABLE haga lo mismo que las aplicaciones que los siguen.
+
+- **Prueba propia:** [LAB-T4](../investigacion/LAB_T4_resultados.md) no pasa. LAB-81 (directivos) tampoco.
+- **Congresistas, estudios de otros:** [Chen y Sacerdote](https://www.nber.org/papers/w35041) (2012–2023) y [Belmont y otros](https://www.nber.org/papers/w26975) (senadores) no encuentran ventaja; [Vaughan](https://zenodo.org/records/25512168) mide −1,6 % al año en la Cámara (2020–2025).
+- **Influencers de redes:** de más de 29.000 cuentas de StockTwits, 28 % aportaba algo, 16 % nada y 56 % hacía perder; las menos hábiles tenían más seguidores ([Kakhbod y otros](https://cepr.org/publications/DP20204)). No encontré una fuente oficial y gratis con sus operaciones, así que no se siguen.
+- **Lo que hace PROBABLE:** `herramientas/movimientos.py` lee cada madrugada las fuentes oficiales, contesta quién compró qué y califica lo que vio a tiempo. No vota.
+- **No cubre:** el Senado (su página exige aceptar condiciones), las declaraciones en papel, las apuestas a la baja ni lo que hagan fuera de EE. UU.
