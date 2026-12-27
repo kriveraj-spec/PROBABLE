@@ -59,12 +59,12 @@ def test_cusip_de_un_13d_en_sus_tres_formas():
 
 def test_operaciones_de_la_camara_como_salen_de_los_pdf():
     t = ("SP\nadvanced Micro devices, Inc. (aMd)\n [ST] P\n11/05/2018 12/11/2018 $1,001 - $15,000 g\nfedcF\nILING S TaTUS : New\n"
-         "CVSL Inc. (CVSL)\nS 11/10/2015 04/30/2016 $1,001 - $15,000 F\nCsl Ltd (CSLLY)\n [ST] S (partial)\n11/30/2018 12/11/2018 $15,001 -\n$50,000\n"
+         "Duke ( DuK)[sT]\ns (partial)\n04/12/2018 04/12/2018 $1,001 - $15,000 g\nCVSL Inc. (CVSL)\nS 11/10/2015 04/30/2016 $1,001 - $15,000 F\nCsl Ltd (CSLLY)\n [ST] S (partial)\n11/30/2018 12/11/2018 $15,001 -\n$50,000\n"
          "US Treasury Note [GS] P 02/01/2022 02/03/2022 $1,001 - $15,000\nApple (AAPL) [OP] P 02/01/2022 02/03/2022 $1,001 - $15,000\n"
          "Quality Care Properties , Inc. (QCP)[ST]\nE\n07/27/2018 08/03/2018 $1,001 - $15,000\nBonos raros [ST] P 02/01/2022 02/03/2022 $1,001")
     x = mv.operaciones_camara(t)
     assert [(o["simbolo"], o["que"], o["operado"], o["monto_min"]) for o in x] == [
-        ("AMD", "compra", date(2018, 11, 5), 1001), ("CVSL", "vende", date(2015, 11, 10), 1001),
+        ("AMD", "compra", date(2018, 11, 5), 1001), ("DUK", "vende", date(2018, 4, 12), 1001), ("CVSL", "vende", date(2015, 11, 10), 1001),
         ("CSLLY", "vende", date(2018, 11, 30), 15001)]
     assert mv.sin_leer_camara(t) == 1
 

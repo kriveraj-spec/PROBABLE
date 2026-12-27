@@ -38,9 +38,9 @@ PLAZOS, COSTO = (5, 21, 63), 0.003
 COMPRAS = ("compra", "compra nueva", "entra con más de 5 %")
 
 
-def leer(ruta: Path = DIARIO) -> list[dict]:
+def leer() -> list[dict]:
     try:
-        return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()]
+        return [json.loads(x) for x in DIARIO.read_text(encoding="utf-8").splitlines() if x.strip()]
     except OSError:
         return []
 
@@ -198,7 +198,7 @@ def seguir(ahora: datetime) -> list[dict]:
 
 # ---------------- notas ----------------
 
-def velas(simbolos: list[str], desde: date):  # noqa: ANN201 — (aperturas, cierres) por fecha y símbolo
+def velas(simbolos: list[str], desde: date):
     import pandas as pd
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.historical import StockHistoricalDataClient
@@ -228,7 +228,7 @@ def velas(simbolos: list[str], desde: date):  # noqa: ANN201 — (aperturas, cie
     return o, c
 
 
-def calificar(diario: list[dict], o, c, cerradas: date) -> int:  # noqa: ANN001
+def calificar(diario: list[dict], o, c, cerradas: date) -> int:
     """Nota de cada compra vista a tiempo: apertura de la sesión siguiente a verla → cierre a 5, 21 y 63 sesiones, contra
     SPY y con costo. `cerradas`: última sesión ya terminada."""
     fechas = [f for f in c.index if f <= cerradas]

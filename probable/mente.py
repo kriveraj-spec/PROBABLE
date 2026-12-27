@@ -34,6 +34,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from probable import movimientos as mv
+
 RAIZ = Path(__file__).resolve().parents[1]
 NY, LIMA = ZoneInfo("America/New_York"), ZoneInfo("America/Lima")
 LIMITES = ("Solo opero mi propio libro de dinero ficticio: no toco la cuenta paper de los demás libros, sus órdenes "

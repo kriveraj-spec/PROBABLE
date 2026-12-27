@@ -171,8 +171,8 @@ def indice_camara(xml: bytes) -> list[dict]:
 
 # Una operación: «Apple Inc. (AAPL) [ST] P 01/05/2022 01/06/2022 $1,001 - $15,000». Los PDF cambian mayúsculas al azar
 # («(aMd)») y los de antes de 2018 no traen la etiqueta del tipo de activo.
-_FECHAS = r"([PSE])\s*(?:\(partial\))?\s*(\d{2}/\d{2}/\d{4})\s*\d{2}/\d{2}/\d{4}\s*(?:Over\s*)?\$\s*([\d,]+)"
-_OPERACION = re.compile(r"\(([A-Za-z][A-Za-z.\-/]{0,6})\)\s*(?:\[([A-Za-z]{2})\])?\s*" + _FECHAS)
+_FECHAS = r"([PSEpse])\s*(?:\(partial\))?\s*(\d{2}/\d{2}/\d{4})\s*\d{2}/\d{2}/\d{4}\s*(?:Over\s*)?\$\s*([\d,]+)"
+_OPERACION = re.compile(r"\(\s*([A-Za-z][A-Za-z.\-/]{0,6})\s*\)\s*(?:\[([A-Za-z]{2})\])?\s*" + _FECHAS)
 
 
 def operaciones_camara(texto: str) -> list[dict]:
@@ -181,6 +181,7 @@ def operaciones_camara(texto: str) -> list[dict]:
     out = []
     for m in _OPERACION.finditer(re.sub(r"\s+", " ", texto.replace("\x00", ""))):
         simbolo, clase, lado, operado, monto = m.groups()
+        lado = lado.upper()
         if (clase or "ST").upper() != "ST" or lado == "E":
             continue
         try:
