@@ -1,7 +1,7 @@
 """Lector de internet de PROBABLE: qué se publicó, a quién toca y qué espera (probable/novedades.py). Solo lee: no manda órdenes.
 
     uv run python -m herramientas.novedades leer    # lee lo nuevo, anota lo que espera de la próxima sesión y califica lo vencido
-    uv run python -m herramientas.novedades datos   # opción `novedades` del laboratorio: prueba cada fuente sin guardar nada
+    uv run python -m herramientas.novedades datos   # opción `novedades` del laboratorio: lectura completa sin guardar nada
 
 Fuentes gratis: SEC (lo que presentan las 48 empresas), Fed, empleo e inflación (BLS), PIB (BEA), Banco Central Europeo, energía
 (EIA), Casa Blanca y noticias de Alpaca. De las noticias se guarda activo, hora y enlace, sin el texto: el repositorio es público.
@@ -212,14 +212,17 @@ def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None,
     return out
 
 
-def sondear(ahora: datetime) -> None:
-    """Prueba cada fuente y muestra conteos; no guarda nada."""
-    for n, f in fuentes(ahora - timedelta(days=DIAS_ATRAS), True).items():
-        try:
-            x = f()
-            print(f"{n}: {len(x)} entradas; última {max((y['publicado'] for y in x), default='ninguna')}; {[y['titulo'] for y in x[:2]]}", flush=True)
-        except Exception as e:  # noqa: BLE001 - es un sondeo: interesa ver el fallo de cada una
-            print(f"{n}: FALLÓ {type(e).__name__}: {e}", flush=True)
+def ensayar(ahora: datetime) -> None:
+    """Una lectura completa con internet y precios reales en una carpeta que se borra, y cómo la contaría PROBABLE."""
+    import tempfile
+
+    from probable import mundo
+    with tempfile.TemporaryDirectory() as t:
+        r = leer(ahora, Path(t))
+        leer(ahora, Path(t))  # la segunda no debe encontrar nada nuevo
+    for n, f in r["fuentes"].items():
+        print(f"{n}: última {f.get('ultima') or '-'} {f.get('error', '')}")
+    print(f"Espera algo de {len(r['expectativas'])} activos.\n" + "\n".join(mundo.contar(mente.Saber(mundo=r), ahora)))
 
 
 def main() -> None:
@@ -231,7 +234,7 @@ def main() -> None:
         if len(malas) >= 3 or "SEC" in malas or "precios" in malas:  # se guarda igual; la corrida avisa en rojo
             (SALIDAS / "novedades_fallo").write_text(", ".join(malas), encoding="utf-8")
     else:
-        sondear(ahora)
+        ensayar(ahora)
 
 
 if __name__ == "__main__":
