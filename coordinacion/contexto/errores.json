@@ -1885,6 +1885,41 @@
    "referencia": "L-R8"
   },
   {
+   "id": "LAB-NV1",
+   "que": "qué publicaciones (SEC, Fed, empleo, inflación) avisan que un activo se va a mover más de lo normal",
+   "resultado": "mixto",
+   "causas": [
+    "sirve_riesgo_no_direccion",
+    "ruido"
+   ],
+   "porque": "En 2022–2024 solo avisan los resultados del trimestre: 72 % de días fuertes contra 26 % normal. Sin ellos, leer los demás documentos no mejora la probabilidad (error +0,5 %, p 0,94). Dice cuánto se mueve, no hacia dónde.",
+   "rasgos": [
+    "documentos de la SEC",
+    "8-K",
+    "día fuerte",
+    "publicaciones de empresas",
+    "novedades de internet"
+   ],
+   "referencia": "L-NV1"
+  },
+  {
+   "id": "LAB-NV2",
+   "que": "si la bolsa y el bono del Tesoro se mueven más de lo normal los días de Fed, empleo e inflación",
+   "resultado": "mixto",
+   "causas": [
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "En 1994–2015 pasan cuatro de seis: el bono con empleo (53 % de días fuertes contra 29 %), con la Fed (37 %) y con inflación (34 %), y la bolsa con empleo (38 % contra 30 %). La bolsa con la Fed o con inflación no alcanza. Avisa de riesgo con fecha conocida, no de dirección.",
+   "rasgos": [
+    "día de la Fed",
+    "dato de empleo",
+    "dato de inflación",
+    "día fuerte",
+    "calendario macro"
+   ],
+   "referencia": "L-NV2"
+  },
+  {
    "id": "LAB-GB1",
    "que": "práctica a ciegas de operaciones completas con todas las lecturas: esperar o entrar, lado, stop, objetivo y salida",
    "resultado": "no_pasa",

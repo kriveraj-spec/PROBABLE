@@ -2356,6 +2356,48 @@
     "fases": {}
   },
   {
+    "id": "LAB-NV1",
+    "descripcion": "Qué publicaciones (SEC, Fed, empleo, inflación) avisan que un activo se va a mover más de lo normal",
+    "familia": "eventos",
+    "informacion": "clase y hora de cada documento presentado a la SEC y días de Fed, empleo e inflación, contra la frecuencia de días fuertes",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-NV1",
+    "documento": "investigacion/LAB_NV1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9407,
+        "exceso": -0.0046,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "2022–2024, 15.511 casos. Con todas las publicaciones pasa (error −5 %, p 0,00005: prometió 30,6 % de días fuertes y hubo 30,4 %), pero solo por los resultados del trimestre (72 % contra 26 % normal). Sin ellos no pasa (error +0,5 %, p 0,94). Se anota la p de la segunda. Es riesgo, no dirección",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
+    "id": "LAB-NV2",
+    "descripcion": "Si la bolsa y el bono del Tesoro se mueven más de lo normal los días de Fed, empleo e inflación, en 1994–2015",
+    "familia": "eventos",
+    "informacion": "días de Fed, empleo e inflación de 1994–2015 y cierres diarios de la bolsa y del bono a 10 años",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-NV2",
+    "documento": "investigacion/LAB_NV2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0047,
+        "exceso": 0.05,
+        "variantes": 6,
+        "potencia": 0.8,
+        "nota": "1994–2015. Pasan 4 de 6 con umbral 0,0083: bono en día de empleo (53,1 % de días fuertes contra 29,2 %, p 0,00005), bono con la Fed (36,9 %, p 0,0023), bolsa con empleo (37,5 % contra 29,8 %, p 0,0012) y bono con inflación (34,2 %, p 0,0047). No pasan la bolsa con la Fed (p 0,031) ni con inflación (p 0,011). Se anota la p más alta de las que pasan. Es riesgo, no dirección",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
     "id": "LAB-GB1",
     "descripcion": "Práctica a ciegas de operaciones completas: esperar o entrar, lado, stop, objetivo y salida en 79 activos",
     "familia": "aprendizaje",
