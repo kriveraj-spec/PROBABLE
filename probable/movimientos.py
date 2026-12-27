@@ -1,0 +1,229 @@
+"""Movimientos públicos de grandes inversores, directivos y congresistas: cómo se leen los documentos oficiales.
+
+Solo lectura de textos (sin red): quién es quién, qué compró o vendió y cuándo se hizo público. Lo usan el laboratorio
+(`herramientas/labt4.py`), el seguidor diario (`herramientas/movimientos.py`) y la mente. La fecha que manda es siempre
+la de publicación: antes de ese día nadie de fuera podía copiar nada."""
+
+from __future__ import annotations
+
+import re
+import xml.etree.ElementTree as ET
+from datetime import date, datetime
+
+# Nombre conocido → cómo aparece quien declara en EDGAR. Listas fijadas el 27-dic-2026, antes de ver resultados.
+FONDOS = {
+    "Warren Buffett": r"^BERKSHIRE HATHAWAY INC",
+    "Bill Ackman": r"^PERSHING SQUARE CAPITAL MANAGEMENT",
+    "Stanley Druckenmiller": r"^DUQUESNE FAMILY OFFICE",
+    "George Soros": r"^SOROS FUND MANAGEMENT",
+    "David Tepper": r"^APPALOOSA (MANAGEMENT )?L\.?P",
+    "Dan Loeb": r"^THIRD POINT LLC",
+    "Carl Icahn": r"^ICAHN CARL",
+    "Seth Klarman": r"^BAUPOST GROUP",
+    "David Einhorn": r"^(GREENLIGHT CAPITAL INC|DME CAPITAL MANAGEMENT)",
+    "Michael Burry": r"^SCION ASSET MANAGEMENT",
+    "Chase Coleman": r"^TIGER GLOBAL MANAGEMENT",
+    "Philippe Laffont": r"^COATUE MANAGEMENT",
+    "Stephen Mandel": r"^LONE PINE CAPITAL",
+    "Andreas Halvorsen": r"^VIKING GLOBAL INVESTORS",
+    "Paul Tudor Jones": r"^TUDOR INVESTMENT CORP",
+    "Ray Dalio": r"^BRIDGEWATER ASSOCIATES",
+    "Nelson Peltz": r"^TRIAN FUND MANAGEMENT",
+    "Cathie Wood": r"^ARK INVESTMENT MANAGEMENT",
+    "Li Lu": r"^HIMALAYA CAPITAL MANAGEMENT",
+    "Chris Hohn": r"^TCI FUND MANAGEMENT",
+}
+ACTIVISTAS = {
+    "Elliott (Paul Singer)": r"^ELLIOTT (ASSOCIATES|INVESTMENT MANAGEMENT|INTERNATIONAL)",
+    "Starboard (Jeff Smith)": r"^STARBOARD VALUE",
+    "Carl Icahn": r"^ICAHN CARL",
+    "Bill Ackman": r"^PERSHING SQUARE",
+    "Dan Loeb": r"^THIRD POINT",
+    "ValueAct": r"^(VALUEACT|VA PARTNERS)",
+    "Nelson Peltz": r"^TRIAN FUND MANAGEMENT",
+    "JANA Partners": r"^JANA PARTNERS",
+    "Corvex": r"^CORVEX MANAGEMENT",
+    "Sachem Head": r"^SACHEM HEAD",
+    "Engaged Capital": r"^ENGAGED CAPITAL",
+    "Engine Capital": r"^ENGINE CAPITAL",
+    "Land & Buildings": r"^LAND & BUILDINGS",
+    "Ancora": r"^ANCORA (ADVISORS|ALTERNATIVES|CATALYST|HOLDINGS|MERLIN)",
+    "Legion Partners": r"^LEGION PARTNERS",
+    "David Einhorn": r"^(GREENLIGHT CAPITAL|DME CAPITAL)",
+    "Glenview": r"^GLENVIEW CAPITAL",
+    "John Paulson": r"^PAULSON & CO",
+    "Blue Harbour": r"^BLUE HARBOUR",
+    "Marcato": r"^MARCATO CAPITAL",
+    "Impactive": r"^IMPACTIVE CAPITAL",
+    "Warren Buffett": r"^BERKSHIRE HATHAWAY INC",
+}
+FORMAS_13D = ("SC 13D", "SCHEDULE 13D")
+AVISO = "Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir."
+
+
+def persona(nombre: str, lista: dict[str, str]) -> str | None:
+    n = re.sub(r"[,.]", "", nombre.upper()).strip()
+    return next((quien for quien, patron in lista.items() if re.search(patron.replace(r"\.?", ""), n)), None)
+
+
+def indice(texto: str) -> list[tuple[str, str, str, date, str]]:
+    """Filas (formulario, nombre, CIK, fecha, archivo) de un índice `form.idx` de EDGAR, trimestral o diario."""
+    filas = []
+    for x in texto.splitlines():
+        m = re.match(r"(\S.*?)\s{2,}(\S.*?)\s{2,}(\d+)\s+(\d{4}-?\d{2}-?\d{2})\s+(edgar/\S+)", x)
+        if m:
+            filas.append((m[1], m[2], m[3], datetime.strptime(m[4].replace("-", ""), "%Y%m%d").date(), m[5]))
+    return filas
+
+
+def cusip_valido(c: str) -> bool:
+    """El noveno carácter de un CUSIP es un dígito de control: sirve para no confundirlo con otro código."""
+    if not re.fullmatch(r"[0-9A-Z]{8}\d", c):
+        return False
+    suma = 0
+    for i, x in enumerate(c[:8]):
+        v = int(x) if x.isdigit() else ord(x) - 55
+        v *= 1 + i % 2
+        suma += v // 10 + v % 10
+    return (10 - suma % 10) % 10 == int(c[8])
+
+
+def cartera_13f(texto: str) -> tuple[date | None, dict[str, dict]]:
+    """Fecha de la foto y acciones declaradas {CUSIP: {empresa, valor, titulos, peso}}, sin opciones ni bonos."""
+    m = re.search(r"<(?:\w+:)?periodOfReport>\s*(\d{2})-(\d{2})-(\d{4})", texto)
+    periodo = date(int(m[3]), int(m[1]), int(m[2])) if m else None
+    if periodo is None and (m := re.search(r"CONFORMED PERIOD OF REPORT:\s*(\d{8})", texto)):
+        periodo = datetime.strptime(m[1], "%Y%m%d").date()
+    tabla = re.search(r"<(?:\w+:)?informationTable\b.*?</(?:\w+:)?informationTable>", texto, re.DOTALL)
+    out: dict[str, dict] = {}
+    if not tabla:
+        return periodo, out
+    limpio = re.sub(r"<(/?)\w+:", r"<\1", tabla[0])
+    limpio = re.sub(r"<informationTable\b[^>]*>", "<informationTable>", limpio, count=1)
+    for it in ET.fromstring(limpio).iter("infoTable"):
+        def campo(ruta: str, it=it) -> str:
+            return (it.findtext(ruta) or "").strip()
+        if campo("putCall") or campo("shrsOrPrnAmt/sshPrnamtType").upper() != "SH":
+            continue
+        c = campo("cusip").upper().zfill(9)
+        x = out.setdefault(c, {"empresa": campo("nameOfIssuer"), "valor": 0.0, "titulos": 0.0})
+        x["valor"] += float(campo("value").replace(",", "") or 0)
+        x["titulos"] += float(campo("shrsOrPrnAmt/sshPrnamt").replace(",", "") or 0)
+    total = sum(x["valor"] for x in out.values())
+    for x in out.values():
+        x["peso"] = x["valor"] / total if total else 0.0
+    return periodo, out
+
+
+def cambios_13f(antes: dict[str, dict], ahora: dict[str, dict], minimo: float = 0.01) -> list[dict]:
+    """Qué cambió entre dos fotos. Solo lo que pesa al menos `minimo` de la cartera en una de las dos."""
+    out = []
+    for c in sorted(antes.keys() | ahora.keys()):
+        a, b = antes.get(c), ahora.get(c)
+        peso = max((a or {}).get("peso", 0.0), (b or {}).get("peso", 0.0))
+        if peso < minimo:
+            continue
+        if a is None:
+            que = "compra nueva"
+        elif b is None:
+            que = "vende todo"
+        else:
+            r = b["titulos"] / a["titulos"] - 1 if a["titulos"] else 0.0
+            que = "aumenta" if r >= 0.2 else "reduce" if r <= -0.2 else ""
+        if que:
+            x = b or a
+            out.append({"cusip": c, "empresa": x["empresa"], "que": que, "peso": (b or {"peso": 0.0})["peso"]})
+    return sorted(out, key=lambda x: -x["peso"])
+
+
+def cusip_13d(texto: str) -> str | None:
+    """CUSIP de la empresa en un 13D: el primero con dígito de control correcto cerca de la palabra CUSIP."""
+    m = re.search(r"<(?:\w+:)?issuerCusip(?:Number)?>\s*([0-9A-Za-z]{9})\s*<", texto)
+    if m and cusip_valido(m[1].upper()):
+        return m[1].upper()
+    plano = re.sub(r"&nbsp;|&#160;|<[^>]*>", " ", texto).upper()
+    codigo = re.compile(r"(?<![0-9A-Z])[0-9A-Z]{6}[\s-]*[0-9A-Z]{2}[\s-]*\d(?![0-9A-Z])")
+
+    def buenos(trozo: str) -> list[str]:
+        limpios = (re.sub(r"[\s-]", "", x) for x in codigo.findall(trozo))
+        return [x for x in limpios if cusip_valido(x) and sum(d.isdigit() for d in x) >= 4]
+
+    for m in re.finditer(r"CUSIP", plano):
+        if antes := buenos(plano[max(0, m.start() - 160):m.start()]):  # «037833100 (CUSIP Number)»
+            return antes[-1]
+        if despues := buenos(plano[m.end():m.end() + 160]):  # «CUSIP No. 037833100»
+            return despues[0]
+    return None
+
+
+def indice_camara(xml: bytes) -> list[dict]:
+    """Declaraciones de operaciones (tipo P) del índice anual de la Cámara de Representantes."""
+    out = []
+    for m in ET.fromstring(xml).iter("Member"):
+        def campo(n: str, m=m) -> str:
+            return (m.findtext(n) or "").strip()
+        if campo("FilingType") != "P" or not campo("FilingDate"):
+            continue
+        out.append({"quien": f"{campo('First')} {campo('Last')}".strip(), "distrito": campo("StateDst"),
+                    "publicado": datetime.strptime(campo("FilingDate"), "%m/%d/%Y").date(), "doc": campo("DocID")})
+    return out
+
+
+_OPERACION = (r"(?<![A-Za-z])(P|S|E)\s*(?:\(partial\))?\s*(\d{2}/\d{2}/\d{4})\s*(\d{2}/\d{2}/\d{4})\s*"
+              r"(?:\$|Over \$)\s*([\d,]+)")
+_ACTIVO = r"(?:\(([A-Z][A-Z.\-/]{0,6})\)\s*)?\[([A-Z]{2})\]"
+
+
+def operaciones_camara(texto: str) -> list[dict]:
+    """Operaciones con acciones ([ST]) de una declaración electrónica. Cada activo lleva su etiqueta y cada operación sus
+    dos fechas y su monto, en el mismo orden; si las cuentas no cuadran no se adivina y se devuelve vacío."""
+    t = re.sub(r"\s+", " ", texto.replace("\x00", ""))
+    activos, ops = re.findall(_ACTIVO, t), re.findall(_OPERACION, t)
+    if len(activos) != len(ops):
+        return []
+    out = []
+    for (simbolo, clase), (lado, operado, _aviso, monto) in zip(activos, ops, strict=True):
+        if clase != "ST" or not simbolo or lado == "E":
+            continue
+        try:
+            dia = datetime.strptime(operado, "%m/%d/%Y").date()
+        except ValueError:
+            continue
+        out.append({"simbolo": simbolo.replace("/", "."), "que": "compra" if lado == "P" else "vende",
+                    "operado": dia, "monto_min": int(monto.replace(",", ""))})
+    return out
+
+
+def compra_directivo(texto: str) -> dict | None:
+    """Compras en bolsa con su dinero (código P) de un consejero u oficial en un formulario 4. None si no hay."""
+    m = re.search(r"<ownershipDocument>.*?</ownershipDocument>", texto, re.DOTALL)
+    if not m:
+        return None
+    d = ET.fromstring(m[0])
+    if (d.findtext("documentType") or "").strip() != "4":
+        return None
+    duenos, puesto = [], ""
+    for o in d.iter("reportingOwner"):
+        r = o.find("reportingOwnerRelationship")
+        roles = {c for c in ("isDirector", "isOfficer") if r is not None and (r.findtext(c) or "").strip().lower() in ("1", "true")}
+        if roles:
+            duenos.append((o.findtext("reportingOwnerId/rptOwnerName") or "").strip())
+            puesto = puesto or ((r.findtext("officerTitle") or "").strip() if "isOfficer" in roles else "consejero")
+    if not duenos:
+        return None
+    valor, dias = 0.0, []
+    for t in d.iter("nonDerivativeTransaction"):
+        if (t.findtext("transactionCoding/transactionCode") or "").strip() != "P":
+            continue
+        try:
+            valor += (float(t.findtext("transactionAmounts/transactionShares/value") or 0)
+                      * float(t.findtext("transactionAmounts/transactionPricePerShare/value") or 0))
+        except ValueError:
+            continue
+        dias.append((t.findtext("transactionDate/value") or "")[:10])
+    simbolo = (d.findtext("issuer/issuerTradingSymbol") or "").strip().upper()
+    if not valor or not re.fullmatch(r"[A-Z]{1,5}(\.[A-Z])?", simbolo):
+        return None
+    return {"quien": duenos[0].title(), "puesto": puesto, "simbolo": simbolo,
+            "empresa": (d.findtext("issuer/issuerName") or "").strip(), "monto": valor,
+            "operado": min((x for x in dias if x), default="")}

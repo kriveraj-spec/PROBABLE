@@ -776,3 +776,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa rango de 1, 2 y 5 sesiones de 79 activos con volatilidad reciente y cuantiles de sus errores, con frecuencia diaria.
 En diseño la superó: p = 0.0016 (umbral 0.05), exceso medio +2.300 %, 1 variante(s). Prueba única en 2022–2024. Pasa a 1 sesión (90,1 % dentro, puntaje +3,1 %, p 0,00005) y a 2 (89,6 %, +2,3 %, p 0,0016). A 5 no (89,4 %, +1,6 %, p 0,055). Es rango, no dirección: no da ventaja para operar. Se anota la p de 2 sesiones..
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_RG1_resultados.md`.
+
+### LAB-T4: Copiar a los grandes desde que se publica: 13F de 20 inversores famosos (compras nuevas y 5 mayores), 13D de activistas y compras de congresistas, 3 meses
+
+Usa carteras 13F, participaciones 13D y operaciones de la Cámara de Representantes, desde su fecha de publicación: dato que no sale del precio, con frecuencia trimestral.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T4.md`.
