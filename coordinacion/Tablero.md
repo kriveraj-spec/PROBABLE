@@ -53,6 +53,22 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Probado:** lectura completa con internet y precios reales desde GitHub: 95 novedades en cuatro días, ninguna fuente caída, y la segunda lectura no repitió nada.
 - **Falta:** el flujo nuevo solo puede correr cuando esté en main. Después, ver cuántas veces al día lee de verdad y la primera nota de sus expectativas. **Decide Rivera:** fusionar el PR.
 
+## 27 de diciembre de 2026 · Claude · La app con botón «Analizar» y los indicadores a la vista
+
+- **Pedido de Rivera:** «tmpc tan futuriste, q se vea como q los indicadores todo automatizado» y «q halla como un botoncito de analisis y pum le mete todo mi probable».
+- **Hecho:** aspecto de app de trading, sin adorno. Al abrir un activo se ven las velas y el botón **Analizar**. Pasa por plazos, medias, Bollinger, RSI, MACD, los 30 indicadores, footprint, niveles, figura, rango, riesgo, noticias, fechas, señales con evidencia, plan y probabilidad, y cierra con la decisión. Cada paso muestra lo que midió, no un relleno. «Recorrer solo» analiza un activo tras otro.
+- **Corregido:** en días de media sesión salían velas de después del cierre; ahora manda el horario real del NYSE.
+- **Límites:** sigue sin señales nuevas, órdenes ni claves en la página. RSI, MACD y medias del dibujo se calculan de las velas; lo que dice cada indicador viene de la mente.
+- **También entra:** el informe COT, lo que publican fondos, directivos y congresistas, y el lector de novedades. Solo como contexto: no votan.
+
+## 27 de diciembre de 2026 · Claude · Primera versión de la app de PROBABLE
+
+- **Pedido de Rivera:** «trabaja haber en una interfaz asi medio futurista xd», con las capturas de una app de análisis como referencia de estilo. Reemplaza el «eso después» de la mañana.
+- **Hecho:** `herramientas/app.cmd` (doble clic) o `uv run python -m herramientas.app` abre la app en `http://127.0.0.1:8765`. Muestra velas de 15 minutos a un mes con niveles, plan, medias y rango probable; la decisión con su probabilidad; las razones; un mapa de los 79 activos; y se le puede preguntar a la mente.
+- **De dónde sale:** `probable/interfaz.py` solo junta lo que ya deciden `trader`, `lectura`, `plan` y `rangos`. No calcula señales nuevas.
+- **Límites:** solo lee. No tiene botones de órdenes, las claves no salen del servidor y solo atiende a la laptop. Dice «esperar» y cuánto falta para empatar, no solo «alcista». `exportar` deja una foto fija; lleva precios con licencia y no va a Git.
+- **Sigue:** Rivera dice qué cambiar del aspecto. No toca paper.yml, órdenes ni lo que corre en vivo.
+
 ## 26 de diciembre de 2026 · Claude · El calendario de energía de otro blog (LAB-R8)
 
 - **Pedido de Rivera:** «sigue con todo», con YouTube en pausa. Se miraron cinco blogs gratis más; solo uno (Lay Quant) daba una regla completa, sin probar aquí y con años que su autor no miró.
