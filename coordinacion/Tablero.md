@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Seguir a los grandes: PROBABLE ya los mira, pero copiarlos no gana (LAB-T4)
+
+- **Pedido de Rivera:** ver los movimientos de los mejores traders y de gente influyente, si conviene seguirlos, y que PROBABLE haga lo que hacen esas aplicaciones.
+- **Prueba:** copiar 3 meses, desde que se publica, a 20 inversores famosos, 22 activistas y los congresistas de la Cámara, 2016–2024 ([protocolo](../investigacion/LAB_T4.md), [resultados](../investigacion/LAB_T4_resultados.md)). La primera corrida quedó con cifras vacías por un fallo de cálculo; se corrigió sin tocar las reglas y está dicho en el protocolo.
+- **Resultado:** no pasa. US$1.000 terminan entre US$2.299 y US$2.635; en SPY, US$3.368. Lección L-T4.
+- **Seguidor:** `movimientos.yml` lee cada madrugada (2:41 Lima, martes a sábado) carteras 13F, activistas, directivos y congresistas, lo guarda en la rama `movimientos` y califica lo que vio a tiempo. La mente contesta «¿qué compró Buffett?». No vota ni ordena. Dos ensayos en la nube salieron bien.
+- **Rivera dijo que sí** el 27-dic a las 18:00 de Lima. El seguidor corre solo desde que esto está en main.
+
 ## 27 de diciembre de 2026 · Claude · El «smart money» del informe COT como indicador (LAB-COT1)
 
 - **Pedido de Rivera:** «Usa el smart money inteligence como indicador», «supuestamente es algo de COT». No se encontró un indicador con ese nombre exacto; se probó lo que calculan los de esa familia (posición de los comerciales en su rango, avisos en 80 y 20).

@@ -64,6 +64,7 @@ def sentir(s: mente.Saber) -> None:
     """Trae lo último que ven sus ojos y lo que aprenden sus cuentas simuladas, si no estaba ya en el estado."""
     s.ojos = s.ojos or _de_rama("observador", "salidas/ojos_resumen.json")
     s.footprint = s.footprint or _de_rama("footprint", "salidas/footprint_resumen.json")
+    s.movimientos = s.movimientos or _de_rama("movimientos", "salidas/movimientos_resumen.json")
     s.indicadores = s.indicadores or _de_rama("indicadores", "salidas/indicadores_tv.json")
     s.cot = s.cot or _de_rama("indicadores", "salidas/cot.json")
     s.mundo = s.mundo or _de_rama("novedades", "salidas/novedades_resumen.json")
