@@ -2474,6 +2474,37 @@
     }
   },
   {
+    "id": "LAB-MM6",
+    "descripcion": "Estacionalidad de sectores: cada mes, los 2 de 17 sectores que mejor rindieron en ese mismo mes de los 20 años anteriores contra los 2 peores",
+    "familia": "calendario",
+    "informacion": "Sectores de Kenneth French; años fuera del artículo de Keloharju, Linnainmaa y Nyberg (1947–1962 y 2012–2024); Holm sobre 2 y los dos tramos positivos",
+    "frecuencia": "mensual",
+    "etiqueta": "",
+    "documento": "investigacion/LAB_MM6.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-COT1",
+    "descripcion": "Índice COT de los comerciales («smart money»): comprar en 80 o más y vender en 20 o menos, en 13 mercados 1993–2015 y otra vez en 21 ETF 2016–2024, contra la misma regla solo con el precio",
+    "familia": "direccion",
+    "informacion": "Posiciones semanales de los comerciales (informe COT clásico) en 13 mercados 1993–2015 y 21 ETF 2016–2024",
+    "frecuencia": "semanal",
+    "etiqueta": "LAB-COT1",
+    "documento": "investigacion/LAB_COT1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.7582,
+        "exceso": -0.0032,
+        "variantes": 3,
+        "potencia": 0.6,
+        "nota": "Ventana de 52 semanas, la mejor de tres, 13 mercados 1993–2015: Sharpe −0,14. En 21 ETF 2016–2024, Sharpe +0,19 y p 0,28: no pasa.",
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
+      }
+    }
+  },
+  {
     "id": "LAB-T4",
     "descripcion": "Copiar a los grandes desde que se publica: 13F de 20 inversores famosos (compras nuevas y 5 mayores), 13D de activistas y compras de congresistas, 3 meses",
     "familia": "traders",
