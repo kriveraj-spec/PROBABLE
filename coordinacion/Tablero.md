@@ -8,6 +8,19 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Reglas subidas antes de ver datos** ([protocolo](../investigacion/LAB_GB1.md)): hasta 50.000 vidas en 2016–2021, donde PROBABLE elige esperar o entrar, lado, stop, objetivo y salida, y un examen único en 2022–2024. Comprar siempre no puntúa.
 - **Fuera:** titulares, footprint, lectura dentro del día y los niveles del PR 280. No toca órdenes ni lo que corre en vivo.
 
+## 27 de diciembre de 2026 · Claude · El plan de un gráfico, por dentro (LAB-PL1)
+
+- **Pedido de Rivera:** que PROBABLE tenga en cuenta lo que muestra una app de análisis. La interfaz queda para después.
+- **Hecho:** `probable/plan.py` da niveles con cuántas veces giró el precio, líneas, figuras y un plan con entrada, stop, dos objetivos, beneficio/riesgo y probabilidad. `herramientas.plan_vivo` lo saca para los 79 activos.
+- **Resultado** ([detalle](../investigacion/LAB_PL1_resultados.md)): las probabilidades son ciertas, el plan no gana (−7 pb). Se enseña como medida de riesgo y no vota.
+- **Sigue:** el hilo de la mente lo muestra en su decisión y lo califica en vivo. Todo queda en PR para que Rivera lo revise.
+
+## 27 de diciembre de 2026 · Claude · Prever qué precios tocará el gráfico (LAB-PV1)
+
+- **Pedido de Rivera:** que PROBABLE prevea, metido en gráficos, comparaciones y simulaciones.
+- **Resultado** ([detalle](../investigacion/LAB_PV1_resultados.md)): sabe decir con qué probabilidad se toca cada precio y se cumple, pero lo sabe por la distancia, la hora y cuánto se mueve el día. El dibujo añade 0,32 % hoy y nada mañana. Esperar un mejor precio sale 0,95 pb peor que entrar ya.
+- **No se adopta** y no cambia nada en vivo. Decide Rivera: si quiere ver ese mapa de probabilidades como información de riesgo, haría falta otro PR.
+
 ## 26 de diciembre de 2026 · Claude · Dos ideas más de Quantpedia (LAB-R7)
 
 - **Pedido de Rivera:** hacer lo mejor sin YouTube por ahora. Se leyeron 50 títulos más del blog; solo dos ideas tenían regla clara y años que su autor no miró.
