@@ -16,6 +16,8 @@ Generado por `herramientas/labmm5.py` con el protocolo de `investigacion/LAB_MM5
 | control sin costo: pequeñas contra grandes | 1964–2013 | 2310 | +14.0 | 1.6 | +1.0 | -428 | 63 | 0.0000 | no decide |
 | control sin costo: grandes que ganan poco contra las que ganan mucho | 1964–2013 | 2287 | +11.0 | 1.6 | -2.8 | -371 | 59 | 0.0000 | no decide |
 
+Semanas que faltan frente al calendario de la bolsa de Nueva York: P1 0 · P2 0 · P3 0.
+
 **Lectura: existió, pero no paga hoy.**
 
 ## Por día, antes de costo (descriptivo)

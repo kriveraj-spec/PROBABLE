@@ -45,3 +45,5 @@ Las dos primeras corridas se cortaron al leer el título de un archivo, antes de
 ## Corrección (26-dic-2026, revisión de Codex)
 
 El código solo pedía 40 semanas por año en promedio, así que una fila ausente en la fuente podía pasar sin aviso. Ahora compara cada semana con el calendario histórico de la bolsa de Nueva York, y una sola que falte invalida la prueba. Las reglas no cambian; se repite la corrida para comprobar las cifras.
+
+**Resultado:** no falta ninguna semana (498 y 1.680, las que da el calendario) y todas las cifras quedan iguales.
