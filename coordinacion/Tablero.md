@@ -13,6 +13,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Reglas subidas antes de ver datos** ([protocolo](../investigacion/LAB_GB1.md)): hasta 50.000 vidas en 2016–2021, donde PROBABLE elige esperar o entrar, lado, stop, objetivo y salida, y un examen único en 2022–2024. Comprar siempre no puntúa.
 - **Fuera:** titulares, footprint, lectura dentro del día y los niveles del PR 280. No toca órdenes ni lo que corre en vivo.
 
+## 26 de diciembre de 2026 · Claude · Arriesgadas el viernes y tranquilas el lunes: existió, pero ya no paga (LAB-MM5)
+
+- **Prueba:** acciones pequeñas contra grandes, a favor el último día de la semana y en contra el lunes. Se juzga en años que el autor de la idea no miró. Reglas subidas antes ([protocolo](../investigacion/LAB_MM5.md), [resultados](../investigacion/LAB_MM5_resultados.md)).
+- **Resultado:** +9,3 pb por semana en 1928–1962 y +14,0 en 1964–2013, antes de costos. En 2014–2024 da −0,7 antes de costos y −10,7 después. La versión con grandes poco rentables tampoco paga (−14,1).
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM5.
+
 ## 27 de diciembre de 2026 · Claude · El plan de un gráfico, por dentro (LAB-PL1)
 
 - **Pedido de Rivera:** que PROBABLE tenga en cuenta lo que muestra una app de análisis. La interfaz queda para después.
@@ -46,6 +53,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Resultado:** [no pasa](../investigacion/LAB_FP2_resultados.md) en dirección (p 0,12 a 15 min y 0,37 a 1 hora) ni con costes: 3.878 operaciones, 50,3 % de acierto, −3,7 pb al día. Pasa en «cuánto se moverá» con 0,4 % de mejora, igual que en cripto y por debajo del 1 % exigido para usarla.
 - **Queda así:** PROBABLE sigue leyendo y contando el footprint, dice que no anticipa y la pieza no vota. Límite: el lado de cada operación es estimado. Codex vio que la entrada probada va un minuto antes de que llegue el dato gratis; entrando cuando sí es posible sale igual (50,0 %, −3,9 pb al día).
 - **De paso:** un aviso de límite de Alpaca ya no tumba las descargas largas; esperan un minuto y siguen.
+
+## 27 de diciembre de 2026 · Claude · Lo que muestra una app de análisis ya cuenta en la decisión
+
+- **Pedido de Rivera (con capturas de una app):** «primero q cuente todo ello integralo… y sigue mejorando el cerebro, indicadores y ello». La interfaz queda para después.
+- **Plazos:** `probable/lectura.py` lee 4 horas, día, semana y mes en los 79 activos, solo con velas cerradas, con media de 20 y MACD en palabras. Entra en la voz del gráfico, que sigue siendo una sola. Las inclinaciones anotadas llevan `version: 2` para no mezclar el marcador.
+- **Plan:** la decisión muestra soportes y resistencias con sus toques, figura, entrada, stop, dos objetivos y beneficio/riesgo (`probable/plan.py`, del PR 280). Al lado dice cuántas veces llega al objetivo y cuántas hacen falta para empatar, y avisa si el stop cabe en un solo día malo.
+- **No abre nada:** en LAB-PL1 seguir esos planes perdió unos 7 pb por operación en 2022–2024. Se anota cada plan y a las 10 sesiones se califica (`salidas/planes.jsonl`, rama `experimentador`).
+- **PR 277 fusionado** con el sí de Rivera. La corrida desde main terminó bien: los pasos de la sombra y del libro ya no fallan; no había señales nuevas que anotar.
+- **No toca** paper.yml, órdenes ni límites de ningún libro.
 
 ## 26 de diciembre de 2026 · Claude · Riesgo medido en los 79 activos y un arreglo de la noche (LAB-RG1)
 
