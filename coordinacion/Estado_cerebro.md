@@ -842,3 +842,9 @@ Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `inv
 Usa Sectores de Kenneth French; años fuera del artículo de Keloharju, Linnainmaa y Nyberg (1947–1962 y 2012–2024); Holm sobre 2 y los dos tramos positivos, con frecuencia mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM6.md`.
+
+### LAB-MM7: Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día
+
+Usa 134 empresas, velas diarias SIP 2016–2024, posteriores al artículo de Lou, Polk y Skouras (1993–2013); Holm sobre 2 y las dos mitades positivas, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM7.md`.
