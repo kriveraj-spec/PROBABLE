@@ -1,0 +1,77 @@
+# Lector de internet de PROBABLE (pedido de Rivera, 27-dic-2026: «su conciencia en internet que funcione»). Solo LEE fuentes
+# gratis: no manda órdenes, no toca la cuenta paper ni `estado-paper`; escribe en la rama `novedades` y conserva su historia,
+# que prueba cuándo anotó cada expectativa. Unos 2 minutos por lectura.
+# GitHub se salta muchos horarios programados: por eso también lo despiertan la cuenta paper, el footprint, el experimentador y el investigador.
+# Para detenerlo: desactivar este workflow en Actions o crear coordinacion/APAGAR_PROBABLE.
+name: Novedades
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_run:
+    workflows: ["Cuenta paper", "Footprint en vivo", "Experimentador", "Investigador"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novedades-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      # Una prueba desde otra rama no toca lo que lee la mente.
+      RAMA: ${{ github.ref_name == github.event.repository.default_branch && 'novedades' || 'novedades-prueba' }}
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lo que ya leyó, y si toca leer
+        id: antes
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ -f coordinacion/APAGAR_PROBABLE ]; then echo "Apagada por Rivera"; echo "leer=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          E="$RUNNER_TEMP/nov"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && git -C "$E" init -q -b "$RAMA" && git -C "$E" remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p salidas
+          if [ -d "$E/salidas" ]; then cp -r "$E/salidas/." salidas/; fi
+          # Varios flujos lo despiertan a la vez: si leyó hace menos de 15 minutos, no repite.
+          edad=$(python3 -c "import json,datetime as d;print(int((d.datetime.now(d.UTC)-d.datetime.fromisoformat(json.load(open('salidas/novedades_resumen.json'))['cuando'])).total_seconds()//60))" 2>/dev/null || echo 9999)
+          echo "Última lectura hace $edad minutos"
+          if [ "$EVENTO" != "workflow_dispatch" ] && [ "$edad" -lt 15 ]; then echo "leer=false" >> "$GITHUB_OUTPUT"; else echo "leer=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: astral-sh/setup-uv@v7
+        if: steps.antes.outputs.leer == 'true'
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch)
+        if: steps.antes.outputs.leer == 'true'
+        run: uv sync --locked --no-install-package torch
+      - name: Leer, anotar lo que espera y calificar
+        if: steps.antes.outputs.leer == 'true'
+        run: uv run --locked --no-sync python -m herramientas.novedades leer
+      - name: Guardar
+        if: steps.antes.outputs.leer == 'true'
+        run: |
+          E="$RUNNER_TEMP/nov"; mkdir -p "$E/salidas"
+          cp salidas/novedades.jsonl salidas/expectativas.jsonl salidas/novedades_resumen.json "$E/salidas/"
+          cd "$E" && git add -A
+          git -c user.name=probable-novedades -c user.email=probable-novedades@users.noreply.github.com commit -q -m "Lectura $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"
+      - name: ¿Falló alguna fuente importante?
+        if: steps.antes.outputs.leer == 'true'
+        run: if [ -f salidas/novedades_fallo ]; then echo "::error::Fallaron: $(cat salidas/novedades_fallo). Lo demás quedó guardado."; exit 1; fi

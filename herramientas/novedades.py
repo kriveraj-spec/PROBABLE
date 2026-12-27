@@ -3,8 +3,8 @@
     uv run python -m herramientas.novedades leer    # lee lo nuevo, anota lo que espera de la próxima sesión y califica lo vencido
     uv run python -m herramientas.novedades datos   # opción `novedades` del laboratorio: prueba cada fuente sin guardar nada
 
-Fuentes gratis: SEC (lo que presentan las 48 empresas), Fed, empleo e inflación (BLS), PIB (BEA), Tesoro, Banco Central Europeo, energía
-(EIA) y noticias de Alpaca. De las noticias se guarda activo, hora y enlace, sin el texto: el repositorio es público.
+Fuentes gratis: SEC (lo que presentan las 48 empresas), Fed, empleo e inflación (BLS), PIB (BEA), Banco Central Europeo, energía
+(EIA), Casa Blanca y noticias de Alpaca. De las noticias se guarda activo, hora y enlace, sin el texto: el repositorio es público.
 Deja en la rama `novedades`: salidas/novedades.jsonl, salidas/expectativas.jsonl y salidas/novedades_resumen.json, que lee la mente.
 """
 
@@ -21,8 +21,6 @@ from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-import pandas as pd
-
 from herramientas.labnv1 import CIK, edgar
 from probable import dias, mente
 from probable import novedades as nv
@@ -34,11 +32,14 @@ AGENTE = "PROBABLE-investigacion/1.0 (research bot)"
 DIAS_ATRAS, DIAS_GUARDA = 4, 45
 OFICIALES = {
     "Fed": "https://www.federalreserve.gov/feeds/press_all.xml",
-    "BLS": "https://www.bls.gov/feed/bls_latest.rss",
+    "Empleo": "https://www.bls.gov/feed/empsit.rss",
+    "Inflación": "https://www.bls.gov/feed/cpi.rss",
+    "Precios al productor": "https://www.bls.gov/feed/ppi.rss",
     "BEA": "https://apps.bea.gov/rss/rss.xml",
-    "Tesoro": "https://home.treasury.gov/news/press-releases/feed",
     "BCE": "https://www.ecb.europa.eu/rss/press.html",
-    "EIA": "https://www.eia.gov/rss/press_rss.xml",
+    "EIA": "https://www.eia.gov/rss/todayinenergy.xml",
+    "EIA prensa": "https://www.eia.gov/rss/press_rss.xml",
+    "Casa Blanca": "https://www.whitehouse.gov/presidential-actions/feed/",
 }
 ALPACA = "https://data.alpaca.markets/v1beta1/news"
 
@@ -127,9 +128,10 @@ def fuentes(desde: datetime, utc: bool) -> dict:
 
 
 def _canal(nombre: str, url: str) -> list[dict]:
-    x = leer_canal(_get(url).decode("utf-8", "replace"), nombre)
+    crudo = _get(url).decode("utf-8", "replace")
+    x = leer_canal(crudo, nombre)
     if not x:
-        raise ValueError("respondió, pero sin ninguna entrada legible")
+        raise ValueError(f"respondió, pero sin ninguna entrada legible: {re.sub(r'\s+', ' ', crudo[:4000])[-900:]!r}")
     return x
 
 
@@ -141,7 +143,7 @@ def recoger(ahora: datetime, previas: list[dict], salud: dict, lectores: dict) -
         try:
             x = leer()
         except Exception as e:  # noqa: BLE001 - se anota y se avisa; una fuente caída no apaga a las otras
-            f.update(fallas=f.get("fallas", 0) + 1, error=f"{type(e).__name__}: {str(e)[:120]}")
+            f.update(fallas=f.get("fallas", 0) + 1, error=f"{type(e).__name__}: {str(e)[:160]}")
             print(f"::warning::{nombre} falló: {f['error']}", flush=True)
             continue
         f.update(ultimo_ok=ahora.isoformat(timespec="seconds"), fallas=0, error="", ultima=max([f.get("ultima", ""), *(n["publicado"] for n in x)]))
@@ -180,7 +182,7 @@ def leer(ahora: datetime, carpeta: Path = SALIDAS, lectores: dict | None = None,
         esperadas += nv.esperar(todas, proxima, c, nv.sumar_vivo(medido.get("medidas", {}), nv.validas(esperadas)), esperadas, ahora, medido)
         f.update(ultimo_ok=ahora.isoformat(timespec="seconds"), fallas=0, error="")
     except Exception as e:  # noqa: BLE001 - sin precios igual se guarda lo leído y se avisa
-        f.update(fallas=f.get("fallas", 0) + 1, error=f"{type(e).__name__}: {str(e)[:120]}")
+        f.update(fallas=f.get("fallas", 0) + 1, error=f"{type(e).__name__}: {str(e)[:160]}")
         print(f"::warning::precios: {f['error']}", flush=True)
     lecturas = [*resumen.get("lecturas", []), ahora.isoformat(timespec="seconds")][-500:]
     out = {"cuando": ahora.isoformat(timespec="seconds"), "fuentes": salud, "lecturas": lecturas,
