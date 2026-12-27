@@ -32,7 +32,8 @@ NOMBRES = {"resultados": "resultados del trimestre", "grave": "un aviso grave (q
            "deuda": "deuda nueva", "votacion": "votación de accionistas", "anuncio": "un anuncio de la empresa",
            "otro 8-K": "un aviso a la SEC", "informe": "informe trimestral o anual", "accionista": "un accionista grande",
            "interno": "un directivo compró o vendió", "emision": "emisión de acciones o deuda", "junta": "junta de accionistas",
-           "fed": "anuncio de la Fed", "empleo": "dato de empleo", "ipc": "dato de inflación"}
+           "fed": "anuncio de la Fed", "empleo": "dato de empleo", "ipc": "dato de inflación",
+           "prensa": "noticias de prensa", "oficial": "comunicado oficial"}
 FONDOS = ("SPY", "QQQ", "IWM", "DIA", "XLE", "XLF", "XLK", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "SMH", "KRE", "XBI",
           "VNQ", "EEM", "EFA", "FXI", "EWZ", "GDX")
 BONOS = ("TLT", "IEF", "HYG", "LQD")
@@ -90,7 +91,8 @@ def sumar_vivo(medidas: dict[str, dict], vivos: Iterable[dict]) -> dict[str, dic
     """Lo medido en la historia más lo calificado en vivo: así sigue aprendiendo de lo que pasa."""
     out = {k: dict(v) for k, v in medidas.items()}
     for v in vivos:
-        for k in v["claves"]:
+        # Con un reporte de resultados el mismo día, el movimiento es del reporte y no de lo demás.
+        for k in ["resultados"] if "resultados" in v["claves"] else v["claves"]:
             m = out.setdefault(k, {"n": 0, "de_mas": 0.0, "opina": False})
             m["n"], m["de_mas"] = m["n"] + 1, m["de_mas"] + v["fuerte"] - v["vara"]
             m["opina"] = m["opina"] or m["n"] >= MIN_CASOS
@@ -104,3 +106,99 @@ def expectativa(vara: float, claves: Iterable[str], medidas: dict[str, dict]) ->
     if k is None or not e[k]:
         return vara, None
     return float(np.clip(vara + e[k], 0.01, 0.99)), k
+
+
+# ---------------------------------------------------------------- en vivo
+def toca_oficial(fuente: str, titulo: str, categoria: str = "") -> list[str]:
+    """Activos que toca un comunicado oficial. Vacío: se lee, pero no apunta a nada de lo que miro."""
+    t = titulo.lower()
+    if fuente == "Fed":
+        return ["SPY", "QQQ", "TLT", "IEF"] if "monetary" in categoria.lower() or "fomc" in t or "federal open market" in t else []
+    if fuente == "Tesoro":
+        return ["TLT", "IEF"] if any(x in t for x in ("refunding", "borrowing", "auction", "treasury securities")) else []
+    if fuente in ("BLS", "BEA"):
+        grande = ("employment situation", "consumer price", "producer price", "personal income", "gross domestic", "gdp", "payroll", "cpi")
+        return ["SPY", "QQQ", "TLT"] if any(x in t for x in grande) else []
+    return {"BCE": ["EFA"] if "monetary policy" in t else [], "EIA": ["USO", "UNG", "XLE"]}.get(fuente, [])
+
+
+def apertura(d: date) -> datetime:
+    from probable import mente
+    return datetime.combine(d, APERTURA, mente.NY)
+
+
+def agenda(d: date) -> list[str]:
+    """Fed, empleo e inflación con fecha oficial en esa sesión."""
+    import json
+
+    from probable import calendario
+    ruta = calendario.PROXIMAS.parent / "macro_proximas.json"
+    m = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+    return [k for k, xs in (("fed", {x.isoformat() for x in calendario.proximas()}), ("empleo", m.get("empleo", [])), ("ipc", m.get("ipc", [])))
+            if d.isoformat() in xs]
+
+
+def esperar(novedades: list[dict], sesion: date | None, c: pd.DataFrame, medidas: dict, previas: list[dict], ahora: datetime, medido: dict) -> list[dict]:
+    """Lo que espera de la próxima sesión, solo de lo ya publicado y visto antes de que abra. Si llega algo más se anota otra
+    versión: la anterior no se toca y se juzga la última."""
+    if sesion is None or ahora >= apertura(sesion):
+        return []
+    toca: dict[str, dict] = {}
+    for n in novedades:
+        if n.get("juzga") == sesion.isoformat():
+            for a in n["activos"]:
+                x = toca.setdefault(a, {"claves": set(), "por": []})
+                x["claves"] |= {clave(k, a) for k in n["clases"]}
+                x["por"].append(n["id"])
+    for k in agenda(sesion):
+        for a in c.columns:
+            toca.setdefault(a, {"claves": set(), "por": []})["claves"].add(clave(k, a))
+    ultima = {(e["sesion"], e["activo"]): e for e in previas}
+    f, _ = fuertes(c)
+    vara = f.rolling(MEMORIA, min_periods=MINIMO).mean().iloc[-1]
+    pasa = medido.get("todas", {}).get("pasa", False)
+    solo_resultados = not medido.get("sin_resultados", {}).get("pasa", False)
+    out = []
+    for a, x in sorted(toca.items()):
+        if a not in vara.index or not np.isfinite(vara[a]):
+            continue
+        claves = sorted(x["claves"])
+        antes = ultima.get((sesion.isoformat(), a))
+        if antes and antes["claves"] == claves:
+            continue
+        usa = [k for k in claves if pasa and (not solo_resultados or k == "resultados")]
+        p, manda = expectativa(float(vara[a]), usa, medidas)
+        out.append({"sesion": sesion.isoformat(), "activo": a, "claves": claves, "por": x["por"][-5:], "vara": round(float(vara[a]), 4),
+                    "prob": round(p, 4), "manda": manda, "hasta": str(c.index[-1]), "registrada": ahora.isoformat(timespec="seconds")})
+    return out
+
+
+def validas(filas: list[dict]) -> list[dict]:
+    """Las que cuentan: calificadas, y la última versión anotada antes de abrir para cada activo y sesión."""
+    return list({(e["sesion"], e["activo"]): e for e in filas if "fuerte" in e}.values())
+
+
+def calificar(filas: list[dict], c: pd.DataFrame, ahora: datetime) -> int:
+    """Llena `fuerte` y `movio` de las sesiones que ya cerraron. No cambia lo que se había esperado."""
+    pend = [e for e in filas if "fuerte" not in e and date.fromisoformat(e["sesion"]) in c.index]
+    if not pend:
+        return 0
+    f, _ = fuertes(c)
+    r = c.pct_change(fill_method=None)
+    n = 0
+    for e in pend:
+        d = date.fromisoformat(e["sesion"])
+        if e["activo"] in c and np.isfinite(f.at[d, e["activo"]]):
+            e.update(fuerte=int(f.at[d, e["activo"]]), movio=round(float(r.at[d, e["activo"]]), 5), calificada=ahora.isoformat(timespec="seconds"))
+            n += 1
+    return n
+
+
+def marcador(filas: list[dict]) -> dict:
+    """Cómo le va en vivo donde puso un número distinto de lo normal, contra no haber leído nada."""
+    x = [e for e in validas(filas) if e.get("manda")]
+    if not x:
+        return {"casos": 0}
+    y, p, v = (np.array([e[k] for e in x], float) for k in ("fuerte", "prob", "vara"))
+    return {"casos": len(x), "sesiones": len({e["sesion"] for e in x}), "prometido": round(float(p.mean()), 4), "paso": round(float(y.mean()), 4),
+            "vara": round(float(v.mean()), 4), "mejora_%": round(100 * float(1 - ((y - p) ** 2).mean() / max(((y - v) ** 2).mean(), 1e-9)), 1)}
