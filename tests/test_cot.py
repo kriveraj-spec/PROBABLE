@@ -122,3 +122,11 @@ def test_no_mira_adelante():
     antes = {a: x.loc[:corte] for a, x in p.items()}
     parte = lab.cartera(antes, lab.decisiones(antes, {a: x.loc[:corte] for a, x in n.items()}, 26), c, lab.DISENO)
     pd.testing.assert_frame_equal(todo, parte)
+
+
+def test_suma_el_mismo_futuro_en_dos_bolsas():
+    lados = [c for g in cot.GRUPOS.values() for c in g]
+    filas = [("2017-07-11", "A", 10, 4), ("2017-07-11", "B", 100, 30), ("2017-07-18", "A", 5, 0)]
+    t = pd.DataFrame([{cot.FECHA: f, cot.CODIGO: c} | {x: str(v) for x, v in zip(lados, (a, b) * 3, strict=True)}
+                      for f, c, a, b in filas])
+    assert cot.netos(t, ("A", "B")).comerciales.tolist() == [76, 5]

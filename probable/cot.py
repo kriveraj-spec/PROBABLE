@@ -62,7 +62,7 @@ def guardados(codigos: list[str], desde: str, hasta: str, ruta: Path) -> pd.Data
 
 
 def netos(tabla: pd.DataFrame, codigos: tuple[str, ...]) -> pd.DataFrame:
-    """Neto de cada grupo por fecha de posición. Con varios códigos vale el primero que tenga dato ese día."""
+    """Neto de cada grupo por fecha de posición. Con varios códigos (el mismo futuro en dos bolsas) se suman."""
     codigo = tabla[CODIGO].str.strip()
     partes = []
     for c in codigos:
@@ -72,7 +72,7 @@ def netos(tabla: pd.DataFrame, codigos: tuple[str, ...]) -> pd.DataFrame:
         partes.append(x.groupby(level=0).last())
     d = partes[0]
     for x in partes[1:]:
-        d = d.combine_first(x)
+        d = d.add(x, fill_value=0)
     return d.sort_index().astype(float)
 
 
