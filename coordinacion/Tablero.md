@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Seguir a los grandes: PROBABLE ya los mira, pero copiarlos no gana (LAB-T4)
+
+- **Pedido de Rivera:** ver los movimientos de los mejores traders y de gente influyente, si conviene seguirlos, y que PROBABLE haga lo que hacen esas aplicaciones.
+- **Prueba:** copiar 3 meses, desde que se publica, a 20 inversores famosos, 22 activistas y los congresistas de la Cámara, 2016–2024 ([protocolo](../investigacion/LAB_T4.md), [resultados](../investigacion/LAB_T4_resultados.md)). La primera corrida quedó con cifras vacías por un fallo de cálculo; se corrigió sin tocar las reglas y está dicho en el protocolo.
+- **Resultado:** no pasa. US$1.000 terminan entre US$2.299 y US$2.635; en SPY, US$3.368. Lección L-T4.
+- **Seguidor:** `movimientos.yml` lee cada madrugada (2:41 Lima, martes a sábado) carteras 13F, activistas, directivos y congresistas, lo guarda en la rama `movimientos` y califica lo que vio a tiempo. La mente contesta «¿qué compró Buffett?». No vota ni ordena. Dos ensayos en la nube salieron bien.
+- **Decide Rivera:** fusionar el PR. El seguidor empieza a correr solo después de eso.
+
 ## 26 de diciembre de 2026 · Claude · El calendario de energía de otro blog (LAB-R8)
 
 - **Pedido de Rivera:** «sigue con todo», con YouTube en pausa. Se miraron cinco blogs gratis más; solo uno (Lay Quant) daba una regla completa, sin probar aquí y con años que su autor no miró.

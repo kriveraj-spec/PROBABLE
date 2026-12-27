@@ -35,7 +35,6 @@ NOMBRES = {"13f_nuevas": "Compras nuevas de 20 inversores famosos (13F)",
            "13d": "Entradas de activistas con más de 5 % (13D)",
            "camara": "Compras de congresistas (Cámara de Representantes)"}
 FONDOS_QUE_COPIAN = {"GURU": "copia a fondos (13F)", "GVIP": "favoritas de los fondos (13F)", "ALFA": "copia a fondos (13F)",
-                     "KNOW": "sigue a directivos", "NANC": "copia a congresistas demócratas",
                      "GOP": "copia a congresistas republicanos", "SJIM": "apuesta contra Jim Cramer"}
 
 
