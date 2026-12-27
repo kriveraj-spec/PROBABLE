@@ -29,9 +29,10 @@ TRAMOS = {P1: (VIEJO, NUEVO), P2: ((date(2012, 1, 1), date(2018, 1, 1)), (date(2
 
 
 def mensual(diario: pd.DataFrame) -> pd.DataFrame:
-    """Rendimiento compuesto por mes. Un día sin dato deja el mes entero sin dato."""
+    """Rendimiento compuesto por mes. Un día sin dato, o un mes que la fuente no trae, deja el mes entero sin dato."""
     clave = pd.PeriodIndex([pd.Period(d, "M") for d in diario.index])
-    return (1 + diario).groupby(clave).prod(min_count=1).where(diario.notna().groupby(clave).all()) - 1
+    m = (1 + diario).groupby(clave).prod(min_count=1).where(diario.notna().groupby(clave).all()) - 1
+    return m.reindex(pd.period_range(m.index[0], m.index[-1], freq="M"))
 
 
 def eventos(m: pd.DataFrame, costo: float, *, saltar: int = 0) -> pd.DataFrame:

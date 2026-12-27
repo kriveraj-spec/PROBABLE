@@ -65,3 +65,14 @@ def test_sesion_ausente_invalida():
     assert mm.ausentes(d) == [] and mm.ausentes(d.drop(date(1950, 6, 1))) == [date(1950, 6, 1)]
     res, pasa = mm.juzgar({mm.P1: mm.eventos(meses(0.03), 0.0), mm.P2: mm.eventos(meses(0.03), mm.COSTO)}, [date(1950, 6, 1)])
     assert mm.lectura(res, pasa) == "faltan datos"
+
+
+def test_mes_entero_ausente_dice_faltan_datos():
+    ses = mm.calendario_nyse(mm.INICIO, date(2024, 12, 31))
+    rng = np.random.default_rng(1)
+    d = pd.DataFrame(rng.normal(0, 0.01, (len(ses), 17)), ses)
+    d = d[[not (x.year == 2016 and x.month == 5) for x in ses]]
+    m = mm.mensual(d)
+    assert m.loc["2016-05"].isna().all()
+    res, pasa = mm.juzgar({mm.P1: mm.eventos(m, 0.0), mm.P2: mm.eventos(m, mm.COSTO)}, mm.ausentes(d))
+    assert not any(pasa.values()) and mm.lectura(res, pasa) == "faltan datos"

@@ -35,3 +35,7 @@ Objeción: «LAB-SR1 y LAB-R7 ya probaron rotar sectores». Respuesta: SR1 compr
 Objeción: «El plazo de un mes es más largo que el que interesa». Respuesta: cierto. Es el más corto en que se publicó y 1 mes ya es un plazo que PROBABLE mira.
 
 Objeción: «Juntar años viejos y recientes esconde que hoy no pague». Respuesta: por eso P2 mira solo los recientes, y hacen falta las dos.
+
+## Corrección (27-dic-2026, revisión de Codex)
+
+Si la fuente no trajera un mes entero, el programa se cortaba en vez de decir «faltan datos». Corregido. No se repite la corrida: no falta ninguna sesión de 1927–2024, así que el cambio no toca ninguna cifra.
