@@ -89,6 +89,7 @@ class Saber:
     lectura: dict = field(default_factory=dict)  # 4 horas, día, semana, mes y plan por activo (probable/lectura.py)
     planes: list[dict] = field(default_factory=list)  # planes del gráfico anotados antes y cómo terminaron
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
+    mundo: dict = field(default_factory=dict)  # lo que leyó de internet y lo que espera (rama novedades, probable/mundo.py)
     trader: list[dict] = field(default_factory=list)  # sus inclinaciones anotadas antes de cada sesión (probable/trader.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
@@ -141,6 +142,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.lectura = _leer_json(estado / "salidas" / "lectura.json", {}).get("activos", {})
     s.planes = _leer_jsonl(estado / "salidas" / "planes.jsonl")
     s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
+    s.mundo = _leer_json(estado / "salidas" / "novedades_resumen.json", {})
     s.trader = _leer_jsonl(estado / "salidas" / "trader.jsonl")
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
     s.hallazgos = _leer_jsonl(estado / "salidas" / "investigador_hallazgos.jsonl")
@@ -566,6 +568,8 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
     elif ultimo:
         p.append(Pensamiento("observo", f"La cuenta paper corrió por última vez el {ultimo}: datos al día.",
                              ["salidas/paper_latidos.json"]))
+    from probable import mundo
+    p += mundo.pensamientos(s, ahora)
     deriva = s.liga.get("siempre sube (deriva)", {})
     vivos = [(k, v) for k, v in s.liga.items() if isinstance(v, dict) and v.get("apuestas", 0) >= 20
              and not k.startswith(("siempre", "moneda"))]
@@ -1227,7 +1231,7 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
     confianza = "alta"
     suya = caracter.contestar(s, hilo, tipo)
     pedido = suya[3] if suya else None
-    persona = suya or conversacion.contestar(s, tipo, pregunta, ahora)
+    persona = suya or conversacion.contestar(s, tipo, pregunta, ahora, de)
     if persona:
         lineas, evidencia, confianza = [caracter.llano(x) for x in persona[0]], list(persona[1]), persona[2]
     elif tipo == "saludo":

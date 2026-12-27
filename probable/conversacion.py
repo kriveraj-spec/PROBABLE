@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from probable import cot, escuela, mente, trader
+from probable import cot, escuela, mente, mundo, trader
 from probable.memoria_larga import APODOS
 
 NOMBRES = {
@@ -227,6 +227,8 @@ def explicar(pregunta: str) -> list[str] | None:
 INTENCIONES = (
     ("gracias", r"^\W*(muchas )?gracias\b|^\W*(ok|okey|bien|genial|perfecto|bacan|chevere)\W*$"),
     ("dinero_real", r"dinero real|plata real|dinero de verdad|plata de verdad|con \d+ ?(dolares|soles|usd)|(debo|deberia) invertir|invierto"),
+    ("mundo", (r"noticia|novedad|\binternet\b|que (ha )?(paso|pasado|pasa|cambio|hay|salio)( hoy| ayer)?( (de )?nuevo)?( hoy| ayer)?(\W*$| afuera| alla| en el (mundo|mercado)| en la bolsa| con el mercado)|"
+               r"te enteraste|que (se public|publicar)")),
     ("equivocada", r"te equivocaste|te equivocas|(tu )?peor error|estas? equivocad|que (mal|mala) hiciste|cambiaste de opinion"),
     ("me_falta", r"te falta|que necesitas|como te ayudo|puedo ayudarte|para ser mejor"),
     ("que_tan_buena", r"que tan (buen|segur\w+ eres|precis|confiable)|cuanto aciertas|tu acierto|porcentaje de acierto|aciertas"),
@@ -272,7 +274,7 @@ _FUENTES = ["calibraciones/piezas", "salidas/ojos_resumen.json (rama observador)
             "salidas/pronosticos.jsonl", "salidas/titulares.jsonl", "LAB-61", "LAB-78", "LAB-85"]
 
 
-def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime) -> tuple[list[str], list[str], str] | None:
+def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime, de: str | None = None) -> tuple[list[str], list[str], str] | None:
     """(líneas, evidencia, confianza) o None si ese tipo lo contesta la mente misma."""
     if tipo == "gracias":
         return ["A ti. Sigo trabajando: esta noche elijo y pruebo otra tanda de ideas."], [], "alta"
@@ -291,6 +293,8 @@ def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime) -> tupl
         return explicar(pregunta), [], "alta: es una definición"
     if tipo == "fechas":
         return proximas_fechas(s, pregunta, ahora), ["calibraciones/fomc_proximas.json", "calibraciones/macro_proximas.json"], "alta: calendarios oficiales"
+    if tipo == "mundo":
+        return mundo.contar(s, ahora, de, activo_de(pregunta)), ["salidas/novedades_resumen.json (rama novedades)", "LAB-NV1"], "alta en lo publicado; ninguna en hacia dónde va el precio"
     if tipo == "senales":
         return senales(s), ["calibraciones/piezas", "calibraciones/labrt1.json", "LAB-ML1"], "media: pasaron pruebas históricas; falta verlas en vivo"
     if tipo == "equivocada":
