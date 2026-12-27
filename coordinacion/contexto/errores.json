@@ -1811,6 +1811,44 @@
    "referencia": "L-RG1"
   },
   {
+   "id": "LAB-PV1",
+   "que": "prever qué precios tocará el gráfico hoy y mañana comparándolo con gráficos parecidos, y esperar un mejor precio para entrar",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida",
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "La probabilidad de tocar cada precio se cumple, pero sale de la distancia, la hora y la volatilidad del día. El dibujo añade 0,32 % hoy y nada mañana. Esperar mejor precio: −0,95 pb por entrada, porque cuando la orden no se cumple se entra peor.",
+   "rasgos": [
+    "qué precio tocará",
+    "gráficos parecidos",
+    "esperar mejor precio",
+    "orden límite para entrar",
+    "objetivo antes que stop"
+   ],
+   "referencia": "L-PV1"
+  },
+  {
+   "id": "LAB-PL1",
+   "que": "planes de un gráfico diario como los de una app de análisis: sesgo, entrada, stop y objetivos en soportes y resistencias",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos",
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "El sesgo no acierta el lado: −7 pb por plan en 52.179 planes de 2022–2024. Los niveles no mejoran a un stop y un objetivo a distancia fija (+1,5 pb, p 0,19). Comprar siempre rinde más. La probabilidad de tocar stop u objetivo sí es cierta.",
+   "rasgos": [
+    "plan de entrada",
+    "beneficio/riesgo",
+    "stop en soporte",
+    "objetivo en resistencia",
+    "sesgo alcista",
+    "app de análisis"
+   ],
+   "referencia": "L-PL1"
+  },
+  {
    "id": "LAB-MM5",
    "que": "acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes",
    "resultado": "no_pasa",
