@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 26 de diciembre de 2026 · Claude · Arriesgadas el viernes y tranquilas el lunes: existió, pero ya no paga (LAB-MM5)
+
+- **Prueba:** acciones pequeñas contra grandes, a favor el último día de la semana y en contra el lunes. Se juzga en años que el autor de la idea no miró. Reglas subidas antes ([protocolo](../investigacion/LAB_MM5.md), [resultados](../investigacion/LAB_MM5_resultados.md)).
+- **Resultado:** +9,3 pb por semana en 1928–1962 y +14,0 en 1964–2013, antes de costos. En 2014–2024 da −0,7 antes de costos y −10,7 después. La versión con grandes poco rentables tampoco paga (−14,1).
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM5.
+
 ## 26 de diciembre de 2026 · Claude · El rebote de enero no se repite en otros países (LAB-MM4)
 
 - **Prueba:** la misma idea en empresas grandes de Europa y Japón en enero, y de Asia-Pacífico en julio, porque Australia cierra su año de impuestos en junio. 33 años, reglas subidas antes ([protocolo](../investigacion/LAB_MM4.md), [resultados](../investigacion/LAB_MM4_resultados.md)).
