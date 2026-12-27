@@ -849,6 +849,12 @@ Usa Posiciones semanales de los comerciales (informe COT clásico) en 13 mercado
 En diseño no la superó: p = 0.758 (umbral 0.05), exceso medio -0.320 %, 3 variante(s). Ventana de 52 semanas, la mejor de tres, 13 mercados 1993–2015: Sharpe −0,14. En 21 ETF 2016–2024, Sharpe +0,19 y p 0,28: no pasa..
 Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `investigacion/LAB_COT1_resultados.md`.
 
+### LAB-T4: Copiar a los grandes desde que se publica: 13F de 20 inversores famosos (compras nuevas y 5 mayores), 13D de activistas y compras de congresistas, 3 meses
+
+Usa carteras 13F, participaciones 13D y operaciones de la Cámara de Representantes, desde su fecha de publicación: dato que no sale del precio, con frecuencia trimestral.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T4.md`.
+
 ### LAB-MM7: Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día
 
 Usa 134 empresas, velas diarias SIP 2016–2024, posteriores al artículo de Lou, Polk y Skouras (1993–2013); Holm sobre 2 y las dos mitades positivas, con frecuencia diaria.

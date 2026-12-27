@@ -1,0 +1,74 @@
+# Seguidor de movimientos públicos (pedido de Rivera, 27-dic-2026): cada noche lee lo que grandes fondos, activistas,
+# directivos y congresistas de EE. UU. acaban de publicar, lo anota y califica lo que ya cumplió plazo.
+# Solo LEE documentos oficiales y precios: no manda órdenes, no vota en el consejo y no escribe en `estado-paper`; todo
+# queda en la rama `movimientos`. Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Movimientos
+
+on:
+  schedule:
+    - cron: "41 7 * * 2-6"  # 2:41 de Lima: la SEC ya publicó el índice del día anterior
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: movimientos
+  cancel-in-progress: false
+
+jobs:
+  seguir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: movimientos
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Lo que ya anotó (rama movimientos, con historia)
+        run: |
+          if [ -n "$(curl -sf -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/contents/coordinacion/APAGAR_PROBABLE?ref=main")" ]; then
+            echo "::notice::Apagada por Rivera"; echo "APAGADA=1" >> "$GITHUB_ENV"; exit 0
+          fi
+          E="$RUNNER_TEMP/mov"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/salidas" && cd "$E"
+          if [ -d salidas ]; then cp salidas/movimientos* "$GITHUB_WORKSPACE/salidas/"; fi
+      - name: Buscar lo nuevo y anotarlo
+        if: env.APAGADA != '1'
+        # pypdf solo hace falta aquí, para leer las declaraciones de la Cámara; no cambia el lock.
+        run: uv run --locked --no-sync --with pypdf python -m herramientas.movimientos seguir
+      - name: Calificar lo que ya cumplió plazo
+        if: env.APAGADA != '1'
+        run: uv run --locked --no-sync python -m herramientas.movimientos calificar || { echo "::warning::calificar falló"; echo "CALIFICAR=falló" >> "$GITHUB_ENV"; }
+      - name: Guardar (la hora del commit prueba cuándo lo vio)
+        if: env.APAGADA != '1'
+        run: |
+          E="$RUNNER_TEMP/mov"
+          mkdir -p "$E/salidas" "$E/coordinacion"
+          cp salidas/movimientos.jsonl salidas/movimientos_estado.json salidas/movimientos_resumen.json "$E/salidas/"
+          cp coordinacion/Movimientos.md "$E/coordinacion/"
+          cd "$E" && git add -A
+          git -c user.name=probable-movimientos -c user.email=probable-movimientos@users.noreply.github.com commit -q -m "Movimientos $(date -u +%F) (corrida ${{ github.run_id }})"
+          git push -q origin "$RAMA"
+      - name: ¿Falló algo?
+        if: always() && env.APAGADA != '1'
+        run: |
+          # Lo leído ya quedó guardado. Sale en rojo para que se vea.
+          if [ -n "$CALIFICAR" ]; then echo "::error::No se pudo calificar"; exit 1; fi
+          python3 -c "import json,sys; f=json.load(open('salidas/movimientos_estado.json')).get('fallas'); sys.exit(f'No se pudo leer: {f}' if f else 0)"
