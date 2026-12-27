@@ -75,6 +75,7 @@ class Saber:
     libro_registros: list[dict] = field(default_factory=list)
     ojos: dict = field(default_factory=dict)  # lo que ve el observador de gráficos (rama observador, PR 244)
     footprint: dict = field(default_factory=dict)  # quién empuja dentro de cada vela (rama footprint, PR 251)
+    movimientos: dict = field(default_factory=dict)  # qué compran otros: fondos, activistas, directivos y congresistas (rama movimientos)
     cuentas: dict = field(default_factory=dict)  # cuentas simuladas que aprenden por razón (rama cuentas, PR 248)
     piezas: list[dict] = field(default_factory=list)  # las piezas del consejo (calibraciones/piezas)
     consejo: list[dict] = field(default_factory=list)  # lo que el consejo decidió antes y cómo salió
@@ -161,6 +162,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
     s.footprint = _leer_json(estado / "salidas" / "footprint_resumen.json", {})
+    s.movimientos = _leer_json(estado / "salidas" / "movimientos_resumen.json", {})
     s.cuentas = _leer_json(estado / "salidas" / "cuentas" / "resumen.json", {})
     s.consejo = _leer_jsonl(estado / "salidas" / "consejo.jsonl")
     from probable import consejo
@@ -918,6 +920,10 @@ def buscar(s: Saber, pregunta: str, k: int = 6) -> list[tuple[float, Hecho]]:
 
 INTENCIONES = (
     ("objetar", r"propongo|y si |probemos|deberiamos|quiero probar|vamos a probar|hay que probar|podriamos"),
+    ("movimientos", (r"buffett|ackman|druckenmiller|\bsoros\b|tepper|\bloeb\b|icahn|klarman|einhorn|\bburry\b|cathie wood|\bdalio\b|"
+                     r"tudor jones|\bpeltz\b|pelosi|13 ?[fd]\b|activistas?\b|congresistas?|\bcongreso\b|politicos|"
+                     r"\binsiders?\b|(que|cuales?) .*(directivos|ejecutivos)|(directivos|ejecutivos).*(compr|vend)|formulario 4|"
+                     r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a")),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
                r"tu diario|tu energia|tus ideas promovidas|que operaste")),
     ("consejo", (r"tienes en cuenta|(cuanto|que|cual) .*pes[ao]|le haces caso|haces caso|en que te basas|consejo|"
@@ -1189,6 +1195,8 @@ def intencion(pregunta: str) -> str:
     q = _norm(pregunta)
     tipo = next((nombre for nombre, patron in INTENCIONES if re.search(patron, q)), "buscar")
     pide = caracter.intencion(pregunta) or trader.intencion(pregunta, conversacion.activos_en(pregunta))
+    if tipo == "movimientos":  # nombró a alguien o a una fuente: quiere saber qué hizo otro, no qué haría PROBABLE
+        return tipo
     if tipo == "objetar" and pide != "riesgo":  # «y si pongo 100 en SPY» no es una propuesta
         return tipo
     if pide:
@@ -1261,6 +1269,13 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += contar_footprint(s, pregunta, ahora)
         evidencia.append("salidas/footprint_resumen.json (rama footprint)")
         confianza = "media: describe quién empujó, no predice dirección"
+    elif tipo == "movimientos":
+        lineas += mv.contar(s.movimientos, pregunta, ahora)
+        prueba = next((p for p in s.piezas if p["id"] == "copiar_grandes"), None)
+        if prueba:
+            lineas.append(f"¿Conviene copiarlos? {prueba['evidencia']['nota']}.")
+        evidencia += ["salidas/movimientos_resumen.json (rama movimientos)", "LAB-T4", "LAB-81"]
+        confianza = "alta en qué declararon; que copiarlos dé ventaja no está demostrado"
     elif tipo == "ojos":
         lineas += contar_ojos(s, pregunta)
         evidencia.append("salidas/ojos_resumen.json (rama observador)")

@@ -57,14 +57,16 @@ def test_cusip_de_un_13d_en_sus_tres_formas():
     assert mv.cusip_13d("CUSIP No. (212) 555-1234 pendiente") is None
 
 
-def test_operaciones_de_la_camara():
-    t = ("SP Apple Inc. (AAPL) [ST] P 01/05/2022 01/06/2022 $1,001 - $15,000\nFILING STATUS: New\n"
-         "Microsoft Corporation - Common S (partial) 02/01/2022 02/03/2022 $15,001 -\nStock (MSFT) [ST] $50,000\n"
-         "JT US Treasury Note [GS] P 02/01/2022 02/03/2022 $1,001 - $15,000")
+def test_operaciones_de_la_camara_como_salen_de_los_pdf():
+    t = ("SP\nadvanced Micro devices, Inc. (aMd)\n [ST] P\n11/05/2018 12/11/2018 $1,001 - $15,000 g\nfedcF\nILING S TaTUS : New\n"
+         "CVSL Inc. (CVSL)\nS 11/10/2015 04/30/2016 $1,001 - $15,000 F\nCsl Ltd (CSLLY)\n [ST] S (partial)\n11/30/2018 12/11/2018 $15,001 -\n$50,000\n"
+         "US Treasury Note [GS] P 02/01/2022 02/03/2022 $1,001 - $15,000\nApple (AAPL) [OP] P 02/01/2022 02/03/2022 $1,001 - $15,000\n"
+         "Quality Care Properties , Inc. (QCP)[ST]\nE\n07/27/2018 08/03/2018 $1,001 - $15,000\nBonos raros [ST] P 02/01/2022 02/03/2022 $1,001")
     x = mv.operaciones_camara(t)
     assert [(o["simbolo"], o["que"], o["operado"], o["monto_min"]) for o in x] == [
-        ("AAPL", "compra", date(2022, 1, 5), 1001), ("MSFT", "vende", date(2022, 2, 1), 15001)]
-    assert mv.operaciones_camara("(AAPL) [ST] sin fechas") == []  # si las cuentas no cuadran, no adivina
+        ("AMD", "compra", date(2018, 11, 5), 1001), ("CVSL", "vende", date(2015, 11, 10), 1001),
+        ("CSLLY", "vende", date(2018, 11, 30), 15001)]
+    assert mv.sin_leer_camara(t) == 1
 
 
 def test_formulario_4_solo_compras_en_bolsa_de_directivos():

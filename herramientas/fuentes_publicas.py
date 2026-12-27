@@ -20,6 +20,7 @@ from probable import movimientos as mv
 
 AGENTE = "PROBABLE investigacion research@probable.invalid"
 SEC = "https://www.sec.gov/"
+EDGAR = SEC + "Archives/"  # los índices dan la ruta desde aquí
 CAMARA = "https://disclosures-clerk.house.gov/public_disc/"
 _turno, _ultimo = threading.Lock(), [0.0]
 
@@ -55,12 +56,12 @@ def texto(url: str, limite: int | None = None) -> str:
 
 
 def indice_trimestral(anio: int, trimestre: int) -> list[tuple]:
-    return mv.indice(texto(f"{SEC}Archives/edgar/full-index/{anio}/QTR{trimestre}/form.idx"))
+    return mv.indice(texto(f"{EDGAR}edgar/full-index/{anio}/QTR{trimestre}/form.idx"))
 
 
 def indice_diario(d: date) -> list[tuple]:
     """Vacío si ese día no hubo índice (fin de semana, feriado o todavía no sale)."""
-    return mv.indice(texto(f"{SEC}Archives/edgar/daily-index/{d.year}/QTR{(d.month + 2) // 3}/form.{d:%Y%m%d}.idx"))
+    return mv.indice(texto(f"{EDGAR}edgar/daily-index/{d.year}/QTR{(d.month + 2) // 3}/form.{d:%Y%m%d}.idx"))
 
 
 def camara(anio: int) -> list[dict]:

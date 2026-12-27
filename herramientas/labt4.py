@@ -59,7 +59,7 @@ def presentaciones() -> tuple[list[dict], list[dict]]:
 def eventos_13f(lista: list[dict]) -> tuple[list[dict], set[tuple[str, date]]]:
     """Compras nuevas (≥ 1 % de la cartera y ausentes en la foto del trimestre anterior) y las 5 mayores de cada foto."""
     fotos: dict[tuple[str, date], dict] = {}
-    for d, t in zip(lista, fp.en_paralelo(lambda d: fp.texto(fp.SEC + d["archivo"]), lista), strict=True):
+    for d, t in zip(lista, fp.en_paralelo(lambda d: fp.texto(fp.EDGAR + d["archivo"]), lista), strict=True):
         periodo, cartera = mv.cartera_13f(t)
         if periodo and cartera and (d["publicado"] - periodo).days <= 100:
             k = (d["quien"], periodo)
@@ -83,7 +83,11 @@ def eventos_13f(lista: list[dict]) -> tuple[list[dict], set[tuple[str, date]]]:
 
 
 def eventos_13d(lista: list[dict]) -> list[dict]:
-    cusips = fp.en_paralelo(lambda d: mv.cusip_13d(fp.texto(fp.SEC + d["archivo"], 400_000)), lista)
+    textos = fp.en_paralelo(lambda d: fp.texto(fp.EDGAR + d["archivo"], 400_000), lista)
+    cusips = [mv.cusip_13d(t) for t in textos]
+    if os.environ.get("SONDEO"):
+        for d, t in [(d, t) for d, t, c in zip(lista, textos, cusips, strict=True) if not c][:3]:
+            print(f"--- sin CUSIP: {d['archivo']} ({len(t)} letras)\n{t[2000:4500]!r}", flush=True)
     out = [{"fuente": "13d", "quien": d["quien"], "publicado": d["publicado"], "cusip": c}
            for d, c in zip(lista, cusips, strict=True) if c]
     print(f"13D: {len(lista)} presentaciones, {len(out)} con CUSIP: {dict(Counter(d['quien'] for d in lista))}", flush=True)
@@ -96,17 +100,19 @@ def eventos_camara() -> list[dict]:
     if os.environ.get("SONDEO"):
         electronicas = electronicas[::12]
     textos = fp.en_paralelo(lambda d: fp.texto_pdf(fp.url_camara(d)), electronicas)
-    out, sin_leer = [], []
+    out, sin_leer, leidas, perdidas = [], [], 0, 0
     for d, t in zip(electronicas, textos, strict=True):
         ops = mv.operaciones_camara(t)
-        if not ops and "[ST]" in t.replace("\x00", ""):
+        perdidas += (n := mv.sin_leer_camara(t))
+        leidas += len(ops)
+        if n:
             sin_leer.append((d["doc"], t))
         out += [{"fuente": "camara", "quien": d["quien"], "publicado": d["publicado"], "operado": x["operado"],
                  "simbolo": x["simbolo"]} for x in ops if x["que"] == "compra"]
-    print(f"Cámara: {len(lista)} declaraciones, {len(electronicas)} electrónicas leídas, {len(sin_leer)} con acciones que no "
-          f"se pudieron leer, {len(out)} compras de {len({x['quien'] for x in out})} personas", flush=True)
+    print(f"Cámara: {len(lista)} declaraciones, {len(electronicas)} electrónicas ({sum(not t for t in textos)} sin "
+          f"texto), {leidas} operaciones con acciones leídas y {perdidas} no, {len(out)} compras de {len({x['quien'] for x in out})} personas", flush=True)
     if os.environ.get("SONDEO"):
-        for doc, t in [(d["doc"], t) for d, t in zip(electronicas, textos, strict=True)][:1] + sin_leer[:4]:
+        for doc, t in [(d["doc"], t) for d, t in zip(electronicas, textos, strict=True)][:0] + sin_leer[:3]:
             print(f"--- {doc}\n{t[:1800]!r}", flush=True)
     return out
 

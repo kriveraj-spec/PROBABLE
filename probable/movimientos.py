@@ -169,29 +169,34 @@ def indice_camara(xml: bytes) -> list[dict]:
     return out
 
 
-_OPERACION = (r"(?<![A-Za-z])(P|S|E)\s*(?:\(partial\))?\s*(\d{2}/\d{2}/\d{4})\s*(\d{2}/\d{2}/\d{4})\s*"
-              r"(?:\$|Over \$)\s*([\d,]+)")
-_ACTIVO = r"(?:\(([A-Z][A-Z.\-/]{0,6})\)\s*)?\[([A-Z]{2})\]"
+# Una operación: «Apple Inc. (AAPL) [ST] P 01/05/2022 01/06/2022 $1,001 - $15,000». Los PDF cambian mayúsculas al azar
+# («(aMd)») y los de antes de 2018 no traen la etiqueta del tipo de activo.
+_FECHAS = r"([PSE])\s*(?:\(partial\))?\s*(\d{2}/\d{2}/\d{4})\s*\d{2}/\d{2}/\d{4}\s*(?:Over\s*)?\$\s*([\d,]+)"
+_OPERACION = re.compile(r"\(([A-Za-z][A-Za-z.\-/]{0,6})\)\s*(?:\[([A-Za-z]{2})\])?\s*" + _FECHAS)
 
 
 def operaciones_camara(texto: str) -> list[dict]:
-    """Operaciones con acciones ([ST]) de una declaración electrónica. Cada activo lleva su etiqueta y cada operación sus
-    dos fechas y su monto, en el mismo orden; si las cuentas no cuadran no se adivina y se devuelve vacío."""
-    t = re.sub(r"\s+", " ", texto.replace("\x00", ""))
-    activos, ops = re.findall(_ACTIVO, t), re.findall(_OPERACION, t)
-    if len(activos) != len(ops):
-        return []
+    """Compras y ventas de acciones de una declaración electrónica: solo las que llevan símbolo pegado a la operación y no
+    dicen ser otra cosa (bonos, opciones, fondos)."""
     out = []
-    for (simbolo, clase), (lado, operado, _aviso, monto) in zip(activos, ops, strict=True):
-        if clase != "ST" or not simbolo or lado == "E":
+    for m in _OPERACION.finditer(re.sub(r"\s+", " ", texto.replace("\x00", ""))):
+        simbolo, clase, lado, operado, monto = m.groups()
+        if (clase or "ST").upper() != "ST" or lado == "E":
             continue
         try:
             dia = datetime.strptime(operado, "%m/%d/%Y").date()
         except ValueError:
             continue
-        out.append({"simbolo": simbolo.replace("/", "."), "que": "compra" if lado == "P" else "vende",
+        out.append({"simbolo": simbolo.upper().replace("/", ".").replace("-", "."), "que": "compra" if lado == "P" else "vende",
                     "operado": dia, "monto_min": int(monto.replace(",", ""))})
     return out
+
+
+def sin_leer_camara(texto: str) -> int:
+    """Cuántas operaciones marcadas como acciones ([ST]) no se pudieron leer: para saber qué se pierde."""
+    t = re.sub(r"\s+", " ", texto.replace("\x00", ""))
+    leidas = sum((m[2] or "").upper() == "ST" for m in _OPERACION.finditer(t))
+    return max(0, len(re.findall(r"\[ST\]", t, re.IGNORECASE)) - leidas)
 
 
 def compra_directivo(texto: str) -> dict | None:
@@ -227,3 +232,103 @@ def compra_directivo(texto: str) -> dict | None:
     return {"quien": duenos[0].title(), "puesto": puesto, "simbolo": simbolo,
             "empresa": (d.findtext("issuer/issuerName") or "").strip(), "monto": valor,
             "operado": min((x for x in dias if x), default="")}
+
+
+# ---------------------------------------------------------------- cómo lo cuenta PROBABLE
+FUENTES = {"13F": "Grandes fondos", "13D": "Activistas", "directivo": "Directivos", "congreso": "Congresistas"}
+_DE_QUE = {"13F": r"13 ?f|fondos?\b|traders?|inversion(ista|or)", "13D": r"13 ?d|activista", "directivo": r"directivo|insider|ejecutivo|formulario 4",
+           "congreso": r"congres|politic|camara|representante|senador"}
+
+
+def _dinero(x: float | None) -> str:
+    return "" if not x else f"US${x / 1e6:,.1f} millones" if x >= 1e6 else f"US${x:,.0f}"
+
+
+def frase(x: dict) -> str:
+    """Un movimiento en una línea: quién, qué, cuánto, cuándo operó y cuándo se supo."""
+    activo = x.get("activo") or x.get("empresa") or "?"
+    empresa = f" ({x['empresa']})" if x.get("activo") and x.get("empresa") else ""
+    puesto = f", {x['puesto']}," if x.get("puesto") else ""
+    if x["que"] == "entra con más de 5 %":
+        hecho = f"declaró más del 5 % de {activo}{empresa}"
+    else:
+        hecho = f"{x['que']} {activo}{empresa}"
+    if x["fuente"] == "13F" and x.get("peso"):
+        hecho += f", {100 * x['peso']:.1f} % de su cartera"
+    elif x.get("monto"):
+        hecho += f", {'al menos ' if x['fuente'] == 'congreso' else ''}{_dinero(x['monto'])}"
+    operado = f"operó {x['operado'] if str(x['operado']).startswith('antes') else 'el ' + str(x['operado'])}, " if x.get("operado") else ""
+    return f"{x['quien']}{puesto} {hecho} ({operado}publicado el {x['publicado']})"
+
+
+def _marcador(m: dict) -> str:
+    partes = []
+    for f, plazos in m.items():
+        p = max(plazos, key=int)
+        x = plazos[p]
+        partes.append(f"{FUENTES[f].lower()}: {x['compras']} compras a {p} sesiones, {x['media_%']:+.2f} % contra SPY en promedio, "
+                      f"le ganan {x['ganan_%']} de cada 100")
+    return "Copiarlos desde que lo vi, por ahora: " + "; ".join(partes) + "." if partes else (
+        "Todavía no hay compras vistas a tiempo que hayan cumplido 5 sesiones, así que no tengo marcador propio.")
+
+
+def contar(r: dict, pregunta: str, ahora: datetime) -> list[str]:
+    """Responde por persona, activo o tipo de fuente; sin pista, lo más grande de cada fuente. Siempre con su veredicto."""
+    rec = r.get("recientes") or []
+    if not rec:
+        return ["Todavía no puedo ver los movimientos de otros: su lector aún no ha corrido o no pude leerlo."]
+    q = pregunta.lower().translate(str.maketrans("áéíóú", "aeiou"))
+    palabras = set(re.findall(r"[a-z]{4,}", q))
+    por_persona = [x for x in rec if palabras & set(re.findall(r"[a-z]{4,}", x["quien"].lower()))]
+    simbolos = set(re.findall(r"\b[A-Z]{1,5}\b", pregunta)) & {x.get("activo") for x in rec}
+    nombrados = {quien for lista in (FONDOS, ACTIVISTAS) for quien in lista if palabras & set(re.findall(r"[a-z]{4,}", quien.lower()))}
+    tipos = [f for f, patron in _DE_QUE.items() if re.search(patron, q)]
+    if simbolos:
+        elegidos, titulo = [x for x in rec if x.get("activo") in simbolos], ", ".join(sorted(simbolos))
+    elif por_persona:
+        elegidos, titulo = por_persona, ", ".join(sorted({x["quien"] for x in por_persona}))
+    elif nombrados:
+        return [f"No tengo un movimiento publicado reciente de {', '.join(sorted(nombrados))}.", AVISO]
+    else:
+        elegidos, titulo = [], ""
+        for f in tipos or FUENTES:
+            de_f = [x for x in rec if x["fuente"] == f and (f != "13F" or x["que"] == "compra nueva")]
+            elegidos += sorted(de_f, key=lambda x: (x["publicado"] if tipos else "", x.get("monto") or 0, x.get("peso") or 0),
+                               reverse=True)[:8 if tipos else 3]
+    out = [f"Lo último que se hizo público{f' de {titulo}' if titulo else ''}:"] if elegidos else ["No veo nada reciente de ese tipo."]
+    out += [f"- {frase(x)}." for x in elegidos[:10]]
+    if len(elegidos) > 10:
+        out.append(f"Y {len(elegidos) - 10} más en coordinacion/Movimientos.md (rama movimientos).")
+    dias = (ahora - datetime.fromisoformat(r["generado"])).days
+    if dias >= 3:
+        out.append(f"Ojo: mi lector corrió por última vez hace {dias} días.")
+    if r.get("fallas"):
+        out.append("No pude leer esta vez: " + ", ".join(r["fallas"]) + ".")
+    return [*out, _marcador(r.get("marcador") or {}), AVISO]
+
+
+def informe(r: dict) -> str:
+    L = ["# Movimientos públicos de grandes inversores, directivos y congresistas", "",
+         f"Actualizado {r['generado'][:16].replace('T', ' ')} UTC. Fuentes oficiales gratis: SEC y Cámara de Representantes de EE. UU.", "",
+         f"**{AVISO}** " + _marcador(r.get("marcador") or {}), ""]
+    if r.get("fallas"):
+        L += ["No se pudo leer esta vez: " + ", ".join(r["fallas"]) + ".", ""]
+    notas = {"13F": ("Lo que cambió en su última cartera publicada. Es una foto de fin de trimestre que sale hasta 45 días después; "
+                     "no muestra apuestas a la baja."),
+             "13D": "Quien pasa del 5 % de una empresa y quiere influir debe avisar en pocos días. Últimos 30 días.",
+             "directivo": "Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.",
+             "congreso": "Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un rango; aquí va el mínimo. Últimos 30 días."}
+    for f, nombre in FUENTES.items():
+        x = [y for y in r["recientes"] if y["fuente"] == f]
+        L += [f"## {nombre}", "", notas[f], ""]
+        if f == "13F":
+            for quien in sorted({y["quien"] for y in x}):
+                L += [f"- **{quien}** (publicado el {next(y['publicado'] for y in x if y['quien'] == quien)}): " + "; ".join(
+                    f"{y['que']} {y.get('activo') or y['empresa']}" + (f" ({100 * y['peso']:.1f} %)" if y["peso"] else "")
+                    for y in x if y["quien"] == quien) + "."]
+        else:
+            L += [f"- {frase(y)}. [documento]({y['enlace']})" for y in x[:40]]
+            if len(x) > 40:
+                L.append(f"- Y {len(x) - 40} más en `salidas/movimientos.jsonl`.")
+        L += [""] if x else ["Nada en el periodo.", ""]
+    return "\n".join(L)
