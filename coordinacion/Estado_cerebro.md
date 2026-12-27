@@ -770,3 +770,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2, con frecuencia diaria y mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R7.md`.
+
+### LAB-PV1: Prever qué precios tocará el gráfico hoy y mañana con gráficos parecidos, y esperar un mejor precio para entrar
+
+Usa velas SIP de 15 minutos de 79 activos: recorrido hasta el cierre de hoy y de mañana, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PV1.md`.
