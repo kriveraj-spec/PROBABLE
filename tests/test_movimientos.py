@@ -1,3 +1,4 @@
+import re
 from datetime import date
 
 import numpy as np
@@ -130,4 +131,4 @@ def test_estudio_encuentra_un_efecto_plantado_y_no_inventa_uno():
     sin = labt4.estudiar(*_mercado())
     assert all(x["pasa"] for x in con["carteras"].values())
     assert not any(x["pasa"] for x in sin["carteras"].values())
-    assert "¿pasa?" in labt4.redactar(con) and "nan" not in labt4.redactar(con)  # los precios empiezan el mismo día que el estudio
+    assert "¿pasa?" in labt4.redactar(con) and not re.search(r"\bnan\b", labt4.redactar(con))  # los precios empiezan el mismo día que el estudio
