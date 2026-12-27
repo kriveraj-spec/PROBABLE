@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · PROBABLE se hace preguntas y busca las respuestas
+
+- **Pedido de Rivera:** «tienes mi si para seguir averiguando y informandose como una perssona probable… como un ultron, q no pare».
+- **Qué hace en cada lectura de internet** (`probable/curiosidad.py`, `herramientas/curiosidad.py`): se pregunta por qué se movieron los activos que salieron de lo normal, separa bolsa, grupo y lo propio, y busca qué se publicó. Si no lo encuentra, vuelve a mirar durante 5 sesiones y después admite que no sabe. Lee la ganancia por acción de cada informe trimestral o anual. Busca en Wikipedia los términos que le preguntaron y no conocía, y conceptos de los titulares oficiales, y los guarda en un cuaderno con su enlace.
+- **Límites:** a internet sale solo el término suelto, nunca la pregunta entera. Máximo 4 búsquedas por lectura; si Wikipedia pide ir más despacio, espera 6 horas. Dice «coincide con», no «la causa fue». No vota ni abre operaciones.
+- **Prueba con historia (LAB-NV3, [protocolo](../investigacion/LAB_NV3.md), [resultados](../investigacion/LAB_NV3_resultados.md)):** no pasa. Ir en contra de un salto sin noticia ganó 38,2 pb netos en 2017–2021 y perdió 38,7 en 2022–2024. Ir a favor de un salto con noticia dejó 6,6 pb (p 0,35).
+- **Pregúntale:** «¿qué te preguntas?», «¿por qué bajó NVDA?», «¿qué es el contango?».
+- **Falta:** la revisión de Rivera. Lo que se le pregunte llega a su lista cuando la conversación está en `main`.
+
 ## 27 de diciembre de 2026 · Claude · PROBABLE ya ve videos de YouTube: canales y claves probadas
 
 - **Pedido de Rivera:** «hagamos lo de yt tmb». Termina la pausa del 26 de diciembre.

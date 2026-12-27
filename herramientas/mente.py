@@ -68,6 +68,7 @@ def sentir(s: mente.Saber) -> None:
     s.indicadores = s.indicadores or _de_rama("indicadores", "salidas/indicadores_tv.json")
     s.cot = s.cot or _de_rama("indicadores", "salidas/cot.json")
     s.mundo = s.mundo or _de_rama("novedades", "salidas/novedades_resumen.json")
+    s.curiosidad = s.curiosidad or _de_rama("novedades", "salidas/curiosidad.json")
     s.cuentas = s.cuentas or _de_rama("cuentas", "salidas/cuentas/resumen.json")
 
 
