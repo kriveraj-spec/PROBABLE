@@ -770,3 +770,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2, con frecuencia diaria y mensual.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R7.md`.
+
+### LAB-R8: Calendario de energía de Lay Quant (gasolina, gas y petróleo, un mes fijo cada uno), con y sin filtro del VIX, en años que su autor no miró (hasta 2011)
+
+Usa Futuros NYMEX diarios de la EIA y VIX; Holm sobre 2, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R8.md`.
