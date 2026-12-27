@@ -91,7 +91,7 @@ def carteras(filas: list[tuple], conocidas: set[str], cod: Callable[[], fp.Codig
         ultimas = sorted(x.values(), reverse=True)[:3]
         if len(ultimas) < 2 or ultimas[0][1] in conocidas:
             continue
-        fotos = {p: (dia, a, c) for dia, a in ultimas for p, c in [mv.cartera_13f(fp.texto(_de(a)))] if p and c}
+        fotos = {p: (dia, a, c) for dia, a in ultimas for p, c in [mv.cartera_13f(fp.documento(_de(a)))] if p and c}
         periodos = sorted(fotos, reverse=True)
         if len(periodos) < 2 or not 80 <= (periodos[0] - periodos[1]).days <= 100:
             print(f"13F de {quien}: sin dos trimestres seguidos, no se compara", flush=True)
@@ -116,7 +116,7 @@ def activistas(filas: list[tuple], cod: Callable[[], fp.Codigos]) -> list[dict]:
         if forma not in mv.FORMAS_13D or acceso in vistos or not (q := mv.persona(nombre, mv.ACTIVISTAS)):
             continue
         vistos.add(acceso)
-        c = mv.cusip_13d(fp.texto(_de(archivo), 400_000))
+        c = mv.cusip_13d(fp.documento(_de(archivo), 400_000))
         s = cod().simbolo(c) if c else None
         empresa = next((n for f, n, _, _, a in filas if a.endswith(acceso) and not mv.persona(n, mv.ACTIVISTAS)), "")
         out.append({"id": acceso, "fuente": "13D", "quien": q, "que": "entra con más de 5 %",
@@ -128,7 +128,7 @@ def directivos(filas: list[tuple]) -> list[dict]:
     unicos = {a.rsplit("/", 1)[1]: (dia, a) for forma, _n, _c, dia, a in filas if forma == "4"}
     out = []
     for (acceso, (dia, a)), x in zip(unicos.items(), fp.en_paralelo(
-            lambda y: mv.compra_directivo(fp.texto(_de(y[1]))), unicos.values()), strict=True):
+            lambda y: mv.compra_directivo(fp.documento(_de(y[1]))), unicos.values()), strict=True):
         if x and x["monto"] >= MIN_DIRECTIVO:
             out.append({"id": acceso, "fuente": "directivo", "quien": x["quien"], "puesto": x["puesto"], "que": "compra",
                         "activo": None if (x["simbolo"] or "NONE").upper() in ("NONE", "N/A", "NA") else x["simbolo"],
@@ -203,11 +203,23 @@ def seguir(ahora: datetime) -> list[dict]:
     def trece_f() -> list[dict]:
         t = hoy.year * 4 + (hoy.month - 1) // 3
         filas = [f for k in range(t - 2, t + 1) for f in fp.indice_trimestral(k // 4, k % 4 + 1)]
-        return carteras([*filas, *diarias], conocidas, cod, est.setdefault("carteras", {}))
+        if not filas:
+            raise ValueError("los índices trimestrales llegaron vacíos")
+        leidos, fotos = set(conocidas), dict(est.get("carteras", {}))
+        x = carteras([*filas, *diarias], leidos, cod, fotos)
+        conocidas.update(leidos)  # solo si terminó: si falla a la mitad, se vuelve a leer todo
+        est["carteras"] = fotos
+        return x
 
-    if not est.get("documentos") or any(f[0] == "13F-HR" and mv.persona(f[1], mv.FONDOS) for f in diarias):
-        intentar("grandes fondos (13F)", trece_f)
-    intentar("Cámara de Representantes", lambda: congreso(hoy, hoy - timedelta(days=30), conocidas))
+    def camara() -> list[dict]:
+        leidos = set(conocidas)
+        x = congreso(hoy, hoy - timedelta(days=30), leidos)
+        conocidas.update(leidos)
+        return x
+
+    if est.get("pendiente_13f", True) or any(f[0] == "13F-HR" and mv.persona(f[1], mv.FONDOS) for f in diarias):
+        est["pendiente_13f"] = not intentar("grandes fondos (13F)", trece_f)  # si falla, se reintenta aunque nadie más presente
+    intentar("Cámara de Representantes", camara)
 
     ya = {x["id"] for x in diario}
     agregados = []
@@ -293,7 +305,8 @@ def publicar(diario: list[dict], ahora: datetime) -> None:
     est = _json(ESTADO)
     corte = str(ahora.date() - timedelta(days=30))
     recientes = [x for x in diario if x["publicado"] >= corte and x["fuente"] != "13F" and not vieja(x)]
-    ultimo13f = {}
+    # la última cartera leída manda, aunque no trajera cambios: si no, seguiría contando los del trimestre anterior
+    ultimo13f = {q: c["publicado"] for q, c in est.get("carteras", {}).items()}
     for x in diario:
         if x["fuente"] == "13F":
             ultimo13f[x["quien"]] = max(ultimo13f.get(x["quien"], ""), x["publicado"])

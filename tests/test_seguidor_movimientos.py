@@ -27,7 +27,7 @@ def nube(monkeypatch, tmp_path):
     monkeypatch.setattr(fp, "indice_trimestral", lambda a, q: [
         fila("13F-HR", "BERKSHIRE HATHAWAY INC", date(2026, 8, 14), "a1.txt"),
         fila("13F-HR", "BERKSHIRE HATHAWAY INC", date(2026, 11, 14), "a2.txt")])
-    monkeypatch.setattr(fp, "texto", lambda url, limite=None: textos[url.rsplit("/", 1)[1]])
+    monkeypatch.setattr(fp, "documento", lambda url, limite=None: textos[url.rsplit("/", 1)[1]])
     monkeypatch.setattr(fp, "camara", lambda a: [{"quien": "Hon. Nancy Pelosi", "distrito": "CA11", "doc": "20030001",
                                                   "publicado": date(2026, 12, 20)}] if a == 2026 else [])
     monkeypatch.setattr(fp, "texto_pdf", lambda url: "NVIDIA (NVDA) [ST] P 11/20/2026 12/01/2026 $1,000,001 - $5,000,000")
@@ -101,3 +101,47 @@ def test_dice_que_la_cartera_no_cambio():
 
     from probable import movimientos as mv
     assert "no trae cambios grandes" in mv.contar(r, "¿qué compró Buffett?", datetime(2026, 12, 23, 9, tzinfo=UTC))[0]
+
+
+def test_un_13f_que_fallo_se_reintenta_aunque_nadie_mas_presente(nube, monkeypatch):
+    bien = sg.carteras
+
+    def a_medias(filas, conocidas, cod, estado):
+        conocidas.add("a2.txt")
+        raise ValueError("caída")
+    monkeypatch.setattr(sg, "carteras", a_medias)
+    assert "13F" not in {y["fuente"] for y in sg.seguir(AHORA)}
+    monkeypatch.setattr(sg, "carteras", bien)
+    assert {y["fuente"] for y in sg.seguir(AHORA)} == {"13F"}
+    assert not json.loads(sg.ESTADO.read_text())["pendiente_13f"]
+
+
+def test_una_cartera_nueva_sin_cambios_reemplaza_a_la_anterior(nube):
+    sg.seguir(AHORA)
+    est = json.loads(sg.ESTADO.read_text())
+    est["carteras"]["Warren Buffett"] = {"publicado": "2027-02-14", "cierre": "2026-12-31", "cambios": 0}
+    sg.ESTADO.write_text(json.dumps(est))
+    sg.publicar(sg.leer(), AHORA)
+    r = json.loads(sg.RESUMEN.read_text())
+    assert not [x for x in r["recientes"] if x["fuente"] == "13F"]
+    assert "no trae cambios grandes" in mv.contar(r, "¿qué compró Buffett?", AHORA)[0]
+
+
+def test_un_acceso_negado_no_parece_un_documento_vacio(monkeypatch):
+    class R:
+        status_code, content = 403, b""
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def raise_for_status(self):
+            raise fp.requests.HTTPError("403")
+    monkeypatch.setattr(fp.requests, "get", lambda *a, **k: R())
+    monkeypatch.setattr(fp.time, "sleep", lambda s: None)
+    assert fp.texto("https://x/indice") == ""
+    for f in (fp.documento, fp.texto_pdf):
+        with pytest.raises(fp.requests.HTTPError):
+            f("https://x/doc")

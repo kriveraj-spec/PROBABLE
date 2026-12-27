@@ -25,8 +25,9 @@ CAMARA = "https://disclosures-clerk.house.gov/public_disc/"
 _turno, _ultimo = threading.Lock(), [0.0]
 
 
-def bajar(url: str, limite: int | None = None, intentos: int = 4) -> bytes | None:
-    """Contenido o None si no existe (404/403). `limite`: solo los primeros bytes. Reintenta fallos pasajeros."""
+def bajar(url: str, limite: int | None = None, intentos: int = 4, estricto: bool = False) -> bytes | None:
+    """Contenido o None si no existe (404/403). `limite`: solo los primeros bytes. Reintenta fallos pasajeros. `estricto`:
+    un 403 es un bloqueo y se levanta como error (la SEC también contesta 403 cuando un índice diario no existe)."""
     for i in range(intentos):
         with _turno:
             espera = _ultimo[0] + 0.125 - time.monotonic()
@@ -35,7 +36,7 @@ def bajar(url: str, limite: int | None = None, intentos: int = 4) -> bytes | Non
             _ultimo[0] = time.monotonic()
         try:
             with requests.get(url, headers={"User-Agent": AGENTE}, timeout=60, stream=limite is not None) as r:
-                if r.status_code in (403, 404):
+                if r.status_code == 404 or (r.status_code == 403 and not estricto):
                     return None
                 r.raise_for_status()
                 return r.raw.read(limite, decode_content=True) if limite else r.content
@@ -53,6 +54,11 @@ def en_paralelo(f: Callable, cosas: Iterable, hilos: int = 8) -> list:
 
 def texto(url: str, limite: int | None = None) -> str:
     return (bajar(url, limite) or b"").decode("utf-8", "replace")
+
+
+def documento(url: str, limite: int | None = None) -> str:
+    """Texto de un documento que figura en un índice: si niegan el acceso, falla en vez de parecer vacío."""
+    return (bajar(url, limite, estricto=True) or b"").decode("utf-8", "replace")
 
 
 def indice_trimestral(anio: int, trimestre: int) -> list[tuple]:
@@ -77,10 +83,10 @@ def url_camara(d: dict) -> str:
 
 
 def texto_pdf(url: str) -> str:
-    from pypdf import PdfReader
-    b = bajar(url)
+    b = bajar(url, estricto=True)
     if not b:
         return ""
+    from pypdf import PdfReader
     try:
         return "\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(b)).pages)
     except Exception as e:  # noqa: BLE001 — un PDF roto no debe tumbar los demás
