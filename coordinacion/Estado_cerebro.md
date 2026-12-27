@@ -776,3 +776,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa velas SIP de 15 minutos de 79 activos: recorrido hasta el cierre de hoy y de mañana, con frecuencia intradía.
 En diseño no la superó: p = 0.963 (umbral 0.05), exceso medio -0.009 %, 1 variante(s). Esperar un mejor precio sale 0,95 pb peor que entrar ya, y no se sabe qué precio toca primero (51,3 %). La probabilidad de tocar cada precio sí se cumple (dijo 62 %, pasó 63 %), pero sale de la distancia, la hora y cuánto se mueve el día. El dibujo añade 0,32 % hasta el cierre de hoy (p 0,0003), por debajo del 1 % exigido, y nada hasta mañana. No se adopta.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PV1_resultados.md`.
+
+### LAB-PL1: Planes de un gráfico diario: sesgo, entrada, stop y objetivos en soportes y resistencias; si ganan tras costos y si sus probabilidades son ciertas
+
+Usa velas diarias SIP de 79 activos: niveles, líneas y figuras con stop y objetivos, con frecuencia diaria (10 sesiones).
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PL1.md`.
