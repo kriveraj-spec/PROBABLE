@@ -5,7 +5,7 @@ Generado por `herramientas/labcot1.py` con el protocolo de `investigacion/LAB_CO
 ## Veredicto: NO PASA
 
 - **H1** (índice de 52 semanas, el mejor de 1993–2015): diseño Sharpe -0.14, p 0.7582 (no pasa con Holm sobre 3); 2016–2024 Sharpe +0.19, p 0.2777 (no pasa).
-- **H2** (mejor que la misma regla solo con el precio, 2016–2024): el control da Sharpe -0.64; diferencia con p 0.0182. PASA.
+- **H2** (mejor que la misma regla solo con el precio, 2016–2024): el control da Sharpe -0.64; diferencia con p 0.0182. PASA. Alpaca no da precios SIP antes de 2016 y el control necesita 52 semanas de arranque: la comparación usa solo las 2,012 sesiones que tienen los dos.
 
 ## Comerciales: comprar en 80 o más, vender en 20 o menos
 

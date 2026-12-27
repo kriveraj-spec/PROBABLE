@@ -1198,7 +1198,7 @@ def intencion(pregunta: str) -> str:
     if tipo == "objetar" and pide != "riesgo":  # «y si pongo 100 en SPY» no es una propuesta
         return tipo
     persona = conversacion.intencion(pregunta)
-    if persona == "cot":  # nombra el informe: quiere lo que dice, no una decisión
+    if persona == "cot" and pide != "pedido":  # quiere lo que dice el informe; «investiga…» sigue siendo un encargo
         return persona
     if pide:
         return pide

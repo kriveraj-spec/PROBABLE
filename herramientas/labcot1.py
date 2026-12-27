@@ -243,7 +243,8 @@ def informe(s: dict) -> str:
           f"p {s['variantes'][f'diseño {w}']['p']:.4f} ({si(s['pasa_diseno'])} con Holm sobre 3); 2016–2024 Sharpe "
           f"{s['variantes'][f'juicio {w}']['sharpe']:+.2f}, p {s['variantes'][f'juicio {w}']['p']:.4f} ({si(s['pasa_juicio'])})."),
          (f"- **H2** (mejor que la misma regla solo con el precio, 2016–2024): el control da Sharpe {c['sharpe']:+.2f}; "
-          f"diferencia con p {c['diferencia']['p']:.4f}. {si(s['pasa_h2'])}."), "",
+          f"diferencia con p {c['diferencia']['p']:.4f}. {si(s['pasa_h2'])}. Alpaca no da precios SIP antes de 2016 y el control "
+          f"necesita {w} semanas de arranque: la comparación usa solo las {c['diferencia']['dias']:,} sesiones que tienen los dos."), "",
          "## Comerciales: comprar en 80 o más, vender en 20 o menos", "", *cab, *[fila(k, v) for k, v in s["variantes"].items()], "",
          "## La misma regla solo con el precio (control)", "", *cab, *[fila(k, v) for k, v in s["control"].items()], "",
          "## Otros grupos leídos al revés, 26 semanas (descriptivo)", "", *cab, *[fila(k, v) for k, v in s["grupos"].items()], "",

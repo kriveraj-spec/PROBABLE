@@ -170,5 +170,7 @@ def test_la_mente_contesta_por_el_cot_sin_que_cuente_como_voz():
     r = mente.responder(s, "¿qué dice el smart money del oro?", ahora)["respuesta"]
     assert "5 de 100" in r and "no pasó" in r
     assert "GLD (5)" in mente.responder(s, "¿qué dice el COT?", ahora)["respuesta"]
-    assert mente.intencion("prueba comprar QQQ cuando el COT esté en 80") == "pedido"
+    for q in ("prueba comprar QQQ cuando el COT esté en 80", "investiga comprar QQQ cuando el COT esté en 80",
+              "experimenta con el smart money en QQQ"):
+        assert mente.intencion(q) == "pedido"
     assert not trader.voces(s, "GLD", ahora) and "smart money" in " ".join(trader.contar(s, "GLD", ahora))

@@ -249,7 +249,7 @@ _TODO = re.compile(r"todo lo que (sabes|has aprendido|aprendiste|hemos)|que has 
 def intencion(pregunta: str) -> str | None:
     """Tipo de pregunta de persona a persona, o None si no es una de estas."""
     q = _norm(pregunta)
-    if _COT.search(q) and not re.search(r"\bprueb", q):
+    if _COT.search(q):
         return "cot"
     if explicar(pregunta):
         return "explicar"
