@@ -138,7 +138,8 @@ def test_los_pedidos_van_primero_en_la_tanda_con_el_mismo_juez(tmp_path):
 def test_calcula_la_perdida_con_su_rango_y_no_inventa(saber):
     r = charlar(saber, "si pongo 1.000 en SPY cuánto puedo perder")["respuesta"]
     assert "perder 10.00 y ganar 10.00" in r and "perder 50.00 y ganar 50.00" in r and "No hay un tope" in r
-    assert "no te invento" in charlar(saber, "si pongo 100 en Tesla cuánto puedo perder")["respuesta"]
+    r = charlar(saber, "si pongo 100 en Tesla cuánto puedo perder")
+    assert "no te invento" in r["respuesta"] and r["confianza"].startswith("ninguna")
     assert [ha.monto_de(x) for x in ("con 1,000 soles", "con 50.5", "mete 2 mil", "en 5 días", "el s&p 500")] == [1000, 50.5, 2000, None, None]
 
 
@@ -149,3 +150,8 @@ def test_compara_riesgo_pero_no_elige_cual_sube(saber):
 
 def test_habla_en_llano():
     assert ca.llano("gana +21,3 pb en 1 sesión(es) y −9 pb en 3 sesión(es)") == "gana +0,21 % en 1 sesión y −0,09 % en 3 sesiones"
+
+
+def test_el_estado_de_la_nube_trae_los_rangos():
+    from herramientas import mente as hm
+    assert "salidas/pronosticos.jsonl" in hm.DESDE_ESTADO  # sin él, con --estado-git no sabría cuánto se puede perder
