@@ -1,6 +1,6 @@
 # Qué haría PROBABLE como trader
 
-Hora de Lima: 26-12-2026 22:01. Todo es simulación.
+Hora de Lima: 27-12-2026 11:00. Todo es simulación.
 
 - Primero lo abierto (simulación): «rebalanceo de fin de mes en 4 pares», vendí QQQ, compré TLT, compré IWM, vendí EFA, vendí SPY, compré IEF; sale el 2026-12-31.
 - Miré 79 activos y hoy ninguno tiene una razón que haya ganado su voto: lo mejor es ESPERAR. Lo próximo es el 2027-01-07: acciones contra bonos el día del informe de empleo, con el mercado al alza.
