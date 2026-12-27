@@ -180,19 +180,22 @@ def ganancia(datos: dict, acc: str) -> dict | None:
         return None
     fin = max(x["end"] for x in mias)
     hoy = min((x for x in mias if x["end"] == fin), key=largo)  # el trimestre antes que el acumulado
-    antes = [x for x in filas if abs((date.fromisoformat(fin) - date.fromisoformat(x["end"])).days - 365) <= 15 and abs(largo(x) - largo(hoy)) <= 15]
+    # El año anterior sale del mismo documento: así las dos cifras cuentan las mismas acciones aunque después haya una división.
+    antes = [x for x in mias if abs((date.fromisoformat(fin) - date.fromisoformat(x["end"])).days - 365) <= 15 and abs(largo(x) - largo(hoy)) <= 15]
     if not antes:
         return None
-    a = max(antes, key=lambda x: x.get("filed", ""))  # la última versión, por si hubo división de acciones
-    return {"fin": fin, "dias": largo(hoy), "ahora": float(hoy["val"]), "antes": float(a["val"])}
+    return {"fin": fin, "dias": largo(hoy), "ahora": float(hoy["val"]), "antes": float(antes[0]["val"])}
 
 
 def frase_ganancia(a: str, g: dict) -> str:
-    dif = g["ahora"] - g["antes"]
-    como = "igual que" if abs(dif) < 0.005 else "más que" if dif > 0 else "menos que"
+    y, x = g["ahora"], g["antes"]
+    if y * x < 0:
+        como = f"cuando un año antes había {'perdido' if x < 0 else 'ganado'} US${abs(x):.2f}"
+    else:
+        como = f"{'igual que' if abs(y - x) < 0.005 else 'más que' if abs(y) > abs(x) else 'menos que'} un año antes (US${abs(x):.2f})"
     plazo = "el trimestre" if g["dias"] < 120 else "el año" if g["dias"] > 300 else f"los {round(g['dias'] / 30)} meses"
     verbo = "ganó" if g["ahora"] >= 0 else "perdió"
-    return f"En {plazo} que terminó el {date.fromisoformat(g['fin']):%d/%m/%Y}, {a} {verbo} US${abs(g['ahora']):.2f} por acción, {como} un año antes (US${g['antes']:.2f})."
+    return f"En {plazo} que terminó el {date.fromisoformat(g['fin']):%d/%m/%Y}, {a} {verbo} US${abs(g['ahora']):.2f} por acción, {como}."
 
 
 # ---------------------------------------------------------------- lo que cuenta

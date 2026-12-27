@@ -58,10 +58,19 @@ def test_ganancia_compara_el_mismo_trimestre():
     def x(ini, fin, val, acc, filed="2026-08-01"):
         return {"start": ini, "end": fin, "val": val, "accn": acc, "filed": filed}
     d = {"units": {"USD/shares": [x("2026-04-01", "2026-06-30", 2.0, "A"), x("2026-01-01", "2026-06-30", 3.5, "A"),
-                                  x("2025-04-01", "2025-06-30", 1.5, "A"), x("2025-01-01", "2025-06-30", 2.9, "A"), x("2025-04-01", "2025-06-30", 15.0, "B", "2025-08-01")]}}
+                                  x("2025-04-01", "2025-06-30", 1.5, "A"), x("2025-01-01", "2025-06-30", 2.9, "A"), x("2025-04-01", "2025-06-30", 15.0, "B", "2025-08-01"),
+                                  x("2025-04-01", "2025-06-30", 0.15, "C", "2027-08-01")]}}
     g = cu.ganancia(d, "A")
-    assert (g["ahora"], g["antes"], g["fin"]) == (2.0, 1.5, "2026-06-30")  # el trimestre, y el año anterior ya corregido por división
+    assert (g["ahora"], g["antes"], g["fin"]) == (2.0, 1.5, "2026-06-30")  # el trimestre, y el año anterior según el mismo documento
     assert "más que" in cu.frase_ganancia("KO", g) and cu.ganancia(d, "Z") is None
+
+
+@pytest.mark.parametrize(("ahora", "antes", "dice"), [(-1.0, -2.0, "perdió US$1.00 por acción, menos que un año antes (US$2.00)"),
+                                                      (-2.0, -1.0, "perdió US$2.00 por acción, más que un año antes (US$1.00)"),
+                                                      (1.0, -2.0, "ganó US$1.00 por acción, cuando un año antes había perdido US$2.00"),
+                                                      (-1.0, 2.0, "perdió US$1.00 por acción, cuando un año antes había ganado US$2.00")])
+def test_las_perdidas_se_comparan_como_perdidas(ahora, antes, dice):
+    assert dice in cu.frase_ganancia("F", {"fin": "2026-06-30", "dias": 90, "ahora": ahora, "antes": antes})
 
 
 def test_solo_sale_el_termino_y_no_la_frase():
