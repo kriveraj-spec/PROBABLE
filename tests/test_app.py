@@ -1,0 +1,84 @@
+"""La app: junta la mente sin inventar, agrupa velas sin mirar fuera de horario y solo atiende a este equipo."""
+
+import json
+import threading
+import urllib.error
+import urllib.request
+from datetime import UTC, datetime
+
+import pandas as pd
+import pytest
+
+from herramientas import app
+from probable import interfaz, mente
+
+AHORA = datetime(2027, 1, 7, 19, 0, tzinfo=UTC)
+
+
+def _saber():
+    s = mente.Saber()
+    s.ojos = {"cierre_vela": "2027-01-07T18:45:00+00:00", "miradas": {"SPY": {"precio": 740.0, "dia": 0.01, "tendencia": {"hoy": "sube"}}}}
+    s.graficos = {"TLT": {"fecha": "2027-01-06", "cierre": 84.0, "senales": {"a": -1}}}
+    s.rangos = {"SPY": {1: {"fecha": "2027-01-06", "cierre": 700.0, "p05": -0.01, "p95": 0.02, "h": 1}}}
+    s.lectura = {"SPY": {"fecha": "2027-01-06", "plazos": {}, "plan": {"fecha": "2027-01-06", "lado": 1, "entrada": 700.0, "stop": 690.0, "objetivos": [710.0, 720.0],
+                                                         "chances": {"objetivo": 0.4, "stop": 0.5, "ninguno": 0.1}, "base": 0.5}}}
+    return s
+
+
+class MercadoFalso:
+    def velas(self, a, plazo, ahora):
+        return [["2027-01-06", 1.0, 2.0, 0.5, 1.5, 10]]
+
+    def precio(self, a):
+        raise RuntimeError("clave secreta 123")
+
+
+def test_la_ficha_dice_lo_medido_y_deja_vacio_lo_que_falta():
+    d = {x["a"]: x for x in interfaz.estado(_saber(), AHORA)["activos"]}
+    spy, tlt = d["SPY"], d["TLT"]
+    assert spy["accion"] == "ESPERAR" and spy["rangos"][0]["lo"] == pytest.approx(693) and spy["rangos"][0]["hi"] == pytest.approx(714)
+    assert spy["plan"]["gana"] == pytest.approx(0.4 / 0.9)
+    assert tlt["plan"] is None and tlt["rangos"] == [] and tlt["dia"] is None
+
+
+def test_las_velas_cortas_se_agrupan_desde_la_apertura_y_sin_horario_extendido():
+    t = pd.to_datetime(["2027-01-06T14:15Z", "2027-01-06T14:30Z", "2027-01-06T14:45Z", "2027-01-06T15:30Z", "2027-01-06T21:00Z"], utc=True)
+    b = pd.DataFrame({"timestamp": t, "open": [9, 1, 2, 3, 9], "high": [9, 4, 5, 6, 9], "low": [9, 0.5, 1, 2, 9], "close": [9, 2, 3, 4, 9], "volume": [9, 1, 2, 3, 9]})
+    v = interfaz.velas(b, 60)
+    assert [x[1:] for x in v] == [[1, 5, 0.5, 3, 3], [3, 6, 2, 4, 3]]
+    assert v[0][0] == int(t[1].timestamp())
+
+
+@pytest.fixture
+def url():
+    s = app.atender(app.Central(MercadoFalso(), _saber), 18765)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    yield "http://127.0.0.1:18765"
+    s.shutdown()
+    s.server_close()
+
+
+def _pedir(u, **cabeceras):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=cabeceras), timeout=20) as r:
+            return r.status, r.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+
+
+def test_el_servidor_da_la_pagina_los_datos_y_nada_mas(url):
+    assert "PROBABLE" in _pedir(url + "/")[1]
+    d = json.loads(_pedir(url + "/datos.json")[1])
+    assert d["vivo"] and d["mercado"]
+    assert json.loads(_pedir(url + "/velas/SPY.json?plazo=1H")[1])[0][4] == 1.5
+    assert _pedir(url + "/velas/NOEXISTE.json")[0] == 404
+    assert _pedir(url + "/..%2f.env")[0] == 404 and _pedir(url + "/../.env")[0] == 404
+    assert _pedir(url + "/datos.json", Host="malo.example")[0] == 403
+    codigo, cuerpo = _pedir(url + "/precio?a=SPY")
+    assert codigo == 502 and "secreta" not in cuerpo
+
+
+def test_la_foto_fija_lleva_velas_y_se_marca_como_foto(tmp_path):
+    assert app.exportar(tmp_path, app.Central(MercadoFalso(), _saber)) == 2
+    assert json.loads((tmp_path / "datos.json").read_text(encoding="utf-8"))["vivo"] is False
+    assert (tmp_path / "velas" / "SPY.json").exists() and (tmp_path / "index.html").exists()

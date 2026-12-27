@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Primera versión de la app de PROBABLE
+
+- **Pedido de Rivera:** «trabaja haber en una interfaz asi medio futurista xd», con las capturas de una app de análisis como referencia de estilo. Reemplaza el «eso después» de la mañana.
+- **Hecho:** `herramientas/app.cmd` (doble clic) o `uv run python -m herramientas.app` abre la app en `http://127.0.0.1:8765`. Muestra velas de 15 minutos a un mes con niveles, plan, medias y rango probable; la decisión con su probabilidad; las razones; un mapa de los 79 activos; y se le puede preguntar a la mente.
+- **De dónde sale:** `probable/interfaz.py` solo junta lo que ya deciden `trader`, `lectura`, `plan` y `rangos`. No calcula señales nuevas.
+- **Límites:** solo lee. No tiene botones de órdenes, las claves no salen del servidor y solo atiende a la laptop. Dice «esperar» y cuánto falta para empatar, no solo «alcista». `exportar` deja una foto fija; lleva precios con licencia y no va a Git.
+- **Sigue:** Rivera dice qué cambiar del aspecto. No toca paper.yml, órdenes ni lo que corre en vivo.
+
 ## 27 de diciembre de 2026 · Claude · El plan de un gráfico, por dentro (LAB-PL1)
 
 - **Pedido de Rivera:** que PROBABLE tenga en cuenta lo que muestra una app de análisis. La interfaz queda para después.
