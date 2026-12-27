@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · Las acciones que suben de noche no siguen subiendo de noche (LAB-MM7)
+
+- **Prueba:** cada mes, ordenar 134 empresas por lo que ganaron de noche. El mes siguiente, comprar las 20 mejores cada noche contra las 20 peores, y al revés de día. Se juzga en 2016–2024, posteriores al artículo. Reglas subidas antes ([protocolo](../investigacion/LAB_MM7.md), [resultados](../investigacion/LAB_MM7_resultados.md)).
+- **Resultado:** no pasa. De noche +1,4 pb antes de costos y −6,6 después; de día +2,7 y −5,3. Comprar solo las nocturnas tampoco le gana a SPY (−4,4).
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM7.
+
 ## 27 de diciembre de 2026 · Claude · Los meses buenos de cada sector: existieron, pero ya no pagan (LAB-MM6)
 
 - **Prueba:** cada mes, comprar los 2 sectores que mejor lo hicieron en ese mismo mes durante 20 años y vender los 2 peores. Regla publicada, sin cambios, juzgada en años que los autores no midieron. Reglas subidas antes ([protocolo](../investigacion/LAB_MM6.md), [resultados](../investigacion/LAB_MM6_resultados.md)).
