@@ -166,7 +166,12 @@ def _saber(**k) -> mente.Saber:
 
 def test_cuenta_lo_importante_y_no_los_tramites():
     t = "\n".join(mundo.contar(_saber(), AHORA))
-    assert "salieron 3 cosas; estas 1" in t and "70 %" in t and "JPM" not in t and "no hacia dónde" in t
+    assert "salieron 3 cosas; esta me importa" in t and "70 %" in t and "JPM" not in t and "no hacia dónde" in t
+
+
+def test_en_domingo_cuenta_desde_el_ultimo_cierre():
+    d = mundo.desde_ultima(mente.Saber(), datetime(2026, 12, 27, 21, 0, tzinfo=UTC))
+    assert d.astimezone(mente.NY).date() == date(2026, 12, 24)
 
 
 def test_avisa_si_se_quedo_dormida():

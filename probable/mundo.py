@@ -5,7 +5,7 @@ con noticias, reportes y directivos no dieron dirección (LAB-51, 81, 82, 83). U
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 
 from probable import mente
 from probable import novedades as nv
@@ -46,9 +46,11 @@ def abiertos(s: mente.Saber, ahora: datetime) -> dict[str, str]:
 
 
 def desde_ultima(s: mente.Saber, ahora: datetime, de: str | None = None) -> datetime:
-    """Desde cuándo contar: la última vez que esa persona le habló, entre 12 horas y 4 días atrás."""
+    """Desde cuándo contar: la última vez que esa persona le habló; como poco desde el último cierre de la bolsa y 12 horas."""
     suyas = [d["cuando"] for d in s.dialogo if d.get("cuando") and (de is None or d.get("de") == de)]
-    lim = ahora - timedelta(days=4), ahora - timedelta(hours=12)
+    ny = ahora.astimezone(mente.NY)
+    cierres = [c for d in mente.sesiones(ny.date() - timedelta(days=6), ny.date()) if (c := datetime.combine(d, time(16), mente.NY)) <= ny]
+    lim = ahora - timedelta(days=4), min([ahora - timedelta(hours=12), *cierres[-1:]])
     if not suyas:
         return lim[1]
     d = datetime.strptime(max(suyas)[:16], "%Y-%m-%d %H:%M").replace(tzinfo=mente.LIMA)
@@ -109,8 +111,8 @@ def contar(s: mente.Saber, ahora: datetime, de: str | None = None, activo: str |
     mios, desde = abiertos(s, ahora), desde_ultima(s, ahora, de)
     buenas = importantes(s, desde, mios)
     todas = [n for n in s.mundo.get("novedades", []) if _t(n["publicado"]) >= desde]
-    out = [f"Leí internet {_cuando(s.mundo['cuando'], ahora)} (hora de Lima). Desde {_cuando(desde.isoformat(), ahora)} salieron {len(todas)} cosas; "
-           + (f"estas {min(len(buenas), 6)} me importan:" if buenas else "nada que me importe: son trámites o prensa suelta.")]
+    out = [f"Leí internet {_cuando(s.mundo['cuando'], ahora)} (hora de Lima). Desde {_cuando(desde.isoformat(), ahora)} {'salió una cosa' if len(todas) == 1 else f'salieron {len(todas)} cosas'}; "
+           + (f"{'esta me importa' if len(buenas) == 1 else f'estas {min(len(buenas), 6)} me importan'}:" if buenas else "nada que me importe: son trámites o prensa suelta.")]
     out += [f"- {_una(n, ahora, mios)}" for n in buenas[:6]]
     prensa: dict[str, int] = {}
     for n in todas:
