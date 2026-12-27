@@ -1,7 +1,6 @@
 """Informe COT: índice, fecha en que se conoce, futuros continuos y el estudio LAB-COT1 sin mirar adelante."""
 
 import io
-import zipfile
 
 import numpy as np
 import pandas as pd
@@ -37,18 +36,26 @@ def test_el_viernes_todavia_no_se_usa_y_la_lectura_vieja_caduca():
     assert s["2015-03-27"] == 1 and s.loc["2015-03-30":].isna().all()
 
 
-def test_lee_el_archivo_de_la_cftc(tmp_path):
-    filas = {cot.FECHA: ["2015-03-03", "2015-03-03", "2015-03-10"], cot.CODIGO: ["088691 ", "1602", "088691"]}
+def respuesta(filas: dict):
+    return lambda url, timeout: io.BytesIO(pd.DataFrame(filas).to_csv(index=False).encode())
+
+
+def test_lee_los_datos_abiertos_de_la_cftc(tmp_path, monkeypatch):
+    filas = {cot.FECHA: ["2015-03-03T00:00:00.000", "2015-03-10T00:00:00.000"], cot.CODIGO: ["088691"] * 2}
     for k, (a, b) in enumerate(cot.GRUPOS.values()):
-        filas |= {a: [100 + k, 7, 200], b: ["1,040", 2, 50]}
-    b = io.BytesIO()
-    with zipfile.ZipFile(b, "w") as z:
-        z.writestr("annual.txt", pd.DataFrame(filas).to_csv(index=False))
-    (tmp_path / "deacot2015.zip").write_bytes(b.getvalue())
-    t = cot.descargar("deacot2015", tmp_path)
+        filas |= {a: [100 + k, 200], b: [1040, 50]}
+    monkeypatch.setattr(cot.time, "sleep", lambda s: None)
+    monkeypatch.setattr(cot.urllib.request, "urlopen", respuesta(filas))
+    t = cot.guardados(["088691"], "2015-01-01", "2016-01-01", tmp_path / "x" / "cot.csv")
     n = cot.netos(t, ("088691",))
     assert n.comerciales.tolist() == [-940, 150] and n["especuladores"].iloc[0] == -939
-    assert cot.netos(t, ("001602",)).comerciales.tolist() == [5]
+    assert n.index[0] == pd.Timestamp("2015-03-03")
+    monkeypatch.setattr(cot.urllib.request, "urlopen", respuesta({k: [] for k in cot.COLUMNAS}))
+    with pytest.raises(ValueError, match="vacío"):
+        cot.descargar("088691", "2015-01-01", "2016-01-01")
+    monkeypatch.setattr(cot.urllib.request, "urlopen", respuesta({"error": ["x"]}))
+    with pytest.raises(ValueError, match="otras columnas"):
+        cot.descargar("088691", "2015-01-01", "2016-01-01")
 
 
 def test_futuro_continuo_compara_el_mismo_contrato():

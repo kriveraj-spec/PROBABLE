@@ -141,8 +141,8 @@ def precios_nuevos(carpeta: Path) -> dict[str, pd.Series]:
 
 
 def informes(carpeta: Path) -> pd.DataFrame:
-    return pd.concat([cot.descargar(n, carpeta) for n in ("deacot1986_2016", *(f"deacot{y}" for y in range(2017, 2025)))],
-                     ignore_index=True)
+    codigos = sorted({c for m in (VIEJOS, NUEVOS) for x in m.values() for c in x})
+    return cot.guardados(codigos, "1989-01-01", JUICIO[1], carpeta / "cot_clasico.csv")
 
 
 # ---------------- cálculo ----------------
