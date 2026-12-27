@@ -38,6 +38,6 @@ Objeción: «El cierre es a la vez señal y precio de entrada». Respuesta: el d
 
 Objeción: «En las pequeñas de antes de 1963 el último precio podía ser viejo». Respuesta: cierto, puede inflar o retrasar movimientos. P3 no decide si sirve hoy.
 
-## Primer intento (27-dic-2026)
+## Primeros intentos (27-dic-2026)
 
-La primera corrida se cortó al leer el título de un archivo, antes de calcular nada. Se corrige solo la lectura. Las reglas no cambian.
+Las dos primeras corridas se cortaron al leer el título de un archivo, antes de calcular nada: la fuente rotula «Monthly» una tabla diaria. Se corrige solo la lectura y se exige que las fechas sean diarias. Las reglas no cambian.

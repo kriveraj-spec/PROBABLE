@@ -67,7 +67,10 @@ def test_nada_desde_2025():
     assert max(b for _, t, _ in mm.PRUEBAS.values() for _, b in t) == date(2025, 1, 1)
 
 
-def test_titulo_con_otros_espacios():
-    assert mm.titulo_real("a\n  Average Value Weighted Returns  -- Daily\n,A\n") == "Average Value Weighted Returns  -- Daily"
+def test_titulo_rotulado_mensual_solo_con_fechas_diarias():
+    tabla = "a\n  Average Value Weighted Returns -- Monthly\n,A\n{}, 1.0\n"
+    assert mm.titulo_real(tabla.format("19630701")) == "Average Value Weighted Returns -- Monthly"
+    with pytest.raises(ValueError, match="no es diaria"):
+        mm.titulo_real(tabla.format("196307"))
     with pytest.raises(ValueError, match="título no reconocido"):
         mm.titulo_real("Average Equal Weighted Returns -- Daily")

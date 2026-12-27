@@ -19,7 +19,6 @@ from herramientas.lab76 import bloque
 from herramientas.labe1 import FRENCH, _bajar
 from herramientas.labmm1 import resumir
 from herramientas.labmm3 import RAIZ, leer_french
-from herramientas.labmm3b import TITULO
 
 RESULTADOS = RAIZ / "investigacion" / "LAB_MM5_resultados.md"
 RESUMEN = RAIZ / "calibraciones" / "labmm5_resumen.json"
@@ -70,12 +69,16 @@ def lectura(res: dict, pasa: dict[str, bool]) -> str:
 
 
 def titulo_real(texto: str) -> str:
-    """El título de rendimientos diarios ponderados por valor, aunque cambien los espacios o las mayúsculas."""
+    """Título de la tabla ponderada por valor. El archivo diario de ganancias la rotula «Monthly» aunque sus fechas son de
+    ocho cifras: se acepta cualquier rótulo, pero la primera fecha tiene que ser diaria."""
     lineas = [x.strip() for x in texto.splitlines()]
-    hallados = [x for x in lineas if " ".join(x.split()).lower() in (TITULO.lower(), TITULO.lower().replace(" weighted", " weight"))]
+    hallados = [i for i, x in enumerate(lineas) if " ".join(x.split()).startswith("Average Value Weighted Returns --")]
     if len(hallados) != 1:
         raise ValueError(f"título no reconocido; el archivo trae {[x for x in lineas if 'verage' in x][:8]}")
-    return hallados[0]
+    fecha = lineas[hallados[0] + 2].split(",")[0].strip()
+    if len(fecha) != 8 or not fecha.isdigit():
+        raise ValueError(f"la tabla no es diaria: primera fecha {fecha!r}")
+    return lineas[hallados[0]]
 
 
 def carteras(nombre: str, dir_: Path) -> pd.DataFrame:
