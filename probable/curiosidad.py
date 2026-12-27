@@ -86,9 +86,14 @@ def responder_por_que(q: dict, c: pd.DataFrame, novedades: list[dict], ahora: da
         prueba.append(f"la bolsa entera se movió {r['SPY']:+.1%} y eso explica {min(del_mercado / q['movio'], 1):.0%} de su movimiento")
     nombre, vecinos = grupo(a)
     suyos = propio.loc[d, [x for x in vecinos if x in c]].dropna()
-    if len(suyos) and (med := float(suyos.median())) * q["movio"] > 0 and abs(med) >= MITAD * abs(q["movio"] - (del_mercado if np.isfinite(del_mercado) else 0)):
+    mio = q["movio"] - (del_mercado if np.isfinite(del_mercado) else 0)
+    juntos = suyos.loc[suyos * mio >= MITAD * mio**2]  # se movieron hacia el mismo lado al menos la mitad que él
+    pista = ""
+    if len(suyos) >= 2 and len(juntos) >= 0.6 * len(suyos):
         causas.append("grupo")
-        prueba.append(f"se movió con su grupo ({nombre}: {', '.join(f'{x} {r[x]:+.1%}' for x in suyos.index[:3])})")
+        prueba.append(f"se movió con su grupo ({nombre}: {', '.join(f'{x} {r[x]:+.1%}' for x in juntos.index[:3])})")
+    elif len(juntos):
+        pista = f"{juntos.abs().idxmax()} hizo algo parecido ({r[juntos.abs().idxmax()]:+.1%}), pero no todo su grupo"
     pub = publicado_ese_dia(novedades, a, d, ses[i - 1])
     serias = [n for n in pub if set(n["clases"]) & (SERIAS | {"oficial"})]
     if serias:
@@ -106,7 +111,7 @@ def responder_por_que(q: dict, c: pd.DataFrame, novedades: list[dict], ahora: da
         prueba.append("ese día hubo " + " y ".join(nv.NOMBRES[k] for k in macro))
     prensa = sum("prensa" in n["clases"] for n in pub)
     pasaron = len(ses) - 1 - i
-    out = {**q, "causas": causas, "prueba": prueba, "prensa": prensa, "miradas": q.get("miradas", 0) + 1, "revisada": ahora.isoformat(timespec="seconds"),
+    out = {**q, "causas": causas, "prueba": prueba, "pista": pista, "prensa": prensa, "miradas": q.get("miradas", 0) + 1, "revisada": ahora.isoformat(timespec="seconds"),
            "fuentes": [n["url"] for n in serias[:2]] + [n["url"] for n in pub if "prensa" in n["clases"] and n["url"]][:2 if not causas else 0]}
     out["estado"] = "respondida" if causas else "sin respuesta" if pasaron >= INSISTE else "abierta"
     return out
@@ -119,6 +124,8 @@ def en_palabras(q: dict) -> str:
         return f"{q['pregunta']} " + ". Además, ".join(q["prueba"]) + ". Que coincidan no prueba que sea la causa."
     nota = f" Hay {q['prensa']} notas de prensa de ese día, pero de ellas solo guardo el enlace." if q.get("prensa") else ""
     cierre = "No lo encontré y dejé de buscar" if q["estado"] == "sin respuesta" else "Todavía no sé, sigo buscando"
+    if q.get("pista"):
+        nota = f" Una pista: {q['pista']}.{nota}"
     return f"{q['pregunta']} {cierre}: {'no fue la bolsa ni su grupo' if grupo(q['activo'])[0] else 'no fue la bolsa'}, y no vi nada publicado que lo explique.{nota}"
 
 
@@ -152,7 +159,7 @@ DE_ECONOMIA = re.compile(r"econom|financ|bank|monetary|tax|trade|inflation|price
 
 def nota(tema: str, resumen: str, enlace: str, por: str, ahora: datetime) -> dict:
     """Una entrada de su cuaderno: dos frases y la fuente."""
-    frases = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿])", re.sub(r"\s+", " ", re.sub(r"\[\w+\]", "", resumen)).strip())
+    frases = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿])", re.sub(r"\s+", " ", re.sub(r"\[\w+\]|[\u200b\u200e\ufeff]", "", resumen)).strip())
     corto = " ".join(frases[:2])
     return {"tema": tema, "dice": corto if len(corto) <= 420 else corto[:417].rsplit(" ", 1)[0] + "…", "enlace": enlace, "por": por, "cuando": ahora.isoformat(timespec="seconds")}
 
@@ -228,9 +235,11 @@ def por_que(s, a: str, ahora: datetime) -> list[str]:
 
 
 def que_es(s, pregunta: str) -> list[str]:
+    from probable import mente
     t = termino(pregunta) or ""
     if n := en_cuaderno(s.curiosidad.get("cuaderno", []), t):
-        return [f"{n['dice']}", f"Lo leí en Wikipedia, «{n['tema']}» ({n['enlace']}, texto CC BY-SA)."]
+        otro = [] if mente._norm(n["tema"]) == t else [f"No encontré un artículo propio de «{t}». Wikipedia me lleva a «{n['tema']}», que puede ser algo cercano y no lo mismo:"]
+        return [*otro, f"{n['dice']}", f"Lo leí en Wikipedia, «{n['tema']}» ({n['enlace']}, texto CC BY-SA)."]
     if any(q["estado"] == "sin respuesta" and q.get("termino") == t for q in s.curiosidad.get("preguntas", [])):
         return [f"Busqué «{t}» y no encontré una explicación de economía en la que confíe. Si me cuentas en qué contexto lo viste, lo miro mejor."]
     return [f"No sé qué es «{t}». Lo anoto y lo busco en una de mis próximas lecturas de internet."]

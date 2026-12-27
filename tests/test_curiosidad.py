@@ -38,6 +38,8 @@ def test_separa_mercado_grupo_y_publicacion():
     solo = _responde({"NVDA": 0.08})
     assert solo["estado"] == "abierta" and "sigo buscando" in cu.en_palabras(solo)
     assert _responde({"NVDA": 0.08, "AMD": 0.07, "INTC": 0.06, "SMH": 0.07})["causas"] == ["grupo"]
+    uno = _responde({"NVDA": 0.08, "AMD": 0.07})
+    assert uno["estado"] == "abierta" and "AMD hizo algo parecido" in cu.en_palabras(uno)  # uno solo es pista, no grupo
     con_noticia = _responde({"NVDA": 0.08}, [_pub("NVDA", "2026-12-22T21:30:00+00:00", ["resultados"])])  # tras el cierre anterior
     assert con_noticia["causas"] == ["publicación"] and "no prueba" in cu.en_palabras(con_noticia)
     assert _responde({"NVDA": 0.08}, [_pub("NVDA", "2026-12-22T20:30:00+00:00", ["resultados"])])["estado"] == "abierta"  # antes: ya se sabía
@@ -96,6 +98,8 @@ def test_un_termino_se_aprende_una_vez_y_se_cuenta(monkeypatch):
     assert "No sé" in cu.que_es(s, "¿qué es el contango?")[0]
     s.curiosidad = r
     assert "futuros" in cu.que_es(s, "¿qué es el contango?")[0]
+    r["cuaderno"][0]["por"] = "gamma squeeze"
+    assert "no lo mismo" in cu.que_es(s, "¿qué es el gamma squeeze?")[0]
     assert "Contango" in "\n".join(cu.contar(s, AHORA))
 
 

@@ -187,6 +187,11 @@ def main() -> None:
     for n in r["cuaderno"]:
         print("-", n["tema"], "|", n["por"], "|", n["dice"], n["enlace"])
     print("Fallos:", r["fallos"])
+    print("\nConceptos de titulares:")
+    for t in ["The federal funds rate and quantitative tightening", *(n["titulo"] for n in canal[:5])]:
+        time.sleep(4)
+        x = concepto_de(t, [], ahora)
+        print("-", t[:90], "→", x and (x["tema"], x["por"], x["dice"][:160]))
 
 
 if __name__ == "__main__":
