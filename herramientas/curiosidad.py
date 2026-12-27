@@ -68,12 +68,15 @@ def _en_espanol(p: dict) -> dict | None:
 
 
 def concepto_de(titulo: str, cuaderno: list[dict], ahora: datetime) -> dict | None:
-    """Un concepto económico nuevo que aparezca con su nombre en un titular oficial, contado en español si hay artículo."""
-    frases = [f for f in cu.frases_de(titulo) if not cu.en_cuaderno(cuaderno, f)]
+    """Un concepto económico nuevo que aparezca con su nombre en un titular oficial, contado en español.
+
+    Primero una consulta liviana (qué frases tienen artículo y de qué tratan); el texto se pide solo para el elegido."""
+    frases = [f for f in cu.frases_de(titulo) if not cu.en_cuaderno(cuaderno, f)][:12]
     if not frases:
         return None
-    for p in sorted(_paginas("en", frases), key=lambda p: -len(p["title"])):
-        if not cu.DE_ECONOMIA.search(p["extract"][:600]) or cu.en_cuaderno(cuaderno, p["title"]):
+    d = _wiki("en", titles="|".join(frases), redirects=1, prop="description|langlinks|pageprops", lllang="es", lllimit=12, ppprop="disambiguation")
+    for p in sorted(d.get("query", {}).get("pages", []), key=lambda p: -len(p["title"])):
+        if p.get("missing") or "disambiguation" in p.get("pageprops", {}) or not cu.DE_ECONOMIA.search(f"{p['title']} {p.get('description', '')}"):
             continue
         if (q := _en_espanol(p)) and not cu.en_cuaderno(cuaderno, q["title"]):
             return cu.nota(q["title"], q["extract"], q["fullurl"], p["title"], ahora)
@@ -169,6 +172,15 @@ def main() -> None:
     ahora = datetime.now(UTC)
     ns = hn.recoger(ahora, [], {}, hn.fuentes(ahora - timedelta(days=hn.DIAS_ATRAS), True))
     canal = hn._canal("Fed", hn.OFICIALES["Fed"])  # más viejos, para tener de qué aprender en un fin de semana
+    print("\nConceptos de titulares:")
+    for t in ["The federal funds rate and quantitative tightening", *(n["titulo"] for n in canal[:3])]:
+        try:
+            x = concepto_de(t, [], ahora)
+        except Limite as e:
+            print(e)
+            break
+        print("-", t[:90], "→", x and (x["tema"], x["por"], x["dice"][:160]))
+        time.sleep(8)
     r: dict = {}
     dialogo = [{"pregunta": "¿qué es el gamma squeeze?"}, {"pregunta": "¿qué es la curva de rendimiento?"}, {"pregunta": "¿qué significa asdfgh?"}]
     c = cierres_alpaca(ahora)
@@ -187,11 +199,6 @@ def main() -> None:
     for n in r["cuaderno"]:
         print("-", n["tema"], "|", n["por"], "|", n["dice"], n["enlace"])
     print("Fallos:", r["fallos"])
-    print("\nConceptos de titulares:")
-    for t in ["The federal funds rate and quantitative tightening", *(n["titulo"] for n in canal[:5])]:
-        time.sleep(4)
-        x = concepto_de(t, [], ahora)
-        print("-", t[:90], "→", x and (x["tema"], x["por"], x["dice"][:160]))
 
 
 if __name__ == "__main__":
