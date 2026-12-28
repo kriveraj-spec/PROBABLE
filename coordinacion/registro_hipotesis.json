@@ -3486,6 +3486,25 @@
     }
   },
   {
+    "id": "LAB-R11",
+    "descripcion": "Estrategia de 5 pasos de Lewis Kelly en divisas: barrido de Asia, cambio de estructura y retroceso a favor de la tendencia de 15 minutos, en Londres y Nueva York",
+    "familia": "lectura de gráficos",
+    "informacion": "EUR/USD, GBP/USD y USD/JPY por minuto (HistData, 2010–2022); Holm sobre 2",
+    "frecuencia": "varias veces al mes",
+    "etiqueta": "99a0db5",
+    "documento": "investigacion/LAB_R11.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -2.2e-05,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Ventana de Nueva York, la mejor de dos (p sin ajustar 0.60)",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-WF2",
     "descripcion": "Si lo que elige el experimentador con seis años de pasado gana neto el año siguiente cuando se mantiene de uno a tres meses, cada año de 2000 a 2024",
     "familia": "meta",
