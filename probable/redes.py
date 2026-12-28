@@ -80,6 +80,7 @@ CONCEPTOS: dict[str, tuple[str, str]] = {
     "Smash Day de Larry Williams": (r"smash day", "LAB-R2"),
     "POC intacto": (r"naked poc|virgin poc|poc (intacto|virgen)", "LAB-R3"),
     "ciclo intrames de sectores": (r"intra-?month|ciclo intrames|sectores dentro del mes", "LAB-R7"),
+    "días de pago de Japón (gotobi)": (r"goto-?bi|tokyo fix|fijaci[oó]n de tokio", "LAB-R9"),
     "calendario de energía": (r"commodity calendar|(natural gas|gasoline|crude oil) seasonal|estacionalidad (del|de la|de) (gas|gasolina|petr[oó]leo)", "LAB-R8"),
     "retroceso en tendencia": (r"multi-day pullback|ca[ií]das seguidas|consecutive (down|losing) days", "LAB-R7"),
     "RSI de la volatilidad": (r"\brsi\b.{0,60}(vixm|vixy|\bvix\b|volatil)|(vixm|vixy|\bvix\b|volatil\w*).{0,40}\brsi\b", "LAB-R6"),
