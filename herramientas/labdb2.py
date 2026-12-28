@@ -169,6 +169,9 @@ def todo(paneles: list[ojos.Panel], vueltas: int = 6) -> dict:
 
 def main(carpeta: Path) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    laboj1.PAUSA = 0.6  # más despacio: a la vez pueden correr otros estudios y la cuenta paper con el mismo cupo
+    if not labdb1.RESULTADOS.exists():  # mismas velas, una sola descarga; cada estudio sigue su propio protocolo
+        labdb1.main(carpeta)
     cts = laboj1.cortas(laboj1.INICIO, "2024-12-31")
     with ThreadPoolExecutor(4) as ej:
         barras = dict(zip(dias.UNIVERSO, ej.map(lambda a: laboj1.velas(a, carpeta), dias.UNIVERSO)))
