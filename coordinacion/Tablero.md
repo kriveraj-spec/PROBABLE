@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Por qué ninguna de sus ideas pasaba, y cómo pregunta ahora (LAB-PO1)
+
+- **Pedido de Rivera:** «sigue desarrollando el cerebro. q siga probando, q siga las simulaciones, las innovaciones».
+- **Qué pasaba:** de 3.988 ideas ninguna pasó, y casi ninguna podía. Con un solo activo y tres años de comprobación tendría que ganar unos 211 pb por operación. Las señales que sirven dan entre 20 y 80.
+- **Qué cambia:** la mitad de cada tanda son canastas (`probable/canastas.py`): la misma idea en 48 empresas o 14 fondos de sectores a la vez, contra su grupo. El error típico baja de 49,4 a 14,6 pb y no hay falsas alarmas de más: 0,88 % donde se espera 1 % ([resultados](../investigacion/LAB_PO1_resultados.md)). El examen es el mismo.
+- **Cuidado:** esas 48 empresas se eligieron sabiendo que crecieron. Una canasta de empresas no se apuesta, ni en su libro ficticio, si 1994–2015 no la confirma con las 49 industrias.
+- **No promete nada:** una ganancia de 20 pb seguiría sin verse (3 %). Con 40 pb la encontraría 24 de cada 100 veces, contra 1.
+- **Falta:** el sí de Rivera para fusionar.
+
 ## 28 de diciembre de 2026 · Claude · PROBABLE en todos los mercados, también coins y memecoins (LAB-TM1)
 
 - **Pedido de Rivera:** «quiero que esté en todos los mercados o memecoins o coins», «que siga metiéndole, si quieres crea otra cuenta».
