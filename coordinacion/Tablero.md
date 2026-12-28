@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Se apaga la práctica nocturna estancada (LAB-70)
+
+- **Decisión de Rivera:** «a todo sii», al preguntarle si se apagaba.
+- **Por qué:** en 24.466 generaciones su mejor estrategia siguió por debajo de comprar siempre, y repetir los mismos años solo los memoriza.
+- **Qué sigue:** PROBABLE prueba ideas nuevas varias veces al día con el experimentador. Lo aprendido queda en la rama `laboratorio-lab70` y se puede retomar a mano.
+
 ## 28 de diciembre de 2026 · Claude · PROBABLE en todos los mercados, también coins y memecoins (LAB-TM1)
 
 - **Pedido de Rivera:** «quiero que esté en todos los mercados o memecoins o coins», «que siga metiéndole, si quieres crea otra cuenta».
