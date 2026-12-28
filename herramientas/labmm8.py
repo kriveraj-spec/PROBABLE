@@ -29,10 +29,14 @@ RESUMEN = RAIZ / "calibraciones" / "labmm8_resumen.json"
 URL = "https://cdn.finra.org/equity/otcmarket/biweekly/shrt{:%Y%m%d}.csv"
 COLUMNAS = {"symbolCode": "simbolo", "issueName": "nombre", "marketClassCode": "mercado",
             "currentShortPositionQuantity": "corto", "averageDailyVolumeQuantity": "volumen"}
-MERCADOS = {"NYSE", "NNM", "NASDAQ", "NSDQ", "NCM", "NGS", "AMEX"}
+MERCADOS = {"NYSE", "NNM", "NASDAQ", "NSDQ", "NCM", "NGS", "SC", "AMEX"}  # NNM y SC son Nasdaq
 # Los fondos se venden en corto para cubrirse, no como apuesta contra una empresa.
-FONDO = re.compile(r"\b(ETF|ETN|ETFS|FUND|FUNDS|ISHARES|PROSHARES|SPDR|VANGUARD|DIREXION|WISDOMTREE|GRAYSCALE|INDEX|"
-                   r"INVESCO QQQ|WARRANTS?|UNITS?|PREFERRED|PFD|RIGHTS?|NOTES?)\b", re.IGNORECASE)
+# FINRA corta el nombre a 30 letras, así que «Exchange-Traded Fund» puede llegar como «Exch-».
+FONDO = re.compile(r"\b(?:ETF|ETN|ETFS|FUND|FUNDS|ISHARES|PROSHARES|SPDR|VANGUARD|DIREXION|WISDOMTREE|GRAYSCALE|INDEX|"
+                   r"INVESCO QQQ|WARRANTS?|UNITS?|PREFERRED|PFD|RIGHTS?|NOTES?|EXCHANGE[- ]TRADED|"
+                   r"SERIES TRU?S?T?|TIDAL TRUST|DEFIANCE|GRANITESHARES|T-REX|ROUNDHILL|GLOBAL X|VANECK|"
+                   r"INVESCO (?!LTD|MORTGAGE)|FIRST TRUST)(?:\b|(?<=\s))|\bEXCH(?:ANGE)?-", re.IGNORECASE)
+SOSPECHA = re.compile(r"TRUST|SERIES|SHARES|PORTFOLIO|\b[23]X\b|BULL|BEAR|DAILY|STRATEG|INCOME|TREASURY|BOND", re.IGNORECASE)
 INICIO, FIN = date(2021, 6, 1), date(2025, 1, 1)
 MITADES = ((INICIO, date(2023, 1, 1)), (date(2023, 1, 1), FIN))
 ESPERA = 8  # FINRA publica al 7.º día hábil; se entra al cierre del siguiente
@@ -198,7 +202,7 @@ def barras(simbolos: list[str], a: date, z: date, cuando: date, ajustadas: bool)
 
 def sondeo(plan: list[tuple[date, date, date]]) -> None:
     """Mira forma y tamaño de los archivos y si hay precio el día del informe. No calcula rendimientos."""
-    for f, _, _ in (plan[0], plan[len(plan) // 2], plan[-1]):
+    for f, _, _ in plan[::16]:
         t = archivo(f)
         crudo = pd.read_csv(io.StringIO(t), sep="|" if "|" in t.split("\n", 1)[0] else ",", dtype=str)
         print(f, len(crudo), "filas;", list(crudo.columns))
@@ -207,8 +211,10 @@ def sondeo(plan: list[tuple[date, date, date]]) -> None:
         c = barras(list(x.index), f, f, f, False)
         o = elegir(x, c.iloc[-1].dropna())
         nombres = crudo.drop_duplicates("symbolCode").set_index("symbolCode").issueName
+        dentro = nombres.reindex(o.index)
         print(len(x), "empresas;", c.shape[1], "con precio;", len(o), "elegidas; extremos:",
-              nombres.reindex([*o.index[:15], *o.index[-15:]]).to_dict(), flush=True)
+              dentro.iloc[[*range(15), *range(-15, 0)]].to_dict(), flush=True)
+        print("  quizá fondos:", dentro[dentro.str.contains(SOSPECHA, na=False)].to_dict(), flush=True)
 
 
 def main(carpeta: str) -> None:

@@ -30,6 +30,8 @@ Son unos 84 periodos. Con una dispersión supuesta de 250 pb, el error es de 27 
 
 Se lanza un sondeo que mira columnas, número de empresas y si hay precio el día del informe. No calcula rendimientos. Si obliga a corregir la lectura del archivo, el cambio se sube antes de la corrida.
 
+El primer sondeo encontró dos fallos y no mostró rendimientos. Faltaba el mercado `SC`, que son las empresas más chicas de Nasdaq. Y se colaban algunos fondos, porque FINRA corta los nombres a 30 letras. Los dos se corrigieron antes de la corrida, y un segundo sondeo revisa seis fechas. Los fondos se quitan por el nombre, así que puede quedar alguno suelto.
+
 ## Qué cambia
 
 - **Sirve para seguir:** primero un ataque aparte (LAB-MM8B) con costo y préstamo dobles, sin las 100 más pequeñas y entrando un día después. Solo si aguanta se propone seguirlo en vivo, sin órdenes.

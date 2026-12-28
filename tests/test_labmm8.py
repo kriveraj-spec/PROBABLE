@@ -79,3 +79,11 @@ def test_encuentra_el_efecto_y_no_lo_inventa():
     assert mm.lectura(res, pasa, nada) == "no"
     nada[mm.P1]["total"]["error"] = 30.0
     assert mm.lectura(res, pasa, nada).startswith("no concluyente")
+
+
+def test_fondos_fuera_aunque_el_nombre_llegue_cortado():
+    fondos = ["Investment Managers Series Tru", "Tidal Trust II Defiance Daily", "J.P. Morgan Exchange-Traded Fu",
+              "Invesco Actively Managed Exch-", "First Trust Exchange-Traded Fu", "Invesco QQQ Trust, Series 1"]
+    empresas = ["Northern Trust Corporation Com", "Invesco Ltd. Common Stock", "Ashford Hospitality Trust, Inc", "Digital Realty Trust, Inc."]
+    assert all(mm.FONDO.search(n) for n in fondos)
+    assert not any(mm.FONDO.search(n) for n in empresas)
