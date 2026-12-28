@@ -12,6 +12,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
+from probable import canastas
 from probable import experimentador as ex
 from probable import libro_mente as lm
 from probable import memoria_larga as ml
@@ -59,6 +60,8 @@ def de_pieza(p: dict) -> Senal | None:
 
 
 def de_espec(e: ex.Espec) -> Senal | None:
+    if canastas.es(e.activo):  # muchas patas que cambian cada vez: los siete ataques están hechos para una o dos
+        return None
     ent = e.desfase - 1
     if e.modo in ("revierte5", "sigue5"):
         return Senal(e.id, e.describir(), e.evento, ent, ent + e.dias, ((e.activo, ""),), "contra_5",

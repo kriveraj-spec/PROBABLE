@@ -33,6 +33,7 @@ FILTROS = ("ninguno", "spy_arriba", "spy_abajo", "bonos_arriba", "credito_sano")
 MIEMBROS_MIN = 8
 PARTE = 0.2
 AZARES = 20
+PARTE_TANDA = 0.5  # de cada tanda del experimentador, cuántas ideas son de canasta
 
 
 def es(activo: str) -> bool:

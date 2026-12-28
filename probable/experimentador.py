@@ -615,6 +615,11 @@ def vecinos_de(e: Espec) -> list[Espec]:
             for a in grupo:
                 if a != e.activo and not (e.modo == "vs_SPY" and a == "SPY") and not (e.modo == "vs_TLT" and a == "TLT"):
                     out.append(Espec(e.evento, a, e.desfase, e.dias, e.modo, e.filtro))
+    if canastas.es(e.activo):  # la otra canasta: ¿se repite entre sectores lo que se vio entre empresas?
+        grupo, rasgo = canastas.partes(e.activo)
+        out += [Espec(e.evento, g + (f":{rasgo}" if rasgo else ""), e.desfase, e.dias, e.modo, e.filtro)
+                for g in canastas.GRUPOS if g != grupo]
+        out = [x for x in out if canastas.vale(x)]
     return out
 
 
@@ -731,7 +736,12 @@ def preregistrar(activos: list[str], estado: dict, presupuesto: int, ahora: date
     cuando = ahora.isoformat(timespec="seconds")
     pedidos = list(pedidos)[:max(presupuesto, 0)]  # los que no caben esperan a la noche siguiente
     suyas = {e.id for e, _ in pedidos}
-    propias = [x for x in elegir(sortear(activos, rng, set(estado["probados"])), estado, presupuesto, rng, objetar=objetar) if x[0].id not in suyas]
+    hechos = set(estado["probados"])
+    # La mitad son canastas (LAB-PO1): con un solo activo el ruido tapa casi cualquier ganancia. El juez y la cuenta de pruebas son los mismos.
+    en_canasta = int(canastas.PARTE_TANDA * presupuesto)
+    propias = elegir(sortear(activos, rng, hechos), estado, presupuesto - en_canasta, rng, objetar=objetar)
+    propias += elegir(canastas.sortear(rng, hechos | {x[0].id for x in propias}), {**estado, "pistas": []}, en_canasta, rng, objetar=objetar)
+    propias = [propias[i] for i in rng.permutation(len(propias)) if propias[i][0].id not in suyas]
     tanda = [(e, 1.0, porque) for e, porque in pedidos] + propias[:max(presupuesto - len(pedidos), 0)]
     return [{"id": e.id, "preregistrado": cuando, "version": VERSION, "semilla": semilla, "espec": asdict(e),
              "descripcion": e.describir(), "curiosidad": round(punt, 3), "porque": porque}

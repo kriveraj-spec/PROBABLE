@@ -1,6 +1,6 @@
 """Una idea en muchas empresas a la vez (probable/canastas.py)."""
 
-from datetime import date
+from datetime import UTC, date, datetime, time
 
 import numpy as np
 import pandas as pd
@@ -10,6 +10,8 @@ from herramientas import labpo1
 from probable import canastas as ca
 from probable import experimentador as ex
 from probable import memoria_larga as ml
+from probable import retador as rt
+from probable import sombra_mente as sm
 from probable.dias import EMPRESAS
 
 
@@ -92,3 +94,40 @@ def test_sorteo_descripcion_y_memoria_larga(m):
     assert ca.miembros(viejo, "@acciones") and not ca.miembros(viejo, "@sectores")
     assert ml.medir_viejo(viejo, ex.Espec("*min20", "@sectores", 2, 1, "largo"), {}, np.random.default_rng(0)) is None
     assert ex._tramo(ex.ganancias(m, E1), (date(2022, 1, 1), date(2025, 1, 1)), m, E1).size > 50
+
+
+def test_la_mitad_de_cada_tanda_es_de_canasta_y_el_juez_es_uno():
+    ahora = datetime(2026, 12, 28, 9, tzinfo=UTC)
+    estado = ex.estado_vacio()
+    estado["pistas"] = [{"id": E1.id, "espec": ex.asdict(E1), "p": 0.01}]
+    regs = ex.preregistrar(list(EMPRESAS), estado, 40, ahora, 7)
+    cuantas = sum(ca.es(r["espec"]["activo"]) for r in regs)
+    assert len(regs) == 40 and 20 <= cuantas <= 24 and len({r["id"] for r in regs}) == 40
+    assert "@sectores" in {v.activo for v in ex.vecinos_de(E1)} and all(ca.vale(v) for v in ex.vecinos_de(E1))
+    x = _mercado(3, 0.01)
+    nuevos, estado = ex.probar(x, ex.estado_vacio(), [{"id": E1.id, "espec": ex.asdict(E1), "descripcion": E1.describir(), "preregistrado": "x"}], 1)
+    assert nuevos[0]["veredicto"].startswith("PASA") and estado["lord"]["pruebas"] == 1
+
+
+def test_se_sigue_hacia_adelante_con_todas_sus_empresas(m):
+    dia = [d for d in m.anclas("*min20", "@acciones") if d.year == 2024][5]
+    i = m.ses.index(dia)
+    antes = datetime.combine(m.ses[i + 1], time(6), UTC)
+    a = sm.agendar([(E1, "candidata")], m.ses, {}, m.ses[i + 1], antes, set(), momentos={E1.id: [dia]})
+    assert len(a) == 1 and rt.de_espec(E1) is None and len(ex.activos_de(E1)) == len(EMPRESAS)
+    c = sm.calificar(a, set(), m)[0]
+    assert c["neto_pb"] == round(1e4 * float(ex.ganancias(m, E1)[dia]), 1)
+
+
+def test_las_empresas_de_hoy_no_se_apuestan_sin_los_anios_viejos():
+    r = {"id": E1.id, "espec": ex.asdict(E1), "verificacion": {"n": 9}, "veredicto": "PASA (candidata, sin adoptar)"}
+    s = {**r, "id": E2.id, "espec": {**ex.asdict(E2), "activo": "@sectores:peor5"}}
+    niveles = {e.activo: n for e, n in sm.candidatos([r, s], {}) if ca.es(e.activo)}
+    assert niveles == {"@acciones": "pasó el diseño", "@sectores:peor5": "candidata"}
+    assert sm.candidatos([r], {"larga": {"ideas": {E1.id: {"veredicto": "confirmada"}}}})[0][1] == "candidata"
+
+
+def test_el_eco_quita_dias_de_la_canasta(m):
+    dias = m.anclas("*min20", "@acciones")
+    p = ml.prueba_eco(E1, m, m, {}, np.random.default_rng(0))
+    assert 0 < p["reciente"]["n"] < sum(date(2022, 1, 1) <= d < date(2025, 1, 1) for d in dias)
