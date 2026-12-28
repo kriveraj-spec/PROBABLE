@@ -14,8 +14,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from herramientas.labmm3 import RAIZ
-from herramientas.labmm8 import archivo, giro
-from herramientas.labmm9 import MINIMO, REFERENCIA, fondos, yahoo
+from herramientas.labmm8 import archivo, barras, giro
+from herramientas.labmm9 import MINIMO, REFERENCIA, fondos
 from herramientas.labmm10 import COSTO, QUINTA, baratos, tablas
 from probable.adaptador_comparador import calendario_nyse
 
@@ -46,15 +46,19 @@ def anotar(precio: pd.DataFrame, valor: pd.DataFrame, senal: date, entrada: date
             "baratos": {s: round(100 * float(d[s]), 1) for s in z.index[:n]}, "grupo": sorted(z.index)}
 
 
-def calificar(mes: dict, antes: list[str], ajustado: pd.DataFrame, mub: pd.Series) -> dict:
+def calificar(mes: dict, antes: list[str], p: pd.DataFrame) -> dict | None:
+    """`p` trae los precios de todos los fondos anotados y de MUB. Si falta alguno al entrar, el mes sigue pendiente.
+    El fondo que deja de cotizar con la posición abierta vale su último precio."""
     a, b = date.fromisoformat(mes["entrada"]), date.fromisoformat(mes["salida"])
-    t = ajustado.loc[(ajustado.index >= a) & (ajustado.index <= b)].reindex(columns=mes["grupo"])
-    t = t.loc[:, t.iloc[0].notna()]
+    t = p.reindex(columns=[REFERENCIA, *mes["grupo"]])
+    if a not in t.index or b not in t.index or t.loc[a].isna().any() or pd.isna(t.loc[b, REFERENCIA]):
+        return None
+    t = t.loc[a:b]
     r = t.ffill().iloc[-1] / t.iloc[0] - 1
-    lista = [s for s in mes["baratos"] if s in r]
+    mub, r, lista = r[REFERENCIA], r[mes["grupo"]], list(mes["baratos"])
     costo = COSTO * giro(pd.Index(antes), pd.Index(lista))
     return {"contra_grupo_pb": 1e4 * float(r[lista].mean() - r.mean() - costo), "baratos_pb": 1e4 * float(r[lista].mean() - costo),
-            "mub_pb": 1e4 * float(mub[b] / mub[a] - 1), "fondos": len(r)}
+            "mub_pb": 1e4 * float(mub), "fondos": len(r)}
 
 
 def texto(libro: list[dict]) -> str:
@@ -84,12 +88,27 @@ def main(carpeta: str) -> None:
     toca = [i for i, m in enumerate(libro) if "resultado" not in m and date.fromisoformat(m["salida"]) < ahora.date()]
     if not nuevo and not toca:
         raise SystemExit("No hay lista por anotar ni mes por calificar.")
-    a, p, v = tablas(fondos(archivo(ARCHIVO)), [d for d in ses if d < ahora.date()], ahora.date())
-    mub = yahoo(REFERENCIA, True, ahora.date())
+    cambios = 0
     for i in toca:
-        libro[i]["resultado"] = calificar(libro[i], list(libro[i - 1]["baratos"]) if i else [], a, mub)
+        m = libro[i]
+        entrada, salida = date.fromisoformat(m["entrada"]), date.fromisoformat(m["salida"])
+        # Los precios se piden por lo anotado, no por lo que Yahoo tenga hoy: Alpaca conserva los fondos que desaparecen.
+        r = calificar(m, list(libro[i - 1]["baratos"]) if i else [],
+                      barras([REFERENCIA, *m["grupo"]], entrada, salida, entrada, True))
+        if r:
+            m["resultado"], cambios = r, cambios + 1
+        else:
+            print(f"Faltan precios del mes que entró el {entrada}: sigue pendiente.")
     if nuevo:
-        libro.append(anotar(p, v, *nuevo, ahora))
+        _, p, v = tablas(fondos(archivo(ARCHIVO)), [d for d in ses if d < ahora.date()], ahora.date())
+        ahora = datetime.now(NY)  # la descarga tarda: el límite se mira otra vez al anotar
+        if mes_nuevo(ses, ahora) == nuevo:
+            libro.append(anotar(p, v, *nuevo, ahora))
+            cambios += 1
+        else:
+            print("La sesión de entrada cerró durante la descarga: no se anota.")
+    if not cambios:
+        raise SystemExit("Nada que guardar.")
     LIBRO.write_text(json.dumps(libro, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     INFORME.write_text(texto(libro), encoding="utf-8")
     print(texto(libro))
