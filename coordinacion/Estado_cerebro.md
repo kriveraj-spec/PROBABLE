@@ -874,3 +874,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa 134 empresas, velas diarias SIP 2016–2024, posteriores al artículo de Lou, Polk y Skouras (1993–2013); Holm sobre 2 y las dos mitades positivas, con frecuencia diaria.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.052 %, 2 variante(s). P ajustada por Holm, neta de 8 pb. Noche −6,6 pb netos (+1,4 brutos, p 0,17); día −5,3 netos (+2,7 brutos, p 0,12). 2.245 sesiones, 2016–2024. No pasa ninguna. La etiqueta es el commit que subió las reglas antes de correr; la potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM7_resultados.md`.
+
+### LAB-MM8: Las acciones con más posiciones en corto para su volumen rinden menos que las que tienen pocas en las dos semanas siguientes a publicarse
+
+Usa posiciones en corto que FINRA publica dos veces al mes, 1.000 empresas, junio de 2021 a 2024, posteriores al artículo de Hong y otros (1988–2012); Holm sobre 2 y las dos mitades positivas, con frecuencia quincenal.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM8.md`.

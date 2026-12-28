@@ -322,6 +322,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.labmm5` · CMD `uv run python -m herramientas.labmm5` · LAB-MM5: arriesgadas contra tranquilas, a favor el último día de la semana y en contra el lunes (investigacion/LAB_MM5.md). 2025+ sellado.
 - MOD `herramientas.labmm6` · CMD `uv run python -m herramientas.labmm6` · LAB-MM6: sectores que rinden más en el mismo mes del año (protocolo en investigacion/LAB_MM6.md). 2025+ sellado.
 - MOD `herramientas.labmm7` · CMD `uv run python -m herramientas.labmm7` · LAB-MM7: las acciones que suben de noche siguen subiendo de noche (protocolo en investigacion/LAB_MM7.md). 2025+ sellado.
+- MOD `herramientas.labmm8` · CMD `uv run python -m herramientas.labmm8` · LAB-MM8: ¿bajan las acciones con más apuestas en contra? (protocolo en investigacion/LAB_MM8.md). Posiciones en corto que FINRA publica dos veces al mes, contra…
 - MOD `herramientas.labnv1` · CMD `uv run python -m herramientas.labnv1` · LAB-NV1: qué publicaciones avisan de un día fuerte (protocolo en investigacion/LAB_NV1.md). 2025+ sellado. No opera.
 - MOD `herramientas.labnv2` · CMD `uv run python -m herramientas.labnv2` · LAB-NV2: días de Fed, empleo e inflación en 1994–2015 (protocolo en investigacion/LAB_NV2.md). No opera.
 - MOD `herramientas.labnv3` · CMD `uv run python -m herramientas.labnv3` · LAB-NV3: saltos con y sin noticia (protocolo en investigacion/LAB_NV3.md). 2025+ sellado. No opera.
@@ -559,3 +560,4 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - HIP `LAB-NV3` [eventos] Saltos de una empresa sin noticia en la SEC, en contra; con noticia, a favor (5 sesiones, cubierto con SPY) · p 0.351, no pasa · decisión descartar · `investigacion/LAB_NV3_resultados.md`
 - HIP `LAB-R9` [calendario] Dólar y yen en los días de pago de Japón (gotobi), por minuto: vender tras la fijación de las 09:55 de Tokio y comprar antes de ella, en años que los autores no miraron (2004–2015) · p 0.0001, pasa · decisión candidata: siguiente fase pre-registrada · `investigacion/LAB_R9.md`
 - HIP `LAB-MM7` [direccion] Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día · p 1, no pasa · decisión descartar · `investigacion/LAB_MM7_resultados.md`
+- HIP `LAB-MM8` [informacion_externa] Las acciones con más posiciones en corto para su volumen rinden menos que las que tienen pocas en las dos semanas siguientes a publicarse · sin resultado · decisión seguir investigando · `investigacion/LAB_MM8.md`
