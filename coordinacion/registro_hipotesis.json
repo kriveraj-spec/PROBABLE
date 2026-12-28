@@ -3372,6 +3372,63 @@
     "fases": {}
   },
   {
+    "id": "LAB-R10",
+    "descripcion": "Hueco invertido (IFVG) a 1 minuto, con y sin romper el extremo de Asia, Londres o Nueva York, y bajo más bajo que se recupera según el volumen del segundo bajo",
+    "familia": "lectura de gráficos",
+    "informacion": "Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4",
+    "frecuencia": "varias veces al día",
+    "etiqueta": "c1613c0",
+    "documento": "investigacion/LAB_R10.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00016,
+        "variantes": 4,
+        "potencia": 0.5,
+        "nota": "La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-MM9",
+    "descripcion": "Los fondos cerrados de bonos municipales rebotan en enero más que MUB, por las ventas para pagar menos impuestos en diciembre",
+    "familia": "eventos",
+    "informacion": "fondos cerrados municipales de NYSE y AMEX contra MUB, 17 eneros 2008–2024; Holm sobre 2, dos mitades y 2020–2024 positivas y enero mejor que los otros meses",
+    "frecuencia": "anual",
+    "etiqueta": "f14a665",
+    "documento": "investigacion/LAB_MM9_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0082,
+        "exceso": 0.0137,
+        "variantes": 2,
+        "potencia": 0.75,
+        "nota": "p ajustada por Holm de P1, hasta la 4.ª sesión de enero: +137 pb netos. P2, hasta fin de enero: +231, p 0,012. 17 eneros, 2008–2024. Pasan las dos, pero 2009 pesa mucho y 2020–2024, los años que ningún artículo miró, quedan en +5 y +28. La etiqueta es el commit que subió las reglas antes de correr",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-MM9B",
+    "descripcion": "El rebote de enero de los fondos cerrados municipales aguanta costo doble, entrar un día después, quitar el mejor enero y descontar el riesgo",
+    "familia": "eventos",
+    "informacion": "los mismos 17 eneros de LAB-MM9; ataque escrito después de ver ese resultado; una ventana aguanta si cumple los cuatro",
+    "frecuencia": "anual",
+    "etiqueta": "33091e4",
+    "documento": "investigacion/LAB_MM9B_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0307,
+        "exceso": 0.0107,
+        "variantes": 8,
+        "potencia": 0.5,
+        "nota": "p más alta de los ataques que la piden en la ventana corta: costo doble, +107 pb netos. Las dos ventanas aguantan los cuatro ataques. Entrar un día después deja +97 (p 0,051) y +191 (p 0,032). Son los mismos 17 eneros de LAB-MM9, no datos nuevos. La potencia no se declaró y queda la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-AN1",
     "descripcion": "Leer el gráfico paso a paso (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y calificar cada paso a 10 sesiones",
     "familia": "gráficos",
