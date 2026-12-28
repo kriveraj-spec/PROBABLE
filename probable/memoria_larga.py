@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from probable import canastas
 from probable import experimentador as ex
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -122,7 +123,10 @@ def cierres(carpeta: Path) -> pd.DataFrame:
     out = {}
     for a, (arch, col) in APODOS.items():
         out[a] = bono if arch == "BONO" else (1 + (mkt if arch == "MKT" else t[arch][col]).reindex(mkt.index)).cumprod()
+    # Las industrias enteras, para las ideas de canasta: a diferencia de las empresas de hoy, no se eligieron sabiendo cuáles crecieron.
+    grupos = {f"{k}_{col}": (1 + t[k][col].reindex(mkt.index)).cumprod() for k in ("I12", "I49") for col in t[k].columns}
     c = pd.DataFrame(out).dropna()
+    c = c.join(pd.DataFrame(grupos))
     c.index = [x.date() for x in c.index]
     return c
 
@@ -167,7 +171,15 @@ def fisher(p1: float, p2: float) -> float:
 
 
 def _patas(e: ex.Espec) -> list[str]:
+    if canastas.es(e.activo):  # se mide en todas las industrias, no en el sustituto de un activo
+        return []
     return [e.activo, *([e.modo[3:]] if e.modo.startswith("vs_") else [])]
+
+
+def _sustituto(e: ex.Espec) -> str:
+    if canastas.es(e.activo):
+        return "49 industrias" if e.activo.startswith("@acciones") else "12 industrias"
+    return " ".join(APODOS.get(e.activo, ("—", ""))).strip()
 
 
 def medir_viejo(m: ex.Mercado, e: ex.Espec, parec: dict[str, float], rng: np.random.Generator) -> dict | None:
@@ -266,7 +278,7 @@ def revisar(libro: list[dict], estado: dict, m: ex.Mercado, parec: dict[str, flo
         j = juzgar(medir_viejo(m, e, parec, rng), r["verificacion"], larga["pruebas"], larga["rechazos"],
                    None if real is None else
                    lambda e=e, rng=rng: prueba_eco(e, m, real, anuncios_subasta() if anuncios is None else anuncios, rng))
-        j["descripcion"], j["sustituto"] = r["descripcion"], " ".join(APODOS.get(e.activo, ("—", ""))).strip()
+        j["descripcion"], j["sustituto"] = r["descripcion"], _sustituto(e)
         larga["ideas"][r["id"]] = j
         nuevas.append({"id": r["id"], **j})
     return nuevas

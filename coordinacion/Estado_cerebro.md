@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 132 hipótesis (10254 variantes en diseño) y 117 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 135 hipótesis (10266 variantes en diseño) y 120 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -905,8 +905,26 @@ Usa posiciones en corto que FINRA publica dos veces al mes, 1.000 empresas, juni
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.391 %, 2 variante(s). P ajustada por Holm, neta de costos. Menos contra más apostadas en contra −39,1 pb por periodo de dos semanas (−17,2 antes de costos, p 0,74); comprar las menos apostadas contra la media −47,5 (−42,0 antes de costos, p 0,97). 84 periodos, junio de 2021 a 2024. No pasa ninguna. La etiqueta es el commit que subió las reglas; cd8748e corrigió mercado y fondos antes de correr.
 Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM8_resultados.md`.
 
+### LAB-DB1: Dibujar cómo seguirá el gráfico (12 formas con su probabilidad), medir el parecido con lo real y corregirse con la causa de cada fallo
+
+Usa velas SIP de 15 minutos de 79 activos: forma entera del recorrido a una sesión y a una semana, con frecuencia intradía.
+En diseño no la superó: p = 0.457 (umbral 0.05), exceso medio +0.003 %, 4 variante(s). P ajustada por Holm de la mejor de cuatro: seguir el rumbo del dibujo frente a comprar siempre, +0,29 pb. La forma del gráfico mejora el dibujo 0,07 % a una sesión y −0,01 % a una semana; corregirse, 0,13 %; se exigía 0,2 %. Las probabilidades se cumplen, pero salen de la agitación del mercado. No se adopta.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_DB1_resultados.md`.
+
+### LAB-DB2: Mirar el gráfico de lo grande a lo chico (altos y bajos en días, tramos parecidos del mismo activo y confirmación en 15 min) y dibujar a ciegas la semana y el mes siguientes
+
+Usa velas SIP de 79 activos: altos y bajos diarios, tramos parecidos del mismo activo y confirmación en 15 minutos, con frecuencia diaria.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.019 %, 4 variante(s). P ajustada por Holm. Seguir el rumbo a un mes, −1,91 pb frente a comprar siempre. Los altos y bajos, los tramos parecidos del mismo gráfico y los 15 minutos suben el error 0,08 % a una semana y 0,15 % a un mes. En el ensayo, un patrón débil escondido solo se demostró en 2 de 4 mundos. No se adopta.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_DB2_resultados.md`.
+
+### LAB-PO1: Si las ideas de canasta (la misma regla en muchas empresas contra su grupo) tienen la mitad de ruido que las de un activo sin dar falsas alarmas; método, no busca ganancias
+
+Usa error típico y falsas alarmas de reglas de un activo y de canasta en 2019-2021, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PO1_resultados.md`.
+
 ### LAB-R10: Hueco invertido (IFVG) a 1 minuto, con y sin romper el extremo de Asia, Londres o Nueva York, y bajo más bajo que se recupera según el volumen del segundo bajo
 
 Usa Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4, con frecuencia varias veces al día.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R10.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.016 %, 4 variante(s). La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R10.md`.

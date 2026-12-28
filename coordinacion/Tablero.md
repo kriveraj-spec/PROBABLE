@@ -10,6 +10,23 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pista, no adoptada:** pedir antes la ruptura de una sesión acierta 52,0 % contra 49,9 %, en 2.087 operaciones. No paga el costo.
 - Van 21 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
 
+## 28 de diciembre de 2026 · Claude · Por qué ninguna de sus ideas pasaba, y cómo pregunta ahora (LAB-PO1)
+
+- **Pedido de Rivera:** «sigue desarrollando el cerebro. q siga probando, q siga las simulaciones, las innovaciones».
+- **Qué pasaba:** de 3.988 ideas ninguna pasó, y casi ninguna podía. Con un solo activo y tres años de comprobación tendría que ganar unos 211 pb por operación. Las señales que sirven dan entre 20 y 80.
+- **Qué cambia:** la mitad de cada tanda son canastas (`probable/canastas.py`): la misma idea en 48 empresas o 14 fondos de sectores a la vez, contra su grupo. El error típico baja de 49,4 a 14,6 pb y no hay falsas alarmas de más: 0,88 % donde se espera 1 % ([resultados](../investigacion/LAB_PO1_resultados.md)). El examen es el mismo.
+- **Cuidado:** esas 48 empresas se eligieron sabiendo que crecieron. Una canasta de empresas no se apuesta, ni en su libro ficticio, si 1994–2015 no la confirma con las 49 industrias.
+- **No promete nada:** una ganancia de 20 pb seguiría sin verse (3 %). Con 40 pb la encontraría 24 de cada 100 veces, contra 1.
+- **Falta:** el sí de Rivera para fusionar.
+
+## 28 de diciembre de 2026 · Claude · PROBABLE dibuja cómo podría seguir el gráfico (LAB-DB1 y LAB-DB2)
+
+- **Pedido de Rivera:** «que probable tenga su modelo predictivo de como riia los graficos», que analice «q fallo» y repita «muchisimas veces»; y que practique como mira Rivera: primero en días, «como una serpiente», luego el tramo parecido del mismo gráfico y al final los 15 minutos.
+- **Hecho:** reparte probabilidad entre 12 dibujos, mide el parecido, pone causa al fallo y se corrige. Practicó a ciegas en cada cierre de 2022–2024 con 79 activos: más de 340.000 dibujos.
+- **Resultado:** ninguna de las 8 pruebas pasa ([una sesión y una semana](../investigacion/LAB_DB1_resultados.md), [de lo grande a lo chico](../investigacion/LAB_DB2_resultados.md)). Sus probabilidades se cumplen, pero salen de lo agitado que está el mercado; mirar la forma no las mejora. Acierta el rumbo tanto como decir siempre «sube».
+- **Queda:** práctica diaria que se anota antes y se califica después (rama `dibujante`, cuando esté en main) y pestaña «Futuro» en la app, las dos con ese aviso. No vota en el consejo ni toca órdenes.
+- **Lección:** L-DB1.
+
 ## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
 
 - **Prueba:** cada dos semanas FINRA publica cuántas acciones de cada empresa están vendidas en corto. Se compran las 100 con menos para su volumen y se venden las 100 con más, entre las 1.000 más negociadas. Años posteriores al artículo, junio de 2021 a 2024. Reglas subidas antes ([protocolo](../investigacion/LAB_MM8.md), [resultados](../investigacion/LAB_MM8_resultados.md)).
@@ -52,7 +69,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «sigue con el aprendizaje y el desarrollo de probable».
 - **Pregunta nueva:** ya se vio que esperar el momento no ayuda; ahora, qué empresas comprar. Mezcla fija de grandes baratas, rentables, prudentes y con impulso contra el índice, en cuatro regiones ([protocolo](../investigacion/LAB_QC1.md), [resultados](../investigacion/LAB_QC1_resultados.md)).
 - **Resultado:** cumple por poco las reglas en 1994–2024 (+0,76 % al año, p 0,047), pero desde 2010 da +0,10 %. Con fondos reales, 2016–2024, pierde 0,75 % al año contra su índice ([resultados](../investigacion/LAB_QC2_resultados.md)). **No se adopta.**
-- **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
+- **Práctica nocturna (LAB-70), apagada el 28-dic** con el sí de Rivera («a todo sii»): en 24.466 generaciones su mejor estrategia siguió 2,65 pb al día por debajo de comprar siempre. La reemplaza el experimentador, varias veces al día. Lo aprendido queda en la rama `laboratorio-lab70` y se retoma a mano.
 - Lección L-QC1. No toca órdenes ni lo que corre en vivo.
 
 ## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche

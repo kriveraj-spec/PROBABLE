@@ -121,3 +121,17 @@ def test_los_grandes_salen_solo_en_su_activo():
     x = {x["a"]: x for x in interfaz.estado(s, AHORA)["activos"]}
     assert len(x["SPY"]["grandes"]) == 1 and "85 de 100" in x["SPY"]["cot"]
     assert x["TLT"]["grandes"] == [] and x["TLT"]["cot"] == ""
+
+
+def test_la_ficha_lleva_los_dibujos_y_lo_que_fallo():
+    s = _saber()
+    s.dibujos = {"marcador": {}, "previsiones": [
+        {"activo": "SPY", "plazo": "dia", "sesion": "2027-01-06", "desde": "x", "vence": "y", "sube": 0.52, "normal_pct": 0.8, "porque": ["el volumen: más movimiento"],
+         "dibujos": [{"n": 1, "nombre": "sube tarde", "p": 0.2, "camino_pct": [0.1, 0.2]}]}],
+        "ultimas_notas": [{"activo": "SPY", "plazo": "dia", "sesion": "2027-01-05", "k": 25, "parecido": 0.4, "quieto": 0.6, "acerto": False, "dijo": "sube", "salio": "baja",
+                           "causa": "rumbo", "dijo_pct": [0.1], "real_pct": [-0.1]}]}
+    d = {x["a"]: x for x in interfaz.estado(s, AHORA)["activos"]}
+    assert d["SPY"]["futuro"]["plazos"]["dia"]["dibujos"][0]["nombre"] == "sube tarde"
+    assert d["SPY"]["futuro"]["notas"][0]["causa"] == "fue al revés" and d["TLT"]["futuro"] is None
+    r = mente.responder(s, "¿cómo seguirá el gráfico de SPY?", AHORA)
+    assert r["tipo"] == "dibujos" and "sube tarde 20 %" in r["respuesta"]
