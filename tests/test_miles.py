@@ -241,3 +241,30 @@ def test_cripto_no_pide_lo_sellado(tmp_path):
         cripto.historia(("BTC/USD",), date(2024, 1, 1), date(2025, 1, 1), tmp_path / "x")
     d = cripto._tabla(pd.DataFrame([[1704067200000, 1, 2, 0.5, 1.5, 9, 0], [1735689600000000, 1, 2, 0.5, 1.5, 9, 0]]), "BTC/USD")
     assert [str(x)[:10] for x in d.timestamp] == ["2024-01-01", "2025-01-01"]
+
+
+def test_en_vivo_lo_que_aun_no_sale_no_paga_la_salida(mundo):
+    s, v, m, filas = mundo
+    d = len(s) - 1
+    hasta = filas[d][30]
+    x = cu.mercado(v.loc[v.timestamp + cu.VELA <= m.cierres[hasta]], s)
+    completa, parcial = mi.resultados(m, d, filas), mi.resultados(x, d, filas, hasta=hasta)
+    media_hora, medio = 0, np.array([cu.costo_ida_vuelta(a) / 2 for a in cu.ACTIVOS])
+    np.testing.assert_allclose(parcial.neto[media_hora, :, 20], completa.neto[media_hora, :, 20], atol=1e-7)  # salió en la vela 27: ya se vio
+    np.testing.assert_allclose((parcial.bruto - parcial.neto.sum(-1))[media_hora, 0, 28], medio, atol=1e-6)  # sigue abierta: solo pagó la entrada
+    e = m.x["o"][filas[d][29]]
+    np.testing.assert_allclose(parcial.bruto[media_hora, 0, 28], m.x["c"][hasta] / e - 1, atol=1e-6)
+
+
+def test_lo_que_duerme_abierto_cuenta_al_dia_siguiente(mundo):
+    _, _, m, filas = mundo
+    S = np.zeros((1, *m.x["c"].shape), np.int8)
+    S[0, filas[11][:10], 1] = 1  # solo entra el primer día, en un mercado
+    q = _caminos(("x",), salida=4, tope=1)  # al cierre de pasado mañana, hasta 3 a la vez
+    ayer = mi.sesion(m, 11, filas, S, q)
+    hoy = mi.sesion(m, 12, filas, S, q, traidas=ayer["duermen"])
+    manana = mi.sesion(m, 13, filas, S, q, traidas=hoy["duermen"])
+    assert [r["ops"][0] for r in (ayer, hoy, manana)] == [3, 0, 0]
+    assert [r["junto"][0] for r in (ayer, hoy, manana)] == [3, 3, 3] and hoy["usado"][0] == ayer["usado"][0] > 0
+    assert [r["siguen"][0] for r in (ayer, hoy, manana)] == [3, 3, 0] and not len(manana["duermen"][0])
+    assert mi.sesion(m, 13, filas, S, q, filas[13][20], hoy["duermen"])["siguen"][0] == 3

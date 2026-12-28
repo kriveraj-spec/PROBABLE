@@ -230,16 +230,18 @@ class Resultados:
 
     neto: np.ndarray  # salida × lado × vela × activo × sesión (0 = la de entrada)
     bruto: np.ndarray  # salida × lado × vela × activo (total)
-    sale: np.ndarray  # salida × lado × vela × activo: vela de esta sesión en que queda libre el cupo; 999 si duerme abierta
+    sale: np.ndarray  # salida × lado × vela × activo: vela en que sale, contada desde el comienzo de esta sesión (pasa de su largo si duerme abierta)
 
 
-def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA) -> Resultados:
-    """Decide al cierre de la vela i, entra en la apertura de la i+1 y sale en la apertura siguiente a la señal de salida."""
+def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA, hasta: int | None = None) -> Resultados:
+    """Decide al cierre de la vela i, entra en la apertura de la i+1 y sale en la apertura siguiente a la señal de salida.
+    `hasta`: última vela ya cerrada (en vivo). Lo que saldría después sigue abierto: vale el último precio y aún no paga la salida."""
     f = filas[d]
     n, A = len(f), len(mundo.activos)
     tramos = [filas[j] for j in range(d, min(d + 3, len(filas)))]
     r = np.concatenate(tramos)
     c, o, Q = m.x["c"][r], m.x["o"][r], len(r)
+    visto = Q if hasta is None else int((r <= hasta).sum())
     fin = np.cumsum([len(q) for q in tramos])  # fila siguiente al final de cada sesión
     sesion = np.repeat(np.arange(len(tramos)), [len(q) for q in tramos])
     entra = np.vstack([o[1:n], np.full((1, A), np.nan)])
@@ -247,7 +249,7 @@ def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA
     medio = np.array([mundo.costo(a) / 2 for a in mundo.activos])
     neto = np.zeros((len(SALIDAS), 2, n, A, 3), np.float32)
     bruto = np.zeros((len(SALIDAS), 2, n, A), np.float32)
-    sale = np.full((len(SALIDAS), 2, n, A), 999, np.int16)
+    sale = np.full((len(SALIDAS), 2, n, A), Q + 9, np.int16)
     q, i = np.arange(Q)[None, :, None], np.arange(n)[:, None, None]
     with np.errstate(invalid="ignore", divide="ignore"):
         va = np.where(q > i, np.log(c[None] / entra[:, None]) / s[:, None], np.nan)  # vela × recorrido × activo
@@ -270,7 +272,7 @@ def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA
                 if y.stop or y.movil:
                     dec = np.where(toca.any(axis=1), np.minimum(dec, toca.argmax(axis=1)), dec)
                 x = dec + 1  # se ejecuta en la apertura siguiente
-                abierta = x >= Q
+                abierta = x >= visto
                 xs = np.minimum(x, Q - 1)
                 precio = np.where(abierta, c[-1], np.take_along_axis(o, xs, axis=0))
                 en = np.where(abierta, 9, sesion[xs])
@@ -282,7 +284,7 @@ def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA
                     previo = p
                 neto[e, z, :, :, 0] -= medio
                 bruto[e, z] = lado * (previo - entra) / entra
-                sale[e, z] = np.where(x < n, x, 999)
+                sale[e, z] = x
     return Resultados(np.nan_to_num(neto), np.nan_to_num(bruto), sale)
 
 
@@ -302,16 +304,18 @@ def _monedas(fecha: str, n: int, u: Mundo) -> np.ndarray:
     return np.where(x < p, 1, np.where(x > 1 - p, -1, 0)).astype(np.int8)
 
 
-def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Caminos, hasta: int | None = None) -> dict[str, np.ndarray]:
+def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Caminos, hasta: int | None = None, traidas: tuple[np.ndarray, ...] | None = None) -> dict:
     """Todas las cuentas en la sesión d. S: señal × tiempo × activo. `hasta`: última vela ya cerrada (en vivo).
 
     Cada sesión empieza con todos los cupos libres. Una salida que duerme N noches reparte su capital entre N+1 sesiones,
     así que lo abierto nunca pasa del capital; las libres no tienen ese límite y pueden entrar en cada vela. Devuelve, por cuenta, dólares por sesión (0, +1, +2), operaciones, máximo de
-    operaciones abiertas a la vez en un mismo mercado y máximo de dinero en uso ese día."""
+    operaciones abiertas a la vez en un mismo mercado y máximo de dinero en uso ese día.
+    `traidas`: (vela en que sale, cuenta, activo) de lo que venía abierto; no quita cupos, pero cuenta en lo abierto y en el dinero
+    en uso. Lo que sigue abierto al terminar vuelve en `duermen`."""
     f = filas[d]
     u = q.mundo
     n, N, A = len(f), len(q), len(u.activos)
-    R = resultados(m, d, filas, u)
+    R = resultados(m, d, filas, u, hasta)
     ventana = np.array(list(u.horarios.values()))[q.horario]
     mio = np.array([[a in v for a in u.activos] for v in u.ambitos.values()])[q.ambito]
     tope = np.array([t or 10**6 for t in TOPES])[q.tope]
@@ -327,9 +331,19 @@ def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Camino
     libera = np.zeros((n + 1, N, A), np.int16)
     usd, ops, bruto, junto, usado = np.zeros((N, 3)), np.zeros(N, int), np.zeros(N), np.zeros(N, int), np.zeros(N)
     ganadas, siguen = np.zeros(N, int), np.zeros(N, int)
-    ultimo = n - 1 if hasta is None else hasta - f[0]
+    ultimo = n - 1 if hasta is None else min(n - 1, hasta - f[0])
+    previas, suelta, duermen = np.zeros((N, A), np.int16), np.zeros((n + 1, N, A), np.int16), []
+    if traidas is not None:
+        x, j, a = traidas
+        np.add.at(previas, (j, a), 1)
+        np.add.at(suelta, (x[x < n], j[x < n], a[x < n]), 1)
+        junto, usado = previas.max(axis=1).astype(int), previas.sum(axis=1) * lote
+        np.add.at(siguen, j, x > ultimo)
+        duermen.append((x[x >= n] - n, j[x >= n], a[x >= n]))
+        previas -= suelta[:DESDE].sum(axis=0, dtype=np.int16)
     for i in range(DESDE, min(n - SIN_ENTRAR, ultimo)):
         abiertas -= libera[i]
+        previas -= suelta[i]
         v = np.empty((N, A), np.int8)
         v[~es] = S[q.senal[~es], f[i]] * q.sentido[~es, None]
         v[es] = moneda[i][cual]
@@ -356,11 +370,13 @@ def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Camino
         dentro = x < n
         libera[x[dentro], j[dentro], a[dentro]] += 1
         np.add.at(siguen, j, x > ultimo)
+        duermen.append((x[~dentro] - n, j[~dentro], a[~dentro]))
         abiertas[j, a] += 1
         espera[j, a] = i + cada[j]
-        junto = np.maximum(junto, abiertas.max(axis=1))
-        usado = np.maximum(usado, abiertas.sum(axis=1) * lote)
-    return {"usd": usd, "ops": ops, "bruto": bruto, "junto": junto, "ganadas": ganadas, "siguen": siguen, "usado": usado}
+        junto = np.maximum(junto, (abiertas + previas).max(axis=1))
+        usado = np.maximum(usado, (abiertas + previas).sum(axis=1) * lote)
+    return {"usd": usd, "ops": ops, "bruto": bruto, "junto": junto, "ganadas": ganadas, "siguen": siguen, "usado": usado,
+            "duermen": tuple(np.concatenate(v) for v in zip(*duermen, strict=True)) if duermen else None}
 
 
 def correr(m: Mercado, dias: list[int], hasta: int | None = None, u: Mundo = BOLSA) -> dict[str, np.ndarray]:
@@ -372,8 +388,10 @@ def correr(m: Mercado, dias: list[int], hasta: int | None = None, u: Mundo = BOL
     S = np.stack(list(sen.values()))
     pos = {d: i for i, d in enumerate(dias)}
     out = {k: np.zeros((len(dias), len(q))) for k in ("usd", "ops", "bruto", "junto", "ganadas", "siguen", "usado")}
+    traidas, ayer = None, None
     for d in dias:
-        r = sesion(m, d, filas, S, q, hasta if d == m.dia[-1] else None)
+        r = sesion(m, d, filas, S, q, hasta, traidas if ayer == d - 1 else None)
+        traidas, ayer = r["duermen"], d
         for j in range(3):
             if d + j in pos:
                 out["usd"][pos[d + j]] += r["usd"][:, j]
