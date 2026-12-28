@@ -1,21 +1,30 @@
 # PROBABLE practica: predicciones en muchos activos y plazos
 
-Actualizado 28-12 14:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
+Actualizado 28-12 16:00 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
 
-Lleva 3,790 predicciones escritas y 423 ya calificadas en 2 sesiones.
+Lleva 3,790 predicciones escritas y 1,727 ya calificadas en 2 sesiones.
 
 ## Comparación fijada al emitir
 
-Aún no hay sesiones completas con referencia registrada.
+Cada sesión de emisión pesa igual. Solo se incluyen días con todas sus tandas calificadas para ese plazo y con referencia registrada. Se excluyen resultados ausentes y empates de precio. La referencia dice que sube o usa la mayoría anterior frente al grupo (sí en empate). Brier menor es mejor. Dar siempre 50 % obtiene 0,25. Un pronóstico de 50 % no suma acierto.
+
+| pregunta | plazo | sesiones | acierto | referencia | diferencia (pp) | Brier |
+|---|---|---:|---:|---:|---:|---:|
+| sube | 1 hora | 1 | 47.25% | 45.79% | +1.47 | 0.25269 |
+| gana | 1 hora | 1 | 45.42% | 48.72% | -3.30 | 0.25059 |
+| sube | cierre | 1 | 49.08% | 49.08% | +0.00 | 0.25230 |
+| gana | cierre | 1 | 52.38% | 38.83% | +13.55 | 0.24877 |
 
 ## Acierto acumulado por predicción (incluye el histórico)
 
 | pregunta | plazo | calificadas | sesiones | acierto |
 |---|---|---:|---:|---:|
-| ¿sube o baja? | 1 hora | 105 | 1 | 63.8 % |
-| ¿sube o baja? | cierre | 106 | 1 | 59.4 % |
-| ¿le gana a su grupo? | 1 hora | 106 | 1 | 38.7 % |
-| ¿le gana a su grupo? | cierre | 106 | 1 | 45.3 % |
+| ¿sube o baja? | 1 hora | 378 | 2 | 51.9 % |
+| ¿sube o baja? | cierre | 379 | 2 | 52.0 % |
+| ¿sube o baja? | 1 día | 106 | 1 | 59.4 % |
+| ¿le gana a su grupo? | 1 hora | 379 | 2 | 43.5 % |
+| ¿le gana a su grupo? | cierre | 379 | 2 | 50.4 % |
+| ¿le gana a su grupo? | 1 día | 106 | 1 | 54.7 % |
 
 Con menos de unas 60 sesiones esto todavía es ruido: los activos de un mismo día se mueven juntos y cuentan casi como una sola prueba.
 
@@ -23,112 +32,112 @@ Con menos de unas 60 sesiones esto todavía es ruido: los activos de un mismo d�
 
 | activo | calificadas | acierto |
 |---|---:|---:|
-| PG | 4 | 100 % |
-| MRK | 4 | 100 % |
-| BMY | 4 | 100 % |
-| LMT | 4 | 100 % |
-| AAPL | 4 | 100 % |
-| GOOGL | 4 | 75 % |
-| XOM | 4 | 75 % |
-| JPM | 4 | 75 % |
-| DIS | 4 | 75 % |
-| INTC | 4 | 75 % |
-| C | 4 | 75 % |
-| V | 4 | 75 % |
-| PM | 4 | 75 % |
-| LLY | 4 | 75 % |
-| ABT | 4 | 75 % |
-| MS | 4 | 75 % |
-| LOW | 4 | 75 % |
-| COST | 4 | 75 % |
-| UPS | 4 | 75 % |
-| OXY | 4 | 75 % |
-| DUK | 4 | 75 % |
-| NEE | 4 | 75 % |
-| TMO | 4 | 75 % |
-| MDLZ | 4 | 75 % |
-| CL | 4 | 75 % |
-| XLE | 4 | 75 % |
-| XLK | 4 | 75 % |
-| XLY | 4 | 75 % |
-| XLB | 4 | 75 % |
-| SLV | 4 | 75 % |
-| MO | 3 | 67 % |
-| AMZN | 4 | 50 % |
-| JNJ | 4 | 50 % |
-| GE | 4 | 50 % |
-| WFC | 4 | 50 % |
-| PFE | 4 | 50 % |
-| T | 4 | 50 % |
-| VZ | 4 | 50 % |
-| KO | 4 | 50 % |
-| CVX | 4 | 50 % |
-| HD | 4 | 50 % |
-| ORCL | 4 | 50 % |
-| BAC | 4 | 50 % |
-| GILD | 4 | 50 % |
-| CMCSA | 4 | 50 % |
-| UNH | 4 | 50 % |
-| WMT | 4 | 50 % |
-| BA | 4 | 50 % |
-| HON | 4 | 50 % |
-| UNP | 4 | 50 % |
-| MCD | 4 | 50 % |
-| SBUX | 4 | 50 % |
-| NKE | 4 | 50 % |
-| ABBV | 4 | 50 % |
-| MDT | 4 | 50 % |
-| GS | 4 | 50 % |
-| AXP | 4 | 50 % |
-| BLK | 4 | 50 % |
-| AIG | 4 | 50 % |
-| QCOM | 4 | 50 % |
-| CVS | 4 | 50 % |
-| CAT | 4 | 50 % |
-| COP | 4 | 50 % |
-| EOG | 4 | 50 % |
-| SO | 4 | 50 % |
-| ACN | 4 | 50 % |
-| MA | 4 | 50 % |
-| F | 4 | 50 % |
-| GM | 4 | 50 % |
-| NVDA | 4 | 50 % |
-| MSFT | 4 | 50 % |
-| NFLX | 4 | 50 % |
-| FCX | 4 | 50 % |
-| SCCO | 4 | 50 % |
-| SPY | 4 | 50 % |
-| QQQ | 4 | 50 % |
-| IWM | 4 | 50 % |
-| DIA | 4 | 50 % |
-| XLF | 4 | 50 % |
-| XLV | 4 | 50 % |
-| XLI | 4 | 50 % |
-| XLP | 4 | 50 % |
-| XLU | 4 | 50 % |
-| EEM | 4 | 50 % |
-| EFA | 4 | 50 % |
-| GLD | 4 | 50 % |
-| SMH | 4 | 50 % |
-| PEP | 4 | 25 % |
-| IBM | 4 | 25 % |
-| AMGN | 4 | 25 % |
-| USB | 4 | 25 % |
-| TXN | 4 | 25 % |
-| ADBE | 4 | 25 % |
-| CRM | 4 | 25 % |
-| SPG | 4 | 25 % |
-| AMD | 4 | 25 % |
-| AVGO | 4 | 25 % |
-| CSCO | 4 | 0 % |
-| MMM | 4 | 0 % |
-| SLB | 4 | 0 % |
-| TGT | 4 | 0 % |
-| TSLA | 4 | 0 % |
-| META | 4 | 0 % |
-| TLT | 4 | 0 % |
-| IEF | 4 | 0 % |
-| USO | 4 | 0 % |
+| LOW | 10 | 80 % |
+| XOM | 18 | 72 % |
+| MRK | 18 | 72 % |
+| BMY | 18 | 72 % |
+| COP | 18 | 72 % |
+| F | 18 | 72 % |
+| TMO | 10 | 70 % |
+| TXN | 18 | 67 % |
+| UPS | 18 | 67 % |
+| GM | 18 | 67 % |
+| AMD | 18 | 67 % |
+| TSLA | 18 | 67 % |
+| XLB | 18 | 67 % |
+| NEE | 14 | 64 % |
+| MDLZ | 14 | 64 % |
+| KO | 18 | 61 % |
+| PM | 18 | 61 % |
+| BLK | 18 | 61 % |
+| NVDA | 18 | 61 % |
+| AAPL | 18 | 61 % |
+| QQQ | 18 | 61 % |
+| XLV | 18 | 61 % |
+| XLI | 18 | 61 % |
+| GILD | 10 | 60 % |
+| MO | 17 | 59 % |
+| MS | 14 | 57 % |
+| QCOM | 14 | 57 % |
+| USO | 14 | 57 % |
+| GOOGL | 18 | 56 % |
+| JNJ | 18 | 56 % |
+| GE | 18 | 56 % |
+| JPM | 18 | 56 % |
+| DIS | 18 | 56 % |
+| INTC | 18 | 56 % |
+| C | 18 | 56 % |
+| NKE | 18 | 56 % |
+| TGT | 18 | 56 % |
+| CAT | 18 | 56 % |
+| OXY | 18 | 56 % |
+| XLE | 18 | 56 % |
+| XLK | 18 | 56 % |
+| XLP | 18 | 56 % |
+| XLY | 18 | 56 % |
+| SLV | 18 | 56 % |
+| AMZN | 18 | 50 % |
+| WFC | 18 | 50 % |
+| PG | 14 | 50 % |
+| CVX | 18 | 50 % |
+| BAC | 14 | 50 % |
+| UNH | 18 | 50 % |
+| BA | 14 | 50 % |
+| HON | 10 | 50 % |
+| UNP | 18 | 50 % |
+| MCD | 14 | 50 % |
+| SBUX | 14 | 50 % |
+| ABBV | 10 | 50 % |
+| GS | 10 | 50 % |
+| AIG | 10 | 50 % |
+| ADBE | 18 | 50 % |
+| CRM | 18 | 50 % |
+| LMT | 10 | 50 % |
+| ACN | 10 | 50 % |
+| CL | 18 | 50 % |
+| SPG | 6 | 50 % |
+| FCX | 18 | 50 % |
+| SCCO | 14 | 50 % |
+| DIA | 10 | 50 % |
+| XLF | 14 | 50 % |
+| GLD | 14 | 50 % |
+| T | 18 | 44 % |
+| ORCL | 18 | 44 % |
+| CMCSA | 18 | 44 % |
+| WMT | 18 | 44 % |
+| SLB | 18 | 44 % |
+| USB | 18 | 44 % |
+| AXP | 18 | 44 % |
+| EOG | 18 | 44 % |
+| AVGO | 18 | 44 % |
+| SPY | 18 | 44 % |
+| IWM | 18 | 44 % |
+| XLU | 18 | 44 % |
+| EFA | 18 | 44 % |
+| SMH | 18 | 44 % |
+| HD | 14 | 43 % |
+| TLT | 14 | 43 % |
+| MMM | 10 | 40 % |
+| COST | 10 | 40 % |
+| V | 18 | 39 % |
+| LLY | 18 | 39 % |
+| ABT | 18 | 39 % |
+| SO | 18 | 39 % |
+| MA | 18 | 39 % |
+| MSFT | 18 | 39 % |
+| NFLX | 18 | 39 % |
+| EEM | 18 | 39 % |
+| PFE | 18 | 33 % |
+| PEP | 18 | 33 % |
+| CVS | 18 | 33 % |
+| DUK | 18 | 33 % |
+| AMGN | 14 | 29 % |
+| MDT | 14 | 29 % |
+| VZ | 18 | 28 % |
+| IEF | 18 | 28 % |
+| META | 18 | 22 % |
+| CSCO | 18 | 11 % |
+| IBM | 14 | 7 % |
 
 ## Por herramienta
 
@@ -136,86 +145,87 @@ Cada una predice sola cuando ve algo. La última columna usa como referencia ret
 
 | herramienta | calificadas | acierto | diferencia (puntos) |
 |---|---:|---:|---:|
-| 30 min · figura fibonacci | 4 | 100 % | +50.0 |
-| diario · rsi_reversion | 16 | 94 % | +37.5 |
-| diario · ut_bot | 88 | 76 % | +11.4 |
-| diario · figura linea_tendencia | 56 | 70 % | +7.1 |
-| diario · heikin_ashi | 367 | 64 % | +2.7 |
-| hueco | 415 | 62 % | +2.4 |
-| 5 días | 423 | 61 % | +1.9 |
-| 30 min · medias_10_30 | 423 | 61 % | +1.9 |
-| 5 días vs grupo | 423 | 61 % | +1.7 |
-| 30 min · adx_dmi | 283 | 66 % | +1.4 |
-| 30 min · ut_bot | 144 | 60 % | +1.4 |
-| diario · gann_cuadrado9 | 99 | 60 % | +1.0 |
-| 30 min · rsi_tendencia | 400 | 61 % | +1.0 |
-| 30 min · ichimoku_nube | 407 | 61 % | +1.0 |
-| 30 min · impulso_20 | 423 | 60 % | +0.9 |
-| 30 min · heikin_ashi | 388 | 60 % | +0.8 |
-| ayer | 419 | 60 % | +0.7 |
-| ayer vs grupo | 419 | 59 % | +0.5 |
-| 30 min · supertrend | 423 | 59 % | +0.5 |
-| 30 min · sar_parabolico | 423 | 59 % | +0.5 |
-| 30 min · ichimoku_tenkan_kijun | 419 | 59 % | +0.2 |
-| 30 min · donchian_20 | 320 | 63 % | +0.0 |
-| diario · soporte_resistencia | 56 | 55 % | +0.0 |
-| diario · hull | 80 | 61 % | +0.0 |
-| 30 min · bollinger_ruptura | 248 | 61 % | +0.0 |
-| 30 min · figura soporte_resistencia | 108 | 62 % | +0.0 |
-| diario · wavetrend | 8 | 62 % | +0.0 |
-| 30 min · velas_envolvente | 12 | 92 % | +0.0 |
-| 30 min · figura bandera | 72 | 76 % | +0.0 |
-| 30 min · figura linea_tendencia | 116 | 66 % | +0.0 |
-| diario · figura doble_suelo_techo | 4 | 100 % | +0.0 |
-| día | 423 | 59 % | -0.2 |
-| última hora | 423 | 59 % | -0.2 |
-| SPY hoy | 423 | 58 % | -0.5 |
-| diario · chandelier | 92 | 62 % | -1.1 |
-| tendencias a favor | 376 | 58 % | -2.7 |
-| 30 min · squeeze | 104 | 53 % | -3.8 |
-| 30 min · precio_media_200 | 423 | 55 % | -4.3 |
-| 30 min · macd | 423 | 54 % | -4.5 |
-| 30 min · gann_cuadrado9 | 20 | 65 % | -5.0 |
-| diario · rsi_tendencia | 188 | 52 % | -5.9 |
-| lugar en 20 días | 419 | 53 % | -6.0 |
-| diario · estocastico | 100 | 53 % | -6.0 |
-| diario · hueco | 56 | 57 % | -7.1 |
-| diario · sar_parabolico | 423 | 52 % | -7.3 |
-| día vs grupo | 419 | 51 % | -8.1 |
-| última hora vs grupo | 419 | 51 % | -8.1 |
-| 30 min · hull | 48 | 52 % | -8.3 |
-| diario · figura soporte_resistencia | 12 | 67 % | -8.3 |
-| 30 min · fibonacci | 12 | 50 % | -8.3 |
-| 30 min · chandelier | 40 | 48 % | -10.0 |
-| diario · bollinger_reversion | 20 | 50 % | -10.0 |
-| diario · bollinger_ruptura | 20 | 50 % | -10.0 |
-| día vs grupo en la tarde | 419 | 49 % | -10.3 |
-| diario · macd | 423 | 48 % | -10.6 |
-| 30 min · medias_50_200 | 423 | 47 % | -12.1 |
-| diario · medias_50_200 | 423 | 47 % | -12.3 |
-| diario · ichimoku_nube | 351 | 43 % | -13.7 |
-| diario · precio_media_200 | 423 | 45 % | -14.2 |
-| diario · fibonacci | 40 | 35 % | -15.0 |
-| 20 días | 423 | 43 % | -16.1 |
-| 30 min · estocastico | 300 | 42 % | -16.3 |
-| 20 días vs grupo | 423 | 42 % | -17.0 |
-| 30 min · reversion_5 | 423 | 42 % | -17.0 |
-| diario · impulso_20 | 423 | 41 % | -17.5 |
-| diario · medias_10_30 | 423 | 41 % | -17.7 |
-| diario · reversion_5 | 423 | 41 % | -17.7 |
-| diario · ichimoku_tenkan_kijun | 419 | 39 % | -19.1 |
-| 30 min · soporte_resistencia | 403 | 40 % | -19.4 |
-| 30 min · figura doble_suelo_techo | 20 | 50 % | -20.0 |
-| diario · supertrend | 423 | 38 % | -20.6 |
-| diario · donchian_20 | 36 | 42 % | -22.2 |
-| 30 min · bollinger_reversion | 248 | 39 % | -22.6 |
-| diario · squeeze | 64 | 33 % | -25.0 |
-| diario · velas_envolvente | 40 | 35 % | -25.0 |
-| 30 min · figura canal | 72 | 44 % | -25.0 |
-| 30 min · rsi_reversion | 204 | 36 % | -28.4 |
-| diario · figura canal | 32 | 31 % | -31.2 |
-| diario · adx_dmi | 100 | 35 % | -32.0 |
-| diario · figura fibonacci | 51 | 27 % | -39.2 |
+| diario · rsi_reversion | 84 | 76 % | +23.8 |
+| diario · bollinger_reversion | 114 | 68 % | +14.9 |
+| 30 min · wavetrend | 168 | 64 % | +14.3 |
+| diario · soporte_resistencia | 284 | 58 % | +4.9 |
+| diario · estocastico | 474 | 57 % | +4.0 |
+| 30 min · ut_bot | 576 | 58 % | +2.4 |
+| 30 min · velas_envolvente | 134 | 53 % | +1.5 |
+| 30 min · figura linea_tendencia | 326 | 62 % | +0.9 |
+| diario · hull | 328 | 55 % | +0.6 |
+| 30 min · soporte_resistencia | 1,561 | 55 % | +0.6 |
+| 30 min · estocastico | 906 | 55 % | +0.2 |
+| diario · chandelier | 394 | 59 % | +0.0 |
+| 30 min · figura soporte_resistencia | 182 | 65 % | +0.0 |
+| 30 min · figura bandera | 156 | 62 % | +0.0 |
+| 30 min · heikin_ashi | 1,446 | 54 % | -0.4 |
+| última hora | 1,723 | 53 % | -0.8 |
+| diario · fibonacci | 160 | 57 % | -1.2 |
+| diario · reversion_5 | 1,719 | 52 % | -1.9 |
+| hueco | 1,711 | 52 % | -2.0 |
+| diario · figura canal | 160 | 52 % | -2.5 |
+| 30 min · gann_cuadrado9 | 74 | 54 % | -2.7 |
+| última hora vs grupo | 1,709 | 51 % | -2.8 |
+| 30 min · bollinger_ruptura | 448 | 58 % | -2.9 |
+| 5 días vs grupo | 1,727 | 51 % | -3.2 |
+| diario · heikin_ashi | 1,531 | 51 % | -3.4 |
+| diario · sar_parabolico | 1,727 | 51 % | -3.4 |
+| 30 min · figura fibonacci | 58 | 47 % | -3.4 |
+| diario · figura linea_tendencia | 336 | 51 % | -3.6 |
+| SPY hoy | 1,727 | 50 % | -3.6 |
+| 30 min · donchian_20 | 684 | 55 % | -3.7 |
+| 30 min · squeeze | 212 | 55 % | -3.8 |
+| 30 min · rsi_reversion | 610 | 52 % | -3.9 |
+| día | 1,719 | 50 % | -4.0 |
+| diario · figura fibonacci | 213 | 49 % | -4.2 |
+| 30 min · sar_parabolico | 1,727 | 49 % | -4.6 |
+| diario · macd | 1,727 | 49 % | -5.2 |
+| día vs grupo | 1,713 | 49 % | -5.2 |
+| día vs grupo en la tarde | 1,369 | 49 % | -5.4 |
+| 30 min · medias_50_200 | 1,727 | 49 % | -5.5 |
+| 30 min · macd | 1,727 | 49 % | -5.5 |
+| diario · figura doble_suelo_techo | 18 | 50 % | -5.6 |
+| tendencias a favor | 1,364 | 49 % | -5.7 |
+| 30 min · chandelier | 132 | 53 % | -6.1 |
+| 30 min · reversion_5 | 1,711 | 48 % | -6.2 |
+| 30 min · medias_10_30 | 1,727 | 48 % | -6.3 |
+| diario · medias_50_200 | 1,727 | 48 % | -6.4 |
+| 30 min · precio_media_200 | 1,727 | 48 % | -6.5 |
+| lugar en 20 días | 1,713 | 47 % | -6.5 |
+| 30 min · ichimoku_nube | 1,635 | 48 % | -6.6 |
+| ayer | 1,721 | 47 % | -6.9 |
+| 20 días | 1,715 | 47 % | -6.9 |
+| diario · gann_cuadrado9 | 385 | 44 % | -7.0 |
+| 5 días | 1,727 | 47 % | -7.2 |
+| diario · impulso_20 | 1,727 | 47 % | -7.3 |
+| 30 min · impulso_20 | 1,723 | 47 % | -7.3 |
+| 30 min · rsi_tendencia | 1,460 | 47 % | -7.5 |
+| 30 min · ichimoku_tenkan_kijun | 1,697 | 46 % | -7.5 |
+| 20 días vs grupo | 1,723 | 46 % | -7.8 |
+| diario · supertrend | 1,727 | 46 % | -7.9 |
+| 30 min · adx_dmi | 1,233 | 46 % | -7.9 |
+| diario · medias_10_30 | 1,727 | 46 % | -8.3 |
+| diario · precio_media_200 | 1,727 | 45 % | -8.9 |
+| diario · squeeze | 320 | 43 % | -9.4 |
+| diario · ichimoku_tenkan_kijun | 1,717 | 44 % | -9.6 |
+| 30 min · supertrend | 1,727 | 44 % | -9.6 |
+| diario · hueco | 300 | 45 % | -10.0 |
+| diario · wavetrend | 48 | 56 % | -10.4 |
+| diario · rsi_tendencia | 826 | 43 % | -10.9 |
+| diario · ut_bot | 344 | 45 % | -11.0 |
+| ayer vs grupo | 1,709 | 43 % | -11.4 |
+| diario · ichimoku_nube | 1,435 | 42 % | -11.8 |
+| 30 min · figura canal | 228 | 48 % | -14.0 |
+| diario · donchian_20 | 250 | 36 % | -18.8 |
+| 30 min · bollinger_reversion | 448 | 42 % | -19.0 |
+| diario · adx_dmi | 374 | 36 % | -19.0 |
+| diario · figura soporte_resistencia | 66 | 30 % | -19.7 |
+| diario · bollinger_ruptura | 114 | 32 % | -20.2 |
+| 30 min · figura doble_suelo_techo | 38 | 42 % | -23.7 |
+| diario · velas_envolvente | 72 | 29 % | -25.0 |
+| 30 min · hull | 164 | 45 % | -25.6 |
+| 30 min · fibonacci | 42 | 38 % | -26.2 |
 
 ## Pronósticos pendientes de la última tanda (2026-12-28, 14:30)
 
