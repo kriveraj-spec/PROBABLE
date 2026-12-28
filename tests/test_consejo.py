@@ -78,7 +78,7 @@ def test_decide_antes_una_sola_vez_y_no_cuenta_dos_veces_la_misma_causa():
     assert sum("Le hago caso" in f for f in co.frases(voces, w)) == 1
     assert co.decidir(voces, w, temprano, ya) == []
     tarde = datetime(2026, 12, 23, 20, 45, tzinfo=UTC)  # 15:45 NY
-    assert co.decidir(voces, w, tarde, set()) == []
+    assert [x["pieza"] for x in co.decidir(voces, w, tarde, set())] == ["enero"]  # la suya entra el 30: todavía hay tiempo
     assert not co.a_tiempo("2026-12-24", "cierre", datetime(2026, 12, 24, 17, 45, tzinfo=UTC), time(13, 0))
 
 

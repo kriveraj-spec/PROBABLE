@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche
+
+- **Pedido de Rivera:** «que pueda integrar todos los conocimientos y todos los PRs o cosas buenas que sacamos» y «siga corriendo siempre por su cuenta buscando mejoras, innovaciones».
+- **Se revisa sola** (`probable/integracion.py`): encontró unas 30 pruebas viejas sin veredicto a la vista y el rebote de enero sin conectar. Ya está todo unido. Responde «¿qué tienes conectado?», y un PR que deje algo suelto no pasa las pruebas hasta decir dónde se usa.
+- **Experimentos nuevos:** antes solo combinaba fechas. Ahora también 16 momentos del mercado (RSI, MACD, máximos, mínimos, saltos, tres caídas, crédito, bonos, petróleo) y 6 filtros más. Los ve al cierre y entra al cierre siguiente. El juez no cambia: elige en 2016–21, comprueba en 2022–24, ataca en 1994–2015 y 2025 sigue sellado.
+- **Más seguido:** otra tanda cada 4 horas o más, cuando la cuenta paper despierta al sistema. La primera del día hace además sus decisiones simuladas. `coordinacion/APAGAR_PROBABLE` la sigue apagando.
+- **Rebote de enero en el consejo:** 100 acciones contra SPY, del 30 de diciembre al 7 de enero. Lo anota y lo califica, pero no vota: desde 2010 su p es 0,09. Sirve si llega a main antes del cierre del 30.
+- **Cuidado:** más ideas probadas es más ocasión de acertar por suerte, y por eso la exigencia sube con cada prueba. Lo más probable es que casi todas fallen.
+- No toca órdenes, `paper.yml` ni lo que corre en vivo.
+
 ## 27 de diciembre de 2026 · Claude · Las acciones que suben de noche no siguen subiendo de noche (LAB-MM7)
 
 - **Prueba:** cada mes, ordenar 134 empresas por lo que ganaron de noche. El mes siguiente, comprar las 20 mejores cada noche contra las 20 peores, y al revés de día. Se juzga en 2016–2024, posteriores al artículo. Reglas subidas antes ([protocolo](../investigacion/LAB_MM7.md), [resultados](../investigacion/LAB_MM7_resultados.md)).

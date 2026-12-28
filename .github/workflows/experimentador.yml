@@ -9,7 +9,9 @@ on:
   schedule:
     - cron: "3 9 * * *"
   # GitHub se salta a veces los horarios programados (11 y 23 de diciembre). Respaldo: tras cada corrida de la
-  # cuenta paper (que despierta cron-job.org) se revisa si ya hubo tanda hoy; si no, corre. No toca paper.yml.
+  # cuenta paper (que despierta cron-job.org) se revisa cuándo fue la última tanda. No toca paper.yml.
+  # Desde el 28-dic-2026 (Rivera: «que siga corriendo siempre por su cuenta buscando mejoras») no espera a la noche: si pasaron
+  # 4 horas prueba otra tanda. La primera del día hace todo; las demás solo eligen, pre-registran y prueban.
   workflow_run:
     workflows: ["Cuenta paper"]
     types: [completed]
@@ -18,6 +20,10 @@ on:
       presupuesto:
         description: "Experimentos por noche (auto = según su energía)"
         default: "auto"
+      prueba:
+        description: "Ensayo: guarda en experimentador-prueba y no toca la rama real"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,6 +38,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       correr: ${{ steps.d.outputs.correr }}
+      primera: ${{ steps.d.outputs.primera }}
     steps:
       - id: d
         env:
@@ -43,16 +50,24 @@ jobs:
                "https://api.github.com/repos/${{ github.repository }}/contents/coordinacion/APAGAR_PROBABLE?ref=main" >/dev/null; then
             echo "Apagada por Rivera"; echo "correr=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if [ "$EVENTO" != "workflow_run" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          hoy=$(TZ=America/New_York date +%F)
+          if [ "$EVENTO" != "workflow_run" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; echo "primera=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           git init -q t && cd t
+          ultima=ninguna
           if git fetch -q --depth 1 "$URL" experimentador; then
-            ultima=$(git show FETCH_HEAD:salidas/experimentos_preregistro.json | python3 -c "import json,sys,datetime,zoneinfo;t=datetime.datetime.fromisoformat(json.load(sys.stdin)['preregistrado']);print(t.astimezone(zoneinfo.ZoneInfo('America/New_York')).date())" || echo ninguna)
-          else
-            ultima=ninguna
+            ultima=$(git show FETCH_HEAD:salidas/experimentos_preregistro.json | python3 -c "import json,sys;print(json.load(sys.stdin)['preregistrado'])" || echo ninguna)
           fi
-          echo "Última tanda: $ultima · hoy (NY): $hoy"
-          if [ "$ultima" = "$hoy" ]; then echo "correr=false" >> "$GITHUB_OUTPUT"; else echo "correr=true" >> "$GITHUB_OUTPUT"; fi
+          ULTIMA="$ultima" python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import os
+          import sys
+          from datetime import UTC, datetime, timedelta
+          from zoneinfo import ZoneInfo
+          ny, ahora, u = ZoneInfo("America/New_York"), datetime.now(UTC), os.environ["ULTIMA"]
+          t = None if u == "ninguna" else datetime.fromisoformat(u)
+          primera = t is None or t.astimezone(ny).date() != ahora.astimezone(ny).date()
+          correr = primera or ahora - t >= timedelta(hours=4)
+          print(f"Última tanda: {u}. ¿Primera de hoy? {primera}. ¿Corre? {correr}", file=sys.stderr)
+          print(f"correr={str(correr).lower()}\nprimera={str(primera).lower()}")
+          PY
 
   experimentar:
     needs: decidir
@@ -63,7 +78,9 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       PYTHONIOENCODING: utf-8
-      RAMA: experimentador
+      RAMA: ${{ inputs.prueba && 'experimentador-prueba' || 'experimentador' }}
+      FUERZA: ${{ inputs.prueba && '--force' || '' }}
+      PRIMERA: ${{ needs.decidir.outputs.primera }}
       URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
     steps:
       - uses: actions/checkout@v5
@@ -75,8 +92,10 @@ jobs:
       - name: Lo que ya experimentó (rama experimentador, con historia)
         run: |
           E="$RUNNER_TEMP/exp"
-          if git clone -q --depth 50 --branch "$RAMA" "$URL" "$E"; then
+          if git clone -q --depth 50 --branch experimentador "$URL" "$E"; then
             echo "Rama existente"
+            # El ensayo parte de lo real y empieza de cero cada vez, en su propia rama.
+            if [ "$RAMA" != experimentador ]; then git -C "$E" switch -q -c "$RAMA"; fi
           else
             mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
           fi
@@ -92,6 +111,7 @@ jobs:
       - name: 1 · Elegir y pre-registrar (sin mirar precios)
         run: |
           uv run --locked --no-sync python -m herramientas.experimentador preregistrar --presupuesto "${{ inputs.presupuesto || 'auto' }}"
+          if [ "$PRIMERA" = "true" ]; then
           # Sombra: señales de las próximas sesiones, anotadas antes de abrir (van en el mismo commit de pre-registro).
           uv run --locked --no-sync python -m herramientas.experimentador sombra-agendar || { echo "::warning::sombra-agendar falló"; echo "sombra-agendar" >> "$RUNNER_TEMP/fallos"; }
           # Su libro: revisa sus ideas y decide sus órdenes simuladas (compromisos) antes de abrir, en el mismo commit.
@@ -104,6 +124,7 @@ jobs:
           uv run --locked --no-sync python -m herramientas.rangos anotar || { echo "::warning::rangos anotar falló"; echo "rangos anotar" >> "$RUNNER_TEMP/fallos"; }
           uv run --locked --no-sync python -m herramientas.lectura anotar || { echo "::warning::lectura anotar falló"; echo "lectura anotar" >> "$RUNNER_TEMP/fallos"; }
           uv run --locked --no-sync python -m herramientas.trader anotar || { echo "::warning::trader anotar falló"; echo "trader anotar" >> "$RUNNER_TEMP/fallos"; }
+          fi
           E="$RUNNER_TEMP/exp"
           mkdir -p "$E/salidas" "$E/coordinacion"
           cp salidas/trader.jsonl salidas/rangos.jsonl salidas/lectura.json salidas/planes.jsonl "$E/salidas/" 2>/dev/null || true
@@ -117,7 +138,7 @@ jobs:
           cd "$E"
           git add -A
           git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Pre-registro de la tanda (corrida ${{ github.run_id }})"
-          git push -q origin "$RAMA"
+          git push -q $FUERZA origin "$RAMA"
       - name: Memoria larga 1994–2024 (Kenneth French y Tesoro; no cambia, se guarda entre noches)
         uses: actions/cache@v4
         with:
@@ -125,9 +146,11 @@ jobs:
           key: memoria-larga-1994-2024
       - name: 2 · Calificar la sombra (señales anotadas antes) y probar a ciegas
         run: |
+          if [ "$PRIMERA" = "true" ]; then
           uv run --locked --no-sync python -m herramientas.experimentador sombra-calificar || { echo "::warning::sombra-calificar falló"; echo "sombra-calificar" >> "$RUNNER_TEMP/fallos"; }
           uv run --locked --no-sync python -m herramientas.experimentador libro-cerrar || { echo "::warning::libro-cerrar falló"; echo "libro-cerrar" >> "$RUNNER_TEMP/fallos"; }
           uv run --locked --no-sync python -m herramientas.consejo calificar || { echo "::warning::consejo calificar falló"; echo "consejo calificar" >> "$RUNNER_TEMP/fallos"; }
+          fi
           uv run --locked --no-sync python -m herramientas.experimentador probar datos
       - name: Guardar resultados
         run: |
@@ -143,7 +166,7 @@ jobs:
           cd "$E"
           git add -A
           git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Resultados de la tanda (corrida ${{ github.run_id }})"
-          git push -q origin "$RAMA"
+          git push -q $FUERZA origin "$RAMA"
       - name: ¿Falló algún paso?
         if: always()
         run: |
