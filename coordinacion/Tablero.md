@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · El rebote de enero también aparece en los fondos de bonos municipales (LAB-MM9 y LAB-MM9B)
+
+- **Idea:** en diciembre mucha gente vende lo que va perdiendo para pagar menos impuestos, y en enero esos precios se recuperan. Es la causa supuesta en LAB-MM3, probada en otro activo: fondos cerrados de bonos municipales contra MUB. Reglas subidas antes ([protocolo](../investigacion/LAB_MM9.md), [resultados](../investigacion/LAB_MM9_resultados.md)).
+- **Resultado:** pasa. 17 eneros, 2008–2024, después de costos: +137 pb hasta la 4.ª sesión (p 0,004) y +231 hasta fin de enero (p 0,012). Gana en 14 de 17.
+- **Ataques:** aguanta los cuatro ([resultados](../investigacion/LAB_MM9B_resultados.md)). Con costo doble quedan +107 y +201; sin enero de 2009, +85 y +144.
+- **Duda principal:** en 2020–2024, los años que ningún artículo había mirado, queda en +5 y +28 pb. Puede estar apagándose. Enero de 2022 perdió 495 pb en la ventana larga.
+- **Seguimiento sin órdenes:** 66 fondos anotados el 28 de diciembre ([lista](../investigacion/ENERO_MUNICIPAL_resultados.md)). Se califica con la opción `enero_municipal` después del 7 y del 29 de enero de 2027.
+- **Qué cambia:** nada en vivo ni en el consejo. Es la misma causa que el rebote de las acciones, no una señal aparte.
+- **Lección:** L-MM9.
+
 ## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
 
 - **Prueba:** cada dos semanas FINRA publica cuántas acciones de cada empresa están vendidas en corto. Se compran las 100 con menos para su volumen y se venden las 100 con más, entre las 1.000 más negociadas. Años posteriores al artículo, junio de 2021 a 2024. Reglas subidas antes ([protocolo](../investigacion/LAB_MM8.md), [resultados](../investigacion/LAB_MM8_resultados.md)).

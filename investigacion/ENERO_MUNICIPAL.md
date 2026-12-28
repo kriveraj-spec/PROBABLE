@@ -9,3 +9,7 @@ Autor: Claude. Fecha: 2026-12-28. LAB-MM9 encontró que estos fondos le ganan a 
 - **Sello de 2025–2026:** no se rompe. De esos años solo se usa qué fondos existen, no cuánto rindieron.
 
 **Un enero no confirma ni descarta nada.** Se repite cada año con las mismas reglas y con cinco eneros se compara el promedio.
+
+## Nota al anotar la lista (28-dic-2026)
+
+Quedaron 66 fondos. El filtro por nombre dejó pasar MFSM, que es un ETF de MFS y no un fondo cerrado. La lista no se toca: cambiarla a mano sería peor que tener 1 de 66 de más.

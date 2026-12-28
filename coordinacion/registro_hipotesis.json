@@ -3348,8 +3348,17 @@
     "familia": "eventos",
     "informacion": "los mismos 17 eneros de LAB-MM9; ataque escrito después de ver ese resultado; una ventana aguanta si cumple los cuatro",
     "frecuencia": "anual",
-    "etiqueta": "",
-    "documento": "investigacion/LAB_MM9B.md",
-    "fases": {}
+    "etiqueta": "33091e4",
+    "documento": "investigacion/LAB_MM9B_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0307,
+        "exceso": 0.0107,
+        "variantes": 8,
+        "potencia": 0.5,
+        "nota": "p más alta de los ataques que la piden en la ventana corta: costo doble, +107 pb netos. Las dos ventanas aguantan los cuatro ataques. Entrar un día después deja +97 (p 0,051) y +191 (p 0,032). Son los mismos 17 eneros de LAB-MM9, no datos nuevos. La potencia no se declaró y queda la de por defecto",
+        "umbral": 0.05
+      }
+    }
   }
 ]
