@@ -2551,8 +2551,17 @@
     "familia": "seleccion_acciones",
     "informacion": "cuentas de las empresas (valor en libros, rentabilidad, crecimiento de activos) e impulso de doce meses en empresas grandes de cuatro regiones",
     "frecuencia": "mensual",
-    "etiqueta": "",
-    "documento": "investigacion/LAB_QC1.md",
-    "fases": {}
+    "etiqueta": "LAB-QC1",
+    "documento": "investigacion/LAB_QC1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.047,
+        "exceso": 0.0076,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "+0,76 % al año sobre el índice en 1994–2024 y en las cuatro regiones, pero +0,10 % desde 2010 (p 0,39) y negativa ahí en EE. UU., Europa y Japón. Con costo doble queda en +0,34 %.",
+        "umbral": 0.05
+      }
+    }
   }
 ]

@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 54 hipótesis (9791 variantes en diseño) y 47 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 55 hipótesis (9792 variantes en diseño) y 47 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -870,5 +870,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-QC1: Qué comprar: mezcla fija de empresas grandes baratas, rentables, prudentes y con impulso contra el índice de su región, cuatro regiones, 1994–2024
 
 Usa cuentas de las empresas (valor en libros, rentabilidad, crecimiento de activos) e impulso de doce meses en empresas grandes de cuatro regiones, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_QC1.md`.
+En diseño la superó: p = 0.047 (umbral 0.05), exceso medio +0.760 %, 1 variante(s). +0,76 % al año sobre el índice en 1994–2024 y en las cuatro regiones, pero +0,10 % desde 2010 (p 0,39) y negativa ahí en EE. UU., Europa y Japón. Con costo doble queda en +0,34 %..
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_QC1_resultados.md`.
