@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Miles de cuentas para separar suerte de acierto (LAB-MC1)
+
+- **Pedido de Rivera:** varias operaciones a la vez, miles de cuentas para ver cuál es la real, cada una con su porqué, y sin límite de dinero para entrar.
+- **Prueba:** 4.000 caminos y 1.000 monedas con tope, y 1.500 cuentas sin tope. Cada 20 sesiones se eligen 40 con el pasado y se juzgan en las siguientes, 2022–2024 ([protocolo](../investigacion/LAB_MC1.md), [resultados](../investigacion/LAB_MC1_resultados.md)).
+- **Resultado:** no pasa. Las elegidas ganan +1,34 pb por sesión tras costos (p 0,108) y +1,45 aparte de SPY (p 0,091). Sí superan a las monedas elegidas igual (+1,96, p 0,025). Hacían falta las tres.
+- **Entrar sin tope:** no rinde más por dólar (−1,36 pb, p 0,96).
+- **Qué cambia:** desde el 29 de diciembre las 6.500 cuentas corren en vivo en la rama `cuentas` (`coordinacion/Miles.md`), sin órdenes. Se juzgan a las 60 sesiones o más con las mismas pruebas. No se buscan variantes con estos años.
+- **Lección:** L-MC1.
+
 ## 28 de diciembre de 2026 · Claude · Quitarle el mercado a cada apuesta (LAB-NM1)
 
 - **Pedido de Rivera:** «corrigue ese error del 70%».
