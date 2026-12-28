@@ -958,3 +958,9 @@ Estimación interna de ventaja: 0.1 %. Decisión: **descartar**. Detalle en `inv
 Usa proceso completo de elección de ideas de fechas y momentos, repetido cada año con el pasado, 1994-2024, con frecuencia mensual.
 En diseño no la superó: p = 0.792 (umbral 0.05), exceso medio -0.030 %, 1 variante(s). 4.534 operaciones, 2000–2024. Lo elegido deja −3,0 pb por operación tras costos (p 0,79); 8,3 pb mejor que lo no elegido (p 0,011). Un activo +0,5 y canasta −10,8. La potencia es la de por defecto.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_WF1_resultados.md`.
+
+### LAB-WF2: Si lo que elige el experimentador con seis años de pasado gana neto el año siguiente cuando se mantiene de uno a tres meses, cada año de 2000 a 2024
+
+Usa proceso completo de elección de ideas mantenidas 20, 40 y 60 sesiones, repetido cada año con el pasado, 1994-2024, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_WF2.md`.
