@@ -2206,6 +2206,27 @@
     "empresas grandes"
    ],
    "referencia": "L-MM8"
+  },
+  {
+   "id": "LAB-R10",
+   "que": "hueco invertido (IFVG) en el Nasdaq 100 a 1 minuto, con y sin romper el alto o bajo de Asia, Londres o Nueva York; y bajo más bajo (o alto más alto) que se recupera, con más o con menos volumen que en el primero, en ocho activos",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "Acierta casi lo mismo que entrar al azar a esa hora con igual stop y objetivo: IFVG 48,6 % contra 49,4 % (20.524 operaciones); tras romper una sesión, 52,0 % contra 49,9 % (2.087); bajo más bajo con más volumen 47,4 % contra 47,2 % (74.097) y con menos 46,2 % contra 45,4 % (46.003). Después de costos las cuatro pierden en las dos mitades.",
+   "rasgos": [
+    "IFVG",
+    "hueco invertido",
+    "stop hunt",
+    "barrido de liquidez a 1 minuto",
+    "bajo más bajo",
+    "volumen del segundo bajo",
+    "sesiones de Asia y Londres",
+    "MNQ"
+   ],
+   "referencia": "L-R10"
   }
  ]
 }

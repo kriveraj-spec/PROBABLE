@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · El hueco invertido (IFVG) y el bajo más bajo según su volumen (LAB-R10)
+
+- **Pedido de Rivera:** cinco capturas de un video de Instagram y su idea: «toca bajo, luego sube y baja más que el bajo y luego depende del volumen… sube otra vez y al revés».
+- **Qué se probó:** cuatro reglas a 1 minuto fijadas antes de ver resultados. El IFVG del video y el del comentario (tras romper Asia, Londres o Nueva York) en el Nasdaq 100, 2011–2024; la idea de Rivera con más y con menos volumen en ocho activos, 2016–2024.
+- **Resultado:** ninguna pasa. Aciertan casi igual que entrar al azar a la misma hora con el mismo stop y objetivo, y pierden tras costos en las dos mitades ([resultados](../investigacion/LAB_R10_resultados.md)).
+- **Pista, no adoptada:** pedir antes la ruptura de una sesión acierta 52,0 % contra 49,9 %, en 2.087 operaciones. No paga el costo.
+- Van 21 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
+
 ## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
 
 - **Prueba:** cada dos semanas FINRA publica cuántas acciones de cada empresa están vendidas en corto. Se compran las 100 con menos para su volumen y se venden las 100 con más, entre las 1.000 más negociadas. Años posteriores al artículo, junio de 2021 a 2024. Reglas subidas antes ([protocolo](../investigacion/LAB_MM8.md), [resultados](../investigacion/LAB_MM8_resultados.md)).
