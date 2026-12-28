@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 128 hipótesis (10248 variantes en diseño) y 114 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 130 hipótesis (10251 variantes en diseño) y 115 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -874,6 +874,18 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa 134 empresas, velas diarias SIP 2016–2024, posteriores al artículo de Lou, Polk y Skouras (1993–2013); Holm sobre 2 y las dos mitades positivas, con frecuencia diaria.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.052 %, 2 variante(s). P ajustada por Holm, neta de 8 pb. Noche −6,6 pb netos (+1,4 brutos, p 0,17); día −5,3 netos (+2,7 brutos, p 0,12). 2.245 sesiones, 2016–2024. No pasa ninguna. La etiqueta es el commit que subió las reglas antes de correr; la potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM7_resultados.md`.
+
+### LAB-QC1: Qué comprar: mezcla fija de empresas grandes baratas, rentables, prudentes y con impulso contra el índice de su región, cuatro regiones, 1994–2024
+
+Usa cuentas de las empresas (valor en libros, rentabilidad, crecimiento de activos) e impulso de doce meses en empresas grandes de cuatro regiones, con frecuencia mensual.
+En diseño la superó: p = 0.047 (umbral 0.05), exceso medio +0.760 %, 1 variante(s). +0,76 % al año sobre el índice en 1994–2024 y en las cuatro regiones, pero +0,10 % desde 2010 (p 0,39) y negativa ahí en EE. UU., Europa y Japón. Con costo doble queda en +0,34 %..
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_QC1_resultados.md`.
+
+### LAB-NM1: Quitarle el mercado a cada apuesta a dos horas: el autoaprendiz aprende y apuesta por el activo contra su beta de SPY, 2016–2024
+
+Usa residuo a dos horas de cada activo contra su beta de SPY, aprendido en línea con velas, volumen y contexto, con frecuencia 2 horas.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.060 %, 2 variante(s). Cobrarlo tras costos. Acierta 50,5 % contra 50,1 % al azar (p 0,048; 0,096 con Holm) y pierde 6,0 pb por apuesta tras costos. Los errores comunes bajan de 71 % a 51 % y la peor sesión de −104 a −38 pb..
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_NM1_resultados.md`.
 
 ### LAB-MC1: Entre 4.000 cuentas con varias operaciones a la vez por mercado, las 40 elegidas cada 20 sesiones con lo pasado siguen ganando y superan a 1.000 monedas elegidas igual
 
