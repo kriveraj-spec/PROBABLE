@@ -42,6 +42,7 @@ class Caso:
     lab: str
     corte: str
     titulo: str
+    desde: date = VIVO_DESDE
     nivel: float = 0.05  # en LAB-MC2 son dos mundos: la mitad para cada uno
 
     @property
@@ -77,8 +78,8 @@ class Caso:
         return slice(0, self.u.base), slice(self.u.base, None)
 
 
-CASOS = {"bolsa": Caso(mi.BOLSA, "MC1", "2022-01-01", "la bolsa"), "cripto": Caso(mundos.CRIPTO, "MC2", "2023-01-01", "cripto y memecoins", 0.025),
-         "global": Caso(mundos.GLOBAL, "MC2", "2022-01-01", "materias primas, monedas, bonos, países y sectores", 0.025)}
+CASOS = {"bolsa": Caso(mi.BOLSA, "MC1", "2022-01-01", "la bolsa"), "cripto": Caso(mundos.CRIPTO, "MC2", "2023-01-01", "cripto y memecoins", date(2026, 12, 30), 0.025),
+         "global": Caso(mundos.GLOBAL, "MC2", "2022-01-01", "materias primas, monedas, bonos, países y sectores", date(2026, 12, 30), 0.025)}
 LADOS = ("al alza", "a la baja")
 
 
@@ -159,7 +160,7 @@ def vivo(ahora: datetime | None = None, mundo: str = "bolsa") -> bool:
     load_dotenv(hc.RAIZ / ".env")
     k, ahora = CASOS[mundo], ahora or datetime.now(UTC)
     hoy = pd.Timestamp(ahora).tz_convert(ZONA).date()
-    if hoy < VIVO_DESDE or not k.historia.exists():
+    if hoy < k.desde or not k.historia.exists():
         print("Las miles de cuentas aún no empiezan.")
         return True
     v, s, dd = _velas(ahora, k)
@@ -174,7 +175,7 @@ def vivo(ahora: datetime | None = None, mundo: str = "bolsa") -> bool:
     hc.SALIDA.mkdir(parents=True, exist_ok=True)
     guardados, S = dias_guardados(k), np.stack(list(sen.values()))
     fechas = [x.date() for x in s.index]
-    dias = [d for d in range(cu.PREVIAS + 2, len(s)) if fechas[d] >= VIVO_DESDE and filas[d][0] <= hasta]
+    dias = [d for d in range(cu.PREVIAS + 2, len(s)) if fechas[d] >= k.desde and filas[d][0] <= hasta]
     falta = [d for d in dias if fechas[d].isoformat() not in guardados]
     if not falta:
         return True
@@ -235,21 +236,25 @@ def resumen(dias: dict[str, dict], H: dict, q: mi.Caminos, hoy: dict, caso: Caso
             "cumple_pct": 100 * ok / c if c else None, "casos": int(c), "porques": sorted(filas, key=lambda x: (-x["casos"] * (x["cumplio"] - 0.5) / max(x["casos"], 1) ** 0.5))}
 
 
+def _miles(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
 def informe(r: dict) -> str:
     b, b2 = r["mejor"], r["libres"]
-    L = [f"# Miles de cuentas en {r['mundo']} · {r['hora_lima']} de Lima (simulación)", "", (f"Generado por `herramientas/miles.py`. {r['caminos']:,} caminos distintos y {r['monedas']:,} cuentas que tiran una moneda, US$ 1.000 simulados cada una, y otras {r['libres_todas']:,} sin límite de dinero ni de operaciones, "
-         "costos incluidos. Ninguna manda órdenes. Los caminos se fijaron antes y no cambian ([protocolo](../investigacion/LAB_{r['lab']}.md))."), "", r["frase"], "",
+    L = [f"# Miles de cuentas en {r['mundo']} · {r['hora_lima']} de Lima (simulación)", "", (f"Generado por `herramientas/miles.py`. {_miles(r['caminos'])} caminos distintos y {_miles(r['monedas'])} cuentas que tiran una moneda, US$ 1.000 simulados cada una, y otras {_miles(r['libres_todas'])} sin límite de dinero ni de operaciones, "
+         f"costos incluidos. Ninguna manda órdenes. Los caminos se fijaron antes y no cambian ([protocolo](../investigacion/LAB_{r['lab']}.md))."), "", r["frase"], "",
          f"Hoy: {r['operaciones_hoy']:,} operaciones, {r['abiertas_ahora']:,} siguen abiertas, hasta {r['junto_max']} a la vez en un mismo mercado.".replace(",", ".", 2), "",
          "## ¿Suerte o acierto?", "", f"- La mejor de todas es {b['cuenta']}, US$ {b['usd']:+.2f}: {b['que']}. La mejor moneda, sin saber nada, va US$ {b['mejor_moneda_usd']:+.2f}.",
          f"- Por eso no se sigue a la mejor de hoy. Cada 20 sesiones se eligen {r['n_elegidas']} con todo lo anterior y solo cuenta lo que hacen después.",
-         f"- Ronda {r['ronda']}: las elegidas llevan US$ {r['elegidas_usd']:+.2f}; quitando lo que les dio la bolsa, US$ {r['elegidas_propio_usd']:+.2f}.", "",
+         f"- Ronda {r['ronda']}: las elegidas llevan US$ {r['elegidas_usd']:+.2f}; quitando lo que les dio {r['vara']}, US$ {r['elegidas_propio_usd']:+.2f}.", "",
          "## ¿Conviene entrar todas las veces que quiera?", "",
          (f"Las {r['libres_n']:,} cuentas libres ponen US$ 100 en cada entrada, sin tope. Llevan {b2['operaciones']:,} operaciones y dejan {b2['rinde_pb']:+.2f} pb por dólar operado, costos incluidos. Las mismas cuentas "
           f"con tope dejan {b2['rinde_gemelas_pb']:+.2f}. Hoy cada libre llegó a tener abiertos US$ {b2['usado_medio']:,.0f} en promedio y la que más, US$ {b2['usado_max']:,.0f}.").replace(",", "."),
          f"Las {r['n_libres']} libres elegidas llevan US$ {b2['elegidas_usd']:+.2f} cada una; las monedas libres elegidas igual, US$ {b2['monedas_usd']:+.2f}.", "", "## Las elegidas", "", "| cuenta | qué hace | US$ desde que empezó | hoy | operaciones | máximo a la vez en un mercado hoy |", "|---|---|---:|---:|---:|---:|"]
     L += [f"| {x['cuenta']} | {x['que']} | {x['usd']:+.2f} | {x['hoy']:+.2f} | {x['operaciones']} | {x['junto']} |" for x in r["elegidas"]]
     L += ["", "## ¿Se cumplió el porqué?", "", ("Cada caso es la primera vez del día que una lectura habla de un activo. Se cumple si a las 2 horas el precio fue hacia donde decía, aparte de lo que se movió "
-          "la bolsa y sin contar costos. Adivinar da cerca de 50 %."), ""]
+          f"{r['vara']} y sin contar costos. Adivinar da cerca de 50 %."), ""]
     if r["casos"]:
         L += [f"En total se cumplió el {r['cumple_pct']:.0f} % de {r['casos']:,} casos.".replace(",", "."), "", "| porqué | hacia dónde | casos | se cumplió | en la historia | esperaba (pb) | se movió (pb) |", "|---|---|---:|---:|---:|---:|---:|"]
         P = r["porques"]

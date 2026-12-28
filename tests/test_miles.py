@@ -1,6 +1,7 @@
 """Miles de cuentas (LAB-MC1): varias operaciones por mercado, sin mirar el futuro y sin premiar la suerte."""
 
 import json
+from dataclasses import replace
 from datetime import UTC, date, datetime
 
 import numpy as np
@@ -175,7 +176,7 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     monkeypatch.setattr(hm.Caso, "historia", tmp_path / "h.npz")
     monkeypatch.setattr(hm.Caso, "informe", tmp_path / "Miles.md")
     monkeypatch.setattr(hc, "SALIDA", tmp_path / "s")
-    monkeypatch.setattr(hm, "VIVO_DESDE", s.index[-2].date())
+    monkeypatch.setitem(hm.CASOS, "bolsa", replace(hm.CASOS["bolsa"], desde=s.index[-2].date()))
     monkeypatch.setattr(hm, "_velas", lambda ahora, k: (v.loc[v.timestamp + cu.VELA <= pd.Timestamp(ahora)], s, None))
     monkeypatch.setattr(hm, "dibujos", list)
     hoy = s.index[-1].date().isoformat()
@@ -281,3 +282,26 @@ def test_donde_no_hubo_negocio_se_paga_el_primer_precio_que_aparece():
     f = [np.flatnonzero(m.dia == d) for d in range(len(s))]
     R, w = mi.resultados(m, 11, f, u), f[11]
     np.testing.assert_allclose(R.bruto[0, 0, 20, a], m.x["o"][w[27], a] / m.x["o"][w[24], a] - 1, atol=1e-6)  # ordenó en la 21 y compró en la 24
+
+
+def test_cripto_en_vivo_a_cualquier_hora(monkeypatch, tmp_path):
+    s, v = _cripto()
+    k = replace(hm.CASOS["cripto"], desde=s.index[-2].date())
+    monkeypatch.setitem(hm.CASOS, "cripto", k)
+    monkeypatch.setattr(hm.Caso, "historia", tmp_path / "h.npz")
+    monkeypatch.setattr(hm.Caso, "informe", tmp_path / "Miles_cripto.md")
+    monkeypatch.setattr(hc, "SALIDA", tmp_path)
+    monkeypatch.setattr(hc, "RAIZ", tmp_path)
+    monkeypatch.setattr(hm, "dibujos", list)
+    monkeypatch.setattr(cripto, "velas", lambda activos, a, b: v.loc[(v.timestamp >= a) & (v.timestamp < b)])
+    monkeypatch.setattr(cripto, "diarias", lambda activos, hoy: v.assign(fecha=v.timestamp.dt.date).groupby(["symbol", "fecha"]).agg(high=("high", "max"), low=("low", "min"), close=("close", "last")).reset_index())
+    nombres = tuple(mi.senales(mi.mercado(v, s, None, k.u), k.u))
+    np.savez(tmp_path / "h.npz", sumas=np.zeros((7, 3250)), nombres=np.array(nombres), espera=np.zeros((len(nombres), 2, 3)), cumple=np.zeros((len(nombres), 2, 3)))
+    ahora = s.market_open.iloc[-1] + pd.Timedelta(hours=5, minutes=3)
+    monkeypatch.setattr(hm.Caso, "sesiones", lambda self, a, b, sesiones=hm.Caso.sesiones: sesiones(self, max(a, date(2024, 3, 1)), b))
+    assert hm.vivo(ahora.to_pydatetime().astimezone(UTC), "cripto")
+    r = json.loads((tmp_path / "miles_cripto.json").read_text(encoding="utf-8"))
+    assert r["sesiones"] == 2 and r["operaciones_hoy"] > 0 and r["vara"] == "BTC"
+    assert (tmp_path / f"miles_cripto_{s.index[-2].date()}.npz").exists()
+    texto = (tmp_path / "Miles_cripto.md").read_text(encoding="utf-8")
+    assert "cripto y memecoins" in texto and "SPY" not in texto and "{r[" not in texto
