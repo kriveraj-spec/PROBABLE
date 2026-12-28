@@ -3227,5 +3227,43 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-QC1",
+    "descripcion": "Qué comprar: mezcla fija de empresas grandes baratas, rentables, prudentes y con impulso contra el índice de su región, cuatro regiones, 1994–2024",
+    "familia": "seleccion_acciones",
+    "informacion": "cuentas de las empresas (valor en libros, rentabilidad, crecimiento de activos) e impulso de doce meses en empresas grandes de cuatro regiones",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-QC1",
+    "documento": "investigacion/LAB_QC1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.047,
+        "exceso": 0.0076,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "+0,76 % al año sobre el índice en 1994–2024 y en las cuatro regiones, pero +0,10 % desde 2010 (p 0,39) y negativa ahí en EE. UU., Europa y Japón. Con costo doble queda en +0,34 %.",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-NM1",
+    "descripcion": "Quitarle el mercado a cada apuesta a dos horas: el autoaprendiz aprende y apuesta por el activo contra su beta de SPY, 2016–2024",
+    "familia": "aprendizaje",
+    "informacion": "residuo a dos horas de cada activo contra su beta de SPY, aprendido en línea con velas, volumen y contexto",
+    "frecuencia": "2 horas",
+    "etiqueta": "LAB-NM1",
+    "documento": "investigacion/LAB_NM1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000603,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "Cobrarlo tras costos. Acierta 50,5 % contra 50,1 % al azar (p 0,048; 0,096 con Holm) y pierde 6,0 pb por apuesta tras costos. Los errores comunes bajan de 71 % a 51 % y la peor sesión de −104 a −38 pb.",
+        "umbral": 0.05
+      }
+    }
   }
 ]
