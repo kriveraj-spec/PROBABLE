@@ -38,3 +38,10 @@ def test_elegir_no_mira_lo_que_viene():
     assert wf.elegida(i, 0, 700, 1500) == antes
     ent, x = wf.siguiente(i, 1500, 1760)
     assert (ent >= 1500).all() and (ent < 1760).all() and len(x) == len(ent)
+
+
+def test_los_meses_vacios_guardan_su_lugar():
+    x = pd.Series(np.random.default_rng(0).normal(0.2, 1, 40).cumsum() / 5 + 0.1, index=range(40))
+    lejos = pd.Series(x.to_numpy(), index=range(0, 400, 10))  # a diez meses uno de otro no hay vecinos que descontar
+    t = x.mean() / (x.std(ddof=0) / np.sqrt(len(x)))
+    assert abs(wf.p_meses(lejos) - wf.stats.t.sf(t, 39)) < 1e-12 and wf.p_meses(x) > wf.p_meses(lejos)

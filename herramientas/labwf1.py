@@ -74,11 +74,13 @@ def siguiente(i: Idea, a: int, b: int) -> tuple[np.ndarray, np.ndarray]:
     return i.ent[ok], i.g[ok] - (x.mean() if len(x) else 0.0) - i.costo
 
 
-def p_meses(x: np.ndarray, atras: int = 3) -> float:
-    n = len(x)
+def p_meses(s: pd.Series, atras: int = 3) -> float:
+    """p de una cola con Newey-West. Un mes sin operaciones ocupa su lugar en el calendario, pero no cuenta como dato."""
+    x, n = s.to_numpy(dtype=float), len(s)
     if n < 12 or x.std() == 0:
         return 1.0
-    d = x - x.mean()
+    d = np.zeros(int(s.index[-1] - s.index[0]) + 1)
+    d[s.index.to_numpy(dtype=int) - int(s.index[0])] = x - x.mean()
     v = float(d @ d) + 2 * sum((1 - k / (atras + 1)) * float(d[k:] @ d[:-k]) for k in range(1, atras + 1))
     return float(stats.t.sf(x.mean() / (np.sqrt(max(v, float(d @ d))) / n), n - 1))
 
@@ -109,9 +111,9 @@ def estudio(m: ex.Mercado, ideas: int = IDEAS, anios: tuple[int, ...] = ANIOS) -
         dif = (s - q[~q.si].groupby("mes").x.mean()).dropna()
         por = s.groupby((s.index - 1) // 12).mean()
         return {"operaciones": int(q.si.sum()), "meses": len(s), "media_pb": round(1e4 * float(s.mean()), 2) if len(s) else 0.0,
-                "p": p_meses(s.to_numpy()), "mitades_pb": [round(1e4 * float(s[k].mean()), 2) if k.any() else 0.0
+                "p": p_meses(s), "mitades_pb": [round(1e4 * float(s[k].mean()), 2) if k.any() else 0.0
                 for k in ((s.index - 1) // 12 < MITAD, (s.index - 1) // 12 >= MITAD)],
-                "contra_no_elegidas_pb": round(1e4 * float(dif.mean()), 2) if len(dif) else 0.0, "p_contra": p_meses(dif.to_numpy()),
+                "contra_no_elegidas_pb": round(1e4 * float(dif.mean()), 2) if len(dif) else 0.0, "p_contra": p_meses(dif),
                 "anios_a_favor": f"{int((por > 0).sum())}/{len(por)}"}
     r = {"ideas": len(todas), "elegidas_por_anio": cuantas, "todo": resume(f), "un_activo": resume(f[~f.canasta]), "canasta": resume(f[f.canasta])}
     t = r["todo"]
