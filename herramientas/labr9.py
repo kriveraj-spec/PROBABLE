@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import io
 import json
-import lzma
 import os
 import re
 import sys
@@ -30,7 +29,6 @@ RAIZ = Path(__file__).resolve().parents[1]
 RESULTADOS = RAIZ / "investigacion" / "LAB_R9_resultados.md"
 RESUMEN = RAIZ / "calibraciones" / "labr9_resumen.json"
 PAGINA = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/usdjpy/{}"
-CONTROL = "https://datafeed.dukascopy.com/datafeed/USDJPY/{:04d}/{:02d}/{:02d}/BID_candles_min_1.bi5"  # el mes empieza en 00
 BAJADA = "https://www.histdata.com/get.php"
 # (primera mitad, segunda mitad, años que el autor ya miró)
 TRAMOS = ((date(2004, 1, 1), date(2010, 1, 1)), (date(2010, 1, 1), date(2016, 1, 1)), (date(2016, 1, 1), date(2025, 1, 1)))
@@ -67,11 +65,11 @@ def bajar(anio: int, carpeta: Path) -> pd.DataFrame:
                   if (m := re.search(rf'<input[^>]*name="{k}"[^>]*value="([^"]*)"', pagina))}
         if len(campos) < 6:
             raise ValueError(f"la página de {anio} no trae el formulario esperado")
-        time.sleep(5)
+        time.sleep(2)
         pedido = urllib.request.Request(BAJADA, urllib.parse.urlencode(campos).encode(), {"Referer": url})
         with urllib.request.urlopen(pedido, timeout=180) as f:
             ruta.write_bytes(f.read())
-        time.sleep(5)
+        time.sleep(2)
     return leer(ruta.read_bytes())
 
 
@@ -191,21 +189,20 @@ def cierre_semanal(v: pd.DataFrame) -> dict[int, str]:
     return {k: "{:02d}:{:02d}".format(*divmod(int(m[fin.dt.month == k].median()), 60)) for k in (1, 7)}
 
 
-REVISAR = tuple(date(a, m, 14) for a in (2004, 2009, 2010, 2014, 2018, 2023) for m in (1, 7))
+def reloj_empleo(v: pd.DataFrame) -> dict[str, str]:
+    """El informe de empleo de EE. UU. sale a las 08:30 de Nueva York el primer viernes. ¿A qué hora de la fuente salta el precio?
 
-
-def desfase(v: pd.DataFrame, dia: date, carpeta: Path) -> str:
-    """Minutos que hay que sumar a la fuente para que calce con Dukascopy, que está en UTC. Un solo archivo por fecha."""
-    ruta = carpeta / f"control_{dia}.bi5"
-    if not ruta.exists():
-        time.sleep(10)
-        with urllib.request.urlopen(CONTROL.format(dia.year, dia.month - 1, dia.day), timeout=60) as f:
-            ruta.write_bytes(f.read())
-    c = np.frombuffer(lzma.decompress(ruta.read_bytes()), ">u4").reshape(-1, 6)
-    otro = pd.Series(c[:, 1] / 1000, pd.Timestamp(dia) + pd.to_timedelta(c[:, 0].astype(int), unit="s") + pd.Timedelta(hours=9))
-    error = {k: (otro - v.abre.shift(freq=f"{k}min")).abs().median() for k in range(-120, 121, 15)}
-    mejor = min(error, key=error.get)
-    return f"{mejor} min (error {error[mejor]:.3f}; sin mover {error[0]:.3f})"
+    Con reloj fijo UTC−5, en verano saltaría a las 07:30; con hora de Nueva York, a las 08:30 todo el año."""
+    f = v.set_axis(v.index - TOKIO)
+    r = {}
+    for nombre, meses in (("invierno", (1, 2, 12)), ("verano", (5, 6, 7, 8, 9, 10))):
+        saltos = []
+        for d in f.index[(f.index.day_of_week == 4) & (f.index.day <= 7) & f.index.month.isin(meses)].normalize().unique():
+            x = f.abre[str(d.date())]
+            saltos.append([abs(x.asof(d + pd.Timedelta(minutes=m + 5)) - x.asof(d + pd.Timedelta(minutes=m - 1))) for m in (450, 510)])
+        m = np.array(saltos)
+        r[nombre] = f"07:30 {np.nanmedian(m[:, 0]):.2f}, 08:30 {np.nanmedian(m[:, 1]):.2f}"
+    return r
 
 
 def main(carpeta: str) -> None:
@@ -214,7 +211,7 @@ def main(carpeta: str) -> None:
     if os.environ.get("SONDEO"):  # la hora de la fuente, año por año; no enseña ningún resultado
         for anio in range(2004, 2025):
             v = cargar(datos, range(anio, anio + 1))
-            print("reloj", anio, "cierre semanal", cierre_semanal(v), {str(d): desfase(v, d, datos) for d in REVISAR if d.year == anio}, flush=True)
+            print("reloj", anio, "cierre semanal", cierre_semanal(v), reloj_empleo(v), flush=True)
         return
     t = tabla(h, cargar(datos, range(2004, 2025)))
     cob = cobertura(t)
