@@ -42,6 +42,7 @@ class Caso:
     lab: str
     corte: str
     titulo: str
+    nivel: float = 0.05  # en LAB-MC2 son dos mundos: la mitad para cada uno
 
     @property
     def cola(self) -> str:
@@ -76,8 +77,8 @@ class Caso:
         return slice(0, self.u.base), slice(self.u.base, None)
 
 
-CASOS = {"bolsa": Caso(mi.BOLSA, "MC1", "2022-01-01", "la bolsa"), "cripto": Caso(mundos.CRIPTO, "MC2", "2023-01-01", "cripto y memecoins"),
-         "global": Caso(mundos.GLOBAL, "MC2", "2022-01-01", "materias primas, monedas, bonos, países y sectores")}
+CASOS = {"bolsa": Caso(mi.BOLSA, "MC1", "2022-01-01", "la bolsa"), "cripto": Caso(mundos.CRIPTO, "MC2", "2023-01-01", "cripto y memecoins", 0.025),
+         "global": Caso(mundos.GLOBAL, "MC2", "2022-01-01", "materias primas, monedas, bonos, países y sectores", 0.025)}
 LADOS = ("al alza", "a la baja")
 
 
@@ -303,8 +304,8 @@ def tabla(r: dict, P: np.ndarray, w: dict, wl: dict, q: mi.Caminos, f: np.ndarra
     L = [f"# LAB-{caso.lab} · miles de cuentas en {caso.titulo}, resultados", "", "Generado por `herramientas/miles.py historia`. Costos incluidos. 1 pb = 0,01 % del capital de la cuenta.", "",
          f"Aprendizaje: {f[0]} a {f[i - 1]} ({i} sesiones). Examen: {f[i]} a {f[-1]} ({len(f) - i} sesiones), con las {len(w['grupos'][-1])} elegidas de nuevo cada 20 sesiones usando solo lo anterior.", "", "| prueba | pb por sesión | IC 90 % | p |", "|---|---:|---|---:|"]
     L += [f"| {k} | {10 * pr[k].mean():+.2f} | {lo:+.2f} a {hi:+.2f} | {p:.3f} |" for k, (p, lo, hi) in ps.items()]
-    ok = all(p <= 0.05 for p, _, _ in ps.values())
-    L += ["", f"**Veredicto (hacen falta las tres al 5 %): {'pasa' if ok else 'no pasa'}.**", "", "## Elegidas por año", "", f"| año | elegidas | aparte de {u.vara} | monedas elegidas |", "|---|---:|---:|---:|"]
+    ok = all(p <= caso.nivel for p, _, _ in ps.values())
+    L += ["", f"**Veredicto (hacen falta las tres al {100 * caso.nivel:g} %): {'pasa' if ok else 'no pasa'}.**", "", "## Elegidas por año", "", f"| año | elegidas | aparte de {u.vara} | monedas elegidas |", "|---|---:|---:|---:|"]
     for y in np.unique([x[:4] for x in f[i:]]):
         k = np.char.startswith(f[i:].astype(str), y)
         L.append(f"| {y} | {10 * w['elegidas'][k].mean():+.2f} | {10 * w['propio'][k].mean():+.2f} | {10 * w['monedas'][k].mean():+.2f} |")

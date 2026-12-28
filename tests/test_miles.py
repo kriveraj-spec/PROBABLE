@@ -268,3 +268,16 @@ def test_lo_que_duerme_abierto_cuenta_al_dia_siguiente(mundo):
     assert [r["junto"][0] for r in (ayer, hoy, manana)] == [3, 3, 3] and hoy["usado"][0] == ayer["usado"][0] > 0
     assert [r["siguen"][0] for r in (ayer, hoy, manana)] == [3, 3, 0] and not len(manana["duermen"][0])
     assert mi.sesion(m, 13, filas, S, q, filas[13][20], hoy["duermen"])["siguen"][0] == 3
+
+
+def test_donde_no_hubo_negocio_se_paga_el_primer_precio_que_aparece():
+    o, c = np.array([[1.0], [1.0], [1.0], [1.4], [1.5]]), np.array([[1.0], [1.0], [1.0], [1.5], [1.5]])
+    crudo = np.array([[1.0], [np.nan], [np.nan], [1.5], [np.nan]])
+    assert mi._primer_precio(o, crudo, c)[:, 0].tolist() == [1.0, 1.4, 1.4, 1.4, 1.5]
+    s, v = _cripto()
+    u, a = hm.CASOS["cripto"].u, 3
+    t = pd.date_range(s.market_open.iloc[11], periods=288, freq="5min")[21:24].tz_convert("UTC")
+    m = mi.mercado(v.loc[~((v.symbol == u.activos[a]) & v.timestamp.isin(t))], s, None, u)
+    f = [np.flatnonzero(m.dia == d) for d in range(len(s))]
+    R, w = mi.resultados(m, 11, f, u), f[11]
+    np.testing.assert_allclose(R.bruto[0, 0, 20, a], m.x["o"][w[27], a] / m.x["o"][w[24], a] - 1, atol=1e-6)  # ordenó en la 21 y compró en la 24

@@ -45,6 +45,7 @@ class Mundo:
     costo: Callable[[str], float]  # ida y vuelta
     quietos: tuple[str, ...] = ()
     cortos: bool = True
+    huecos: bool = False  # mercados que a ratos no se negocian: la orden se ejecuta en el primer precio que aparezca, no en el último visto
     caminos: int = 4000
     monedas: int = 1000
     libres: int = 1000  # gemelas sin tope de los primeros caminos y de las primeras monedas
@@ -233,6 +234,12 @@ class Resultados:
     sale: np.ndarray  # salida × lado × vela × activo: vela en que sale, contada desde el comienzo de esta sesión (pasa de su largo si duerme abierta)
 
 
+def _primer_precio(o: np.ndarray, crudo: np.ndarray, c: np.ndarray) -> np.ndarray:
+    """La apertura de cada vela o, si en ella no hubo negocio, la de la siguiente que lo tuvo en la sesión; si ya no hubo, el último precio."""
+    y = pd.DataFrame(np.where(np.isfinite(crudo), o, np.nan)).bfill().to_numpy()
+    return np.where(np.isfinite(y), y, c)
+
+
 def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA, hasta: int | None = None) -> Resultados:
     """Decide al cierre de la vela i, entra en la apertura de la i+1 y sale en la apertura siguiente a la señal de salida.
     `hasta`: última vela ya cerrada (en vivo). Lo que saldría después sigue abierto: vale el último precio y aún no paga la salida."""
@@ -242,6 +249,8 @@ def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA
     r = np.concatenate(tramos)
     c, o, Q = m.x["c"][r], m.x["o"][r], len(r)
     visto = Q if hasta is None else int((r <= hasta).sum())
+    if mundo.huecos:
+        o = np.concatenate([_primer_precio(o[a : a + len(q)], m.x["crudo"][q], c[a : a + len(q)]) for a, q in zip(np.cumsum([0, *map(len, tramos[:-1])]), tramos, strict=True)])
     fin = np.cumsum([len(q) for q in tramos])  # fila siguiente al final de cada sesión
     sesion = np.repeat(np.arange(len(tramos)), [len(q) for q in tramos])
     entra = np.vstack([o[1:n], np.full((1, A), np.nan)])

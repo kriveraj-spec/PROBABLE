@@ -880,3 +880,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa persistencia de 4.000 caminos intradía de hasta dos noches con varias operaciones simultáneas por mercado, elegidos cada 20 sesiones, frente a 1.000 monedas, con frecuencia diaria.
 En diseño no la superó: p = 0.108 (umbral 0.05), exceso medio +0.013 %, 1 variante(s). Hacían falta las tres al 5 %: aparte de SPY +1,45 pb por sesión (p 0,091), tras costos +1,34 (p 0,108) y contra monedas elegidas igual +1,96 (p 0,025). La p es la mayor de las tres. 753 sesiones, 2022–2024. H4, entrar sin tope: −1,36 pb por dólar, p 0,96. La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC1.md`.
+
+### LAB-MC2: En cripto y en fondos de otros mercados, las cuentas elegidas cada 20 sesiones con lo pasado siguen ganando tras costos y superan a monedas elegidas igual
+
+Usa persistencia de 2.000 caminos de hasta dos noches elegidos cada 20 sesiones en 25 criptos 2021–2024 y en 24 fondos de materias primas, divisas, bonos, países y sectores 2016–2024, frente a 500 monedas, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MC2.md`.
