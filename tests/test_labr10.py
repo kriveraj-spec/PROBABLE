@@ -51,6 +51,8 @@ def test_bajo_mas_bajo_compara_el_volumen_de_los_dos_bajos():
     j, stop, q = ops[0]
     assert j == 41 and stop == pytest.approx(99.4) and q == 3.0
     assert r.bajo_mas_bajo(h, lo, c, np.where(rv > 1, 0.5, rv))[0][2] == 0.5
+    rv[39] = 0.5  # poco volumen en el bajo y mucho en la vela que recupera: cuenta el del bajo
+    assert r.bajo_mas_bajo(h, lo, c, rv)[0][2] == 0.5
 
 
 def _azar(dias=260, semilla=1):

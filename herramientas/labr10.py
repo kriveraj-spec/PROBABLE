@@ -231,8 +231,11 @@ def bajo_mas_bajo(h: np.ndarray, lo: np.ndarray, c: np.ndarray, rv: np.ndarray) 
         if u is None or rango <= 0 or h[a + 1:u].max() - lo[a] < 2 * rango:
             continue
         t = next((t for t in range(u, min(u + 6, len(h) - 1)) if c[t] > lo[a]), None)
-        if t is not None and np.isfinite(q := rv[u:t + 1].max() / rv[a] if rv[a] > 0 else np.nan):
-            out[t + 1] = (lo[u:t + 1].min(), q)
+        if t is None:
+            continue
+        b = u + int(lo[u:t + 1].argmin())  # la vela que hace el segundo bajo, no la que lo recupera
+        if np.isfinite(q := rv[b] / rv[a] if rv[a] > 0 else np.nan):
+            out[t + 1] = (lo[b], q)
     return [(j, st, q) for j, (st, q) in sorted(out.items())]
 
 

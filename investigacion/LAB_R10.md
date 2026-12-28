@@ -57,3 +57,7 @@ Pasar da vigilancia **sin órdenes**, después de atacar el resultado. Si no pas
 ## Adenda C7
 
 Objeción: «otra idea de velas de 1 minuto; ya fallaron 10 reglas y 7 figuras». Respuesta: es cierto y por eso la vara es la misma; se prueba porque Rivera la trajo, tiene regla completa y añade el volumen del segundo bajo, que no se había medido.
+
+## Corrección después de la primera corrida (28-dic-2026)
+
+Codex encontró que el código tomaba el mayor volumen desde el segundo bajo hasta la vela que lo recupera, y no el de la vela que hace ese bajo, que es lo que dice este protocolo. Se corrige y se repite la corrida. La regla escrita, los umbrales y la vara no cambian; I1 e I2 no usan volumen. La primera corrida (ninguna pasó) queda en el historial de Git, en 684fe81.
