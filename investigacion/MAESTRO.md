@@ -14,7 +14,7 @@ Claude puede recordar años pasados, así que su opinión sobre la historia no p
 2. **Elegir el día:** lo que suma decir «sube» en los días buenos.
 3. **Elegir el activo:** lo que suma escoger bien activo y hora dentro del día.
 
-El error se mide por sesiones, no por apuestas: el 59 % de lo que se mueve un activo en dos horas es el mercado entero, así que cien apuestas del mismo día se parecen a una sola.
+El error se mide por sesiones, no por apuestas: más de la mitad de lo que se mueve un activo en dos horas es el mercado entero, así que cien apuestas del mismo día se parecen a una sola.
 
 ## Lo que se vio del 14 al 24 de diciembre (ya mirado, no prueba nada)
 
