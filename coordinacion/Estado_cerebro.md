@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 132 hipótesis (10259 variantes en diseño) y 117 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 133 hipótesis (10260 variantes en diseño) y 118 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -892,6 +892,12 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa persistencia de 4.000 caminos intradía de hasta dos noches con varias operaciones simultáneas por mercado, elegidos cada 20 sesiones, frente a 1.000 monedas, con frecuencia diaria.
 En diseño no la superó: p = 0.108 (umbral 0.05), exceso medio +0.013 %, 1 variante(s). Hacían falta las tres al 5 %: aparte de SPY +1,45 pb por sesión (p 0,091), tras costos +1,34 (p 0,108) y contra monedas elegidas igual +1,96 (p 0,025). La p es la mayor de las tres. 753 sesiones, 2022–2024. H4, entrar sin tope: −1,36 pb por dólar, p 0,96. La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC1.md`.
+
+### LAB-TM1: Entrar seguido en ocho mercados a la vez (bolsa, bonos, monedas, coins y memecoins) con cuatro lecturas del gráfico, dos plazos y hasta 24 operaciones por activo, 2022–2024
+
+Usa tendencia, ruptura, rebote y retroceso en velas de 30 minutos a 13 y 65 velas, en 63 activos, frente a copias del mismo activo y duración entradas al azar, con frecuencia horas.
+En diseño no la superó: p = 0.77 (umbral 0.05), exceso medio -0.035 %, 1 variante(s). 148.456 operaciones, 36 meses. Deja −13,7 pb por operación tras costos y −3,5 pb frente a las copias (mitades −6,4 y −0,5). Coins −74,6 pb y memecoins −67,2 pb por operación, casi todo costo en las coins. La potencia no se declaró y queda la de por defecto.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TM1_resultados.md`.
 
 ### LAB-DB1: Dibujar cómo seguirá el gráfico (12 formas con su probabilidad), medir el parecido con lo real y corregirse con la causa de cada fallo
 

@@ -10,6 +10,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Queda:** práctica diaria que se anota antes y se califica después (rama `dibujante`, cuando esté en main) y pestaña «Futuro» en la app, las dos con ese aviso. No vota en el consejo ni toca órdenes.
 - **Lección:** L-DB1.
 
+## 28 de diciembre de 2026 · Claude · PROBABLE en todos los mercados, también coins y memecoins (LAB-TM1)
+
+- **Pedido de Rivera:** «quiero que esté en todos los mercados o memecoins o coins», «que siga metiéndole, si quieres crea otra cuenta».
+- **Hecho:** un operador para una segunda cuenta paper, con 76 activos en ocho mercados y hasta 24 operaciones por activo, cada media hora las 24 horas ([guía](Todos_los_mercados.md)). Usa el cerebro actual. La cuenta de siempre no cambia.
+- **Prueba 2022–2024:** **no pasa.** −13,7 pb por operación tras costos y −3,5 frente a entrar al azar en el mismo activo (p 0,77). Las coins pierden 74,6 pb por operación, casi todo costo ([resultados](../investigacion/LAB_TM1_resultados.md)). Lección L-TM1.
+- **Falta:** que Rivera cree la cuenta, guarde sus claves en GitHub y dé el sí para fusionar el PR 301. Hasta entonces no manda órdenes. Sirve para practicar; no para dinero real.
+
 ## 28 de diciembre de 2026 · Claude · Miles de cuentas para separar suerte de acierto (LAB-MC1)
 
 - **Pedido de Rivera:** varias operaciones a la vez, miles de cuentas para ver cuál es la real, cada una con su porqué, y sin límite de dinero para entrar.
