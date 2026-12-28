@@ -12,6 +12,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo ni en el consejo. Es la misma causa que el rebote de las acciones, no una señal aparte.
 - **Lección:** L-MM9.
 
+## 28 de diciembre de 2026 · Claude · El hueco invertido (IFVG) y el bajo más bajo según su volumen (LAB-R10)
+
+- **Pedido de Rivera:** cinco capturas de un video de Instagram y su idea: «toca bajo, luego sube y baja más que el bajo y luego depende del volumen… sube otra vez y al revés».
+- **Qué se probó:** cuatro reglas a 1 minuto fijadas antes de ver resultados. El IFVG del video y el del comentario (tras romper Asia, Londres o Nueva York) en el Nasdaq 100, 2011–2024; la idea de Rivera con más y con menos volumen en ocho activos, 2016–2024.
+- **Resultado:** ninguna pasa. Aciertan casi igual que entrar al azar a la misma hora con el mismo stop y objetivo, y pierden tras costos en las dos mitades ([resultados](../investigacion/LAB_R10_resultados.md)). Se corrió dos veces: Codex encontró que el volumen del segundo bajo se medía mal; corregido, el veredicto es el mismo.
+- **Pista, no adoptada:** pedir antes la ruptura de una sesión acierta 52,0 % contra 49,9 %, en 2.087 operaciones. No paga el costo.
+- Van 21 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
+
 ## 28 de diciembre de 2026 · Claude · Por qué ninguna de sus ideas pasaba, y cómo pregunta ahora (LAB-PO1)
 
 - **Pedido de Rivera:** «sigue desarrollando el cerebro. q siga probando, q siga las simulaciones, las innovaciones».
