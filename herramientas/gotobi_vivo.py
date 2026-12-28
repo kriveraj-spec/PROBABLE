@@ -15,7 +15,17 @@ from pathlib import Path
 import pandas as pd
 
 from herramientas.labfd1 import resumir
-from herramientas.labr9 import COSTOS, FIJACION, MADRUGADA, PAGINA, RAIZ, bajar, formulario, gotobi, precio
+from herramientas.labr9 import (
+    COSTOS,
+    FIJACION,
+    MADRUGADA,
+    PAGINA,
+    RAIZ,
+    bajar,
+    formulario,
+    gotobi,
+    precio,
+)
 
 DESDE, MESES = "2027-01", 24
 ESTADO, INFORME = RAIZ / "salidas" / "gotobi_vivo.json", RAIZ / "coordinacion" / "Gotobi.md"

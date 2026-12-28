@@ -43,6 +43,10 @@ jobs:
         run: |
           set -o pipefail
           uv run --locked --no-sync python -m herramientas.redes conexion | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Probar la fuente del dólar y el yen
+        if: always()
+        run: |
+          set -o pipefail
           uv run --locked --no-sync python -m herramientas.gotobi_vivo comprobar | tee -a "$GITHUB_STEP_SUMMARY"
   investigar:
     if: ${{ !inputs.solo_conexion }}
