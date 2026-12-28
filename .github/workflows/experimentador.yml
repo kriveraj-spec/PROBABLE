@@ -152,10 +152,19 @@ jobs:
           uv run --locked --no-sync python -m herramientas.consejo calificar || { echo "::warning::consejo calificar falló"; echo "consejo calificar" >> "$RUNNER_TEMP/fallos"; }
           fi
           uv run --locked --no-sync python -m herramientas.experimentador probar datos
+      - name: 3 · El maestro explica los errores de la liga en vivo (no opera ni vota)
+        run: |
+          M="$RUNNER_TEMP/maestro"; mkdir -p "$M"
+          { git fetch -q --depth 1 origin estado-paper && git show FETCH_HEAD:salidas/intradia.jsonl > "$M/intradia.jsonl" \
+            && git show FETCH_HEAD:salidas/apuestas_autoaprendiz.jsonl > "$M/apuestas_autoaprendiz.jsonl" \
+            && git fetch -q --depth 1 origin apuestas-direccion && git show FETCH_HEAD:salidas/apuestas_direccion.jsonl > "$M/apuestas_direccion.jsonl" \
+            && uv run --locked --no-sync python -m herramientas.maestro "$M"; } || { echo "::warning::maestro falló"; echo "maestro" >> "$RUNNER_TEMP/fallos"; }
       - name: Guardar resultados
         run: |
           E="$RUNNER_TEMP/exp"
           mkdir -p "$E/coordinacion"
+          cp salidas/maestro.json "$E/salidas/" 2>/dev/null || true
+          cp coordinacion/Maestro.md "$E/coordinacion/" 2>/dev/null || true
           cp salidas/experimentador_estado.json salidas/experimentos_mente.jsonl "$E/salidas/"
           cp salidas/sombra_mente.jsonl salidas/libro_mente.jsonl salidas/libro_mente_estado.json "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Diario_PROBABLE.md "$E/coordinacion/" 2>/dev/null || true
