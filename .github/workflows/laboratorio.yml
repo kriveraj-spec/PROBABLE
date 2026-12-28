@@ -4,10 +4,9 @@
 name: Laboratorio
 
 on:
-  # Cada noche el gimnasio a ciegas (LAB-64b) sigue aprendiendo desde su estado anterior («infinitamente», pedido de
-  # Rivera 17-dic). Corridas descriptivas: el veredicto pre-registrado fue la primera.
-  schedule:
-    - cron: "17 7 * * *"
+  # Solo a mano. Hasta el 28-dic-2026 corría cada noche LAB-70 (evolución de estrategias): se estancó y Rivera aprobó
+  # apagarla. PROBABLE sigue probando ideas varias veces al día en experimentador.yml. Lo aprendido queda en la rama
+  # laboratorio-lab70 y se retoma eligiendo la opción lab70.
   workflow_dispatch:
     inputs:
       lab:
@@ -30,7 +29,7 @@ jobs:
       ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       PYTHONIOENCODING: utf-8
-      LAB: ${{ inputs.lab || 'lab70' }}
+      LAB: ${{ inputs.lab }}
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7

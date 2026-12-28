@@ -52,7 +52,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «sigue con el aprendizaje y el desarrollo de probable».
 - **Pregunta nueva:** ya se vio que esperar el momento no ayuda; ahora, qué empresas comprar. Mezcla fija de grandes baratas, rentables, prudentes y con impulso contra el índice, en cuatro regiones ([protocolo](../investigacion/LAB_QC1.md), [resultados](../investigacion/LAB_QC1_resultados.md)).
 - **Resultado:** cumple por poco las reglas en 1994–2024 (+0,76 % al año, p 0,047), pero desde 2010 da +0,10 %. Con fondos reales, 2016–2024, pierde 0,75 % al año contra su índice ([resultados](../investigacion/LAB_QC2_resultados.md)). **No se adopta.**
-- **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
+- **Práctica nocturna (LAB-70), apagada el 28-dic** con el sí de Rivera («a todo sii»): en 24.466 generaciones su mejor estrategia siguió 2,65 pb al día por debajo de comprar siempre. La reemplaza el experimentador, varias veces al día. Lo aprendido queda en la rama `laboratorio-lab70` y se retoma a mano.
 - Lección L-QC1. No toca órdenes ni lo que corre en vivo.
 
 ## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche
