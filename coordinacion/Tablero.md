@@ -10,6 +10,16 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Límite:** el video no da medidas exactas; es mi lectura de la regla. El yen de 2010–2011 y el año 2023 tienen días incompletos.
 - Van 22 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
 
+## 28 de diciembre de 2026 · Claude · El rebote de enero también aparece en los fondos de bonos municipales (LAB-MM9 y LAB-MM9B)
+
+- **Idea:** en diciembre mucha gente vende lo que va perdiendo para pagar menos impuestos, y en enero esos precios se recuperan. Es la causa supuesta en LAB-MM3, probada en otro activo: fondos cerrados de bonos municipales contra MUB. Reglas subidas antes ([protocolo](../investigacion/LAB_MM9.md), [resultados](../investigacion/LAB_MM9_resultados.md)).
+- **Resultado:** pasa. 17 eneros, 2008–2024, después de costos: +137 pb hasta la 4.ª sesión (p 0,004) y +231 hasta fin de enero (p 0,012). Gana en 14 de 17.
+- **Ataques:** aguanta los cuatro ([resultados](../investigacion/LAB_MM9B_resultados.md)). Con costo doble quedan +107 y +201; sin enero de 2009, +85 y +144.
+- **Duda principal:** en 2020–2024, los años que ningún artículo había mirado, queda en +5 y +28 pb. Puede estar apagándose. Enero de 2022 perdió 495 pb en la ventana larga.
+- **Seguimiento sin órdenes:** 66 fondos anotados el 28 de diciembre ([lista](../investigacion/ENERO_MUNICIPAL_resultados.md)). Se califica con la opción `enero_municipal` después del 7 y del 29 de enero de 2027.
+- **Qué cambia:** nada en vivo ni en el consejo. Es la misma causa que el rebote de las acciones, no una señal aparte.
+- **Lección:** L-MM9.
+
 ## 28 de diciembre de 2026 · Claude · El hueco invertido (IFVG) y el bajo más bajo según su volumen (LAB-R10)
 
 - **Pedido de Rivera:** cinco capturas de un video de Instagram y su idea: «toca bajo, luego sube y baja más que el bajo y luego depende del volumen… sube otra vez y al revés».
