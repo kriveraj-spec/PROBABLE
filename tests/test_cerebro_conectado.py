@@ -178,3 +178,18 @@ def test_la_corrida_de_la_sombra_mira_los_momentos(m, tmp_path, monkeypatch):
     def sin_red(*_):
         raise OSError("sin red")
     assert he.sombra_agendar(ahora, sin_red) == []
+
+
+def test_espera_si_alpaca_dice_que_se_paso_el_cupo(monkeypatch):
+    from herramientas import lectura
+    pausas, vueltas = [], iter([RuntimeError('{"message": "too many requests."}'), "barras"])
+    monkeypatch.setattr(lectura.reloj, "sleep", pausas.append)
+
+    def pedir():
+        x = next(vueltas)
+        if isinstance(x, Exception):
+            raise x
+        return x
+    assert lectura.con_paciencia(pedir) == "barras" and len(pausas) == 1
+    with pytest.raises(ValueError, match="clave"):
+        lectura.con_paciencia(lambda: (_ for _ in ()).throw(ValueError("clave inválida")))
