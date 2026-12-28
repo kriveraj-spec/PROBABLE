@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 131 hipótesis (10252 variantes en diseño) y 116 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 132 hipótesis (10254 variantes en diseño) y 117 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -898,6 +898,12 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa tendencia, ruptura, rebote y retroceso en velas de 30 minutos a 13 y 65 velas, en 63 activos, frente a copias del mismo activo y duración entradas al azar, con frecuencia horas.
 En diseño no la superó: p = 0.77 (umbral 0.05), exceso medio -0.035 %, 1 variante(s). 148.456 operaciones, 36 meses. Deja −13,7 pb por operación tras costos y −3,5 pb frente a las copias (mitades −6,4 y −0,5). Coins −74,6 pb y memecoins −67,2 pb por operación, casi todo costo en las coins. La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TM1_resultados.md`.
+
+### LAB-MM8: Las acciones con más posiciones en corto para su volumen rinden menos que las que tienen pocas en las dos semanas siguientes a publicarse
+
+Usa posiciones en corto que FINRA publica dos veces al mes, 1.000 empresas, junio de 2021 a 2024, posteriores al artículo de Hong y otros (1988–2012); Holm sobre 2 y las dos mitades positivas, con frecuencia quincenal.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.391 %, 2 variante(s). P ajustada por Holm, neta de costos. Menos contra más apostadas en contra −39,1 pb por periodo de dos semanas (−17,2 antes de costos, p 0,74); comprar las menos apostadas contra la media −47,5 (−42,0 antes de costos, p 0,97). 84 periodos, junio de 2021 a 2024. No pasa ninguna. La etiqueta es el commit que subió las reglas; cd8748e corrigió mercado y fondos antes de correr.
+Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM8_resultados.md`.
 
 ### LAB-MC2: En cripto y en fondos de otros mercados, las cuentas elegidas cada 20 sesiones con lo pasado siguen ganando tras costos y superan a monedas elegidas igual
 
