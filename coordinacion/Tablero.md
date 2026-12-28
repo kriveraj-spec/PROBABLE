@@ -6,7 +6,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Origen:** la encontró sola la lectura de YouTube. El autor dice acertar 33 % ganando 6,23 veces lo arriesgado (2023–2025).
 - **Qué se probó:** euro, libra y yen por minuto, 2010–2022, en Londres y Nueva York, con la regla fijada antes de ver resultados.
-- **Resultado:** no pasa. Acierta 35,2 % y 34,4 %; al azar, 36,4 % y 35,8 %. Sin costos queda en cero y con costos pierde. En 2023–2024 tampoco sale lo que él dice ([resultados](../investigacion/LAB_R11_resultados.md)).
+- **Resultado:** no pasa. Acierta 35,2 % y 34,4 %; al azar, 36,5 % y 35,9 %. Sin costos queda en cero y con costos pierde. En 2023–2024 tampoco sale lo que él dice ([resultados](../investigacion/LAB_R11_resultados.md)).
 - **Límite:** el video no da medidas exactas; es mi lectura de la regla. El yen de 2010–2011 y el año 2023 tienen días incompletos.
 - Van 22 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
 
