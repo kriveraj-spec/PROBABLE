@@ -10,6 +10,27 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
 - **Lección:** L-MM8.
 
+## 28 de diciembre de 2026 · Claude · Quitarle el mercado a cada apuesta (LAB-NM1)
+
+- **Pedido de Rivera:** «corrigue ese error del 70%».
+- **Prueba:** el mismo alumno a dos horas, apostando por el activo contra su parte de SPY ([protocolo](../investigacion/LAB_NM1.md), [resultados](../investigacion/LAB_NM1_resultados.md)).
+- **Resultado:** el error común baja de 71 % a 51 % y la peor sesión de −104 a −38 pb. Pero acierta 50,5 % contra 50,1 % al azar y pierde 6,0 pb por apuesta tras costos. **No se adopta.** Lección L-NM1.
+
+## 28 de diciembre de 2026 · Claude · Un maestro que explica los errores
+
+- **Pedido de Rivera:** «tu tmb ahora entrenalo en lo q puedas con lo q puedas».
+- **Hecho:** `probable/maestro.py` parte el acierto de cada competidor en azar, elegir el día y elegir el activo, y cuenta sesiones en vez de apuestas ([protocolo](../investigacion/MAESTRO.md)). Al fusionar, corre con la tanda nocturna y deja `coordinacion/Maestro.md` en la rama `experimentador`.
+- **Primera lectura (14–24 dic, pocas sesiones):** 2.262 apuestas y ningún alumno supera al azar con sus mismos «sube». El resto del mercado empuja entre 66 % y 84 % de los errores, y también entre 72 % y 90 % de los aciertos.
+- **Se examina solo:** tres predicciones escritas antes de la apertura de hoy; se califican con 20 sesiones nuevas, hacia fin de enero. Lección L-MA1. No opera ni vota.
+
+## 28 de diciembre de 2026 · Claude · Qué comprar: existió, pero ya casi no paga (LAB-QC1 y QC2)
+
+- **Pedido de Rivera:** «sigue con el aprendizaje y el desarrollo de probable».
+- **Pregunta nueva:** ya se vio que esperar el momento no ayuda; ahora, qué empresas comprar. Mezcla fija de grandes baratas, rentables, prudentes y con impulso contra el índice, en cuatro regiones ([protocolo](../investigacion/LAB_QC1.md), [resultados](../investigacion/LAB_QC1_resultados.md)).
+- **Resultado:** cumple por poco las reglas en 1994–2024 (+0,76 % al año, p 0,047), pero desde 2010 da +0,10 %. Con fondos reales, 2016–2024, pierde 0,75 % al año contra su índice ([resultados](../investigacion/LAB_QC2_resultados.md)). **No se adopta.**
+- **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
+- Lección L-QC1. No toca órdenes ni lo que corre en vivo.
+
 ## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche
 
 - **Pedido de Rivera:** «que pueda integrar todos los conocimientos y todos los PRs o cosas buenas que sacamos» y «siga corriendo siempre por su cuenta buscando mejoras, innovaciones».
@@ -124,7 +145,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «sigue con todo», con YouTube en pausa. Se miraron cinco blogs gratis más; solo uno (Lay Quant) daba una regla completa, sin probar aquí y con años que su autor no miró.
 - **Prueba:** comprar o vender gasolina, gas o petróleo en siete meses fijos del año, con futuros de la EIA ([protocolo](../investigacion/LAB_R8.md), [resultados](../investigacion/LAB_R8_resultados.md)).
 - **Resultado:** no pasa. Gana 4,85 % por operación en 2012–2024, los años del autor, y hasta 2011 acierta 51 % y no se distingue del azar (p 0,55). El filtro del VIX tampoco la salva (p 0,30).
-- Van diecisiete ideas de redes probadas y ninguna pasa. No quedan reglas gratis y completas en los blogs revisados; el lector nocturno sigue y avisa si aparece una. **Decide Rivera:** guardar el PR.
+- Van diecisiete ideas de redes probadas y ninguna pasa. No quedan reglas gratis y completas en los blogs revisados; el lector nocturno sigue y avisa si aparece una.
 
 ## 26 de diciembre de 2026 · Claude · Arriesgadas el viernes y tranquilas el lunes: existió, pero ya no paga (LAB-MM5)
 
