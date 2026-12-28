@@ -153,3 +153,25 @@ def test_rivera_puede_pedir_un_momento(texto, ev):
     from probable import habilidades
     e, falta, _ = habilidades.leer_idea(texto)
     assert not falta and e.evento == ev and ex.vale(e, [e.activo])
+
+
+def test_no_repite_una_pista_con_todos_sus_filtros():
+    e = [ex.Espec("fomc", a, 0, 1, "largo") for a in ("SPY", "TLT")]
+    x = ex.seguir_pistas({"pistas": [{"id": i.id, "espec": asdict(i), "p": 0.01} for i in e]}, 50, set())
+    assert len(x) == 2 * ex.POR_PISTA
+
+
+def test_la_corrida_de_la_sombra_mira_los_momentos(m, tmp_path, monkeypatch):
+    from herramientas import experimentador as he
+    ses = sm.sesiones_nyse(date(2026, 1, 2), date(2026, 12, 28))
+    c = pd.DataFrame({a: [*np.linspace(200, 100, len(ses) - 1), 150.0] for a in ex.CONTEXTO}, index=ses)  # solo ayer tocó su máximo
+    e = ex.Espec("*max20", "SPY", 2, 1, "largo")
+    monkeypatch.setattr(he, "SOMBRA", tmp_path / "s.jsonl")
+    monkeypatch.setattr(sm, "candidatos", lambda *_: [(e, "pista")])
+    ahora = datetime(2026, 12, 29, 10, 0, tzinfo=UTC)
+    x = he.sombra_agendar(ahora, lambda activos, _: ex.Mercado(c, {}))
+    assert [(r["evento_fecha"], r["entrada"]) for r in x] == [("2026-12-28", "2026-12-29")]  # visto ayer, entra hoy
+
+    def sin_red(*_):
+        raise OSError("sin red")
+    assert he.sombra_agendar(ahora, sin_red) == []

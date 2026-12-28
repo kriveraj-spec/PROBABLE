@@ -254,6 +254,11 @@ class Espec:
         return f"{que} {cuando}{si}, y mantener {self.dias} sesión(es)"
 
 
+FILTROS_VECINOS = ("ninguno", "tend_arriba", "tend_abajo", "vol_alta", "vol_baja")
+POR_PISTA = 2  # variantes de una misma pista por tanda: cada una que pasa el diseño encarece todas las comprobaciones siguientes
+SIN_FILTRO = 0.6  # un momento del mercado ya es una condición: con otra encima quedan muy pocos casos
+
+
 def desfases(evento: str) -> tuple[int, ...]:
     return DESFASES_ESTADO if evento in ESTADOS else DESFASES
 
@@ -272,7 +277,8 @@ def sortear(activos: list[str], rng: np.random.Generator, hechos: set[str], n: i
     fechas, modos, filtros = [e for e in EVENTOS if e not in SOLO_MEMORIA_LARGA], list(MODOS), list(FILTROS)
     for k in range(4 * n):
         ev = str(rng.choice(fechas if k % 2 else list(ESTADOS)))
-        e = Espec(ev, str(rng.choice(activos)), int(rng.choice(desfases(ev))), int(rng.choice(DIAS)), str(rng.choice(modos)), str(rng.choice(filtros)))
+        filtro = "ninguno" if ev in ESTADOS and rng.random() < SIN_FILTRO else str(rng.choice(filtros))
+        e = Espec(ev, str(rng.choice(activos)), int(rng.choice(desfases(ev))), int(rng.choice(DIAS)), str(rng.choice(modos)), filtro)
         if vale(e, activos) and e.id not in hechos:
             out[e.id] = e
         if len(out) >= n:
@@ -575,7 +581,7 @@ def vecinos_de(e: Espec) -> list[Espec]:
         if 0 <= j < len(lista):
             out.append(Espec(e.evento, e.activo, lista[j], e.dias, e.modo, e.filtro))
     out += [Espec(e.evento, e.activo, e.desfase, h, e.modo, e.filtro) for h in DIAS if h != e.dias]
-    out += [Espec(e.evento, e.activo, e.desfase, e.dias, e.modo, f) for f in FILTROS if f != e.filtro]
+    out += [Espec(e.evento, e.activo, e.desfase, e.dias, e.modo, f) for f in FILTROS_VECINOS if f != e.filtro]
     # ¿Se repite en activos hermanos? Si el efecto es real, debería verse también en un activo parecido.
     for grupo in HERMANOS:
         if e.activo in grupo:
@@ -590,11 +596,12 @@ def seguir_pistas(estado: dict, k: int, hechos: set[str]) -> list[tuple[Espec, f
     Las pistas más fuertes (p más bajo) primero."""
     out, vistos = [], set(hechos)
     for pista in sorted(estado.get("pistas", []), key=lambda x: x["p"]):
-        base = Espec(**pista["espec"])
+        base, suyas = Espec(**pista["espec"]), 0
         for v in vecinos_de(base):
-            if v.id in vistos:
+            if v.id in vistos or suyas >= POR_PISTA:
                 continue
             vistos.add(v.id)
+            suyas += 1
             porque = (f"sigo la pista de {pista['id']} (p {pista['p']:.3f} en 2016–21): "
                       "cambio una sola cosa para ver si el efecto es real o casualidad")
             out.append((v, 1.0 - pista["p"], porque))
