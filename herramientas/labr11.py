@@ -99,10 +99,10 @@ def retroceso(o: np.ndarray, h: np.ndarray, lo: np.ndarray, c: np.ndarray, m: in
     return None
 
 
-def sale(o: np.ndarray, h: np.ndarray, lo: np.ndarray, c: np.ndarray, j: int, stop: float, meta: float) -> float:
-    """Stop desde el minuto de entrada; objetivo desde el siguiente. Si una vela toca los dos, el stop. Si nada, el cierre de las 16:00."""
+def sale(o: np.ndarray, h: np.ndarray, lo: np.ndarray, c: np.ndarray, j: int, stop: float, meta: float, en_apertura: bool = False) -> float:
+    """Stop desde el minuto de entrada; objetivo desde el siguiente, o desde el mismo si se entró en su apertura (el azar). Si una vela toca los dos, el stop. Si nada, el cierre de las 16:00."""
     pierde, gana = lo[j:] <= stop, h[j:] >= meta
-    gana[0] = False
+    gana[0] &= en_apertura
     a = int(pierde.argmax()) if pierde.any() else len(pierde)
     b = int(gana.argmax()) if gana.any() else len(gana)
     if a == b == len(pierde):
@@ -161,7 +161,7 @@ def operar(d: pd.DataFrame, par: str, rng: np.random.Generator) -> pd.DataFrame:
             for q in rng.choice(otros, PLACEBOS):
                 w = espejo(mats[q], s)
                 x = w[0][j]
-                azar.append((sale(*w, j, x - riesgo * abs(x), x + premio * abs(x)) - x) / abs(x))
+                azar.append((sale(*w, j, x - riesgo * abs(x), x + premio * abs(x), True) - x) / abs(x))
             k = PARES[par] / abs(entra)
             filas.append((f.date(), par, regla, s, riesgo, premio / riesgo, g - k, g - np.mean(azar) - k, k, g > 0, np.mean(np.array(azar) > 0), g / riesgo, (g - k) / riesgo))
     return pd.DataFrame(filas, columns=["fecha", "par", "regla", "lado", "riesgo", "premio", "neto", "x", "costo", "acierto", "esperado", "r", "r_neto"])

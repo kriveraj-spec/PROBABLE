@@ -38,3 +38,7 @@ Pasar da vigilancia **sin órdenes**, después de atacar el resultado. Si no pas
 ## Adenda C7
 
 Objeción: «otra idea de huecos y barridos». Respuesta: trae regla completa y una cifra comprobable, y el objetivo de seis veces el riesgo no se había medido.
+
+## Corrección después de la primera corrida (28-dic-2026)
+
+Codex encontró que la comparación al azar, que entra en la apertura, no podía llegar al objetivo en su primer minuto. Eso favorecía a la estrategia, que aun así no pasó. Se corrige y se repite; la regla y la vara no cambian. La primera corrida queda en 9531ee5.

@@ -32,6 +32,11 @@ def test_reconoce_barrido_cambio_y_retroceso():
     assert r.orden(*w, 100.0, 120, 300, lambda t: 1, lambda t: 108.0) == (j, precio, stop, meta)
 
 
+def test_quien_entra_en_la_apertura_puede_ganar_en_ese_minuto():
+    v = np.array([100.0, 100.0]), np.array([103.0, 100.0]), np.array([100.0, 98.0]), np.array([100.0, 98.5])
+    assert r.sale(*v, 0, 99.0, 102.0, True) == 102.0 and r.sale(*v, 0, 99.0, 102.0) == 99.0
+
+
 def test_la_estructura_de_15_no_mira_el_futuro():
     d = _azar(12)
     e = r.estructura(d)
