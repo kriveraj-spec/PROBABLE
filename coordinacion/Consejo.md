@@ -1,13 +1,16 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-27 15:42 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-28 08:05 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
 | pieza | ¿vota? | peso (pb) | por qué |
 |---|---|---:|---|
 | acciones contra bonos el día del informe de empleo, con el mercado al alza | sí | 0.7 | espero +2.7 pb tras encoger (88 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246) |
+| copiar lo que compran inversores famosos, activistas y congresistas | no | 0.0 | no pasó su prueba (LAB-T4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| informe COT de los comerciales («smart money») | no | 0.0 | no pasó su prueba (LAB-COT1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | mis cuentas simuladas que aprenden por razón | no | 0.0 | no vota dirección: la uso para contrastar |
+| rebote de enero: las 100 empresas grandes con peor año contra SPY | no | 0.0 | espero +0.1 pb tras encoger (52 % de que la ventaja sea real); pesa un cuarto por: se fue debilitando: desde 2010 su p es 0,09; medido con carteras ponderadas por tamaño; aquí van por partes iguales; no alcanza para votar |
 | mis propias ideas de cada noche | no | 0.0 | no pasó su prueba (experimentador); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | víspera de la Fed | no | 0.0 | espero +1.9 pb tras encoger (78 % de que la ventaja sea real); no alcanza para votar |
 | footprint: quién compra y quién vende con apuro en cada precio | no | 0.0 | no pasó su prueba (LAB-FP2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
@@ -21,8 +24,11 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 | rebalanceo de fin de mes en 4 pares | no | 0.0 | espero +0.6 pb tras encoger (60 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); no alcanza para votar |
 | bala de plata de ICT, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | barrido de liquidez (CRT / Turtle Soup), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| calendario de energía, de Lay Quant | no | 0.0 | no pasó su prueba (LAB-R8); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | ciclo de los sectores en el mes, de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R7); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | correlaciones que se aceleran, de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| comprar dólares antes de la fijación de Tokio, de Bessho y otros | no | 0.0 | no vota dirección: la uso para contrastar |
+| vender dólares tras la fijación de Tokio, de Algovibes | no | 0.0 | no pasó su prueba (LAB-R9); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | vender el hueco a la baja, de QuantRocket | no | 0.0 | no pasó su prueba (LAB-R4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | cierre pegado al mínimo (IBS), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | lunes de caída en acciones con tendencia, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
@@ -40,6 +46,7 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 
 ## Lo que viene
 
+- 2026-12-30 al cierre: rebote de enero: las 100 empresas grandes con peor año contra SPY, hasta el 2027-01-07. Solo la escucho: espero +0.1 pb tras encoger (52 % de que la ventaja sea real); pesa un cuarto por: se fue debilitando: desde 2010 su p es 0,09; medido con carteras ponderadas por tamaño; aquí van por partes iguales; no alcanza para votar.
 - 2027-01-07 al cierre: acciones contra bonos el día del informe de empleo, con el mercado al alza, hasta el 2027-01-08. Le hago caso: espero +2.7 pb tras encoger (88 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246).
 
 ## Los plazos antes y durante cada operación
