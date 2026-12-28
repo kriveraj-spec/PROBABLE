@@ -294,8 +294,6 @@ def _libres(r: dict, wl: dict, q: mi.Caminos, i: int, lote: np.ndarray) -> list[
     """Las gemelas sin tope, por dólar operado: entrar más veces, ¿rinde más?"""
     rng = np.random.default_rng(mi.SEMILLA)
     pone = r["ops"] * lote
-    noches = np.array([y.noches for y in mi.SALIDAS])[q.salida]
-    en_uso = r["usado"] + np.where(noches >= 1, np.vstack([np.zeros((1, len(q))), r["usado"][:-1]]), 0) + np.where(noches >= 2, np.vstack([np.zeros((2, len(q))), r["usado"][:-2]]), 0)
     L = ["", "## Las cuentas libres: entrar todas las veces que quieran, sin límite de dinero", "", "Mismos caminos, con y sin tope. Las libres ponen US$ 100 en cada entrada.", "",
          "| grupo | operaciones por sesión | neto por dólar operado (pb), 2016–21 | 2022–24 | dinero en uso, máximo medio | peor caída media |", "|---|---:|---:|---:|---:|---:|"]
     x = np.arange(len(q))
@@ -305,7 +303,7 @@ def _libres(r: dict, wl: dict, q: mi.Caminos, i: int, lote: np.ndarray) -> list[
         ac = np.cumsum(r["usd"][:, k], axis=0)
         cae = (ac - np.maximum.accumulate(np.maximum(ac, 0), axis=0)).min(0).mean()
         a, b = (1e4 * r["usd"][h][:, k].sum() / pone[h][:, k].sum() for h in (slice(0, i), slice(i, None)))
-        L.append(f"| {n} | {r['ops'][:, k].mean():.1f} | {a:+.2f} | {b:+.2f} | US$ {en_uso[:, k].max(0).mean():,.0f} | US$ {cae:,.0f} |")
+        L.append(f"| {n} | {r['ops'][:, k].mean():.1f} | {a:+.2f} | {b:+.2f} | US$ {r["usado"][:, k].max(0).mean():,.0f} | US$ {cae:,.0f} |")
     con, sin = grupos["1.000 caminos con tope"], grupos["los mismos, libres"]
     d = 1e4 * (r["usd"][i:, sin].sum(1) / np.maximum(pone[i:, sin].sum(1), 1) - r["usd"][i:, con].sum(1) / np.maximum(pone[i:, con].sum(1), 1))
     p, lo, hi = hc._p(d, rng)

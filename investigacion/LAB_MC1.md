@@ -51,6 +51,8 @@ Corre con las cuentas, en su rama, desde la primera sesión después de fusionar
 
 Los caminos que sigan los dibujos se añadirán como grupo aparte, contado desde cero, cuando LAB-DB1 tenga resultado.
 
+Arreglo del 28-dic, después de la corrida: en vivo, lo que aún no sale ya no paga la salida, y lo que durmió abierto cuenta en las abiertas y en el dinero en uso. Las ganancias, las operaciones y las pruebas H1 a H4 de la historia dan exactamente lo mismo. En los resultados, «dinero en uso» sumaba el máximo de cada día y queda como tope por arriba.
+
 ## Adenda C7
 
 Sin objeciones pendientes.

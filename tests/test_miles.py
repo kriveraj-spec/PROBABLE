@@ -194,3 +194,30 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     r = json.loads((tmp_path / "s" / "miles.json").read_text(encoding="utf-8"))
     assert r["sesiones"] == 2 and r["junto_max"] > 10 and len(r["elegidas"]) == 50
     assert "Suerte o acierto" in (tmp_path / "Miles.md").read_text(encoding="utf-8")
+
+
+def test_en_vivo_lo_que_aun_no_sale_no_paga_la_salida(mundo):
+    s, v, m, filas = mundo
+    d = len(s) - 1
+    hasta = filas[d][30]
+    x = cu.mercado(v.loc[v.timestamp + cu.VELA <= m.cierres[hasta]], s)
+    completa, parcial = mi.resultados(m, d, filas), mi.resultados(x, d, filas, hasta=hasta)
+    media_hora, medio = 0, np.array([cu.costo_ida_vuelta(a) / 2 for a in cu.ACTIVOS])
+    np.testing.assert_allclose(parcial.neto[media_hora, :, 20], completa.neto[media_hora, :, 20], atol=1e-7)  # salió en la vela 27: ya se vio
+    np.testing.assert_allclose((parcial.bruto - parcial.neto.sum(-1))[media_hora, 0, 28], medio, atol=1e-6)  # sigue abierta: solo pagó la entrada
+    e = m.x["o"][filas[d][29]]
+    np.testing.assert_allclose(parcial.bruto[media_hora, 0, 28], m.x["c"][hasta] / e - 1, atol=1e-6)
+
+
+def test_lo_que_duerme_abierto_cuenta_al_dia_siguiente(mundo):
+    _, _, m, filas = mundo
+    S = np.zeros((1, *m.x["c"].shape), np.int8)
+    S[0, filas[11][:10], 1] = 1  # solo entra el primer día, en un mercado
+    q = _caminos(("x",), salida=4, tope=1)  # al cierre de pasado mañana, hasta 3 a la vez
+    ayer = mi.sesion(m, 11, filas, S, q)
+    hoy = mi.sesion(m, 12, filas, S, q, traidas=ayer["duermen"])
+    manana = mi.sesion(m, 13, filas, S, q, traidas=hoy["duermen"])
+    assert [r["ops"][0] for r in (ayer, hoy, manana)] == [3, 0, 0]
+    assert [r["junto"][0] for r in (ayer, hoy, manana)] == [3, 3, 3] and hoy["usado"][0] == ayer["usado"][0] > 0
+    assert [r["siguen"][0] for r in (ayer, hoy, manana)] == [3, 3, 0] and not len(manana["duermen"][0])
+    assert mi.sesion(m, 13, filas, S, q, filas[13][20], hoy["duermen"])["siguen"][0] == 3
