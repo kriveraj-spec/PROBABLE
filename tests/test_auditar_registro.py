@@ -4,7 +4,7 @@ from dataclasses import asdict
 import pytest
 
 from herramientas.auditar_registro import base_git, comprobar_historial
-from probable.cerebro import Evidencia, Hipotesis, Registro
+from probable.cerebro import REGISTRO, Evidencia, Hipotesis, Registro
 
 
 def registro():
@@ -115,3 +115,15 @@ def test_evidencia_acepta_numeros_de_numpy():
         Evidencia(np.float64("nan"), 0.1)
     with pytest.raises(ValueError):
         Evidencia("0.01", 0.1)
+
+
+# Juzgadas sin una p de ganancia que se pueda anotar: su veredicto está en el archivo de resultados.
+SIN_P_DE_GANANCIA = {"LAB-T8", "LAB-EX1", "LAB-CAL1"}
+
+
+def test_una_prueba_que_no_paso_tiene_su_resultado_en_el_registro():
+    # Sin fases el cerebro la muestra como «seguir investigando» aunque ya se haya descartado.
+    errores = json.loads((REGISTRO.parent / "contexto" / "errores.json").read_text(encoding="utf-8"))
+    no_pasaron = {e["id"] for e in errores["errores"] if e["resultado"] in ("falla", "no_pasa")}
+    vacias = {h.id for h in Registro.cargar().hipotesis.values() if not h.fases}
+    assert sorted((vacias & no_pasaron) - SIN_P_DE_GANANCIA) == []

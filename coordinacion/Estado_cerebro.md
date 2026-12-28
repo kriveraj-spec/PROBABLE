@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 56 hipótesis (9794 variantes en diseño) y 48 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 128 hipótesis (10248 variantes en diseño) y 113 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -246,20 +246,20 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-43: Rincones de dirección a 2 horas por activo, hora y movimiento del día; la tabla congelada compite en vivo en LAB-42 como rincones-v1
 
 Usa Barras SIP de 15 minutos de 16 activos, 2016–2024, con frecuencia intradía a dos horas.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB43.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.047 %, 240 variante(s). El mejor de 240 rincones.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB43.md`.
 
 ### LAB-44: Días FOMC: ensanchar el rango de 2 horas que cruza el anuncio de las 14:00 (H1) y deriva previa al anuncio (H2)
 
 Usa Calendario de la Reserva Federal verificado y barras SIP de 15 minutos de 16 activos, 2016–2024, con frecuencia intradía a dos horas y 24 horas.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB44.md`.
+En diseño la superó: p = 0.036 (umbral 0.05), exceso medio +0.164 %, 2 variante(s). Víspera de la Fed, sobre un día normal y con costos; años ya conocidos. La otra, el rango, no pasó.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB44.md`.
 
 ### LAB-45: Calendario del mercado: semana de vencimiento de opciones, semana siguiente y víspera de feriado
 
 Usa Calendario del NYSE y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB45.md`.
+En diseño no la superó: p = 0.686 (umbral 0.05), exceso medio +0.073 %, 3 variante(s). Víspera de feriado, la mejor de tres fechas.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB45.md`.
 
 ### LAB-44b: Rango de 2 horas en días FOMC con cuantiles que aprenden de las reuniones anteriores
 
@@ -270,8 +270,8 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-46: Prima por anuncio en los días del informe de empleo y del IPC (8:30)
 
 Usa Fechas de publicación de la BLS y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB46.md`.
+En diseño no la superó: p = 0.564 (umbral 0.05), exceso medio +0.104 %, 3 variante(s). Día del informe de empleo, la mejor de tres.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB46.md`.
 
 ### LAB-47: Noticias leídas por Claude como rasgos (activo, signo, intensidad) y regla congelada noticias-v1 en la liga
 
@@ -288,20 +288,21 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-49: Modo a presión como vida real: logístico en línea y mezclador de expertos sin memoria, siempre sube o baja, miles de simulaciones
 
 Usa Barras SIP de 15 min, 16 activos, 2016–2024, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB49.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.011 %, 2 variante(s). Decidir siempre, sobre la deriva.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB49.md`.
 
 ### LAB-50: Subastas del Tesoro a 10/20/30 años: TLT baja antes y se recupera después
 
 Usa Fechas de subasta de fiscaldata.treasury.gov y cierres diarios SIP de TLT, 2016–2024, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB50.md`.
+En diseño la superó: p = 0.0202 (umbral 0.05), exceso medio +0.095 %, 2 variante(s). TLT en los cinco días que terminan en una subasta larga.
+En validación (fuera de muestra) no la superó: p = 0.142 (umbral 0.05), exceso medio +0.089 %, 1 variante(s). LAB-SUB1: con fechas que ya eran públicas, 2022–2024, no pasa.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB50.md`.
 
 ### LAB-51: Prima por anuncio de resultados: subida en los 5 días previos y en la ventana del anuncio
 
 Usa Fechas de 8-K 2.02 (EDGAR) y cierres diarios ajustados de Alpaca de 60 empresas, 2016–2024, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB51.md`.
+En diseño no la superó: p = 0.263 (umbral 0.05), exceso medio +0.170 %, 2 variante(s). Cinco sesiones antes de resultados.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB51.md`.
 
 ### LAB-50b: Competidor congelado subastas-v1: TLT baja en las 5 sesiones previas a subastas largas ya anunciadas
 
@@ -312,8 +313,8 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-52: La cripto de la noche (BTC 16:00→9:45) anticipa QQQ/SPY de 9:45 a 11:45
 
 Usa Barras de 15 min de BTC/ETH (Alpaca) y SIP de acciones, 2021–2024, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB52.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.005 %, 4 variante(s). QQQ sigue la noche de BTC, la mejor de cuatro.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB52.md`.
 
 ### LAB-T1: Mano caliente: copiar en la liga al competidor con mejor neto de las 20 sesiones previas si su t ≥ 1,645
 
@@ -324,8 +325,8 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-T2: Liquidez de la Fed (Druckenmiller): la semana tras subir la liquidez neta o los activos de la Fed rinde más
 
 Usa FRED WALCL, WDTGAL, RRPONTSYD y cierres diarios SIP de 4 índices, 2016–2024, con frecuencia semanal.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T2.md`.
+En diseño no la superó: p = 0.613 (umbral 0.05), exceso medio +0.124 %, 2 variante(s). Liquidez neta de la Fed, por semana.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_T2.md`.
 
 ### LAB-53: Miles de escenarios diarios con justificación (10 familias × 10 activos × 3 horizontes × 1.000 caminos) calificados solos contra lo real
 
@@ -342,182 +343,182 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-T3: Índice COT (Williams/Briese): tras especuladores muy cortos la semana rinde más que tras muy largos (SPY, TLT, GLD)
 
 Usa Informes COT de la CFTC 2012–2024 y cierres diarios SIP 2016–2024, con frecuencia semanal.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T3.md`.
+En diseño no la superó: p = 0.929 (umbral 0.05), exceso medio +0.217 %, 3 variante(s). TLT según el informe COT, el mejor de tres.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_T3.md`.
 
 ### LAB-54: Autoaprendiz: siempre dice sube o baja a 2 h con rasgos de velas y volumen, y corrige sus pesos con cada ventana vencida
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB54.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.058 %, 3 variante(s). Votar siempre, neto por sesión.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB54.md`.
 
 ### LAB-55: Autoaprendiz v2: un paso por hora de vencimiento, paso menor y tasa base lenta (tras el fallo de v1)
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga, ya vista con v1); en vivo desde 2026-12-17, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB55.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.038 %, 3 variante(s). Votar siempre, neto por sesión.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB55.md`.
 
 ### LAB-56: Análisis técnico de gráficos (soportes, líneas, figuras, Fibonacci, Gann, RSI/MACD/Bollinger): reglas del manual y rasgos del autoaprendiz v3
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB56.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.015 %, 13 variante(s). La figura con menor p de trece, sobre la deriva.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB56.md`.
 
 ### LAB-57: explorador-v1: muestreo de Thompson sobre ideas simples (rasgos de velas, volumen, noticias y gráficos, y mezclas nuevas al azar) que aprende de todas
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB57.md`.
+En diseño no la superó: p = 0.982 (umbral 0.05), exceso medio -0.016 %, 1 variante(s). Sobre la deriva, por sesión.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB57.md`.
 
 ### LAB-58: Diagnóstico de por qué pierde explorador-v1 y explorador-v2 (acierto neto de costos, previa contra rachas de suerte, creencias por condición del mercado, memoria de errores)
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB58.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.020 %, 2 variante(s). Sobre la deriva, por sesión.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB58.md`.
 
 ### LAB-59: cerebro-v1: un solo cerebro con 69 observaciones (gráfico de 15 min, velas y volumen, gráfico diario, otros mercados, eventos) que decide esperar o sube/baja a 2 h, al cierre, a mañana o a 5 días, y aprende de cada resultado
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía y días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB59.md`.
+En diseño no la superó: p = 0.354 (umbral 0.05), exceso medio +0.014 %, 2 variante(s). Lo que suma el análisis de gráficos; al entrar pierde contra la deriva.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB59.md`.
 
 ### LAB-60: cerebro-v2: el cerebro integrado se autocalibra (aprende cuánto de su predicción se cumple, β por plazo) y solo entra cuando el límite bajo de β es > 0; inclinación a 2 h calibrada
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía y días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB60.md`.
+En diseño no la superó: p = 0.915 (umbral 0.05), exceso medio +0.058 %, 3 variante(s). Mejora frente a cerebro-v1 por esperar; no entró nunca.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB60.md`.
 
 ### LAB-61: cerebro-v3: jurado de rasgos. Cada rasgo (gráficos, velas, volumen, diario, otros mercados, Fed) se califica solo por plazo y solo votan los que ya demostraron acertar; el voto común pasa por la autocalibración de v2
 
 Usa SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17, con frecuencia intradía y días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB61.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.000 %, 2 variante(s). No entró nunca.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB61.md`.
 
 ### LAB-62: Metaetiquetado dentro del cerebro: la víspera de la Fed y las subastas del Tesoro proponen; el cerebro decide si entra y con cuánta fuerza según el contexto (tendencia, volatilidad, último evento)
 
 Usa SIP 15 min 2016–2024 (TLT y 4 índices), fechas FOMC y subastas; 2022–2024 se juzga, con frecuencia eventos (1–5 días).
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB62.md`.
+En diseño no la superó: p = 0.78 (umbral 0.05), exceso medio -0.032 %, 2 variante(s). Filtrar por fuerza contra tomar todos los eventos.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB62.md`.
 
 ### LAB-63: Venta en corto del día (FINRA, sorpresa del cociente corto/total frente a 60 sesiones) anticipa 1 y 5 sesiones en 16 activos
 
 Usa FINRA CNMSshvol ago-2018–2024 + SIP 2016–2024; 2022–2024 se juzga, con frecuencia días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB63.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.112 %, 2 variante(s). Plazo de cinco sesiones, sobre la deriva.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB63.md`.
 
 ### LAB-64: Gimnasio a ciegas: el cerebro integrado vive miles de vidas en mundos remuestreados de 2016–2021, aprende entre vidas qué forma de aprender rinde (Thompson sobre 216 configuraciones) y qué rasgos tienen signo estable; se verifica una vez en 2022–2024 en orden de reloj
 
 Usa SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga, con frecuencia 2 h a 5 días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB64.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.000 %, 3 variante(s). Sobre la deriva; aprendió a comprar siempre.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB64.md`.
 
 ### LAB-64b: Gimnasio a ciegas que solo premia la dirección: nota de cada vida = pb por oportunidad sobre «siempre sube» en el mismo plazo; rasgos que no varían no pueden ser robustos
 
 Usa SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga, con frecuencia 2 h a 5 días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB64b.md`.
+En diseño no la superó: p = 0.932 (umbral 0.05), exceso medio -0.431 %, 3 variante(s). Sobre la deriva.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB64b.md`.
 
 ### LAB-65: Gimnasio a ciegas en días–semanas (1 día a 1 mes) con 78 activos a la vez y 17 rasgos diarios (impulso, reversión, puestos entre activos, volumen, mercado); nota sobre «siempre sube»
 
 Usa Barras diarias SIP 2016–2024 de 78 activos; gimnasio solo 2016–2021; 2022–2024 se juzga, con frecuencia 1 a 20 días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB65.md`.
+En diseño no la superó: p = 0.929 (umbral 0.05), exceso medio -0.307 %, 3 variante(s). Sobre la deriva.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB65.md`.
 
 ### LAB-66: Seguidor de tendencia con salida móvil (ruptura de canal 20/55 + stop candelabro 2/3 ATR, opción 3 escalas) en 78 activos diarios; contra cero y contra placebo con entradas al azar y mismas salidas
 
 Usa Barras diarias SIP 2015–2024 de 78 activos; elige en 2016–2021; 2022–2024 se juzga, con frecuencia días a semanas.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB66.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.001 %, 2 variante(s). Por día, 2022–2024.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB66.md`.
 
 ### LAB-67: Impulso intradía con zona de ruido (Zarattini, Aziz y Barbon 2024): ruptura de la zona por hora del día (14 sesiones), stop con borde o VWAP, cierre a las 16:00; parámetros del artículo
 
 Usa Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga, con frecuencia intradía (horas).
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB67.md`.
+En diseño no la superó: p = 0.999 (umbral 0.05), exceso medio -0.031 %, 2 variante(s). Cartera de 16 activos; SPY solo sí ganaba (p 0,042), pero hacían falta las dos.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB67.md`.
 
 ### LAB-68: Ruptura del rango de apertura (primera vela de 15 min, stop en su extremo, objetivo 10R o cierre) en QQQ y en «acciones en juego» con volumen relativo ≥ 1,5
 
 Usa Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga, con frecuencia intradía (horas).
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB68.md`.
+En diseño no la superó: p = 0.352 (umbral 0.05), exceso medio +0.026 %, 2 variante(s). QQQ por día.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB68.md`.
 
 ### LAB-69: Ruptura de canal 20/55 con stop 3 ATR (LAB-66) filtrada por tendencia limpia (eficiencia de Kaufman ≥ 0,3; R² 60 sesiones ≥ 0,5) o calma (ATR20 ≤ promedio de 100); contra cero y contra placebo
 
 Usa Barras diarias SIP 2015–2024 de 79 activos; elige en 2016–2021; 2022–2024 se juzga, con frecuencia días a semanas.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB69.md`.
+En diseño no la superó: p = 0.922 (umbral 0.05), exceso medio +0.000 %, 2 variante(s). Por día, 2022–2024.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB69.md`.
 
 ### LAB-70: Evolución de estrategias: población de 200 combinaciones de 27 piezas (gráficos, impulso, puestos, reversión, calendario) y 5 filtros; compiten en mundos barajados de 2016–2021, se cruzan y mutan; decide el grupo de las 20 mejores; nota sobre «siempre comprado»
 
 Usa Barras diarias SIP 2015–2024 de 79 activos; 2016–2021 aprende; 2022–2024 se juzga (primera corrida), con frecuencia 1 día.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB70.md`.
+En diseño no la superó: p = 0.752 (umbral 0.05), exceso medio -0.009 %, 2 variante(s). Por día, sobre siempre comprado.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB70.md`.
 
 ### LAB-71: Más eventos con fecha conocida: IEF antes de subastas de notas a 2/3/5/7 años, TLT los 3 últimos días del mes, SPY en semanas pares del ciclo de la Fed
 
 Usa Barras diarias SIP 2016–2024 (IEF, TLT, SPY) + fechas de subastas de fiscaldata; 2022–2024 juzga con Holm, 2016–2021 misma dirección, con frecuencia 1 día.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB71.md`.
+En diseño no la superó: p = 0.138 (umbral 0.05), exceso medio +0.168 %, 3 variante(s). Fin de mes en TLT, la mejor de tres.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB71.md`.
 
 ### LAB-72: Gráficos a 1 minuto: 10 reglas clásicas × 1/5/15 min y modelo de gradiente con 17 rasgos de gráfico/volumen; entrada en la vela siguiente, netos de spread
 
 Usa Velas de 1 minuto SIP 2016–2024 de SPY, QQQ, IWM, NVDA, AAPL, MSFT, TSLA, AMD; 2022–2024 juzga, con frecuencia 1–15 minutos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB72.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.033 %, 2 variante(s). Mejor regla de un minuto, por operación.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB72.md`.
 
 ### LAB-73: «Hasta dónde toca»: 7 figuras de gráfico (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop, contra placebo con el mismo objetivo y stop
 
 Usa Velas de 1 y 5 minutos SIP 2016–2024 de 8 activos líquidos y diarias de 79 activos; 2022–2024 juzga, con frecuencia 1 minuto a 20 días.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB73.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.194 %, 20 variante(s). Línea de tendencia diaria, la mejor de veinte.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB73.md`.
 
 ### LAB-74: Rebalanceo de fin de mes: si en el mes SPY le ganó a TLT, en las 5 sesiones finales SPY rinde menos que TLT (y al revés)
 
 Usa Barras diarias SIP 2016–2024 (SPY, TLT); calendario de fin de mes; 2022–2024 juzga, con frecuencia 5 días al mes.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB74.md`.
+En diseño la superó: p = 0.014 (umbral 0.05), exceso medio +0.832 %, 1 variante(s). Rebalanceo de fin de mes, por mes, 2022–2024.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB74.md`.
 
 ### LAB-75: Flujos obligados: corto USO/UNG en el roll del S&P GSCI (días 5–9 de bolsa) y rebalanceo de fin de mes en 4 pares acciones−bonos; más cuenta simulada en US$ (12.000 con margen, 100 sin margen)
 
 Usa Barras diarias SIP 2016–2024 (SPY, TLT, IEF, QQQ, IWM, EFA, USO, UNG); 2022–2024 juzga, Holm sobre 3, con frecuencia 5 días al mes.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB75.md`.
+En diseño la superó: p = 0.012 (umbral 0.05), exceso medio +0.679 %, 3 variante(s). Rebalanceo en cuatro pares, por mes; el traspaso de petróleo y gas no pasó.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB75.md`.
 
 ### LAB-76: FLUJOS-01 (protocolo de Codex): 6 flujos obligados — ETF apalancados, S&P trimestral, Russell de junio, traspaso VX, pensiones trimestrales, reembolso del Tesoro — y auditoría adversaria de las 3 señales que pasaron
 
 Usa Barras SIP 15 min y diarias 2016–2024, UPRO/SPXU sin ajustar, liquidaciones VX de Cboe, fechas de reembolso del Tesoro; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/FLUJOS_01_PRE.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.107 %, 6 variante(s). Russell de junio, tres eventos; la menor p de seis.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/FLUJOS_01_PRE.md`.
 
 ### LAB-77: Gráficos activo por activo: figura elegida por activo con 2016–21 (7 figuras de lineas), juzgada en 2022–24 contra placebo
 
 Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga, con frecuencia varias por mes.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB77.md`.
+En diseño no la superó: p = 0.935 (umbral 0.05), exceso medio -0.454 %, 1 variante(s). Por operación.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB77.md`.
 
 ### LAB-SUB1: ¿La subasta larga del Tesoro figuraba en un calendario tentativo público (primera captura de la Wayback Machine) a T−5? Repite LAB-50 H1 marcando solo las subastas conocidas
 
 Usa PDF Tentative Auction Schedule del Tesoro vía Wayback CDX, subastas de fiscaldata, barras SIP de TLT 2016–2024; juicio 2022–2024, cobertura mínima 80 %, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SUB1.md`.
+En diseño no la superó: p = 0.142 (umbral 0.05), exceso medio +0.089 %, 1 variante(s). TLT antes de subastas con fecha ya pública.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_SUB1.md`.
 
 ### LAB-78: Replay ciego diario: 24 estrategias de gráficos (Ichimoku, Heikin-Ashi, Supertrend, Gann, etc.) en 79 activos y un jurado que pesa por acierto reciente; 2016–21 elige, 2022–24 verifica
 
 Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB78.md`.
+En diseño no la superó: p = 0.828 (umbral 0.05), exceso medio -0.179 %, 1 variante(s). Sobre la deriva.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB78.md`.
 
 ### LAB-79: Aprender cuándo apostar: modelo de árboles reentrenado cada año solo con el pasado estima P(sube mañana) en 79 activos; apuesta solo si se aleja de 50 % más que un umbral elegido en 2018–21; 2022–24 verifica acierto contra el esperado sin elegir días
 
 Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB79.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.019 %, 2 variante(s). Por apuesta.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB79.md`.
 
 ### LAB-FD1: Seis fechas nuevas con flujo obligado o anuncio: cobertura de divisas a fin de mes, pago de dividendos, inventario semanal de gas, efectivo de fin de mes, rebalanceo entre países e informe WASDE
 
 Usa Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_FD1.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.294 %, 6 variante(s). Efectivo de fin de mes, la menor p de seis fechas.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_FD1.md`.
 
 ### LAB-OJ1: Mirar la sesión en velas de 15 min y estimar si el máximo y el mínimo del día ya se hicieron y hasta dónde llegarán; los detalles del gráfico contra solo la hora y la distancia al extremo (no es dirección)
 
@@ -534,14 +535,14 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-EX2: Revisar día, semana y mes (tendencia y máximos/mínimos) antes de cada señal del consejo y frenarla si van en contra o si está pegada al extremo
 
 Usa Barras diarias SIP 2016–2024; dos frenos, contra frenar la misma cantidad al azar; p < 0,025 y mejora en los dos tramos, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX2.md`.
+En diseño la superó: p = 0.0078 (umbral 0.05), exceso medio +0.003 %, 2 variante(s). Frenar pegado al extremo, por operación; frenar por tendencia no pasó.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_EX2.md`.
 
 ### LAB-EX3: La defensa de tendencia (medio SPY si la media 50 está bajo la 200) gana a tener siempre la misma proporción media
 
 Usa Mercado total de EE. UU. diario 1926–2015 (Kenneth French); bootstrap por bloques, p < 0,05 y positiva en 2 de 3 épocas, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_EX3.md`.
+En diseño no la superó: p = 0.252 (umbral 0.05), exceso medio +0.002 %, 1 variante(s). Por día.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_EX3.md`.
 
 ### LAB-EX4: Qué múltiplo de los tamaños del consejo se puede usar sin que duela si las ventajas son cero o van al revés
 
@@ -552,68 +553,68 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-81: Compras en bolsa de directivos y consejeros (formulario 4 de la SEC): ¿la acción le gana a SPY y a otras acciones con compras en las 1–4 semanas siguientes?
 
 Usa Conjuntos trimestrales de la SEC 2016–2024 (dato que no sale del precio) y barras diarias SIP; plazo 5 o 21 sesiones elegido en 2016–21, 2022–24 juzga, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB81.md`.
+En diseño no la superó: p = 0.566 (umbral 0.05), exceso medio +0.140 %, 2 variante(s). Frente a acciones de control.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB81.md`.
 
 ### LAB-82: Cómo salió cada subasta del Tesoro (cobertura y parte de operadores primarios): contra el bono si salió floja, a favor si salió fuerte, desde las 13:15 hasta el cierre del mismo día o del siguiente
 
 Usa API fiscaldata del Tesoro 2015–2024 (dato fuera del precio) y velas de 15 min SIP de TLT e IEF; 2016–21 elige la salida, 2022–24 juzga, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB82.md`.
+En diseño no la superó: p = 0.937 (umbral 0.05), exceso medio -0.065 %, 1 variante(s). Por subasta.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB82.md`.
 
 ### LAB-83: Picos de visitas a Wikipedia (el triple de lo normal) por empresa del S&P 500: ¿la acción le gana o pierde frente a otras del índice en las 1–4 semanas siguientes?
 
 Usa API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras diarias SIP; plazo y dirección elegidos en 2016–21, 2022–24 juzga, con frecuencia eventos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB83.md`.
+En diseño no la superó: p = 0.866 (umbral 0.05), exceso medio -1.010 %, 1 variante(s). Por evento.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB83.md`.
 
 ### LAB-85: Seis indicadores populares de TradingView (Supertrend, UT Bot, Chandelier Exit, Squeeze Momentum, WaveTrend, Hull) en 15 min y diario con las reglas de una guía de robots: stop obligatorio y riesgo de 0,5 % por operación, contra la misma señal sin ellas y contra «siempre comprado»
 
 Usa Barras SIP de 15 min (16 activos) y diarias (79 activos) 2016–2024 con seis indicadores de TradingView y reglas de stop y riesgo, con frecuencia 15 min y diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB85.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.000 %, 3 variante(s). Mejor indicador, por día.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB85.md`.
 
 ### LAB-CM1: Muchas cuentas simuladas que se mueven toda la sesión: seis estilos de gráficos y noticias en velas de 5 min y un cerebro que elige razones según su memoria por situación
 
 Usa velas de 5 minutos de 14 activos y titulares, con memoria de razones por situación, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM1.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.038 %, 7 variante(s). Cuenta cerebro, por sesión; la menor p de siete.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CM1.md`.
 
 ### LAB-CM2: Revisar 7 temporalidades y sus máximos y mínimos antes de cada entrada: ¿las aprobadas van mejor que las rechazadas?
 
 Usa tendencia y extremos de 7 temporalidades (mes a 5 minutos) de 14 activos, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM2.md`.
+En diseño no la superó: p = 0.636 (umbral 0.05), exceso medio +0.007 %, 2 variante(s). Aprobadas menos rechazadas, por operación.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CM2.md`.
 
 ### LAB-CM3: Repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta: ¿mejora frente a dejar correr?
 
 Usa tendencia y extremos de 7 temporalidades repetidos mientras la operación está abierta, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM3.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.015 %, 2 variante(s). Seguir contra dejar correr, por sesión.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CM3.md`.
 
 ### LAB-CM4: Comprar intradía los 2 activos más fuertes del día frente a SPY, elegida en 2022–2024 y juzgada en 2016–2021
 
 Usa fuerza relativa intradía de 14 activos frente a SPY en velas de 5 minutos, 2016-2021, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM4.md`.
+En diseño no la superó: p = 0.55 (umbral 0.05), exceso medio -0.003 %, 2 variante(s). Neto por sesión; elegir sí sumaba antes de costos, pero hacían falta las dos.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CM4.md`.
 
 ### LAB-CM5: Comprar una vez por sesión las 4 acciones más fuertes de la primera hora frente a SPY, entre 31 grandes de 2015, y vender antes del cierre
 
 Usa fuerza relativa de la primera hora de 31 acciones grandes de 2015 frente a SPY, velas de 30 minutos, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CM5.md`.
+En diseño no la superó: p = 0.998 (umbral 0.05), exceso medio -0.044 %, 2 variante(s). Neto por sesión.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CM5.md`.
 
 ### LAB-R1: Cuatro ideas enseñadas en YouTube y blogs: cierre pegado al mínimo del día (IBS), martes de rebote, barrido de liquidez (CRT / Turtle Soup) y «Oops» de Larry Williams
 
 Usa Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga, Holm sobre 4, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R1.md`.
+En diseño no la superó: p = 0.952 (umbral 0.05), exceso medio +0.053 %, 4 variante(s). Cierre en el mínimo, la mejor de cuatro.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R1.md`.
 
 ### LAB-R2: Tres ideas más de redes: «bala de plata» de ICT (barrido + hueco de valor de 10 a 11 NY, velas de 1 minuto), Smash Day de Larry Williams y lunes de caída en acciones con tendencia
 
 Usa Velas de 1 minuto SIP de 8 activos y barras diarias de 79, 2016–2024; 2022–2024 juzga, Holm sobre 3, con frecuencia intradía y diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R2.md`.
+En diseño no la superó: p = 0.128 (umbral 0.05), exceso medio +0.020 %, 3 variante(s). Smash Day, la mejor de tres.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R2.md`.
 
 ### LAB-FP1: Leer el footprint (compra y venta agresiva por precio) de BTC y ETH en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora con costes
 
@@ -624,14 +625,14 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-PR1: Practicar a ciegas predicciones de sube/baja y de ganarle a su grupo en 51 activos a 1 hora, cierre, 1, 3 y 5 días, con un modelo que aprende en línea a qué herramientas de gráficos hacer caso
 
 Usa velas de 30 minutos y diarias de 51 activos, 35 herramientas de gráficos en dos temporalidades y 15 medidas del precio, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR1.md`.
+En diseño no la superó: p = 0.07 (umbral 0.05), exceso medio +0.600 %, 10 variante(s). Qué acción le gana a su grupo a una hora; la ventaja son puntos de acierto, no dinero.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PR1.md`.
 
 ### LAB-PR2: Qué acción le gana a su grupo a una hora y al cierre, con el método de LAB-PR1 congelado, en 44 acciones nuevas y cobrándolo con costos
 
 Usa velas de 30 minutos y diarias de 44 acciones no usadas antes, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR2.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.038 %, 3 variante(s). Cobrarlo tras costos; acertar sí pasó, pero no paga.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PR2.md`.
 
 ### LAB-ML1: Memoria larga: volver a juzgar en 1994–2015 las ideas de la mente que pasaron el diseño y buscar ahí una idea por fecha con flujo obligado, comprobada en 2016–24
 
@@ -678,50 +679,51 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-R3: POC intacto («naked POC»), idea de redes que mandó Rivera: ¿el precio con más volumen de una sesión, si no se tocó en la siguiente, atrae al precio más que otro precio igual de lejos?
 
 Usa Velas de 1 minuto SIP de 8 activos, 2016–2024; 2022–2024 juzga, Holm sobre 2, con frecuencia 1 a 5 sesiones.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R3.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.177 %, 2 variante(s). Ir hacia el POC, frente al azar.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R3.md`.
 
 ### LAB-R4: Tres ideas de blogs juzgadas en años que sus autores no miraron: mes de resultados según el trimestre anterior (1935–1992), correlaciones entre industrias que se aceleran (1927–1998) y vender el hueco a la baja en acciones (2022–2024)
 
 Usa Mercado y 10 industrias de Kenneth French, diarios; barras diarias SIP de 48 acciones; Holm sobre 3, con frecuencia diaria y mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R4.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.033 %, 3 variante(s). Mes de resultados, la menor p de tres.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R4.md`.
 
 ### LAB-MM1: Cinco señales de corto plazo en mercados distintos: fondos de países de noche contra el movimiento de SPY, prima de volatilidad (corto VIXY cubierto), tendencia semanal en BTC/ETH/LTC, petróleo y gas de 11:00 al cierre tras el inventario y 24 parejas de activos parecidos
 
 Usa Barras SIP de 15 minutos y diarias 2016–2024, VIX y VIX3M de Cboe, cierres diarios de Coinbase; 2022–2024 juzga, Holm sobre 5, con frecuencia horas a una semana.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM1.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.068 %, 5 variante(s). Parejas parecidas, la menor p de cinco.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM1.md`.
 
 ### LAB-MM2: Tres señales semanales en contratos perpetuos de cripto: fuerza relativa de 3 semanas entre las 50 de más volumen, financiación barata contra cara, y cobrar la financiación de BTC y ETH con contado comprado y perpetuo vendido
 
 Usa Precio, volumen y financiación diarios de Binance (archivo público, con contratos retirados) 2020–2024 y tasa de letras del Tesoro; 2022–2024 juzga, Holm sobre 3, con frecuencia semanal.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM2.md`.
+En diseño no la superó: p = 0.62 (umbral 0.05), exceso medio +0.265 %, 3 variante(s). Financiación barata contra cara, por semana.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM2.md`.
 
 ### LAB-R5: Tres ideas más de Quantpedia juzgadas en años que sus autores no miraron: vender el índice cuando el RSI de 6 días cruza 80 (1927–2010), venderlo en el vencimiento del petróleo WTI (1983–1997) y rotación mensual a las 3 industrias con mejor año (2010–2024)
 
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 3, con frecuencia diaria y mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R5.md`.
+En diseño no la superó: p = 0.299 (umbral 0.05), exceso medio +0.236 %, 3 variante(s). Rotación de sectores, por mes.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R5.md`.
 
 ### LAB-CX1: Salir a letras cuando acciones y bonos caen juntos (idea de Codex, CX04-B) probado en 1962–2015, con y sin oro
 
 Usa mercado, letras y mineras de oro de Kenneth French; rendimiento a 10 años del H.15 de la Fed, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CX1.md`.
+En diseño no la superó: p = 0.358 (umbral 0.05), exceso medio -3.400 %, 2 variante(s). Salir de acciones sin mirar el oro; la cifra es acumulada en 54 años, no por operación.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CX1.md`.
 
 ### LAB-SR1: Rotación de sectores en doce países fuera de EE. UU.: cada mes, los 3 sectores con mejor año contra todos los del país por igual, 1995–2024
 
 Usa Rendimientos mensuales por sector y país de Jensen, Kelly y Pedersen; una sola prueba, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_SR1.md`.
+En diseño la superó: p = 0.0453 (umbral 0.05), exceso medio +0.137 %, 1 variante(s). Rotación de sectores fuera de EE. UU., por mes.
+En validación (fuera de muestra) no la superó: p = 0.105 (umbral 0.05), exceso medio +0.101 %, 1 variante(s). Ataque posterior con costo doble: no pasa.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_SR1.md`.
 
 ### LAB-PR3: Operar solo cuando lo esperado frente al grupo supera el costo, aprendiendo el tamaño del movimiento, en 54 acciones movidas nuevas
 
 Usa velas de 30 minutos y diarias de 54 acciones movidas no usadas antes, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PR3.md`.
+En diseño no la superó: p = 0.564 (umbral 0.05), exceso medio +0.003 %, 3 variante(s). Operar solo si espera más que el costo; acertar sí pasó, pero no paga.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_PR3.md`.
 
 ### LAB-RB1: Rebalanceo por umbral: vender acciones contra bonos cuando una cartera 60/40 se desvía, cualquier día
 
@@ -732,20 +734,20 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-R6: Corrección de LAB-R5: el RSI de 6 días del VIX cruza 80 y se vende el mercado al día siguiente (1990–2010); aparte, la regla de Quantpedia con VIXM en 2016–2024
 
 Usa VIX diario de Cboe, mercado de Kenneth French y barras diarias SIP de VIXM; una sola prueba, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R6.md`.
+En diseño no la superó: p = 0.721 (umbral 0.05), exceso medio -0.154 %, 1 variante(s). Vender tras la señal del VIX.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R6.md`.
 
 ### LAB-MM3: Dos flujos con fecha en décadas no miradas: bonos públicos a 10 años a fin de mes, en las 3 últimas sesiones (regla de LAB-71) en 1990–2015, y rebote de enero de las acciones perdedoras contra el mercado en 1994–2024
 
 Usa Tasa pública diaria a 10 años desde 1990 y carteras diarias de Kenneth French; Holm sobre 2 y las dos mitades positivas, con frecuencia mensual y anual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3.md`.
+En diseño la superó: p = 0.0016 (umbral 0.05), exceso medio +2.658 %, 2 variante(s). Rebote de enero, por año; los bonos a fin de mes también pasan (p 0,0044).
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM3.md`.
 
 ### LAB-MM3B: Cinco ataques al rebote de enero de las acciones perdedoras: descontar su riesgo, solo empresas grandes, otros cambios de mes, solo 2010–2024 y entrar un día después
 
 Usa Carteras diarias de Kenneth French 1992–2024, por rendimiento previo y por tamaño, con frecuencia anual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM3B.md`.
+En diseño la superó: p = 0.004 (umbral 0.05), exceso medio +2.280 %, 5 variante(s). Rebote de enero descontando el riesgo; aguanta los cinco ataques.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM3B.md`.
 
 ### LAB-FP2: Leer el footprint de SPY, QQQ y NVDA (lado estimado) en velas de 15 min y comprobar si añade algo al precio y al volumen para la dirección, el rango y una operación de una hora que entra una vela tarde, con costes
 
@@ -762,14 +764,14 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-MM4: El rebote de las acciones perdedoras en otros países según su año de impuestos: Europa y Japón en enero, Asia-Pacífico sin Japón en julio
 
 Usa Carteras diarias regionales de Kenneth French 1990–2024, empresas grandes; Holm sobre 3 y las dos mitades positivas, con frecuencia anual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM4.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.050 %, 3 variante(s). Asia-Pacífico en julio, la menor p de tres.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM4.md`.
 
 ### LAB-R7: Dos ideas más de Quantpedia en años que sus autores no miraron: ciclo de impulso y reversión de los sectores dentro del mes (1927–1998) y comprar tres caídas seguidas sobre la media de 200 días (1927–2005)
 
 Usa Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2, con frecuencia diaria y mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R7.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.056 %, 2 variante(s). Tres caídas en tendencia, por día.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R7.md`.
 
 ### LAB-RG1: Rango de 1, 2 y 5 sesiones para 79 activos con su volatilidad reciente y sus errores pasados
 
@@ -792,14 +794,14 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-MM5: Acciones pequeñas o poco rentables contra las tranquilas: a favor el último día de la semana y en contra el lunes
 
 Usa Carteras diarias de Kenneth French; años fuera del artículo de Birru (1928–1962 y 2014–2024); Holm sobre 3 y las dos mitades positivas, con frecuencia semanal.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM5.md`.
+En diseño no la superó: p = 0.997 (umbral 0.05), exceso medio -0.107 %, 3 variante(s). Pequeñas contra grandes, 2014–2024; existió en 1928–1962 y ya no paga.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM5.md`.
 
 ### LAB-R8: Calendario de energía de Lay Quant (gasolina, gas y petróleo, un mes fijo cada uno), con y sin filtro del VIX, en años que su autor no miró (hasta 2011)
 
 Usa Futuros NYMEX diarios de la EIA y VIX; Holm sobre 2, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R8.md`.
+En diseño no la superó: p = 0.592 (umbral 0.05), exceso medio +1.090 %, 2 variante(s). Calendario de energía con filtro del VIX, por mes.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R8.md`.
 
 ### LAB-NV1: Qué publicaciones (SEC, Fed, empleo, inflación) avisan que un activo se va a mover más de lo normal
 
@@ -840,8 +842,8 @@ Estimación interna de ventaja: 1.6 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-MM6: Estacionalidad de sectores: cada mes, los 2 de 17 sectores que mejor rindieron en ese mismo mes de los 20 años anteriores contra los 2 peores
 
 Usa Sectores de Kenneth French; años fuera del artículo de Keloharju, Linnainmaa y Nyberg (1947–1962 y 2012–2024); Holm sobre 2 y los dos tramos positivos, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM6.md`.
+En diseño no la superó: p = 0.136 (umbral 0.05), exceso medio +0.301 %, 2 variante(s). Sectores del mismo mes, antes de costos; en 2012–2024 pierde.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM6.md`.
 
 ### LAB-COT1: Índice COT de los comerciales («smart money»): comprar en 80 o más y vender en 20 o menos, en 13 mercados 1993–2015 y otra vez en 21 ETF 2016–2024, contra la misma regla solo con el precio
 
@@ -852,8 +854,8 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-T4: Copiar a los grandes desde que se publica: 13F de 20 inversores famosos (compras nuevas y 5 mayores), 13D de activistas y compras de congresistas, 3 meses
 
 Usa carteras 13F, participaciones 13D y operaciones de la Cámara de Representantes, desde su fecha de publicación: dato que no sale del precio, con frecuencia trimestral.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T4.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -1.200 %, 4 variante(s). Activistas con más de 5 %, contra SPY y por año; la que menos perdió de cuatro.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_T4.md`.
 
 ### LAB-NV3: Saltos de una empresa sin noticia en la SEC, en contra; con noticia, a favor (5 sesiones, cubierto con SPY)
 
@@ -864,8 +866,8 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-R9: Dólar y yen en los días de pago de Japón (gotobi), por minuto: vender tras la fijación de las 09:55 de Tokio y comprar antes de ella, en años que los autores no miraron (2004–2015)
 
 Usa USD/JPY por minuto (HistData); Holm sobre 2, con frecuencia varias veces al mes.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R9.md`.
+En diseño la superó: p = 0.0001 (umbral 0.05), exceso medio +0.043 %, 2 variante(s). Comprar USD/JPY a las 03:00 y cerrar a las 09:55 de Tokio, 2004–2015; la p publicada es 0,0000 y se anota su tope ajustado. Vender a las 09:55 no pasó. En 2023 y 2024 el exceso es casi cero.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_R9.md`.
 
 ### LAB-MM7: Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día
 
