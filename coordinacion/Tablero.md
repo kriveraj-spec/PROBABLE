@@ -2,11 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
-## 28 de diciembre de 2026 · Claude · Se apaga la práctica nocturna estancada (LAB-70)
+## 28 de diciembre de 2026 · Claude · PROBABLE dibuja cómo podría seguir el gráfico (LAB-DB1 y LAB-DB2)
 
-- **Decisión de Rivera:** «a todo sii», al preguntarle si se apagaba.
-- **Por qué:** en 24.466 generaciones su mejor estrategia siguió por debajo de comprar siempre, y repetir los mismos años solo los memoriza.
-- **Qué sigue:** PROBABLE prueba ideas nuevas varias veces al día con el experimentador. Lo aprendido queda en la rama `laboratorio-lab70` y se puede retomar a mano.
+- **Pedido de Rivera:** «que probable tenga su modelo predictivo de como riia los graficos», que analice «q fallo» y repita «muchisimas veces»; y que practique como mira Rivera: primero en días, «como una serpiente», luego el tramo parecido del mismo gráfico y al final los 15 minutos.
+- **Hecho:** reparte probabilidad entre 12 dibujos, mide el parecido, pone causa al fallo y se corrige. Practicó a ciegas en cada cierre de 2022–2024 con 79 activos: más de 340.000 dibujos.
+- **Resultado:** ninguna de las 8 pruebas pasa ([una sesión y una semana](../investigacion/LAB_DB1_resultados.md), [de lo grande a lo chico](../investigacion/LAB_DB2_resultados.md)). Sus probabilidades se cumplen, pero salen de lo agitado que está el mercado; mirar la forma no las mejora. Acierta el rumbo tanto como decir siempre «sube».
+- **Queda:** práctica diaria que se anota antes y se califica después (rama `dibujante`, cuando esté en main) y pestaña «Futuro» en la app, las dos con ese aviso. No vota en el consejo ni toca órdenes.
+- **Lección:** L-DB1.
 
 ## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
 
@@ -50,7 +52,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «sigue con el aprendizaje y el desarrollo de probable».
 - **Pregunta nueva:** ya se vio que esperar el momento no ayuda; ahora, qué empresas comprar. Mezcla fija de grandes baratas, rentables, prudentes y con impulso contra el índice, en cuatro regiones ([protocolo](../investigacion/LAB_QC1.md), [resultados](../investigacion/LAB_QC1_resultados.md)).
 - **Resultado:** cumple por poco las reglas en 1994–2024 (+0,76 % al año, p 0,047), pero desde 2010 da +0,10 %. Con fondos reales, 2016–2024, pierde 0,75 % al año contra su índice ([resultados](../investigacion/LAB_QC2_resultados.md)). **No se adopta.**
-- **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
+- **Práctica nocturna (LAB-70), apagada el 28-dic** con el sí de Rivera («a todo sii»): en 24.466 generaciones su mejor estrategia siguió 2,65 pb al día por debajo de comprar siempre. La reemplaza el experimentador, varias veces al día. Lo aprendido queda en la rama `laboratorio-lab70` y se retoma a mano.
 - Lección L-QC1. No toca órdenes ni lo que corre en vivo.
 
 ## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche
