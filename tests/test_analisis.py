@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from herramientas import laban1
+from herramientas import laban1, laban2
 from probable import analisis as an
 from probable import plan as pn
 
@@ -145,3 +145,15 @@ def test_forma_y_barridas():
     p = {"h": h, "l": lo, "c": c, "giros": pn.giros(h, lo)}
     assert an.barridas(p).tolist() == [0] * 9 + [-1, 0, 0]
     assert an.barridas({"h": -lo, "l": -h, "c": -c, "giros": pn.giros(-lo, -h)}).tolist() == [0] * 9 + [1, 0, 0]
+
+
+def test_laban2_nota_un_ensanche_que_cae_y_no_mira_el_futuro():
+    dias = pd.bdate_range("1965-01-01", periods=3000)  # a caballo entre las dos mitades del examen
+    t = pd.concat([laban2.leer(precios(3000, s).close.set_axis(dias)) for s in range(4)])
+    c = precios(3000, 0).close
+    antes, todo = laban2.leer(c.iloc[:2000]), laban2.leer(c)
+    assert antes.forma.tolist() == todo.forma.iloc[:len(antes)].tolist()
+    ancho = t.forma == an.FORMAS[1, -1]
+    peor = t.assign(real=t.real - 0.03 * ancho)
+    assert laban2.juzgar(peor)["pasa"]["H1"] and laban2.brechas(peor)["H1"] > laban2.brechas(t)["H1"] + 290
+    assert any("| H2 " in x for x in laban2.escribir(t))

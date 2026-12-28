@@ -928,3 +928,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa velas SIP de 79 activos: lectura por pasos, con nota separada para tendencia, tramos parecidos, niveles y 15 minutos, con frecuencia diaria.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.144 %, 4 variante(s). P ajustada por Holm. Seguir la conclusión, −14,4 pb a 10 sesiones frente a comprar siempre o a repartir al azar. Por paso, frente al azar: tendencia −1,0 puntos, tramos parecidos +0,5, objetivo −0,5, 15 minutos +0,2, conclusión −0,2. La credibilidad por combinación no mejora a la base. No se adopta como señal.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_AN1_resultados.md`.
+
+### LAB-AN2: Rango que se ensancha (altos más altos y bajos más bajos) como aviso de caída, y altos y bajos bajando como aviso de rebote, a 10 sesiones en 49 industrias 1926–2015
+
+Usa cierres diarios de 49 industrias de Kenneth French 1926-2015: forma de los altos y bajos de la serpiente, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_AN2.md`.
