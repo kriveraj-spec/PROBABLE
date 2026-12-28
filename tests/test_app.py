@@ -135,3 +135,14 @@ def test_la_ficha_lleva_los_dibujos_y_lo_que_fallo():
     assert d["SPY"]["futuro"]["notas"][0]["causa"] == "fue al revés" and d["TLT"]["futuro"] is None
     r = mente.responder(s, "¿cómo seguirá el gráfico de SPY?", AHORA)
     assert r["tipo"] == "dibujos" and "sube tarde 20 %" in r["respuesta"]
+
+
+def test_la_lectura_paso_a_paso_llega_con_sus_notas():
+    s = _saber()
+    s.analisis = {"activos": {"SPY": {"sesion": "2027-01-06", "conclusion": {"lado": 0, "texto": "esperar"}}}, "marcador": {"conclusion": {"n": 9, "acierto": 0.5, "base": 0.6}},
+                  "notas": [{"activo": "TLT", "sesion": f"2026-12-0{i}", "pasos": {}, "fallo": None, "paso": ""} for i in range(1, 6)]}
+    e = interfaz.estado(s, AHORA)
+    x = {x["a"]: x["analisis"] for x in e["activos"]}
+    assert x["SPY"]["conclusion"]["texto"] == "esperar" and x["SPY"]["notas"] == []
+    assert [n["sesion"] for n in x["TLT"]["notas"]] == ["2026-12-05", "2026-12-04", "2026-12-03"] and "conclusion" not in x["TLT"]
+    assert e["lectura"]["conclusion"]["n"] == 9

@@ -3467,6 +3467,25 @@
     }
   },
   {
+    "id": "LAB-WF1",
+    "descripcion": "Si lo que pasa el primer filtro del experimentador con seis años de pasado sigue ganando el año siguiente, repetido cada año de 2000 a 2024",
+    "familia": "meta",
+    "informacion": "proceso completo de elección de ideas de fechas y momentos, repetido cada año con el pasado, 1994-2024",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-WF1",
+    "documento": "investigacion/LAB_WF1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.7925,
+        "exceso": -0.0003,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "4.534 operaciones, 2000–2024. Lo elegido deja −3,0 pb por operación tras costos (p 0,79); 8,3 pb mejor que lo no elegido (p 0,011). Un activo +0,5 y canasta −10,8. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-MM10",
     "descripcion": "Los fondos cerrados municipales más baratos de lo normal frente a lo que valen sus bonos rinden más el mes siguiente que los demás",
     "familia": "reversión",
