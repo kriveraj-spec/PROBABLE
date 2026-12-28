@@ -87,7 +87,7 @@ jobs:
           cat coordinacion/Movimientos.md
           mkdir -p investigacion/ensayo_movimientos && cp coordinacion/Movimientos.md salidas/movimientos_resumen.json investigacion/ensayo_movimientos/
       - name: Estudio
-        if: env.LAB != 'calendario' && env.LAB != 'labr11' && env.LAB != 'labsub1' && env.LAB != 'labt4' && env.LAB != 'movimientos'
+        if: env.LAB != 'calendario' && env.LAB != 'labsub1' && env.LAB != 'labt4' && env.LAB != 'movimientos'
         env:
           GIMNASIO_MINUTOS: "25"
           SONDEO: ${{ inputs.sondeo }}
