@@ -917,6 +917,12 @@ Usa velas SIP de 79 activos: altos y bajos diarios, tramos parecidos del mismo a
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.019 %, 4 variante(s). P ajustada por Holm. Seguir el rumbo a un mes, −1,91 pb frente a comprar siempre. Los altos y bajos, los tramos parecidos del mismo gráfico y los 15 minutos suben el error 0,08 % a una semana y 0,15 % a un mes. En el ensayo, un patrón débil escondido solo se demostró en 2 de 4 mundos. No se adopta.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_DB2_resultados.md`.
 
+### LAB-PO1: Si las ideas de canasta (la misma regla en muchas empresas contra su grupo) tienen la mitad de ruido que las de un activo sin dar falsas alarmas; método, no busca ganancias
+
+Usa error típico y falsas alarmas de reglas de un activo y de canasta en 2019-2021, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PO1_resultados.md`.
+
 ### LAB-MC2: En cripto y en fondos de otros mercados, las cuentas elegidas cada 20 sesiones con lo pasado siguen ganando tras costos y superan a monedas elegidas igual
 
 Usa persistencia de 2.000 caminos de hasta dos noches elegidos cada 20 sesiones en 25 criptos 2021–2024 y en 24 fondos de materias primas, divisas, bonos, países y sectores 2016–2024, frente a 500 monedas, con frecuencia diaria.

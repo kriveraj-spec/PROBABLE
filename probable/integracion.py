@@ -19,6 +19,7 @@ DONDE = {
     "LAB-EX2": "freno al entrar pegada a un máximo o mínimo", "LAB-EX4": "tamaño de sus apuestas simuladas",
     "LAB-ML1": "memoria larga del experimentador", "LAB-RT1": "ataques a cada idea confirmada", "LAB-RT2": "ataques a cada idea confirmada",
     "LAB-CAL2": "cuánto se cree sus propias señales", "LAB-RG1": "rangos de 79 activos",
+    "LAB-PO1": "la mitad de las ideas que prueba cada tanda son de canasta",
     "LAB-NV1": "expectativa de día fuerte con las noticias", "LAB-NV2": "expectativa de día fuerte con las noticias",
     "LAB-44b": "rango de 2 horas el día de la Fed", "LAB-5/6": "los modelos de cambio de mes quedaron en el rebalanceo (LAB-74)",
     "M03-BC": "sin confirmar: al quitar los días de la Fed no queda ventaja",
