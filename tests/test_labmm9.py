@@ -1,12 +1,14 @@
 """LAB-MM9: lista de fondos, ventanas, exceso contra MUB y veredicto, con datos inventados."""
 
-from datetime import date
+from datetime import UTC, date, datetime
 
 import numpy as np
 import pandas as pd
 import pytest
 
+from herramientas import enero_municipal as em
 from herramientas import labmm9 as mm
+from herramientas import labmm9b as mb
 from probable.adaptador_comparador import calendario_nyse
 
 SES = calendario_nyse(date(2007, 9, 10), date(2024, 12, 31))
@@ -46,7 +48,7 @@ def mercado(enero: float, siempre: float = 0.0) -> pd.DataFrame:
     extra = np.where(primeras, siempre, 0) + np.where(primeras & s.map(lambda d: d.month == 1), enero, 0)
     r = azar.normal(0, 0.001, (len(SES), 40)) + extra[:, None]
     p = pd.DataFrame(100 * np.cumprod(1 + r, axis=0), index=SES, columns=[f"F{i}" for i in range(40)])
-    return p.assign(MUB=100.0)
+    return p.assign(MUB=100 * np.cumprod(1 + azar.normal(0, 0.0005, len(SES))))
 
 
 def veredicto(p: pd.DataFrame) -> dict[str, bool]:
@@ -59,3 +61,25 @@ def test_veredicto():
     assert all(veredicto(mercado(0.005)).values())
     assert not any(veredicto(mercado(0.0)).values())
     assert not any(veredicto(mercado(-0.0005, siempre=0.005)).values())  # otros meses rinden más: no es enero
+
+
+def test_ataques_y_beta():
+    azar = np.random.default_rng(5)
+    m = azar.normal(0, 0.003, len(SES))
+    p = pd.DataFrame({"MUB": 100 * np.cumprod(1 + m), "A": 100 * np.cumprod(1 + 2 * m)}, index=SES)
+    assert mb.beta(p, date(2015, 12, 30)) == pytest.approx(2, abs=0.01)
+    ev = mb.ataques(p, SES, False)
+    assert len(ev[mb.A3]) == 16 and len(ev[mb.A1]) == 17
+    assert (ev[mb.A4].neto + mm.COSTO).abs().max() < 1e-3  # sin rebote, lo que sobra es solo riesgo de MUB
+    assert all(mb.juzgar(mb.ataques(mercado(0.006), SES, False))[1].values())
+    assert not any(mb.juzgar(mb.ataques(mercado(-0.002), SES, False))[1].values())
+
+
+def test_enero_municipal_no_califica_antes_de_tiempo():
+    assert em.pendientes({}, datetime(2027, 1, 7, 23, tzinfo=UTC)) == []
+    assert em.pendientes({}, datetime(2027, 1, 8, 13, tzinfo=UTC)) == ["corta"]
+    assert em.pendientes({"resultado": {"corta": {}}}, datetime(2027, 2, 1, 13, tzinfo=UTC)) == ["larga"]
+    p = pd.DataFrame({"MUB": [100, 100.5], "A": [10, 10.2]}, index=[em.ENTRADA, em.SALIDAS["corta"]])
+    r = em.nota(p, em.SALIDAS["corta"])
+    assert r["neto_pb"] == pytest.approx(200 - 50 - 30)
+    assert "pendiente" in em.texto({"anotada": "x", "fondos": {"A": "a"}, "resultado": {"corta": r}})

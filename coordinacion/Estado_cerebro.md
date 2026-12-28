@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 132 hipótesis (10254 variantes en diseño) y 117 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 133 hipótesis (10256 variantes en diseño) y 117 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -908,5 +908,11 @@ Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-MM9: Los fondos cerrados de bonos municipales rebotan en enero más que MUB, por las ventas para pagar menos impuestos en diciembre
 
 Usa fondos cerrados municipales de NYSE y AMEX contra MUB, 17 eneros 2008–2024; Holm sobre 2, dos mitades y 2020–2024 positivas y enero mejor que los otros meses, con frecuencia anual.
+En diseño la superó: p = 0.0082 (umbral 0.05), exceso medio +1.370 %, 2 variante(s). P ajustada por Holm de P1, hasta la 4.ª sesión de enero: +137 pb netos. P2, hasta fin de enero: +231, p 0,012. 17 eneros, 2008–2024. Pasan las dos, pero 2009 pesa mucho y 2020–2024, los años que ningún artículo miró, quedan en +5 y +28. La etiqueta es el commit que subió las reglas antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM9_resultados.md`.
+
+### LAB-MM9B: El rebote de enero de los fondos cerrados municipales aguanta costo doble, entrar un día después, quitar el mejor enero y descontar el riesgo
+
+Usa los mismos 17 eneros de LAB-MM9; ataque escrito después de ver ese resultado; una ventana aguanta si cumple los cuatro, con frecuencia anual.
 Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM9.md`.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM9B.md`.

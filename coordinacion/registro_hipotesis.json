@@ -3329,8 +3329,27 @@
     "familia": "eventos",
     "informacion": "fondos cerrados municipales de NYSE y AMEX contra MUB, 17 eneros 2008–2024; Holm sobre 2, dos mitades y 2020–2024 positivas y enero mejor que los otros meses",
     "frecuencia": "anual",
+    "etiqueta": "f14a665",
+    "documento": "investigacion/LAB_MM9_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0082,
+        "exceso": 0.0137,
+        "variantes": 2,
+        "potencia": 0.75,
+        "nota": "p ajustada por Holm de P1, hasta la 4.ª sesión de enero: +137 pb netos. P2, hasta fin de enero: +231, p 0,012. 17 eneros, 2008–2024. Pasan las dos, pero 2009 pesa mucho y 2020–2024, los años que ningún artículo miró, quedan en +5 y +28. La etiqueta es el commit que subió las reglas antes de correr",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-MM9B",
+    "descripcion": "El rebote de enero de los fondos cerrados municipales aguanta costo doble, entrar un día después, quitar el mejor enero y descontar el riesgo",
+    "familia": "eventos",
+    "informacion": "los mismos 17 eneros de LAB-MM9; ataque escrito después de ver ese resultado; una ventana aguanta si cumple los cuatro",
+    "frecuencia": "anual",
     "etiqueta": "",
-    "documento": "investigacion/LAB_MM9.md",
+    "documento": "investigacion/LAB_MM9B.md",
     "fases": {}
   }
 ]
