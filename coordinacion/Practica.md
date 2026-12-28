@@ -1,17 +1,21 @@
 # PROBABLE practica: predicciones en muchos activos y plazos
 
-Actualizado 24-12 13:00 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
+Actualizado 28-12 10:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
 
-Lleva 1,060 predicciones escritas y 423 ya calificadas en 1 sesiones.
+Lleva 2,010 predicciones escritas y 423 ya calificadas en 2 sesiones.
 
-## Acierto
+## Comparación fijada al emitir
 
-| pregunta | plazo | calificadas | sesiones | acierto | diciendo siempre lo mismo |
-|---|---|---:|---:|---:|---:|
-| ¿sube o baja? | 1 hora | 105 | 1 | 63.8 % | 67.6 % |
-| ¿sube o baja? | cierre | 106 | 1 | 59.4 % | 63.2 % |
-| ¿le gana a su grupo? | 1 hora | 106 | 1 | 39.6 % | 50.9 % |
-| ¿le gana a su grupo? | cierre | 106 | 1 | 45.3 % | 53.8 % |
+Aún no hay sesiones completas con referencia registrada.
+
+## Acierto acumulado por predicción (incluye el histórico)
+
+| pregunta | plazo | calificadas | sesiones | acierto |
+|---|---|---:|---:|---:|
+| ¿sube o baja? | 1 hora | 105 | 1 | 63.8 % |
+| ¿sube o baja? | cierre | 106 | 1 | 59.4 % |
+| ¿le gana a su grupo? | 1 hora | 106 | 1 | 38.7 % |
+| ¿le gana a su grupo? | cierre | 106 | 1 | 45.3 % |
 
 Con menos de unas 60 sesiones esto todavía es ruido: los activos de un mismo día se mueven juntos y cuentan casi como una sola prueba.
 
@@ -63,7 +67,6 @@ Con menos de unas 60 sesiones esto todavía es ruido: los activos de un mismo d�
 | ORCL | 4 | 50 % |
 | BAC | 4 | 50 % |
 | GILD | 4 | 50 % |
-| AMGN | 4 | 50 % |
 | CMCSA | 4 | 50 % |
 | UNH | 4 | 50 % |
 | WMT | 4 | 50 % |
@@ -109,6 +112,7 @@ Con menos de unas 60 sesiones esto todavía es ruido: los activos de un mismo d�
 | SMH | 4 | 50 % |
 | PEP | 4 | 25 % |
 | IBM | 4 | 25 % |
+| AMGN | 4 | 25 % |
 | USB | 4 | 25 % |
 | TXN | 4 | 25 % |
 | ADBE | 4 | 25 % |
@@ -128,7 +132,7 @@ Con menos de unas 60 sesiones esto todavía es ruido: los activos de un mismo d�
 
 ## Por herramienta
 
-Cada una predice sola cuando ve algo. La última columna compara con decir siempre lo mismo en esos momentos.
+Cada una predice sola cuando ve algo. La última columna usa como referencia retrospectiva siempre sube o la mayoría observada al final frente al grupo. Solo es descriptiva.
 
 | herramienta | calificadas | acierto | diferencia (puntos) |
 |---|---:|---:|---:|
@@ -213,19 +217,19 @@ Cada una predice sola cuando ve algo. La última columna compara con decir siemp
 | diario · adx_dmi | 100 | 35 % | -32.0 |
 | diario · figura fibonacci | 51 | 27 % | -39.2 |
 
-## Lo que más seguro ve ahora (2026-12-24, 10:30)
+## Pronósticos pendientes de la última tanda (2026-12-28, 10:30)
 
 | activo | plazo | dice | probabilidad |
 |---|---|---|---:|
-| AMD | 5 días | sube | 58 % |
-| XLU | 5 días | sube | 57 % |
-| PM | 5 días | sube | 57 % |
-| MO | 5 días | sube | 57 % |
-| ABT | 5 días | sube | 57 % |
-| TSLA | 5 días | sube | 57 % |
-| TXN | 5 días | sube | 57 % |
-| UNH | 5 días | sube | 57 % |
-| BLK | 5 días | sube | 57 % |
-| MO | 3 días | sube | 57 % |
+| PEP | 5 días | sube | 58 % |
 | XLY | 5 días | sube | 57 % |
-| MS | 5 días | sube | 56 % |
+| XLY | 3 días | sube | 57 % |
+| MDT | 5 días | sube | 57 % |
+| UPS | 5 días | sube | 57 % |
+| MO | 5 días | sube | 57 % |
+| UNH | 5 días | sube | 57 % |
+| SBUX | 5 días | sube | 57 % |
+| AMD | 5 días | sube | 57 % |
+| TXN | 5 días | sube | 57 % |
+| JPM | 5 días | sube | 56 % |
+| PM | 5 días | sube | 56 % |
