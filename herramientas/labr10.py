@@ -19,7 +19,7 @@ import pandas as pd
 from herramientas.labr9 import BAJADA, formulario
 
 PAGINA = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/{}/{}"
-ANIOS = range(2010, 2025)
+ANIOS = range(2011, 2025)  # 2010 solo trae noviembre y diciembre
 
 
 def bajar(par: str, anio: int, carpeta: Path) -> pd.DataFrame:
