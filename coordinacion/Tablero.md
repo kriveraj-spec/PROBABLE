@@ -2,13 +2,22 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 27 de diciembre de 2026 · Claude · La primera idea salida de un video: el dólar y el yen en los días de pago de Japón (LAB-R9)
+
+- **Pedido de Rivera:** «hagamos lo de yt tmb» y «tienes mi si para seguir averiguando… q no pare».
+- **Qué se probó:** de los 7 apuntes de la primera lectura, el único con regla completa y sin probar. Vender dólares a las 09:55 de Tokio los días 5, 10, 15… (Algovibes), y su idea hermana, comprarlos desde las 03:00 hasta las 09:55 (un artículo). Deciden 2004–2015.
+- **Resultado:** la del video **no pasa** (exceso −0,7 pb por operación). La hermana **pasa** (+4,3 pb con costos, 61 % de acierto, 731 operaciones) y [aguanta el ataque](../investigacion/LAB_R9b_resultados.md).
+- **Cuidado:** en 2023 y 2024 el exceso es casi cero, sin el mejor 5 % de operaciones queda en +0,6 pb y Alpaca no ofrece divisas. Sirve para vigilar, no para operar.
+- **Falta:** el sí de Rivera al PR y, después, seguirla mes a mes sin órdenes. Van 19 ideas de redes, 1 pasa.
+- No toca órdenes ni lo que corre en vivo.
+
 ## 27 de diciembre de 2026 · Claude · PROBABLE ya ve videos de YouTube: canales y claves probadas
 
 - **Pedido de Rivera:** «hagamos lo de yt tmb». Termina la pausa del 26 de diciembre.
 - **Que no pare** (Rivera, 27-dic): lee cuatro veces al día en vez de una, sin pasar del cupo gratis.
 - **Hecho:** el lector sigue 10 canales que enseñan reglas con prueba, dos en español, además de sus búsquedas. Una prueba de conexión dice en palabras si cada clave sirve y qué arreglar ([guía](Aprender_de_redes.md)).
 - **Conexión real:** Rivera guardó las dos claves y funcionan. YouTube encontró los 10 canales y Gemini vio un video de 2 minutos y sacó 2 ideas.
-- **Falta:** revisar las ideas de la primera tanda y probar las que tengan regla completa y no se hayan probado.
+- **Primera lectura:** 7 ideas; la única con regla completa y sin probar está en LAB-R9, arriba.
 - No toca órdenes ni lo que corre en vivo.
 
 ## 27 de diciembre de 2026 · Claude · Seguir a los grandes: PROBABLE ya los mira, pero copiarlos no gana (LAB-T4)

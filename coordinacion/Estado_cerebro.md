@@ -854,3 +854,9 @@ Estimación interna de ventaja: 2.2 %. Decisión: **descartar**. Detalle en `inv
 Usa carteras 13F, participaciones 13D y operaciones de la Cámara de Representantes, desde su fecha de publicación: dato que no sale del precio, con frecuencia trimestral.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_T4.md`.
+
+### LAB-R9: Dólar y yen en los días de pago de Japón (gotobi), por minuto: vender tras la fijación de las 09:55 de Tokio y comprar antes de ella, en años que los autores no miraron (2004–2015)
+
+Usa USD/JPY por minuto (HistData); Holm sobre 2, con frecuencia varias veces al mes.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R9.md`.
