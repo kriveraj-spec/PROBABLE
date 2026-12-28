@@ -18,8 +18,8 @@ Generado por `herramientas/labwf2.py`. Plazos de 20, 40 y 60 sesiones. Netos de 
 
 | Grupo | Precios reales | Precios inventados | Falsas alarmas (debían ser 5 %) |
 |---|---:|---:|---:|
-| Todo | +33,3 pb | +31,1 pb | 21 % |
-| Un activo | +104,6 pb | +80,2 pb | 33 % |
-| Canasta | −24,8 pb | −5,4 pb | 4 % |
+| Todo | +33,3 pb | +27,4 pb | 40 % |
+| Un activo | +104,6 pb | +78,4 pb | 50 % |
+| Canasta | −24,8 pb | −5,9 pb | 0 % |
 
-La ganancia aparente es de la medida, no del mercado. Al restar el promedio de una ventana corta, entrar después de una baja parece bueno aunque no lo sea, y el filtro elige justo esas ideas. Con plazos de 1 a 5 sesiones casi no pasa: la misma cuenta en LAB-WF1 da +0,2 pb contra lo no elegido y 6 % de falsas alarmas, así que aquel resultado se mantiene.
+La ganancia aparente es de la medida, no del mercado. Al restar el promedio de una ventana corta, entrar después de una baja parece bueno aunque no lo sea, y el filtro elige justo esas ideas. Con plazos de 1 a 5 sesiones casi no pasa: la misma cuenta en LAB-WF1 da −0,1 pb contra lo no elegido y ninguna falsa alarma en 24 mercados, así que aquel resultado se mantiene.

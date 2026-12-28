@@ -65,7 +65,7 @@ def mundo_al_azar(semilla: int, desde: str = "1994-01-03", hasta: str = "2024-12
     return ex.Mercado(pd.DataFrame(100 * np.cumprod(1 + r, 0), index=ses, columns=cols), dict.fromkeys(cols, 4e-4))
 
 
-def en_el_azar(semilla: int, ideas: int = 900) -> dict:
+def en_el_azar(semilla: int, ideas: int = labwf1.IDEAS) -> dict:
     with plazos_largos():
         return labwf1.estudio(mundo_al_azar(semilla), ideas)
 
