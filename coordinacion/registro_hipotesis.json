@@ -3324,6 +3324,44 @@
     }
   },
   {
+    "id": "LAB-DB1",
+    "descripcion": "Dibujar cómo seguirá el gráfico (12 formas con su probabilidad), medir el parecido con lo real y corregirse con la causa de cada fallo",
+    "familia": "gráficos",
+    "informacion": "velas SIP de 15 minutos de 79 activos: forma entera del recorrido a una sesión y a una semana",
+    "frecuencia": "intradía",
+    "etiqueta": "b787a6e",
+    "documento": "investigacion/LAB_DB1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.4572,
+        "exceso": 2.9e-05,
+        "variantes": 4,
+        "potencia": 0.8,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm de la mejor de cuatro: seguir el rumbo del dibujo frente a comprar siempre, +0,29 pb. La forma del gráfico mejora el dibujo 0,07 % a una sesión y −0,01 % a una semana; corregirse, 0,13 %; se exigía 0,2 %. Las probabilidades se cumplen, pero salen de la agitación del mercado. No se adopta"
+      }
+    }
+  },
+  {
+    "id": "LAB-DB2",
+    "descripcion": "Mirar el gráfico de lo grande a lo chico (altos y bajos en días, tramos parecidos del mismo activo y confirmación en 15 min) y dibujar a ciegas la semana y el mes siguientes",
+    "familia": "gráficos",
+    "informacion": "velas SIP de 79 activos: altos y bajos diarios, tramos parecidos del mismo activo y confirmación en 15 minutos",
+    "frecuencia": "diaria",
+    "etiqueta": "33243f2",
+    "documento": "investigacion/LAB_DB2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.000191,
+        "variantes": 4,
+        "potencia": 0.5,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm. Seguir el rumbo a un mes, −1,91 pb frente a comprar siempre. Los altos y bajos, los tramos parecidos del mismo gráfico y los 15 minutos suben el error 0,08 % a una semana y 0,15 % a un mes. En el ensayo, un patrón débil escondido solo se demostró en 2 de 4 mundos. No se adopta"
+      }
+    }
+  },
+  {
     "id": "LAB-PO1",
     "descripcion": "Si las ideas de canasta (la misma regla en muchas empresas contra su grupo) tienen la mitad de ruido que las de un activo sin dar falsas alarmas; método, no busca ganancias",
     "familia": "calibración",

@@ -2208,6 +2208,42 @@
    "referencia": "L-MM8"
   },
   {
+   "id": "LAB-DB1",
+   "que": "dibujar cómo seguirá el gráfico en la sesión y la semana siguientes con 12 formas y su probabilidad, y corregirse con la causa de cada fallo",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida",
+    "sirve_riesgo_no_direccion"
+   ],
+   "porque": "Las probabilidades se cumplen, pero salen de lo agitado que está el mercado. La forma del gráfico mejora 0,07 % a una sesión y nada a una semana; corregirse, 0,13 %; se exigía 0,2 %. Rumbo: 51,1 % de acierto, igual que decir siempre «sube».",
+   "rasgos": [
+    "dibujar el gráfico futuro",
+    "forma del recorrido",
+    "gráficos parecidos",
+    "causa del fallo",
+    "corregirse en línea"
+   ],
+   "referencia": "L-DB1"
+  },
+  {
+   "id": "LAB-DB2",
+   "que": "mirar el gráfico de lo grande a lo chico (altos y bajos en días, tramos parecidos del mismo activo, confirmación en 15 minutos) y dibujar a ciegas la semana y el mes siguientes",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida",
+    "ruido"
+   ],
+   "porque": "Mejoró en 2020–2021 y empeoró en 2022–2024: error +0,08 % a una semana y +0,15 % a un mes. Rumbo a un mes 53,9 % de acierto frente a 54,1 % de decir siempre «sube».",
+   "rasgos": [
+    "altos y bajos",
+    "tendencia en días",
+    "tramos parecidos del mismo activo",
+    "confirmación en 15 minutos",
+    "práctica a ciegas"
+   ],
+   "referencia": "L-DB1"
+  },
+  {
    "id": "LAB-PO1",
    "que": "si juntar muchas empresas contra su grupo quita el ruido que impedía encontrar algo, sin dar falsas alarmas; método, no busca ganancias",
    "resultado": "pasa",
