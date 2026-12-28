@@ -2260,6 +2260,75 @@
     "potencia"
    ],
    "referencia": "L-PO1"
+  },
+  {
+   "id": "LAB-R10",
+   "que": "hueco invertido (IFVG) en el Nasdaq 100 a 1 minuto, con y sin romper el alto o bajo de Asia, Londres o Nueva York; y bajo más bajo (o alto más alto) que se recupera, con más o con menos volumen que en el primero, en ocho activos",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "Acierta casi lo mismo que entrar al azar a esa hora con igual stop y objetivo: IFVG 48,6 % contra 49,4 % (20.524 operaciones); tras romper una sesión, 52,0 % contra 49,9 % (2.087); bajo más bajo con más volumen 47,3 % contra 47,0 % (65.921) y con menos 46,5 % contra 46,0 % (54.270). Después de costos las cuatro pierden en las dos mitades.",
+   "rasgos": [
+    "IFVG",
+    "hueco invertido",
+    "stop hunt",
+    "barrido de liquidez a 1 minuto",
+    "bajo más bajo",
+    "volumen del segundo bajo",
+    "sesiones de Asia y Londres",
+    "MNQ"
+   ],
+   "referencia": "L-R10"
+  },
+  {
+   "id": "LAB-MM9",
+   "que": "comprar los fondos cerrados de bonos municipales contra MUB desde la penúltima sesión de diciembre",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "17 eneros, 2008–2024, después de costos: +137 pb hasta la 4.ª sesión de enero (p 0,004) y +231 hasta fin de mes (p 0,012). Gana en 14 de 17, pero en 2020–2024 queda en +5 y +28.",
+   "rasgos": [
+    "enero",
+    "fondos cerrados",
+    "bonos municipales",
+    "impuestos"
+   ],
+   "referencia": "L-MM9"
+  },
+  {
+   "id": "LAB-MM9B",
+   "que": "cuatro ataques a LAB-MM9: costo doble, entrar una sesión después, sin el mejor enero y descontar el riesgo",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "Las dos ventanas aguantan los cuatro. Con costo doble +107 y +201; sin 2009, +85 y +144. Son los mismos eneros, no datos nuevos.",
+   "rasgos": [
+    "enero",
+    "fondos cerrados",
+    "bonos municipales",
+    "impuestos"
+   ],
+   "referencia": "L-MM9"
+  },
+  {
+   "id": "LAB-MC2",
+   "que": "miles de cuentas en 25 coins y memecoins y en 24 fondos de otros mercados: elegir cada 20 sesiones el 1 % con mejor pasado y seguirlo",
+   "resultado": "no_pasa",
+   "causas": [
+    "costos",
+    "ruido"
+   ],
+   "porque": "Cripto, 2023–2024: las 20 elegidas +4,15 pb por sesión tras costos (p 0,135) y +1,90 aparte de BTC (p 0,271); en 2023 no ganaron. El camino medio gana 3,65 pb antes de costos y queda en −27,14 después: entrar y salir de una coin cuesta unos 85 pb. Otros mercados, 2022–2024: −0,22 pb (p 0,913) y antes de costos el camino medio no gana nada (−0,01). En los dos mundos superan a las monedas elegidas igual (p 0,005 y 0,018), pero hacían falta las tres.",
+   "rasgos": [
+    "miles de cuentas",
+    "cripto",
+    "memecoins",
+    "materias primas",
+    "países",
+    "bonos",
+    "elegir a las mejores"
+   ],
+   "referencia": "L-MC2"
   }
  ]
 }

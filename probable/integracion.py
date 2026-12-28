@@ -25,6 +25,8 @@ DONDE = {
     "M03-BC": "sin confirmar: al quitar los días de la Fed no queda ventaja",
     "LAB-SR1": "no se adopta: con costo doble deja de ganar", "LAB-PR3": "no se adopta: acierta un poco, pero no paga el costo",
     "LAB-MM3": "pieza de enero; los bonos de fin de mes son el rebalanceo", "LAB-MM3B": "pieza de enero",
+    "LAB-MM9": "misma causa que la pieza de enero: no apuesta aparte; se sigue sin órdenes en enero_municipal_2027.json",
+    "LAB-MM9B": "ataques de LAB-MM9",
 }
 # Documentos de laboratorio sin línea propia en el registro: dónde vive su resultado.
 DOCUMENTOS = {

@@ -2,6 +2,33 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Miles de cuentas en coins, memecoins y otros mercados (LAB-MC2)
+
+- **Pedido de Rivera:** «quiero que esté en todo lado, en todos los mercados, o memecoins, o coins».
+- **Prueba:** las mismas lecturas y la misma forma de elegir de LAB-MC1, en 25 coins (examen 2023–2024) y en 24 fondos de materias primas, monedas, bonos, países y sectores (examen 2022–2024), con el costo medido de cada uno ([protocolo](../investigacion/LAB_MC2.md)).
+- **Resultado:** ninguno de los dos pasa. Coins: +4,15 pb por sesión tras costos (p 0,135) y +1,90 aparte de BTC (p 0,271) ([resultados](../investigacion/LAB_MC2_cripto_resultados.md)). Otros mercados: −0,22 pb (p 0,913) ([resultados](../investigacion/LAB_MC2_global_resultados.md)). En los dos superan a las monedas elegidas igual, pero hacían falta las tres pruebas.
+- **En vivo, solo simulación:** desde el 30-dic, 3.250 cuentas en coins a toda hora (rama `cuentas-cripto`) y 3.250 en los otros mercados (rama `cuentas`, `coordinacion/Miles_global.md`). No mandan órdenes. Se juzgan con 60 sesiones o más.
+- **Pista por probar aparte, con años no vistos:** comprar una coin que cayó muy por debajo de su precio medio del día y ya giró. Dio +157 y +111 pb a dos horas aparte de BTC, antes de unos 85 de costo, en solo 384 casos y escogida entre decenas de lecturas.
+- **Lección:** L-MC2.
+
+## 28 de diciembre de 2026 · Claude · El rebote de enero también aparece en los fondos de bonos municipales (LAB-MM9 y LAB-MM9B)
+
+- **Idea:** en diciembre mucha gente vende lo que va perdiendo para pagar menos impuestos, y en enero esos precios se recuperan. Es la causa supuesta en LAB-MM3, probada en otro activo: fondos cerrados de bonos municipales contra MUB. Reglas subidas antes ([protocolo](../investigacion/LAB_MM9.md), [resultados](../investigacion/LAB_MM9_resultados.md)).
+- **Resultado:** pasa. 17 eneros, 2008–2024, después de costos: +137 pb hasta la 4.ª sesión (p 0,004) y +231 hasta fin de enero (p 0,012). Gana en 14 de 17.
+- **Ataques:** aguanta los cuatro ([resultados](../investigacion/LAB_MM9B_resultados.md)). Con costo doble quedan +107 y +201; sin enero de 2009, +85 y +144.
+- **Duda principal:** en 2020–2024, los años que ningún artículo había mirado, queda en +5 y +28 pb. Puede estar apagándose. Enero de 2022 perdió 495 pb en la ventana larga.
+- **Seguimiento sin órdenes:** 66 fondos anotados el 28 de diciembre ([lista](../investigacion/ENERO_MUNICIPAL_resultados.md)). Se califica con la opción `enero_municipal` después del 7 y del 29 de enero de 2027.
+- **Qué cambia:** nada en vivo ni en el consejo. Es la misma causa que el rebote de las acciones, no una señal aparte.
+- **Lección:** L-MM9.
+
+## 28 de diciembre de 2026 · Claude · El hueco invertido (IFVG) y el bajo más bajo según su volumen (LAB-R10)
+
+- **Pedido de Rivera:** cinco capturas de un video de Instagram y su idea: «toca bajo, luego sube y baja más que el bajo y luego depende del volumen… sube otra vez y al revés».
+- **Qué se probó:** cuatro reglas a 1 minuto fijadas antes de ver resultados. El IFVG del video y el del comentario (tras romper Asia, Londres o Nueva York) en el Nasdaq 100, 2011–2024; la idea de Rivera con más y con menos volumen en ocho activos, 2016–2024.
+- **Resultado:** ninguna pasa. Aciertan casi igual que entrar al azar a la misma hora con el mismo stop y objetivo, y pierden tras costos en las dos mitades ([resultados](../investigacion/LAB_R10_resultados.md)). Se corrió dos veces: Codex encontró que el volumen del segundo bajo se medía mal; corregido, el veredicto es el mismo.
+- **Pista, no adoptada:** pedir antes la ruptura de una sesión acierta 52,0 % contra 49,9 %, en 2.087 operaciones. No paga el costo.
+- Van 21 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
+
 ## 28 de diciembre de 2026 · Claude · Por qué ninguna de sus ideas pasaba, y cómo pregunta ahora (LAB-PO1)
 
 - **Pedido de Rivera:** «sigue desarrollando el cerebro. q siga probando, q siga las simulaciones, las innovaciones».
