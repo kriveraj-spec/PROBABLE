@@ -87,6 +87,14 @@ def futuro(s: mente.Saber, a: str) -> dict | None:
     return {"plazos": xs, "notas": notas[-3:][::-1]} if xs or notas else None
 
 
+def analisis(s: mente.Saber, a: str) -> dict | None:
+    """Su lectura del gráfico, de lo grande a lo chico: tendencia, tramo parecido, objetivo, 15 minutos y conclusión; y qué
+    paso acertó o falló en las anteriores."""
+    x = (s.analisis.get("activos") or {}).get(a)
+    notas = [n for n in s.analisis.get("notas") or [] if n["activo"] == a]
+    return {**(x or {}), "notas": notas[-3:][::-1]} if x or notas else None
+
+
 def fechas(s: mente.Saber, ahora: datetime, dias: int = 35) -> list[dict]:
     """Lo que viene en el calendario y PROBABLE vigila: sus señales con evidencia y los anuncios de la Fed."""
     hoy = ahora.astimezone(mente.NY).date()
@@ -107,7 +115,8 @@ def activo(s: mente.Saber, d: trader.Decision, ahora: datetime) -> dict:
     return {
         "a": a, "nombre": NOMBRES.get(a, a), "grupo": _grupo(a), "precio": d.precio, "dia": m.get("dia"), "accion": d.accion, "porque": d.porque,
         "inclina": d.inclina, "a_favor": d.a_favor, "opinan": d.opinan, "lado": d.lado, "salida": d.salida, "proxima": d.proxima,
-        "extremo": d.al_extremo, "noticias": noticias(s, a, ahora), "futuro": futuro(s, a), "espera": mundo.frase_esperado(e) if (e := mundo.esperado(s, a, ahora)) else "",
+        "extremo": d.al_extremo, "noticias": noticias(s, a, ahora), "futuro": futuro(s, a), "analisis": analisis(s, a),
+        "espera": mundo.frase_esperado(e) if (e := mundo.esperado(s, a, ahora)) else "",
         "cot": cot.contar(s.cot, a, ahora.astimezone(mente.NY).date()) or "", "grandes": grandes(s, a),
         "voces": [{"familia": v.familia, "lado": v.lado, "texto": v.texto, "vieja": v.vieja, "fecha": v.fecha} for v in d.voces],
         "indicadores": indicadores(s, a),
@@ -142,7 +151,8 @@ def estado(s: mente.Saber, ahora: datetime) -> dict:
         "proxima": {"fecha": prox["entrada"], "nombre": prox["nombre"]} if prox else None,
         "fechas": fechas(s, ahora),
         "marcador": {"inclina": trader.marcador(s.trader), "planes": trader.marcador_planes(s.planes)},
-        "dibujante": s.dibujos.get("marcador") or None, "cuentas": _cuentas(s), "activos": [activo(s, d, ahora) for d in ds],
+        "dibujante": s.dibujos.get("marcador") or None, "lectura": s.analisis.get("marcador") or None,
+        "cuentas": _cuentas(s), "activos": [activo(s, d, ahora) for d in ds],
     }
 
 
