@@ -866,3 +866,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa USD/JPY por minuto (HistData); Holm sobre 2, con frecuencia varias veces al mes.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R9.md`.
+
+### LAB-QC1: Qué comprar: mezcla fija de empresas grandes baratas, rentables, prudentes y con impulso contra el índice de su región, cuatro regiones, 1994–2024
+
+Usa cuentas de las empresas (valor en libros, rentabilidad, crecimiento de activos) e impulso de doce meses en empresas grandes de cuatro regiones, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_QC1.md`.
