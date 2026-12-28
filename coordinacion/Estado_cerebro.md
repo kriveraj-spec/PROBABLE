@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 135 hipótesis (10266 variantes en diseño) y 120 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 136 hipótesis (10268 variantes en diseño) y 121 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -928,3 +928,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4, con frecuencia varias veces al día.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.016 %, 4 variante(s). La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R10.md`.
+
+### LAB-R11: Estrategia de 5 pasos de Lewis Kelly en divisas: barrido de Asia, cambio de estructura y retroceso a favor de la tendencia de 15 minutos, en Londres y Nueva York
+
+Usa EUR/USD, GBP/USD y USD/JPY por minuto (HistData, 2010–2022); Holm sobre 2, con frecuencia varias veces al mes.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.002 %, 2 variante(s). Ventana de Nueva York, la mejor de dos (p sin ajustar 0.59).
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R11.md`.

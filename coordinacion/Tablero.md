@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · La estrategia de 5 pasos de Lewis Kelly en divisas (LAB-R11)
+
+- **Origen:** la encontró sola la lectura de YouTube. El autor dice acertar 33 % ganando 6,23 veces lo arriesgado (2023–2025).
+- **Qué se probó:** euro, libra y yen por minuto, 2010–2022, en Londres y Nueva York, con la regla fijada antes de ver resultados.
+- **Resultado:** no pasa. Acierta 35,2 % y 34,4 %; al azar, 36,4 % y 35,8 %. Sin costos queda en cero y con costos pierde. En 2023–2024 tampoco sale lo que él dice ([resultados](../investigacion/LAB_R11_resultados.md)).
+- **Límite:** el video no da medidas exactas; es mi lectura de la regla. El yen de 2010–2011 y el año 2023 tienen días incompletos.
+- Van 22 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
+
 ## 28 de diciembre de 2026 · Claude · El hueco invertido (IFVG) y el bajo más bajo según su volumen (LAB-R10)
 
 - **Pedido de Rivera:** cinco capturas de un video de Instagram y su idea: «toca bajo, luego sube y baja más que el bajo y luego depende del volumen… sube otra vez y al revés».
