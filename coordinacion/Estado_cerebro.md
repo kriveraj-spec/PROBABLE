@@ -940,3 +940,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa los mismos 17 eneros de LAB-MM9; ataque escrito después de ver ese resultado; una ventana aguanta si cumple los cuatro, con frecuencia anual.
 En diseño la superó: p = 0.0307 (umbral 0.05), exceso medio +1.070 %, 8 variante(s). P más alta de los ataques que la piden en la ventana corta: costo doble, +107 pb netos. Las dos ventanas aguantan los cuatro ataques. Entrar un día después deja +97 (p 0,051) y +191 (p 0,032). Son los mismos 17 eneros de LAB-MM9, no datos nuevos. La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM9B_resultados.md`.
+
+### LAB-MM10: Los fondos cerrados municipales más baratos de lo normal frente a lo que valen sus bonos rinden más el mes siguiente que los demás
+
+Usa precio y valor diario de los fondos cerrados municipales en Yahoo, 2009–2024; Holm sobre 2 y las dos mitades positivas, la segunda posterior al artículo de 2017, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM10.md`.
