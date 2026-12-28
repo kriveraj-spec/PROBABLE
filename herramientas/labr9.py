@@ -181,6 +181,14 @@ def cobertura(t: pd.DataFrame) -> dict[str, dict]:
     return r
 
 
+def cierre_semanal(v: pd.DataFrame) -> dict[int, str]:
+    """Hora mediana del último precio del sábado en Tokio, en enero y julio: confirma que la fuente no cambia de hora."""
+    s = v.index[v.index.day_of_week == 5].to_series()
+    fin = s.groupby(s.dt.normalize()).max()
+    m = fin.dt.hour * 60 + fin.dt.minute
+    return {k: "{:02d}:{:02d}".format(*divmod(int(m[fin.dt.month == k].median()), 60)) for k in (1, 7)}
+
+
 def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     datos, h = Path(carpeta) / "labr9", habiles()
@@ -189,6 +197,7 @@ def main(carpeta: str) -> None:
             v = cargar(datos, range(anio, anio + 1))
             minutos = v.groupby(v.index.hour).size()
             print(anio, len(v), v.index[0], v.index[-1], "minutos por hora de Tokio:", minutos.to_dict())
+            print("cierre semanal en Tokio (sábado; en verano debe ser una hora antes):", cierre_semanal(v))
             print("movimiento típico de un minuto:", v.abre.diff().abs().median(), cobertura(tabla(h[h.year == anio], v)))
         return
     t = tabla(h, cargar(datos, range(2004, 2025)))
