@@ -917,6 +917,12 @@ Usa velas SIP de 79 activos: altos y bajos diarios, tramos parecidos del mismo a
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.019 %, 4 variante(s). P ajustada por Holm. Seguir el rumbo a un mes, −1,91 pb frente a comprar siempre. Los altos y bajos, los tramos parecidos del mismo gráfico y los 15 minutos suben el error 0,08 % a una semana y 0,15 % a un mes. En el ensayo, un patrón débil escondido solo se demostró en 2 de 4 mundos. No se adopta.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_DB2_resultados.md`.
 
+### LAB-PO1: Si las ideas de canasta (la misma regla en muchas empresas contra su grupo) tienen la mitad de ruido que las de un activo sin dar falsas alarmas; método, no busca ganancias
+
+Usa error típico y falsas alarmas de reglas de un activo y de canasta en 2019-2021, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PO1_resultados.md`.
+
 ### LAB-MM9: Los fondos cerrados de bonos municipales rebotan en enero más que MUB, por las ventas para pagar menos impuestos en diciembre
 
 Usa fondos cerrados municipales de NYSE y AMEX contra MUB, 17 eneros 2008–2024; Holm sobre 2, dos mitades y 2020–2024 positivas y enero mejor que los otros meses, con frecuencia anual.

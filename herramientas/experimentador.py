@@ -270,7 +270,7 @@ def sombra_agendar(ahora: datetime, mercado_fn=None) -> list[dict]:
     momentos: dict[str, list[date]] = {}
     if de_momento := [e for e, _ in cands if e.evento in ex.ESTADOS]:
         try:
-            m = (mercado_fn or cierres_recientes)(sorted({e.activo for e in de_momento} | set(ex.CONTEXTO)), ahora)
+            m = (mercado_fn or cierres_recientes)(sorted(set(ex.CONTEXTO).union(*map(ex.activos_de, de_momento))), ahora)
             momentos = {e.id: m.anclas(e.evento, e.activo)[-5:] for e in de_momento}
         except Exception as err:  # noqa: BLE001 - sin precios, las que tienen fecha se anotan igual
             print(f"::warning::sin precios para los momentos del mercado ({type(err).__name__}: {err})")
@@ -313,7 +313,7 @@ def sombra_calificar(ahora: datetime, mercado_fn=cierres_recientes) -> list[dict
     if not listas:
         print("Sombra: nada que calificar todavía")
         return []
-    activos = sorted({r["espec"]["activo"] for r in listas} | set(ex.CONTEXTO))
+    activos = sorted(set(ex.CONTEXTO).union(*(ex.activos_de(ex.Espec(**r["espec"])) for r in listas)))
     nuevas = [{**c, "calificada_en": ahora.date().isoformat()}
               for c in sm.calificar(listas, hechas, mercado_fn(activos, ahora))]
     _agregar(nuevas)

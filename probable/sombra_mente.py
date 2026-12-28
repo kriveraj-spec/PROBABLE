@@ -30,6 +30,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from probable import canastas
 from probable import experimentador as ex
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -69,6 +70,8 @@ def candidatos(libro: list[dict], estado: dict) -> list[tuple[ex.Espec, str]]:
             continue
         if larga.get(e.id) == "confirmada":
             nivel = "candidata"
+        elif e.activo.startswith("@acciones"):  # hoy se sabe qué empresas crecieron: sin 1994–2015 a favor, se sigue sin apostar
+            nivel = "pasó el diseño"
         if e.id not in out or NIVELES.index(nivel) < NIVELES.index(out[e.id][1]):
             out[e.id] = (e, nivel)
     for e in halladas_en_lo_viejo():
@@ -181,14 +184,14 @@ def calificar(anotadas: list[dict], calificadas: set[str], m: ex.Mercado) -> lis
         if not antes_de_entrar(datetime.fromisoformat(a["registrada"]), ent_f):
             out.append({**base, "resultado": "anulada (se anotó después del cierre de entrada)"})
             continue
-        if ev not in pos or ent_f not in pos or sal_f not in pos or e.activo not in m.cierres:
+        if ev not in pos or ent_f not in pos or sal_f not in pos or not (canastas.miembros(m, e.activo) if canastas.es(e.activo) else e.activo in m.cierres):
             out.append({**base, "resultado": "sin datos"})
             continue
         ent = pos.get_loc(ent_f)
         if pos.get_loc(sal_f) != ent + e.dias or pos.get_loc(ev) + e.desfase - 1 != ent:
             out.append({**base, "resultado": "sesiones distintas a las anotadas"})
             continue
-        if not m.condicion(e.activo, e.filtro)[filtro_en(a, ent)]:
+        if not m.condicion("SPY" if canastas.es(e.activo) else e.activo, e.filtro)[filtro_en(a, ent)]:
             out.append({**base, "resultado": "no aplica (el filtro no se cumplía al decidir)"})
             continue
         g = ex.ganancias(m, ex.Espec(**{**a["espec"], "filtro": "ninguno"}), anclas=[ev])
