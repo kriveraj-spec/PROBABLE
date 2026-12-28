@@ -163,7 +163,7 @@ function dibujar() {
     }
     metas(lec).map((z, i) => i ? [z, 'Me equivoqué', C.baja] : [z, 'Debería tocar', C.sube]).forEach(([z, t, c]) => {
       if (z == null) return; g.strokeStyle = c; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(Math.max(0, ancho - 60), y(z)); g.lineTo(W - eje, y(z)); g.stroke(); g.setLineDash([]);
-      pastillas.push({y: y(z), t: num(z), c, nota: t});
+      pastillas.push({y: y(z), t: num(z), c, nota: t, abajo: z < velas.at(-1)[4]});
     });
   }
   // plan: zona que se gana y zona que se pierde
@@ -238,7 +238,7 @@ function dibujar() {
   etiquetas.forEach(([yy, t]) => { if (pastillas.every(q => Math.abs(q.yy - yy) > 18)) g.fillText(t, W - eje + 8, yy); });
   pastillas.forEach(q => {
     g.fillStyle = q.c; g.beginPath(); g.roundRect(W - eje + 2, q.yy - 9, eje - 4, 18, 5); g.fill(); g.fillStyle = '#04100f'; g.fillText(q.t, W - eje + 8, q.yy + .5);
-    if (q.nota) { g.fillStyle = q.c; g.textAlign = 'right'; g.fillText(q.nota, W - eje - 6, q.yy - 11 < 8 ? q.yy + 11 : q.yy - 10); g.textAlign = 'left'; }
+    if (q.nota) { g.fillStyle = q.c; g.textAlign = 'right'; g.fillText(q.nota, W - eje - 6, q.abajo || q.yy - 11 < 8 ? q.yy + 11 : q.yy - 10); g.textAlign = 'left'; }
   });
 
   // cruz del ratón
@@ -293,6 +293,7 @@ function parecidos(xs) { // cada tramo con sus propias velas: lo que se parece y
 const PANEL = {
   lectura() {
     const l = leida(), m = datos.lectura || {}; let h = '';
+    const gana = k => { const d = m[k]?.base == null ? 0 : m[k].acierto - m[k].base; return Math.abs(d) < .02 ? 0 : d; }; // menos de 2 puntos no es ventaja
     if (!l) h = '<p class="suave">La última lectura ya venció y falta la nueva.</p>';
     else {
       const o = l.objetivo || {}, [toca, mal] = metas(l), k = l.credibilidad, po = l.recorridos?.length ? l.recorridos : null, va = haciaDonde(l), extra = {
@@ -300,13 +301,13 @@ const PANEL = {
         objetivo: () => toca ? cartas([['Debería tocar', num(toca), o.p_toca == null ? '' : `${pct(o.p_toca)} de tocarlo primero`, C.sube], ['Me equivoqué si toca', num(mal), o.p_desmiente == null ? '' : `${pct(o.p_desmiente)} de tocarlo primero`, C.baja]]) : '',
         corto: () => datos.vivo && datos.mercado ? '<button type="button" id="ver-15">Ver las velas de 15 minutos</button>' : '',
         conclusion: () => (l.conclusion.porque || []).map(t => `<p class="suave">${esc(frase(t))}</p>`).join('')};
-      h = `<h3>Credibilidad de esta lectura</h3>` + (k ? `<div class="credito"><b>${pct(k.p)}</b><div class="regla"><i style="width:${100 * k.p}%"></i><u style="left:${100 * k.base}%"></u></div><p>En ${k.n.toLocaleString('en-US')} lecturas parecidas de antes, ${va < 0 ? 'bajó' : 'subió'} como decía el ${pct(k.acierto)}. Decir siempre «${palabra(va)}» acierta el ${pct(k.base)}${Math.abs(k.p - k.base) < .02 ? ': es casi lo mismo que cualquier día' : k.p < k.base ? ': esta lectura le queda por debajo' : ''}.</p></div>` : `<p class="suave">${va ? 'Todavía no hay casos parecidos suficientes para medirla.' : 'No hay nada que medir: la lectura no eligió lado.'}</p>`);
+      h = `<h3>Credibilidad de esta lectura</h3>` + (k ? `<div class="credito"><b>${pct(k.p)}</b><div class="regla"><i style="width:${100 * k.p}%"></i><u style="left:${100 * k.base}%"></u></div><p>En ${k.n.toLocaleString('en-US')} lecturas parecidas de antes, ${va < 0 ? 'bajó' : 'subió'} como decía el ${pct(k.acierto)}. Decir siempre «${palabra(va)}» acierta el ${pct(k.base)}${Math.abs(k.p - k.base) < .02 ? ': es casi lo mismo que cualquier día' : k.p < k.base ? ': esta lectura le queda por debajo' : gana('conclusion') === 0 ? '. Esa diferencia no se sostuvo: practicando a ciegas, la conclusión acertó lo mismo que el azar' : ''}.</p></div>` : `<p class="suave">${va ? 'Todavía no hay casos parecidos suficientes para medirla.' : 'No hay nada que medir: la lectura no eligió lado.'}</p>`);
       if (po) h += `<h3>Posible gráfico, ${po[0].camino_pct.length} días de bolsa</h3>${trazos(po.map((q, i) => ({v: q.camino_pct, c: TRAZO[i], g: i ? 1.6 : 2.8})), 'Posible gráfico')}<ul class="posibles">${po.map((q, i) => `<li><i style="background:${TRAZO[i]}"></i>${CASO[q.caso] || esc(q.caso)}<b>${pct(q.p)}</b></li>`).join('')}</ul><p class="suave">Así siguieron, en promedio, los tramos parecidos de este mismo gráfico.</p>`;
       h += `<h3>Cómo lo leyó</h3><ol class="lectura">${Object.entries(PASOS).filter(([k]) => l[k]).map(([k, t]) => `<li class="${k}"><h3>${t}<span class="${clase(l[k].lado)}">${flecha(l[k].lado)}</span></h3><p>${esc(frase(l[k].texto))}</p>${extra[k]?.() || ''}</li>`).join('')}</ol>
 `;
     }
     const ks = Object.keys(PASOS).filter(k => m[k]?.n);
-    h += '<h3>Qué paso acierta y cuál falla</h3>' + (ks.length ? `<table class="aciertos"><tr><th>Paso</th><th>Acierta</th><th>Regla simple</th></tr>${ks.map(k => `<tr><td>${PASOS[k]}<small>${m[k].n} veces</small></td><td class="${m[k].base == null ? '' : clase(m[k].acierto - m[k].base)}">${pct(m[k].acierto)}</td><td>${pct(m[k].base)}</td></tr>`).join('')}</table>` : '<p class="suave">Todavía no venció ninguna lectura: se anotan antes y se califican después.</p>');
+    h += '<h3>Qué paso acierta y cuál falla</h3>' + (ks.length ? `<table class="aciertos"><tr><th>Paso</th><th>Acierta</th><th>Al azar</th></tr>${ks.map(k => `<tr><td>${PASOS[k]}<small>${m[k].n} veces</small></td><td class="${gana(k) ? clase(gana(k)) : ''}">${pct(m[k].acierto)}</td><td>${pct(m[k].base)}</td></tr>`).join('')}</table>${ks.some(k => gana(k) > 0) ? '' : '<p class="suave">Ningún paso le gana al azar todavía. Úsalo para entender el gráfico, no para entrar.</p>'}` : '<p class="suave">Todavía no venció ninguna lectura: se anotan antes y se califican después.</p>');
     return h + (yo.analisis?.notas || []).map(n => `<div class="nota"><b>Lectura del ${dia(n.sesion)}</b><p>${Object.keys(PASOS).filter(k => n.pasos[k] != null).map(k => `<span class="${n.pasos[k] ? 'sube' : 'baja'}">${n.pasos[k] ? '✓' : '✗'} ${PASOS[k]}</span>`).join('')}</p><p class="suave">${esc(frase(n.paso))}${n.fallo ? ` Falló: ${esc((PASOS[n.fallo] || n.fallo).toLowerCase())}.` : ''}</p></div>`).join('');
   },
   futuro() {
