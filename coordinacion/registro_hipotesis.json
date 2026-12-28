@@ -2546,6 +2546,25 @@
     "fases": {}
   },
   {
+    "id": "LAB-MM7",
+    "descripcion": "Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día",
+    "familia": "direccion",
+    "informacion": "134 empresas, velas diarias SIP 2016–2024, posteriores al artículo de Lou, Polk y Skouras (1993–2013); Holm sobre 2 y las dos mitades positivas",
+    "frecuencia": "diaria",
+    "etiqueta": "e6b62b5",
+    "documento": "investigacion/LAB_MM7_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.000525,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "p ajustada por Holm, neta de 8 pb. Noche −6,6 pb netos (+1,4 brutos, p 0,17); día −5,3 netos (+2,7 brutos, p 0,12). 2.245 sesiones, 2016–2024. No pasa ninguna. La etiqueta es el commit que subió las reglas antes de correr; la potencia no se declaró y queda la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-QC1",
     "descripcion": "Qué comprar: mezcla fija de empresas grandes baratas, rentables, prudentes y con impulso contra el índice de su región, cuatro regiones, 1994–2024",
     "familia": "seleccion_acciones",

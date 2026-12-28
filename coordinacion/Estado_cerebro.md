@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 55 hipótesis (9792 variantes en diseño) y 47 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 56 hipótesis (9794 variantes en diseño) y 48 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -866,6 +866,12 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa USD/JPY por minuto (HistData); Holm sobre 2, con frecuencia varias veces al mes.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R9.md`.
+
+### LAB-MM7: Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día
+
+Usa 134 empresas, velas diarias SIP 2016–2024, posteriores al artículo de Lou, Polk y Skouras (1993–2013); Holm sobre 2 y las dos mitades positivas, con frecuencia diaria.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.052 %, 2 variante(s). P ajustada por Holm, neta de 8 pb. Noche −6,6 pb netos (+1,4 brutos, p 0,17); día −5,3 netos (+2,7 brutos, p 0,12). 2.245 sesiones, 2016–2024. No pasa ninguna. La etiqueta es el commit que subió las reglas antes de correr; la potencia no se declaró y queda la de por defecto.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM7_resultados.md`.
 
 ### LAB-QC1: Qué comprar: mezcla fija de empresas grandes baratas, rentables, prudentes y con impulso contra el índice de su región, cuatro regiones, 1994–2024
 

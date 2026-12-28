@@ -17,6 +17,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
 - Lección L-QC1. No toca órdenes ni lo que corre en vivo. **Decide Rivera:** guardar el PR.
 
+## 27 de diciembre de 2026 · Claude · Las acciones que suben de noche no siguen subiendo de noche (LAB-MM7)
+
+- **Prueba:** cada mes, ordenar 134 empresas por lo que ganaron de noche. El mes siguiente, comprar las 20 mejores cada noche contra las 20 peores, y al revés de día. Se juzga en 2016–2024, posteriores al artículo. Reglas subidas antes ([protocolo](../investigacion/LAB_MM7.md), [resultados](../investigacion/LAB_MM7_resultados.md)).
+- **Resultado:** no pasa. De noche +1,4 pb antes de costos y −6,6 después; de día +2,7 y −5,3. Comprar solo las nocturnas tampoco le gana a SPY (−4,4).
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM7.
+
 ## 27 de diciembre de 2026 · Claude · La primera idea salida de un video: el dólar y el yen en los días de pago de Japón (LAB-R9)
 
 - **Pedido de Rivera:** «hagamos lo de yt tmb» y «tienes mi si para seguir averiguando… q no pare».
