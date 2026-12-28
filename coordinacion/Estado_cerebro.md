@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 134 hipótesis (10262 variantes en diseño) y 119 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 135 hipótesis (10266 variantes en diseño) y 120 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -922,3 +922,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa error típico y falsas alarmas de reglas de un activo y de canasta en 2019-2021, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PO1_resultados.md`.
+
+### LAB-R10: Hueco invertido (IFVG) a 1 minuto, con y sin romper el extremo de Asia, Londres o Nueva York, y bajo más bajo que se recupera según el volumen del segundo bajo
+
+Usa Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4, con frecuencia varias veces al día.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.016 %, 4 variante(s). La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R10.md`.

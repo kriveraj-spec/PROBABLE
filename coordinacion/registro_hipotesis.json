@@ -3370,5 +3370,24 @@
     "etiqueta": "LAB-PO1",
     "documento": "investigacion/LAB_PO1_resultados.md",
     "fases": {}
+  },
+  {
+    "id": "LAB-R10",
+    "descripcion": "Hueco invertido (IFVG) a 1 minuto, con y sin romper el extremo de Asia, Londres o Nueva York, y bajo más bajo que se recupera según el volumen del segundo bajo",
+    "familia": "lectura de gráficos",
+    "informacion": "Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4",
+    "frecuencia": "varias veces al día",
+    "etiqueta": "c1613c0",
+    "documento": "investigacion/LAB_R10.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00016,
+        "variantes": 4,
+        "potencia": 0.5,
+        "nota": "La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades",
+        "umbral": 0.05
+      }
+    }
   }
 ]
