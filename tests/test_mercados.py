@@ -176,15 +176,33 @@ def test_llenado_a_medias_y_rechazo_no_descuadran():
     assert vieja["cerrada"] is None
 
 
-def test_venta_a_medias_se_termina_en_la_pasada_siguiente():
+def test_venta_a_medias_cierra_solo_lo_vendido():
+    vieja, cli = _op(4.0), Alpaca({"BTC/USD": 100.0}, {"BTC/USD": 5.0}, llena=0.5)
+    ops = [vieja]
+    _ejecutar(cli, ops, [(vieja, "x")], [], {"BTC/USD": 1.0})  # vende 4 suyas y 1 que sobraba: se llena la mitad
+    assert vieja["cerrada"] is None and vieja["cantidad"] == pytest.approx(2.0)
+    assert ops[1]["cerrada"] and ops[1]["cantidad"] == pytest.approx(2.0)
+    _, sobra = mk.conciliar(ops, cli.pos)
+    assert sobra == {"BTC/USD": pytest.approx(0.5)}
+    cli.llena, cli.p["BTC/USD"] = 1.0, 90.0
+    _ejecutar(cli, ops, [(vieja, "x")], [], sobra)
+    assert cli.pos["BTC/USD"] == pytest.approx(0) and not mk.abiertas(ops)
+    assert (ops[1]["precio_salida"], vieja["precio_salida"]) == (100.0, 90.0)  # cada parte, con su venta de verdad
+
+
+def test_venta_a_medias_con_una_entrada_deja_el_libro_igual_a_la_cuenta():
     vieja, cli = _op(4.0), Alpaca({"BTC/USD": 100.0}, {"BTC/USD": 4.0}, llena=0.5)
     ops = [vieja]
-    _ejecutar(cli, ops, [(vieja, "x")], [])
-    _, sobra = mk.conciliar(ops, cli.pos)
-    assert sobra == {"BTC/USD": 2.0}
-    cli.llena = 1.0
-    _ejecutar(cli, ops, [], [], sobra)
-    assert cli.pos["BTC/USD"] == pytest.approx(0)
+    _ejecutar(cli, ops, [(vieja, "x")], [_op(1.0)])
+    assert mk.en_libro(ops) == pytest.approx(cli.pos)
+
+
+def test_la_senal_del_cerebro_sale_antes_del_cierre_aunque_cierre_temprano():
+    def toca(*a):
+        return hm._ya_toca_salir("2026-11-27", datetime(*a, tzinfo=hm.NY))  # viernes tras Acción de Gracias: cierra a las 13:00
+    assert not toca(2026, 11, 27, 11, 32) and toca(2026, 11, 27, 12, 2) and toca(2026, 11, 30, 9, 32)
+    assert not hm._ya_toca_salir("2026-12-30", datetime(2026, 12, 30, 14, 32, tzinfo=hm.NY))
+    assert hm._ya_toca_salir("2026-12-30", datetime(2026, 12, 30, 15, 2, tzinfo=hm.NY))
 
 
 def test_conciliar_achica_por_la_comision_y_anula_lo_que_no_llego():

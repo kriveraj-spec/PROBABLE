@@ -127,6 +127,13 @@ def pensar_cerebro(simbolos: list[str], ahora: datetime) -> dict[str, tuple[int,
 
 
 # ---------------- una pasada ----------------
+def _ya_toca_salir(sale_el: str, ny: datetime) -> bool:
+    """Las señales del cerebro salen en la última hora de su fecha: dos pasadas antes del cierre, también si cierra temprano."""
+    from probable import trader
+    hoy = ny.date().isoformat()
+    return hoy > sale_el or (hoy == sale_el and ny >= trader.cierre(ny.date()) - timedelta(hours=1))
+
+
 def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], cerebro: dict, medido: dict, capital: float,
             ahora: datetime, bolsa: bool, abrir: bool) -> tuple[list[tuple[dict, str]], list[dict]]:
     """(operaciones por cerrar con su motivo, operaciones nuevas). Primero lo abierto, después lo nuevo."""
@@ -142,8 +149,8 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
         precio, vela = float(c[-1]), v.timestamp.iloc[-1].isoformat()
         inclina, accion, sale_el = cerebro.get(s, (0, "", ""))
         mias = [o for o in mk.abiertas(ops, reales=False) if o["simbolo"] == s]
-        for o in mias:  # las del cerebro salen en su fecha, media hora antes del cierre
-            if o["lectura"] == "cerebro" and (ny.date().isoformat(), ny.hour * 60 + ny.minute) >= (o["sale_el"], 900):
+        for o in mias:
+            if o["lectura"] == "cerebro" and _ya_toca_salir(o["sale_el"], ny):
                 cierran.append((o, "llegó la fecha de salida que fijó el cerebro"))
 
         def nueva(lectura: str, usd: float, porque: str, s=s, grupo=grupo, precio=precio, vela=vela, inclina=inclina, **mas) -> dict:
@@ -153,7 +160,7 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
         candidatas = []
         if not any(o["lectura"] == "presencia" for o in mias):
             candidatas.append(nueva("presencia", mk.monto("presencia", grupo, uni, capital), "estar siempre en este mercado"))
-        if accion == "COMPRAR" and sale_el and not any(o["lectura"] == "cerebro" for o in mias):
+        if accion == "COMPRAR" and sale_el and not _ya_toca_salir(sale_el, ny) and not any(o["lectura"] == "cerebro" for o in mias):
             candidatas.append(nueva("cerebro", 3 * mk.monto("cerebro", grupo, uni, capital), "señal que ganó su voto en el cerebro", sale_el=sale_el))
         for plazo, n in mk.PLAZOS.items() if len(c) >= mk.HISTORIA else ():
             x = mk.leer(h, c, n)
@@ -243,8 +250,15 @@ def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list
             total = sum(o["cantidad"] for o in dentro)
             for o in dentro:
                 o["cantidad"] *= (abs(lleno) + vende) / total
-        elif parte < 0.999:
-            hecho.append(f"{s}: se vendió solo una parte; el libro se ajusta en la próxima pasada")
+        elif delta and parte < 0.999:  # se cierra solo lo vendido, a su precio; el resto sigue abierto
+            salio = (abs(lleno) + sum(o["cantidad"] for o in dentro)) / vende
+            partes = []
+            for o, m in fuera:
+                partes.append((o | {"id": uuid.uuid4().hex[:10], "cantidad": o["cantidad"] * salio, "usd_entrada": round(o["usd_entrada"] * salio, 2)}, m))
+                o |= {"cantidad": o["cantidad"] * (1 - salio), "usd_entrada": round(o["usd_entrada"] * (1 - salio), 2)}
+            ops += [o for o, _ in partes]
+            fuera = partes
+            hecho.append(f"{s}: se vendió solo una parte; el resto sigue abierto")
         for o in dentro:
             o |= {"precio": precio, "usd_entrada": round(o["cantidad"] * precio, 2)} | (
                 {"objetivo": o["objetivo"] * precio / o["precio"], "freno": o["freno"] * precio / o["precio"]} if "objetivo" in o else {})
