@@ -171,7 +171,7 @@ def _escribir_diario(est: dict) -> None:
 
 def preregistrar(presupuesto: int | None, ahora: datetime) -> list[dict]:
     from probable import dias, habilidades
-    semilla = int(ahora.strftime("%Y%m%d"))
+    semilla = int(ahora.strftime("%Y%m%d%H%M"))  # con hora y minuto: cada tanda del día elige distinto
     if presupuesto is None:  # lo decide su energía
         presupuesto = lm.presupuesto(_estado_p(ahora))
     estado = _estado()
@@ -258,14 +258,23 @@ def _agregar(filas: list[dict]) -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
-def sombra_agendar(ahora: datetime) -> list[dict]:
-    """De madrugada, antes de abrir: anota las señales de las próximas sesiones con la regla congelada."""
+def sombra_agendar(ahora: datetime, mercado_fn=None) -> list[dict]:
+    """De madrugada, antes de abrir: anota las señales de las próximas sesiones con la regla congelada. Las que dependen de un
+    momento del mercado se miran con los cierres de hasta ayer."""
     hoy = ahora.astimezone(NY).date()
     desde = (hoy - timedelta(days=70)).replace(day=1)  # meses completos al inicio (inicio de mes bien calculado)
     ses = sm.sesiones_nyse(desde, hoy + timedelta(days=75))
     regs = sm.leer(SOMBRA)
     ya = {r["clave"] for r in regs if r["tipo"] == "anotada"}
-    nuevas = sm.agendar(sm.candidatos(_libro(), _estado()), ses, sm.calendarios_futuros(ses), hoy, ahora, ya)
+    cands = sm.candidatos(_libro(), _estado())
+    momentos: dict[str, list[date]] = {}
+    if de_momento := [e for e, _ in cands if e.evento in ex.ESTADOS]:
+        try:
+            m = (mercado_fn or cierres_recientes)(sorted({e.activo for e in de_momento} | set(ex.CONTEXTO)), ahora)
+            momentos = {e.id: m.anclas(e.evento, e.activo)[-5:] for e in de_momento}
+        except Exception as err:  # noqa: BLE001 - sin precios, las que tienen fecha se anotan igual
+            print(f"::warning::sin precios para los momentos del mercado ({type(err).__name__}: {err})")
+    nuevas = sm.agendar(cands, ses, sm.calendarios_futuros(ses), hoy, ahora, ya, momentos=momentos)
     _agregar(nuevas)
     print(f"Sombra: {len(nuevas)} señal(es) nuevas anotadas para las próximas {sm.HORIZONTE} sesiones")
     return nuevas
@@ -304,7 +313,7 @@ def sombra_calificar(ahora: datetime, mercado_fn=cierres_recientes) -> list[dict
     if not listas:
         print("Sombra: nada que calificar todavía")
         return []
-    activos = sorted({r["espec"]["activo"] for r in listas} | {"SPY", "TLT"})
+    activos = sorted({r["espec"]["activo"] for r in listas} | set(ex.CONTEXTO))
     nuevas = [{**c, "calificada_en": ahora.date().isoformat()}
               for c in sm.calificar(listas, hechas, mercado_fn(activos, ahora))]
     _agregar(nuevas)

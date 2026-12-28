@@ -12,7 +12,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from probable import cot, curiosidad, escuela, mente, mundo, trader
+from probable import cot, curiosidad, escuela, integracion, mente, mundo, trader
 from probable.memoria_larga import APODOS
 
 NOMBRES = {
@@ -244,6 +244,7 @@ _COT = re.compile(r"\b(cot|smart money|dinero inteligente|cftc)\b")
 _CLASE = re.compile(r"que (mas )?sabes (de|del|sobre|acerca)\b|ensename|(cuentame|hablame|dime) (de|del|sobre|lo que sabes)\b|"
                     r"que (aprendiste|has aprendido|aprendimos|estudiaste|hemos (probado|hecho)) (de|del|sobre|con|en)\b|"
                     r"(clase|leccion|resumen) (de|del|sobre)\b|repasa")
+_CONECTADO = re.compile(r"que (tienes|esta|hay) (conectad|integrad|suelt)|(todo|algo) (conectad|integrad|suelt)|que te falta (conectar|integrar)")
 _TODO = re.compile(r"todo lo que (sabes|has aprendido|aprendiste|hemos)|que has aprendido\W*$|que temas (sabes|conoces|estudi)|"
                    r"que sabes\W*$|que hemos (desarrollado|hecho)|que tanto sabes")
 
@@ -259,6 +260,8 @@ def intencion(pregunta: str) -> str | None:
         return "curiosidad"
     if curiosidad.POR_QUE.search(q) and activo_de(pregunta):
         return "por_que"
+    if _CONECTADO.search(q):
+        return "conectado"
     if _CLASE.search(q) and escuela.temas_de(pregunta):
         return "clase"
     if _TODO.search(q):
@@ -284,7 +287,7 @@ _FUENTES = ["calibraciones/piezas", "salidas/ojos_resumen.json (rama observador)
 def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime, de: str | None = None) -> tuple[list[str], list[str], str] | None:
     """(líneas, evidencia, confianza) o None si ese tipo lo contesta la mente misma."""
     if tipo == "gracias":
-        return ["A ti. Sigo trabajando: esta noche elijo y pruebo otra tanda de ideas."], [], "alta"
+        return ["A ti. Sigo trabajando: en unas horas elijo y pruebo otra tanda de ideas."], [], "alta"
     if tipo == "cot":
         a, hoy = activo_de(pregunta), ahora.astimezone(mente.NY).date()
         una = cot.contar(s.cot, a, hoy) if a else None
@@ -293,6 +296,8 @@ def contestar(s: mente.Saber, tipo: str, pregunta: str, ahora: datetime, de: str
     if tipo == "clase":
         lineas, evidencia = escuela.clase(s, pregunta)
         return lineas, evidencia, "alta: cuento mis propias pruebas y lo que dejaron"
+    if tipo == "conectado":
+        return integracion.contar(s, mente.RAIZ), ["calibraciones/piezas", "coordinacion/registro_hipotesis.json"], "alta: reviso mis propios archivos"
     if tipo == "todo":
         return escuela.programa(s), ["coordinacion/registro_hipotesis.json", "coordinacion/contexto/errores.json",
                                      "coordinacion/contexto/lecciones.md"], "alta: es el índice de mi memoria"

@@ -192,11 +192,16 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     resultado_de = {p["lab"].split()[0]: "pasa" if p["paso"] else "no_pasa" for p in s.piezas
                     if p.get("lab") and p.get("paso") is not None}  # pruebas que solo guardó el consejo
     resultado_de |= {e["id"]: e.get("resultado", "") for e in s.errores.get("errores", [])}
+    from probable import integracion
+    lecciones = _lecciones(raiz / "coordinacion" / "contexto" / "lecciones.md")
+    veredictos = integracion.veredictos(resultado_de)
     for h in s.registro:
         fases = h.get("fases", {})
         resumen = "; ".join(f"{f}: p {v.get('p')}" + (f" ({v['nota']})" if v.get("nota") else "")
                             for f, v in fases.items())
-        r = resultado_de.get(h["id"]) or ("pasa" if h["id"] in PASARON else "")
+        r = integracion.veredicto(h["id"], veredictos) or ("pasa" if h["id"] in PASARON else "")
+        if not r and fases:  # pruebas viejas de riesgo: su veredicto quedó escrito solo como lección
+            r = next((f"lección {x.id}: {x.texto}" for x in lecciones if h["id"] in integracion.citadas(x)), "")
         s.hechos.append(Hecho(h["id"], "hipotesis", f"{h.get('descripcion', '')} [{h.get('familia', '')}]",
                               h.get("documento") or "coordinacion/registro_hipotesis.json",
                               resultado=r or ("sin resultado" if not fases else resumen)))
@@ -206,7 +211,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
         nombres = ", ".join(causas.get(c, c) for c in e.get("causas", []))
         s.hechos.append(Hecho(e["id"], "error", f"{e.get('que', '')}. {porque} Causas: {nombres}".strip(),
                               f"coordinacion/contexto/errores.json#{e['id']}", resultado=e.get("resultado", "")))
-    s.hechos += _lecciones(raiz / "coordinacion" / "contexto" / "lecciones.md")
+    s.hechos += lecciones
     for nombre, v in s.liga.items():
         if isinstance(v, dict) and v.get("apuestas"):
             s.hechos.append(Hecho(f"liga:{nombre}", "vivo",
@@ -408,6 +413,10 @@ def contradicciones(s: Saber) -> list[Pensamiento]:
         out.append(Pensamiento("dudo", f"{len(sin_nada)} hipótesis registradas no tienen ningún resultado escrito "
                                f"({', '.join(sin_nada[:12])}). No sé si se abandonaron o siguen abiertas.",
                                sin_nada[:10]))
+    from probable import integracion
+    for que, cuales in integracion.sueltas(s, RAIZ).items():
+        if cuales:
+            out.append(Pensamiento("dudo", f"Quedó suelto, sin conectar a mi cerebro ({que}): {', '.join(cuales[:12])}.", cuales[:10]))
     return out
 
 

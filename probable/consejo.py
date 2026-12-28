@@ -148,7 +148,7 @@ def agenda(piezas: list[dict], ses: list[date], eventos: dict[str, list[date]], 
         g = p.get("regla")
         for d in eventos.get(g["evento"], []) if g else []:
             i = pos.get(d)
-            if i is None:
+            if i is None or g.get("solo", d.isoformat()) != d.isoformat():  # `solo`: la lista de acciones vale para ese año
                 continue
             a, b = i + g["entra"], i + g["sale"]
             if 0 <= a < b < len(ses) and hoy <= ses[a] <= hasta:
@@ -248,14 +248,14 @@ def _sentido(diarias: dict, entrada: date, hoy: date) -> Callable[[str, str], in
     return lado
 
 
-def _va_pb(lados: list[tuple[str, int]], diarias: dict, entrada: date, cestas: int) -> float | None:
+def _va_pb(lados: list[tuple[str, int]], diarias: dict, entrada: date, cestas: int, partes: dict | None = None) -> float | None:
     """Cómo va, sin costos y con cierres, desde el cierre de entrada."""
     r = 0.0
     for a, s in lados:
         x = diarias[a].set_index("fecha").close
         if entrada not in x.index:
             return None
-        r += s * (x.iloc[-1] / x[entrada] - 1)
+        r += s * abs((partes or {}).get(a, 1)) * (x.iloc[-1] / x[entrada] - 1)
     return round(1e4 * r / cestas, 1)
 
 
@@ -308,7 +308,9 @@ def revisar(decisiones: list[dict], registros: list[dict], diarias: dict, ahora:
             lados = lados_definitivos(d["clave"], registros) or patas(d["regla"], _sentido(diarias, entra, hoy))
             x = mirar_plazos(lados, diarias, ahora)
             if abierta and d["hora_entra"] == "cierre":
-                x["va_pb"] = _va_pb(lados, diarias, entra, len(d["regla"].get("pares", [1])))
+                x["va_pb"] = _va_pb(lados, diarias, entra, len(d["regla"].get("pares", [1])), d["regla"].get("patas"))
+            if len(lados) > 20:  # una canasta de cien acciones: el resumen basta, el detalle llenaría el archivo
+                x["detalle"] = {}
             x["lados"], x["definitivo"] = [list(p) for p in lados], abierta
             previa = next((z["lados"] for z in registros if z.get("tipo") == "revision" and z["clave"] == d["clave"]
                            and z.get("lados") and not z.get("definitivo")), None)
@@ -351,6 +353,21 @@ def aplicar_freno(d: dict, registros: list[dict]) -> dict:
 
 
 # ---------------------------------------------------------------- calificar
+def _suma_diaria(g: dict, dias: list[date], precio: Callable[[str, date, str], float | None]) -> float | None:
+    """La cuenta del rebote de enero (ENERO_VIVO.md): suma de los cambios diarios de la canasta menos la parte de lo vendido. Una
+    acción sin precio sale del promedio de ese día; si faltan más de `faltan_max` o lo vendido, no se califica."""
+    c = {a: [precio(a, d, "cierre") for d in dias] for a in g["patas"]}
+    total = 0.0
+    for k in range(1, len(dias)):
+        r = {a: x[k] / x[k - 1] - 1 for a, x in c.items() if x[k] and x[k - 1]}
+        faltan = [a for a in c if a not in r]
+        if len(faltan) > g["faltan_max"] or any(g["patas"][a] < 0 for a in faltan):
+            return None
+        largas = [a for a in r if g["patas"][a] > 0]
+        total += sum(r[a] for a in largas) / len(largas) + sum(g["patas"][a] * r[a] for a in r if g["patas"][a] < 0)
+    return total
+
+
 def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float | None],
               costo: Callable[[str], float]) -> dict:
     """Resultado neto (pb) de una decisión con precios reales. `precio(activo, sesión, hora)` devuelve None si falta.
@@ -368,6 +385,12 @@ def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float
             return {**base, "resultado": "sin datos"}
         if not c[-1] > sum(c) / 50:
             return {**base, "resultado": "no aplica (el filtro no se cumplía al decidir)"}
+    if g.get("cuenta") == "diaria":
+        bruto = _suma_diaria(g, ses[i:ses.index(sal) + 1], precio)
+        if bruto is None:
+            return {**base, "resultado": "sin datos"}
+        neto = 1e4 * bruto - g["costo_pb"]
+        return {**base, "resultado": "acierto" if neto > 0 else "fallo", "neto_pb": round(neto, 1)}
     cestas = [{a: 1, b: -1} for a, b in g["pares"]] if "pares" in g else [g["patas"]]
     netos, anotados = [], d.get("lados")
     for k, patas in enumerate(cestas):
