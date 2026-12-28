@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import io
 import json
+import lzma
 import os
 import re
 import sys
@@ -29,6 +30,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 RESULTADOS = RAIZ / "investigacion" / "LAB_R9_resultados.md"
 RESUMEN = RAIZ / "calibraciones" / "labr9_resumen.json"
 PAGINA = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/usdjpy/{}"
+CONTROL = "https://datafeed.dukascopy.com/datafeed/USDJPY/{:04d}/{:02d}/{:02d}/BID_candles_min_1.bi5"  # el mes empieza en 00
 BAJADA = "https://www.histdata.com/get.php"
 # (primera mitad, segunda mitad, años que el autor ya miró)
 TRAMOS = ((date(2004, 1, 1), date(2010, 1, 1)), (date(2010, 1, 1), date(2016, 1, 1)), (date(2016, 1, 1), date(2025, 1, 1)))
@@ -189,16 +191,30 @@ def cierre_semanal(v: pd.DataFrame) -> dict[int, str]:
     return {k: "{:02d}:{:02d}".format(*divmod(int(m[fin.dt.month == k].median()), 60)) for k in (1, 7)}
 
 
+REVISAR = tuple(date(a, m, 14) for a in (2004, 2009, 2010, 2014, 2018, 2023) for m in (1, 7))
+
+
+def desfase(v: pd.DataFrame, dia: date, carpeta: Path) -> str:
+    """Minutos que hay que sumar a la fuente para que calce con Dukascopy, que está en UTC. Un solo archivo por fecha."""
+    ruta = carpeta / f"control_{dia}.bi5"
+    if not ruta.exists():
+        time.sleep(10)
+        with urllib.request.urlopen(CONTROL.format(dia.year, dia.month - 1, dia.day), timeout=60) as f:
+            ruta.write_bytes(f.read())
+    c = np.frombuffer(lzma.decompress(ruta.read_bytes()), ">u4").reshape(-1, 6)
+    otro = pd.Series(c[:, 1] / 1000, pd.Timestamp(dia) + pd.to_timedelta(c[:, 0].astype(int), unit="s") + pd.Timedelta(hours=9))
+    error = {k: (otro - v.abre.shift(freq=f"{k}min")).abs().median() for k in range(-120, 121, 15)}
+    mejor = min(error, key=error.get)
+    return f"{mejor} min (error {error[mejor]:.3f}; sin mover {error[0]:.3f})"
+
+
 def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     datos, h = Path(carpeta) / "labr9", habiles()
-    if os.environ.get("SONDEO"):  # formato y cobertura de dos años; no enseña ningún resultado
-        for anio in (2004, 2012):
+    if os.environ.get("SONDEO"):  # la hora de la fuente, año por año; no enseña ningún resultado
+        for anio in range(2004, 2025):
             v = cargar(datos, range(anio, anio + 1))
-            minutos = v.groupby(v.index.hour).size()
-            print(anio, len(v), v.index[0], v.index[-1], "minutos por hora de Tokio:", minutos.to_dict())
-            print("cierre semanal en Tokio (sábado; en verano debe ser una hora antes):", cierre_semanal(v))
-            print("movimiento típico de un minuto:", v.abre.diff().abs().median(), cobertura(tabla(h[h.year == anio], v)))
+            print("reloj", anio, "cierre semanal", cierre_semanal(v), {str(d): desfase(v, d, datos) for d in REVISAR if d.year == anio}, flush=True)
         return
     t = tabla(h, cargar(datos, range(2004, 2025)))
     cob = cobertura(t)
