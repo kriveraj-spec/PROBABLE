@@ -278,7 +278,7 @@ function pasos() { // [qué mira, qué encontró, qué enciende]
   if (tv.length) out.push(['6 de TradingView'.replace('6', tv[0].lista.length), cuenta(tv), {grupos: 9}]);
   if (voz('footprint')) out.push(['Compras y ventas por precio', voz('footprint').texto]);
   if (p.soportes) out.push(['Soporte y resistencia', `${giro(p.soportes[0])} y ${giro(p.resistencias[0])}`, {capa: ['niveles']}], ['Figura', p.figura || 'ninguna clara']);
-  if (yo.cot) out.push(['Informe COT', yo.cot.split('): ').at(-1).split(';')[0]]);
+  if (yo.cot) out.push(['Informe COT', yo.cot.replace(/^Informe COT[^:]*: /, '').split(';')[0]]);
   if (yo.grandes.length) out.push(['Fondos, directivos y congresistas', yo.grandes[0]]);
   if (yo.rangos[0]) out.push(['Cuánto se puede mover en un día', `de ${num(yo.rangos[0].lo)} a ${num(yo.rangos[0].hi)}`, {capa: ['rango']}]);
   if (yo.rangos[0]) { const q = yo.rangos[0], b = yo.lado < 0 ? q.hi / q.de - 1 : 1 - q.lo / q.de; out.push(['Riesgo', `con 100, 1 día de cada 20 perderías más de ${(100 * Math.max(b, 0)).toFixed(2)}`]); }
