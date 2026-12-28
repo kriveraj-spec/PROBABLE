@@ -95,7 +95,9 @@ def seguir(estado: dict, hoy: date, traer=bajar) -> dict:
     estado["mirado"], p = str(hoy), faltan[0]
     try:
         with tempfile.TemporaryDirectory() as c:
-            velas = traer(p.year, Path(c), p.month if p.year == hoy.year else None)
+            # La madrugada del día 1 en Tokio está en el archivo del mes anterior (hora de Nueva York). En enero no hace falta: es feriado.
+            partes = [p] if p.month == 1 else [p - 1, p]
+            velas = pd.concat([traer(p.year, Path(c), q.month) for q in partes] if p.year == hoy.year else [traer(p.year, Path(c), None)])
         estado["meses"][str(p)] = medir(p, velas)
         estado.pop("aviso", None)
     except (OSError, ValueError, zipfile.BadZipFile) as e:  # el mes aún no está publicado o la página cambió

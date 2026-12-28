@@ -39,6 +39,16 @@ def test_anota_un_mes_y_no_repite_en_el_dia():
     assert "van 1 de 24" in gv.informe(e["meses"])
 
 
+def test_el_dia_1_sale_del_archivo_del_mes_anterior():
+    def traer(anio, carpeta, mes):
+        v = pd.concat([_velas(pd.Period(year=anio, month=m, freq="M")) for m in (3, 4)])
+        nueva_york = v.index.tz_localize("Asia/Tokyo").tz_convert("America/New_York")
+        return v[nueva_york.month == mes]
+    e = {"meses": {"2027-01": [], "2027-02": [], "2027-03": []}}
+    gv.seguir(e, date(2027, 5, 3), traer)
+    assert e["meses"]["2027-04"][0]["fecha"] == "2027-04-01"
+
+
 def test_si_no_esta_publicado_avisa_y_sigue_pendiente():
     def falla(*a):
         raise ValueError("la página no trae el formulario")
