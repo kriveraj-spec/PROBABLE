@@ -234,10 +234,13 @@ class Resultados:
     sale: np.ndarray  # salida × lado × vela × activo: vela en que sale, contada desde el comienzo de esta sesión (pasa de su largo si duerme abierta)
 
 
-def _primer_precio(o: np.ndarray, crudo: np.ndarray, c: np.ndarray) -> np.ndarray:
-    """La apertura de cada vela o, si en ella no hubo negocio, la de la siguiente que lo tuvo en la sesión; si ya no hubo, el último precio."""
-    y = pd.DataFrame(np.where(np.isfinite(crudo), o, np.nan)).bfill().to_numpy()
-    return np.where(np.isfinite(y), y, c)
+def _primer_precio(o: np.ndarray, crudo: np.ndarray, c: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """La apertura de cada vela o, si en ella no hubo negocio, la de la siguiente que lo tuvo en la sesión; si ya no hubo, el último
+    precio. Devuelve también en qué vela se ejecuta de verdad."""
+    hay, t = np.isfinite(crudo), np.arange(len(o))[:, None]
+    y = pd.DataFrame(np.where(hay, o, np.nan)).bfill().to_numpy()
+    j = pd.DataFrame(np.where(hay, t, np.nan)).bfill().to_numpy()
+    return np.where(np.isfinite(y), y, c), np.where(np.isfinite(j), j, t).astype(int)
 
 
 def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA, hasta: int | None = None) -> Resultados:
@@ -249,21 +252,23 @@ def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA
     r = np.concatenate(tramos)
     c, o, Q = m.x["c"][r], m.x["o"][r], len(r)
     visto = Q if hasta is None else int((r <= hasta).sum())
+    llega = np.broadcast_to(np.arange(Q)[:, None], (Q, A))  # vela en que se ejecuta lo pedido para cada vela
     if mundo.huecos:
-        o = np.concatenate([_primer_precio(o[a : a + len(q)], m.x["crudo"][q], c[a : a + len(q)]) for a, q in zip(np.cumsum([0, *map(len, tramos[:-1])]), tramos, strict=True)])
+        partes = [(a, *_primer_precio(o[a : a + len(q)], m.x["crudo"][q], c[a : a + len(q)])) for a, q in zip(np.cumsum([0, *map(len, tramos[:-1])]), tramos, strict=True)]
+        o, llega = np.concatenate([y for _, y, _ in partes]), np.concatenate([a + j for a, _, j in partes])
     fin = np.cumsum([len(q) for q in tramos])  # fila siguiente al final de cada sesión
     sesion = np.repeat(np.arange(len(tramos)), [len(q) for q in tramos])
     entra = np.vstack([o[1:n], np.full((1, A), np.nan)])
+    dentro = np.arange(Q)[None, :, None] >= np.vstack([llega[1:n], np.full((1, A), n)])[:, None]  # el stop y el objetivo miran solo desde la compra
     s = m.x["sigma"][f] * HORA
     medio = np.array([mundo.costo(a) / 2 for a in mundo.activos])
     neto = np.zeros((len(SALIDAS), 2, n, A, 3), np.float32)
     bruto = np.zeros((len(SALIDAS), 2, n, A), np.float32)
     sale = np.full((len(SALIDAS), 2, n, A), Q + 9, np.int16)
-    q, i = np.arange(Q)[None, :, None], np.arange(n)[:, None, None]
     with np.errstate(invalid="ignore", divide="ignore"):
-        va = np.where(q > i, np.log(c[None] / entra[:, None]) / s[:, None], np.nan)  # vela × recorrido × activo
-        subio = np.fmax.accumulate(np.where(q > i, va, 0.0), axis=1)
-        bajo = np.fmin.accumulate(np.where(q > i, va, 0.0), axis=1)
+        va = np.where(dentro, np.log(c[None] / entra[:, None]) / s[:, None], np.nan)  # vela × recorrido × activo
+        subio = np.fmax.accumulate(np.where(dentro, va, 0.0), axis=1)
+        bajo = np.fmin.accumulate(np.where(dentro, va, 0.0), axis=1)
         cierres = c[fin - 1]
         for e, y in enumerate(SALIDAS):
             u = mundo.grande if y.noches else 1.0
@@ -293,7 +298,7 @@ def resultados(m: Mercado, d: int, filas: list[np.ndarray], mundo: Mundo = BOLSA
                     previo = p
                 neto[e, z, :, :, 0] -= medio
                 bruto[e, z] = lado * (previo - entra) / entra
-                sale[e, z] = x
+                sale[e, z] = np.where(x < Q, np.take_along_axis(llega, xs, axis=0), x)
     return Resultados(np.nan_to_num(neto), np.nan_to_num(bruto), sale)
 
 

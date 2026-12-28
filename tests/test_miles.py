@@ -274,7 +274,7 @@ def test_lo_que_duerme_abierto_cuenta_al_dia_siguiente(mundo):
 def test_donde_no_hubo_negocio_se_paga_el_primer_precio_que_aparece():
     o, c = np.array([[1.0], [1.0], [1.0], [1.4], [1.5]]), np.array([[1.0], [1.0], [1.0], [1.5], [1.5]])
     crudo = np.array([[1.0], [np.nan], [np.nan], [1.5], [np.nan]])
-    assert mi._primer_precio(o, crudo, c)[:, 0].tolist() == [1.0, 1.4, 1.4, 1.4, 1.5]
+    assert [x[:, 0].tolist() for x in mi._primer_precio(o, crudo, c)] == [[1.0, 1.4, 1.4, 1.4, 1.5], [0, 3, 3, 3, 4]]
     s, v = _cripto()
     u, a = hm.CASOS["cripto"].u, 3
     t = pd.date_range(s.market_open.iloc[11], periods=288, freq="5min")[21:24].tz_convert("UTC")
@@ -282,6 +282,14 @@ def test_donde_no_hubo_negocio_se_paga_el_primer_precio_que_aparece():
     f = [np.flatnonzero(m.dia == d) for d in range(len(s))]
     R, w = mi.resultados(m, 11, f, u), f[11]
     np.testing.assert_allclose(R.bruto[0, 0, 20, a], m.x["o"][w[27], a] / m.x["o"][w[24], a] - 1, atol=1e-6)  # ordenó en la 21 y compró en la 24
+    # el precio salta 20 % mientras no se negocia: ni el stop mira precios de antes de comprar, ni la salida ocurre antes de su vela
+    y = v.copy()
+    y.loc[(y.symbol == u.activos[a]) & (y.timestamp >= t[0]), ["open", "high", "low", "close"]] *= 1.2
+    m = mi.mercado(y.loc[~((y.symbol == u.activos[a]) & y.timestamp.isin(t))], s, None, u)
+    R = mi.resultados(m, 11, f, u)
+    con_stop = [i for i, z in enumerate(mi.SALIDAS) if z.stop or z.movil]
+    assert (R.sale[con_stop, 0, 20, a] > 24).all()
+    assert R.sale[0, 0, 15, a] == 24 and R.sale[0, 0, 14, a] == 24 and R.sale[0, 0, 13, a] == 20
 
 
 def test_cripto_en_vivo_a_cualquier_hora(monkeypatch, tmp_path):

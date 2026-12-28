@@ -40,6 +40,8 @@ Las mismas tres de LAB-MC1, en cada mundo por separado: las elegidas ganan apart
 
 La primera corrida de cripto (28-dic) calculó todo y se cayó al escribir el informe, por un nombre repetido en el código. No mostró ningún resultado. Se corrigió y se repite sin tocar las reglas.
 
+Después de ver los resultados de los dos mundos (no pasan), la revisión del código encontró un fallo: cuando un mercado pasaba minutos sin negociarse, el stop se medía con precios de antes de la compra y el cupo se liberaba antes de la venta. Se corrigió y se repiten los dos mundos con las mismas reglas. Vale lo que salga de la repetición, pase o no pase, y aquí quedan los números de la primera vez: coins +4,15 pb por sesión tras costos (p 0,135), otros mercados −0,22 (p 0,913).
+
 ## En vivo
 
 Corren las 24 horas las de cripto y con la bolsa las globales, en la rama `cuentas`, desde que se fusione, pase o no pase: Rivera pidió que practique en todos los mercados. No mandan órdenes ni autorizan dinero. Hacen falta al menos 60 sesiones para concluir algo, con las mismas tres pruebas.
