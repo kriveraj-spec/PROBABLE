@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Quitarle el mercado a cada apuesta (LAB-NM1)
+
+- **Pedido de Rivera:** «corrigue ese error del 70%».
+- **Prueba:** el mismo alumno a dos horas, apostando por el activo contra su parte de SPY ([protocolo](../investigacion/LAB_NM1.md), [resultados](../investigacion/LAB_NM1_resultados.md)).
+- **Resultado:** el error común baja de 71 % a 51 % y la peor sesión de −104 a −38 pb. Pero acierta 50,5 % contra 50,1 % al azar y pierde 6,0 pb por apuesta tras costos. **No se adopta.** Lección L-NM1.
+
 ## 28 de diciembre de 2026 · Claude · Un maestro que explica los errores
 
 - **Pedido de Rivera:** «tu tmb ahora entrenalo en lo q puedas con lo q puedas».
@@ -15,8 +21,17 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pregunta nueva:** ya se vio que esperar el momento no ayuda; ahora, qué empresas comprar. Mezcla fija de grandes baratas, rentables, prudentes y con impulso contra el índice, en cuatro regiones ([protocolo](../investigacion/LAB_QC1.md), [resultados](../investigacion/LAB_QC1_resultados.md)).
 - **Resultado:** cumple por poco las reglas en 1994–2024 (+0,76 % al año, p 0,047), pero desde 2010 da +0,10 %. Con fondos reales, 2016–2024, pierde 0,75 % al año contra su índice ([resultados](../investigacion/LAB_QC2_resultados.md)). **No se adopta.**
 - **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
-- Lección L-QC1. No toca órdenes ni lo que corre en vivo. **Decide Rivera:** guardar el PR.
+- Lección L-QC1. No toca órdenes ni lo que corre en vivo.
 
+## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche
+
+- **Pedido de Rivera:** «que pueda integrar todos los conocimientos y todos los PRs o cosas buenas que sacamos» y «siga corriendo siempre por su cuenta buscando mejoras, innovaciones».
+- **Se revisa sola** (`probable/integracion.py`): encontró unas 30 pruebas viejas sin veredicto a la vista y el rebote de enero sin conectar. Ya está todo unido. Responde «¿qué tienes conectado?», y un PR que deje algo suelto no pasa las pruebas hasta decir dónde se usa.
+- **Experimentos nuevos:** antes solo combinaba fechas. Ahora también 16 momentos del mercado (RSI, MACD, máximos, mínimos, saltos, tres caídas, crédito, bonos, petróleo) y 6 filtros más. Los ve al cierre y entra al cierre siguiente. El juez no cambia: elige en 2016–21, comprueba en 2022–24, ataca en 1994–2015 y 2025 sigue sellado.
+- **Más seguido:** otra tanda cada 4 horas o más, cuando la cuenta paper despierta al sistema. La primera del día hace además sus decisiones simuladas. `coordinacion/APAGAR_PROBABLE` la sigue apagando.
+- **Rebote de enero en el consejo:** 100 acciones contra SPY, del 30 de diciembre al 7 de enero. Lo anota y lo califica, pero no vota: desde 2010 su p es 0,09. Sirve si llega a main antes del cierre del 30.
+- **Cuidado:** más ideas probadas es más ocasión de acertar por suerte, y por eso la exigencia sube con cada prueba. Lo más probable es que casi todas fallen.
+- No toca órdenes, `paper.yml` ni lo que corre en vivo.
 ## 28 de diciembre de 2026 · Claude · El registro de hipótesis al día
 
 - **Problema:** 88 hipótesis estaban en el registro sin resultado, y el cerebro decía «seguir investigando» de ideas ya descartadas. Lo encontró Codex en el PR 290.
@@ -122,7 +137,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «sigue con todo», con YouTube en pausa. Se miraron cinco blogs gratis más; solo uno (Lay Quant) daba una regla completa, sin probar aquí y con años que su autor no miró.
 - **Prueba:** comprar o vender gasolina, gas o petróleo en siete meses fijos del año, con futuros de la EIA ([protocolo](../investigacion/LAB_R8.md), [resultados](../investigacion/LAB_R8_resultados.md)).
 - **Resultado:** no pasa. Gana 4,85 % por operación en 2012–2024, los años del autor, y hasta 2011 acierta 51 % y no se distingue del azar (p 0,55). El filtro del VIX tampoco la salva (p 0,30).
-- Van diecisiete ideas de redes probadas y ninguna pasa. No quedan reglas gratis y completas en los blogs revisados; el lector nocturno sigue y avisa si aparece una. **Decide Rivera:** guardar el PR.
+- Van diecisiete ideas de redes probadas y ninguna pasa. No quedan reglas gratis y completas en los blogs revisados; el lector nocturno sigue y avisa si aparece una.
 
 ## 26 de diciembre de 2026 · Claude · Arriesgadas el viernes y tranquilas el lunes: existió, pero ya no paga (LAB-MM5)
 

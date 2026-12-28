@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 128 hipótesis (10248 variantes en diseño) y 113 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 129 hipótesis (10250 variantes en diseño) y 114 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -884,5 +884,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 ### LAB-NM1: Quitarle el mercado a cada apuesta a dos horas: el autoaprendiz aprende y apuesta por el activo contra su beta de SPY, 2016–2024
 
 Usa residuo a dos horas de cada activo contra su beta de SPY, aprendido en línea con velas, volumen y contexto, con frecuencia 2 horas.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_NM1.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.060 %, 2 variante(s). Cobrarlo tras costos. Acierta 50,5 % contra 50,1 % al azar (p 0,048; 0,096 con Holm) y pierde 6,0 pb por apuesta tras costos. Los errores comunes bajan de 71 % a 51 % y la peor sesión de −104 a −38 pb..
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_NM1_resultados.md`.

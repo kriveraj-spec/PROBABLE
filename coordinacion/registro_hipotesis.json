@@ -3253,8 +3253,17 @@
     "familia": "aprendizaje",
     "informacion": "residuo a dos horas de cada activo contra su beta de SPY, aprendido en línea con velas, volumen y contexto",
     "frecuencia": "2 horas",
-    "etiqueta": "",
-    "documento": "investigacion/LAB_NM1.md",
-    "fases": {}
+    "etiqueta": "LAB-NM1",
+    "documento": "investigacion/LAB_NM1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000603,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "Cobrarlo tras costos. Acierta 50,5 % contra 50,1 % al azar (p 0,048; 0,096 con Holm) y pierde 6,0 pb por apuesta tras costos. Los errores comunes bajan de 71 % a 51 % y la peor sesión de −104 a −38 pb.",
+        "umbral": 0.05
+      }
+    }
   }
 ]
