@@ -20,6 +20,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Primera lectura:** 7 ideas; la única con regla completa y sin probar está en LAB-R9, arriba.
 - No toca órdenes ni lo que corre en vivo.
 
+## 27 de diciembre de 2026 · Claude · PROBABLE se hace preguntas y busca las respuestas
+
+- **Pedido de Rivera:** «tienes mi si para seguir averiguando y informandose como una perssona probable… como un ultron, q no pare».
+- **Qué hace en cada lectura de internet** (`probable/curiosidad.py`, `herramientas/curiosidad.py`): se pregunta por qué se movieron los activos que salieron de lo normal, separa bolsa, grupo y lo propio, y busca qué se publicó. Si no lo encuentra, vuelve a mirar durante 5 sesiones y después admite que no sabe. Lee la ganancia por acción de cada informe trimestral o anual. Busca en Wikipedia los términos que le preguntaron y no conocía, y conceptos de los titulares oficiales, y los guarda en un cuaderno con su enlace.
+- **Límites:** a internet sale solo el término suelto, nunca la pregunta entera. Máximo 4 búsquedas por lectura; si Wikipedia pide ir más despacio, espera 6 horas. Dice «coincide con», no «la causa fue». No vota ni abre operaciones.
+- **Prueba con historia (LAB-NV3, [protocolo](../investigacion/LAB_NV3.md), [resultados](../investigacion/LAB_NV3_resultados.md)):** no pasa. Ir en contra de un salto sin noticia ganó 38,2 pb netos en 2017–2021 y perdió 38,7 en 2022–2024. Ir a favor de un salto con noticia dejó 6,6 pb (p 0,35).
+- **Pregúntale:** «¿qué te preguntas?», «¿por qué bajó NVDA?», «¿qué es el contango?».
+- **Falta:** la revisión de Rivera. Lo que se le pregunte llega a su lista cuando la conversación está en `main`.
+
 ## 27 de diciembre de 2026 · Claude · Seguir a los grandes: PROBABLE ya los mira, pero copiarlos no gana (LAB-T4)
 
 - **Pedido de Rivera:** ver los movimientos de los mejores traders y de gente influyente, si conviene seguirlos, y que PROBABLE haga lo que hacen esas aplicaciones.
@@ -61,6 +70,22 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué mueve de verdad:** de las empresas, solo los resultados del trimestre (72 % de días fuertes contra 26 % normal, [LAB-NV1](../investigacion/LAB_NV1_resultados.md)); los demás documentos juntos no ayudan. El bono del Tesoro en días de empleo (53 % contra 29 %), Fed e inflación, y la bolsa en días de empleo, comprobado en 1994–2015 ([LAB-NV2](../investigacion/LAB_NV2_resultados.md)). Nada de esto dice hacia dónde: no vota ni abre operaciones.
 - **Probado:** lectura completa con internet y precios reales desde GitHub: 95 novedades en cuatro días, ninguna fuente caída, y la segunda lectura no repitió nada.
 - **Falta:** el flujo nuevo solo puede correr cuando esté en main. Después, ver cuántas veces al día lee de verdad y la primera nota de sus expectativas. **Decide Rivera:** fusionar el PR.
+
+## 27 de diciembre de 2026 · Claude · La app con botón «Analizar» y los indicadores a la vista
+
+- **Pedido de Rivera:** «tmpc tan futuriste, q se vea como q los indicadores todo automatizado» y «q halla como un botoncito de analisis y pum le mete todo mi probable».
+- **Hecho:** aspecto de app de trading, sin adorno. Al abrir un activo se ven las velas y el botón **Analizar**. Pasa por plazos, medias, Bollinger, RSI, MACD, los 30 indicadores, footprint, niveles, figura, rango, riesgo, noticias, fechas, señales con evidencia, plan y probabilidad, y cierra con la decisión. Cada paso muestra lo que midió, no un relleno. «Recorrer solo» analiza un activo tras otro.
+- **Corregido:** en días de media sesión salían velas de después del cierre; ahora manda el horario real del NYSE.
+- **Límites:** sigue sin señales nuevas, órdenes ni claves en la página. RSI, MACD y medias del dibujo se calculan de las velas; lo que dice cada indicador viene de la mente.
+- **También entra:** el informe COT, lo que publican fondos, directivos y congresistas, y el lector de novedades. Solo como contexto: no votan.
+
+## 27 de diciembre de 2026 · Claude · Primera versión de la app de PROBABLE
+
+- **Pedido de Rivera:** «trabaja haber en una interfaz asi medio futurista xd», con las capturas de una app de análisis como referencia de estilo. Reemplaza el «eso después» de la mañana.
+- **Hecho:** `herramientas/app.cmd` (doble clic) o `uv run python -m herramientas.app` abre la app en `http://127.0.0.1:8765`. Muestra velas de 15 minutos a un mes con niveles, plan, medias y rango probable; la decisión con su probabilidad; las razones; un mapa de los 79 activos; y se le puede preguntar a la mente.
+- **De dónde sale:** `probable/interfaz.py` solo junta lo que ya deciden `trader`, `lectura`, `plan` y `rangos`. No calcula señales nuevas.
+- **Límites:** solo lee. No tiene botones de órdenes, las claves no salen del servidor y solo atiende a la laptop. Dice «esperar» y cuánto falta para empatar, no solo «alcista». `exportar` deja una foto fija; lleva precios con licencia y no va a Git.
+- **Sigue:** Rivera dice qué cambiar del aspecto. No toca paper.yml, órdenes ni lo que corre en vivo.
 
 ## 26 de diciembre de 2026 · Claude · El calendario de energía de otro blog (LAB-R8)
 

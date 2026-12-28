@@ -2052,6 +2052,24 @@
    "referencia": "L-T4"
   },
   {
+   "id": "LAB-NV3",
+   "que": "si el salto de una empresa sin documento en la SEC se devuelve y el salto con documento sigue, a 5 sesiones y cubierto con SPY",
+   "resultado": "no_pasa",
+   "causas": [
+    "sin_replica",
+    "ruido"
+   ],
+   "porque": "Ir en contra del salto sin noticia ganaba 38 pb netos por operación en 2017–2021 y perdió 39 en 2022–2024. Ir a favor del salto con noticia deja 7 pb netos en 2022–2024 con p 0,35, que no se distingue de la suerte. Saber si hubo noticia ayuda a entender el movimiento, no a operarlo.",
+   "rasgos": [
+    "salto sin noticia",
+    "salto con noticia",
+    "reversión de corto plazo",
+    "documento de la SEC",
+    "empresas grandes"
+   ],
+   "referencia": "L-NV3"
+  },
+  {
    "id": "LAB-R9",
    "que": "dólar y yen en los días de pago de Japón (gotobi): vender USD/JPY a las 09:55 de Tokio y cerrar a las 10:30 con stop de 12 pips, de un video de Algovibes; y comprar USD/JPY a las 03:00 de Tokio y cerrar a las 09:55, de martes a viernes, de Bessho, Sugimoto y Suzuki",
    "resultado": "mixto",

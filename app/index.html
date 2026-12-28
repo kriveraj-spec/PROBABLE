@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>PROBABLE</title>
+<meta name="claude:search" content="Panel de análisis de mercado en simulación, oscuro y limpio. Se elige uno de 79 activos y el botón Analizar corre todo, paso a paso: velas con RSI, MACD, medias, soportes y resistencias, 30 indicadores con lo que dice cada uno, noticias, fechas que vienen, riesgo, plan de entrada, stop y objetivos con su probabilidad, y la decisión: comprar, vender, mantener o esperar. Incluye un mapa de todo el mercado. También: app de trading, terminal financiera, lector de gráficos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="#mercado" aria-label="PROBABLE, ir al mercado">PROBABLE</a>
+  <nav><a href="#mercado" id="ir-mercado">Mercado</a><a href="#SPY" id="ir-grafico">Gráfico</a></nav>
+  <p id="fuente" role="status">Leyendo la mente…</p>
+  <span class="sim">Simulación</span>
+</header>
+
+<main id="vista-grafico" hidden>
+  <aside id="lista">
+    <input id="buscar" type="search" placeholder="Buscar: oro, NVDA…" aria-label="Buscar un activo" autocomplete="off">
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar"></div>
+    <ul id="activos"></ul>
+  </aside>
+
+  <section id="centro">
+    <div class="titulo">
+      <button id="abrir-lista" type="button">Cambiar activo</button>
+      <h1><span id="t-a"></span> <small id="t-nombre"></small></h1>
+      <p class="precio"><b id="t-precio"></b> <span id="t-dia"></span> <small id="t-hora"></small></p>
+    </div>
+    <div class="mandos">
+      <div id="plazos" role="group" aria-label="Plazo de las velas"></div>
+      <div id="capas" role="group" aria-label="Qué se dibuja"></div>
+    </div>
+    <div id="lienzo"><canvas id="grafico" tabindex="0" aria-label="Gráfico de velas con niveles y plan"></canvas><div id="vela" hidden></div><p id="aviso" hidden></p></div>
+    <div id="tiempos" aria-label="Tendencia por plazo"></div>
+    <div id="indicadores"></div>
+  </section>
+
+  <section id="lado">
+    <div id="veredicto" role="status"></div>
+    <div class="acciones"><button id="releer" type="button">Analizar</button><button id="recorrer" type="button" aria-pressed="false" title="Analiza un activo tras otro, sin que toques nada">Recorrer solo</button></div>
+    <ol id="pasos" hidden></ol>
+    <div class="fichas" id="fichas" role="tablist"></div>
+    <div id="panel"></div>
+  </section>
+</main>
+
+<main id="vista-mercado" hidden></main>
+
+<footer>Todo es simulación y lectura: aquí no hay órdenes ni dinero. No es una recomendación de inversión.</footer>
+<script src="app.js"></script>
+</body>
+</html>
