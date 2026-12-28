@@ -3427,5 +3427,43 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-AN1",
+    "descripcion": "Leer el gráfico paso a paso (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y calificar cada paso a 10 sesiones",
+    "familia": "gráficos",
+    "informacion": "velas SIP de 79 activos: lectura por pasos, con nota separada para tendencia, tramos parecidos, niveles y 15 minutos",
+    "frecuencia": "diaria",
+    "etiqueta": "fd554dd",
+    "documento": "investigacion/LAB_AN1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00144,
+        "variantes": 4,
+        "potencia": 0.5,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm. Seguir la conclusión, −14,4 pb a 10 sesiones frente a comprar siempre o a repartir al azar. Por paso, frente al azar: tendencia −1,0 puntos, tramos parecidos +0,5, objetivo −0,5, 15 minutos +0,2, conclusión −0,2. La credibilidad por combinación no mejora a la base. No se adopta como señal"
+      }
+    }
+  },
+  {
+    "id": "LAB-AN2",
+    "descripcion": "Rango que se ensancha (altos más altos y bajos más bajos) como aviso de caída, y altos y bajos bajando como aviso de rebote, a 10 sesiones en 49 industrias 1926–2015",
+    "familia": "gráficos",
+    "informacion": "cierres diarios de 49 industrias de Kenneth French 1926-2015: forma de los altos y bajos de la serpiente",
+    "frecuencia": "diaria",
+    "etiqueta": "719db3e",
+    "documento": "investigacion/LAB_AN2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00068,
+        "variantes": 2,
+        "potencia": 0.99,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm (H1 0,81; H2 0,56). 49 industrias, 1926–2015, 1.088.116 lecturas. Tras ensancharse rindió 6,8 pb más que el resto, al revés de la pista; el signo cambia entre mitades. Con altos y bajos bajando, −1,2 pb frente a subiendo. Una diferencia de 40 pb se habría visto. No se adopta"
+      }
+    }
   }
 ]
