@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 138 hipótesis (10278 variantes en diseño) y 120 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 139 hipótesis (10283 variantes en diseño) y 120 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -950,5 +950,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 ### LAB-MM10B: Comprar los fondos cerrados municipales más baratos de lo normal aguanta costo doble, quitar eneros y crisis, entrar una semana después, limpiar valores raros y compararse con MUB
 
 Usa los mismos 190 meses de LAB-MM10; ataques escritos después de ver ese resultado; aguanta si cumple los cinco, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM10B.md`.
+En diseño la superó: p = 0.0002 (umbral 0.05), exceso medio +0.205 %, 5 variante(s). P más alta de los cinco ataques (contra MUB, descontando el riesgo: +46,8 pb por mes, +16,8 desde julio de 2017) y ganancia más baja (entrar una semana después: +20,5). Aguanta los cinco. Son los mismos 190 meses de LAB-MM10, no datos nuevos. La potencia no se declaró y queda la de por defecto.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM10B_resultados.md`.

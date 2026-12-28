@@ -97,12 +97,12 @@ def lectura(res: dict, pasa: dict[str, bool], bruto: dict) -> str:
 
 # ---------------- datos (solo en el runner) ----------------
 
-def tablas(lista: dict[str, str], ses: list[date]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def tablas(lista: dict[str, str], ses: list[date], corte: date = CORTE) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Cierre ajustado, cierre visto y valor por participación (Yahoo lo publica como «X» + símbolo + «X»)."""
     a, p, v = {}, {}, {}
     for s in lista:
         for donde, simbolo, ajustado in ((a, s, True), (p, s, False), (v, f"X{s}X", False)):
-            x = yahoo(simbolo, ajustado)
+            x = yahoo(simbolo, ajustado, corte)
             if not x.empty:
                 donde[s] = x
             time.sleep(0.3)

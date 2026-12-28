@@ -27,6 +27,8 @@ DONDE = {
     "LAB-MM3": "pieza de enero; los bonos de fin de mes son el rebalanceo", "LAB-MM3B": "pieza de enero",
     "LAB-MM9": "misma causa que la pieza de enero: no apuesta aparte; se sigue sin órdenes en enero_municipal_2027.json",
     "LAB-MM9B": "ataques de LAB-MM9",
+    "LAB-MM10": "todavía no apuesta: seguimiento mensual sin órdenes en fondos_baratos.json hasta juntar 12 meses",
+    "LAB-MM10B": "ataques de LAB-MM10",
 }
 # Documentos de laboratorio sin línea propia en el registro: dónde vive su resultado.
 DOCUMENTOS = {
