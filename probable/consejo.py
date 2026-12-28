@@ -353,6 +353,21 @@ def aplicar_freno(d: dict, registros: list[dict]) -> dict:
 
 
 # ---------------------------------------------------------------- calificar
+def _suma_diaria(g: dict, dias: list[date], precio: Callable[[str, date, str], float | None]) -> float | None:
+    """La cuenta del rebote de enero (ENERO_VIVO.md): suma de los cambios diarios de la canasta menos la parte de lo vendido. Una
+    acción sin precio sale del promedio de ese día; si faltan más de `faltan_max` o lo vendido, no se califica."""
+    c = {a: [precio(a, d, "cierre") for d in dias] for a in g["patas"]}
+    total = 0.0
+    for k in range(1, len(dias)):
+        r = {a: x[k] / x[k - 1] - 1 for a, x in c.items() if x[k] and x[k - 1]}
+        faltan = [a for a in c if a not in r]
+        if len(faltan) > g["faltan_max"] or any(g["patas"][a] < 0 for a in faltan):
+            return None
+        largas = [a for a in r if g["patas"][a] > 0]
+        total += sum(r[a] for a in largas) / len(largas) + sum(g["patas"][a] * r[a] for a in r if g["patas"][a] < 0)
+    return total
+
+
 def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float | None],
               costo: Callable[[str], float]) -> dict:
     """Resultado neto (pb) de una decisión con precios reales. `precio(activo, sesión, hora)` devuelve None si falta.
@@ -370,15 +385,16 @@ def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float
             return {**base, "resultado": "sin datos"}
         if not c[-1] > sum(c) / 50:
             return {**base, "resultado": "no aplica (el filtro no se cumplía al decidir)"}
+    if g.get("cuenta") == "diaria":
+        bruto = _suma_diaria(g, ses[i:ses.index(sal) + 1], precio)
+        if bruto is None:
+            return {**base, "resultado": "sin datos"}
+        neto = 1e4 * bruto - g["costo_pb"]
+        return {**base, "resultado": "acierto" if neto > 0 else "fallo", "neto_pb": round(neto, 1)}
     cestas = [{a: 1, b: -1} for a, b in g["pares"]] if "pares" in g else [g["patas"]]
     netos, anotados = [], d.get("lados")
     for k, patas in enumerate(cestas):
         r = mes = 0.0
-        if g.get("faltan_max"):  # canasta grande: una acción sin precio (compra, exclusión) sale del promedio, como en su protocolo
-            hay = {a: s for a, s in patas.items() if precio(a, ent, d["hora_entra"]) and precio(a, sal, d["hora_sale"])}
-            largas = [sum(s for s in x.values() if s > 0) for x in (patas, hay)]
-            if len(patas) - len(hay) <= g["faltan_max"] and all(a in hay for a, s in patas.items() if s < 0):
-                patas = {a: s * largas[0] / largas[1] if s > 0 else s for a, s in hay.items()}
         for a, s in patas.items():
             p0, p1 = precio(a, ent, d["hora_entra"]), precio(a, sal, d["hora_sale"])
             if not p0 or not p1:
@@ -392,7 +408,7 @@ def calificar(d: dict, ses: list[date], precio: Callable[[str, date, str], float
                 mes += s * (p0 / pm - 1)
         if g.get("sentido") == "contra_mes":
             r *= anotados[2 * k][1] if anotados else -1 if mes > 0 else 1
-        netos.append(r - (g["costo_pb"] / 1e4 if "costo_pb" in g else sum(abs(s) * costo(a) for a, s in patas.items())))
+        netos.append(r - sum(abs(s) * costo(a) for a, s in patas.items()))
     # `base_pb`: lo que el índice da en un día cualquiera; la pieza solo se lleva lo que agrega.
     neto = 1e4 * sum(netos) / len(netos) - g.get("base_pb", 0.0)
     return {**base, "resultado": "acierto" if neto > 0 else "fallo", "neto_pb": round(neto, 1)}

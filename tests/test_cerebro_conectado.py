@@ -131,18 +131,21 @@ def test_enero_se_anota_a_tiempo_y_solo_este_anio():
 
 
 def test_enero_se_califica_como_su_protocolo():
+    from herramientas import enero_vivo as ev
     ses = sm.sesiones_nyse(date(2026, 12, 1), date(2027, 1, 8))
     v = co.agenda([_enero()], ses, {"fin_anio": [date(2026, 12, 31)]}, date(2026, 12, 28), date(2026, 12, 31))[0]
     d = {**v, "accion": "ESCUCHAR", "tamano": 0.0}
+    lista = json.loads(ev.LISTA.read_text(encoding="utf-8"))
+    rng = np.random.default_rng(2)
+    acts = ["SPY", *lista["perdedoras"], *lista["resto"]]
+    c = pd.DataFrame(100 * np.exp(np.cumsum(rng.normal(0, 0.03, (len(ses), len(acts))), 0)), index=ses, columns=acts)
+    c.loc[date(2027, 1, 5):, lista["perdedoras"][:3]] = np.nan  # tres dejan de cotizar
 
-    def precio(faltan):
-        return lambda a, dia, hora: None if a in faltan else 100.0 if dia == date(2026, 12, 30) else 101.0 if a == "SPY" else 103.0
-    acciones = [a for a in v["regla"]["patas"] if a != "SPY"]
-    esperado = 300 - 100 * -v["regla"]["patas"]["SPY"] - 40
-    assert abs(co.calificar(d, ses, precio(set()), lambda a: 1.0)["neto_pb"] - esperado) < 0.11
-    assert abs(co.calificar(d, ses, precio(set(acciones[:3])), lambda a: 1.0)["neto_pb"] - esperado) < 0.11
-    assert co.calificar(d, ses, precio(set(acciones[:11])), lambda a: 1.0)["resultado"] == "sin datos"
-    assert co.calificar(d, ses, precio({"SPY"}), lambda a: 1.0)["resultado"] == "sin datos"
+    def nota(x):
+        return co.calificar(d, ses, lambda a, dia, _: None if np.isnan(x.at[dia, a]) else x.at[dia, a], lambda a: 1.0)
+    assert abs(nota(c)["neto_pb"] - ev.calificar(lista, c)["perdedoras"]["neto_pb"]) < 0.2
+    c.loc[date(2027, 1, 5):, lista["perdedoras"][:11]] = np.nan
+    assert nota(c)["resultado"] == "sin datos"
 
 
 @pytest.mark.parametrize(("texto", "ev"), [
