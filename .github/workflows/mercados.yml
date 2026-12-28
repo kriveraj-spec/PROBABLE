@@ -1,0 +1,89 @@
+# PROBABLE en todos los mercados de Alpaca, las 24 horas (pedido de Rivera, 28-dic-2026; coordinacion/Todos_los_mercados.md).
+# Manda órdenes SOLO a una cuenta PAPER aparte (dinero simulado), con los secretos ALPACA_MERCADOS_API_KEY y
+# ALPACA_MERCADOS_SECRET_KEY. Sin ellos cada corrida termina en segundos. No toca la cuenta paper de siempre ni
+# `estado-paper`: sus claves solo se usan para leer precios y para comprobar que la cuenta nueva es otra.
+# Un turno dura 5 horas y media; el que espera en la cola toma la posta. El estado vive en la rama `mercados`.
+# Para detenerlo: crear coordinacion/APAGAR_MERCADOS en main, o desactivar este workflow en la pestaña Actions.
+name: Todos los mercados
+
+on:
+  schedule:
+    - cron: "12 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mercados
+  cancel-in-progress: false
+
+jobs:
+  operar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      ALPACA_MERCADOS_API_KEY: ${{ secrets.ALPACA_MERCADOS_API_KEY }}
+      ALPACA_MERCADOS_SECRET_KEY: ${{ secrets.ALPACA_MERCADOS_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: mercados
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - name: ¿Está la cuenta nueva?
+        id: claves
+        run: |
+          if [ -z "$ALPACA_MERCADOS_API_KEY" ] || [ -z "$ALPACA_MERCADOS_SECRET_KEY" ]; then
+            echo "Faltan las claves de la cuenta paper nueva: no se hace nada."; echo "hay=no" >> "$GITHUB_OUTPUT"
+          else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v5
+        if: steps.claves.outputs.hay == 'si'
+      - uses: astral-sh/setup-uv@v7
+        if: steps.claves.outputs.hay == 'si'
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        if: steps.claves.outputs.hay == 'si'
+        run: bash herramientas/entorno_nube.sh
+      - name: Cómo iba el libro (rama mercados)
+        if: steps.claves.outputs.hay == 'si'
+        run: |
+          E="$RUNNER_TEMP/mercados"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/salidas/mercados" && cd "$E"
+          if [ -d salidas/mercados ]; then cp -r salidas/mercados/. "$GITHUB_WORKSPACE/salidas/mercados/"; fi
+      - name: Operar en la cuenta paper aparte
+        if: steps.claves.outputs.hay == 'si'
+        run: |
+          E="$RUNNER_TEMP/mercados"; FALLOS=0; FIN=$(( $(date +%s) + 330 * 60 ))
+          publicar() {
+            mkdir -p "$E/salidas/mercados" "$E/coordinacion"
+            cp salidas/mercados/* "$E/salidas/mercados/" || return 1
+            if [ -f coordinacion/Mercados.md ]; then cp coordinacion/Mercados.md "$E/coordinacion/"; fi
+            cd "$E" && git add -A
+            if ! git diff --cached --quiet; then
+              git -c user.name=probable-mercados -c user.email=probable-mercados@users.noreply.github.com commit -q -m "Pasada $(date -u +%FT%H:%MZ)" || return 1
+            fi
+            for i in 1 2 3; do git push -q origin "$RAMA" && return 0; sleep $((i * 5)); done
+            return 1
+          }
+          while :; do
+            if uv run --locked --no-sync python -m herramientas.mercados operar; then FALLOS=0
+            else FALLOS=$((FALLOS + 1)); echo "::warning::pasada fallida ($FALLOS)"; fi
+            # Se publica también tras un fallo: lo que se llenó ya está anotado en el libro. Sin poder publicar se corta: el
+            # turno siguiente no sabría qué hay abierto.
+            if ls salidas/mercados/* > /dev/null 2>&1; then
+              ( publicar ) || { echo "::error::no se pudo guardar el libro"; exit 1; }
+            fi
+            if [ "$FALLOS" -ge 4 ]; then exit 1; fi
+            QUEDAN=$(( (FIN - $(date +%s)) / 60 ))
+            if [ "$QUEDAN" -le 0 ] || ! uv run --locked --no-sync python -m herramientas.mercados esperar --minutos "$QUEDAN"; then break; fi
+          done
