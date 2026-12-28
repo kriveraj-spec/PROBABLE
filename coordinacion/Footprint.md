@@ -1,6 +1,6 @@
 # Footprint: quién compra y quién vende con apuro
 
-Mirada de las 15:01 de Lima del 28-12-2026. Es simulación y no manda órdenes.
+Mirada de las 15:02 de Lima del 28-12-2026. Es simulación y no manda órdenes.
 
 **¿Sirve para anticipar?** No anticipa la dirección, ni en acciones ni en cripto. En SPY, QQQ y NVDA (300 sesiones de 2022–2024) añadir el footprint no mejoró de forma demostrable la predicción a 15 minutos ni a 1 hora, y operar con él acertó 50,3 % y perdió 3,7 pb al día con costes. Con Bitcoin y Ether pasó lo mismo. En los dos mercados mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota.
 
@@ -49,7 +49,7 @@ Vela cerrada a las 14:45 de Lima del 28-12, precio US$ 678.03. Datos completos c
 
 Vela cerrada a las 14:45 de Lima del 28-12, precio US$ 141.24. Datos completos con 16 minutos de retraso; el lado es estimado.
 
-- En la vela mandaron los vendedores: delta -204 mil de 3.4 M (-6 %), y aun así el precio subió.
+- En la vela mandaron los vendedores: delta -202 mil de 3.4 M (-6 %), y aun así el precio subió.
 - El precio con más volumen fue US$ 141.18.
 - En todo lo que veo, el precio con más volumen es US$ 139.83 y el 70 % del volumen está entre US$ 139.20 y US$ 140.90.
 
