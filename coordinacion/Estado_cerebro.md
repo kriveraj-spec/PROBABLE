@@ -928,3 +928,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4, con frecuencia varias veces al día.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.016 %, 4 variante(s). La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R10.md`.
+
+### LAB-WF1: Si lo que pasa el primer filtro del experimentador con seis años de pasado sigue ganando el año siguiente, repetido cada año de 2000 a 2024
+
+Usa proceso completo de elección de ideas de fechas y momentos, repetido cada año con el pasado, 1994-2024, con frecuencia mensual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_WF1.md`.
