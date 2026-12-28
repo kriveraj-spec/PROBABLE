@@ -57,17 +57,23 @@ def leer(crudo: bytes) -> pd.DataFrame:
     return d.loc[~d.index.duplicated(), ["abre", "alto"]].sort_index()
 
 
-def bajar(anio: int, carpeta: Path) -> pd.DataFrame:
-    """Un zip por año, como lo ofrece la página: se abre la página, se envía su formulario y se espera entre años."""
-    ruta = carpeta / f"usdjpy_{anio}.zip"
+def formulario(url: str) -> dict[str, str]:
+    """Los campos del formulario de descarga de una página de HistData."""
+    with urllib.request.urlopen(url, timeout=60) as f:
+        pagina = f.read().decode("utf-8", "replace")
+    campos = {k: m[1] for k in ("tk", "date", "datemonth", "platform", "timeframe", "fxpair")
+              if (m := re.search(rf'<input[^>]*name="{k}"[^>]*value="([^"]*)"', pagina))}
+    if len(campos) < 6:
+        raise ValueError(f"{url} no trae el formulario esperado")
+    return campos
+
+
+def bajar(anio: int, carpeta: Path, mes: int | None = None) -> pd.DataFrame:
+    """Un zip por año (o por mes, en el año en curso), como lo ofrece la página: se abre la página, se envía su formulario y se espera entre años."""
+    ruta = carpeta / (f"usdjpy_{anio}.zip" if mes is None else f"usdjpy_{anio}_{mes:02d}.zip")
     if not ruta.exists():
-        url = PAGINA.format(anio)
-        with urllib.request.urlopen(url, timeout=60) as f:
-            pagina = f.read().decode("utf-8", "replace")
-        campos = {k: m[1] for k in ("tk", "date", "datemonth", "platform", "timeframe", "fxpair")
-                  if (m := re.search(rf'<input[^>]*name="{k}"[^>]*value="([^"]*)"', pagina))}
-        if len(campos) < 6:
-            raise ValueError(f"la página de {anio} no trae el formulario esperado")
+        url = PAGINA.format(anio if mes is None else f"{anio}/{mes}")
+        campos = formulario(url)
         time.sleep(2)
         pedido = urllib.request.Request(BAJADA, urllib.parse.urlencode(campos).encode(), {"Referer": url})
         with urllib.request.urlopen(pedido, timeout=180) as f:
@@ -82,9 +88,9 @@ def habiles() -> pd.DatetimeIndex:
     return mcal.get_calendar("JPX").schedule(f"{TRAMOS[0][0]}", "2024-12-31").index
 
 
-def gotobi(h: pd.DatetimeIndex) -> pd.DatetimeIndex:
+def gotobi(h: pd.DatetimeIndex, fin: str = "2024-12-31") -> pd.DatetimeIndex:
     """Días que terminan en 5 o 0; si no es hábil, el hábil anterior. Un ajuste que cae antes del primer día se descarta."""
-    d = pd.date_range(h[0], "2024-12-31")
+    d = pd.date_range(h[0], fin)
     pos = h.searchsorted(d[d.day % 5 == 0], side="right") - 1
     return h[pos[pos >= 0]].unique()
 

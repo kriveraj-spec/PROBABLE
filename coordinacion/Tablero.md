@@ -15,7 +15,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué se probó:** de los 7 apuntes de la primera lectura, el único con regla completa y sin probar. Vender dólares a las 09:55 de Tokio los días 5, 10, 15… (Algovibes), y su idea hermana, comprarlos desde las 03:00 hasta las 09:55 (un artículo). Deciden 2004–2015.
 - **Resultado:** la del video **no pasa** (exceso −0,7 pb por operación). La hermana **pasa** (+4,3 pb con costos, 61 % de acierto, 731 operaciones) y [aguanta el ataque](../investigacion/LAB_R9b_resultados.md).
 - **Cuidado:** en 2023 y 2024 el exceso es casi cero, sin el mejor 5 % de operaciones queda en +0,6 pb y Alpaca no ofrece divisas. Sirve para vigilar, no para operar.
-- **Falta:** el sí de Rivera al PR y, después, seguirla mes a mes sin órdenes. Van 19 ideas de redes, 1 pasa.
+- **Seguimiento sin órdenes** (Rivera, 28-dic: «mete todo lo necesario»): desde enero de 2027 el investigador anota cada mes en `coordinacion/Gotobi.md` de la rama `investigador`. Se juzga una vez, a los 24 meses. Van 19 ideas de redes, 1 pasa.
 - No toca órdenes ni lo que corre en vivo.
 
 ## 27 de diciembre de 2026 · Claude · PROBABLE ya ve videos de YouTube: canales y claves probadas
