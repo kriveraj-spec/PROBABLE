@@ -2168,7 +2168,9 @@
         "variantes": 2,
         "potencia": 0.8,
         "nota": "H2, sin fin de mes, 1997–2015. No pasa: en 2016–24 p 0,18. H1 (todos los días) p 0,024 y 0,11; tampoco pasa.",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -2412,7 +2414,9 @@
         "variantes": 2,
         "potencia": 0.8,
         "nota": "H2, contra el mismo lado y plan un día cualquiera, 2022–2024, en R por operación. H1 (gana neto) p 0,116. No pasa: aprendió a comprar (99 %). La práctica repetía días dentro de una vida; corregido en LAB-GB1b. LAB-GB1b, sin días repetidos: en 40.000 vidas la forma elegida es no operar; la mejor que opera pierde 1,02 milésimas de R contra un día cualquiera (error 0,21). Sin examen.",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -2431,7 +2435,9 @@
         "variantes": 2,
         "potencia": 0.7,
         "nota": "H2, todo contra solo gráfico, 2005–2024, en volatilidades semanales. H1 (contra ese lado cualquier semana) p 0,469. No pasa: acierta 61,5 % pero ese lado acierta 58,0 % cualquier semana.",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -2450,7 +2456,9 @@
         "variantes": 2,
         "potencia": 0.7,
         "nota": "p ajustada por Holm (0,0396 sin ajustar). «Nuevo máximo» a seis meses en cuatro mercados, 1991–2024. «Noviembre» p 0,21. No pasa ninguno. Esperar un momento sale peor que comprar ya en los diez.",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -2469,7 +2477,9 @@
         "variantes": 1,
         "potencia": 0.7,
         "nota": "15 países, 1960–1990, 259 compras a seis meses; gana en 10 de 15, pero no se distingue del azar. En mundos sin ventaja la prueba aprobaba 7,5 % en vez de 5 %: era algo blanda y aun así no pasa.",
-        "umbral": 0.05
+        "umbral": 0.05,
+        "t": [],
+        "ncp": 0.0
       }
     }
   },
@@ -2543,6 +2553,16 @@
     "frecuencia": "varias veces al mes",
     "etiqueta": "",
     "documento": "investigacion/LAB_R9.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-MC1",
+    "descripcion": "Entre 4.000 cuentas con varias operaciones a la vez por mercado, las 40 elegidas cada 20 sesiones con lo pasado siguen ganando y superan a 1.000 monedas elegidas igual",
+    "familia": "selección de cuentas",
+    "informacion": "persistencia de 4.000 caminos intradía de hasta dos noches con varias operaciones simultáneas por mercado, elegidos cada 20 sesiones, frente a 1.000 monedas",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-MC1",
+    "documento": "investigacion/LAB_MC1.md",
     "fases": {}
   }
 ]

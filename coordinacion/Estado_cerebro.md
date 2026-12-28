@@ -866,3 +866,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa USD/JPY por minuto (HistData); Holm sobre 2, con frecuencia varias veces al mes.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R9.md`.
+
+### LAB-MC1: Entre 4.000 cuentas con varias operaciones a la vez por mercado, las 40 elegidas cada 20 sesiones con lo pasado siguen ganando y superan a 1.000 monedas elegidas igual
+
+Usa persistencia de 4.000 caminos intradía de hasta dos noches con varias operaciones simultáneas por mercado, elegidos cada 20 sesiones, frente a 1.000 monedas, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MC1.md`.
