@@ -1,0 +1,67 @@
+# Dibujante (LAB-DB1, pedido de Rivera, 28-dic-2026): cuatro veces por sesión dibuja cómo podrían seguir 79 gráficos,
+# lo anota antes de que pase, califica lo que ya venció y se corrige. Solo LEE precios: no manda órdenes, no toca la
+# cuenta paper ni `estado-paper`; todo queda en la rama `dibujante`, en % y sin precios.
+# Lo despierta cada corrida de «Cuenta paper» (cron-job.org) y, de respaldo, el reloj de GitHub; si no toca nada, termina.
+# Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Dibujante
+
+on:
+  workflow_run:
+    workflows: ["Cuenta paper"]
+    types: [requested]
+  schedule:
+    - cron: "50 14-21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dibujante
+  cancel-in-progress: false
+
+jobs:
+  dibujar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      PAUSA_ALPACA: "0.75"
+      RAMA: dibujante
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Lo que ya dibujó (rama dibujante, con historia)
+        run: |
+          E="$RUNNER_TEMP/dib"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && cd "$E" && git init -q -b "$RAMA" && git remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/salidas"
+          if [ -d "$E/salidas/dibujos" ]; then cp -r "$E/salidas/dibujos" "$GITHUB_WORKSPACE/salidas/"; fi
+      - name: Dibujar y calificar
+        run: uv run --locked --no-sync python -m herramientas.dibujar
+      - name: Publicar
+        run: |
+          E="$RUNNER_TEMP/dib"
+          [ -d salidas/dibujos ] || exit 0
+          mkdir -p "$E/salidas" "$E/coordinacion"
+          cp -r salidas/dibujos "$E/salidas/"
+          cp coordinacion/Dibujos.md "$E/coordinacion/" 2>/dev/null || true
+          cd "$E" && git add -A
+          if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
+          # Cada tanda es un commit: su hora prueba que el dibujo se anotó antes del resultado.
+          git -c user.name=probable-dibujante -c user.email=probable-dibujante@users.noreply.github.com commit -q -m "Dibujos $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"

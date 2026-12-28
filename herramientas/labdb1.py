@@ -21,6 +21,8 @@ from probable import dibujante as db
 
 RESULTADOS = RAIZ / "investigacion" / "LAB_DB1_resultados.md"
 CALIBRACION = RAIZ / "calibraciones" / "dibujante.json"
+HISTORIA = RAIZ / "calibraciones" / "dibujante_historia.csv.gz"
+CUENTAS = ["SPY", "QQQ", "IWM", "DIA", "XLK", "SMH", "NVDA", "AAPL", "MSFT", "AMD", "TSLA", "GLD", "TLT", "FCX"]  # las que simulan operaciones (LAB-MC1)
 ELIGE, CORTE = "2020-01-01", "2022-01-01"
 SEMILLA = 81228
 MARGEN = 0.002  # con precios inventados al azar ya salen mejoras de hasta 0,1 %: menos de 0,2 % no cuenta
@@ -182,6 +184,19 @@ def guardar(rs: dict[str, dict], prf: np.ndarray) -> None:
     CALIBRACION.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
+def exportar(rs: dict[str, dict]) -> None:
+    """Lo que el aprendiz habría dicho en 2022–2024 con solo lo anterior a cada sesión, para probar cuentas simuladas.
+    Sin precios: probabilidad de terminar arriba, movimiento esperado y movimiento normal, en %."""
+    partes = []
+    for p, r in rs.items():
+        t, q, fin = r["v"]["t"], r["ps"]["aprende"], r["voc"][:, -1]
+        s = 100 * t.s.to_numpy(float)
+        partes.append(pd.DataFrame({"fecha": t.fecha.dt.date, "k": t.k, "activo": t.activo, "plazo": p, "sube": (q @ (fin > 0)).round(4),
+                                    "espera_pct": (s * (q @ fin)).round(4), "normal_pct": s.round(3), "dibujo": q.argmax(axis=1)}))
+    x = pd.concat(partes)
+    x[x.activo.isin(CUENTAS)].to_csv(HISTORIA, index=False, compression={"method": "gzip", "mtime": 0})
+
+
 def todo(paneles: list[ojos.Panel], vueltas: int = 6) -> tuple[dict, np.ndarray]:
     prf0, prf = ojos.perfil(paneles, "2019-12-31"), ojos.perfil(paneles, "2021-12-31")
     t0, t = db.tabla(paneles, prf0), db.tabla(paneles, prf)
@@ -200,6 +215,7 @@ def main(carpeta: Path) -> None:
     L = escribir(rs)
     RESULTADOS.write_text("\n".join(L) + "\n", encoding="utf-8")
     guardar(rs, prf)
+    exportar(rs)
     print("\n".join(L), flush=True)
 
 

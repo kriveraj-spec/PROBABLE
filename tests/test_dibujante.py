@@ -110,3 +110,7 @@ def test_prueba_entera_en_pequeno(monkeypatch, tmp_path):
     assert "| H4 |" in L and "Qué falló" in L
     labdb1.guardar(rs, prf)
     assert (tmp_path / "c.json").stat().st_size > 10_000
+    monkeypatch.setattr(labdb1, "HISTORIA", tmp_path / "h.csv.gz")
+    labdb1.exportar(rs)
+    h = pd.read_csv(tmp_path / "h.csv.gz")
+    assert set(h.activo) == {"SPY"} and h.fecha.min() >= labdb1.CORTE and h.sube.between(0, 1).all()

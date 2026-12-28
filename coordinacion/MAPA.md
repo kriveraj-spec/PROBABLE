@@ -172,6 +172,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.detectar_errores_velas` · CMD `uv run python -m herramientas.detectar_errores_velas` · Evalúa si la geometría de dos velas cerradas anticipa pérdidas antes de abrir.
 - MOD `herramientas.diagnosticar_huecos` · CMD `uv run python -m herramientas.diagnosticar_huecos` · Describe ausencias SIP de diseño. No imputa, atribuye causas ni cambia el dictamen A1.
 - MOD `herramientas.diagnostico_decisiones` · CMD `uv run python -m herramientas.diagnostico_decisiones` · Diagnóstico de las decisiones de LAB-11 (diseño, desde la caché) y LAB-12 (recalculado en memoria, sin cambios en el modelo).
+- MOD `herramientas.dibujar` · CMD `uv run python -m herramientas.dibujar` · Dibujante diario (LAB-DB1): cuatro veces por sesión dibuja cómo podrían seguir 79 gráficos, lo anota antes de que pase, y cuando se conoce el resultado mide el …
 - MOD `herramientas.dibujo_footprint` · Dibuja un footprint para leerlo a ojo: una columna por vela, una fila por precio y, en cada casilla, lo vendido con apuro a la izquierda y lo comprado con apuro…
 - MOD `herramientas.direccion_adaptativa` · CMD `uv run python -m herramientas.direccion_adaptativa` · Ensayo cronológico del filtro direccional, sin conexión al bróker.
 - MOD `herramientas.direccion_dos_horas` · CMD `uv run python -m herramientas.direccion_dos_horas` · Simula largo, corto o efectivo en las mismas ventanas de dos horas del PR 84.
