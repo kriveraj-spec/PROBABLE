@@ -177,7 +177,8 @@ def calificar(cal: dict, aprendices: dict[str, db.Aprendiz], paneles: list[ojos.
                               "dijo": db.nombre(top[j]), "salio": db.nombre(voc[y[j]]), "n_salio": int(y[j]), "p_salio": round(float(p[j, y[j]]), 4),
                               "sorpresa": round(float(db.perdida(p[[j]], y[[j]])[0]), 4),
                               "sorpresa_base": round(float(-np.log(max(x["expertos"]["frecuencia"][y[j]], 1e-9))), 4),
-                              "causa": None if bien else str(causa[j]), "real_pct": np.round(100 * np.expm1(real[j] * x["s"]), 3).tolist()})
+                              "causa": None if bien else str(causa[j]), "dijo_pct": np.round(100 * np.expm1(top[j] * x["s"]), 3).tolist(),
+                              "real_pct": np.round(100 * np.expm1(real[j] * x["s"]), 3).tolist()})
             aprendices[plazo].corregir({e: np.array([x["expertos"][e] for x in lote]) for e in EXPERTOS}, np.array([x["activo"] for x in lote]), y)
         hasta = dias_[v]
     return notas, hasta

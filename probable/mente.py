@@ -95,6 +95,7 @@ class Saber:
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
     curiosidad: dict = field(default_factory=dict)  # sus preguntas y su cuaderno (rama novedades, probable/curiosidad.py)
     mundo: dict = field(default_factory=dict)  # lo que leyó de internet y lo que espera (rama novedades, probable/mundo.py)
+    dibujos: dict = field(default_factory=dict)  # cómo cree que seguirá cada gráfico y cómo le fue (rama dibujante, LAB-DB1)
     trader: list[dict] = field(default_factory=list)  # sus inclinaciones anotadas antes de cada sesión (probable/trader.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
@@ -174,6 +175,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
+    s.dibujos = _leer_json(estado / "salidas" / "dibujos" / "ultimo.json", {})
     s.footprint = _leer_json(estado / "salidas" / "footprint_resumen.json", {})
     s.movimientos = _leer_json(estado / "salidas" / "movimientos_resumen.json", {})
     s.cuentas = _leer_json(estado / "salidas" / "cuentas" / "resumen.json", {})
@@ -953,6 +955,8 @@ INTENCIONES = (
                  r"break ?-?even|punto de quiebre|(que|cual|cuales) (razon|razones)\b|razon(es)? .*(funcion|gana|sirv)")),
     ("footprint", (r"foot ?print|quien (empuja|manda|domina|compra|vende)|compradores|vendedores|\bdelta\b|"
                    r"presion (de )?(compra|venta)|order ?flow|flujo de ordenes")),
+    ("dibujos", (r"como (seguir|ira|irá|sera|va a (seguir|ir|moverse)|se (va a )?mover)\w* .*(grafic|precio)|dibuj|(predi|preve|pronostic)\w* .*grafic|"
+                 r"grafico futuro|futuro del grafico|recorrido")),
     ("ojos", (r"que ves en|que ves ahora|los graficos|el grafico|que llama la atencion|tus ojos|que miras|"
               r"como se ve el mercado|que esta pasando en el mercado")),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
@@ -1187,6 +1191,25 @@ def contar_ojos(s: Saber, pregunta: str = "") -> list[str]:
     return out
 
 
+def contar_dibujos(s: Saber, pregunta: str) -> list[str]:
+    """Cómo cree que seguirá el gráfico, por qué, y cuánto se parecieron sus dibujos anteriores."""
+    from probable import conversacion, dibujante
+    d = s.dibujos
+    if not d:
+        return ["Todavía no empecé a dibujar cómo seguirán los gráficos: esa rutina corre cuando Rivera apruebe el cambio."]
+    out = []
+    for a in (conversacion.activos_en(pregunta) or ["SPY"])[:2]:
+        for x in (x for x in d.get("previsiones", []) if x["activo"] == a):
+            ds = ", ".join(f"{q['nombre']} {100 * q['p']:.0f} %" for q in x["dibujos"][:3])
+            out.append(f"{a}, {'la próxima sesión' if x['plazo'] == 'dia' else 'la próxima semana'} (dibujado el {x['sesion']}): {ds}. Termina arriba con {100 * x['sube']:.0f} %. "
+                       f"Por qué: {'; '.join(x['porque'])}.")
+    for p, m in (d.get("marcador") or {}).items():
+        peor = max(m["causas"], key=m["causas"].get) if m["causas"] else None
+        out.append(f"A {'una sesión' if p == 'dia' else 'una semana'} llevo {m['dibujos']} dibujos calificados: el gráfico se pareció en {100 * m['parecido']:.0f} % de las velas "
+                   f"(una línea quieta, {100 * m['quieto']:.0f} %)." + (f" Cuando fallo, casi siempre es porque: {dibujante.CAUSAS[peor]}." if peor else ""))
+    return [*out, "Son probabilidades en simulación, no una señal."]
+
+
 def contar_footprint(s: Saber, pregunta: str, ahora: datetime) -> list[str]:
     """Quién empujó en la última vela de cada activo. Siempre con su veredicto: describe, no anticipa."""
     f = s.footprint
@@ -1299,6 +1322,10 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
             lineas.append(f"¿Conviene copiarlos? {prueba['evidencia']['nota']}.")
         evidencia += ["salidas/movimientos_resumen.json (rama movimientos)", "LAB-T4", "LAB-81"]
         confianza = "alta en qué declararon; que copiarlos dé ventaja no está demostrado"
+    elif tipo == "dibujos":
+        lineas += contar_dibujos(s, pregunta)
+        evidencia += ["salidas/dibujos/ultimo.json (rama dibujante)", "LAB-DB1"]
+        confianza = "baja en la dirección; las probabilidades se califican solas cada día"
     elif tipo == "ojos":
         lineas += contar_ojos(s, pregunta)
         evidencia.append("salidas/ojos_resumen.json (rama observador)")
