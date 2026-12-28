@@ -7,9 +7,10 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», con «el posible grafico, porcentaje de crediilidad» y «bajos mas bajos y altos mas altos».
 - **Hecho:** tras cada cierre lee 79 gráficos en su orden (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y pone nota a cada paso 10 sesiones después. Sale en `salidas/dibujos/analisis.json` (rama `dibujante`); la pantalla es el PR 303.
 - **Resultado:** ningún paso sirve para adivinar el rumbo ([resultados](../investigacion/LAB_AN1_resultados.md)). El peor es la tendencia en días: −1,0 puntos frente al azar. La conclusión acierta 51,0 % y el azar 51,2 %.
+- **Segunda prueba (LAB-AN2):** «altos más altos y bajos más bajos» parecía avisar de caídas en 2022–2024. En 49 industrias de 1926 a 2015 no avisa nada: 56,6 % terminó arriba, y cualquier día 56,1 % ([resultados](../investigacion/LAB_AN2_resultados.md)).
 - **Arreglo:** los dibujos del cierre se perdían, porque después de las 15:35 nada despierta al dibujante hasta las 18:15. Ahora valen hasta que abra la sesión siguiente.
 - **Queda:** no vota en el consejo ni toca órdenes. Falta el sí de Rivera para fusionar (PR 306).
-- **Lección:** L-AN1.
+- **Lecciones:** L-AN1 y L-AN2.
 
 ## 28 de diciembre de 2026 · Claude · Por qué ninguna de sus ideas pasaba, y cómo pregunta ahora (LAB-PO1)
 

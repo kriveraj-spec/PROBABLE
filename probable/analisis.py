@@ -221,6 +221,8 @@ def _grande(lado: int, tramo: int, edad: int, mov: float, como_va: str, barrida:
     if barrida:
         cuando = "En la última sesión" if barrida[1] == 0 else f"Hace {barrida[1]} {'sesión' if barrida[1] == 1 else 'sesiones'}"
         ahora += f". {cuando} rompió apenas su último {'alto' if barrida[0] < 0 else 'bajo'} y se devolvió"
+    if como_va == FORMAS[1, -1]:
+        ahora += ". Ensancharse así no avisó de caídas en 1926–2015"  # LAB-AN2
     return f"{como}. {ahora}."
 
 
