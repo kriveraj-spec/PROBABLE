@@ -40,10 +40,22 @@ def _caminos(nombres, **k) -> mi.Caminos:
 
 def test_los_caminos_no_se_repiten_ni_cambian(mundo):
     q = mi.caminos(tuple(mi.senales(mundo[2])))
-    assert len(q) == 5000 and q.moneda.sum() == 1000
+    assert len(q) == 6500 and q.moneda.sum() == 1500 and q.libre.sum() == 1500
     f = np.stack([q.senal, q.sentido, q.horario, q.filtro, q.ambito, q.salida, q.tope], axis=1)[:4000]
     assert len(np.unique(f, axis=0)) == 4000
     assert np.array_equal(q.salida, mi.caminos(q.nombres).salida)
+
+
+def test_las_libres_son_gemelas_sin_tope(mundo):
+    _, _, m, filas = mundo
+    sen = mi.senales(m)
+    q = mi.caminos(tuple(sen))
+    i, j = np.r_[:1000, 4000:4500], np.arange(5000, 6500)
+    assert all(np.array_equal(getattr(q, k)[i], getattr(q, k)[j]) for k in ("senal", "sentido", "horario", "filtro", "ambito", "salida"))
+    r = mi.sesion(m, 12, filas, np.stack(list(sen.values())), q)
+    assert (r["ops"][j] >= r["ops"][i]).all() and r["ops"][j].sum() > 2 * r["ops"][i].sum()
+    assert (r["usado"][:5000] <= cu.CAPITAL + 1e-6).all() and r["usado"][5000:].max() > cu.CAPITAL
+    assert r["junto"][:5000].max() == 10 < r["junto"][5000:].max()
 
 
 def _a_mano(m, filas, d, S, q) -> tuple[np.ndarray, int, int]:
@@ -158,7 +170,7 @@ def test_dibujo_solo_si_ya_estaba_escrito():
 def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     s, v, m, filas = mundo
     nombres = tuple(mi.senales(m))
-    np.savez(tmp_path / "h.npz", sumas=np.zeros((7, 5000)), nombres=np.array(nombres), espera=np.zeros((len(nombres), 2, 3)), cumple=np.zeros((len(nombres), 2, 3)))
+    np.savez(tmp_path / "h.npz", sumas=np.zeros((7, 6500)), nombres=np.array(nombres), espera=np.zeros((len(nombres), 2, 3)), cumple=np.zeros((len(nombres), 2, 3)))
     monkeypatch.setattr(hm, "HISTORIA", tmp_path / "h.npz")
     monkeypatch.setattr(hm, "INFORME", tmp_path / "Miles.md")
     monkeypatch.setattr(hc, "SALIDA", tmp_path / "s")
@@ -180,5 +192,5 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     assert ruta.read_text(encoding="utf-8").startswith(antes)  # lo anotado no se reescribe
     assert (tmp_path / "s" / f"miles_{hoy}.npz").exists()
     r = json.loads((tmp_path / "s" / "miles.json").read_text(encoding="utf-8"))
-    assert r["sesiones"] == 2 and r["junto_max"] == 10 and len(r["elegidas"]) == 40
+    assert r["sesiones"] == 2 and r["junto_max"] > 10 and len(r["elegidas"]) == 50
     assert "Suerte o acierto" in (tmp_path / "Miles.md").read_text(encoding="utf-8")

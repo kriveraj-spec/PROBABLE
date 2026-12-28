@@ -3,7 +3,8 @@ investigacion/LAB_MC1.md; pedido de Rivera del 28-dic-2026). Funciones puras: no
 
 Cada cuenta es un camino fijo: qué mira, si lo sigue o va en contra, a qué hora, con qué filtro, en qué mercados, cómo sale
 y cuántas operaciones acumula por mercado. Los caminos salen de un sorteo con semilla y no cambian. Mil cuentas más tiran
-una moneda con las mismas salidas y topes: son la vara de la suerte.
+una moneda con las mismas salidas y topes: son la vara de la suerte. Al final van las cuentas libres: gemelas de las primeras,
+sin tope de operaciones ni de dinero, que entran todas las veces que su lectura lo diga.
 
 Entre miles, muchas ganan sin saber nada. Por eso no se mira a la mejor de hoy: cada 20 sesiones se eligen las mejores con
 lo ya ocurrido y se las juzga solo en las sesiones siguientes (`elegir`, `caminata`)."""
@@ -21,10 +22,13 @@ from probable.intradia import costo_ida_vuelta
 
 SEMILLA = 281226
 N_CAMINOS, N_MONEDAS = 4000, 1000
+N_LIBRES, N_MONEDAS_LIBRES = 1000, 500  # gemelas sin tope de los primeros caminos y de las primeras monedas
+BASE = N_CAMINOS + N_MONEDAS
+POR_OPERACION = 100.0  # las libres ponen siempre lo mismo en cada operación; se anota cuánto dinero llegaron a usar
 MERCADOS = 4  # el capital alcanza para el tope de operaciones en 4 mercados a la vez; nunca hay préstamo
 CADA = 3  # velas entre dos entradas de la misma cuenta en el mismo mercado: 15 minutos
 DESDE, SIN_ENTRAR = 2, 6  # primera vela con entradas; velas antes del cierre en que ya no se entra
-TOPES = (1, 3, 6, 10)  # operaciones abiertas a la vez en un mismo mercado
+TOPES = (1, 3, 6, 10, None)  # operaciones abiertas a la vez en un mismo mercado; None: sin tope (solo las libres)
 HORARIOS = {"todo el día": (0, 78), "mañana": (0, 24), "mediodía": (24, 54), "tarde": (54, 78)}
 FILTROS = ("ninguno", "4 de 7 temporalidades a favor", "SPY va para ese lado")
 AMBITOS = {"todos": ACTIVOS, "índices": ("SPY", "QQQ", "IWM", "DIA"), "tecnología": ("XLK", "SMH", "NVDA", "AAPL", "MSFT", "AMD", "TSLA"),
@@ -121,7 +125,7 @@ def _temporalidades(m: Mercado) -> tuple[np.ndarray, np.ndarray]:
 # ---------------------------------------------------------------- los caminos
 @dataclass(frozen=True)
 class Caminos:
-    """Una fila por cuenta. Las `monedas` van al final y su señal es −1."""
+    """Una fila por cuenta: caminos, monedas (señal −1), caminos libres y monedas libres."""
 
     senal: np.ndarray
     sentido: np.ndarray
@@ -139,14 +143,21 @@ class Caminos:
     def moneda(self) -> np.ndarray:
         return self.senal < 0
 
+    @property
+    def libre(self) -> np.ndarray:
+        return self.tope == len(TOPES) - 1
+
     def describir(self, i: int) -> str:
         que = "moneda al aire" if self.senal[i] < 0 else f"{'sigue' if self.sentido[i] > 0 else 'va en contra de'} «{self.nombres[self.senal[i]]}»"
         filtro = "" if self.filtro[i] == 0 else f"; solo si {FILTROS[self.filtro[i]]}"
         return (f"{que}; {list(HORARIOS)[self.horario[i]]}; {list(AMBITOS)[self.ambito[i]]}{filtro}; sale {SALIDAS[self.salida[i]].nombre}; "
-                f"hasta {TOPES[self.tope[i]]} a la vez por mercado")
+                + ("entra todas las veces que quiera" if self.libre[i] else f"hasta {TOPES[self.tope[i]]} a la vez por mercado"))
 
 
 def nombre(i: int) -> str:
+    if i >= BASE:
+        i -= BASE
+        return f"camino-{i + 1:04d}-libre" if i < N_LIBRES else f"moneda-{i - N_LIBRES + 1:04d}-libre"
     return f"camino-{i + 1:04d}" if i < N_CAMINOS else f"moneda-{i - N_CAMINOS + 1:04d}"
 
 
@@ -165,12 +176,13 @@ def caminos(nombres: tuple[str, ...]) -> Caminos:
     for i in itertools.count():
         if len(filas) == N_CAMINOS:
             break
-        f = (i % len(nombres), int(rng.choice((1, -1))), *(int(rng.integers(len(q))) for q in (HORARIOS, FILTROS, AMBITOS, SALIDAS, TOPES)))
+        f = (i % len(nombres), int(rng.choice((1, -1))), *(int(rng.integers(len(q))) for q in (HORARIOS, FILTROS, AMBITOS, SALIDAS, TOPES[:-1])))
         if f not in vistos and _posible(nombres[f[0]], *f[1:4]):
             vistos.add(f)
             filas.append(f)
     for _ in range(N_MONEDAS):
-        filas.append((-1, 1, *(int(rng.integers(len(q))) for q in (HORARIOS,)), 0, *(int(rng.integers(len(q))) for q in (AMBITOS, SALIDAS, TOPES))))
+        filas.append((-1, 1, *(int(rng.integers(len(q))) for q in (HORARIOS,)), 0, *(int(rng.integers(len(q))) for q in (AMBITOS, SALIDAS, TOPES[:-1]))))
+    filas += [(*f[:-1], len(TOPES) - 1) for f in (*filas[:N_LIBRES], *filas[N_CAMINOS : N_CAMINOS + N_MONEDAS_LIBRES])]
     q = np.array(filas).T
     return Caminos(*q, nombres)
 
@@ -240,9 +252,10 @@ def resultados(m: Mercado, d: int, filas: list[np.ndarray]) -> Resultados:
 
 # ---------------------------------------------------------------- las cuentas en una sesión
 def lotes(q: Caminos) -> np.ndarray:
-    """Dólares por operación: con todos los cupos llenos se usa el capital entero y nada más."""
+    """Dólares por operación. Con tope: todos los cupos llenos usan el capital entero y nada más. Las libres, una suma fija."""
     noches = np.array([y.noches for y in SALIDAS])[q.salida]
-    return CAPITAL / (np.array(TOPES)[q.tope] * MERCADOS * (noches + 1))
+    tope = np.array([t or 0 for t in TOPES])[q.tope]
+    return np.where(tope > 0, CAPITAL / (np.maximum(tope, 1) * MERCADOS * (noches + 1)), POR_OPERACION)
 
 
 def _monedas(fecha: str, n: int, cuantas: int) -> np.ndarray:
@@ -256,30 +269,32 @@ def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Camino
     """Todas las cuentas en la sesión d. S: señal × tiempo × activo. `hasta`: última vela ya cerrada (en vivo).
 
     Cada sesión empieza con todos los cupos libres. Una salida que duerme N noches reparte su capital entre N+1 sesiones,
-    así que lo abierto nunca pasa del capital. Devuelve, por cuenta, dólares por sesión (0, +1, +2), operaciones y máximo de
-    operaciones abiertas a la vez en un mismo mercado."""
+    así que lo abierto nunca pasa del capital; las libres no tienen ese límite y pueden entrar en cada vela. Devuelve, por cuenta, dólares por sesión (0, +1, +2), operaciones, máximo de
+    operaciones abiertas a la vez en un mismo mercado y máximo de dinero en uso ese día."""
     f = filas[d]
     n, N, A = len(f), len(q), len(ACTIVOS)
     R = resultados(m, d, filas)
     ventana = np.array(list(HORARIOS.values()))[q.horario]
     mio = np.array([[a in v for a in ACTIVOS] for v in AMBITOS.values()])[q.ambito]
-    tope = np.array(TOPES)[q.tope].astype(np.int16)
+    tope = np.array([t or 10**6 for t in TOPES])[q.tope]
+    cada = np.where(q.libre, 1, CADA)
     lote = lotes(q)
     alza, baja = _temporalidades(m)
     spy = np.sign(np.nan_to_num(m.x["zdia"][f, 0]))
     ok = np.isfinite(m.x["crudo"][f]) & np.isfinite(m.x["sigma"][f]) & (m.x["sigma"][f] > 0)
-    moneda = _monedas(m.fecha(f[0]), n, int(q.moneda.sum()))
     es = q.moneda
+    moneda = _monedas(m.fecha(f[0]), n, N_MONEDAS)
+    cual = np.arange(int(es.sum())) % N_MONEDAS  # las monedas libres tiran la misma moneda que su gemela
     abiertas, espera = np.zeros((N, A), np.int16), np.zeros((N, A), np.int16)
     libera = np.zeros((n + 1, N, A), np.int16)
-    usd, ops, bruto, junto = np.zeros((N, 3)), np.zeros(N, int), np.zeros(N), np.zeros(N, int)
+    usd, ops, bruto, junto, usado = np.zeros((N, 3)), np.zeros(N, int), np.zeros(N), np.zeros(N, int), np.zeros(N)
     ganadas, siguen = np.zeros(N, int), np.zeros(N, int)
     ultimo = n - 1 if hasta is None else hasta - f[0]
     for i in range(DESDE, min(n - SIN_ENTRAR, ultimo)):
         abiertas -= libera[i]
         v = np.empty((N, A), np.int8)
         v[~es] = S[q.senal[~es], f[i]] * q.sentido[~es, None]
-        v[es] = moneda[i]
+        v[es] = moneda[i][cual]
         quiere = (v != 0) & mio & ok[i] & (abiertas < tope[:, None]) & (espera <= i) & ((ventana[:, 0] <= i) & (i < ventana[:, 1]))[:, None]
         quiere &= (q.filtro != 1)[:, None] | (np.where(v > 0, alza[f[i]], baja[f[i]]) >= temporalidades.A_FAVOR)
         quiere &= (q.filtro != 2)[:, None] | (v == spy[i])
@@ -304,9 +319,10 @@ def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Camino
         libera[x[dentro], j[dentro], a[dentro]] += 1
         np.add.at(siguen, j, x > ultimo)
         abiertas[j, a] += 1
-        espera[j, a] = i + CADA
+        espera[j, a] = i + cada[j]
         junto = np.maximum(junto, abiertas.max(axis=1))
-    return {"usd": usd, "ops": ops, "bruto": bruto, "junto": junto, "ganadas": ganadas, "siguen": siguen}
+        usado = np.maximum(usado, abiertas.sum(axis=1) * lote)
+    return {"usd": usd, "ops": ops, "bruto": bruto, "junto": junto, "ganadas": ganadas, "siguen": siguen, "usado": usado}
 
 
 def correr(m: Mercado, dias: list[int], hasta: int | None = None) -> dict[str, np.ndarray]:
@@ -317,19 +333,19 @@ def correr(m: Mercado, dias: list[int], hasta: int | None = None) -> dict[str, n
     q = caminos(tuple(sen))
     S = np.stack(list(sen.values()))
     pos = {d: i for i, d in enumerate(dias)}
-    out = {k: np.zeros((len(dias), len(q))) for k in ("usd", "ops", "bruto", "junto", "ganadas", "siguen")}
+    out = {k: np.zeros((len(dias), len(q))) for k in ("usd", "ops", "bruto", "junto", "ganadas", "siguen", "usado")}
     for d in dias:
         r = sesion(m, d, filas, S, q, hasta if d == m.dia[-1] else None)
         for j in range(3):
             if d + j in pos:
                 out["usd"][pos[d + j]] += r["usd"][:, j]
-        for k in ("ops", "bruto", "junto", "ganadas", "siguen"):
+        for k in ("ops", "bruto", "junto", "ganadas", "siguen", "usado"):
             out[k][pos[d]] = r[k]
     return out
 
 
 # ---------------------------------------------------------------- suerte o acierto
-RONDA, ELEGIDAS, ELEGIDAS_MONEDA = 20, 40, 10  # el 1 % mejor de cada grupo
+RONDA, MEJORES = 20, 0.01  # cada 20 sesiones, el 1 % mejor de cada grupo
 MIN_OPS = 100
 
 
@@ -355,8 +371,8 @@ def propio(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 def elegir(x: np.ndarray, moneda: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Las mejores hasta hoy entre los caminos y entre las monedas, y la beta de todas."""
     t, beta = propio(x)
-    a = np.argsort(-np.where(moneda, -np.inf, t), kind="stable")[:ELEGIDAS]
-    b = np.argsort(-np.where(moneda, t, -np.inf), kind="stable")[:ELEGIDAS_MONEDA]
+    a = np.argsort(-np.where(moneda, -np.inf, t), kind="stable")[: max(1, round(MEJORES * (~moneda).sum()))]
+    b = np.argsort(-np.where(moneda, t, -np.inf), kind="stable")[: max(1, round(MEJORES * moneda.sum()))]
     return a, b, beta
 
 

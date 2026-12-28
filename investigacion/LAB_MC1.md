@@ -36,6 +36,15 @@ Bootstrap por bloques de 5 sesiones, unilateral, semilla 281226:
 
 Cada lectura es un porqué con dirección. La primera vez del día que habla de un activo se anota un caso, antes de saber qué pasa: porqué, hacia dónde, cuánto espera (lo que se movió en promedio en 2016–2024 a los 30 minutos, 2 horas y cierre) y qué dice el dibujo vigente del gráfico (`probable/dibujante.py`, LAB-DB1) si ya existe. Se cumple si a las 2 horas el precio fue hacia ahí, aparte de la bolsa. Mil cuentas en la misma vela cuentan como un caso.
 
+## Añadido el 28-dic antes de ver ningún resultado: cuentas libres
+
+Rivera: «no le des límite de dinero… no tanto de que no lo cuide, sino que si quiere entrar, que entre». La primera corrida se canceló sin mirarla y se repite con este grupo. Las 5.000 cuentas y H1 a H3 no cambian.
+
+- **1.000 caminos libres**, gemelos de los primeros 1.000, y **500 monedas libres**, gemelas de las primeras 500. Sin tope de operaciones ni de dinero: pueden entrar en cada vela de 5 minutos mientras su lectura lo diga, US$ 100 por entrada.
+- **Cuidar el dinero:** cada entrada paga su costo y se informa cuánto dinero llegaron a tener en uso, la peor caída y lo que rinde cada dólar operado.
+- **H4, aparte:** en 2022–2024, los caminos libres dejan más por dólar operado que sus gemelos con tope. Unilateral al 5 %. No cambia el veredicto de las otras tres.
+- También se eligen 10 libres cada 20 sesiones (descriptivo).
+
 ## En vivo
 
 Corre con las cuentas, en su rama, desde la primera sesión después de fusionarse. Las elegidas de la primera ronda salen de 2016–2024. Hacen falta al menos 60 sesiones para concluir algo, con las mismas tres pruebas. Nada de esto manda órdenes ni autoriza dinero.

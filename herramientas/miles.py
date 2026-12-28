@@ -33,6 +33,7 @@ RESULTADOS = hc.RAIZ / "investigacion" / "LAB_MC1_resultados.md"
 VIVO_DESDE = date(2026, 12, 29)  # la primera sesión posterior a fijar los caminos
 CORTE = "2022-01-01"
 LADOS = ("al alza", "a la baja")
+CON_TOPE, LIBRES = slice(0, mi.BASE), slice(mi.BASE, None)
 
 
 def spy_diario(m: cu.Mercado, filas: list[np.ndarray], dias: list[int]) -> np.ndarray:
@@ -140,10 +141,10 @@ def vivo(ahora: datetime | None = None) -> bool:
 def resumen(dias: dict[str, dict], H: dict, q: mi.Caminos, hoy: dict) -> dict:
     xs = [dias[k] for k in sorted(dias)]
     usd, ops, spy = np.stack([x["usd"] for x in xs]).astype(float), np.stack([x["ops"] for x in xs]).astype(float), np.array([float(x["spy"]) for x in xs])
-    w = mi.caminata(usd, spy, ops, q.moneda, H["sumas"])
+    w, wl = (mi.caminata(usd[:, g], spy, ops[:, g], q.moneda[g], H["sumas"][:, g]) for g in (CON_TOPE, LIBRES))
     total, n = usd.sum(0), ops.sum(0)
-    con, mon = ~q.moneda & (n > 0), q.moneda & (n > 0)
-    g = w["grupos"][-1]
+    con, mon = ~q.moneda & ~q.libre & (n > 0), q.moneda & ~q.libre & (n > 0)
+    g = [*w["grupos"][-1], *(mi.BASE + wl["grupos"][-1])]
     mejor = int(np.argmax(np.where(con, total, -np.inf)))
     por = np.sum([x["porques"] for x in xs], axis=0)
     filas = []
@@ -156,25 +157,36 @@ def resumen(dias: dict[str, dict], H: dict, q: mi.Caminos, hoy: dict) -> dict:
 
     def v(k: np.ndarray) -> float:
         return 100 * (total[k] > 0).mean() if k.any() else 0.0
+    lote = mi.lotes(q)
+
+    def rinde(k: np.ndarray) -> float:
+        return 1e4 * total[k].sum() / max((n[k] * lote[k]).sum(), 1.0)
+    gemelas = np.arange(len(q)) < mi.N_LIBRES
+    libres = q.libre & ~q.moneda
     frase = (f"{int((n > 0).sum()):,} cuentas operaron en {len(xs)} sesion{'es' if len(xs) > 1 else ''}. Va ganando el {v(con):.0f} % de los caminos con razones y el {v(mon):.0f} % de las que tiran "
              f"una moneda. Las 40 elegidas van US$ {w['elegidas'].sum():+.2f} por cada 1.000; las monedas elegidas igual, US$ {w['monedas'].sum():+.2f}; SPY, US$ {1000 * spy.sum():+.2f}.").replace(",", ".", 1)
     return {"cuando": datetime.now(UTC).isoformat(timespec="seconds"), "frase": frase, "sesiones": len(xs), "ronda": len(w["grupos"]),
             "elegidas_usd": w["elegidas"].sum(), "elegidas_propio_usd": w["propio"].sum(), "monedas_usd": w["monedas"].sum(), "spy_usd": 1000 * spy.sum(),
-            "ganan_pct": v(con), "ganan_monedas_pct": v(mon), "operaciones_hoy": int(hoy["ops"].sum()), "abiertas_ahora": int(hoy["siguen"].sum()), "junto_max": int(hoy["junto"].max()),
+            "ganan_pct": v(con), "ganan_monedas_pct": v(mon), "libres": {"operaciones": int(n[libres].sum()), "rinde_pb": rinde(libres), "rinde_gemelas_pb": rinde(gemelas), "elegidas_usd": wl["elegidas"].sum(), "monedas_usd": wl["monedas"].sum(),
+                       "usado_medio": hoy["usado"][libres].mean(), "usado_max": hoy["usado"][libres].max()},
+            "operaciones_hoy": int(hoy["ops"].sum()), "abiertas_ahora": int(hoy["siguen"].sum()), "junto_max": int(hoy["junto"].max()),
             "mejor": {"cuenta": mi.nombre(mejor), "que": q.describir(mejor), "usd": total[mejor], "mejor_moneda_usd": total[mon].max() if mon.any() else 0.0},
             "elegidas": [{"cuenta": mi.nombre(i), "que": q.describir(i), "usd": total[i], "hoy": usd[-1, i], "operaciones": int(n[i]), "junto": int(hoy["junto"][i])} for i in g],
             "cumple_pct": 100 * ok / c if c else None, "casos": int(c), "porques": sorted(filas, key=lambda x: (-x["casos"] * (x["cumplio"] - 0.5) / max(x["casos"], 1) ** 0.5))}
 
 
 def informe(r: dict) -> str:
-    b = r["mejor"]
-    L = [f"# Miles de cuentas · {r['hora_lima']} de Lima (simulación)", "", ("Generado por `herramientas/miles.py`. 4.000 caminos distintos y 1.000 cuentas que tiran una moneda, US$ 1.000 simulados cada una, "
+    b, b2 = r["mejor"], r["libres"]
+    L = [f"# Miles de cuentas · {r['hora_lima']} de Lima (simulación)", "", ("Generado por `herramientas/miles.py`. 4.000 caminos distintos y 1.000 cuentas que tiran una moneda, US$ 1.000 simulados cada una, y otras 1.500 sin límite de dinero ni de operaciones, "
          "costos incluidos. Ninguna manda órdenes. Los caminos se fijaron antes y no cambian ([protocolo](../investigacion/LAB_MC1.md))."), "", r["frase"], "",
          f"Hoy: {r['operaciones_hoy']:,} operaciones, {r['abiertas_ahora']:,} siguen abiertas, hasta {r['junto_max']} a la vez en un mismo mercado.".replace(",", ".", 2), "",
          "## ¿Suerte o acierto?", "", f"- La mejor de todas es {b['cuenta']}, US$ {b['usd']:+.2f}: {b['que']}. La mejor moneda, sin saber nada, va US$ {b['mejor_moneda_usd']:+.2f}.",
          "- Por eso no se sigue a la mejor de hoy. Cada 20 sesiones se eligen 40 con todo lo anterior y solo cuenta lo que hacen después.",
          f"- Ronda {r['ronda']}: las elegidas llevan US$ {r['elegidas_usd']:+.2f}; quitando lo que les dio la bolsa, US$ {r['elegidas_propio_usd']:+.2f}.", "",
-         "## Las 40 elegidas", "", "| cuenta | qué hace | US$ desde que empezó | hoy | operaciones | máximo a la vez en un mercado hoy |", "|---|---|---:|---:|---:|---:|"]
+         "## ¿Conviene entrar todas las veces que quiera?", "",
+         (f"Las 1.000 cuentas libres ponen US$ 100 en cada entrada, sin tope. Llevan {b2['operaciones']:,} operaciones y dejan {b2['rinde_pb']:+.2f} pb por dólar operado, costos incluidos. Las mismas cuentas "
+          f"con tope dejan {b2['rinde_gemelas_pb']:+.2f}. Hoy cada libre llegó a tener abiertos US$ {b2['usado_medio']:,.0f} en promedio y la que más, US$ {b2['usado_max']:,.0f}.").replace(",", "."),
+         f"Las 10 libres elegidas llevan US$ {b2['elegidas_usd']:+.2f} cada una; las monedas libres elegidas igual, US$ {b2['monedas_usd']:+.2f}.", "", "## Las 40 elegidas y las 10 libres elegidas", "", "| cuenta | qué hace | US$ desde que empezó | hoy | operaciones | máximo a la vez en un mercado hoy |", "|---|---|---:|---:|---:|---:|"]
     L += [f"| {x['cuenta']} | {x['que']} | {x['usd']:+.2f} | {x['hoy']:+.2f} | {x['operaciones']} | {x['junto']} |" for x in r["elegidas"]]
     L += ["", "## ¿Se cumplió el porqué?", "", ("Cada caso es la primera vez del día que una lectura habla de un activo. Se cumple si a las 2 horas el precio fue hacia donde decía, aparte de lo que se movió "
           "la bolsa y sin contar costos. Adivinar da cerca de 50 %."), ""]
@@ -214,16 +226,15 @@ def estudiar(m: cu.Mercado, fechas: list[str], procesos: int = 4) -> tuple[str, 
     q, spy = mi.caminos(sen), spy_diario(m, filas, dias)
     f = np.array(fechas)[dias]
     i = int((f < CORTE).sum())
-    antes = mi.sumas(r["usd"][:i], spy[:i], r["ops"][:i])
-    w = mi.caminata(r["usd"][i:], spy[i:], r["ops"][i:], q.moneda, antes)
+    w, wl = (mi.caminata(r["usd"][i:, g], spy[i:], r["ops"][i:, g], q.moneda[g], mi.sumas(r["usd"][:i, g], spy[:i], r["ops"][:i, g])) for g in (CON_TOPE, LIBRES))
     with np.errstate(invalid="ignore", divide="ignore"):
         casos = P[..., 0].sum(0)
         espera, cumple = np.nan_to_num(P[..., 2].sum(0) / casos), np.nan_to_num(P[..., 1].sum(0) / casos)
     H = {"sumas": mi.sumas(r["usd"], spy, r["ops"]), "nombres": np.array(sen), "espera": espera.astype(np.float32), "cumple": cumple.astype(np.float32)}
-    return tabla(r, P, w, q, f, spy, i), H
+    return tabla(r, P, w, wl, q, f, i), H
 
 
-def tabla(r: dict, P: np.ndarray, w: dict, q: mi.Caminos, f: np.ndarray, spy: np.ndarray, i: int) -> str:
+def tabla(r: dict, P: np.ndarray, w: dict, wl: dict, q: mi.Caminos, f: np.ndarray, i: int) -> str:
     rng = np.random.default_rng(mi.SEMILLA)
     pr = {"H1, las elegidas ganan aparte de lo que da SPY": w["propio"], "H2, las elegidas ganan dinero tras costos": w["elegidas"],
           "H3, las elegidas superan a las monedas elegidas igual": w["propio"] - w["monedas_propio"]}
@@ -236,7 +247,7 @@ def tabla(r: dict, P: np.ndarray, w: dict, q: mi.Caminos, f: np.ndarray, spy: np
     for y in ("2022", "2023", "2024"):
         k = np.char.startswith(f[i:].astype(str), y)
         L.append(f"| {y} | {10 * w['elegidas'][k].mean():+.2f} | {10 * w['propio'][k].mean():+.2f} | {10 * w['monedas'][k].mean():+.2f} |")
-    con, mon = ~q.moneda, q.moneda
+    con, mon = ~q.moneda & ~q.libre, q.moneda & ~q.libre
     tot, n = r["usd"].sum(0), r["ops"].sum(0)
     a, b = r["usd"][:i].sum(0), r["usd"][i:].sum(0)
     L += ["", "## La suerte, en números", "", "| | caminos con razones | monedas |", "|---|---:|---:|"]
@@ -250,11 +261,12 @@ def tabla(r: dict, P: np.ndarray, w: dict, q: mi.Caminos, f: np.ndarray, spy: np
           par("neto por sesión, media (pb)", lambda k: f"{10 * r['usd'][:, k].mean():+.2f}"), par("antes de costos (pb)", lambda k: f"{10 * r['bruto'][:, k].mean():+.2f}")]
     L += ["", "## ¿Sirve abrir varias a la vez en un mismo mercado?", "", "Descriptivo. Las cuentas no son gemelas exactas, pero el sorteo reparte todo lo demás.", "", "| tope por mercado | cuentas | ganan | neto por sesión (pb) | operaciones por sesión | neto por dólar operado (pb) | peor caída media |", "|---:|---:|---:|---:|---:|---:|---:|"]
     lote = mi.lotes(q)
-    for j, t in enumerate(mi.TOPES):
+    for j, t in enumerate(mi.TOPES[:-1]):
         k = con & (n > 0) & (q.tope == j)
         ac = np.cumsum(r["usd"][:, k], axis=0)
         cae = (ac - np.maximum.accumulate(np.maximum(ac, 0), axis=0)).min(0)
         L.append(f"| {t} | {int(k.sum())} | {100 * (tot[k] > 0).mean():.0f} % | {10 * r['usd'][:, k].mean():+.2f} | {r['ops'][:, k].mean():.1f} | {1e4 * tot[k].sum() / (n[k] * lote[k]).sum():+.2f} | US$ {cae.mean():.0f} |")
+    L += _libres(r, wl, q, i, lote)
     L += ["", "## Por forma de salir", "", "| salida | cuentas | ganan | neto por sesión (pb) |", "|---|---:|---:|---:|"]
     for j, y in enumerate(mi.SALIDAS):
         k = con & (n > 0) & (q.salida == j)
@@ -276,6 +288,33 @@ def tabla(r: dict, P: np.ndarray, w: dict, q: mi.Caminos, f: np.ndarray, spy: np
     L += ["", "## Las 10 primeras de la última ronda", "", "| cuenta | qué hace | 2016–21 (US$) | 2022–24 (US$) |", "|---|---|---:|---:|"]
     L += [f"| {mi.nombre(j)} | {q.describir(j)} | {a[j]:+.0f} | {b[j]:+.0f} |" for j in ult[:10]]
     return "\n".join(L) + "\n"
+
+
+def _libres(r: dict, wl: dict, q: mi.Caminos, i: int, lote: np.ndarray) -> list[str]:
+    """Las gemelas sin tope, por dólar operado: entrar más veces, ¿rinde más?"""
+    rng = np.random.default_rng(mi.SEMILLA)
+    pone = r["ops"] * lote
+    noches = np.array([y.noches for y in mi.SALIDAS])[q.salida]
+    en_uso = r["usado"] + np.where(noches >= 1, np.vstack([np.zeros((1, len(q))), r["usado"][:-1]]), 0) + np.where(noches >= 2, np.vstack([np.zeros((2, len(q))), r["usado"][:-2]]), 0)
+    L = ["", "## Las cuentas libres: entrar todas las veces que quieran, sin límite de dinero", "", "Mismos caminos, con y sin tope. Las libres ponen US$ 100 en cada entrada.", "",
+         "| grupo | operaciones por sesión | neto por dólar operado (pb), 2016–21 | 2022–24 | dinero en uso, máximo medio | peor caída media |", "|---|---:|---:|---:|---:|---:|"]
+    x = np.arange(len(q))
+    grupos = {"1.000 caminos con tope": x < mi.N_LIBRES, "los mismos, libres": q.libre & ~q.moneda,
+              "500 monedas con tope": (x >= mi.N_CAMINOS) & (x < mi.N_CAMINOS + mi.N_MONEDAS_LIBRES), "las mismas, libres": q.libre & q.moneda}
+    for n, k in grupos.items():
+        ac = np.cumsum(r["usd"][:, k], axis=0)
+        cae = (ac - np.maximum.accumulate(np.maximum(ac, 0), axis=0)).min(0).mean()
+        a, b = (1e4 * r["usd"][h][:, k].sum() / pone[h][:, k].sum() for h in (slice(0, i), slice(i, None)))
+        L.append(f"| {n} | {r['ops'][:, k].mean():.1f} | {a:+.2f} | {b:+.2f} | US$ {en_uso[:, k].max(0).mean():,.0f} | US$ {cae:,.0f} |")
+    con, sin = grupos["1.000 caminos con tope"], grupos["los mismos, libres"]
+    d = 1e4 * (r["usd"][i:, sin].sum(1) / np.maximum(pone[i:, sin].sum(1), 1) - r["usd"][i:, con].sum(1) / np.maximum(pone[i:, con].sum(1), 1))
+    p, lo, hi = hc._p(d, rng)
+    e, m = wl["propio"], wl["monedas_propio"]
+    p1, p3 = hc._p(e, rng)[0], hc._p(e - m, rng)[0]
+    p2 = hc._p(wl["elegidas"], rng)[0]
+    return [*L, "", f"- **H4, entrar sin tope rinde más por dólar que con tope (2022–2024):** {d.mean():+.2f} pb, IC 90 % {lo:+.2f} a {hi:+.2f}, p {p:.3f}. {'Pasa' if p <= 0.05 else 'No pasa'}.",
+            (f"- Las 10 libres elegidas cada 20 sesiones: US$ {wl['elegidas'].mean():+.2f} por sesión cada una (p {p2:.3f}); aparte de SPY, US$ {e.mean():+.2f} (p {p1:.3f}); "
+            f"contra monedas libres elegidas igual, US$ {(e - m).mean():+.2f} (p {p3:.3f}). Descriptivo.")]
 
 
 def historia(carpeta: Path) -> None:
