@@ -38,6 +38,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from probable import canastas
+
 RAIZ = Path(__file__).resolve().parents[1]
 VERSION = 1
 
@@ -244,6 +246,13 @@ class Espec:
         else:
             cuando = ("el mismo día del evento" if self.desfase == 0 else
                   f"{abs(self.desfase)} sesión(es) {'antes' if self.desfase < 0 else 'después'} del evento")
+        if canastas.es(self.activo):
+            a, otro = canastas.nombre(self.activo), "su grupo entero"
+            que = f"Comprar {a} contra {otro}" if self.modo == "largo" else f"Vender {a} contra {otro}"
+            si = f", solo si {FILTROS[self.filtro]}" if self.filtro != "ninguno" else ""
+            if self.evento not in ESTADOS:
+                cuando += f" ({nombre_evento(self.evento)})"
+            return f"{que} {cuando}{si}, y mantener {self.dias} sesión(es)"
         a = self.activo
         que = {"largo": f"Comprar {a}", "corto": f"Vender {a}", "vs_SPY": f"Comprar {a} contra SPY",
                "vs_TLT": f"Comprar {a} contra TLT", "revierte5": f"Ir contra el movimiento de 5 sesiones de {a}",
@@ -265,6 +274,8 @@ def desfases(evento: str) -> tuple[int, ...]:
 
 def vale(e: Espec, activos: list[str]) -> bool:
     """¿La idea cabe en lo que sé probar?"""
+    if canastas.es(e.activo):
+        return canastas.vale(e)
     return ((e.evento in EVENTOS and e.evento not in SOLO_MEMORIA_LARGA) or e.evento in ESTADOS) and e.activo in activos \
         and e.desfase in desfases(e.evento) and e.dias in DIAS and e.modo in MODOS and e.filtro in FILTROS \
         and (e.modo, e.activo) not in (("vs_SPY", "SPY"), ("vs_TLT", "TLT"))
@@ -327,6 +338,10 @@ class Mercado:
 
     def anclas(self, evento: str, activo: str) -> list[date]:
         """Las fechas de un evento del calendario o los días en que se dio un momento del mercado."""
+        if canastas.es(activo) and evento in ESTADOS and evento not in self.eventos:
+            if not evento.startswith("*"):
+                return self.anclas(evento, "SPY")
+            return [d for d, x in zip(self.ses, canastas._momento(self, evento, activo).any(axis=1), strict=True) if x]
         if evento in self.eventos or evento not in ESTADOS or activo not in self.cierres:
             return self.eventos.get(evento, [])
         clave = (activo if evento.startswith("*") else "", "estado:" + evento)
@@ -358,6 +373,14 @@ class Mercado:
                 c = c & med.notna()
             self._cond[clave] = c.to_numpy(dtype=bool)
         return self._cond[clave]
+
+
+def activos_de(e: Espec) -> set[str]:
+    """Los activos cuyos precios hacen falta para seguir la idea."""
+    if not canastas.es(e.activo):
+        return {e.activo}
+    from probable.dias import EMPRESAS
+    return set(EMPRESAS if e.activo.startswith("@acciones") else canastas.SECTORES)
 
 
 def _separadas(c: np.ndarray, cada: int = SEPARACION) -> list[int]:
@@ -416,6 +439,8 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None, retraso: i
     El filtro y el movimiento de 5 sesiones se miran `retraso` sesiones antes de la entrada, como en vivo: a la hora de
     decidir, el cierre al que se entra todavía no existe. Hasta el 24-dic-2026 la historia usaba ese mismo cierre
     (`retraso=0`, que solo queda para repetir los laboratorios viejos)."""
+    if canastas.es(e.activo):
+        return canastas.ganancias(m, e, anclas)
     c = m.cierres
     if e.activo not in c:
         return pd.Series(dtype=float)
@@ -500,6 +525,8 @@ def placebo(m: Mercado, e: Espec, g: pd.Series, rango: tuple[date, date], rng: n
 def medir(m: Mercado, e: Espec, rango: tuple[date, date], rng: np.random.Generator,
           sorteos: int = SORTEOS_PLACEBO, nivel: float | None = None) -> dict:
     """Con `nivel` (el que LORD++ le da a esta prueba) sortea lo suficiente para poder compararse con él. p va sin redondear."""
+    if canastas.es(e.activo):
+        return canastas.medir(m, e, rango, rng)
     g = _tramo(ganancias(m, e), rango, m, e)
     if len(g) == 0:
         return {"n": 0}
@@ -588,6 +615,11 @@ def vecinos_de(e: Espec) -> list[Espec]:
             for a in grupo:
                 if a != e.activo and not (e.modo == "vs_SPY" and a == "SPY") and not (e.modo == "vs_TLT" and a == "TLT"):
                     out.append(Espec(e.evento, a, e.desfase, e.dias, e.modo, e.filtro))
+    if canastas.es(e.activo):  # la otra canasta: ¿se repite entre sectores lo que se vio entre empresas?
+        grupo, rasgo = canastas.partes(e.activo)
+        out += [Espec(e.evento, g + (f":{rasgo}" if rasgo else ""), e.desfase, e.dias, e.modo, e.filtro)
+                for g in canastas.GRUPOS if g != grupo]
+        out = [x for x in out if canastas.vale(x)]
     return out
 
 
@@ -704,7 +736,12 @@ def preregistrar(activos: list[str], estado: dict, presupuesto: int, ahora: date
     cuando = ahora.isoformat(timespec="seconds")
     pedidos = list(pedidos)[:max(presupuesto, 0)]  # los que no caben esperan a la noche siguiente
     suyas = {e.id for e, _ in pedidos}
-    propias = [x for x in elegir(sortear(activos, rng, set(estado["probados"])), estado, presupuesto, rng, objetar=objetar) if x[0].id not in suyas]
+    hechos = set(estado["probados"])
+    # La mitad son canastas (LAB-PO1): con un solo activo el ruido tapa casi cualquier ganancia. El juez y la cuenta de pruebas son los mismos.
+    en_canasta = int(canastas.PARTE_TANDA * presupuesto)
+    propias = elegir(sortear(activos, rng, hechos), estado, presupuesto - en_canasta, rng, objetar=objetar)
+    propias += elegir(canastas.sortear(rng, hechos | {x[0].id for x in propias}), {**estado, "pistas": []}, en_canasta, rng, objetar=objetar)
+    propias = [propias[i] for i in rng.permutation(len(propias)) if propias[i][0].id not in suyas]
     tanda = [(e, 1.0, porque) for e, porque in pedidos] + propias[:max(presupuesto - len(pedidos), 0)]
     return [{"id": e.id, "preregistrado": cuando, "version": VERSION, "semilla": semilla, "espec": asdict(e),
              "descripcion": e.describir(), "curiosidad": round(punt, 3), "porque": porque}
