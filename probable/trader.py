@@ -172,6 +172,8 @@ def _lado_en(regla: dict, a: str) -> int | None:
 
 def _otras(regla: dict, a: str, lado: int) -> str:
     otras = [f"{'compro' if x > 0 else 'vendo'} {b}" for b, x in (regla.get("patas") or {}).items() if b != a and _signo(x) != lado]
+    if len(otras) > 5:
+        otras = [*otras[:3], f"otros {len(otras) - 3} activos"]
     return f" A la vez {' y '.join(otras)}: la operación son los dos lados juntos." if otras else ""
 
 

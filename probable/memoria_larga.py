@@ -172,7 +172,7 @@ def _patas(e: ex.Espec) -> list[str]:
 
 def medir_viejo(m: ex.Mercado, e: ex.Espec, parec: dict[str, float], rng: np.random.Generator) -> dict | None:
     """La misma regla en 1994–2015, o None si no hay con qué juzgarla."""
-    if e.evento not in m.eventos or any(parec.get(a, 0.0) < CORR_MIN for a in _patas(e)):
+    if not m.tiene(e.evento) or any(parec.get(a, 0.0) < CORR_MIN for a in _patas(e)):
         return None
     d = ex.medir(m, e, VIEJO, rng, SORTEOS)
     if d.get("n", 0) < N_MIN:
@@ -200,7 +200,7 @@ def sin_ecos(m: ex.Mercado, e: ex.Espec, anuncios: dict[str, str]) -> list[date]
     pos = {d: i for i, d in enumerate(m.ses)}
     otras = {pos[d] for k in CAUSAS_CONOCIDAS if k != e.evento for d in m.eventos.get(k, []) if d in pos}
     out = []
-    for d in m.eventos[e.evento]:
+    for d in m.anclas(e.evento, e.activo):
         ent = pos.get(d, -1) + e.desfase - 1
         if d not in pos or ent < 0 or otras & set(range(ent + 1, ent + e.dias + 1)):
             continue

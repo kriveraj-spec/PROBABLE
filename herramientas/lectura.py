@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time as reloj
 from datetime import UTC, datetime, time, timedelta
 from pathlib import Path
 
@@ -22,6 +23,17 @@ from probable import lectura as le
 SALIDA = Path(__file__).resolve().parents[1] / "salidas" / "lectura.json"
 PLANES = SALIDA.with_name("planes.jsonl")
 DIAS_DIARIAS, DIAS_CORTAS = 1500, 40  # corridos: alcanza para 35 meses y para unas 50 velas de 4 horas
+
+
+def con_paciencia(pedir, veces: int = 4, espera: float = 45.0):
+    """La clave de Alpaca se comparte con la cuenta paper y los laboratorios: si avisa que se pasó el cupo (429), espera y repite."""
+    for i in range(veces):
+        try:
+            return pedir()
+        except Exception as e:
+            if "too many requests" not in str(e).lower() or i == veces - 1:
+                raise
+            reloj.sleep(espera)
 
 
 def barras_alpaca(ahora: datetime) -> tuple[dict[str, pd.DataFrame], dict[str, pd.DataFrame]]:
@@ -36,9 +48,10 @@ def barras_alpaca(ahora: datetime) -> tuple[dict[str, pd.DataFrame], dict[str, p
     def pedir(marco: TimeFrame, atras: int) -> dict[str, pd.DataFrame]:
         out = {}
         for i in range(0, len(dias.UNIVERSO), 10):
-            b = cliente.get_stock_bars(StockBarsRequest(
+            pedido = StockBarsRequest(
                 symbol_or_symbols=dias.UNIVERSO[i:i + 10], timeframe=marco, start=ahora - timedelta(days=atras),
-                end=datetime.combine(hoy, time(0), mente.NY), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).data
+                end=datetime.combine(hoy, time(0), mente.NY), feed=DataFeed.SIP, adjustment=Adjustment.ALL)
+            b = con_paciencia(lambda p=pedido: cliente.get_stock_bars(p)).data
             for a, v in b.items():
                 out[a] = pd.DataFrame([{"timestamp": x.timestamp, "fecha": x.timestamp.astimezone(mente.NY).date(), "open": x.open,
                                         "high": x.high, "low": x.low, "close": x.close, "volume": x.volume}

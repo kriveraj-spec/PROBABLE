@@ -80,11 +80,37 @@ EVENTOS_ANUALES = {
 SOLO_MEMORIA_LARGA = {"russell", *EVENTOS_ANUALES}
 
 
+# Momentos del mercado (28-dic-2026, Rivera: «que pueda integrar todos los conocimientos»): lo que enseñaron los laboratorios de
+# indicadores, máximos, saltos, crédito y petróleo se vuelve materia de sus experimentos. Se sabe al cierre y se entra al cierre
+# siguiente. `*` depende del activo; lo demás, de otro mercado. Cada uno falló o casi pasó solo: aquí se combina con lo demás.
+ESTADOS = {
+    "*rsi2_bajo": "su RSI de 2 sesiones cae bajo 10",
+    "*rsi2_alto": "su RSI de 2 sesiones pasa de 90",
+    "*max20": "cierra en su máximo de 20 sesiones",
+    "*min20": "cierra en su mínimo de 20 sesiones",
+    "*max252": "cierra en su máximo de un año",
+    "*tres_caidas": "cae tres sesiones seguidas",
+    "*tres_subidas": "sube tres sesiones seguidas",
+    "*macd_arriba": "su MACD cruza hacia arriba",
+    "*macd_abajo": "su MACD cruza hacia abajo",
+    "*salto_arriba": "salta más de 2 veces lo normal hacia arriba",
+    "*salto_abajo": "salta más de 2 veces lo normal hacia abajo",
+    "*calma": "se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100",
+    "bolsa_cae": "SPY cae más de 2 veces lo normal en un día",
+    "bonos_saltan": "TLT sube más de 2 veces lo normal en un día",
+    "credito_sufre": "los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones",
+    "petroleo_salta": "el petróleo (USO) sube más de 2 veces lo normal en un día",
+}
+CONTEXTO = ("SPY", "TLT", "IEF", "HYG", "USO")  # mercados que miran los estados y filtros además del activo
+SEPARACION = 5  # sesiones entre dos casos del mismo estado: el plazo más largo, para que no se encimen
+
+
 def nombre_evento(ev: str) -> str:
-    return EVENTOS.get(ev) or EVENTOS_ANUALES[ev]
+    return EVENTOS.get(ev) or EVENTOS_ANUALES.get(ev) or ESTADOS[ev]
 
 
 DESFASES = (-5, -3, -2, -1, 0, 1)
+DESFASES_ESTADO = (2, 3)  # el estado se conoce al cierre: lo primero que se puede hacer es entrar al cierre siguiente
 DIAS = (1, 2, 3, 5)
 MODOS = {
     "largo": "comprar",
@@ -100,6 +126,12 @@ FILTROS = {
     "tend_abajo": "el activo está bajo su media de 50 sesiones",
     "vol_alta": "su volatilidad de 20 sesiones está sobre su mediana histórica",
     "vol_baja": "su volatilidad de 20 sesiones está bajo su mediana histórica",
+    "spy_arriba": "SPY está sobre su media de 50 sesiones",
+    "spy_abajo": "SPY está bajo su media de 50 sesiones",
+    "bonos_arriba": "TLT está sobre su media de 50 sesiones",
+    "credito_sano": "HYG contra IEF está sobre su media de 50 sesiones",
+    "cerca_max": "el activo está a menos de 2 % de su máximo de un año",
+    "castigado": "el activo está 15 % o más bajo su máximo de un año",
 }
 SEGUIMIENTO = 0.35  # parte de cada tanda para explorar alrededor de lo que casi pasó
 NUCLEO = ("SPY", "QQQ", "IWM", "DIA", "TLT", "IEF", "GLD", "XLF", "XLK", "XLE", "HYG", "SMH")
@@ -207,23 +239,60 @@ class Espec:
         return "X-" + hashlib.sha1(json.dumps(d, sort_keys=True).encode()).hexdigest()[:10]
 
     def describir(self) -> str:
-        cuando = ("el mismo día del evento" if self.desfase == 0 else
+        if self.evento in ESTADOS:
+            cuando = f"{self.desfase - 1} cierre(s) después de que {nombre_evento(self.evento)}"
+        else:
+            cuando = ("el mismo día del evento" if self.desfase == 0 else
                   f"{abs(self.desfase)} sesión(es) {'antes' if self.desfase < 0 else 'después'} del evento")
         a = self.activo
         que = {"largo": f"Comprar {a}", "corto": f"Vender {a}", "vs_SPY": f"Comprar {a} contra SPY",
                "vs_TLT": f"Comprar {a} contra TLT", "revierte5": f"Ir contra el movimiento de 5 sesiones de {a}",
                "sigue5": f"Seguir el movimiento de 5 sesiones de {a}"}[self.modo]
         si = f", solo si {FILTROS[self.filtro]}" if self.filtro != "ninguno" else ""
-        return f"{que} {cuando} ({nombre_evento(self.evento)}){si}, y mantener {self.dias} sesión(es)"
+        if self.evento not in ESTADOS:
+            cuando += f" ({nombre_evento(self.evento)})"
+        return f"{que} {cuando}{si}, y mantener {self.dias} sesión(es)"
+
+
+FILTROS_VECINOS = ("ninguno", "tend_arriba", "tend_abajo", "vol_alta", "vol_baja")
+POR_PISTA = 2  # variantes de una misma pista por tanda: cada una que pasa el diseño encarece todas las comprobaciones siguientes
+SIN_FILTRO = 0.6  # un momento del mercado ya es una condición: con otra encima quedan muy pocos casos
+
+
+def desfases(evento: str) -> tuple[int, ...]:
+    return DESFASES_ESTADO if evento in ESTADOS else DESFASES
+
+
+def vale(e: Espec, activos: list[str]) -> bool:
+    """¿La idea cabe en lo que sé probar?"""
+    return ((e.evento in EVENTOS and e.evento not in SOLO_MEMORIA_LARGA) or e.evento in ESTADOS) and e.activo in activos \
+        and e.desfase in desfases(e.evento) and e.dias in DIAS and e.modo in MODOS and e.filtro in FILTROS \
+        and (e.modo, e.activo) not in (("vs_SPY", "SPY"), ("vs_TLT", "TLT"))
+
+
+def sortear(activos: list[str], rng: np.random.Generator, hechos: set[str], n: int = 8000) -> list[Espec]:
+    """`n` ideas distintas sin probar, la mitad de fechas y la mitad de momentos del mercado. La lista completa ya no cabe en
+    memoria (más de dos millones), y elegir de una muestra al azar es lo mismo."""
+    out: dict[str, Espec] = {}
+    fechas, modos, filtros = [e for e in EVENTOS if e not in SOLO_MEMORIA_LARGA], list(MODOS), list(FILTROS)
+    for k in range(4 * n):
+        ev = str(rng.choice(fechas if k % 2 else list(ESTADOS)))
+        filtro = "ninguno" if ev in ESTADOS and rng.random() < SIN_FILTRO else str(rng.choice(filtros))
+        e = Espec(ev, str(rng.choice(activos)), int(rng.choice(desfases(ev))), int(rng.choice(DIAS)), str(rng.choice(modos)), filtro)
+        if vale(e, activos) and e.id not in hechos:
+            out[e.id] = e
+        if len(out) >= n:
+            break
+    return list(out.values())
 
 
 def gramatica(activos: list[str]) -> list[Espec]:
     out = []
-    for ev in EVENTOS:
+    for ev in (*EVENTOS, *ESTADOS):
         if ev in SOLO_MEMORIA_LARGA:
             continue
         for a in activos:
-            for o in DESFASES:
+            for o in desfases(ev):
                 for h in DIAS:
                     for m in MODOS:
                         if (m == "vs_SPY" and a == "SPY") or (m == "vs_TLT" and a == "TLT"):
@@ -247,6 +316,24 @@ class Mercado:
         self.eventos = calendarios(self.ses)
         self._cond: dict[tuple[str, str], np.ndarray] = {}
 
+    def _contra(self, a: str, b: str | None = None) -> pd.Series:
+        """Precio de un mercado de contexto (o su razón con otro); vacío si no está: así ningún caso cuenta."""
+        if a not in self.cierres or (b and b not in self.cierres):
+            return pd.Series(np.nan, index=self.cierres.index)
+        return self.cierres[a] / self.cierres[b] if b else self.cierres[a]
+
+    def tiene(self, evento: str) -> bool:
+        return evento in self.eventos or evento in ESTADOS
+
+    def anclas(self, evento: str, activo: str) -> list[date]:
+        """Las fechas de un evento del calendario o los días en que se dio un momento del mercado."""
+        if evento in self.eventos or evento not in ESTADOS or activo not in self.cierres:
+            return self.eventos.get(evento, [])
+        clave = (activo if evento.startswith("*") else "", "estado:" + evento)
+        if clave not in self._cond:
+            self._cond[clave] = np.array(_separadas(estado_por_dia(self, evento, activo)), dtype=int)
+        return [self.ses[i] for i in self._cond[clave]]
+
     def condicion(self, activo: str, filtro: str) -> np.ndarray:
         """Por sesión k: ¿se cumple el filtro con precios hasta el cierre de k? (nada posterior)."""
         if filtro == "ninguno":
@@ -254,10 +341,16 @@ class Mercado:
         clave = (activo, filtro)
         if clave not in self._cond:
             p = self.cierres[activo]
-            if filtro.startswith("tend"):
+            otro = {"spy_arriba": ("SPY",), "spy_abajo": ("SPY",), "bonos_arriba": ("TLT",), "credito_sano": ("HYG", "IEF")}.get(filtro)
+            if filtro.startswith("tend") or otro:
+                if otro:
+                    p = self._contra(*otro)
                 ma = p.rolling(50).mean()
-                c = (p > ma) if filtro == "tend_arriba" else (p < ma)
+                c = (p < ma) if filtro.endswith("abajo") else (p > ma)
                 c = c & ma.notna()
+            elif filtro in ("cerca_max", "castigado"):
+                maximo = p.rolling(252).max()
+                c = p >= 0.98 * maximo if filtro == "cerca_max" else p <= 0.85 * maximo
             else:
                 v = p.pct_change().rolling(20).std()
                 med = v.expanding(min_periods=250).median()
@@ -265,6 +358,55 @@ class Mercado:
                 c = c & med.notna()
             self._cond[clave] = c.to_numpy(dtype=bool)
         return self._cond[clave]
+
+
+def _separadas(c: np.ndarray, cada: int = SEPARACION) -> list[int]:
+    """Posiciones donde el estado se cumple, sin dos a menos de `cada` sesiones."""
+    out: list[int] = []
+    for i in np.flatnonzero(c):
+        if not out or i - out[-1] >= cada:
+            out.append(int(i))
+    return out
+
+
+def estado_por_dia(m: Mercado, ev: str, activo: str) -> np.ndarray:
+    """Por sesión k: ¿se cumple ese momento con los cierres de hasta k?"""
+    p = m.cierres[activo] if ev.startswith("*") else None
+    k = ev.removeprefix("*")
+
+    def salto(x: pd.Series, dias: int = 1) -> pd.Series:
+        r = x.pct_change(dias, fill_method=None)
+        return r / r.rolling(60).std().shift(1)  # lo normal, conocido el día anterior
+    if k.startswith("rsi2"):
+        d = p.diff()
+        sube, baja = (y.ewm(alpha=0.5, min_periods=20).mean() for y in (d.clip(lower=0), -d.clip(upper=0)))
+        rsi = 100 * sube / (sube + baja)
+        c = rsi < 10 if k == "rsi2_bajo" else rsi > 90
+    elif k in ("max20", "max252"):
+        c = p >= p.rolling(int(k[3:])).max()
+    elif k == "min20":
+        c = p <= p.rolling(20).min()
+    elif k in ("tres_caidas", "tres_subidas"):
+        d = p.diff() < 0 if k == "tres_caidas" else p.diff() > 0
+        c = d & d.shift(1, fill_value=False) & d.shift(2, fill_value=False)
+    elif k.startswith("macd"):
+        linea = p.ewm(span=12, min_periods=35).mean() - p.ewm(span=26, min_periods=35).mean()
+        h = linea - linea.ewm(span=9).mean()
+        c = (h > 0) & (h.shift(1) <= 0) if k == "macd_arriba" else (h < 0) & (h.shift(1) >= 0)
+    elif k.startswith("salto"):
+        c = salto(p) > 2 if k == "salto_arriba" else salto(p) < -2
+    elif k == "calma":
+        r = p.pct_change(fill_method=None)
+        c = r.rolling(10).std() < 0.5 * r.rolling(100).std()
+    elif k == "bolsa_cae":
+        c = salto(m._contra("SPY")) < -2
+    elif k == "bonos_saltan":
+        c = salto(m._contra("TLT")) > 2
+    elif k == "petroleo_salta":
+        c = salto(m._contra("USO")) > 2
+    else:
+        c = salto(m._contra("HYG", "IEF"), 5) < -2
+    return c.to_numpy(dtype=bool)
 
 
 def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None, retraso: int = 1) -> pd.Series:
@@ -279,7 +421,7 @@ def ganancias(m: Mercado, e: Espec, anclas: list[date] | None = None, retraso: i
         return pd.Series(dtype=float)
     p = c[e.activo].to_numpy(dtype=float)
     pos = pd.Index(m.ses)
-    anclas = m.eventos.get(e.evento, []) if anclas is None else anclas
+    anclas = m.anclas(e.evento, e.activo) if anclas is None else anclas
     i = pos.get_indexer(anclas)
     ok = i >= 0
     i = i[ok]
@@ -433,12 +575,13 @@ def vecinos_de(e: Espec) -> list[Espec]:
     """Variantes que cambian una sola cosa: el día de entrada (al lado), cuántos días mantener, el filtro o el activo
     (por uno hermano)."""
     out = []
-    i = DESFASES.index(e.desfase) if e.desfase in DESFASES else 0
+    lista = desfases(e.evento)
+    i = lista.index(e.desfase) if e.desfase in lista else 0
     for j in (i - 1, i + 1):
-        if 0 <= j < len(DESFASES):
-            out.append(Espec(e.evento, e.activo, DESFASES[j], e.dias, e.modo, e.filtro))
+        if 0 <= j < len(lista):
+            out.append(Espec(e.evento, e.activo, lista[j], e.dias, e.modo, e.filtro))
     out += [Espec(e.evento, e.activo, e.desfase, h, e.modo, e.filtro) for h in DIAS if h != e.dias]
-    out += [Espec(e.evento, e.activo, e.desfase, e.dias, e.modo, f) for f in FILTROS if f != e.filtro]
+    out += [Espec(e.evento, e.activo, e.desfase, e.dias, e.modo, f) for f in FILTROS_VECINOS if f != e.filtro]
     # ¿Se repite en activos hermanos? Si el efecto es real, debería verse también en un activo parecido.
     for grupo in HERMANOS:
         if e.activo in grupo:
@@ -453,11 +596,12 @@ def seguir_pistas(estado: dict, k: int, hechos: set[str]) -> list[tuple[Espec, f
     Las pistas más fuertes (p más bajo) primero."""
     out, vistos = [], set(hechos)
     for pista in sorted(estado.get("pistas", []), key=lambda x: x["p"]):
-        base = Espec(**pista["espec"])
+        base, suyas = Espec(**pista["espec"]), 0
         for v in vecinos_de(base):
-            if v.id in vistos:
+            if v.id in vistos or suyas >= POR_PISTA:
                 continue
             vistos.add(v.id)
+            suyas += 1
             porque = (f"sigo la pista de {pista['id']} (p {pista['p']:.3f} en 2016–21): "
                       "cambio una sola cosa para ver si el efecto es real o casualidad")
             out.append((v, 1.0 - pista["p"], porque))
@@ -560,7 +704,7 @@ def preregistrar(activos: list[str], estado: dict, presupuesto: int, ahora: date
     cuando = ahora.isoformat(timespec="seconds")
     pedidos = list(pedidos)[:max(presupuesto, 0)]  # los que no caben esperan a la noche siguiente
     suyas = {e.id for e, _ in pedidos}
-    propias = [x for x in elegir(gramatica(activos), estado, presupuesto, rng, objetar=objetar) if x[0].id not in suyas]
+    propias = [x for x in elegir(sortear(activos, rng, set(estado["probados"])), estado, presupuesto, rng, objetar=objetar) if x[0].id not in suyas]
     tanda = [(e, 1.0, porque) for e, porque in pedidos] + propias[:max(presupuesto - len(pedidos), 0)]
     return [{"id": e.id, "preregistrado": cuando, "version": VERSION, "semilla": semilla, "espec": asdict(e),
              "descripcion": e.describir(), "curiosidad": round(punt, 3), "porque": porque}
@@ -837,11 +981,11 @@ def informe(registros: list[dict], estado: dict, nuevos: list[dict], ahora: date
          "falsos descubrimientos en línea (LORD++, 5 %), 2025+ sellado. Nada de esto opera: lo que pase queda como "
          "candidata para vigilar en sombra."), "",
          "## Objetivo: subir el acierto", "",
-         f"- Experimentos probados en total: **{r['probados']}** en {estado.get('noches', 0)} noche(s).",
+         f"- Experimentos probados en total: **{r['probados']}** en {estado.get('noches', 0)} tanda(s).",
          (f"- Pasaron el diseño: {r['pasan_diseno']}. Pasaron también la verificación: **{r['pasan_verificacion']}**. "
          f"Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): {len(r['prometedoras'])}."),
          (f"- Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): {len(estado.get('pistas', []))}. "
-         f"Experimentos de seguimiento esta noche: {sum(str(x.get('porque', '')).startswith('sigo') for x in nuevos)}."),
+         f"Experimentos de seguimiento en esta tanda: {sum(str(x.get('porque', '')).startswith('sigo') for x in nuevos)}."),
          (f"- Pruebas de verificación gastadas: {estado['lord']['pruebas']} (nivel de la próxima: "
          f"{nivel_lord(estado['lord']['pruebas'] + 1, estado['lord']['rechazos']):.4f}).")]
     if r["mejor"]:
