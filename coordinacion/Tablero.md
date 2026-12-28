@@ -18,6 +18,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué hacer ahora:** es la misma decisión de `trader`; la lectura no la cambia ni vota.
 - **De dónde sale:** `salidas/dibujos/analisis.json` (rama `dibujante`), que hace el hilo del dibujante. La app solo lo muestra.
 
+## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
+
+- **Prueba:** cada dos semanas FINRA publica cuántas acciones de cada empresa están vendidas en corto. Se compran las 100 con menos para su volumen y se venden las 100 con más, entre las 1.000 más negociadas. Años posteriores al artículo, junio de 2021 a 2024. Reglas subidas antes ([protocolo](../investigacion/LAB_MM8.md), [resultados](../investigacion/LAB_MM8_resultados.md)).
+- **Resultado:** no pasa. −17,2 pb por periodo antes de costos y −39,1 después. Comprar solo las menos apostadas pierde 47,5 contra la media. Los 55 pb del artículo quedan fuera del margen de error.
+- **Límite:** son 84 periodos y la primera mitad fue muy mala (−92,2) mientras la segunda quedó en cero (+2,8). Algún fondo pudo quedar dentro, porque se quitan por el nombre.
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM8.
+
 ## 28 de diciembre de 2026 · Claude · PROBABLE en todos los mercados, también coins y memecoins (LAB-TM1)
 
 - **Pedido de Rivera:** «quiero que esté en todos los mercados o memecoins o coins», «que siga metiéndole, si quieres crea otra cuenta».
