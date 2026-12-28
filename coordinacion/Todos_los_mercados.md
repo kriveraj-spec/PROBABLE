@@ -25,7 +25,25 @@ Cada media hora, las 24 horas, mira todos los activos. La bolsa solo se opera cu
 - **Cuida la plata:** no usa deuda, no entra si el objetivo no cubre 3 veces el costo, no entra con datos viejos, y si pierde 2 % en el día deja de abrir hasta el siguiente.
 - **Control:** una moneda al aire hace lo mismo sin mandar órdenes. Si una razón no le gana a la moneda, no sabe nada.
 
-_La prueba con 2022–2024 (LAB-TM1) está corriendo; aquí irá su resultado._
+## Qué esperar
+
+La misma regla, probada con 2022–2024 en 63 activos, **no ganó** ([LAB-TM1](../investigacion/LAB_TM1_resultados.md)). De cada US$100 puestos en una operación:
+
+| mercado | resultado medio tras costos |
+|---|---:|
+| Empresas | +US$0,27 |
+| Fondos de EE. UU. | +US$0,04 |
+| Materias primas y mineras | +US$0,03 |
+| Otros países | +US$0,02 |
+| Bonos | −US$0,03 |
+| Monedas | −US$0,05 |
+| Memecoins | −US$0,67 |
+| Coins | −US$0,75 |
+
+- En coins se pierde casi lo mismo entrando al azar: es el costo. Alpaca cobra 0,25 % al comprar y 0,25 % al vender, más la diferencia entre los dos precios.
+- En conjunto quedó un poco por debajo de entrar al azar en los mismos activos (p 0,77), así que el gráfico solo no acertó el momento.
+- No se pudo probar lo que opina el cerebro ni el tamaño que aprende de sus operaciones. Eso se ve en vivo.
+- Con estas reglas no se propone dinero real. La cuenta sirve para practicar y aprender.
 
 ## Qué tiene que hacer Rivera (una sola vez)
 
