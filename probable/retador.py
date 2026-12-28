@@ -110,7 +110,7 @@ def _junta(s: Senal, viejo: ex.Mercado, real: ex.Mercado, corrida: int = 0) -> p
     """1994–2015 con sustitutos y 2016–2024 con lo real; la salida siempre dentro de su tramo."""
     partes = []
     for m, (a, b) in ((viejo, ml.VIEJO), (real, ml.RECIENTE)):
-        d = casos(m, s, m.eventos.get(s.evento, []), corrida)
+        d = casos(m, s, m.anclas(s.evento, s.filtro_activo), corrida)
         partes.append(d.loc[(d.fecha >= a) & (d.sale < b)])
     return pd.concat(partes, ignore_index=True)
 
