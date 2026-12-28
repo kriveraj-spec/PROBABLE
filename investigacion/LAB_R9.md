@@ -41,6 +41,12 @@ Día de pago: el 5, 10, 15, 20, 25 y 30; si no es hábil en Japón, el hábil an
 
 Pasar Holm da vigilancia **sin órdenes**, después de atacar el resultado. Si no pasa: memoria de errores y menos confianza en la fuente.
 
+## Adenda 2 · seguimiento sin órdenes desde enero de 2027
+
+Escrita el 28-dic-2026, antes de que exista ese mes. `herramientas/gotobi_vivo.py` corre con el investigador y, cuando HistData publica un mes completo, anota cada día hábil de martes a viernes con la regla G2 sin cambios: 03:00 a 09:55 de Tokio, costo de 0,6 pips. El exceso resta lo que da un día sin pago del mismo día de la semana dentro de lo seguido. 2025–2026 no se mira.
+
+**Se juzga una vez, con 24 meses.** Exceso cero o negativo: se descarta. Exceso positivo con p < 0,05: se propone a Rivera. En medio: no demostrado. Con unos 120 casos solo se vería bien una ventaja de unos 6 pb o más, así que lo más probable es «no demostrado». Antes de los 24 meses las cifras solo describen.
+
 ## Las otras seis ideas de la primera lectura
 
 No se prueban. El cruce del MACD y las bandas de Bollinger (Kevin Davey), la CRT (Algovibes) y el rango de apertura con zona de demanda ya se parecen a LAB-78, LAB-R1 y LAB-68, y en las tres primeras el propio autor muestra resultados flojos. El rango de apertura con hueco y el modelo de cinco pasos dejan a ojo qué vela es «impulsiva» o qué bloque vale.

@@ -43,6 +43,11 @@ jobs:
         run: |
           set -o pipefail
           uv run --locked --no-sync python -m herramientas.redes conexion | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Probar la fuente del dólar y el yen
+        if: always()
+        run: |
+          set -o pipefail
+          uv run --locked --no-sync python -m herramientas.gotobi_vivo comprobar | tee -a "$GITHUB_STEP_SUMMARY"
   investigar:
     if: ${{ !inputs.solo_conexion }}
     runs-on: ubuntu-latest
@@ -62,7 +67,7 @@ jobs:
           if git fetch -q origin investigador; then
             git show FETCH_HEAD:salidas/investigador_estado.json > salidas/investigador_estado.json || true
             git show FETCH_HEAD:salidas/investigador_hallazgos.jsonl > salidas/investigador_hallazgos.jsonl || true
-            for f in redes_estado.json redes_ideas.jsonl; do
+            for f in redes_estado.json redes_ideas.jsonl gotobi_vivo.json; do
               git show "FETCH_HEAD:salidas/$f" > "salidas/$f" 2>/dev/null || rm -f "salidas/$f"
             done
           fi
@@ -78,6 +83,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: uv run --locked --no-sync python -m herramientas.redes tanda
+      # LAB-R9: dólar y yen en los días de pago de Japón, sin órdenes. Una vez al día mira si salió el mes que falta.
+      - name: Seguimiento del dólar y el yen
+        continue-on-error: true
+        run: uv run --locked --no-sync python -m herramientas.gotobi_vivo
       - name: Guardar en la rama investigador
         env:
           # Una prueba desde otra rama no toca lo que lee la mente.
@@ -86,7 +95,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/inv/salidas" "$RUNNER_TEMP/inv/coordinacion"
           cp salidas/investigador_estado.json salidas/investigador_hallazgos.jsonl "$RUNNER_TEMP/inv/salidas/"
           cp coordinacion/Investigador.md "$RUNNER_TEMP/inv/coordinacion/"
-          for f in salidas/redes_estado.json salidas/redes_ideas.jsonl salidas/redes_fuentes.json coordinacion/Redes.md; do
+          for f in salidas/redes_estado.json salidas/redes_ideas.jsonl salidas/redes_fuentes.json coordinacion/Redes.md salidas/gotobi_vivo.json coordinacion/Gotobi.md; do
             if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/inv/$f"; fi
           done
           cd "$RUNNER_TEMP/inv"
