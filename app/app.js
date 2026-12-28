@@ -60,6 +60,8 @@ async function cargarVelas(callado) {
 }
 
 // ------------------------------------------------------------ gráfico
+// el dibujo de ese plazo, si todavía no venció
+const vigente = k => { const x = yo.futuro?.plazos[k]; return x && Date.parse(x.vence) > Date.now() ? x : null; };
 const media = (v, n) => { let s = 0; return v.map((x, i) => (s += x[4], i >= n && (s -= v[i - n][4]), i >= n - 1 ? s / n : null)); };
 const ema = (xs, k) => { const a = 2 / (k + 1); let e; return xs.map(x => e = e == null ? x : e + a * (x - e)); };
 function calcular(v) { // RSI 14, MACD 12-26-9 y Bollinger 20-2 sobre los cierres que se ven en este plazo
@@ -114,14 +116,16 @@ function dibujar() {
     if (!chico) { g.fillStyle = C.hielo; g.textAlign = 'center'; hs.forEach(z => { if (y(z.hi) > 22) g.fillText(z.h + ' d', fx(z.h), y(z.hi) - 10); }); }
     g.restore();
   }
-  // dibujos: los tres recorridos más probables de la semana, sobre la misma escala de días que el rango
-  const sem = yo.futuro?.plazos.semana;
-  if (ver.futuro && actual && sem && precio && plazo === 'D') {
-    const fx = h => ancho + futuro * Math.min(1, Math.sqrt(h / 10));
+  // dibujos: los tres recorridos más probables de la semana, clavados en el cierre y el día en que se hicieron. Lo que ya
+  // pasó queda encima de las velas; lo que falta, en la escala de días del rango
+  const sem = vigente('semana'), nace = sem ? velas.findIndex(z => z[0] === sem.sesion) : -1;
+  if (ver.futuro && actual && nace >= 0 && plazo === 'D') {
+    const van = velas.length - 1 - nace, de = velas[nace][4];
+    const fx = h => h <= van ? x(nace - ini + h) : ancho + futuro * Math.min(1, Math.sqrt((h - van) / 10));
     g.save(); g.beginPath(); g.rect(0, 0, W - eje, alto); g.clip();
     sem.dibujos.slice(0, 3).forEach((q, k) => {
-      g.strokeStyle = TRAZO[k]; g.lineWidth = k ? 1.6 : 2.6; g.beginPath(); g.moveTo(ancho - paso / 2, y(precio));
-      q.camino_pct.forEach((z, i) => g.lineTo(fx((i + 1) / 4), y(precio * (1 + z / 100)))); g.stroke();
+      g.strokeStyle = TRAZO[k]; g.lineWidth = k ? 1.6 : 2.6; g.beginPath(); g.moveTo(fx(0), y(de));
+      q.camino_pct.forEach((z, i) => g.lineTo(fx((i + 1) / 4), y(de * (1 + z / 100)))); g.stroke();
     });
     g.restore();
   }
@@ -245,7 +249,7 @@ const PANEL = {
     if (!f) return '<p class="suave">Todavía no hay dibujos de este activo. PROBABLE los hace cuatro veces por sesión.</p>';
     let h = '';
     for (const [k, t] of [['dia', 'Próxima sesión'], ['semana', 'Próxima semana']]) {
-      const x = f.plazos[k]; if (!x) continue;
+      const x = vigente(k); if (!x) { h += `<p class="suave">${t}: el último dibujo ya venció y falta el nuevo.</p>`; continue; }
       h += `<h3>${t}</h3>${trazos(x.dibujos.map((q, i) => ({v: q.camino_pct, c: TRAZO[i], g: i ? 1.6 : 2.8})), t)}<ul class="posibles">${x.dibujos.map((q, i) => `<li><i style="background:${TRAZO[i]}"></i>${esc(frase(q.nombre))}<b>${pct(q.p)}</b></li>`).join('')}</ul>
         <p>Termina arriba con ${pct(x.sube)}. Visto el ${dia(x.sesion)} a las ${lima(x.desde, {hour: '2-digit', minute: '2-digit'})} de Lima.</p><p class="suave">${esc(frase(x.porque.join('; ')))}.</p>`;
     }
@@ -311,7 +315,7 @@ function pasos() { // [qué mira, qué encontró, qué enciende]
   if (yo.grandes.length) out.push(['Fondos, directivos y congresistas', yo.grandes[0]]);
   if (yo.rangos[0]) out.push(['Cuánto se puede mover en un día', `de ${num(yo.rangos[0].lo)} a ${num(yo.rangos[0].hi)}`, {capa: ['rango']}]);
   if (yo.rangos[0]) { const q = yo.rangos[0], b = yo.lado < 0 ? q.hi / q.de - 1 : 1 - q.lo / q.de; out.push(['Riesgo', `con 100, 1 día de cada 20 perderías más de ${(100 * Math.max(b, 0)).toFixed(2)}`]); }
-  const fu = yo.futuro?.plazos.semana || yo.futuro?.plazos.dia;
+  const fu = vigente('semana') || vigente('dia');
   if (fu) out.push(['Dibujando cómo podría seguir', fu.dibujos.slice(0, 2).map(q => `${q.nombre} ${pct(q.p)}`).join(', '), {capa: ['futuro']}]);
   out.push(['Noticias de la semana', yo.noticias.length ? `${yo.noticias.length}, la última: ${yo.noticias[0].titulo}` : 'ningún titular suyo']);
   if (yo.espera) out.push(['Qué tan movido puede estar', yo.espera]);
