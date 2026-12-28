@@ -2242,6 +2242,106 @@
     "práctica a ciegas"
    ],
    "referencia": "L-DB1"
+  },
+  {
+   "id": "LAB-PO1",
+   "que": "si juntar muchas empresas contra su grupo quita el ruido que impedía encontrar algo, sin dar falsas alarmas; método, no busca ganancias",
+   "resultado": "pasa",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Con precios de 2019–2021. El error típico baja de 49,4 a 14,6 pb. Al nivel de hoy, una idea con un solo activo tendría que ganar 211 pb por operación y una canasta 62. En 5.694 pruebas donde no podía haber nada dio 0,88 % bajo 0,01 y 0,088 % bajo 0,001. Si la ganancia verdadera es de 20 pb, la canasta tampoco la ve (3 %). No dice que haya algo que encontrar.",
+   "rasgos": [
+    "canasta",
+    "muchas empresas",
+    "contra su grupo",
+    "ruido",
+    "falsas alarmas",
+    "potencia"
+   ],
+   "referencia": "L-PO1"
+  },
+  {
+   "id": "LAB-R10",
+   "que": "hueco invertido (IFVG) en el Nasdaq 100 a 1 minuto, con y sin romper el alto o bajo de Asia, Londres o Nueva York; y bajo más bajo (o alto más alto) que se recupera, con más o con menos volumen que en el primero, en ocho activos",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "Acierta casi lo mismo que entrar al azar a esa hora con igual stop y objetivo: IFVG 48,6 % contra 49,4 % (20.524 operaciones); tras romper una sesión, 52,0 % contra 49,9 % (2.087); bajo más bajo con más volumen 47,3 % contra 47,0 % (65.921) y con menos 46,5 % contra 46,0 % (54.270). Después de costos las cuatro pierden en las dos mitades.",
+   "rasgos": [
+    "IFVG",
+    "hueco invertido",
+    "stop hunt",
+    "barrido de liquidez a 1 minuto",
+    "bajo más bajo",
+    "volumen del segundo bajo",
+    "sesiones de Asia y Londres",
+    "MNQ"
+   ],
+   "referencia": "L-R10"
+  },
+  {
+   "id": "LAB-MM9",
+   "que": "comprar los fondos cerrados de bonos municipales contra MUB desde la penúltima sesión de diciembre",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "17 eneros, 2008–2024, después de costos: +137 pb hasta la 4.ª sesión de enero (p 0,004) y +231 hasta fin de mes (p 0,012). Gana en 14 de 17, pero en 2020–2024 queda en +5 y +28.",
+   "rasgos": [
+    "enero",
+    "fondos cerrados",
+    "bonos municipales",
+    "impuestos"
+   ],
+   "referencia": "L-MM9"
+  },
+  {
+   "id": "LAB-MM9B",
+   "que": "cuatro ataques a LAB-MM9: costo doble, entrar una sesión después, sin el mejor enero y descontar el riesgo",
+   "resultado": "pasa",
+   "causas": [],
+   "porque": "Las dos ventanas aguantan los cuatro. Con costo doble +107 y +201; sin 2009, +85 y +144. Son los mismos eneros, no datos nuevos.",
+   "rasgos": [
+    "enero",
+    "fondos cerrados",
+    "bonos municipales",
+    "impuestos"
+   ],
+   "referencia": "L-MM9"
+  },
+  {
+   "id": "LAB-AN1",
+   "que": "leer el gráfico paso a paso (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y calificar cada paso a 10 sesiones",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida",
+    "ruido"
+   ],
+   "porque": "Ningún paso le ganó al azar por más de 0,5 puntos en 58.217 lecturas de 2022–2024; la tendencia en días fue el peor (−1,0). La conclusión acertó 51,0 % y repartir al azar los mismos lados, 51,2 %. Cuánto creerle a cada combinación tampoco se repitió.",
+   "rasgos": [
+    "altos y bajos",
+    "tendencia en días",
+    "tramos parecidos del mismo activo",
+    "niveles por tocar",
+    "confirmación en 15 minutos",
+    "nota por paso"
+   ],
+   "referencia": "L-AN1"
+  },
+  {
+   "id": "LAB-AN2",
+   "que": "tomar el rango que se ensancha (altos más altos y bajos más bajos) como aviso de caída, y los altos y bajos bajando como aviso de rebote, a 10 sesiones",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "La pista se vio después de mirar, en tres años y 79 activos que se mueven juntos. En 49 industrias de 1926 a 2015 desapareció: tras ensancharse terminó arriba 56,6 % y cualquier día 56,1 %. Con altos y bajos bajando, 56,2 %.",
+   "rasgos": [
+    "rango que se ensancha",
+    "altos y bajos"
+   ],
+   "referencia": "L-AN2"
   }
  ]
 }

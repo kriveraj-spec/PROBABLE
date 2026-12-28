@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 134 hipótesis (10262 variantes en diseño) y 119 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 139 hipótesis (10282 variantes en diseño) y 122 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -916,3 +916,39 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa velas SIP de 79 activos: altos y bajos diarios, tramos parecidos del mismo activo y confirmación en 15 minutos, con frecuencia diaria.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.019 %, 4 variante(s). P ajustada por Holm. Seguir el rumbo a un mes, −1,91 pb frente a comprar siempre. Los altos y bajos, los tramos parecidos del mismo gráfico y los 15 minutos suben el error 0,08 % a una semana y 0,15 % a un mes. En el ensayo, un patrón débil escondido solo se demostró en 2 de 4 mundos. No se adopta.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_DB2_resultados.md`.
+
+### LAB-PO1: Si las ideas de canasta (la misma regla en muchas empresas contra su grupo) tienen la mitad de ruido que las de un activo sin dar falsas alarmas; método, no busca ganancias
+
+Usa error típico y falsas alarmas de reglas de un activo y de canasta en 2019-2021, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PO1_resultados.md`.
+
+### LAB-R10: Hueco invertido (IFVG) a 1 minuto, con y sin romper el extremo de Asia, Londres o Nueva York, y bajo más bajo que se recupera según el volumen del segundo bajo
+
+Usa Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4, con frecuencia varias veces al día.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.016 %, 4 variante(s). La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R10.md`.
+
+### LAB-MM9: Los fondos cerrados de bonos municipales rebotan en enero más que MUB, por las ventas para pagar menos impuestos en diciembre
+
+Usa fondos cerrados municipales de NYSE y AMEX contra MUB, 17 eneros 2008–2024; Holm sobre 2, dos mitades y 2020–2024 positivas y enero mejor que los otros meses, con frecuencia anual.
+En diseño la superó: p = 0.0082 (umbral 0.05), exceso medio +1.370 %, 2 variante(s). P ajustada por Holm de P1, hasta la 4.ª sesión de enero: +137 pb netos. P2, hasta fin de enero: +231, p 0,012. 17 eneros, 2008–2024. Pasan las dos, pero 2009 pesa mucho y 2020–2024, los años que ningún artículo miró, quedan en +5 y +28. La etiqueta es el commit que subió las reglas antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM9_resultados.md`.
+
+### LAB-MM9B: El rebote de enero de los fondos cerrados municipales aguanta costo doble, entrar un día después, quitar el mejor enero y descontar el riesgo
+
+Usa los mismos 17 eneros de LAB-MM9; ataque escrito después de ver ese resultado; una ventana aguanta si cumple los cuatro, con frecuencia anual.
+En diseño la superó: p = 0.0307 (umbral 0.05), exceso medio +1.070 %, 8 variante(s). P más alta de los ataques que la piden en la ventana corta: costo doble, +107 pb netos. Las dos ventanas aguantan los cuatro ataques. Entrar un día después deja +97 (p 0,051) y +191 (p 0,032). Son los mismos 17 eneros de LAB-MM9, no datos nuevos. La potencia no se declaró y queda la de por defecto.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM9B_resultados.md`.
+
+### LAB-AN1: Leer el gráfico paso a paso (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y calificar cada paso a 10 sesiones
+
+Usa velas SIP de 79 activos: lectura por pasos, con nota separada para tendencia, tramos parecidos, niveles y 15 minutos, con frecuencia diaria.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.144 %, 4 variante(s). P ajustada por Holm. Seguir la conclusión, −14,4 pb a 10 sesiones frente a comprar siempre o a repartir al azar. Por paso, frente al azar: tendencia −1,0 puntos, tramos parecidos +0,5, objetivo −0,5, 15 minutos +0,2, conclusión −0,2. La credibilidad por combinación no mejora a la base. No se adopta como señal.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_AN1_resultados.md`.
+
+### LAB-AN2: Rango que se ensancha (altos más altos y bajos más bajos) como aviso de caída, y altos y bajos bajando como aviso de rebote, a 10 sesiones en 49 industrias 1926–2015
+
+Usa cierres diarios de 49 industrias de Kenneth French 1926-2015: forma de los altos y bajos de la serpiente, con frecuencia diaria.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.068 %, 2 variante(s). P ajustada por Holm (H1 0,81; H2 0,56). 49 industrias, 1926–2015, 1.088.116 lecturas. Tras ensancharse rindió 6,8 pb más que el resto, al revés de la pista; el signo cambia entre mitades. Con altos y bajos bajando, −1,2 pb frente a subiendo. Una diferencia de 40 pb se habría visto. No se adopta.
+Estimación interna de ventaja: 0.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_AN2_resultados.md`.

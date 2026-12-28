@@ -2,6 +2,43 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · El análisis del gráfico, paso a paso y con nota (LAB-AN1)
+
+- **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», con «el posible grafico, porcentaje de crediilidad» y «bajos mas bajos y altos mas altos».
+- **Hecho:** tras cada cierre lee 79 gráficos en su orden (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y pone nota a cada paso 10 sesiones después. Sale en `salidas/dibujos/analisis.json` (rama `dibujante`); la pantalla es el PR 303.
+- **Resultado:** ningún paso sirve para adivinar el rumbo ([resultados](../investigacion/LAB_AN1_resultados.md)). El peor es la tendencia en días: −1,0 puntos frente al azar. La conclusión acierta 51,0 % y el azar 51,2 %.
+- **Segunda prueba (LAB-AN2):** «altos más altos y bajos más bajos» parecía avisar de caídas en 2022–2024. En 49 industrias de 1926 a 2015 no avisa nada: 56,6 % terminó arriba, y cualquier día 56,1 % ([resultados](../investigacion/LAB_AN2_resultados.md)).
+- **Arreglo:** los dibujos del cierre se perdían, porque después de las 15:35 nada despierta al dibujante hasta las 18:15. Ahora valen hasta que abra la sesión siguiente.
+- **Queda:** no vota en el consejo ni toca órdenes. Falta el sí de Rivera para fusionar (PR 306).
+- **Lecciones:** L-AN1 y L-AN2.
+
+## 28 de diciembre de 2026 · Claude · El rebote de enero también aparece en los fondos de bonos municipales (LAB-MM9 y LAB-MM9B)
+
+- **Idea:** en diciembre mucha gente vende lo que va perdiendo para pagar menos impuestos, y en enero esos precios se recuperan. Es la causa supuesta en LAB-MM3, probada en otro activo: fondos cerrados de bonos municipales contra MUB. Reglas subidas antes ([protocolo](../investigacion/LAB_MM9.md), [resultados](../investigacion/LAB_MM9_resultados.md)).
+- **Resultado:** pasa. 17 eneros, 2008–2024, después de costos: +137 pb hasta la 4.ª sesión (p 0,004) y +231 hasta fin de enero (p 0,012). Gana en 14 de 17.
+- **Ataques:** aguanta los cuatro ([resultados](../investigacion/LAB_MM9B_resultados.md)). Con costo doble quedan +107 y +201; sin enero de 2009, +85 y +144.
+- **Duda principal:** en 2020–2024, los años que ningún artículo había mirado, queda en +5 y +28 pb. Puede estar apagándose. Enero de 2022 perdió 495 pb en la ventana larga.
+- **Seguimiento sin órdenes:** 66 fondos anotados el 28 de diciembre ([lista](../investigacion/ENERO_MUNICIPAL_resultados.md)). Se califica con la opción `enero_municipal` después del 7 y del 29 de enero de 2027.
+- **Qué cambia:** nada en vivo ni en el consejo. Es la misma causa que el rebote de las acciones, no una señal aparte.
+- **Lección:** L-MM9.
+
+## 28 de diciembre de 2026 · Claude · El hueco invertido (IFVG) y el bajo más bajo según su volumen (LAB-R10)
+
+- **Pedido de Rivera:** cinco capturas de un video de Instagram y su idea: «toca bajo, luego sube y baja más que el bajo y luego depende del volumen… sube otra vez y al revés».
+- **Qué se probó:** cuatro reglas a 1 minuto fijadas antes de ver resultados. El IFVG del video y el del comentario (tras romper Asia, Londres o Nueva York) en el Nasdaq 100, 2011–2024; la idea de Rivera con más y con menos volumen en ocho activos, 2016–2024.
+- **Resultado:** ninguna pasa. Aciertan casi igual que entrar al azar a la misma hora con el mismo stop y objetivo, y pierden tras costos en las dos mitades ([resultados](../investigacion/LAB_R10_resultados.md)). Se corrió dos veces: Codex encontró que el volumen del segundo bajo se medía mal; corregido, el veredicto es el mismo.
+- **Pista, no adoptada:** pedir antes la ruptura de una sesión acierta 52,0 % contra 49,9 %, en 2.087 operaciones. No paga el costo.
+- Van 21 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
+
+## 28 de diciembre de 2026 · Claude · Por qué ninguna de sus ideas pasaba, y cómo pregunta ahora (LAB-PO1)
+
+- **Pedido de Rivera:** «sigue desarrollando el cerebro. q siga probando, q siga las simulaciones, las innovaciones».
+- **Qué pasaba:** de 3.988 ideas ninguna pasó, y casi ninguna podía. Con un solo activo y tres años de comprobación tendría que ganar unos 211 pb por operación. Las señales que sirven dan entre 20 y 80.
+- **Qué cambia:** la mitad de cada tanda son canastas (`probable/canastas.py`): la misma idea en 48 empresas o 14 fondos de sectores a la vez, contra su grupo. El error típico baja de 49,4 a 14,6 pb y no hay falsas alarmas de más: 0,88 % donde se espera 1 % ([resultados](../investigacion/LAB_PO1_resultados.md)). El examen es el mismo.
+- **Cuidado:** esas 48 empresas se eligieron sabiendo que crecieron. Una canasta de empresas no se apuesta, ni en su libro ficticio, si 1994–2015 no la confirma con las 49 industrias.
+- **No promete nada:** una ganancia de 20 pb seguiría sin verse (3 %). Con 40 pb la encontraría 24 de cada 100 veces, contra 1.
+- **Falta:** el sí de Rivera para fusionar.
+
 ## 28 de diciembre de 2026 · Claude · PROBABLE dibuja cómo podría seguir el gráfico (LAB-DB1 y LAB-DB2)
 
 - **Pedido de Rivera:** «que probable tenga su modelo predictivo de como riia los graficos», que analice «q fallo» y repita «muchisimas veces»; y que practique como mira Rivera: primero en días, «como una serpiente», luego el tramo parecido del mismo gráfico y al final los 15 minutos.
@@ -60,7 +97,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «sigue con el aprendizaje y el desarrollo de probable».
 - **Pregunta nueva:** ya se vio que esperar el momento no ayuda; ahora, qué empresas comprar. Mezcla fija de grandes baratas, rentables, prudentes y con impulso contra el índice, en cuatro regiones ([protocolo](../investigacion/LAB_QC1.md), [resultados](../investigacion/LAB_QC1_resultados.md)).
 - **Resultado:** cumple por poco las reglas en 1994–2024 (+0,76 % al año, p 0,047), pero desde 2010 da +0,10 %. Con fondos reales, 2016–2024, pierde 0,75 % al año contra su índice ([resultados](../investigacion/LAB_QC2_resultados.md)). **No se adopta.**
-- **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
+- **Práctica nocturna (LAB-70), apagada el 28-dic** con el sí de Rivera («a todo sii»): en 24.466 generaciones su mejor estrategia siguió 2,65 pb al día por debajo de comprar siempre. La reemplaza el experimentador, varias veces al día. Lo aprendido queda en la rama `laboratorio-lab70` y se retoma a mano.
 - Lección L-QC1. No toca órdenes ni lo que corre en vivo.
 
 ## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche

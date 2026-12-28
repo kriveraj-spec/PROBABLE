@@ -3360,5 +3360,110 @@
         "nota": "p ajustada por Holm. Seguir el rumbo a un mes, −1,91 pb frente a comprar siempre. Los altos y bajos, los tramos parecidos del mismo gráfico y los 15 minutos suben el error 0,08 % a una semana y 0,15 % a un mes. En el ensayo, un patrón débil escondido solo se demostró en 2 de 4 mundos. No se adopta"
       }
     }
+  },
+  {
+    "id": "LAB-PO1",
+    "descripcion": "Si las ideas de canasta (la misma regla en muchas empresas contra su grupo) tienen la mitad de ruido que las de un activo sin dar falsas alarmas; método, no busca ganancias",
+    "familia": "calibración",
+    "informacion": "error típico y falsas alarmas de reglas de un activo y de canasta en 2019-2021",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-PO1",
+    "documento": "investigacion/LAB_PO1_resultados.md",
+    "fases": {}
+  },
+  {
+    "id": "LAB-R10",
+    "descripcion": "Hueco invertido (IFVG) a 1 minuto, con y sin romper el extremo de Asia, Londres o Nueva York, y bajo más bajo que se recupera según el volumen del segundo bajo",
+    "familia": "lectura de gráficos",
+    "informacion": "Nasdaq 100 por minuto (HistData, 2011–2024) y ocho activos SIP con volumen (2016–2024); Holm sobre 4",
+    "frecuencia": "varias veces al día",
+    "etiqueta": "c1613c0",
+    "documento": "investigacion/LAB_R10.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00016,
+        "variantes": 4,
+        "potencia": 0.5,
+        "nota": "La mejor de las cuatro (IFVG tras romper Asia, Londres o Nueva York), por día y con costos; las cuatro pierden en las dos mitades",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-MM9",
+    "descripcion": "Los fondos cerrados de bonos municipales rebotan en enero más que MUB, por las ventas para pagar menos impuestos en diciembre",
+    "familia": "eventos",
+    "informacion": "fondos cerrados municipales de NYSE y AMEX contra MUB, 17 eneros 2008–2024; Holm sobre 2, dos mitades y 2020–2024 positivas y enero mejor que los otros meses",
+    "frecuencia": "anual",
+    "etiqueta": "f14a665",
+    "documento": "investigacion/LAB_MM9_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0082,
+        "exceso": 0.0137,
+        "variantes": 2,
+        "potencia": 0.75,
+        "nota": "p ajustada por Holm de P1, hasta la 4.ª sesión de enero: +137 pb netos. P2, hasta fin de enero: +231, p 0,012. 17 eneros, 2008–2024. Pasan las dos, pero 2009 pesa mucho y 2020–2024, los años que ningún artículo miró, quedan en +5 y +28. La etiqueta es el commit que subió las reglas antes de correr",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-MM9B",
+    "descripcion": "El rebote de enero de los fondos cerrados municipales aguanta costo doble, entrar un día después, quitar el mejor enero y descontar el riesgo",
+    "familia": "eventos",
+    "informacion": "los mismos 17 eneros de LAB-MM9; ataque escrito después de ver ese resultado; una ventana aguanta si cumple los cuatro",
+    "frecuencia": "anual",
+    "etiqueta": "33091e4",
+    "documento": "investigacion/LAB_MM9B_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0307,
+        "exceso": 0.0107,
+        "variantes": 8,
+        "potencia": 0.5,
+        "nota": "p más alta de los ataques que la piden en la ventana corta: costo doble, +107 pb netos. Las dos ventanas aguantan los cuatro ataques. Entrar un día después deja +97 (p 0,051) y +191 (p 0,032). Son los mismos 17 eneros de LAB-MM9, no datos nuevos. La potencia no se declaró y queda la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-AN1",
+    "descripcion": "Leer el gráfico paso a paso (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y calificar cada paso a 10 sesiones",
+    "familia": "gráficos",
+    "informacion": "velas SIP de 79 activos: lectura por pasos, con nota separada para tendencia, tramos parecidos, niveles y 15 minutos",
+    "frecuencia": "diaria",
+    "etiqueta": "fd554dd",
+    "documento": "investigacion/LAB_AN1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00144,
+        "variantes": 4,
+        "potencia": 0.5,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm. Seguir la conclusión, −14,4 pb a 10 sesiones frente a comprar siempre o a repartir al azar. Por paso, frente al azar: tendencia −1,0 puntos, tramos parecidos +0,5, objetivo −0,5, 15 minutos +0,2, conclusión −0,2. La credibilidad por combinación no mejora a la base. No se adopta como señal"
+      }
+    }
+  },
+  {
+    "id": "LAB-AN2",
+    "descripcion": "Rango que se ensancha (altos más altos y bajos más bajos) como aviso de caída, y altos y bajos bajando como aviso de rebote, a 10 sesiones en 49 industrias 1926–2015",
+    "familia": "gráficos",
+    "informacion": "cierres diarios de 49 industrias de Kenneth French 1926-2015: forma de los altos y bajos de la serpiente",
+    "frecuencia": "diaria",
+    "etiqueta": "719db3e",
+    "documento": "investigacion/LAB_AN2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00068,
+        "variantes": 2,
+        "potencia": 0.99,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm (H1 0,81; H2 0,56). 49 industrias, 1926–2015, 1.088.116 lecturas. Tras ensancharse rindió 6,8 pb más que el resto, al revés de la pista; el signo cambia entre mitades. Con altos y bajos bajando, −1,2 pb frente a subiendo. Una diferencia de 40 pb se habría visto. No se adopta"
+      }
+    }
   }
 ]

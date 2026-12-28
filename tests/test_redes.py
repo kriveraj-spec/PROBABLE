@@ -257,3 +257,8 @@ def test_el_resultado_de_la_prueba_llega_a_la_mente(carpeta):
     h = cli.mente._leer_jsonl(cli.HALLAZGOS)
     assert [x["doc"]["id"] for x in h] == ["I-1", "2401.1"] and h[1] == arxiv
     assert h[0]["util"] is False and h[0]["veredicto"] == "idea de redes: no pasa (LAB-R2: pierde)"
+
+
+def test_el_hueco_invertido_ya_se_probo_y_el_simple_no():
+    assert redes.concepto("IFVG con stop hunt") == redes.concepto("Hueco invertido a 1 minuto") == ("hueco invertido (IFVG)", "LAB-R10")
+    assert redes.concepto("Fair value gap a las 10") == ("hueco de valor (FVG)", "")
