@@ -861,6 +861,12 @@ Usa saltos diarios propios de 48 empresas separados según haya o no documento e
 En diseño no la superó: p = 0.351 (umbral 0.05), exceso medio +0.000 %, 2 variante(s). Juzgado en 2022–2024 con umbral 0,025. Sin documento en la SEC, en contra del salto: +38,2 pb netos en 2017–2021 (1164 saltos) y −38,7 pb en 2022–2024 (588, p 0,97). Con documento, a favor: +17,1 pb (537) y +6,6 pb (367, p 0,35). Ninguna pasa.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_NV3_resultados.md`.
 
+### LAB-R9: Dólar y yen en los días de pago de Japón (gotobi), por minuto: vender tras la fijación de las 09:55 de Tokio y comprar antes de ella, en años que los autores no miraron (2004–2015)
+
+Usa USD/JPY por minuto (HistData); Holm sobre 2, con frecuencia varias veces al mes.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_R9.md`.
+
 ### LAB-MM7: Las acciones que más suben de noche en un mes siguen ganando de noche el mes siguiente, y pierden de día
 
 Usa 134 empresas, velas diarias SIP 2016–2024, posteriores al artículo de Lou, Polk y Skouras (1993–2013); Holm sobre 2 y las dos mitades positivas, con frecuencia diaria.
