@@ -4,7 +4,8 @@ pase, y cuando se conoce el resultado mide el parecido, le pone causa al fallo y
 
     uv run python -m herramientas.dibujar          # dibuja lo que toque y califica lo que ya venció
 
-Escribe (rama `dibujante` en la nube). Los recorridos van en % desde el precio de partida: no se publican precios.
+Escribe (rama `dibujante` en la nube). Los recorridos van en % desde el precio de partida: no se publican precios,
+y lo que pasó se guarda redondeado a una décima de movimiento normal: es un dibujo, no una serie de datos.
 - `salidas/dibujos/ultimo.json`: la última previsión de cada activo y plazo, para la interfaz y las cuentas simuladas.
 - `salidas/dibujos/previsiones/AAAA-MM-DD.jsonl`: cada previsión, escrita una sola vez.
 - `salidas/dibujos/notas/AAAA-MM-DD.jsonl`: su nota, por la sesión en que venció. `aprendiz.json`: lo que lleva aprendido.
@@ -178,7 +179,7 @@ def calificar(cal: dict, aprendices: dict[str, db.Aprendiz], paneles: list[ojos.
                               "sorpresa": round(float(db.perdida(p[[j]], y[[j]])[0]), 4),
                               "sorpresa_base": round(float(-np.log(max(x["expertos"]["frecuencia"][y[j]], 1e-9))), 4),
                               "causa": None if bien else str(causa[j]), "dijo_pct": np.round(100 * np.expm1(top[j] * x["s"]), 3).tolist(),
-                              "real_pct": np.round(100 * np.expm1(real[j] * x["s"]), 3).tolist()})
+                              "real_pct": np.round(100 * np.expm1(np.round(real[j], 1) * x["s"]), 3).tolist()})
             aprendices[plazo].corregir({e: np.array([x["expertos"][e] for x in lote]) for e in EXPERTOS}, np.array([x["activo"] for x in lote]), y)
         hasta = dias_[v]
     return notas, hasta

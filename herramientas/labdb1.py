@@ -105,6 +105,53 @@ def parecidos(r: dict) -> pd.DataFrame:
     return pd.DataFrame({**out, "azar3": azar.max(axis=0)})
 
 
+def detalle(r: dict, titulo: str) -> list[str]:
+    """Todo lo que se cuenta de un plazo: elección, parecido, dibujos, calibración, causas y cortes."""
+    w, voc, y = r["v"], r["voc"], r["y"]
+    L = ["", f"## {titulo.capitalize()}", "", "Elección en 2020–2021 (error): " + ", ".join(f"{f} {x:.4f}" for f, x in r["notas"].items()) +
+          f". Base {r['base']}, elegida {r['forma']}. Frenos: {', '.join(f'{n} {x:g}' for n, x in r['frenos'].items())}. Aprendiz: parte de {r['inicio']}, paso {r['paso']}, olvido {r['olvido']} (de {len(r['vidas'])} vidas, "
+          f"error de {min(r['vidas'].values()):.4f} a {max(r['vidas'].values()):.4f}).", "",
+          "Error en 2022–2024: " + ", ".join(f"{f} {por_dia(w, x).mean():.4f}" for f, x in r["s"].items()) + ".", "",
+          "### ¿Se movió como el dibujo?", "",
+          f"Parecido: porcentaje de velas a medio movimiento normal o menos del dibujo. Acierto: {100 * db.PARECIDO:.0f} % de parecido o más.", "",
+          "| dibujo | parecido medio | acierto | el mejor de tres | acierto con tres |", "|---|---|---|---|---|"]
+    m = parecidos(r)
+    for f, n in (("azar", "al azar"), ("quieto", "línea quieta"), (r["base"], f"{r['base']} (sin mirar el dibujo)"), (r["forma"], f"{r['forma']} (mira el dibujo)"),
+                 ("aprende", "aprendiz (se corrige)")):
+        tres = f"{100 * m[f + '3'].mean():.1f} % | {100 * (m[f + '3'] >= db.PARECIDO).mean():.1f} %" if f + "3" in m else "— | —"
+        L.append(f"| {n} | {100 * m[f].mean():.1f} % | {100 * (m[f] >= db.PARECIDO).mean():.1f} % | {tres} |")
+    L += ["", "### Los dibujos", "", "| dibujo | termina en | salió | se le dio (aprendiz) |", "|---|---|---|---|"]
+    L += [f"| {db.nombre(voc[j])} | {voc[j][-1]:+.2f} | {100 * (y == j).mean():.1f} % | {100 * r['ps']['aprende'][:, j].mean():.1f} % |" for j in range(db.DIBUJOS)]
+    q, si = r["ps"]["aprende"].ravel(), np.eye(db.DIBUJOS, dtype=bool)[y].ravel()
+    caja = np.digitize(q, (0.02, 0.05, 0.1, 0.15, 0.2, 0.3))
+    L += ["", "### Lo que dijo y lo que pasó (aprendiz)", "", "| dijo | veces | pasó |", "|---|---|---|"]
+    L += [f"| {100 * q[caja == j].mean():.1f} % | {(caja == j).sum():,} | {100 * si[caja == j].mean():.1f} % |" for j in range(7) if (caja == j).any()]
+    top = voc[r["ps"]["aprende"].argmax(axis=1)]
+    falla = db.parecido(w["z"], top) < db.PARECIDO
+    lz = w["t"].activo.map(r["lazo"]).fillna(0).to_numpy(float)
+    c, _ = db.causas(w["z"][falla], top[falla], w["zn"][falla], w["spy"][falla], lz[falla])
+    L += ["", "### Qué falló", "", f"{falla.sum():,} dibujos fallados de {len(falla):,}. Causa: lo que, sabido de antemano, más habría bajado el error.", "",
+          "| causa | parte de los fallos |", "|---|---|"]
+    L += [f"| {db.CAUSAS[k]} | {100 * x:.1f} % |" for k, x in pd.Series(c).value_counts(normalize=True).items()]
+    if r["plazo"] == "dia":  # en los demás, dos dibujos seguidos comparten días y la causa se repite sola
+        g = pd.DataFrame({"a": w["t"].activo[falla].to_numpy(), "k": w["t"].k[falla].to_numpy(), "c": c})
+        antes = g.groupby(["a", "k"]).c.shift(1)
+        L += ["", (f"La causa se repite en el fallo siguiente del mismo activo el {100 * (g.c == antes)[antes.notna()].mean():.1f} % de las veces; "
+              f"por pura frecuencia sería {100 * (pd.Series(c).value_counts(normalize=True)**2).sum():.1f} %.")]
+    L += ["", "### Por cortes (mejora del error)", "", "| corte | dibujo frente a base | aprendiz frente a congelado | aprendiz frente a base |", "|---|---|---|---|"]
+    s, t = r["s"], w["t"]
+    cortes = [(str(z), t.fecha.dt.year.to_numpy() == z) for z in (2022, 2023, 2024)]
+    cortes += [(f"{(570 + 15 * (k + 1)) // 60}:{(570 + 15 * (k + 1)) % 60:02d}", t.k.to_numpy() == k) for k in sorted(t.k.unique())]
+    for n, z in cortes:
+        if z.any():
+            L.append(f"| {n} | " + " | ".join(f"{100 * (1 - s[a][z].mean() / s[b][z].mean()):+.2f} %" for a, b in
+                                             ((r["forma"], r["base"]), ("aprende", "congelado"), ("aprende", r["base"]))) + " |")
+    x = r["rumbo"]
+    L += ["", (f"Rumbo: {r['forma']} acierta si termina arriba o abajo el {100 * ((r['sube'] > 0) == (r['real'] > 0)).mean():.1f} % (subió el {100 * (r['real'] > 0).mean():.1f} %). "
+               f"Frente a comprar siempre, {x['media']:+.2f} pb (p {x['p']:.4f}).")]
+    return L
+
+
 def escribir(rs: dict[str, dict]) -> list[str]:
     ps = {}
     for n, p in enumerate(db.PLAZOS):
@@ -127,47 +174,7 @@ def escribir(rs: dict[str, dict]) -> list[str]:
           f"{x['p']:.4f} | {'pasa' if pasa['H4'] else 'no pasa'} |"), "",
           f"El error es la sorpresa media. Repartir a ciegas entre los {db.DIBUJOS} dibujos da {np.log(db.DIBUJOS):.4f}. La p de H1 a H3 exige más de {100 * MARGEN:.1f} % de mejora."]
     for p, r in rs.items():
-        w, voc, y = r["v"], r["voc"], r["y"]
-        L += ["", f"## {NOMBRE[p].capitalize()}", "", "Elección en 2020–2021 (error): " + ", ".join(f"{f} {x:.4f}" for f, x in r["notas"].items()) +
-              f". Base {r['base']}, elegida {r['forma']}. Frenos: {', '.join(f'{n} {x:g}' for n, x in r['frenos'].items())}. Aprendiz: parte de {r['inicio']}, paso {r['paso']}, olvido {r['olvido']} (de {len(r['vidas'])} vidas, "
-              f"error de {min(r['vidas'].values()):.4f} a {max(r['vidas'].values()):.4f}).", "",
-              "Error en 2022–2024: " + ", ".join(f"{f} {por_dia(w, x).mean():.4f}" for f, x in r["s"].items()) + ".", "",
-              "### ¿Se movió como el dibujo?", "",
-              f"Parecido: porcentaje de velas a medio movimiento normal o menos del dibujo. Acierto: {100 * db.PARECIDO:.0f} % de parecido o más.", "",
-              "| dibujo | parecido medio | acierto | el mejor de tres | acierto con tres |", "|---|---|---|---|---|"]
-        m = parecidos(r)
-        for f, n in (("azar", "al azar"), ("quieto", "línea quieta"), (r["base"], f"{r['base']} (sin mirar el dibujo)"), (r["forma"], f"{r['forma']} (mira el dibujo)"),
-                     ("aprende", "aprendiz (se corrige)")):
-            tres = f"{100 * m[f + '3'].mean():.1f} % | {100 * (m[f + '3'] >= db.PARECIDO).mean():.1f} %" if f + "3" in m else "— | —"
-            L.append(f"| {n} | {100 * m[f].mean():.1f} % | {100 * (m[f] >= db.PARECIDO).mean():.1f} % | {tres} |")
-        L += ["", "### Los dibujos", "", "| dibujo | termina en | salió | se le dio (aprendiz) |", "|---|---|---|---|"]
-        L += [f"| {db.nombre(voc[j])} | {voc[j][-1]:+.2f} | {100 * (y == j).mean():.1f} % | {100 * r['ps']['aprende'][:, j].mean():.1f} % |" for j in range(db.DIBUJOS)]
-        q, si = r["ps"]["aprende"].ravel(), np.eye(db.DIBUJOS, dtype=bool)[y].ravel()
-        caja = np.digitize(q, (0.02, 0.05, 0.1, 0.15, 0.2, 0.3))
-        L += ["", "### Lo que dijo y lo que pasó (aprendiz)", "", "| dijo | veces | pasó |", "|---|---|---|"]
-        L += [f"| {100 * q[caja == j].mean():.1f} % | {(caja == j).sum():,} | {100 * si[caja == j].mean():.1f} % |" for j in range(7) if (caja == j).any()]
-        top = voc[r["ps"]["aprende"].argmax(axis=1)]
-        falla = db.parecido(w["z"], top) < db.PARECIDO
-        lz = w["t"].activo.map(r["lazo"]).fillna(0).to_numpy(float)
-        c, _ = db.causas(w["z"][falla], top[falla], w["zn"][falla], w["spy"][falla], lz[falla])
-        L += ["", "### Qué falló", "", f"{falla.sum():,} dibujos fallados de {len(falla):,}. Causa: lo que, sabido de antemano, más habría bajado el error.", "",
-              "| causa | parte de los fallos |", "|---|---|"]
-        L += [f"| {db.CAUSAS[k]} | {100 * x:.1f} % |" for k, x in pd.Series(c).value_counts(normalize=True).items()]
-        g = pd.DataFrame({"a": w["t"].activo[falla].to_numpy(), "k": w["t"].k[falla].to_numpy(), "c": c})
-        antes = g.groupby(["a", "k"]).c.shift(1)
-        L += ["", (f"La causa se repite en el fallo siguiente del mismo activo el {100 * (g.c == antes)[antes.notna()].mean():.1f} % de las veces; "
-              f"por pura frecuencia sería {100 * (pd.Series(c).value_counts(normalize=True)**2).sum():.1f} %.")]
-        L += ["", "### Por cortes (mejora del error)", "", "| corte | dibujo frente a base | aprendiz frente a congelado | aprendiz frente a base |", "|---|---|---|---|"]
-        s, t = r["s"], w["t"]
-        cortes = [(str(z), t.fecha.dt.year.to_numpy() == z) for z in (2022, 2023, 2024)]
-        cortes += [(f"{(570 + 15 * (k + 1)) // 60}:{(570 + 15 * (k + 1)) % 60:02d}", t.k.to_numpy() == k) for k in sorted(t.k.unique())]
-        for n, z in cortes:
-            if z.any():
-                L.append(f"| {n} | " + " | ".join(f"{100 * (1 - s[a][z].mean() / s[b][z].mean()):+.2f} %" for a, b in
-                                                 ((r["forma"], r["base"]), ("aprende", "congelado"), ("aprende", r["base"]))) + " |")
-        x = r["rumbo"]
-        L += ["", (f"Rumbo: {r['forma']} acierta si termina arriba o abajo el {100 * ((r['sube'] > 0) == (r['real'] > 0)).mean():.1f} % (subió el {100 * (r['real'] > 0).mean():.1f} %). "
-                   f"Frente a comprar siempre, {x['media']:+.2f} pb (p {x['p']:.4f}).")]
+        L += detalle(r, NOMBRE[p])
     return [*L, "", "Fuente: velas SIP de Alpaca. Solo se publican resultados agregados. Es simulación: un dibujo probable no dice si conviene comprar."]
 
 
@@ -184,16 +191,17 @@ def guardar(rs: dict[str, dict], prf: np.ndarray) -> None:
     CALIBRACION.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
+def dicho(r: dict, plazo: str) -> pd.DataFrame:
+    """Lo que dijo el aprendiz en cada momento, sin precios: probabilidad de terminar arriba y movimientos en %."""
+    t, q, fin = r["v"]["t"], r["ps"]["aprende"], r["voc"][:, -1]
+    s = 100 * t.s.to_numpy(float)
+    return pd.DataFrame({"fecha": t.fecha.dt.date, "k": t.k, "activo": t.activo, "plazo": plazo, "sube": (q @ (fin > 0)).round(4),
+                         "espera_pct": (s * (q @ fin)).round(4), "normal_pct": s.round(3), "dibujo": q.argmax(axis=1)})
+
+
 def exportar(rs: dict[str, dict]) -> None:
-    """Lo que el aprendiz habría dicho en 2022–2024 con solo lo anterior a cada sesión, para probar cuentas simuladas.
-    Sin precios: probabilidad de terminar arriba, movimiento esperado y movimiento normal, en %."""
-    partes = []
-    for p, r in rs.items():
-        t, q, fin = r["v"]["t"], r["ps"]["aprende"], r["voc"][:, -1]
-        s = 100 * t.s.to_numpy(float)
-        partes.append(pd.DataFrame({"fecha": t.fecha.dt.date, "k": t.k, "activo": t.activo, "plazo": p, "sube": (q @ (fin > 0)).round(4),
-                                    "espera_pct": (s * (q @ fin)).round(4), "normal_pct": s.round(3), "dibujo": q.argmax(axis=1)}))
-    x = pd.concat(partes)
+    """Lo que el aprendiz habría dicho en 2022–2024 con solo lo anterior a cada sesión, para probar cuentas simuladas."""
+    x = pd.concat([dicho(r, p) for p, r in rs.items()])
     x[x.activo.isin(CUENTAS)].to_csv(HISTORIA, index=False, compression={"method": "gzip", "mtime": 0})
 
 

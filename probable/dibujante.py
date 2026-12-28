@@ -28,6 +28,7 @@ HORAS = (3, 11, 19, 25)  # cierran a las 10:30, 12:30, 14:30 y 16:00 de Nueva Yo
 PUNTOS_SEMANA = (6, 12, 19, 25)  # 11:15, 12:45, 14:30 y 16:00
 SESIONES = 5
 PLAZOS = {"dia": V, "semana": SESIONES * len(PUNTOS_SEMANA)}  # puntos de cada recorrido
+LEJOS = {"dia": 1, "semana": SESIONES, "mes": 21}  # sesiones que abarca; `mes` (LAB-DB2) usa un punto por cierre
 DIBUJOS = 12
 CERCA = 0.5  # una vela «se parece» si queda a medio movimiento normal o menos del dibujo
 PARECIDO = 0.7  # el dibujo acertó si se parecieron 7 de cada 10 velas
@@ -58,7 +59,7 @@ def recorridos(p: ojos.Panel, prf: np.ndarray, plazo: str) -> dict[str, np.ndarr
     salto[1:] = np.log(p.o[1:, 0]) - np.log(p.c[np.arange(n - 1), p.velas_dia[:-1] - 1])
     noche = pd.Series(salto**2).ewm(alpha=1 - ojos.LAM, ignore_na=True).mean().ffill().to_numpy()
     horas = HORAS if plazo == "dia" else (V - 1,)
-    lejos = 1 if plazo == "dia" else SESIONES
+    lejos = LEJOS[plazo]
 
     def corrido(x: np.ndarray, d: int) -> np.ndarray:
         y = np.full(x.shape, np.nan)
@@ -72,6 +73,11 @@ def recorridos(p: ojos.Panel, prf: np.ndarray, plazo: str) -> dict[str, np.ndarr
             cam = np.concatenate([c[:, k + 1:], corrido(c, 1)[:, :k + 1]], axis=1)
             noc = np.concatenate([np.zeros((n, V - 1 - k)), np.repeat(corrido(salto, 1)[:, None], k + 1, axis=1)], axis=1)
             var = s_resta[:, k] ** 2 + noche + s_dia[:, k] ** 2 * hecho[k]
+        elif plazo == "mes":  # solo cierres: aquí sí valen las sesiones cortas
+            fin_dia = np.where(p.completa, np.log(p.c)[np.arange(n), p.velas_dia - 1], np.nan)
+            cam = np.stack([corrido(fin_dia, d) for d in range(1, lejos + 1)], axis=1)
+            noc = np.cumsum([corrido(salto, d) for d in range(1, lejos + 1)], axis=0).T
+            var = lejos * (noche + s_dia[:, k] ** 2)
         else:
             q = len(PUNTOS_SEMANA)
             cam = np.concatenate([corrido(c, d)[:, PUNTOS_SEMANA] for d in range(1, SESIONES + 1)], axis=1)

@@ -55,7 +55,7 @@ def test_dibuja_antes_y_califica_despues(vivo):
     assert set(notas) == {f"{a}-dia-2026-10-05-{k}" for a in ("SPY", "A1") for k in (3, 25)}
     n = notas["A1-dia-2026-10-05-25"]
     c = b.loc[b.symbol == "A1"].assign(f=lambda s: s.timestamp.dt.date.astype(str)).groupby("f").close
-    assert n["real_pct"][-1] == pytest.approx(100 * (c.last()["2026-10-06"] / c.last()["2026-10-05"] - 1), abs=2e-3)
+    assert n["real_pct"][-1] == pytest.approx(100 * (c.last()["2026-10-06"] / c.last()["2026-10-05"] - 1), abs=0.06 * x["normal_pct"] * 3)
     assert n["acerto"] == (n["parecido"] >= db.PARECIDO) and (n["causa"] is None) == n["acerto"]
     estado = json.loads((carpeta / "d" / "aprendiz.json").read_text())["dia"]
     assert estado["b"] != antes and estado["hasta"] == "2026-10-06"

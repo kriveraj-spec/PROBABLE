@@ -880,3 +880,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa velas SIP de 15 minutos de 79 activos: forma entera del recorrido a una sesión y a una semana, con frecuencia intradía.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_DB1.md`.
+
+### LAB-DB2: Mirar el gráfico de lo grande a lo chico (altos y bajos en días, tramos parecidos del mismo activo y confirmación en 15 min) y dibujar a ciegas la semana y el mes siguientes
+
+Usa velas SIP de 79 activos: altos y bajos diarios, tramos parecidos del mismo activo y confirmación en 15 minutos, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_DB2.md`.
