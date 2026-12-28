@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 131 hipótesis (10258 variantes en diseño) y 116 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 132 hipótesis (10259 variantes en diseño) y 117 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -886,6 +886,12 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa residuo a dos horas de cada activo contra su beta de SPY, aprendido en línea con velas, volumen y contexto, con frecuencia 2 horas.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.060 %, 2 variante(s). Cobrarlo tras costos. Acierta 50,5 % contra 50,1 % al azar (p 0,048; 0,096 con Holm) y pierde 6,0 pb por apuesta tras costos. Los errores comunes bajan de 71 % a 51 % y la peor sesión de −104 a −38 pb..
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_NM1_resultados.md`.
+
+### LAB-MC1: Entre 4.000 cuentas con varias operaciones a la vez por mercado, las 40 elegidas cada 20 sesiones con lo pasado siguen ganando y superan a 1.000 monedas elegidas igual
+
+Usa persistencia de 4.000 caminos intradía de hasta dos noches con varias operaciones simultáneas por mercado, elegidos cada 20 sesiones, frente a 1.000 monedas, con frecuencia diaria.
+En diseño no la superó: p = 0.108 (umbral 0.05), exceso medio +0.013 %, 1 variante(s). Hacían falta las tres al 5 %: aparte de SPY +1,45 pb por sesión (p 0,091), tras costos +1,34 (p 0,108) y contra monedas elegidas igual +1,96 (p 0,025). La p es la mayor de las tres. 753 sesiones, 2022–2024. H4, entrar sin tope: −1,36 pb por dólar, p 0,96. La potencia no se declaró y queda la de por defecto.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC1.md`.
 
 ### LAB-DB1: Dibujar cómo seguirá el gráfico (12 formas con su probabilidad), medir el parecido con lo real y corregirse con la causa de cada fallo
 
