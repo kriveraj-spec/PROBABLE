@@ -898,3 +898,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa tendencia, ruptura, rebote y retroceso en velas de 30 minutos a 13 y 65 velas, en 63 activos, frente a copias del mismo activo y duración entradas al azar, con frecuencia horas.
 En diseño no la superó: p = 0.77 (umbral 0.05), exceso medio -0.035 %, 1 variante(s). 148.456 operaciones, 36 meses. Deja −13,7 pb por operación tras costos y −3,5 pb frente a las copias (mitades −6,4 y −0,5). Coins −74,6 pb y memecoins −67,2 pb por operación, casi todo costo en las coins. La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TM1_resultados.md`.
+
+### LAB-PO1: Si las ideas de canasta (la misma regla en muchas empresas contra su grupo) tienen la mitad de ruido que las de un activo sin dar falsas alarmas; método, no busca ganancias
+
+Usa error típico y falsas alarmas de reglas de un activo y de canasta en 2019-2021, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_PO1.md`.
