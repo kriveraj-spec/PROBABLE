@@ -147,6 +147,11 @@ function dibujar() {
       if (gs.length) {
         g.strokeStyle = TRAZO[0]; g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath(); gs.forEach(([a, z], i) => i ? g.lineTo(a, y(z)) : g.moveTo(a, y(z))); g.lineTo(x(v.length - 1), y(velas.at(-1)[4])); g.stroke();
         g.fillStyle = TRAZO[0]; gs.forEach(([a, z]) => { g.beginPath(); g.arc(a, y(z), 4, 0, 7); g.fill(); });
+        gs.forEach(([a, z], i) => { // cada alto contra el alto anterior y cada bajo contra el bajo anterior
+          if (i < 2 || i < gs.length - 4) return;
+          const alto = z > gs[i - 1][1], t = `${alto ? 'Alto' : 'Bajo'} más ${z > gs[i - 2][1] ? 'alto' : 'bajo'}`, w = g.measureText(t).width;
+          rotulos.push([t, Math.max(4, Math.min(a - w / 2, ancho - w - 24)), y(z) + (alto ? -14 : 14), w, TRAZO[0]]);
+        });
       }
       g.restore();
     }
