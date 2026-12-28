@@ -234,3 +234,29 @@ def test_con_precios_al_azar_que_suben_la_prueba_no_ve_ventaja():
     r = labtm1.resumir(o)
     error = 1e4 * o.loc[o.vuelta == 0].neto.std() / np.sqrt(r["n"] / 8)  # las lecturas se pisan: menos casos de los que parece
     assert r["n"] > 300 and abs(r["neto"] - r["copia"]) < 3 * error
+
+
+def test_una_pasada_entera_guarda_informa_y_no_repite(tmp_path, monkeypatch):
+    for k in ("LIBRO", "INFORME", "MEDIDO"):
+        monkeypatch.setattr(hm, k, tmp_path / k.lower())
+    ahora = datetime.now(UTC)
+    vs = {s: _velas(500, semilla=i, deriva=0.003, fin=ahora) for i, s in enumerate(("BTC/USD", "PEPE/USD", "SPY"))}
+    cli = Alpaca({s: float(v.close.iloc[-1]) for s, v in vs.items()})
+    cli.get_clock = lambda: SimpleNamespace(is_open=False)
+    cli.get_account = lambda: SimpleNamespace(equity="100000")
+    cli.get_all_positions = lambda: [SimpleNamespace(symbol=s.replace("/", ""), qty=str(q)) for s, q in cli.pos.items() if q]
+    cli.get_orders = list
+    monkeypatch.setattr(hm, "lista_cripto", lambda c: {s: {"minimo": 0.0, "paso": 1e-6} for s in ("BTC/USD", "PEPE/USD")})
+    monkeypatch.setattr(hm, "velas", lambda ss, a, b: {s: v for s, v in vs.items() if s in ss})
+    monkeypatch.setattr(hm, "pensar_cerebro", lambda ss, a: {})
+    hm.pasada(cli, True)
+    ops = hm.leer_libro()["ops"]
+    assert {o["simbolo"] for o in mk.abiertas(ops)} == {"BTC/USD", "PEPE/USD"}  # con la bolsa cerrada, solo cripto
+    assert mk.en_libro(ops) == pytest.approx(cli.pos)
+    assert "dinero simulado" in hm.INFORME.read_text(encoding="utf-8")
+    n = len(cli.ordenes)
+    hm.pasada(cli, True)
+    assert len(cli.ordenes) == n
+    hm.LIBRO.unlink()
+    with pytest.raises(RuntimeError, match="no son mías"):  # sin libro no toca lo que encuentre
+        hm.pasada(cli, True)
