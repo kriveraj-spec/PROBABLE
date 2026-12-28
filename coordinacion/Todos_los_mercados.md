@@ -1,0 +1,60 @@
+# PROBABLE en todos los mercados
+
+Pedido de Rivera (28 de diciembre de 2026): que PROBABLE esté en todos los mercados de Alpaca, también coins y memecoins; que entre seguido, con varias operaciones a la vez en cada uno y con el cerebro que tiene ahora. **Todo es dinero simulado**, en una cuenta paper aparte. La cuenta de siempre no cambia, así se comparan.
+
+## Qué hace
+
+Cada media hora, las 24 horas, mira todos los activos. La bolsa solo se opera cuando está abierta; las coins, siempre.
+
+| mercado | parte del dinero |
+|---|---:|
+| Fondos de EE. UU. | 25 % |
+| Empresas | 15 % |
+| Otros países | 15 % |
+| Coins | 15 % |
+| Materias primas y mineras | 12 % |
+| Bonos | 8 % |
+| Monedas | 5 % |
+| Memecoins | 5 % |
+
+- **Siempre adentro:** el 35 % del dinero se queda comprado, repartido en todos los mercados.
+- **Metiéndole:** el resto entra y sale según el gráfico, con hasta 24 operaciones a la vez por activo.
+- **Cada operación** anota antes de entrar su porqué, su objetivo, su freno y cuánto puede durar.
+- **El cerebro actual opina:** si una señal suya ganó su voto, entra por ella. Si se inclina en contra de un activo, las entradas del gráfico van a la mitad.
+- **Aprende:** pone más en lo que viene ganando en ese mercado y menos en lo que pierde.
+- **Cuida la plata:** no usa deuda, no entra si el objetivo no cubre 3 veces el costo, no entra con datos viejos, y si pierde 2 % en el día deja de abrir hasta el siguiente.
+- **Control:** una moneda al aire hace lo mismo sin mandar órdenes. Si una razón no le gana a la moneda, no sabe nada.
+
+## Qué esperar
+
+La misma regla, probada con 2022–2024 en 63 activos, **no ganó** ([LAB-TM1](../investigacion/LAB_TM1_resultados.md)). De cada US$100 puestos en una operación:
+
+| mercado | resultado medio tras costos |
+|---|---:|
+| Empresas | +US$0,27 |
+| Fondos de EE. UU. | +US$0,04 |
+| Materias primas y mineras | +US$0,03 |
+| Otros países | +US$0,02 |
+| Bonos | −US$0,03 |
+| Monedas | −US$0,05 |
+| Memecoins | −US$0,67 |
+| Coins | −US$0,75 |
+
+- En coins se pierde casi lo mismo entrando al azar: es el costo. Alpaca cobra 0,25 % al comprar y 0,25 % al vender, más la diferencia entre los dos precios.
+- En conjunto quedó un poco por debajo de entrar al azar en los mismos activos (p 0,77), así que el gráfico solo no acertó el momento.
+- No se pudo probar lo que opina el cerebro ni el tamaño que aprende de sus operaciones. Eso se ve en vivo.
+- Con estas reglas no se propone dinero real. La cuenta sirve para practicar y aprender.
+
+## Qué tiene que hacer Rivera (una sola vez)
+
+1. Entrar a [Alpaca](https://app.alpaca.markets), tocar el número de la cuenta paper arriba a la izquierda y elegir **Open New Paper Account**.
+2. Con la cuenta nueva elegida, generar sus claves (**API Keys → Generate**).
+3. Guardarlas en [los secretos de GitHub](https://github.com/kriveraj-spec/PROBABLE/settings/secrets/actions) con estos nombres exactos: `ALPACA_MERCADOS_API_KEY` y `ALPACA_MERCADOS_SECRET_KEY`. Nunca en el chat.
+
+Sin esas claves no manda ninguna orden. Si por error se guardan las de la cuenta de siempre, se da cuenta y no opera.
+
+## Ver cómo va y apagarlo
+
+- Marcador: `coordinacion/Mercados.md` en la rama `mercados`, al día en cada pasada.
+- Apagar: crear el archivo `coordinacion/APAGAR_MERCADOS` en main. No abre ni cierra nada más; lo comprado se queda en la cuenta simulada.
+- Lo que falta: conectar el modelo que dibuja el gráfico (PR 295) cuando esté en main.
