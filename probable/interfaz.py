@@ -11,6 +11,7 @@ from functools import lru_cache
 import pandas as pd
 
 from probable import cot, lectura, mente, movimientos, mundo, trader
+from probable.dibujante import CAUSAS
 from probable.estrategias_diarias import ESTRATEGIAS
 from probable.observador import GRUPOS
 
@@ -78,6 +79,14 @@ def grandes(s: mente.Saber, a: str) -> list[str]:
     return [movimientos.frase(x) for x in sorted(xs, key=lambda x: x["publicado"], reverse=True)[:4]]
 
 
+def futuro(s: mente.Saber, a: str) -> dict | None:
+    """Cómo cree que seguirá el gráfico, por plazo, y sus últimos dibujos junto a lo que pasó."""
+    xs = {x["plazo"]: {k: x[k] for k in ("sesion", "desde", "vence", "sube", "normal_pct", "porque", "dibujos")} for x in s.dibujos.get("previsiones") or [] if x["activo"] == a}
+    notas = [{k: n[k] for k in ("plazo", "sesion", "k", "parecido", "quieto", "acerto", "dijo", "salio", "causa", "dijo_pct", "real_pct")}
+             | {"causa": CAUSAS.get(n["causa"], "")} for n in s.dibujos.get("ultimas_notas") or [] if n["activo"] == a]
+    return {"plazos": xs, "notas": notas[-3:][::-1]} if xs or notas else None
+
+
 def fechas(s: mente.Saber, ahora: datetime, dias: int = 35) -> list[dict]:
     """Lo que viene en el calendario y PROBABLE vigila: sus señales con evidencia y los anuncios de la Fed."""
     hoy = ahora.astimezone(mente.NY).date()
@@ -98,7 +107,7 @@ def activo(s: mente.Saber, d: trader.Decision, ahora: datetime) -> dict:
     return {
         "a": a, "nombre": NOMBRES.get(a, a), "grupo": _grupo(a), "precio": d.precio, "dia": m.get("dia"), "accion": d.accion, "porque": d.porque,
         "inclina": d.inclina, "a_favor": d.a_favor, "opinan": d.opinan, "lado": d.lado, "salida": d.salida, "proxima": d.proxima,
-        "extremo": d.al_extremo, "noticias": noticias(s, a, ahora), "espera": mundo.frase_esperado(e) if (e := mundo.esperado(s, a, ahora)) else "",
+        "extremo": d.al_extremo, "noticias": noticias(s, a, ahora), "futuro": futuro(s, a), "espera": mundo.frase_esperado(e) if (e := mundo.esperado(s, a, ahora)) else "",
         "cot": cot.contar(s.cot, a, ahora.astimezone(mente.NY).date()) or "", "grandes": grandes(s, a),
         "voces": [{"familia": v.familia, "lado": v.lado, "texto": v.texto, "vieja": v.vieja, "fecha": v.fecha} for v in d.voces],
         "indicadores": indicadores(s, a),
@@ -133,7 +142,7 @@ def estado(s: mente.Saber, ahora: datetime) -> dict:
         "proxima": {"fecha": prox["entrada"], "nombre": prox["nombre"]} if prox else None,
         "fechas": fechas(s, ahora),
         "marcador": {"inclina": trader.marcador(s.trader), "planes": trader.marcador_planes(s.planes)},
-        "cuentas": _cuentas(s), "activos": [activo(s, d, ahora) for d in ds],
+        "dibujante": s.dibujos.get("marcador") or None, "cuentas": _cuentas(s), "activos": [activo(s, d, ahora) for d in ds],
     }
 
 
