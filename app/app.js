@@ -163,7 +163,7 @@ function dibujar() {
     }
     metas(lec).map((z, i) => i ? [z, 'Me equivoqué', C.baja] : [z, 'Debería tocar', C.sube]).forEach(([z, t, c]) => {
       if (z == null) return; g.strokeStyle = c; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(Math.max(0, ancho - 60), y(z)); g.lineTo(W - eje, y(z)); g.stroke(); g.setLineDash([]);
-      pastillas.push({y: y(z), t: num(z), c, nota: t, abajo: z < velas.at(-1)[4]});
+      pastillas.push({y: y(z), t: num(z), c, nota: t, abajo: z < (velas.at(-1)?.[4] ?? yo.precio)});
     });
   }
   // plan: zona que se gana y zona que se pierde
