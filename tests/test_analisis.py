@@ -157,3 +157,20 @@ def test_laban2_nota_un_ensanche_que_cae_y_no_mira_el_futuro():
     peor = t.assign(real=t.real - 0.03 * ancho)
     assert laban2.juzgar(peor)["pasa"]["H1"] and laban2.brechas(peor)["H1"] > laban2.brechas(t)["H1"] + 290
     assert any("| H2 " in x for x in laban2.escribir(t))
+
+
+def test_las_chances_al_cierre_cuentan_tambien_los_huecos():
+    g = np.random.default_rng(5)
+    d = precios(400, 5)
+    d["open"] = d.close.shift(1).fillna(100) * np.exp(g.normal(0, 0.02, len(d)))  # abre con huecos grandes
+    d["high"], d["low"] = d[["open", "high", "close"]].max(axis=1), d[["open", "low", "close"]].min(axis=1)
+    p, c = pn.preparar(d), float(d.close.iloc[-1])
+    pl = {"lado": 1, "entrada": c, "stop": c * 0.9, "objetivo1": c * 1.01}  # el objetivo queda dentro del hueco típico
+    plan, cierre = pn.chances(p, len(d) - 1, pl), pn.chances(p, len(d) - 1, pl, al_cierre=True)
+    assert cierre["objetivo"] > plan["objetivo"] and abs(sum(cierre.values()) - 1) < 1e-9
+
+
+def test_un_movimiento_minimo_tambien_cuenta_como_acierto():
+    r = {p: {"lado": 1} for p in an.PASOS} | {"objetivo": None}
+    n = an.calificar(r, np.array([[100, 100.1, 99.9, 100.04]] * an.PLAZO), 100.0)
+    assert n["fin_pct"] == 0 and n["signo"] == 1 and n["pasos"]["conclusion"]

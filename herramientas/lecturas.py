@@ -58,7 +58,7 @@ def marcador(notas: list[dict]) -> dict:
     for p in an.PASOS:
         x = [n for n in notas if n["pasos"][p] is not None]
         if x:
-            sube = np.array([n["fin_pct"] > 0 for n in x])
+            sube = np.array([n["signo"] > 0 for n in x])
             lado = np.array([n["lados"][p] for n in x])
             base = np.mean([n["p_toca"] for n in x]) if p == "objetivo" else an.al_azar(lado, sube.mean())
             out[p] = {"n": len(x), "acierto": round(float(np.mean([n["pasos"][p] for n in x])), 4), "base": round(float(base), 4),
@@ -80,7 +80,7 @@ def calificar(pasadas: list[dict], diarias: dict[str, pd.DataFrame], cerradas: l
         r = {p: {"lado": x["lados"][p]} for p in an.PASOS} | {"objetivo": x["objetivo"]}
         n = an.calificar(r, sigue.to_numpy(float), float(base))
         out.append({"activo": x["activo"], "sesion": x["sesion"], "vencio": cerradas[i], "lados": x["lados"], "clave": x["clave"],
-                    "p_toca": x["objetivo"] and x["objetivo"]["p_toca"], **n, "bien": bool(x["inclina"] * n["fin_pct"] > 0)})
+                    "p_toca": x["objetivo"] and x["objetivo"]["p_toca"], **n, "bien": bool(x["inclina"] * n["signo"] > 0)})
     return out
 
 

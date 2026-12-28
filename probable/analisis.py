@@ -192,7 +192,7 @@ def historia(d: pd.DataFrame, corto: pd.DataFrame, caminos: int = 500) -> pd.Dat
              "accion": accion, "real": float(c[t + PLAZO] - c[t]), "sube": float((z[cerca, -1] > 0).mean()), "toco": np.nan, "p_toca": np.nan,
              "forma": forma(serp[t, ALTOS], serp[t, BAJOS]), "barrida": int(bar[t])}
         pl = pn.planear(v, lado) if lado else None
-        ch = pn.chances(p, t, pl, semilla=t, caminos=caminos) if pl else None
+        ch = pn.chances(p, t, pl, semilla=t, caminos=caminos, al_cierre=True) if pl else None
         if ch:
             f |= {"toco": toco(pl, v4[t + 1:t + 1 + PLAZO]), "p_toca": ch["objetivo"]}
         filas.append(f)
@@ -285,7 +285,7 @@ def leer(d: pd.DataFrame, sesion: float, dos_horas: float, memoria: dict, antes:
 
     # 3. Qué debería tocar y qué lo desmiente.
     pl = pn.planear(v, lado) if lado else None
-    ch = pn.chances(p, t, pl) if pl else None
+    ch = pn.chances(p, t, pl, al_cierre=True) if pl else None
     r["objetivo"] = None
     if ch:
         toca, no = (dist(np.log(pl[k])) for k in ("objetivo1", "stop"))
@@ -325,4 +325,5 @@ def calificar(r: dict, dias: np.ndarray, cierre: float) -> dict:
         pasos["objetivo"] = q == 1
         que += {1: " y tocó primero lo que debía", -1: " y tocó primero lo que desmentía la lectura", 0: " y no tocó ninguno de los dos niveles"}[q]
     # Falla el primer paso, en el orden de la lectura, que apuntó mal: los de después se apoyan en él.
-    return {"pasos": pasos, "fallo": next((p for p in PASOS[:-1] if pasos[p] is False), None), "paso": que[0].upper() + que[1:] + ".", "fin_pct": round(100 * fin, 1)}
+    return {"pasos": pasos, "fallo": next((p for p in PASOS[:-1] if pasos[p] is False), None), "paso": que[0].upper() + que[1:] + ".", "fin_pct": round(100 * fin, 1),
+            "signo": int(np.sign(fin))}

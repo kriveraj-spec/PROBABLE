@@ -56,3 +56,7 @@ Objeción: «potencia insuficiente: con estos datos el efecto esperado no se det
 ```propuesta
 {"id": "LAB-AN1", "mecanismo": "Los inversores ajustan sus carteras poco a poco y miran los mismos altos, bajos y niveles; si es así, la tendencia, lo que siguió a tramos parecidos del mismo activo y su confirmación en 15 minutos dirían hacia dónde va y qué nivel toca primero en las diez sesiones siguientes", "referencia": "Moskowitz, Ooi y Pedersen 2012 (Time series momentum, J. Financial Economics); Lo, Mamaysky y Wang 2000 (Foundations of Technical Analysis, J. Finance)", "informacion": "velas SIP de 79 activos: lectura por pasos, con nota separada para tendencia, tramos parecidos, niveles y 15 minutos", "frecuencia": "diaria", "variantes": 4, "n_esperado": 750, "sigma": 0.1, "efecto_esperado": 0.01}
 ```
+
+## Corrección del 28 de diciembre, después de ver el resultado
+
+La revisión de Codex encontró que H3 comparaba dos cosas distintas. Lo que pasó se contaba desde el cierre, con huecos incluidos; la probabilidad simulada, en cambio, dejaba fuera los futuros que abrían ya pasado un nivel, porque así se usa en los planes de LAB-PL1. Ahora la simulación también cuenta desde el cierre. Se repite el estudio con los mismos datos y umbrales: solo puede cambiar H3 y la base del paso «qué debería tocar». No es una prueba nueva, y el primer resultado queda en el historial de Git.
