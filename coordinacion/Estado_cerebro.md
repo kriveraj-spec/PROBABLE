@@ -904,3 +904,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa posiciones en corto que FINRA publica dos veces al mes, 1.000 empresas, junio de 2021 a 2024, posteriores al artículo de Hong y otros (1988–2012); Holm sobre 2 y las dos mitades positivas, con frecuencia quincenal.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.391 %, 2 variante(s). P ajustada por Holm, neta de costos. Menos contra más apostadas en contra −39,1 pb por periodo de dos semanas (−17,2 antes de costos, p 0,74); comprar las menos apostadas contra la media −47,5 (−42,0 antes de costos, p 0,97). 84 periodos, junio de 2021 a 2024. No pasa ninguna. La etiqueta es el commit que subió las reglas; cd8748e corrigió mercado y fondos antes de correr.
 Estimación interna de ventaja: 3.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MM8_resultados.md`.
+
+### LAB-MM9: Los fondos cerrados de bonos municipales rebotan en enero más que MUB, por las ventas para pagar menos impuestos en diciembre
+
+Usa fondos cerrados municipales de NYSE y AMEX contra MUB, 17 eneros 2008–2024; Holm sobre 2, dos mitades y 2020–2024 positivas y enero mejor que los otros meses, con frecuencia anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM9.md`.
