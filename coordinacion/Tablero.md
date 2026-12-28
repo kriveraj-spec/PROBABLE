@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Ideas con plazos de uno a tres meses (LAB-WF2)
+
+- **Pedido de Rivera:** «sigue con todos los hilos». Era la pista de LAB-WF1: operar menos para que el costo pese menos.
+- **Resultado:** **no pasa.** Pareció ganar +33,3 pb por operación (p 0,069). En 48 mercados inventados, sin nada que encontrar, la misma cuenta dio +31,1: el error era de la medida ([resultados](../investigacion/LAB_WF2_resultados.md)). Lección L-WF2.
+- **Qué cambia:** no se suman esos plazos al experimentador y la familia se cierra. LAB-WF1 se revisó igual y se mantiene.
+
 ## 28 de diciembre de 2026 · Claude · ¿Su manera de elegir ideas gana? (LAB-WF1)
 
 - **Pedido de Rivera:** «sigue con todos los hilos».

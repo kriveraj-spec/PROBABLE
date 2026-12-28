@@ -1,13 +1,18 @@
 """LAB-WF2: lo mismo que LAB-WF1, con ideas que se mantienen uno, dos o tres meses (investigacion/LAB_WF2.md)
 
-Uso: uv run python -m herramientas.labwf2 CARPETA_DATOS"""
+Uso: uv run python -m herramientas.labwf2 CARPETA_DATOS
+     uv run python -m herramientas.labwf2 azar      # el mismo estudio en 48 mercados inventados sin nada que encontrar"""
 
 from __future__ import annotations
 
 import json
 import sys
 from contextlib import contextmanager
+from multiprocessing import Pool
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
 
 from herramientas import labwf1
 from probable import canastas
@@ -51,8 +56,32 @@ def plazos_largos():
         ex.DIAS, labwf1.elegida, labwf1.p_meses.__defaults__ = antes
 
 
+def mundo_al_azar(semilla: int, desde: str = "1994-01-03", hasta: str = "2024-12-31") -> ex.Mercado:
+    """Precios sin memoria: nadie puede ganar aquí más que un día cualquiera."""
+    rng = np.random.default_rng(semilla)
+    ses = [d.date() for d in pd.bdate_range(desde, hasta)]
+    cols = [*ml.REPRESENTANTES, *(f"I49_{k}" for k in range(12)), *(f"I12_{k}" for k in range(9))]
+    r = rng.normal(0, 0.01, (len(ses), len(cols))) + rng.normal(0.0003, 0.008, (len(ses), 1))
+    return ex.Mercado(pd.DataFrame(100 * np.cumprod(1 + r, 0), index=ses, columns=cols), dict.fromkeys(cols, 4e-4))
+
+
+def en_el_azar(semilla: int, ideas: int = 900) -> dict:
+    with plazos_largos():
+        return labwf1.estudio(mundo_al_azar(semilla), ideas)
+
+
+def azar(semillas: range = range(10, 58)) -> dict:
+    with Pool() as p:
+        r = p.map(en_el_azar, semillas)
+    return {g: {"media_pb": round(float(np.mean([x[g]["media_pb"] for x in r])), 1),
+                "falsas_alarmas": round(float(np.mean([x[g]["p"] < 0.05 for x in r])), 3)} for g in ("todo", "un_activo", "canasta")}
+
+
 def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    if carpeta == "azar":
+        print(json.dumps(azar(), ensure_ascii=False, indent=1))
+        return
     m = ml.mercado(Path(carpeta) / "memoria_larga")
     with plazos_largos():
         r = labwf1.estudio(m)

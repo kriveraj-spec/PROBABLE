@@ -3492,7 +3492,16 @@
     "informacion": "proceso completo de elección de ideas mantenidas 20, 40 y 60 sesiones, repetido cada año con el pasado, 1994-2024",
     "frecuencia": "mensual",
     "etiqueta": "LAB-WF2",
-    "documento": "investigacion/LAB_WF2.md",
-    "fases": {}
+    "documento": "investigacion/LAB_WF2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0689,
+        "exceso": 0.0033,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "9.614 operaciones, 2000–2024: +33,3 pb por operación. En 48 mercados inventados la misma cuenta da +31,1 y 21 % de falsas alarmas: la p es optimista y la ganancia es de la medida. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
   }
 ]
