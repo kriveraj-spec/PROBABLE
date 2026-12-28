@@ -3305,6 +3305,25 @@
     }
   },
   {
+    "id": "LAB-MM8",
+    "descripcion": "Las acciones con más posiciones en corto para su volumen rinden menos que las que tienen pocas en las dos semanas siguientes a publicarse",
+    "familia": "informacion_externa",
+    "informacion": "posiciones en corto que FINRA publica dos veces al mes, 1.000 empresas, junio de 2021 a 2024, posteriores al artículo de Hong y otros (1988–2012); Holm sobre 2 y las dos mitades positivas",
+    "frecuencia": "quincenal",
+    "etiqueta": "ebaafeb",
+    "documento": "investigacion/LAB_MM8_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.003905,
+        "variantes": 2,
+        "potencia": 0.3,
+        "nota": "p ajustada por Holm, neta de costos. Menos contra más apostadas en contra −39,1 pb por periodo de dos semanas (−17,2 antes de costos, p 0,74); comprar las menos apostadas contra la media −47,5 (−42,0 antes de costos, p 0,97). 84 periodos, junio de 2021 a 2024. No pasa ninguna. La etiqueta es el commit que subió las reglas; cd8748e corrigió mercado y fondos antes de correr",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-DB1",
     "descripcion": "Dibujar cómo seguirá el gráfico (12 formas con su probabilidad), medir el parecido con lo real y corregirse con la causa de cada fallo",
     "familia": "gráficos",
