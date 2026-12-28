@@ -31,16 +31,22 @@ VISTAS = ("hora", "distancia", "ojos")
 # Segundos entre pedidos: 150 por minuto como mucho, bajo el límite de 200, para no estorbar a la cuenta paper. Alpaca
 # cuenta minutos (no velas de 15) en cada página, así que los 79 activos son unas 10.000 páginas: algo más de una hora.
 PAUSA = 0.4
+ESPERAS = 30  # veces que se espera un minuto si otro trabajo agotó el cupo
 _turno, _ultimo = threading.Lock(), [0.0]
 
 
 def _pedir(params: dict) -> dict:
-    with _turno:
-        time.sleep(max(0.0, _ultimo[0] + PAUSA - time.monotonic()))
-        _ultimo[0] = time.monotonic()
-    r = requests.get("https://data.alpaca.markets/v2/stocks/bars", params=params, timeout=60,
-                     headers={"APCA-API-KEY-ID": os.environ["ALPACA_API_KEY"],
-                              "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET_KEY"]})
+    for _ in range(ESPERAS):
+        with _turno:
+            time.sleep(max(0.0, _ultimo[0] + PAUSA - time.monotonic()))
+            _ultimo[0] = time.monotonic()
+        r = requests.get("https://data.alpaca.markets/v2/stocks/bars", params=params, timeout=60,
+                         headers={"APCA-API-KEY-ID": os.environ["ALPACA_API_KEY"],
+                                  "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET_KEY"]})
+        if r.status_code != 429:
+            break
+        with _turno:  # el cupo es de toda la cuenta: callan todos los hilos un minuto y dejan paso a lo que corre en vivo
+            _ultimo[0] = max(_ultimo[0], time.monotonic() + 60)
     r.raise_for_status()
     return r.json()
 

@@ -15,8 +15,9 @@ const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct
 const dia = f => { const [, m, d] = String(f).slice(0, 10).split('-'); return +d + ' ' + MES[m - 1]; };
 const lima = (t, op) => new Date(t).toLocaleString('es-PE', {timeZone: 'America/Lima', hour12: false, ...op});
 const COLOR = {COMPRAR: '#7fe3ad', VENDER: '#ff9d96', MANTENER: '#d3bcff', ESPERAR: '#b7c3ff'};
+const TRAZO = ['#ffd479', '#8fd3ff', '#d3bcff', '#8b8b95', '#8b8b95']; // un color por dibujo, del más al menos probable
 const CORTOS = ['15m', '1H', '4H'], PLAZOS = [...CORTOS, 'D', 'S', 'M'];
-const CAPAS = {medias: 'Medias', bandas: 'Bollinger', rsi: 'RSI', macd: 'MACD', niveles: 'Niveles', plan: 'Plan', rango: 'Rango'};
+const CAPAS = {medias: 'Medias', bandas: 'Bollinger', rsi: 'RSI', macd: 'MACD', niveles: 'Niveles', plan: 'Plan', rango: 'Rango', futuro: 'Dibujos'};
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let datos, yo, plazo = 'D', velas = [], ficha = 'plan', filtro = 'todos', leyendo = 0, ultimo = null, carga = 0, falta = '';
@@ -59,6 +60,8 @@ async function cargarVelas(callado) {
 }
 
 // ------------------------------------------------------------ gráfico
+// el dibujo de ese plazo, si todavía no venció
+const vigente = k => { const x = yo.futuro?.plazos[k]; return x && Date.parse(x.vence) > Date.now() ? x : null; };
 const media = (v, n) => { let s = 0; return v.map((x, i) => (s += x[4], i >= n && (s -= v[i - n][4]), i >= n - 1 ? s / n : null)); };
 const ema = (xs, k) => { const a = 2 / (k + 1); let e; return xs.map(x => e = e == null ? x : e + a * (x - e)); };
 function calcular(v) { // RSI 14, MACD 12-26-9 y Bollinger 20-2 sobre los cierres que se ven en este plazo
@@ -111,6 +114,19 @@ function dibujar() {
     g.save(); g.beginPath(); g.rect(0, 0, W - eje, alto); g.clip();
     g.fillStyle = '#a9b8ff2b'; g.fill(fig); g.strokeStyle = '#a9b8ff99'; g.lineWidth = 1; g.setLineDash([3, 4]); g.stroke(fig); g.setLineDash([]);
     if (!chico) { g.fillStyle = C.hielo; g.textAlign = 'center'; hs.forEach(z => { if (y(z.hi) > 22) g.fillText(z.h + ' d', fx(z.h), y(z.hi) - 10); }); }
+    g.restore();
+  }
+  // dibujos: los tres recorridos más probables de la semana, clavados en el cierre y el día en que se hicieron. Lo que ya
+  // pasó queda encima de las velas; lo que falta, en la escala de días del rango
+  const sem = vigente('semana'), nace = sem ? velas.findIndex(z => z[0] === sem.sesion) : -1;
+  if (ver.futuro && actual && nace >= 0 && plazo === 'D') {
+    const van = velas.length - 1 - nace, de = velas[nace][4];
+    const fx = h => h <= van ? x(nace - ini + h) : ancho + futuro * Math.min(1, Math.sqrt((h - van) / 10));
+    g.save(); g.beginPath(); g.rect(0, 0, W - eje, alto); g.clip();
+    sem.dibujos.slice(0, 3).forEach((q, k) => {
+      g.strokeStyle = TRAZO[k]; g.lineWidth = k ? 1.6 : 2.6; g.beginPath(); g.moveTo(fx(0), y(de));
+      q.camino_pct.forEach((z, i) => g.lineTo(fx((i + 1) / 4), y(de * (1 + z / 100)))); g.stroke();
+    });
     g.restore();
   }
   // plan: zona que se gana y zona que se pierde
@@ -223,7 +239,24 @@ function indicadores(hasta = 99) {
   }).join('');
 }
 const cartas = xs => `<div class="cartas">${xs.map(([t, b, s, c]) => `<div class="carta" style="--c:${c}">${t}<b>${b}</b><small>${s}</small></div>`).join('')}</div>`;
+const trazos = (lineas, titulo) => { // recorridos en % desde el precio de partida
+  const t = lineas.flatMap(l => l.v), m = Math.max(...t.map(Math.abs), .01) * 1.08, n = lineas[0].v.length, yy = z => 60 - z / m * 54;
+  return `<svg class="trazos" viewBox="0 0 300 120" role="img" aria-label="${esc(titulo)}"><line x1="0" x2="300" y1="60" y2="60" stroke="${C.linea}"/>${[...lineas].reverse().map(l => `<polyline fill="none" stroke="${l.c}" stroke-width="${l.g || 1.6}" ${l.r ? 'stroke-dasharray="5 4"' : ''} points="0,60 ${l.v.map((z, i) => `${(300 * (i + 1) / n).toFixed(1)},${yy(z).toFixed(1)}`).join(' ')}"/>`).join('')}<text x="2" y="11">+${m.toFixed(1)} %</text><text x="2" y="117">−${m.toFixed(1)} %</text></svg>`;
+};
 const PANEL = {
+  futuro() {
+    const f = yo.futuro, m = datos.dibujante || {};
+    if (!f) return '<p class="suave">Todavía no hay dibujos de este activo. PROBABLE los hace cuatro veces por sesión.</p>';
+    let h = '';
+    for (const [k, t] of [['dia', 'Próxima sesión'], ['semana', 'Próxima semana']]) {
+      const x = vigente(k); if (!x) { h += `<p class="suave">${t}: el último dibujo ya venció y falta el nuevo.</p>`; continue; }
+      h += `<h3>${t}</h3>${trazos(x.dibujos.map((q, i) => ({v: q.camino_pct, c: TRAZO[i], g: i ? 1.6 : 2.8})), t)}<ul class="posibles">${x.dibujos.map((q, i) => `<li><i style="background:${TRAZO[i]}"></i>${esc(frase(q.nombre))}<b>${pct(q.p)}</b></li>`).join('')}</ul>
+        <p>Termina arriba con ${pct(x.sube)}. Visto el ${dia(x.sesion)} a las ${lima(x.desde, {hour: '2-digit', minute: '2-digit'})} de Lima.</p><p class="suave">${esc(frase(x.porque.join('; ')))}.</p>`;
+    }
+    if (f.notas.length) h += `<h3>Lo que dibujó y lo que pasó</h3>${f.notas.map(n => `<div>${trazos([{v: n.real_pct, c: C.tinta, g: 2.4}, {v: n.dijo_pct, c: TRAZO[0], r: 1}], 'Dibujado y real')}<p><b class="${n.acerto ? 'sube' : 'baja'}">${pct(n.parecido)} parecido</b> a ${n.plazo === 'dia' ? 'una sesión' : 'una semana'}, desde el ${dia(n.sesion)}. Dijo «${esc(n.dijo)}», salió «${esc(n.salio)}».${n.causa ? ` Qué falló: ${esc(n.causa)}.` : ''}</p></div>`).join('')}<p class="suave">Línea clara: lo real. Línea cortada: lo dibujado.</p>`;
+    for (const [k, t] of [['dia', 'una sesión'], ['semana', 'una semana']]) if (m[k]) h += `<p class="ojo">A ${t}, ${m[k].dibujos} dibujos calificados: ${pct(m[k].parecido)} de parecido. Una línea quieta logra ${pct(m[k].quieto)}.</p>`;
+    return h + '<p class="suave">La probabilidad sale de lo que suele ocurrir según lo agitado que está el mercado; mirar la forma del gráfico no la mejoró. No es una señal ni vota en la decisión.</p>';
+  },
   plan() {
     const p = yo.plan, r = yo.rangos[0];
     let h = `<p>${esc(frase(yo.porque))}</p>`;
@@ -256,7 +289,7 @@ const PANEL = {
   },
   preguntar: () => `<form id="charla"><input id="pregunta" autocomplete="off" aria-label="Pregunta" placeholder="¿Qué harías con ${esc(yo.a)}?"><button>Preguntar</button></form><div id="respuesta" role="status"></div>`,
 };
-const FICHAS = {plan: 'Plan', razones: 'Razones', preguntar: 'Preguntar'};
+const FICHAS = {plan: 'Plan', futuro: 'Futuro', razones: 'Razones', preguntar: 'Preguntar'};
 function lado() {
   const fs = Object.keys(FICHAS).filter(k => k !== 'preguntar' || datos.vivo);
   $('fichas').innerHTML = fs.map(k => `<button role="tab" type="button" data-f="${k}" aria-selected="${k === ficha}">${FICHAS[k]}</button>`).join('');
@@ -282,6 +315,8 @@ function pasos() { // [qué mira, qué encontró, qué enciende]
   if (yo.grandes.length) out.push(['Fondos, directivos y congresistas', yo.grandes[0]]);
   if (yo.rangos[0]) out.push(['Cuánto se puede mover en un día', `de ${num(yo.rangos[0].lo)} a ${num(yo.rangos[0].hi)}`, {capa: ['rango']}]);
   if (yo.rangos[0]) { const q = yo.rangos[0], b = yo.lado < 0 ? q.hi / q.de - 1 : 1 - q.lo / q.de; out.push(['Riesgo', `con 100, 1 día de cada 20 perderías más de ${(100 * Math.max(b, 0)).toFixed(2)}`]); }
+  const fu = vigente('semana') || vigente('dia');
+  if (fu) out.push(['Dibujando cómo podría seguir', fu.dibujos.slice(0, 2).map(q => `${q.nombre} ${pct(q.p)}`).join(', '), {capa: ['futuro']}]);
   out.push(['Noticias de la semana', yo.noticias.length ? `${yo.noticias.length}, la última: ${yo.noticias[0].titulo}` : 'ningún titular suyo']);
   if (yo.espera) out.push(['Qué tan movido puede estar', yo.espera]);
   if (datos.fechas[0]) out.push(['Fechas que vienen', `${dia(datos.fechas[0].fecha)}, ${datos.fechas[0].nombre}`]);
