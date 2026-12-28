@@ -47,6 +47,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Queda:** práctica diaria que se anota antes y se califica después (rama `dibujante`, cuando esté en main) y pestaña «Futuro» en la app, las dos con ese aviso. No vota en el consejo ni toca órdenes.
 - **Lección:** L-DB1.
 
+## 28 de diciembre de 2026 · Claude · La lectura paso a paso, en la app
+
+- **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», «añadelo a la interfaz» y «añade lo de el posible grafico, porcentaje de crediilidad y q se deberia hacer ahora».
+- **Hecho:** pestaña «Lectura», la primera al terminar «Analizar». Muestra la tendencia en días, a qué tramo anterior se parece, qué debería tocar y qué la desmiente, los 15 minutos y la conclusión. Encima de las velas dibuja la serpiente, los dos precios y el posible gráfico.
+- **Credibilidad:** cuántas lecturas parecidas de antes se cumplieron, al lado de lo que acierta apostar a ese lado cualquier día. Si no le gana, lo dice. También se ve qué paso acierta y cuál falla.
+- **Qué hacer ahora:** es la misma decisión de `trader`; la lectura no la cambia ni vota.
+- **De dónde sale:** `salidas/dibujos/analisis.json` (rama `dibujante`), que hace el hilo del dibujante. La app solo lo muestra.
+
 ## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
 
 - **Prueba:** cada dos semanas FINRA publica cuántas acciones de cada empresa están vendidas en corto. Se compran las 100 con menos para su volumen y se venden las 100 con más, entre las 1.000 más negociadas. Años posteriores al artículo, junio de 2021 a 2024. Reglas subidas antes ([protocolo](../investigacion/LAB_MM8.md), [resultados](../investigacion/LAB_MM8_resultados.md)).
