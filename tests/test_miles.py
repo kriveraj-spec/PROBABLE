@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from herramientas import cripto
 from herramientas import cuentas as hc
 from herramientas import miles as hm
 from probable import cuentas as cu
@@ -73,7 +74,7 @@ def _a_mano(m, filas, d, S, q) -> tuple[np.ndarray, int, int]:
             v = S[0, t, a]
             if not v or sum(x["a"] == a for x in vivas) >= tope or len(vivas) >= tope * mi.MERCADOS or ult.get(a, -9) > i - mi.CADA:
                 continue
-            e, u = o[t + 1, a], m.x["sigma"][t, a] * mi.HORA * (mi.GRANDE if y.noches else 1)
+            e, u = o[t + 1, a], m.x["sigma"][t, a] * mi.HORA * (mi.BOLSA.grande if y.noches else 1)
             mejor, sale = 0.0, None
             for w in r[r > t]:
                 va = v * np.log(c[w, a] / e) / u
@@ -171,12 +172,11 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     s, v, m, filas = mundo
     nombres = tuple(mi.senales(m))
     np.savez(tmp_path / "h.npz", sumas=np.zeros((7, 6500)), nombres=np.array(nombres), espera=np.zeros((len(nombres), 2, 3)), cumple=np.zeros((len(nombres), 2, 3)))
-    monkeypatch.setattr(hm, "HISTORIA", tmp_path / "h.npz")
-    monkeypatch.setattr(hm, "INFORME", tmp_path / "Miles.md")
+    monkeypatch.setattr(hm.Caso, "historia", tmp_path / "h.npz")
+    monkeypatch.setattr(hm.Caso, "informe", tmp_path / "Miles.md")
     monkeypatch.setattr(hc, "SALIDA", tmp_path / "s")
     monkeypatch.setattr(hm, "VIVO_DESDE", s.index[-2].date())
-    monkeypatch.setattr(hm, "_velas", lambda ahora: (v.loc[v.timestamp + cu.VELA <= pd.Timestamp(ahora)], s))
-    monkeypatch.setattr(hc, "_cargar_diarias", lambda ahora: None)
+    monkeypatch.setattr(hm, "_velas", lambda ahora, k: (v.loc[v.timestamp + cu.VELA <= pd.Timestamp(ahora)], s, None))
     monkeypatch.setattr(hm, "dibujos", list)
     hoy = s.index[-1].date().isoformat()
 
@@ -194,3 +194,50 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     r = json.loads((tmp_path / "s" / "miles.json").read_text(encoding="utf-8"))
     assert r["sesiones"] == 2 and r["junto_max"] > 10 and len(r["elegidas"]) == 50
     assert "Suerte o acierto" in (tmp_path / "Miles.md").read_text(encoding="utf-8")
+
+
+def _cripto(dias: int = 14) -> tuple[pd.DataFrame, pd.DataFrame]:
+    k, rng = hm.CASOS["cripto"], np.random.default_rng(3)
+    s = k.sesiones(date(2024, 3, 1), date(2024, 3, dias))  # incluye el cambio de hora del 10 de marzo: ese día tiene 23 horas
+    t = pd.date_range(s.market_open.iloc[0], s.market_close.iloc[-1], freq="5min", inclusive="left").tz_convert("UTC")
+    v = []
+    for a in k.u.activos:
+        p = np.exp(np.cumsum(rng.normal(0, 0.002, len(t))))
+        o = np.r_[1.0, p[:-1]]
+        v.append(pd.DataFrame({"symbol": a, "timestamp": t, "open": o, "high": np.maximum(o, p), "low": np.minimum(o, p), "close": p, "volume": rng.lognormal(3, 0.5, len(t))}))
+    return s, pd.concat(v, ignore_index=True)
+
+
+def test_cripto_corre_todo_el_dia_solo_compra_y_paga_su_comision():
+    s, v = _cripto()
+    v = v.loc[(v.symbol != "TRUMP/USD") & ~((v.symbol == "PEPE/USD") & (v.timestamp < s.market_open.iloc[8]))]  # una no existe y otra nace a mitad
+    u = hm.CASOS["cripto"].u
+    m = mi.mercado(v, s, None, u)
+    largos = np.bincount(m.dia)
+    assert set(largos) == {276, 288} and largos.max() <= u.maximo
+    r = mi.correr(m, [11, 12], None, u)
+    q = mi.caminos(tuple(mi.senales(m, u)), u)
+    assert len(q) == u.base + u.libres + u.monedas_libres == 3250
+    assert np.isfinite(r["usd"]).all() and r["ops"].sum() > 1000
+    filas = [np.flatnonzero(m.dia == d) for d in range(len(s))]
+    R = mi.resultados(m, 11, filas, u)
+    assert not R.neto[:, 1].any()  # Alpaca no deja apostar a la baja en cripto
+    btc, trump = 0, u.activos.index("TRUMP/USD")
+    np.testing.assert_allclose(R.bruto[0, 0, 50, btc] - R.neto[0, 0, 50, btc].sum(), u.costo("BTC/USD"), rtol=1e-3)
+    assert u.costo("BTC/USD") > 0.005
+    assert not R.neto[:, :, :, trump].any() and np.isnan(m.x["c"][:, trump]).all()
+
+
+def test_los_mundos_no_repiten_mercados_y_cada_ambito_cabe():
+    juntos = [a for k in hm.CASOS.values() for a in k.u.activos if a != "SPY"]
+    assert len(juntos) == len(set(juntos))
+    for k in hm.CASOS.values():
+        assert all(set(v) <= set(k.u.activos) for v in k.u.ambitos.values()) and set(k.u.quietos) <= set(k.u.activos)
+        assert mi.nombre(k.u.base, k.u) == "camino-0001-libre" and mi.nombre(k.u.caminos, k.u) == "moneda-0001"
+
+
+def test_cripto_no_pide_lo_sellado(tmp_path):
+    with pytest.raises(ValueError, match="sellado"):
+        cripto.historia(("BTC/USD",), date(2024, 1, 1), date(2025, 1, 1), tmp_path / "x")
+    d = cripto._tabla(pd.DataFrame([[1704067200000, 1, 2, 0.5, 1.5, 9, 0], [1735689600000000, 1, 2, 0.5, 1.5, 9, 0]]), "BTC/USD")
+    assert [str(x)[:10] for x in d.timestamp] == ["2024-01-01", "2025-01-01"]
