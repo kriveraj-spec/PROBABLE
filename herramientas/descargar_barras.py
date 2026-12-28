@@ -8,9 +8,11 @@ que solo debe usarse una vez, después de fijar el protocolo. Uso:
 import argparse
 import os
 import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from alpaca.common.exceptions import APIError
 from alpaca.data.enums import Adjustment, DataFeed
 from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.requests import StockBarsRequest
@@ -22,13 +24,25 @@ INICIO_PRUEBA = datetime(2025, 1, 1, tzinfo=UTC)
 TRAMOS = {"sip": datetime(2016, 1, 1, tzinfo=UTC), "iex": datetime(2020, 7, 27, tzinfo=UTC)}
 
 
+def con_paciencia(pedir, intentos: int = 6, espera: float = 60.0):
+    """Repite el pedido si Alpaca dice «demasiados pedidos»: la clave es compartida y el límite se cuenta por minuto."""
+    for i in range(intentos):
+        try:
+            return pedir()
+        except APIError as e:
+            if e.status_code != 429 or i == intentos - 1:
+                raise
+            print(f"Alpaca pide esperar; reintento en {espera:.0f} s", flush=True)
+            time.sleep(espera)
+
+
 def descargar(simbolo: str, feed: str, inicio: datetime, fin: datetime) -> Path:
     load_dotenv(RAIZ / ".env")
     cliente = StockHistoricalDataClient(os.getenv("ALPACA_API_KEY"), os.getenv("ALPACA_SECRET_KEY"))
     pedido = StockBarsRequest(symbol_or_symbols=simbolo, timeframe=TimeFrame(15, TimeFrameUnit.Minute),
                               start=inicio, end=fin, feed=DataFeed(feed),
                               adjustment=Adjustment.ALL)
-    df = cliente.get_stock_bars(pedido).df.reset_index()
+    df = con_paciencia(lambda: cliente.get_stock_bars(pedido)).df.reset_index()
     destino = RAIZ / "datos" / f"{simbolo.lower()}_15m_{feed}_{inicio:%Y%m%d}_{fin:%Y%m%d}.parquet"
     destino.parent.mkdir(exist_ok=True)
     df.to_parquet(destino, index=False)
