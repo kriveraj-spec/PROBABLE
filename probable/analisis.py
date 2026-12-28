@@ -22,7 +22,10 @@ PASOS = ("tendencia", "parecido", "objetivo", "corto", "conclusion")
 CLARO = 0.6  # parte de los tramos parecidos que debe ir para el mismo lado
 EMPUJE = 0.25  # en la última sesión, cuántos movimientos normales hacen falta para decir que lo corto va a algún lado
 FRENO = 25.0  # tramos de `PLAZO` sesiones sin solaparse que hacen falta para creerle la mitad a un acierto
-ESCALERA = sp.SERPIENTE.index("escalera")
+ESCALERA, ALTOS, BAJOS = (sp.SERPIENTE.index(n) for n in ("escalera", "altos", "bajos"))
+RECIEN = 3  # sesiones en que una barrida sigue siendo noticia
+FORMAS = {(1, 1): "altos más altos y bajos más altos", (-1, -1): "altos más bajos y bajos más bajos",
+          (1, -1): "altos más altos y bajos más bajos: se está ensanchando", (-1, 1): "altos más bajos y bajos más altos: se está cerrando"}
 
 
 def _signo(x: np.ndarray) -> np.ndarray:
@@ -32,6 +35,34 @@ def _signo(x: np.ndarray) -> np.ndarray:
 def escala(p: dict[str, np.ndarray]) -> np.ndarray:
     """Movimiento diario normal, suavizado para que un solo día agitado no cambie la serpiente."""
     return pd.Series(p["vol"]).rolling(20, min_periods=5).median().to_numpy()
+
+
+def forma(altos: float, bajos: float) -> str:
+    """Cómo van los dos últimos altos y los dos últimos bajos de la serpiente. Vacío si aún no hay cuatro giros."""
+    return FORMAS.get((int(np.sign(altos)), int(np.sign(bajos))), "") if np.isfinite([altos, bajos]).all() else ""
+
+
+def barridas(p: dict[str, np.ndarray]) -> np.ndarray:
+    """Por sesión: -1 si en el día pasó por encima del último alto y cerró otra vez por debajo, 1 si pasó por debajo del
+    último bajo y cerró por encima, 0 si nada o las dos. Los altos y bajos son los giros de `plan`, ya confirmados y sin
+    romper al cierre. Es descripción: como señal no pasó (LAB-R1)."""
+    h, lo, c = p["h"], p["l"], p["c"]
+    ih, il = p["giros"]
+    out = np.zeros(len(c), int)
+    alto = bajo = np.nan
+    altos, bajos = {i + pn.Q: h[i] for i in ih}, {i + pn.Q: lo[i] for i in il}
+    for t in range(len(c)):
+        arriba, abajo = h[t] > alto and c[t] < alto, lo[t] < bajo and c[t] > bajo
+        out[t] = int(abajo) - int(arriba)
+        if c[t] > alto:
+            alto = np.nan
+        if c[t] < bajo:
+            bajo = np.nan
+        if t in altos and not c[t] > altos[t]:
+            alto = altos[t]
+        if t in bajos and not c[t] < bajos[t]:
+            bajo = bajos[t]
+    return out
 
 
 def figuras(c: np.ndarray, s: np.ndarray) -> np.ndarray:
@@ -144,7 +175,8 @@ def historia(d: pd.DataFrame, corto: pd.DataFrame, caminos: int = 500) -> pd.Dat
     p = pn.preparar(d)
     c, s = np.log(p["c"]), escala(p)
     x, z = figuras(c, s), despues(c, s)
-    esc = sp.serpiente(c, s)[:, ESCALERA]
+    serp, bar = sp.serpiente(c, s), barridas(p)
+    esc = serp[:, ESCALERA]
     ten = np.where(np.abs(np.nan_to_num(esc)) == 2, _signo(esc), 0)
     k = corto.reindex(pd.DatetimeIndex(d.index))
     cor = lado_corto(k["sesion"].to_numpy(float), k["dos_horas"].to_numpy(float), s)
@@ -157,7 +189,8 @@ def historia(d: pd.DataFrame, corto: pd.DataFrame, caminos: int = 500) -> pd.Dat
         par = lado_parecido(z[cerca, -1])
         lado, accion = concluir(int(ten[t]), par, int(cor[t]))
         f = {"fecha": d.index[t], "vence": d.index[t + PLAZO], "tendencia": int(ten[t]), "parecido": par, "corto": int(cor[t]), "lado": lado,
-             "accion": accion, "real": float(c[t + PLAZO] - c[t]), "sube": float((z[cerca, -1] > 0).mean()), "toco": np.nan, "p_toca": np.nan}
+             "accion": accion, "real": float(c[t + PLAZO] - c[t]), "sube": float((z[cerca, -1] > 0).mean()), "toco": np.nan, "p_toca": np.nan,
+             "forma": forma(serp[t, ALTOS], serp[t, BAJOS]), "barrida": int(bar[t])}
         pl = pn.planear(v, lado) if lado else None
         ch = pn.chances(p, t, pl, semilla=t, caminos=caminos) if pl else None
         if ch:
@@ -180,12 +213,14 @@ def _pct(x: float) -> str:
     return f"{x:+.1f} %".replace(".", ",")
 
 
-def _grande(lado: int, tramo: int, edad: int, mov: float) -> str:
-    como = {1: "Sube: hace altos y bajos cada vez más arriba", -1: "Baja: hace altos y bajos cada vez más abajo",
-            0: "Sin rumbo claro: los altos y los bajos no van para el mismo lado"}[lado]
+def _grande(lado: int, tramo: int, edad: int, mov: float, como_va: str, barrida: tuple[int, int] | None) -> str:
+    como = {1: "Sube", -1: "Baja", 0: "Sin rumbo claro"}[lado] + (f": {como_va}" if como_va else "")
     ahora = f"Ahora va en un tramo de {'subida' if tramo > 0 else 'bajada'} de {edad} {'sesión' if edad == 1 else 'sesiones'} ({_pct(mov)})"
     if lado and tramo != lado:
         ahora += ", o sea un descanso contra la tendencia"
+    if barrida:
+        cuando = "En la última sesión" if barrida[1] == 0 else f"Hace {barrida[1]} {'sesión' if barrida[1] == 1 else 'sesiones'}"
+        ahora += f". {cuando} rompió apenas su último {'alto' if barrida[0] < 0 else 'bajo'} y se devolvió"
     return f"{como}. {ahora}."
 
 
@@ -207,9 +242,12 @@ def leer(d: pd.DataFrame, sesion: float, dos_horas: float, memoria: dict, antes:
 
     # 1. Lo grande.
     ten = int(np.sign(f[ESCALERA])) if abs(f[ESCALERA]) == 2 else 0
-    tramo, edad = int(f[0]), t - giros[-1][0]
+    tramo, edad, como_va, bar = int(f[0]), t - giros[-1][0], forma(f[ALTOS], f[BAJOS]), barridas(p)
+    barrida = next(((int(bar[t - j]), j) for j in range(RECIEN) if bar[t - j]), None)
     r = {"sesion": fecha(d.index[-1]),
-         "tendencia": {"lado": ten, "texto": _grande(ten, tramo, edad, 100 * float(np.expm1(c[t] - giros[-1][1]))),
+         "tendencia": {"lado": ten, "texto": _grande(ten, tramo, edad, 100 * float(np.expm1(c[t] - giros[-1][1])), como_va, barrida),
+                       "forma": como_va or None,
+                       "barrida": barrida and {"de": "alto" if barrida[0] < 0 else "bajo", "sesion": fecha(d.index[t - barrida[1]])},
                        "giros": [[fecha(d.index[i]), dist(y)] for i, y in giros[-6:]], "tramo": "subida" if tramo > 0 else "bajada", "edad": edad}}
 
     # 2. El mismo gráfico, antes.

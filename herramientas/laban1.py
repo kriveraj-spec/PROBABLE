@@ -131,6 +131,11 @@ def escribir(t: pd.DataFrame) -> list[str]:
         x = v.loc[v.accion == n]
         if len(x):
             L.append(f"| {n} | {len(x):,} | {_p((x.real > 0).mean())} | {100 * x.real.mean():+.2f} % |")
+    L += ["", "## Cómo van los altos y los bajos, y qué pasó después (para describir, sin prueba)", "",
+          "| el gráfico venía | veces | terminó arriba | movimiento medio |", "|---|---|---|---|"]
+    cortes = [(n, v.forma == n) for n in an.FORMAS.values()]
+    cortes += [("rompió apenas un alto y se devolvió ese día", v.barrida < 0), ("rompió apenas un bajo y se devolvió ese día", v.barrida > 0), ("cualquier día", v.lado > -9)]
+    L += [f"| {n} | {m.sum():,} | {_p((v.real[m] > 0).mean())} | {100 * v.real[m].mean():+.2f} % |" for n, m in cortes if m.any()]
     L += ["", "## Cuando la conclusión falló, qué paso apuntó mal primero", "", "| paso | parte de los fallos |", "|---|---|"]
     L += [f"| {NOMBRE.get(k, 'ninguno: los pasos no opinaron')} | {_p(x)} |" for k, x in falla_primero(v).items()]
     y = v.loc[v.lado != 0]

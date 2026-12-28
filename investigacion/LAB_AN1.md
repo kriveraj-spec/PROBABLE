@@ -25,6 +25,8 @@ Lo esperado es que tampoco dé ventaja. Se hace porque Rivera quiere la lectura 
 
 Los umbrales (60 %, un cuarto, 250) se fijaron a mano y no se tocan después de mirar.
 
+**Altos y bajos.** A las 13:57 Rivera añadió «bajos mas bajos y altos mas altos», con capturas. La lectura nombra las cuatro formas: los dos suben, los dos bajan, se ensancha (altos más altos y bajos más bajos) o se cierra. También avisa cuando el precio rompe apenas su último alto o bajo y cierra de vuelta. Eso último ya se probó como señal y no pasó ([LAB-R1](LAB_R1_resultados.md)), así que aquí describe y no vota. Se agregó antes de ver ningún resultado: la primera corrida se canceló mientras bajaba las velas. No cambia los pasos, los umbrales ni las pruebas; solo suma una tabla sin prueba.
+
 ## Examen
 
 79 activos, velas SIP diarias y de 15 minutos, 2016–2024; 2025 en adelante sigue sellado. Se lee cada cierre de 2022–2024 sin ver lo que sigue y se mira qué pasó 10 sesiones después.

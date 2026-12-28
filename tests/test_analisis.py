@@ -135,3 +135,13 @@ def test_analizar_anota_antes_y_califica_despues(tmp_path, monkeypatch):
     assert abs(b["notas"][0]["fin_pct"] - real) < 0.06
     k = json.loads((az.LECTURAS / "2026-12-01.jsonl").read_text())["clave"]
     assert not k or az.con_lo_vivo(MEMORIA, [json.loads((az.NOTAS / "2026-12-15.jsonl").read_text())])["casos"][k][1:] == [1, 1]
+
+
+def test_forma_y_barridas():
+    assert "ensanchando" in an.forma(1.0, -2.0) and "cerrando" in an.forma(-1.0, 0.5) and an.forma(np.nan, 1) == ""
+    c = np.array([10, 11, 12, 13, 12, 11, 10, 11, 12, 12.5, 14, 13], float)
+    h, lo = c + 0.2, c - 0.2
+    h[9] = 13.5  # pasa el alto de 13,2 y cierra en 12,5
+    p = {"h": h, "l": lo, "c": c, "giros": pn.giros(h, lo)}
+    assert an.barridas(p).tolist() == [0] * 9 + [-1, 0, 0]
+    assert an.barridas({"h": -lo, "l": -h, "c": -c, "giros": pn.giros(-lo, -h)}).tolist() == [0] * 9 + [1, 0, 0]
