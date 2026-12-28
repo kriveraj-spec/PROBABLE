@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Qué comprar: existió, pero ya casi no paga (LAB-QC1 y QC2)
+
+- **Pedido de Rivera:** «sigue con el aprendizaje y el desarrollo de probable».
+- **Pregunta nueva:** ya se vio que esperar el momento no ayuda; ahora, qué empresas comprar. Mezcla fija de grandes baratas, rentables, prudentes y con impulso contra el índice, en cuatro regiones ([protocolo](../investigacion/LAB_QC1.md), [resultados](../investigacion/LAB_QC1_resultados.md)).
+- **Resultado:** cumple por poco las reglas en 1994–2024 (+0,76 % al año, p 0,047), pero desde 2010 da +0,10 %. Con fondos reales, 2016–2024, pierde 0,75 % al año contra su índice ([resultados](../investigacion/LAB_QC2_resultados.md)). **No se adopta.**
+- **Práctica nocturna (LAB-70):** va por 24.466 generaciones y la mejor sigue 2,65 pb al día por debajo de comprar siempre en su nota. Está estancada; más noches iguales no van a cambiarlo.
+- Lección L-QC1. No toca órdenes ni lo que corre en vivo. **Decide Rivera:** guardar el PR.
+
 ## 27 de diciembre de 2026 · Claude · La primera idea salida de un video: el dólar y el yen en los días de pago de Japón (LAB-R9)
 
 - **Pedido de Rivera:** «hagamos lo de yt tmb» y «tienes mi si para seguir averiguando… q no pare».
