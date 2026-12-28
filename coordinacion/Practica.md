@@ -1,8 +1,8 @@
 # PROBABLE practica: predicciones en muchos activos y plazos
 
-Actualizado 28-12 10:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
+Actualizado 28-12 12:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
 
-Lleva 2,010 predicciones escritas y 423 ya calificadas en 2 sesiones.
+Lleva 2,870 predicciones escritas y 423 ya calificadas en 2 sesiones.
 
 ## Comparación fijada al emitir
 
@@ -217,19 +217,19 @@ Cada una predice sola cuando ve algo. La última columna usa como referencia ret
 | diario · adx_dmi | 100 | 35 % | -32.0 |
 | diario · figura fibonacci | 51 | 27 % | -39.2 |
 
-## Pronósticos pendientes de la última tanda (2026-12-28, 10:30)
+## Pronósticos pendientes de la última tanda (2026-12-28, 12:30)
 
 | activo | plazo | dice | probabilidad |
 |---|---|---|---:|
+| UPS | 5 días | sube | 58 % |
 | PEP | 5 días | sube | 58 % |
-| XLY | 5 días | sube | 57 % |
-| XLY | 3 días | sube | 57 % |
-| MDT | 5 días | sube | 57 % |
-| UPS | 5 días | sube | 57 % |
 | MO | 5 días | sube | 57 % |
-| UNH | 5 días | sube | 57 % |
+| MDT | 5 días | sube | 57 % |
+| XLY | 5 días | sube | 57 % |
+| PM | 5 días | sube | 57 % |
+| BLK | 5 días | sube | 57 % |
 | SBUX | 5 días | sube | 57 % |
-| AMD | 5 días | sube | 57 % |
-| TXN | 5 días | sube | 57 % |
-| JPM | 5 días | sube | 56 % |
-| PM | 5 días | sube | 56 % |
+| UNH | 5 días | sube | 57 % |
+| JPM | 5 días | sube | 57 % |
+| AAPL | 5 días | sube | 57 % |
+| XLE | 5 días | sube | 57 % |
