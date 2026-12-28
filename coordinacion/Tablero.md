@@ -10,6 +10,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Límite:** el video no da medidas exactas; es mi lectura de la regla. El yen de 2010–2011 y el año 2023 tienen días incompletos.
 - Van 22 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
 
+## 28 de diciembre de 2026 · Claude · ¿Su manera de elegir ideas gana? (LAB-WF1)
+
+- **Pedido de Rivera:** «sigue con todos los hilos».
+- **Prueba:** revivir 2000–2024 año por año. Cada año elige con los seis anteriores y sigue lo elegido el año siguiente, 4.534 operaciones.
+- **Resultado:** **no pasa.** Pierde 3,0 pb por operación tras costos (p 0,79). Sí es 8,3 pb mejor que lo que descartó (p 0,011): distingue algo, pero menos de lo que cuesta operar ([resultados](../investigacion/LAB_WF1_resultados.md)). Lección L-WF1.
+- **Qué cambia:** nada en lo que corre. Confirma su regla: una idea que solo pasó el primer filtro se sigue sin apostar.
+- **Pista:** buscar menos vueltas y plazos más largos, donde el costo pesa menos.
+
 ## 28 de diciembre de 2026 · Claude · El análisis del gráfico, paso a paso y con nota (LAB-AN1)
 
 - **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», con «el posible grafico, porcentaje de crediilidad» y «bajos mas bajos y altos mas altos».
@@ -45,7 +53,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** la mitad de cada tanda son canastas (`probable/canastas.py`): la misma idea en 48 empresas o 14 fondos de sectores a la vez, contra su grupo. El error típico baja de 49,4 a 14,6 pb y no hay falsas alarmas de más: 0,88 % donde se espera 1 % ([resultados](../investigacion/LAB_PO1_resultados.md)). El examen es el mismo.
 - **Cuidado:** esas 48 empresas se eligieron sabiendo que crecieron. Una canasta de empresas no se apuesta, ni en su libro ficticio, si 1994–2015 no la confirma con las 49 industrias.
 - **No promete nada:** una ganancia de 20 pb seguiría sin verse (3 %). Con 40 pb la encontraría 24 de cada 100 veces, contra 1.
-- **Falta:** el sí de Rivera para fusionar.
+- **Hecho:** PR 307 fusionado con el sí de Rivera. Primera tanda desde main: 200 ideas, 100 de canasta, ninguna pasa.
 
 ## 28 de diciembre de 2026 · Claude · PROBABLE dibuja cómo podría seguir el gráfico (LAB-DB1 y LAB-DB2)
 
@@ -54,6 +62,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Resultado:** ninguna de las 8 pruebas pasa ([una sesión y una semana](../investigacion/LAB_DB1_resultados.md), [de lo grande a lo chico](../investigacion/LAB_DB2_resultados.md)). Sus probabilidades se cumplen, pero salen de lo agitado que está el mercado; mirar la forma no las mejora. Acierta el rumbo tanto como decir siempre «sube».
 - **Queda:** práctica diaria que se anota antes y se califica después (rama `dibujante`, cuando esté en main) y pestaña «Futuro» en la app, las dos con ese aviso. No vota en el consejo ni toca órdenes.
 - **Lección:** L-DB1.
+
+## 28 de diciembre de 2026 · Claude · La lectura paso a paso, en la app
+
+- **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», «añadelo a la interfaz» y «añade lo de el posible grafico, porcentaje de crediilidad y q se deberia hacer ahora».
+- **Hecho:** pestaña «Lectura», la primera al terminar «Analizar». Muestra la tendencia en días, a qué tramo anterior se parece, qué debería tocar y qué la desmiente, los 15 minutos y la conclusión. Encima de las velas dibuja la serpiente, los dos precios y el posible gráfico.
+- **Credibilidad:** cuántas lecturas parecidas de antes se cumplieron, al lado de lo que acierta apostar a ese lado cualquier día. Si no le gana, lo dice. También se ve qué paso acierta y cuál falla.
+- **Qué hacer ahora:** es la misma decisión de `trader`; la lectura no la cambia ni vota.
+- **De dónde sale:** `salidas/dibujos/analisis.json` (rama `dibujante`), que hace el hilo del dibujante. La app solo lo muestra.
 
 ## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
 

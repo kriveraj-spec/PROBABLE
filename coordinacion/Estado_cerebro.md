@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 140 hipótesis (10284 variantes en diseño) y 123 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 141 hipótesis (10285 variantes en diseño) y 124 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -952,6 +952,12 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa cierres diarios de 49 industrias de Kenneth French 1926-2015: forma de los altos y bajos de la serpiente, con frecuencia diaria.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.068 %, 2 variante(s). P ajustada por Holm (H1 0,81; H2 0,56). 49 industrias, 1926–2015, 1.088.116 lecturas. Tras ensancharse rindió 6,8 pb más que el resto, al revés de la pista; el signo cambia entre mitades. Con altos y bajos bajando, −1,2 pb frente a subiendo. Una diferencia de 40 pb se habría visto. No se adopta.
 Estimación interna de ventaja: 0.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_AN2_resultados.md`.
+
+### LAB-WF1: Si lo que pasa el primer filtro del experimentador con seis años de pasado sigue ganando el año siguiente, repetido cada año de 2000 a 2024
+
+Usa proceso completo de elección de ideas de fechas y momentos, repetido cada año con el pasado, 1994-2024, con frecuencia mensual.
+En diseño no la superó: p = 0.792 (umbral 0.05), exceso medio -0.030 %, 1 variante(s). 4.534 operaciones, 2000–2024. Lo elegido deja −3,0 pb por operación tras costos (p 0,79); 8,3 pb mejor que lo no elegido (p 0,011). Un activo +0,5 y canasta −10,8. La potencia es la de por defecto.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_WF1_resultados.md`.
 
 ### LAB-R11: Estrategia de 5 pasos de Lewis Kelly en divisas: barrido de Asia, cambio de estructura y retroceso a favor de la tendencia de 15 minutos, en Londres y Nueva York
 

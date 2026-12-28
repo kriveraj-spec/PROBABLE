@@ -111,3 +111,11 @@ h1 small{font:400 17px "Instrument Sans",sans-serif;color:var(--suave)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .trazos{width:100%;display:block;background:#ffffff08;border-radius:12px}.trazos text{font:10px var(--num);fill:var(--suave)}
 .posibles li{display:flex;align-items:center;gap:8px;padding:3px 0}.posibles i{width:14px;height:3px;border-radius:2px}.posibles b{margin-left:auto}
+.lectura{counter-reset:p;list-style:none;padding:0;margin:0}.lectura li{counter-increment:p;padding:0 0 18px 38px;position:relative}
+.lectura li::before{content:counter(p);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--linea);display:grid;place-items:center;font-weight:600;font-size:14px}
+.lectura li::after{content:"";position:absolute;left:12px;top:30px;bottom:4px;width:2px;background:var(--linea)}.lectura li:last-child::after{display:none}
+.lectura h3{display:flex;justify-content:space-between;margin:0 0 4px}.lectura .conclusion{font-size:17px}.lectura .cartas{margin-top:10px}.lectura button{margin-top:8px;padding:0 14px}
+.parecidos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.parecidos figure{margin:0}.parecidos svg{width:100%;background:#ffffff08;border-radius:8px}.parecidos figcaption{font-size:12px;color:var(--suave)}.parecidos b{display:block}
+.aciertos{width:100%;border-collapse:collapse;font-size:14px}.aciertos th{text-align:right;font-weight:400;color:var(--suave)}.aciertos td{text-align:right;padding:7px 0;border-top:1px solid var(--linea)}.aciertos :is(td,th):first-child{text-align:left}.aciertos small{display:block;color:var(--suave)}
+.nota{border-top:1px solid var(--linea);padding-top:10px;margin-top:12px}.nota span{display:inline-block;margin-right:12px;font-size:14px}
+.credito b{font-size:38px;line-height:1.1;letter-spacing:-.02em}.regla{position:relative;height:8px;border-radius:4px;background:var(--linea);margin:8px 0 10px}.regla i{display:block;height:100%;border-radius:4px;background:var(--hielo)}.regla u{position:absolute;top:-4px;width:2px;height:16px;background:var(--tinta)}

@@ -96,6 +96,7 @@ class Saber:
     curiosidad: dict = field(default_factory=dict)  # sus preguntas y su cuaderno (rama novedades, probable/curiosidad.py)
     mundo: dict = field(default_factory=dict)  # lo que leyó de internet y lo que espera (rama novedades, probable/mundo.py)
     dibujos: dict = field(default_factory=dict)  # cómo cree que seguirá cada gráfico y cómo le fue (rama dibujante, LAB-DB1)
+    analisis: dict = field(default_factory=dict)  # su lectura paso a paso de cada gráfico y qué paso falló (rama dibujante)
     trader: list[dict] = field(default_factory=list)  # sus inclinaciones anotadas antes de cada sesión (probable/trader.py)
     previo: dict = field(default_factory=dict)  # lo que pensó la última vez
     faltan: list[str] = field(default_factory=list)  # fuentes que no pudo leer
@@ -176,6 +177,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.libro_registros = _leer_jsonl(estado / "salidas" / "libro_mente.jsonl")
     s.ojos = _leer_json(estado / "salidas" / "ojos_resumen.json", {})
     s.dibujos = _leer_json(estado / "salidas" / "dibujos" / "ultimo.json", {})
+    s.analisis = _leer_json(estado / "salidas" / "dibujos" / "analisis.json", {})
     s.footprint = _leer_json(estado / "salidas" / "footprint_resumen.json", {})
     s.movimientos = _leer_json(estado / "salidas" / "movimientos_resumen.json", {})
     s.cuentas = _leer_json(estado / "salidas" / "cuentas" / "resumen.json", {})
