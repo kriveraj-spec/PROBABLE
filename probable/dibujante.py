@@ -42,6 +42,7 @@ RASGOS = [*AGITACION, *FORMA_PASADA, "ap", "dvwap", "sitio", "mecha_alta", "mech
           "cambio_mes"]
 TOPE = 5.0
 VECINOS, BIBLIOTECA, SUAVE = 500, 60_000, 200.0
+AVISO = "sale de lo que suele ocurrir según lo agitado que está el mercado; mirar la forma del gráfico no lo mejoró (LAB-DB1 y LAB-DB2)"
 CAUSAS = {"noche": "el salto de la noche", "mercado": "lo arrastró el mercado entero", "tamano": "se movió más o menos de lo dibujado",
           "rumbo": "fue al revés", "propio": "algo propio del activo que el gráfico no mostraba"}
 

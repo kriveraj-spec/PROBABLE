@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · PROBABLE dibuja cómo podría seguir el gráfico (LAB-DB1 y LAB-DB2)
+
+- **Pedido de Rivera:** «que probable tenga su modelo predictivo de como riia los graficos», que analice «q fallo» y repita «muchisimas veces»; y que practique como mira Rivera: primero en días, «como una serpiente», luego el tramo parecido del mismo gráfico y al final los 15 minutos.
+- **Hecho:** reparte probabilidad entre 12 dibujos, mide el parecido, pone causa al fallo y se corrige. Practicó a ciegas en cada cierre de 2022–2024 con 79 activos: más de 340.000 dibujos.
+- **Resultado:** ninguna de las 8 pruebas pasa ([una sesión y una semana](../investigacion/LAB_DB1_resultados.md), [de lo grande a lo chico](../investigacion/LAB_DB2_resultados.md)). Sus probabilidades se cumplen, pero salen de lo agitado que está el mercado; mirar la forma no las mejora. Acierta el rumbo tanto como decir siempre «sube».
+- **Queda:** práctica diaria que se anota antes y se califica después (rama `dibujante`, cuando esté en main) y pestaña «Futuro» en la app, las dos con ese aviso. No vota en el consejo ni toca órdenes.
+- **Lección:** L-DB1.
+
 ## 28 de diciembre de 2026 · Claude · Su cerebro usa todo lo aprendido y no espera a la noche
 
 - **Pedido de Rivera:** «que pueda integrar todos los conocimientos y todos los PRs o cosas buenas que sacamos» y «siga corriendo siempre por su cuenta buscando mejoras, innovaciones».

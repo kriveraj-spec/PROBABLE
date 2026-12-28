@@ -1216,7 +1216,7 @@ def contar_dibujos(s: Saber, pregunta: str) -> list[str]:
         peor = max(m["causas"], key=m["causas"].get) if m["causas"] else None
         out.append(f"A {'una sesión' if p == 'dia' else 'una semana'} llevo {m['dibujos']} dibujos calificados: el gráfico se pareció en {100 * m['parecido']:.0f} % de las velas "
                    f"(una línea quieta, {100 * m['quieto']:.0f} %)." + (f" Cuando fallo, casi siempre es porque: {dibujante.CAUSAS[peor]}." if peor else ""))
-    return [*out, "Son probabilidades en simulación, no una señal."]
+    return [*out, f"La probabilidad {dibujante.AVISO}. Es simulación, no una señal."]
 
 
 def contar_footprint(s: Saber, pregunta: str, ahora: datetime) -> list[str]:

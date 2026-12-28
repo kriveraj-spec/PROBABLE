@@ -251,7 +251,7 @@ const PANEL = {
     }
     if (f.notas.length) h += `<h3>Lo que dibujó y lo que pasó</h3>${f.notas.map(n => `<div>${trazos([{v: n.real_pct, c: C.tinta, g: 2.4}, {v: n.dijo_pct, c: TRAZO[0], r: 1}], 'Dibujado y real')}<p><b class="${n.acerto ? 'sube' : 'baja'}">${pct(n.parecido)} parecido</b> a ${n.plazo === 'dia' ? 'una sesión' : 'una semana'}, desde el ${dia(n.sesion)}. Dijo «${esc(n.dijo)}», salió «${esc(n.salio)}».${n.causa ? ` Qué falló: ${esc(n.causa)}.` : ''}</p></div>`).join('')}<p class="suave">Línea clara: lo real. Línea cortada: lo dibujado.</p>`;
     for (const [k, t] of [['dia', 'una sesión'], ['semana', 'una semana']]) if (m[k]) h += `<p class="ojo">A ${t}, ${m[k].dibujos} dibujos calificados: ${pct(m[k].parecido)} de parecido. Una línea quieta logra ${pct(m[k].quieto)}.</p>`;
-    return h + '<p class="suave">Son probabilidades, no una señal: no votan en la decisión.</p>';
+    return h + '<p class="suave">La probabilidad sale de lo que suele ocurrir según lo agitado que está el mercado; mirar la forma del gráfico no la mejoró. No es una señal ni vota en la decisión.</p>';
   },
   plan() {
     const p = yo.plan, r = yo.rangos[0];

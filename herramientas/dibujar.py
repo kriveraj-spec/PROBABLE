@@ -201,7 +201,7 @@ def marcador(notas: list[dict]) -> dict:
 def informe(r: dict) -> str:
     L = ["# Cómo cree PROBABLE que seguirán los gráficos (simulación)", "",
          ("Generado por `herramientas/dibujar.py`. Cada previsión reparte probabilidad entre 12 dibujos posibles y se anota antes de que pase. "
-          "**No es una señal de compra o venta** y no vota en el consejo."), ""]
+          f"**No es una señal de compra o venta** y no vota en el consejo. La probabilidad {db.AVISO}."), ""]
     if r["marcador"]:
         L += ["## Cómo le va", "", "| plazo | dibujos | sesiones | parecido | línea quieta | acierto | línea quieta | sorpresa | base |", "|---|---|---|---|---|---|---|---|---|"]
         for p, m in r["marcador"].items():

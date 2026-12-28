@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 127 hipótesis (10247 variantes en diseño) y 113 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 129 hipótesis (10255 variantes en diseño) y 115 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -878,11 +878,11 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-DB1: Dibujar cómo seguirá el gráfico (12 formas con su probabilidad), medir el parecido con lo real y corregirse con la causa de cada fallo
 
 Usa velas SIP de 15 minutos de 79 activos: forma entera del recorrido a una sesión y a una semana, con frecuencia intradía.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_DB1.md`.
+En diseño no la superó: p = 0.457 (umbral 0.05), exceso medio +0.003 %, 4 variante(s). P ajustada por Holm de la mejor de cuatro: seguir el rumbo del dibujo frente a comprar siempre, +0,29 pb. La forma del gráfico mejora el dibujo 0,07 % a una sesión y −0,01 % a una semana; corregirse, 0,13 %; se exigía 0,2 %. Las probabilidades se cumplen, pero salen de la agitación del mercado. No se adopta.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_DB1_resultados.md`.
 
 ### LAB-DB2: Mirar el gráfico de lo grande a lo chico (altos y bajos en días, tramos parecidos del mismo activo y confirmación en 15 min) y dibujar a ciegas la semana y el mes siguientes
 
 Usa velas SIP de 79 activos: altos y bajos diarios, tramos parecidos del mismo activo y confirmación en 15 minutos, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_DB2.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.019 %, 4 variante(s). P ajustada por Holm. Seguir el rumbo a un mes, −1,91 pb frente a comprar siempre. Los altos y bajos, los tramos parecidos del mismo gráfico y los 15 minutos suben el error 0,08 % a una semana y 0,15 % a un mes. En el ensayo, un patrón débil escondido solo se demostró en 2 de 4 mundos. No se adopta.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_DB2_resultados.md`.
