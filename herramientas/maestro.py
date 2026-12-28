@@ -19,7 +19,7 @@ from probable import maestro
 RAIZ = Path(__file__).resolve().parents[1]
 INFORME, SALIDA = RAIZ / "coordinacion" / "Maestro.md", RAIZ / "salidas" / "maestro.json"
 DESDE = "2026-12-28"  # las predicciones del maestro solo se califican con sesiones que nadie había visto al escribirlas
-PREGUNTAS = {"mercado": "Más del 60 % de los errores vienen de que todo el mercado se movió al revés, no del activo elegido",
+PREGUNTAS = {"mercado": "Más del 60 % de los errores y también más del 60 % de los aciertos van con el resto del mercado",
              "sin_habilidad": "Ningún alumno supera al azar con sus mismos «sube» por más de dos errores",
              "baja": "Decir «baja» acierta como mucho 2 puntos más que la frecuencia con que de verdad baja"}
 
@@ -37,12 +37,12 @@ def informe(todo: dict, nuevo: dict, examen: dict) -> str:
     t = ["# El maestro: por qué falla cada alumno", "",
          "Generado por `herramientas/maestro.py`. Mira las apuestas a dos horas de la liga en vivo, ya calificadas. No opera ni vota.", "",
          "«Al azar» es el acierto que saldría repartiendo a ciegas los mismos «sube» y «baja». Se cuentan sesiones, porque las apuestas de un mismo día se mueven juntas.", "",
-         "| alumno | sesiones | apuestas | acierto % | al azar % | elegir el día | elegir el activo | error | errores por el mercado % | dice baja: acierta / baja de verdad % |",
+         "| alumno | sesiones | apuestas | acierto % | al azar % | elegir el día | elegir el activo | error | errores / aciertos con el mercado % | dice baja: acierta / baja de verdad % |",
          "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for k, e in todo.items():
         b = e["lados"]["baja"]
         t.append(f"| {k} | {e['sesiones']} | {e['apuestas']} | {pc(e['acierto'])} | {pc(e['azar'])} | {pc(e['elegir_dia'], True)} | {pc(e['elegir_activo'], True)} | "
-                 f"{pc(e['error'])} | {pc(e['errores_del_mercado'])} | {pc(b['acierto'])} / {pc(b['frecuencia'])} |")
+                 f"{pc(e['error'])} | {pc(e['errores_del_mercado'])} / {pc(e['aciertos_del_mercado'])} | {pc(b['acierto'])} / {pc(b['frecuencia'])} |")
     t += ["", "## Lecciones", "", *[f"- {maestro.leccion(k, e)}" for k, e in todo.items()], "",
           f"## Examen del maestro (solo sesiones desde el {DESDE})", "",
           f"Llevan {max((e['sesiones'] for e in nuevo.values()), default=0)} de {maestro.MIN_SESIONES} sesiones. Protocolo: `investigacion/MAESTRO.md`.", ""]

@@ -880,3 +880,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa cuentas de las empresas (valor en libros, rentabilidad, crecimiento de activos) e impulso de doce meses en empresas grandes de cuatro regiones, con frecuencia mensual.
 En diseño la superó: p = 0.047 (umbral 0.05), exceso medio +0.760 %, 1 variante(s). +0,76 % al año sobre el índice en 1994–2024 y en las cuatro regiones, pero +0,10 % desde 2010 (p 0,39) y negativa ahí en EE. UU., Europa y Japón. Con costo doble queda en +0,34 %..
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_QC1_resultados.md`.
+
+### LAB-NM1: Quitarle el mercado a cada apuesta a dos horas: el autoaprendiz aprende y apuesta por el activo contra su beta de SPY, 2016–2024
+
+Usa residuo a dos horas de cada activo contra su beta de SPY, aprendido en línea con velas, volumen y contexto, con frecuencia 2 horas.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_NM1.md`.

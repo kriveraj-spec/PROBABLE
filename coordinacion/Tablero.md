@@ -6,7 +6,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera:** «tu tmb ahora entrenalo en lo q puedas con lo q puedas».
 - **Hecho:** `probable/maestro.py` parte el acierto de cada competidor en azar, elegir el día y elegir el activo, y cuenta sesiones en vez de apuestas ([protocolo](../investigacion/MAESTRO.md)). Al fusionar, corre con la tanda nocturna y deja `coordinacion/Maestro.md` en la rama `experimentador`.
-- **Primera lectura (14–24 dic, pocas sesiones):** 2.262 apuestas y ningún alumno supera al azar con sus mismos «sube». Entre 71 % y 92 % de los errores son del mercado entero al revés.
+- **Primera lectura (14–24 dic, pocas sesiones):** 2.262 apuestas y ningún alumno supera al azar con sus mismos «sube». El resto del mercado empuja entre 66 % y 84 % de los errores, y también entre 72 % y 90 % de los aciertos.
 - **Se examina solo:** tres predicciones escritas antes de la apertura de hoy; se califican con 20 sesiones nuevas, hacia fin de enero. Lección L-MA1. No opera ni vota.
 
 ## 28 de diciembre de 2026 · Claude · Qué comprar: existió, pero ya casi no paga (LAB-QC1 y QC2)

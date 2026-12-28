@@ -14,9 +14,13 @@ MIN_SESIONES = 20  # antes de esto nada de aquí es una conclusión
 
 
 def ventanas(t: pd.DataFrame) -> pd.DataFrame:
-    """Añade a la tabla de la liga lo que hizo el mercado (promedio de los activos en esa ventana) y lo propio de cada activo."""
+    """Añade a la tabla de la liga lo que hizo el mercado (promedio de los OTROS activos en esa ventana) y lo propio de cada activo.
+
+    El activo no cuenta en su propio mercado: si contara, hasta apuestas sin nada en común parecerían movidas por el mercado."""
     t = t.loc[np.isfinite(t.r)].copy()
-    t["mercado"] = t.groupby("inicio").r.transform("mean")
+    g = t.groupby("inicio").r
+    otros = g.transform("size") - 1
+    t["mercado"] = (g.transform("sum") - t.r) / otros.where(otros > 0)
     t["propio"] = t.r - t.mercado
     return t
 
@@ -38,7 +42,7 @@ def explicar(t: pd.DataFrame, d: pd.Series) -> dict | None:
     dias = x.groupby("fecha")
     esperado_dia = pd.Series({f: _esperado(g) for f, g in dias})
     x["azar_dia"] = x.fecha.map(esperado_dia)
-    mal = x.loc[x.bien == 0]
+    mal, ok = x.loc[x.bien == 0], x.loc[x.bien == 1]
     azar = _esperado(x)
     # Error del acierto sobre el azar, por sesiones: lo que falta para llamarlo habilidad.
     suma = (x.bien - azar).groupby(x.fecha).sum()
@@ -52,7 +56,8 @@ def explicar(t: pd.DataFrame, d: pd.Series) -> dict | None:
     return {"apuestas": len(x), "sesiones": n, "acierto": float(x.bien.mean()), "azar": azar,
             "elegir_dia": float(x.azar_dia.mean()) - azar, "elegir_activo": float(x.bien.mean() - x.azar_dia.mean()),
             "sobre_azar": float(x.bien.mean()) - azar, "error": error,
-            "errores_del_mercado": float((mal.dir * mal.mercado < 0).mean()) if len(mal) else None, "lados": por_lado}
+            "errores_del_mercado": float((mal.dir * mal.mercado < 0).mean()) if len(mal) else None,
+            "aciertos_del_mercado": float((ok.dir * ok.mercado > 0).mean()) if len(ok) else None, "lados": por_lado}
 
 
 def leccion(nombre: str, e: dict) -> str:
@@ -73,7 +78,8 @@ def examen(exp: dict[str, dict]) -> dict[str, bool | None]:
     bajas = [(e["lados"]["baja"], e["apuestas"]) for e in listos if e["lados"]["baja"]["apuestas"]]
     peso = sum(b["apuestas"] for b, _ in bajas)
     ventaja = sum(b["apuestas"] * (b["acierto"] - b["frecuencia"]) for b, _ in bajas) / peso if peso else None
-    con_error = [e["errores_del_mercado"] for e in listos if e["errores_del_mercado"] is not None]
-    return {"mercado": bool(np.mean(con_error) > 0.6) if con_error else None,
+    # El mercado empuja igual aciertos y errores: si solo empujara errores, habría algo que corregir.
+    pares = [(e["errores_del_mercado"], e["aciertos_del_mercado"]) for e in listos if None not in (e["errores_del_mercado"], e["aciertos_del_mercado"])]
+    return {"mercado": bool(min(np.mean(pares, axis=0)) > 0.6) if pares else None,
             "sin_habilidad": all(not (e["sobre_azar"] > 2 * e["error"]) for e in listos),
             "baja": None if ventaja is None else bool(ventaja < 0.02)}
