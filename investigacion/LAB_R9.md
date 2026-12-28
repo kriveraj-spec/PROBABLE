@@ -48,3 +48,16 @@ No se prueban. El cruce del MACD y las bandas de Bollinger (Kevin Davey), la CRT
 ## Adenda C7
 
 Objeción: «LAB-M03 ya probó gotobi y no pasó». Respuesta: usaba un precio al día del BCE, que se toma muchas horas después de las 09:55 de Tokio; su propia lección dice que no se infiera nada de lo que pasa a minutos.
+
+## Adenda 1 · ataque a G2, escrita después del resultado y antes del ataque
+
+G1, la idea del video, no pasa. G2 pasa con la barra dura (+4,3 pb de exceso, 2004–2015). Antes de creerlo se ataca con `herramientas/labr9b.py`, una sola vez. **Aguanta solo si cumple todo:**
+
+1. Con el doble de costo gana en las dos mitades y el neto es positivo.
+2. Sin el 5 % de operaciones que más ganaron, el exceso sigue positivo.
+3. Entrando y saliendo 5 minutos tarde gana en las dos mitades.
+4. Entrando a las 02:00, 04:00 o 05:00 gana en las dos mitades.
+5. El día hábil anterior y el siguiente al pago dan menos de la mitad.
+6. Gana en 8 o más de los 12 años.
+
+Se describen además otras horas de entrada y salida, cada año y cada día de pago. No se elige una hora mejor con esto.

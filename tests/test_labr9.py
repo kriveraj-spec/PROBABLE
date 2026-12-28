@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from herramientas import labr9 as r9
+from herramientas import labr9b as r9b
 
 
 def _vela(abre, alto=None):
@@ -87,3 +88,21 @@ def test_azar_no_gana_y_lo_plantado_se_detecta():
     for planta, pasa in ((0.0, False), (3.2, True)):
         res = {r9.G1: r9.historico(r9.operaciones(_tabla(1, planta), "g1"), r9.TRAMOS)}
         assert r9.veredicto(res)[r9.G1] is pasa
+
+
+def test_ataque_repite_g2_y_encuentra_lo_plantado():
+    h = r9.habiles()
+    pagos = r9.gotobi(h)
+    i = pd.DatetimeIndex([d + pd.Timedelta(minutes=m) for d in h for m in sorted({*r9b.ENTRADAS, *r9b.SALIDAS, 185, 630})])
+    g = np.random.default_rng(3)
+    v = pd.DataFrame({"abre": 100 + g.normal(0, 0.02, len(i))}, index=i)
+    v.loc[i.normalize().isin(pagos) & (i.hour * 60 + i.minute >= 570), "abre"] += 0.10  # 10 pb solo en días de pago, a última hora
+    v["alto"] = v.abre
+    p = r9b.precios(h, v, [180, 595])
+    uno, otro = r9b.operar(p, pagos, pagos), r9.operaciones(r9.tabla(h, v), "g2")
+    assert len(uno) == len(otro) and np.allclose(uno.x, otro.x)
+    res, anio, _ = r9b.atacar(h, v)
+    assert all(r9b.aguanta(res, anio).values())
+    v.loc[~i.normalize().isin(pagos) & (i.hour * 60 + i.minute >= 570), ["abre", "alto"]] += 0.10  # si pasa todos los días, no hay nada especial
+    res, anio, _ = r9b.atacar(h, v)
+    assert not r9b.aguanta(res, anio)["costo doble: gana en las dos mitades, y neto"]
