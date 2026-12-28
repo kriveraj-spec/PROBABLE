@@ -34,10 +34,10 @@ P2 = "P2 comprar los más baratos y vender los más caros"
 
 # ---------------- reglas ----------------
 
-def fechas(ses: list[date]) -> list[tuple[date, date, date]]:
-    """(señal, entrada, salida). Señal al cierre del mes; se entra una sesión después y se sale en la entrada siguiente."""
+def fechas(ses: list[date], espera: int = 1) -> list[tuple[date, date, date]]:
+    """(señal, entrada, salida). Señal al cierre del mes; se entra `espera` sesiones después y se sale en la entrada siguiente."""
     fines = [i for i, (a, b) in enumerate(itertools.pairwise(ses)) if a.month != b.month and a >= INICIO]
-    return [(ses[i], ses[i + 1], ses[j + 1]) for i, j in itertools.pairwise(fines)]
+    return [(ses[i], ses[i + espera], ses[j + espera]) for i, j in itertools.pairwise(fines) if j + espera < len(ses)]
 
 
 def baratos(precio: pd.DataFrame, valor: pd.DataFrame, senal: date) -> pd.Series:
@@ -48,9 +48,10 @@ def baratos(precio: pd.DataFrame, valor: pd.DataFrame, senal: date) -> pd.Series
     return z[antes.notna().sum() >= HISTORIA_MIN].dropna().sort_values(kind="stable")
 
 
-def periodos(ajustado: pd.DataFrame, precio: pd.DataFrame, valor: pd.DataFrame, ses: list[date]) -> pd.DataFrame:
+def periodos(ajustado: pd.DataFrame, precio: pd.DataFrame, valor: pd.DataFrame, ses: list[date],
+             espera: int = 1) -> pd.DataFrame:
     filas, antes = [], (pd.Index([]), pd.Index([]))
-    for senal, entrada, salida in fechas(ses):
+    for senal, entrada, salida in fechas(ses, espera):
         z = baratos(precio, valor, senal)
         t = ajustado.loc[(ajustado.index >= entrada) & (ajustado.index <= salida), z.index]
         t = t.loc[:, t.iloc[0].notna()]  # solo los que tienen precio al entrar, que ya se sabe en ese momento
@@ -62,7 +63,7 @@ def periodos(ajustado: pd.DataFrame, precio: pd.DataFrame, valor: pd.DataFrame, 
             antes = (bajos, altos)
         else:
             gb = ga = 0.0
-        filas.append({"fecha": entrada, "n": len(z), "bajos": r[bajos].mean(), "altos": r[altos].mean(), "media": r.mean(),
+        filas.append({"fecha": entrada, "salida": salida, "n": len(z), "bajos": r[bajos].mean(), "altos": r[altos].mean(), "media": r.mean(),
                       "costo_bajos": gb, "costo_altos": ga + PRESTAMO * (salida - entrada).days / 365})
     return pd.DataFrame(filas)
 

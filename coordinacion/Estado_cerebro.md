@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 137 hipótesis (10276 variantes en diseño) y 120 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 138 hipótesis (10278 variantes en diseño) y 120 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -944,5 +944,11 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 ### LAB-MM10: Los fondos cerrados municipales más baratos de lo normal frente a lo que valen sus bonos rinden más el mes siguiente que los demás
 
 Usa precio y valor diario de los fondos cerrados municipales en Yahoo, 2009–2024; Holm sobre 2 y las dos mitades positivas, la segunda posterior al artículo de 2017, con frecuencia mensual.
+En diseño la superó: p = 0.0001 (umbral 0.05), exceso medio +0.389 %, 2 variante(s). P ajustada por Holm, por debajo de 0,0001. Comprar el 20 % más barato contra la media del grupo: +38,9 pb netos por mes, +43,6 hasta junio de 2017 y +33,5 después. Comprar baratos y vender caros: +54,5. 190 meses, 57 fondos. Faltan 51 fondos que Yahoo ya no tiene o que no traen valor. La etiqueta es el commit que subió las reglas antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM10_resultados.md`.
+
+### LAB-MM10B: Comprar los fondos cerrados municipales más baratos de lo normal aguanta costo doble, quitar eneros y crisis, entrar una semana después, limpiar valores raros y compararse con MUB
+
+Usa los mismos 190 meses de LAB-MM10; ataques escritos después de ver ese resultado; aguanta si cumple los cinco, con frecuencia mensual.
 Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM10.md`.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MM10B.md`.
