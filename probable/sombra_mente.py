@@ -135,10 +135,11 @@ def antes_de_entrar(registrada: datetime, entrada: date) -> bool:
 
 
 def agendar(cands: list[tuple[ex.Espec, str]], ses: list[date], eventos: dict[str, list[date]], hoy: date,
-            ahora: datetime, ya: set[str], horizonte: int = HORIZONTE) -> list[dict]:
+            ahora: datetime, ya: set[str], horizonte: int = HORIZONTE, momentos: dict[str, list[date]] | None = None) -> list[dict]:
     """Anota las señales cuya ENTRADA (cierre) cae entre hoy y `horizonte` sesiones después, solo si `ahora` es
     antes de ese cierre (una corrida a mano por la tarde no anota la entrada de ese mismo día). `ses` debe llegar
-    al menos dos meses más allá de hoy, así el último mes de la lista no corta el fin de mes."""
+    al menos dos meses más allá de hoy, así el último mes de la lista no corta el fin de mes. `momentos` trae, por idea, los
+    días en que se dio su momento del mercado: no tienen fecha futura, se ven con los cierres de hasta ayer."""
     pos = pd.Index(ses)
     h = int(pos.searchsorted(hoy))
     if h >= len(ses):
@@ -146,7 +147,9 @@ def agendar(cands: list[tuple[ex.Espec, str]], ses: list[date], eventos: dict[st
     limite = ses[min(h + horizonte, len(ses) - 1)]
     out = []
     for e, nivel in cands:
-        for ev in eventos.get(e.evento, []):
+        for ev in (momentos or {}).get(e.id, []) if e.evento in ex.ESTADOS else eventos.get(e.evento, []):
+            if ev not in pos:
+                continue
             i = pos.get_loc(ev)
             ent, sal = i + e.desfase - 1, i + e.desfase - 1 + e.dias
             if ent < 0 or sal >= len(ses) or not (hoy <= ses[ent] <= limite) or not antes_de_entrar(ahora, ses[ent]):

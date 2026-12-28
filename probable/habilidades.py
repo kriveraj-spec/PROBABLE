@@ -42,6 +42,19 @@ _EVENTOS = (  # lo más específico primero
     ("inicio_mes", r"(inicio|principio|comienzo|primer dia) de(l)? mes"),
     ("fin_mes", r"(fin|final|cierre|ultimo dia) de(l)? mes"),
 )
+_MOMENTOS = (  # lo que se ve en el gráfico al cierre; entra al cierre siguiente
+    ("*rsi2_bajo", r"\brsi\b.*(baj|sobrevend)|sobrevendid"),
+    ("*rsi2_alto", r"\brsi\b.*(alt|sub|sobrecompr)|sobrecomprad"),
+    ("*macd_abajo", r"\bmacd\b.*(abajo|baj)"),
+    ("*macd_arriba", r"\bmacd\b"),
+    ("*max252", r"maximo (de un|del|anual|de 52)|maximo historico"),
+    ("*max20", r"\bmaximo"),
+    ("*min20", r"\bminimo"),
+    ("*tres_caidas", r"(tres|3) (dias|sesiones)? ?(de )?(caida|cayendo|bajando|seguid\w+ (a la baja|cayendo|bajando))|(cae|baja|caiga|baje) (tres|3)"),
+    ("*tres_subidas", r"(tres|3) (dias|sesiones)? ?(de )?(subida|subiendo|seguid\w+ (al alza|subiendo))|(sube|suba) (tres|3)"),
+    ("petroleo_salta", r"(sube|salta|suba|salte) (mucho |fuerte )?el petroleo|petroleo (sube|salta|suba|salte)"),
+    ("bolsa_cae", r"(cae|caiga|baja fuerte) (mucho |fuerte )?(la bolsa|el mercado)|(la bolsa|el mercado) (cae|caiga)"),
+)
 _NUM = {"un": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5}
 _CUANTOS = r"(\d+|un|una|dos|tres|cuatro|cinco)"
 _CONTRA = r"contra (el |la |los )?({})"
@@ -71,7 +84,7 @@ def leer_idea(texto: str) -> tuple[ex.Espec | None, list[str], list[str]]:
             modo, limpio = clave, re.sub(p, " ", limpio, flags=re.IGNORECASE)
             break
     activo = conversacion.activo_de(limpio)
-    evento = next((k for k, p in _EVENTOS if re.search(p, q)), None)
+    evento = next((k for k, p in (*_EVENTOS, *_MOMENTOS) if re.search(p, q)), None)
     compra, vende = re.search(r"\bcompr|\bsub(e|a|ir)\b|largo", q), re.search(r"\bvend|en corto|\bbaj(a|e|ar)\b", q)
     if modo and vende and not compra:  # la gramática solo compra contra otro activo
         falta.append("una compra: contra otro activo solo sé probar compras")
@@ -87,7 +100,7 @@ def leer_idea(texto: str) -> tuple[ex.Espec | None, list[str], list[str]]:
     elif activo not in dias.UNIVERSO:
         falta.append(f"otro activo: de {activo} no tengo la historia que hace falta")
     if not evento:
-        falta.append("una fecha conocida de antemano (la Fed, el empleo, la inflación, el fin de mes, una subasta, un feriado…)")
+        falta.append("cuándo: una fecha conocida (la Fed, el empleo, el fin de mes, un feriado…) o algo que se vea en el gráfico (un máximo, un mínimo, el RSI bajo, tres caídas…)")
     if not modo:
         falta.append("si es comprar o vender")
     if falta:
@@ -95,7 +108,10 @@ def leer_idea(texto: str) -> tuple[ex.Espec | None, list[str], list[str]]:
 
     desfase = 0
     sin_feriado = re.sub(r"(antes|despues) de(l)? (un )?feriado", "", q)
-    if m := re.search(_CUANTOS + r" (dias?|sesion(es)?) antes", sin_feriado):
+    if evento in ex.ESTADOS:
+        desfase = ex.DESFASES_ESTADO[0]
+        supuse.append("que lo veo al cierre y entro al cierre siguiente")
+    elif m := re.search(_CUANTOS + r" (dias?|sesion(es)?) antes", sin_feriado):
         desfase = _cercano(-_n(m[1]), ex.DESFASES)
         if desfase != -_n(m[1]):
             supuse.append(f"{abs(desfase)} días antes, que es lo más cercano que sé probar")
@@ -185,10 +201,7 @@ def pendientes(raiz: Path, estado: dict, activos: list[str]) -> list[tuple[ex.Es
             e = ex.Espec(**p["espec"])
         except (KeyError, TypeError):  # línea incompleta: no es una idea
             continue
-        cabe = (e.evento in ex.EVENTOS and e.evento not in ex.SOLO_MEMORIA_LARGA and e.activo in activos
-                and e.desfase in ex.DESFASES and e.dias in ex.DIAS and e.modo in ex.MODOS and e.filtro in ex.FILTROS
-                and (e.modo, e.activo) not in (("vs_SPY", "SPY"), ("vs_TLT", "TLT")))
-        if cabe and e.id not in hechos and e.id not in vistos:
+        if ex.vale(e, activos) and e.id not in hechos and e.id not in vistos:
             vistos.add(e.id)
             out.append((e, f"me la pidió {p.get('de', 'alguien')} el {str(p.get('cuando', ''))[:10]}"))
     return out[:POR_NOCHE]
