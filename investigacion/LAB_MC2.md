@@ -38,6 +38,8 @@ Las mismas tres de LAB-MC1, en cada mundo por separado: las elegidas ganan apart
 - PEPE empieza en mayo de 2023, BONK en diciembre de 2023 y WIF en marzo de 2024. TRUMP nació en 2025: no tiene historia y solo entra en vivo.
 - USDT no es exactamente un dólar y Binance no es Alpaca. A estos plazos la diferencia es pequeña frente al costo.
 
+La primera corrida de cripto (28-dic) calculó todo y se cayó al escribir el informe, por un nombre repetido en el código. No mostró ningún resultado. Se corrigió y se repite sin tocar las reglas.
+
 ## En vivo
 
 Corren las 24 horas las de cripto y con la bolsa las globales, en la rama `cuentas`, desde que se fusione, pase o no pase: Rivera pidió que practique en todos los mercados. No mandan órdenes ni autorizan dinero. Hacen falta al menos 60 sesiones para concluir algo, con las mismas tres pruebas.

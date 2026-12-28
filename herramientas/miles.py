@@ -343,13 +343,13 @@ def tabla(r: dict, P: np.ndarray, w: dict, wl: dict, q: mi.Caminos, f: np.ndarra
     X = []
     for g, nom in enumerate(q.nombres):
         for z, lado in enumerate(LADOS):
-            u, v = P[:i, g, z, 1], P[i:, g, z, 1]
-            if u[:, 0].sum() < 100 or v[:, 0].sum() < 100:
+            v0, v = P[:i, g, z, 1], P[i:, g, z, 1]
+            if v0[:, 0].sum() < 100 or v[:, 0].sum() < 100:
                 continue
             y = v[v[:, 0] > 0]
             y = y[:, 2] / y[:, 0]
-            X.append((u[:, 2].sum() / u[:, 0].sum(), (f"| {nom} | {lado} | {int(u[:, 0].sum() + v[:, 0].sum())} | {100 * u[:, 1].sum() / u[:, 0].sum():.1f} % | {100 * v[:, 1].sum() / v[:, 0].sum():.1f} % | "
-                      f"{u[:, 2].sum() / u[:, 0].sum():+.1f} | {v[:, 2].sum() / v[:, 0].sum():+.1f} | {y.mean() / y.std() * len(y) ** 0.5:+.1f} |")))
+            X.append((v0[:, 2].sum() / v0[:, 0].sum(), (f"| {nom} | {lado} | {int(v0[:, 0].sum() + v[:, 0].sum())} | {100 * v0[:, 1].sum() / v0[:, 0].sum():.1f} % | {100 * v[:, 1].sum() / v[:, 0].sum():.1f} % | "
+                      f"{v0[:, 2].sum() / v0[:, 0].sum():+.1f} | {v[:, 2].sum() / v[:, 0].sum():+.1f} | {y.mean() / y.std() * len(y) ** 0.5:+.1f} |")))
     L += [x[1] for x in sorted(X, key=lambda x: -x[0])]
     ult = w["grupos"][-1]
     L += ["", "## Las 10 primeras de la última ronda", "", f"| cuenta | qué hace | {antes} (US$) | {examen} (US$) |", "|---|---|---:|---:|"]

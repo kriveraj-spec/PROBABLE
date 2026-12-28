@@ -305,3 +305,13 @@ def test_cripto_en_vivo_a_cualquier_hora(monkeypatch, tmp_path):
     assert (tmp_path / f"miles_cripto_{s.index[-2].date()}.npz").exists()
     texto = (tmp_path / "Miles_cripto.md").read_text(encoding="utf-8")
     assert "cripto y memecoins" in texto and "SPY" not in texto and "{r[" not in texto
+
+
+@pytest.mark.parametrize("cual", ["bolsa", "cripto"])
+def test_el_estudio_entero_se_escribe(cual, mundo):
+    s, v = _cripto(20) if cual == "cripto" else mundo[:2]
+    k = replace(hm.CASOS[cual], corte=s.index[-4].date().isoformat())
+    texto, H = hm.estudiar(mi.mercado(v, s, None, k.u), [x.date().isoformat() for x in s.index], 1, k)
+    assert "Veredicto" in texto and k.titulo in texto and "¿Se cumple el porqué?" in texto and texto.count("| camino-") == 10
+    assert "SPY" not in texto if cual == "cripto" else "SPY" in texto
+    assert H["sumas"].shape == (7, len(mi.caminos(tuple(H["nombres"]), k.u)))
