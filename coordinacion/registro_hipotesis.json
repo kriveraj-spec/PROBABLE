@@ -1311,9 +1311,18 @@
     "familia": "dirección prospectiva",
     "informacion": "Barras SIP de 15 minutos de 16 activos, 2016–2024",
     "frecuencia": "intradía a dos horas",
-    "etiqueta": "",
+    "etiqueta": "c7c3d40",
     "documento": "investigacion/LAB43.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.00047,
+        "variantes": 240,
+        "potencia": 0.5,
+        "nota": "El mejor de 240 rincones",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-44",
@@ -1321,9 +1330,18 @@
     "familia": "eventos",
     "informacion": "Calendario de la Reserva Federal verificado y barras SIP de 15 minutos de 16 activos, 2016–2024",
     "frecuencia": "intradía a dos horas y 24 horas",
-    "etiqueta": "",
+    "etiqueta": "699e85d",
     "documento": "investigacion/LAB44.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.036,
+        "exceso": 0.00164,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Víspera de la Fed, sobre un día normal y con costos; años ya conocidos. La otra, el rango, no pasó",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-45",
@@ -1331,9 +1349,18 @@
     "familia": "eventos",
     "informacion": "Calendario del NYSE y cierres diarios SIP de 4 índices, 2016–2024",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "dbec499",
     "documento": "investigacion/LAB45.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.6858,
+        "exceso": 0.00073,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Víspera de feriado, la mejor de tres fechas",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-44b",
@@ -1351,9 +1378,18 @@
     "familia": "eventos",
     "informacion": "Fechas de publicación de la BLS y cierres diarios SIP de 4 índices, 2016–2024",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "534c688",
     "documento": "investigacion/LAB46.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.5637,
+        "exceso": 0.00104,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Día del informe de empleo, la mejor de tres",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-47",
@@ -1381,9 +1417,18 @@
     "familia": "direccion-en-vivo",
     "informacion": "Barras SIP de 15 min, 16 activos, 2016–2024",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "b8ed778",
     "documento": "investigacion/LAB49.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000111,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Decidir siempre, sobre la deriva",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-50",
@@ -1391,9 +1436,26 @@
     "familia": "eventos",
     "informacion": "Fechas de subasta de fiscaldata.treasury.gov y cierres diarios SIP de TLT, 2016–2024",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "abef7e2",
     "documento": "investigacion/LAB50.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.0202,
+        "exceso": 0.00095,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "TLT en los cinco días que terminan en una subasta larga",
+        "umbral": 0.05
+      },
+      "validacion": {
+        "p": 0.142,
+        "exceso": 0.000885,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "LAB-SUB1: con fechas que ya eran públicas, 2022–2024, no pasa",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-51",
@@ -1401,9 +1463,18 @@
     "familia": "eventos",
     "informacion": "Fechas de 8-K 2.02 (EDGAR) y cierres diarios ajustados de Alpaca de 60 empresas, 2016–2024",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "2e85192",
     "documento": "investigacion/LAB51.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.2626,
+        "exceso": 0.0017,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Cinco sesiones antes de resultados",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-50b",
@@ -1421,9 +1492,18 @@
     "familia": "intermercado",
     "informacion": "Barras de 15 min de BTC/ETH (Alpaca) y SIP de acciones, 2021–2024",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "19fe45f",
     "documento": "investigacion/LAB52.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -5.1e-05,
+        "variantes": 4,
+        "potencia": 0.5,
+        "nota": "QQQ sigue la noche de BTC, la mejor de cuatro",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-T1",
@@ -1441,9 +1521,18 @@
     "familia": "traders",
     "informacion": "FRED WALCL, WDTGAL, RRPONTSYD y cierres diarios SIP de 4 índices, 2016–2024",
     "frecuencia": "semanal",
-    "etiqueta": "",
+    "etiqueta": "e810cfa",
     "documento": "investigacion/LAB_T2.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.6128,
+        "exceso": 0.00124,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Liquidez neta de la Fed, por semana",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-53",
@@ -1471,9 +1560,18 @@
     "familia": "traders",
     "informacion": "Informes COT de la CFTC 2012–2024 y cierres diarios SIP 2016–2024",
     "frecuencia": "semanal",
-    "etiqueta": "",
+    "etiqueta": "22aa400",
     "documento": "investigacion/LAB_T3.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.9291,
+        "exceso": 0.00217,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "TLT según el informe COT, el mejor de tres",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-54",
@@ -1481,9 +1579,18 @@
     "familia": "direccion-en-vivo",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "9a0fe73",
     "documento": "investigacion/LAB54.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000577,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Votar siempre, neto por sesión",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-55",
@@ -1491,9 +1598,18 @@
     "familia": "direccion-en-vivo",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga, ya vista con v1); en vivo desde 2026-12-17",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "9374f98",
     "documento": "investigacion/LAB55.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000384,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Votar siempre, neto por sesión",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-56",
@@ -1501,9 +1617,18 @@
     "familia": "velas",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "9514565",
     "documento": "investigacion/LAB56.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000155,
+        "variantes": 13,
+        "potencia": 0.5,
+        "nota": "La figura con menor p de trece, sobre la deriva",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-57",
@@ -1511,9 +1636,18 @@
     "familia": "velas",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "aef5e5b",
     "documento": "investigacion/LAB57.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.982,
+        "exceso": -0.000161,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Sobre la deriva, por sesión",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-58",
@@ -1521,9 +1655,18 @@
     "familia": "velas",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "054a03f",
     "documento": "investigacion/LAB58.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.0002,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Sobre la deriva, por sesión",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-59",
@@ -1531,9 +1674,18 @@
     "familia": "velas",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
     "frecuencia": "intradía y días",
-    "etiqueta": "",
+    "etiqueta": "9efbd1e",
     "documento": "investigacion/LAB59.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.354,
+        "exceso": 0.0001385,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Lo que suma el análisis de gráficos; al entrar pierde contra la deriva",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-60",
@@ -1541,9 +1693,18 @@
     "familia": "velas",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
     "frecuencia": "intradía y días",
-    "etiqueta": "",
+    "etiqueta": "44f85f9",
     "documento": "investigacion/LAB60.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.915,
+        "exceso": 0.0005814,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Mejora frente a cerebro-v1 por esperar; no entró nunca",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-61",
@@ -1551,9 +1712,18 @@
     "familia": "velas",
     "informacion": "SIP 15 min 2016–2024 de 16 activos (2022–2024 se juzga); en vivo desde 2026-12-17",
     "frecuencia": "intradía y días",
-    "etiqueta": "",
+    "etiqueta": "46e0bb1",
     "documento": "investigacion/LAB61.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.0,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "No entró nunca",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-62",
@@ -1561,9 +1731,18 @@
     "familia": "eventos",
     "informacion": "SIP 15 min 2016–2024 (TLT y 4 índices), fechas FOMC y subastas; 2022–2024 se juzga",
     "frecuencia": "eventos (1–5 días)",
-    "etiqueta": "",
+    "etiqueta": "171dd9a",
     "documento": "investigacion/LAB62.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.78,
+        "exceso": -0.00032,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Filtrar por fuerza contra tomar todos los eventos",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-63",
@@ -1571,9 +1750,18 @@
     "familia": "informacion_externa",
     "informacion": "FINRA CNMSshvol ago-2018–2024 + SIP 2016–2024; 2022–2024 se juzga",
     "frecuencia": "días",
-    "etiqueta": "",
+    "etiqueta": "62c823e",
     "documento": "investigacion/LAB63.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.001119,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Plazo de cinco sesiones, sobre la deriva",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-64",
@@ -1581,9 +1769,18 @@
     "familia": "cerebro",
     "informacion": "SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga",
     "frecuencia": "2 h a 5 días",
-    "etiqueta": "",
+    "etiqueta": "d800b99",
     "documento": "investigacion/LAB64.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.0,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Sobre la deriva; aprendió a comprar siempre",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-64b",
@@ -1591,9 +1788,18 @@
     "familia": "cerebro",
     "informacion": "SIP 15 min 2016–2024, 16 activos, 63 rasgos; gimnasio solo 2016–2021; 2022–2024 se juzga",
     "frecuencia": "2 h a 5 días",
-    "etiqueta": "",
+    "etiqueta": "de46320",
     "documento": "investigacion/LAB64b.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.932,
+        "exceso": -0.004309,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Sobre la deriva",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-65",
@@ -1601,9 +1807,18 @@
     "familia": "cerebro",
     "informacion": "Barras diarias SIP 2016–2024 de 78 activos; gimnasio solo 2016–2021; 2022–2024 se juzga",
     "frecuencia": "1 a 20 días",
-    "etiqueta": "",
+    "etiqueta": "425eb54",
     "documento": "investigacion/LAB65.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.929,
+        "exceso": -0.003073,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Sobre la deriva",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-66",
@@ -1611,9 +1826,18 @@
     "familia": "tendencia",
     "informacion": "Barras diarias SIP 2015–2024 de 78 activos; elige en 2016–2021; 2022–2024 se juzga",
     "frecuencia": "días a semanas",
-    "etiqueta": "",
+    "etiqueta": "89cc2a9",
     "documento": "investigacion/LAB66.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -7e-06,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Por día, 2022–2024",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-67",
@@ -1621,9 +1845,18 @@
     "familia": "tendencia",
     "informacion": "Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga",
     "frecuencia": "intradía (horas)",
-    "etiqueta": "",
+    "etiqueta": "3c83288",
     "documento": "investigacion/LAB67.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.999,
+        "exceso": -0.00031,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Cartera de 16 activos; SPY solo sí ganaba (p 0,042), pero hacían falta las dos",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-68",
@@ -1631,9 +1864,18 @@
     "familia": "tendencia",
     "informacion": "Velas SIP de 15 min de 16 activos 2016–2024; 2022–2024 se juzga",
     "frecuencia": "intradía (horas)",
-    "etiqueta": "",
+    "etiqueta": "c4ca171",
     "documento": "investigacion/LAB68.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.352,
+        "exceso": 0.000264,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "QQQ por día",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-69",
@@ -1641,9 +1883,18 @@
     "familia": "tendencia",
     "informacion": "Barras diarias SIP 2015–2024 de 79 activos; elige en 2016–2021; 2022–2024 se juzga",
     "frecuencia": "días a semanas",
-    "etiqueta": "",
+    "etiqueta": "be6cd0c",
     "documento": "investigacion/LAB69.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.922,
+        "exceso": 0.0,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Por día, 2022–2024",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-70",
@@ -1651,9 +1902,18 @@
     "familia": "cerebro",
     "informacion": "Barras diarias SIP 2015–2024 de 79 activos; 2016–2021 aprende; 2022–2024 se juzga (primera corrida)",
     "frecuencia": "1 día",
-    "etiqueta": "",
+    "etiqueta": "1820e5c",
     "documento": "investigacion/LAB70.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.752,
+        "exceso": -8.6e-05,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Por día, sobre siempre comprado",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-71",
@@ -1661,9 +1921,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024 (IEF, TLT, SPY) + fechas de subastas de fiscaldata; 2022–2024 juzga con Holm, 2016–2021 misma dirección",
     "frecuencia": "1 día",
-    "etiqueta": "",
+    "etiqueta": "ef69630",
     "documento": "investigacion/LAB71.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.138,
+        "exceso": 0.001676,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Fin de mes en TLT, la mejor de tres",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-72",
@@ -1671,9 +1940,18 @@
     "familia": "direccion",
     "informacion": "Velas de 1 minuto SIP 2016–2024 de SPY, QQQ, IWM, NVDA, AAPL, MSFT, TSLA, AMD; 2022–2024 juzga",
     "frecuencia": "1–15 minutos",
-    "etiqueta": "",
+    "etiqueta": "c315f9d",
     "documento": "investigacion/LAB72.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000333,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Mejor regla de un minuto, por operación",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-73",
@@ -1681,9 +1959,18 @@
     "familia": "direccion",
     "informacion": "Velas de 1 y 5 minutos SIP 2016–2024 de 8 activos líquidos y diarias de 79 activos; 2022–2024 juzga",
     "frecuencia": "1 minuto a 20 días",
-    "etiqueta": "",
+    "etiqueta": "f97d607",
     "documento": "investigacion/LAB73.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.00194,
+        "variantes": 20,
+        "potencia": 0.5,
+        "nota": "Línea de tendencia diaria, la mejor de veinte",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-74",
@@ -1691,9 +1978,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024 (SPY, TLT); calendario de fin de mes; 2022–2024 juzga",
     "frecuencia": "5 días al mes",
-    "etiqueta": "",
+    "etiqueta": "3a3b93b",
     "documento": "investigacion/LAB74.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.014,
+        "exceso": 0.00832,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Rebalanceo de fin de mes, por mes, 2022–2024",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-75",
@@ -1701,9 +1997,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024 (SPY, TLT, IEF, QQQ, IWM, EFA, USO, UNG); 2022–2024 juzga, Holm sobre 3",
     "frecuencia": "5 días al mes",
-    "etiqueta": "",
+    "etiqueta": "2285ba8",
     "documento": "investigacion/LAB75.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.012,
+        "exceso": 0.00679,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Rebalanceo en cuatro pares, por mes; el traspaso de petróleo y gas no pasó",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-76",
@@ -1711,9 +2016,18 @@
     "familia": "direccion",
     "informacion": "Barras SIP 15 min y diarias 2016–2024, UPRO/SPXU sin ajustar, liquidaciones VX de Cboe, fechas de reembolso del Tesoro; 2022–2024 juzga, Holm sobre 6",
     "frecuencia": "eventos",
-    "etiqueta": "",
+    "etiqueta": "8e7da5a",
     "documento": "investigacion/FLUJOS_01_PRE.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.00107,
+        "variantes": 6,
+        "potencia": 0.5,
+        "nota": "Russell de junio, tres eventos; la menor p de seis",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-77",
@@ -1721,9 +2035,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga",
     "frecuencia": "varias por mes",
-    "etiqueta": "",
+    "etiqueta": "8111ee2",
     "documento": "investigacion/LAB77.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.9352,
+        "exceso": -0.00454,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Por operación",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-SUB1",
@@ -1731,9 +2054,18 @@
     "familia": "direccion",
     "informacion": "PDF Tentative Auction Schedule del Tesoro vía Wayback CDX, subastas de fiscaldata, barras SIP de TLT 2016–2024; juicio 2022–2024, cobertura mínima 80 %",
     "frecuencia": "eventos",
-    "etiqueta": "",
+    "etiqueta": "d9a4042",
     "documento": "investigacion/LAB_SUB1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.142,
+        "exceso": 0.000885,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "TLT antes de subastas con fecha ya pública",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-78",
@@ -1741,9 +2073,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "1b8b32e",
     "documento": "investigacion/LAB78.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.828,
+        "exceso": -0.001786,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Sobre la deriva",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-79",
@@ -1751,9 +2092,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 verifica",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "51333e7",
     "documento": "investigacion/LAB79.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000189,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Por apuesta",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-FD1",
@@ -1761,9 +2111,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024 (SPY, EFA, EEM, UNG, divisas y granos), dividendos de Alpaca, fechas WASDE del USDA; 2022–2024 juzga, Holm sobre 6",
     "frecuencia": "eventos",
-    "etiqueta": "",
+    "etiqueta": "6a3dd69",
     "documento": "investigacion/LAB_FD1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.00294,
+        "variantes": 6,
+        "potencia": 0.5,
+        "nota": "Efectivo de fin de mes, la menor p de seis fechas",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-OJ1",
@@ -1804,9 +2163,18 @@
     "familia": "direccion",
     "informacion": "Barras diarias SIP 2016–2024; dos frenos, contra frenar la misma cantidad al azar; p < 0,025 y mejora en los dos tramos",
     "frecuencia": "eventos",
-    "etiqueta": "",
+    "etiqueta": "4a1287d",
     "documento": "investigacion/LAB_EX2.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.0078,
+        "exceso": 3.399e-05,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Frenar pegado al extremo, por operación; frenar por tendencia no pasó",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-EX3",
@@ -1814,9 +2182,18 @@
     "familia": "direccion",
     "informacion": "Mercado total de EE. UU. diario 1926–2015 (Kenneth French); bootstrap por bloques, p < 0,05 y positiva en 2 de 3 épocas",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "f10a3ca",
     "documento": "investigacion/LAB_EX3.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.2516,
+        "exceso": 1.5e-05,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Por día",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-EX4",
@@ -1834,9 +2211,18 @@
     "familia": "direccion",
     "informacion": "Conjuntos trimestrales de la SEC 2016–2024 (dato que no sale del precio) y barras diarias SIP; plazo 5 o 21 sesiones elegido en 2016–21, 2022–24 juzga",
     "frecuencia": "eventos",
-    "etiqueta": "",
+    "etiqueta": "ed31da2",
     "documento": "investigacion/LAB81.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.566,
+        "exceso": 0.0014,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Frente a acciones de control",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-82",
@@ -1844,9 +2230,18 @@
     "familia": "direccion",
     "informacion": "API fiscaldata del Tesoro 2015–2024 (dato fuera del precio) y velas de 15 min SIP de TLT e IEF; 2016–21 elige la salida, 2022–24 juzga",
     "frecuencia": "eventos",
-    "etiqueta": "",
+    "etiqueta": "8f2778e",
     "documento": "investigacion/LAB82.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.937,
+        "exceso": -0.00065,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Por subasta",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-83",
@@ -1854,9 +2249,18 @@
     "familia": "direccion",
     "informacion": "API de visitas de Wikimedia 2015–2024 (dato fuera del precio) y barras diarias SIP; plazo y dirección elegidos en 2016–21, 2022–24 juzga",
     "frecuencia": "eventos",
-    "etiqueta": "",
+    "etiqueta": "d770000",
     "documento": "investigacion/LAB83.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.866,
+        "exceso": -0.0101,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Por evento",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-85",
@@ -1864,9 +2268,18 @@
     "familia": "direccion",
     "informacion": "Barras SIP de 15 min (16 activos) y diarias (79 activos) 2016–2024 con seis indicadores de TradingView y reglas de stop y riesgo",
     "frecuencia": "15 min y diaria",
-    "etiqueta": "",
+    "etiqueta": "a48bb07",
     "documento": "investigacion/LAB85.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 3e-06,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Mejor indicador, por día",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-CM1",
@@ -1876,7 +2289,16 @@
     "frecuencia": "intradía",
     "etiqueta": "LAB-CM1",
     "documento": "investigacion/LAB_CM1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000379,
+        "variantes": 7,
+        "potencia": 0.5,
+        "nota": "Cuenta cerebro, por sesión; la menor p de siete",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-CM2",
@@ -1886,7 +2308,16 @@
     "frecuencia": "intradía",
     "etiqueta": "LAB-CM2",
     "documento": "investigacion/LAB_CM2.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.636,
+        "exceso": 7.5e-05,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Aprobadas menos rechazadas, por operación",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-CM3",
@@ -1896,7 +2327,16 @@
     "frecuencia": "intradía",
     "etiqueta": "LAB-CM3",
     "documento": "investigacion/LAB_CM3.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000154,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Seguir contra dejar correr, por sesión",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-CM4",
@@ -1906,7 +2346,16 @@
     "frecuencia": "intradía",
     "etiqueta": "LAB-CM4",
     "documento": "investigacion/LAB_CM4.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.55,
+        "exceso": -3.3e-05,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Neto por sesión; elegir sí sumaba antes de costos, pero hacían falta las dos",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-CM5",
@@ -1916,7 +2365,16 @@
     "frecuencia": "diaria",
     "etiqueta": "LAB-CM5",
     "documento": "investigacion/LAB_CM5.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.998,
+        "exceso": -0.000441,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Neto por sesión",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-R1",
@@ -1924,9 +2382,18 @@
     "familia": "reversión",
     "informacion": "Barras diarias SIP 2016–2024 de 79 activos; 2022–2024 juzga, Holm sobre 4",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "81c7ae5",
     "documento": "investigacion/LAB_R1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.9516,
+        "exceso": 0.00053,
+        "variantes": 4,
+        "potencia": 0.5,
+        "nota": "Cierre en el mínimo, la mejor de cuatro",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-R2",
@@ -1934,9 +2401,18 @@
     "familia": "reversión",
     "informacion": "Velas de 1 minuto SIP de 8 activos y barras diarias de 79, 2016–2024; 2022–2024 juzga, Holm sobre 3",
     "frecuencia": "intradía y diaria",
-    "etiqueta": "",
+    "etiqueta": "d701748",
     "documento": "investigacion/LAB_R2.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.1278,
+        "exceso": 0.0002,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Smash Day, la mejor de tres",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-FP1",
@@ -1967,9 +2443,18 @@
     "familia": "direccion",
     "informacion": "velas de 30 minutos y diarias de 51 activos, 35 herramientas de gráficos en dos temporalidades y 15 medidas del precio",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "3f29825",
     "documento": "investigacion/LAB_PR1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.07,
+        "exceso": 0.006,
+        "variantes": 10,
+        "potencia": 0.5,
+        "nota": "Qué acción le gana a su grupo a una hora; la ventaja son puntos de acierto, no dinero",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-PR2",
@@ -1977,9 +2462,18 @@
     "familia": "direccion",
     "informacion": "velas de 30 minutos y diarias de 44 acciones no usadas antes",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "0b37fbf",
     "documento": "investigacion/LAB_PR2.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.000378,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Cobrarlo tras costos; acertar sí pasó, pero no paga",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-ML1",
@@ -2079,9 +2573,18 @@
     "familia": "lectura de gráficos",
     "informacion": "Velas de 1 minuto SIP de 8 activos, 2016–2024; 2022–2024 juzga, Holm sobre 2",
     "frecuencia": "1 a 5 sesiones",
-    "etiqueta": "",
+    "etiqueta": "78b25c3",
     "documento": "investigacion/LAB_R3.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.00177,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Ir hacia el POC, frente al azar",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-R4",
@@ -2089,9 +2592,18 @@
     "familia": "calendario",
     "informacion": "Mercado y 10 industrias de Kenneth French, diarios; barras diarias SIP de 48 acciones; Holm sobre 3",
     "frecuencia": "diaria y mensual",
-    "etiqueta": "",
+    "etiqueta": "decfebe",
     "documento": "investigacion/LAB_R4.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.00033,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Mes de resultados, la menor p de tres",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-MM1",
@@ -2099,9 +2611,18 @@
     "familia": "direccion",
     "informacion": "Barras SIP de 15 minutos y diarias 2016–2024, VIX y VIX3M de Cboe, cierres diarios de Coinbase; 2022–2024 juzga, Holm sobre 5",
     "frecuencia": "horas a una semana",
-    "etiqueta": "",
+    "etiqueta": "aa9b826",
     "documento": "investigacion/LAB_MM1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.00068,
+        "variantes": 5,
+        "potencia": 0.5,
+        "nota": "Parejas parecidas, la menor p de cinco",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-MM2",
@@ -2109,9 +2630,18 @@
     "familia": "direccion",
     "informacion": "Precio, volumen y financiación diarios de Binance (archivo público, con contratos retirados) 2020–2024 y tasa de letras del Tesoro; 2022–2024 juzga, Holm sobre 3",
     "frecuencia": "semanal",
-    "etiqueta": "",
+    "etiqueta": "1afe3c2",
     "documento": "investigacion/LAB_MM2.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.6201,
+        "exceso": 0.00265,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Financiación barata contra cara, por semana",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-R5",
@@ -2119,9 +2649,18 @@
     "familia": "calendario",
     "informacion": "Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 3",
     "frecuencia": "diaria y mensual",
-    "etiqueta": "",
+    "etiqueta": "c5a14a5",
     "documento": "investigacion/LAB_R5.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.2988,
+        "exceso": 0.00236,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Rotación de sectores, por mes",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-CX1",
@@ -2129,9 +2668,18 @@
     "familia": "riesgo",
     "informacion": "mercado, letras y mineras de oro de Kenneth French; rendimiento a 10 años del H.15 de la Fed",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "557a61d",
     "documento": "investigacion/LAB_CX1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.358,
+        "exceso": -0.034,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Salir de acciones sin mirar el oro; la cifra es acumulada en 54 años, no por operación",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-SR1",
@@ -2139,9 +2687,26 @@
     "familia": "momentum transversal",
     "informacion": "Rendimientos mensuales por sector y país de Jensen, Kelly y Pedersen; una sola prueba",
     "frecuencia": "mensual",
-    "etiqueta": "",
+    "etiqueta": "b72cfa9",
     "documento": "investigacion/LAB_SR1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.0453,
+        "exceso": 0.00137,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Rotación de sectores fuera de EE. UU., por mes",
+        "umbral": 0.05
+      },
+      "validacion": {
+        "p": 0.105,
+        "exceso": 0.00101,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Ataque posterior con costo doble: no pasa",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-PR3",
@@ -2149,9 +2714,18 @@
     "familia": "direccion",
     "informacion": "velas de 30 minutos y diarias de 54 acciones movidas no usadas antes",
     "frecuencia": "intradía",
-    "etiqueta": "",
+    "etiqueta": "d401160",
     "documento": "investigacion/LAB_PR3.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.5636,
+        "exceso": 3.4e-05,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Operar solo si espera más que el costo; acertar sí pasó, pero no paga",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-RB1",
@@ -2178,9 +2752,18 @@
     "familia": "volatilidad",
     "informacion": "VIX diario de Cboe, mercado de Kenneth French y barras diarias SIP de VIXM; una sola prueba",
     "frecuencia": "diaria",
-    "etiqueta": "",
+    "etiqueta": "00b1dde",
     "documento": "investigacion/LAB_R6.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.721,
+        "exceso": -0.00154,
+        "variantes": 1,
+        "potencia": 0.5,
+        "nota": "Vender tras la señal del VIX",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-MM3",
@@ -2188,9 +2771,18 @@
     "familia": "direccion",
     "informacion": "Tasa pública diaria a 10 años desde 1990 y carteras diarias de Kenneth French; Holm sobre 2 y las dos mitades positivas",
     "frecuencia": "mensual y anual",
-    "etiqueta": "",
+    "etiqueta": "ea412b0",
     "documento": "investigacion/LAB_MM3.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.0016,
+        "exceso": 0.02658,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Rebote de enero, por año; los bonos a fin de mes también pasan (p 0,0044)",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-MM3B",
@@ -2198,9 +2790,18 @@
     "familia": "direccion",
     "informacion": "Carteras diarias de Kenneth French 1992–2024, por rendimiento previo y por tamaño",
     "frecuencia": "anual",
-    "etiqueta": "",
+    "etiqueta": "c778bb8",
     "documento": "investigacion/LAB_MM3B.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.004,
+        "exceso": 0.0228,
+        "variantes": 5,
+        "potencia": 0.5,
+        "nota": "Rebote de enero descontando el riesgo; aguanta los cinco ataques",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-FP2",
@@ -2254,9 +2855,18 @@
     "familia": "direccion",
     "informacion": "Carteras diarias regionales de Kenneth French 1990–2024, empresas grandes; Holm sobre 3 y las dos mitades positivas",
     "frecuencia": "anual",
-    "etiqueta": "",
+    "etiqueta": "64d77db",
     "documento": "investigacion/LAB_MM4.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": 0.0005,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Asia-Pacífico en julio, la menor p de tres",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-R7",
@@ -2264,9 +2874,18 @@
     "familia": "calendario",
     "informacion": "Mercado y 10 industrias de Kenneth French, diarios; Holm sobre 2",
     "frecuencia": "diaria y mensual",
-    "etiqueta": "",
+    "etiqueta": "e5104fa",
     "documento": "investigacion/LAB_R7.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.00056,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Tres caídas en tendencia, por día",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-RG1",
@@ -2341,9 +2960,18 @@
     "familia": "direccion",
     "informacion": "Carteras diarias de Kenneth French; años fuera del artículo de Birru (1928–1962 y 2014–2024); Holm sobre 3 y las dos mitades positivas",
     "frecuencia": "semanal",
-    "etiqueta": "",
+    "etiqueta": "6e48a01",
     "documento": "investigacion/LAB_MM5.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.9968,
+        "exceso": -0.00107,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Pequeñas contra grandes, 2014–2024; existió en 1928–1962 y ya no paga",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-R8",
@@ -2351,9 +2979,18 @@
     "familia": "calendario",
     "informacion": "Futuros NYMEX diarios de la EIA y VIX; Holm sobre 2",
     "frecuencia": "mensual",
-    "etiqueta": "",
+    "etiqueta": "7a71978",
     "documento": "investigacion/LAB_R8.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.5924,
+        "exceso": 0.0109,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Calendario de energía con filtro del VIX, por mes",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-NV1",
@@ -2479,9 +3116,18 @@
     "familia": "calendario",
     "informacion": "Sectores de Kenneth French; años fuera del artículo de Keloharju, Linnainmaa y Nyberg (1947–1962 y 2012–2024); Holm sobre 2 y los dos tramos positivos",
     "frecuencia": "mensual",
-    "etiqueta": "",
+    "etiqueta": "d40470f",
     "documento": "investigacion/LAB_MM6.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.1362,
+        "exceso": 0.00301,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Sectores del mismo mes, antes de costos; en 2012–2024 pierde",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-COT1",
@@ -2510,9 +3156,18 @@
     "familia": "traders",
     "informacion": "carteras 13F, participaciones 13D y operaciones de la Cámara de Representantes, desde su fecha de publicación: dato que no sale del precio",
     "frecuencia": "trimestral",
-    "etiqueta": "",
+    "etiqueta": "4fb318f",
     "documento": "investigacion/LAB_T4.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 1,
+        "exceso": -0.012,
+        "variantes": 4,
+        "potencia": 0.5,
+        "nota": "Activistas con más de 5 %, contra SPY y por año; la que menos perdió de cuatro",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-NV3",
@@ -2541,9 +3196,18 @@
     "familia": "calendario",
     "informacion": "USD/JPY por minuto (HistData); Holm sobre 2",
     "frecuencia": "varias veces al mes",
-    "etiqueta": "",
+    "etiqueta": "5338360",
     "documento": "investigacion/LAB_R9.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.0001,
+        "exceso": 0.00043,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Comprar USD/JPY a las 03:00 y cerrar a las 09:55 de Tokio, 2004–2015; la p publicada es 0,0000 y se anota su tope ajustado. Vender a las 09:55 no pasó. En 2023 y 2024 el exceso es casi cero",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-MM7",

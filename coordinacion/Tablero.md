@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · El registro de hipótesis al día
+
+- **Problema:** 88 hipótesis estaban en el registro sin resultado, y el cerebro decía «seguir investigando» de ideas ya descartadas. Lo encontró Codex en el PR 290.
+- **Hecho:** se leyó cada una con su archivo de resultados y se anotaron 72: 65 descartadas y 7 que pasaron su primera prueba (LAB-44, 74, 75, EX2, MM3, MM3B y R9). Un script comprobó en 71 que la p y la ganancia estuvieran escritas en su archivo; LAB-R9 se anotó a mano. La p va ajustada por el número de pruebas; la etiqueta es el commit que subió el protocolo; la potencia no se había declarado y queda la de por defecto.
+- **Dos con segunda mirada:** LAB-50 (subastas) y LAB-SR1 (sectores en otros países) pasaron primero y cayeron después, con LAB-SUB1 y con costo doble. Son los mismos años, no datos nuevos.
+- **Siguen vacías 16:** siete se juzgan en vivo (LAB-28, 42-CODEX-v1, 47, 48, 50b, T1 y 53) y nueve no dan una p de ganancia que anotar (LAB-44b, T8, EX1, EX4, ML1, RT1, RT2, CAL1 y CAL2).
+- **Qué cambia:** el informe y el mapa. Ninguna queda validada y la conclusión sigue siendo «sin ventaja demostrada». Nada en vivo ni en el consejo. Una prueba automática avisa si otra idea descartada se queda sin resultado.
+
 ## 27 de diciembre de 2026 · Claude · Las acciones que suben de noche no siguen subiendo de noche (LAB-MM7)
 
 - **Prueba:** cada mes, ordenar 134 empresas por lo que ganaron de noche. El mes siguiente, comprar las 20 mejores cada noche contra las 20 peores, y al revés de día. Se juzga en 2016–2024, posteriores al artículo. Reglas subidas antes ([protocolo](../investigacion/LAB_MM7.md), [resultados](../investigacion/LAB_MM7_resultados.md)).
