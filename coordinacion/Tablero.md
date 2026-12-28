@@ -2,13 +2,28 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · El registro de hipótesis al día
+
+- **Problema:** 88 hipótesis estaban en el registro sin resultado, y el cerebro decía «seguir investigando» de ideas ya descartadas. Lo encontró Codex en el PR 290.
+- **Hecho:** se leyó cada una con su archivo de resultados y se anotaron 72: 65 descartadas y 7 que pasaron su primera prueba (LAB-44, 74, 75, EX2, MM3, MM3B y R9). Un script comprobó en 71 que la p y la ganancia estuvieran escritas en su archivo; LAB-R9 se anotó a mano. La p va ajustada por el número de pruebas; la etiqueta es el commit que subió el protocolo; la potencia no se había declarado y queda la de por defecto.
+- **Dos con segunda mirada:** LAB-50 (subastas) y LAB-SR1 (sectores en otros países) pasaron primero y cayeron después, con LAB-SUB1 y con costo doble. Son los mismos años, no datos nuevos.
+- **Siguen vacías 16:** siete se juzgan en vivo (LAB-28, 42-CODEX-v1, 47, 48, 50b, T1 y 53) y nueve no dan una p de ganancia que anotar (LAB-44b, T8, EX1, EX4, ML1, RT1, RT2, CAL1 y CAL2).
+- **Qué cambia:** el informe y el mapa. Ninguna queda validada y la conclusión sigue siendo «sin ventaja demostrada». Nada en vivo ni en el consejo. Una prueba automática avisa si otra idea descartada se queda sin resultado.
+
+## 27 de diciembre de 2026 · Claude · Las acciones que suben de noche no siguen subiendo de noche (LAB-MM7)
+
+- **Prueba:** cada mes, ordenar 134 empresas por lo que ganaron de noche. El mes siguiente, comprar las 20 mejores cada noche contra las 20 peores, y al revés de día. Se juzga en 2016–2024, posteriores al artículo. Reglas subidas antes ([protocolo](../investigacion/LAB_MM7.md), [resultados](../investigacion/LAB_MM7_resultados.md)).
+- **Resultado:** no pasa. De noche +1,4 pb antes de costos y −6,6 después; de día +2,7 y −5,3. Comprar solo las nocturnas tampoco le gana a SPY (−4,4).
+- **Qué cambia:** nada en vivo ni en el consejo. No se prueban variantes con estos años.
+- **Lección:** L-MM7.
+
 ## 27 de diciembre de 2026 · Claude · La primera idea salida de un video: el dólar y el yen en los días de pago de Japón (LAB-R9)
 
 - **Pedido de Rivera:** «hagamos lo de yt tmb» y «tienes mi si para seguir averiguando… q no pare».
 - **Qué se probó:** de los 7 apuntes de la primera lectura, el único con regla completa y sin probar. Vender dólares a las 09:55 de Tokio los días 5, 10, 15… (Algovibes), y su idea hermana, comprarlos desde las 03:00 hasta las 09:55 (un artículo). Deciden 2004–2015.
 - **Resultado:** la del video **no pasa** (exceso −0,7 pb por operación). La hermana **pasa** (+4,3 pb con costos, 61 % de acierto, 731 operaciones) y [aguanta el ataque](../investigacion/LAB_R9b_resultados.md).
 - **Cuidado:** en 2023 y 2024 el exceso es casi cero, sin el mejor 5 % de operaciones queda en +0,6 pb y Alpaca no ofrece divisas. Sirve para vigilar, no para operar.
-- **Falta:** el sí de Rivera al PR y, después, seguirla mes a mes sin órdenes. Van 19 ideas de redes, 1 pasa.
+- **Seguimiento sin órdenes** (Rivera, 28-dic: «mete todo lo necesario»): desde enero de 2027 el investigador anota cada mes en `coordinacion/Gotobi.md` de la rama `investigador`. Se juzga una vez, a los 24 meses. Van 19 ideas de redes, 1 pasa.
 - No toca órdenes ni lo que corre en vivo.
 
 ## 27 de diciembre de 2026 · Claude · PROBABLE ya ve videos de YouTube: canales y claves probadas
