@@ -229,7 +229,9 @@ def correr(ahora: datetime, bajar=None) -> dict | None:
     momentos = [(f, k, s.market_open + (k + 1) * VELA) for f, s in ses.iloc[-20:].iterrows() for k in db.HORAS]
     f, k, cierre = [m for m in momentos if m[2] <= pd.Timestamp(corte)][-1]
     ruta = SALIDA / "previsiones" / f"{f.date()}.jsonl"
-    toca = pd.Timestamp(ahora) - cierre <= TARDE and not any(x["k"] == k for x in leer(ruta))
+    # El dibujo del cierre vale hasta que abra la sesión siguiente: en medio no hay velas de sesión que se puedan ver.
+    limite = ses.market_open.iloc[ses.index.get_loc(f) + 1] if k == db.V - 1 else cierre + TARDE
+    toca = pd.Timestamp(ahora) <= limite and not any(x["k"] == k for x in leer(ruta))
     pasadas = [x for r in sorted((SALIDA / "previsiones").glob("*.jsonl"))[-12:] for x in leer(r)]
     notas = [x for r in sorted((SALIDA / "notas").glob("*.jsonl")) for x in leer(r)]
     vistas = {x["id"] for x in notas}

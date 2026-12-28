@@ -2311,6 +2311,39 @@
    "referencia": "L-MM9"
   },
   {
+   "id": "LAB-AN1",
+   "que": "leer el gráfico paso a paso (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y calificar cada paso a 10 sesiones",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida",
+    "ruido"
+   ],
+   "porque": "Ningún paso le ganó al azar por más de 0,5 puntos en 58.217 lecturas de 2022–2024; la tendencia en días fue el peor (−1,0). La conclusión acertó 51,0 % y repartir al azar los mismos lados, 51,2 %. Cuánto creerle a cada combinación tampoco se repitió.",
+   "rasgos": [
+    "altos y bajos",
+    "tendencia en días",
+    "tramos parecidos del mismo activo",
+    "niveles por tocar",
+    "confirmación en 15 minutos",
+    "nota por paso"
+   ],
+   "referencia": "L-AN1"
+  },
+  {
+   "id": "LAB-AN2",
+   "que": "tomar el rango que se ensancha (altos más altos y bajos más bajos) como aviso de caída, y los altos y bajos bajando como aviso de rebote, a 10 sesiones",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "La pista se vio después de mirar, en tres años y 79 activos que se mueven juntos. En 49 industrias de 1926 a 2015 desapareció: tras ensancharse terminó arriba 56,6 % y cualquier día 56,1 %. Con altos y bajos bajando, 56,2 %.",
+   "rasgos": [
+    "rango que se ensancha",
+    "altos y bajos"
+   ],
+   "referencia": "L-AN2"
+  },
+  {
    "id": "LAB-WF1",
    "que": "seguir juntas todas las ideas que pasan el primer filtro del experimentador, eligiéndolas cada año solo con los seis anteriores, 2000–2024",
    "resultado": "no_pasa",
@@ -2318,7 +2351,7 @@
     "costos",
     "ruido"
    ],
-   "porque": "4.534 operaciones en 25 años. Lo elegido deja −3,0 pb por operación tras costos (p 0,80), 9 años de 25 a favor. Es 8,3 pb mejor que lo que no eligió (p 0,009): su filtro distingue algo, pero menos de lo que cuesta operar. Un activo +0,5 pb; canasta −10,8.",
+   "porque": "4.534 operaciones en 25 años. Lo elegido deja −3,0 pb por operación tras costos (p 0,79), 9 años de 25 a favor. Es 8,3 pb mejor que lo que no eligió (p 0,011): su filtro distingue algo, pero menos de lo que cuesta operar. Un activo +0,5 pb; canasta −10,8.",
    "rasgos": [
     "elegir con el pasado",
     "primer filtro",

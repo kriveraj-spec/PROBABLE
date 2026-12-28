@@ -6,9 +6,19 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera:** «sigue con todos los hilos».
 - **Prueba:** revivir 2000–2024 año por año. Cada año elige con los seis anteriores y sigue lo elegido el año siguiente, 4.534 operaciones.
-- **Resultado:** **no pasa.** Pierde 3,0 pb por operación tras costos (p 0,80). Sí es 8,3 pb mejor que lo que descartó (p 0,009): distingue algo, pero menos de lo que cuesta operar ([resultados](../investigacion/LAB_WF1_resultados.md)). Lección L-WF1.
+- **Resultado:** **no pasa.** Pierde 3,0 pb por operación tras costos (p 0,79). Sí es 8,3 pb mejor que lo que descartó (p 0,011): distingue algo, pero menos de lo que cuesta operar ([resultados](../investigacion/LAB_WF1_resultados.md)). Lección L-WF1.
 - **Qué cambia:** nada en lo que corre. Confirma su regla: una idea que solo pasó el primer filtro se sigue sin apostar.
 - **Pista:** buscar menos vueltas y plazos más largos, donde el costo pesa menos.
+
+## 28 de diciembre de 2026 · Claude · El análisis del gráfico, paso a paso y con nota (LAB-AN1)
+
+- **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», con «el posible grafico, porcentaje de crediilidad» y «bajos mas bajos y altos mas altos».
+- **Hecho:** tras cada cierre lee 79 gráficos en su orden (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y pone nota a cada paso 10 sesiones después. Sale en `salidas/dibujos/analisis.json` (rama `dibujante`); la pantalla es el PR 303.
+- **Resultado:** ningún paso sirve para adivinar el rumbo ([resultados](../investigacion/LAB_AN1_resultados.md)). El peor es la tendencia en días: −1,0 puntos frente al azar. La conclusión acierta 51,0 % y el azar 51,2 %.
+- **Segunda prueba (LAB-AN2):** «altos más altos y bajos más bajos» parecía avisar de caídas en 2022–2024. En 49 industrias de 1926 a 2015 no avisa nada: 56,6 % terminó arriba, y cualquier día 56,1 % ([resultados](../investigacion/LAB_AN2_resultados.md)).
+- **Arreglo:** los dibujos del cierre se perdían, porque después de las 15:35 nada despierta al dibujante hasta las 18:15. Ahora valen hasta que abra la sesión siguiente.
+- **Queda:** no vota en el consejo ni toca órdenes. Falta el sí de Rivera para fusionar (PR 306).
+- **Lecciones:** L-AN1 y L-AN2.
 
 ## 28 de diciembre de 2026 · Claude · El rebote de enero también aparece en los fondos de bonos municipales (LAB-MM9 y LAB-MM9B)
 
