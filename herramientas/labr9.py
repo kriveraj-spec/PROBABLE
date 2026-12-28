@@ -32,8 +32,9 @@ PAGINA = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1
 BAJADA = "https://www.histdata.com/get.php"
 # (primera mitad, segunda mitad, años que el autor ya miró)
 TRAMOS = ((date(2004, 1, 1), date(2010, 1, 1)), (date(2010, 1, 1), date(2016, 1, 1)), (date(2016, 1, 1), date(2025, 1, 1)))
-# Minutos del día en Tokio: 09:55, 10:30 y 03:00. La fuente viene en UTC−5 fijo, catorce horas detrás de Tokio todo el año.
-FIJACION, CIERRE, MADRUGADA, TOKIO = 595, 630, 180, pd.Timedelta(hours=14)
+# Minutos del día en Tokio: 09:55, 10:30 y 03:00. La fuente viene en hora de Nueva York, con su cambio de verano (reloj_empleo).
+FIJACION, CIERRE, MADRUGADA = 595, 630, 180
+NUEVA_YORK, TOKIO = "America/New_York", "Asia/Tokyo"
 ESPERA = 5  # si en ese minuto no hubo precio vale el primero de los cinco siguientes
 STOP = 0.12  # 12 pips
 # Yenes por operación completa: margen entre compra y venta de cada tramo (2, 1 y 0,4 pips) más 0,2 de deslizamiento.
@@ -44,11 +45,13 @@ G1, G2 = "G1 vender a las 09:55", "G2 comprar a las 03:00"
 
 
 def leer(crudo: bytes) -> pd.DataFrame:
-    """Zip anual de HistData, «20040102 000000;abre;alto;bajo;cierra;0» en UTC−5, pasado a hora de Tokio."""
+    """Zip anual de HistData, «20040102 000000;abre;alto;bajo;cierra;0» en hora de Nueva York, pasado a la de Tokio."""
     with zipfile.ZipFile(io.BytesIO(crudo)) as z:
         nombre = next(n for n in z.namelist() if n.lower().endswith(".csv"))
         d = pd.read_csv(io.BytesIO(z.read(nombre)), sep=";", header=None, names=["t", "abre", "alto", "bajo", "cierra", "vol"])
-    d.index = pd.DatetimeIndex(pd.to_datetime(d.pop("t"), format="%Y%m%d %H%M%S")) + TOKIO
+    f = pd.DatetimeIndex(pd.to_datetime(d.pop("t"), format="%Y%m%d %H%M%S")).tz_localize(NUEVA_YORK, ambiguous="NaT", nonexistent="NaT")
+    d.index = f.tz_convert(TOKIO).tz_localize(None)
+    d = d[d.index.notna()]
     if d.empty or not d.abre.between(50, 250).all() or (d.alto < d.bajo).any():
         raise ValueError("el archivo no tiene el formato esperado")
     return d.loc[~d.index.duplicated(), ["abre", "alto"]].sort_index()
@@ -181,19 +184,11 @@ def cobertura(t: pd.DataFrame) -> dict[str, dict]:
     return r
 
 
-def cierre_semanal(v: pd.DataFrame) -> dict[int, str]:
-    """Hora mediana del último precio del sábado en Tokio, en enero y julio: confirma que la fuente no cambia de hora."""
-    s = v.index[v.index.day_of_week == 5].to_series()
-    fin = s.groupby(s.dt.normalize()).max()
-    m = fin.dt.hour * 60 + fin.dt.minute
-    return {k: "{:02d}:{:02d}".format(*divmod(int(m[fin.dt.month == k].median()), 60)) for k in (1, 7)}
-
-
 def reloj_empleo(v: pd.DataFrame) -> dict[str, str]:
-    """El informe de empleo de EE. UU. sale a las 08:30 de Nueva York el primer viernes. ¿A qué hora de la fuente salta el precio?
+    """El informe de empleo de EE. UU. sale a las 08:30 de Nueva York el primer viernes. ¿A qué hora salta el precio?
 
-    Con reloj fijo UTC−5, en verano saltaría a las 07:30; con hora de Nueva York, a las 08:30 todo el año."""
-    f = v.set_axis(v.index - TOKIO)
+    Si la fuente usara un reloj fijo UTC−5, como dice su página, en verano saltaría a las 07:30. Salta a las 08:30 todo el año."""
+    f = v.set_axis(v.index.tz_localize(TOKIO).tz_convert(NUEVA_YORK).tz_localize(None))
     r = {}
     for nombre, meses in (("invierno", (1, 2, 12)), ("verano", (5, 6, 7, 8, 9, 10))):
         saltos = []
@@ -211,7 +206,7 @@ def main(carpeta: str) -> None:
     if os.environ.get("SONDEO"):  # la hora de la fuente, año por año; no enseña ningún resultado
         for anio in range(2004, 2025):
             v = cargar(datos, range(anio, anio + 1))
-            print("reloj", anio, "cierre semanal", cierre_semanal(v), reloj_empleo(v), flush=True)
+            print("reloj", anio, reloj_empleo(v), flush=True)
         return
     t = tabla(h, cargar(datos, range(2004, 2025)))
     cob = cobertura(t)

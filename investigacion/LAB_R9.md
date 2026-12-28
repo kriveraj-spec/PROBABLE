@@ -35,6 +35,8 @@ Día de pago: el 5, 10, 15, 20, 25 y 30; si no es hábil en Japón, el hábil an
 
 **Cambio de fuente, antes de cualquier resultado.** La primera versión usaba Dukascopy. Un sondeo que solo miró el margen y el número de minutos mostró que limita las descargas (son miles de archivos) y que en tres días de 2004 el precio de compra era igual o menor que el de venta, lo que habría inflado la ganancia. HistData da un archivo por año.
 
+**La hora, antes de cualquier resultado.** La página de HistData dice que sus horas son UTC−5 fijas, sin horario de verano. No es así: el precio salta con el informe de empleo de EE. UU. a las 08:30 de la fuente en invierno y en verano, de 2004 a 2024 (en 2020 el salto de verano es demasiado chico para decidir). Con reloj fijo saltaría a las 07:30 en verano. Se leen como hora de Nueva York; de lo contrario, más de medio año habría quedado corrido una hora.
+
 ## Adopción
 
 Pasar Holm da vigilancia **sin órdenes**, después de atacar el resultado. Si no pasa: memoria de errores y menos confianza en la fuente.

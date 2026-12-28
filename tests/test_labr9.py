@@ -28,10 +28,11 @@ def _zip(*lineas):
 
 
 def test_leer_pasa_a_hora_de_tokio():
-    d = r9.leer(_zip("20140619 195500;102.00;102.05;101.90;102.01;0", "20140619 195600;102.01;102.01;102.01;102.01;0"))
-    assert str(d.index[0]) == "2014-06-20 09:55:00" and d.alto.iloc[0] == 102.05
+    d = r9.leer(_zip("20140619 205500;102.00;102.05;101.90;102.01;0", "20140619 205600;102.01;102.01;102.01;102.01;0"))
+    assert str(d.index[0]) == "2014-06-20 09:55:00" and d.alto.iloc[0] == 102.05  # verano: trece horas
+    assert str(r9.leer(_zip("20140109 195500;102.00;102.05;101.90;102.01;0")).index[0]) == "2014-01-10 09:55:00"  # invierno: catorce
     with pytest.raises(ValueError):
-        r9.leer(_zip("20140619 195500;1.2;1.3;1.1;1.2;0"))
+        r9.leer(_zip("20140619 205500;1.2;1.3;1.1;1.2;0"))
 
 
 def test_bajar_envia_el_formulario_de_la_pagina(monkeypatch, tmp_path):
@@ -41,7 +42,7 @@ def test_bajar_envia_el_formulario_de_la_pagina(monkeypatch, tmp_path):
 
     def abrir(p, timeout):
         pedidos.append(p)
-        return io.BytesIO(pagina if isinstance(p, str) else _zip("20140619 195500;102.00;102.05;101.90;102.01;0"))
+        return io.BytesIO(pagina if isinstance(p, str) else _zip("20140619 205500;102.00;102.05;101.90;102.01;0"))
     monkeypatch.setattr(r9.urllib.request, "urlopen", abrir)
     monkeypatch.setattr(r9.time, "sleep", lambda s: None)
     assert len(r9.bajar(2014, tmp_path)) == 1 and b"tk=vtk" in pedidos[1].data
