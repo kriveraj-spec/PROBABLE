@@ -300,8 +300,10 @@ def leer(d: pd.DataFrame, sesion: float, dos_horas: float, memoria: dict, antes:
         texto = f"Esperar: lo grande apunta a que {'sube' if lado > 0 else 'baja'}, pero los 15 minutos van en contra."
     else:
         texto = "Esperar: la tendencia y los tramos parecidos " + ("se contradicen." if ten else "no dicen nada claro.")
-    if cre and cre["p"] - cre["base"] < 0.02:
-        texto += " Ojo: hasta ahora leer esto acertó casi lo mismo que apostar a ese lado cualquier día."
+    if cre and cre["n"]:
+        n_casos = f"{cre['n']:,}".replace(",", ".")
+        texto += (f" Ojo: las otras {n_casos} veces que salió esta lectura acertó {100 * cre['acierto']:.0f} de cada 100, y apostar a ese lado cualquier "
+                  f"día acierta {100 * cre['base']:.0f}. En la práctica a ciegas, leer el gráfico no le ganó a eso.")
     r["conclusion"] = {"lado": lado if accion != "esperar" else 0, "accion": accion, "inclina": lado, "texto": texto, "porque": porque}
     r["credibilidad"] = cre
     r["recorridos"] = recorridos(z[cerca], lado, cre["p"] if cre else memoria["sube"], float(s[t]))

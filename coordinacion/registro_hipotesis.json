@@ -3377,8 +3377,17 @@
     "familia": "gráficos",
     "informacion": "velas SIP de 79 activos: lectura por pasos, con nota separada para tendencia, tramos parecidos, niveles y 15 minutos",
     "frecuencia": "diaria",
-    "etiqueta": "LAB-AN1",
-    "documento": "investigacion/LAB_AN1.md",
-    "fases": {}
+    "etiqueta": "fd554dd",
+    "documento": "investigacion/LAB_AN1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00144,
+        "variantes": 4,
+        "potencia": 0.5,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm. Seguir la conclusión, −14,4 pb a 10 sesiones frente a comprar siempre o a repartir al azar. Por paso, frente al azar: tendencia −1,0 puntos, tramos parecidos +0,5, objetivo −0,5, 15 minutos +0,2, conclusión −0,2. La credibilidad por combinación no mejora a la base. No se adopta como señal"
+      }
+    }
   }
 ]

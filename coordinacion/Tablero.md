@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · El análisis del gráfico, paso a paso y con nota (LAB-AN1)
+
+- **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», con «el posible grafico, porcentaje de crediilidad» y «bajos mas bajos y altos mas altos».
+- **Hecho:** tras cada cierre lee 79 gráficos en su orden (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y pone nota a cada paso 10 sesiones después. Sale en `salidas/dibujos/analisis.json` (rama `dibujante`); la pantalla es el PR 303.
+- **Resultado:** ningún paso sirve para adivinar el rumbo ([resultados](../investigacion/LAB_AN1_resultados.md)). El peor es la tendencia en días: −1,0 puntos frente al azar. La conclusión acierta 51,0 % y el azar 51,2 %.
+- **Arreglo:** los dibujos del cierre se perdían, porque después de las 15:35 nada despierta al dibujante hasta las 18:15. Ahora valen hasta que abra la sesión siguiente.
+- **Queda:** no vota en el consejo ni toca órdenes. Falta el sí de Rivera para fusionar (PR 306).
+- **Lección:** L-AN1.
+
 ## 28 de diciembre de 2026 · Claude · Por qué ninguna de sus ideas pasaba, y cómo pregunta ahora (LAB-PO1)
 
 - **Pedido de Rivera:** «sigue desarrollando el cerebro. q siga probando, q siga las simulaciones, las innovaciones».
