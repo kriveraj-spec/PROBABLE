@@ -2695,6 +2695,21 @@
     "operaciones iguales ya cerradas"
    ],
    "referencia": "L-TT1"
+  },
+  {
+   "id": "LAB-TT2",
+   "que": "cerrar una operación que pasó su tiempo ideal, o revisarla y darle un segundo tiempo solo si va ganando",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Que una operación tarde no dice que vaya a salir mal: las estancadas rinden, de ahí en adelante, lo mismo que cualquiera. Cerrar antes sube las ganadoras de 41 a 44 de cada 100, pero deja 1,5 pb menos por operación.",
+   "rasgos": [
+    "tiempo hasta el objetivo",
+    "operación estancada",
+    "segundo tiempo"
+   ],
+   "referencia": "L-TT1"
   }
  ]
 }

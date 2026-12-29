@@ -3826,8 +3826,17 @@
     "familia": "gráficos",
     "informacion": "velas SIP de 30 minutos de la cuenta de todos los mercados: salida según el tiempo que tardaron las operaciones iguales",
     "frecuencia": "30 minutos",
-    "etiqueta": "LAB-TT2",
-    "documento": "investigacion/LAB_TT2.md",
-    "fases": {}
+    "etiqueta": "4dc7d216",
+    "documento": "investigacion/LAB_TT2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -4e-05,
+        "variantes": 2,
+        "potencia": 0.5,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm. 84.707 operaciones de bolsa, 2018–2021. Cerrar al pasar el tiempo ideal, −1,5 pb frente a la salida de hoy (p 0,92); revisar y dar un segundo tiempo, −0,4 pb (p 0,75). Las dos mitades, negativas. Libera dinero antes (14,7 velas frente a 18,4), pero cada día de dinero puesto rinde lo mismo: +6,6 a +6,7 pb. No se cambia la salida"
+      }
+    }
   }
 ]

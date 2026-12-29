@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 155 hipótesis (10311 variantes en diseño) y 132 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 156 hipótesis (10313 variantes en diseño) y 133 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1082,5 +1082,5 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-TT2: Dos tiempos por operación (idea de Rivera): cerrar al pasar el tiempo ideal, o revisar y dar un segundo tiempo, frente al plazo único
 
 Usa velas SIP de 30 minutos de la cuenta de todos los mercados: salida según el tiempo que tardaron las operaciones iguales, con frecuencia 30 minutos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TT2.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.004 %, 2 variante(s). P ajustada por Holm. 84.707 operaciones de bolsa, 2018–2021. Cerrar al pasar el tiempo ideal, −1,5 pb frente a la salida de hoy (p 0,92); revisar y dar un segundo tiempo, −0,4 pb (p 0,75). Las dos mitades, negativas. Libera dinero antes (14,7 velas frente a 18,4), pero cada día de dinero puesto rinde lo mismo: +6,6 a +6,7 pb. No se cambia la salida.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TT2_resultados.md`.
