@@ -1030,3 +1030,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa claridad y falsas alarmas de canastas de industrias con tamaño según la dispersión reciente del grupo, 2004-2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VP1_resultados.md`.
+
+### LAB-CN1: Juntar 1.500 ideas débiles de canasta en una sola cartera de 49 industrias, con el peso que ganó cada una en los seis años anteriores
+
+Usa opinión conjunta de 1500 reglas de canasta sobre 49 industrias, cartera diaria larga y corta, 2000-2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CN1.md`.
