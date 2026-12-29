@@ -1054,3 +1054,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa precio y valor diario de fondos cerrados no municipales en Yahoo, 17 eneros 2008–2024; las dos salidas y exigencias de LAB-MM9, con Holm, y cuatro ataques escritos antes, con frecuencia anual.
 En diseño la superó: p = 0.008 (umbral 0.05), exceso medio +0.780 %, 2 variante(s). P de P1 ajustada por Holm. Pasan las dos salidas: +78 pb netos hasta la 4.ª sesión de enero y +125 hasta fin de mes (p 0,017), 17 eneros. No aguantan costo doble: +48 (p 0,077) y +95 (p 0,057). Aguantan entrar un día después, quitar el mejor enero y medirlo en dinero contra SPY, HYG e IEF (+99 y +212). Desde 2016 quedan +38 y +51. Misma causa que LAB-MM3 y LAB-MM9. No se usa. Se repitió la corrida al corregir los repartos, con el mismo veredicto. La etiqueta es el commit con las reglas, antes de correr.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM13_resultados.md`.
+
+### LAB-TT1: Estimar antes de abrir cuánto tarda cada operación en llegar a su objetivo o su freno y con qué probabilidad, y elegir con eso
+
+Usa velas SIP de 30 minutos de la cuenta de todos los mercados: cómo y cuándo cierra cada operación según lectura, plazo, ánimo y mercado, con frecuencia 30 minutos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TT1.md`.
