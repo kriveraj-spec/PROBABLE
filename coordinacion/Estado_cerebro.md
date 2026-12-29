@@ -1088,5 +1088,5 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-HL2: Seguir las bóvedas públicas de Hyperliquid que venían ganando más o de forma más pareja, contando las que cerraron
 
 Usa curvas de 3.500 bóvedas al azar (Hyperliquid, 2023–2024); Holm sobre 2, con frecuencia cada cuatro semanas.
-En diseño no la superó: p = 0.881 (umbral 0.05), exceso medio +1.210 %, 2 variante(s). Las que más ganaron, la mejor de dos (p sin ajustar 0.44); 12 fechas.
+En diseño no la superó: p = 0.912 (umbral 0.05), exceso medio +0.870 %, 2 variante(s). Las más parejas, la mejor de dos (p sin ajustar 0.46); 11 fechas.
 Estimación interna de ventaja: 4.9 %. Decisión: **descartar**. Detalle en `investigacion/LAB_HL2.md`.
