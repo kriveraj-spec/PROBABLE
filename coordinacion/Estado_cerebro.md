@@ -1034,5 +1034,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 ### LAB-CN1: Juntar 1.500 ideas débiles de canasta en una sola cartera de 49 industrias, con el peso que ganó cada una en los seis años anteriores
 
 Usa opinión conjunta de 1500 reglas de canasta sobre 49 industrias, cartera diaria larga y corta, 2000-2024, con frecuencia diaria.
-En diseño no la superó: p = 0.998 (umbral 0.05), exceso medio -0.013 %, 1 variante(s). Cartera diaria de 49 industrias, 2000–2024: −3,1 % al año tras costos (p 0,9975) y −0,7 % antes (p 0,73); 6 años a favor de 25. En 48 mercados inventados sale p < 0,05 antes de costos en 8 %. La potencia es la de por defecto.
+En diseño no la superó: p = 0.998 (umbral 0.05), exceso medio -0.013 %, 1 variante(s). Cartera diaria de 49 industrias, 2000–2024: −3,1 % al año tras costos (p 0,9976) y −0,7 % antes (p 0,73); 6 años a favor de 25. En 48 mercados inventados del mismo tamaño no hay falsas alarmas. La potencia es la de por defecto.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CN1_resultados.md`.
