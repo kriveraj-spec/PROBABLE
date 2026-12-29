@@ -425,7 +425,7 @@ def frase(x: dict) -> str:
         hecho += f", {100 * x['peso']:.1f} % de su cartera"
     elif x.get("monto"):
         hecho += f", {'al menos ' if x['fuente'] in ('congreso', 'presidente') else ''}{_dinero(x['monto'])}"
-    operado = f"operó {x['operado'] if str(x['operado']).startswith('antes') else 'el ' + str(x['operado'])}, " if x.get("operado") else ""
+    operado = f"operó {x['operado'] if str(x['operado']).startswith('antes') else ('desde el ' if x['fuente'] == 'presidente' else 'el ') + str(x['operado'])}, " if x.get("operado") else ""
     if x["fuente"] == "cripto":
         return f"{x['quien']} {hecho} (lo vi en su cuenta el {x['publicado']})"
     return f"{x['quien']}{puesto} {hecho} ({operado}publicado el {x['publicado']})"
@@ -515,7 +515,7 @@ def informe(r: dict) -> str:
             if quietos := sorted((r.get("carteras") or {}).keys() - {y["quien"] for y in x}):
                 L.append(f"- Sin cambios grandes en su última cartera: {', '.join(quietos)}.")
         else:
-            L += [f"- {frase(y)}. [documento]({y['enlace']})" for y in x[:40]]
+            L += [f"- {frase(y)}." + ("" if f == "presidente" else f" [documento]({y['enlace']})") for y in x[:40]]
             if len(x) > 40:
                 L.append(f"- Y {len(x) - 40} más en `salidas/movimientos.jsonl`.")
         L += [""] if x else ["Nada en el periodo.", ""]

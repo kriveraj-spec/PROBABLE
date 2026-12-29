@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · El seguidor suma a Trump y a traders de cripto
+
+- **Pedido de Rivera:** «integra lo mejor de estos datos», por un video que dice que copiar a Trump convirtió US$1.000 en US$426.000.
+- **Qué pasa con ese número:** la captura muestra 25 acciones que ya habían subido, medidas desde enero de 2024. En partes iguales, US$1.000 darían unos US$16.300; todo en la mejor, unos US$68.200. Tener esas acciones no llega a US$426.000.
+- **Hecho:** cada madrugada el seguidor busca informes nuevos de Trump (278-T) en la oficina oficial de ética y mira qué tienen abierto 20 cuentas de cripto de Hyperliquid, elegidas una sola vez por lo que habían ganado, más otras 20 al azar para comparar. Se le puede preguntar «¿qué compró Trump?».
+- **Límites:** los informes son escaneos y salen semanas después. Del último (19-nov) se leyeron 572 operaciones que no son bonos, se reconoció la empresa en 457 y 108 renglones no se pudieron leer. La Casa Blanca dice que esas cuentas las manejan terceros siguiendo índices.
+- **No vota ni ordena.** No se probó con precios pasados porque sus operaciones son de 2025–2026, años guardados para el examen final. Solo se califica hacia adelante, y si el error es como el de LAB-T4, con un año de datos solo se vería una ventaja de 15 a 27 % al año.
+- **Siguiente:** ver la primera corrida con estas fuentes. Las primeras apuestas de cripto aparecen desde la segunda, porque la primera solo guarda la foto.
+
 ## 29 de diciembre de 2026 · Claude · Entradas de US$ 12 en coins
 
 - **Decisión de Rivera (tarjeta, 13:48 Lima):** cada entrada por gráfico en coins y memecoins de la cuenta de todos los mercados baja a US$ 12, desde unos US$ 40. En 2022–2024 esas entradas se comieron 48,5 % del dinero inicial, casi todo en costos.
