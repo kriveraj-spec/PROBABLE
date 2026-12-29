@@ -10,6 +10,7 @@ import json
 import os
 import sys
 import time
+from collections.abc import Callable
 from datetime import date
 
 import pandas as pd
@@ -49,10 +50,10 @@ def baratos(precio: pd.DataFrame, valor: pd.DataFrame, senal: date) -> pd.Series
 
 
 def periodos(ajustado: pd.DataFrame, precio: pd.DataFrame, valor: pd.DataFrame, ses: list[date],
-             espera: int = 1) -> pd.DataFrame:
+             espera: int = 1, senales: Callable[[pd.DataFrame, pd.DataFrame, date], pd.Series] = baratos) -> pd.DataFrame:
     filas, antes = [], (pd.Index([]), pd.Index([]))
     for senal, entrada, salida in fechas(ses, espera):
-        z = baratos(precio, valor, senal)
+        z = senales(precio, valor, senal)
         t = ajustado.loc[(ajustado.index >= entrada) & (ajustado.index <= salida), z.index]
         t = t.loc[:, t.iloc[0].notna()]  # solo los que tienen precio al entrar, que ya se sabe en ese momento
         r, z = t.ffill().iloc[-1] / t.iloc[0] - 1, z[t.columns]

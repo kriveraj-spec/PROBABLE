@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 146 hipótesis (10296 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 147 hipótesis (10297 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -994,3 +994,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa rebote intradía a dos horas de coins muy por debajo de su VWAP del día, con todas las coins de Binance también las retiradas, 2018–2020, y coins fuera de LAB-MC2, 2021–2024, con frecuencia intradía.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.855 %, 1 variante(s). Hacían falta las tres al 5 % en los dos tramos; se anota la p mayor. Años no vistos, 2018–2020, 465 casos en 95 sesiones: +21,6 pb tras costos (p 0,203), +7,6 aparte de BTC (p 0,361) y +106,7 contra la misma coin otro día (p menor de 0,0001). Coins no vistas, 2021–2024, 4.713 casos en 717 sesiones: −85,5 (p 1,0), −97,7 (p 1,0) y −2,3 (p 0,546). La potencia queda en la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC3.md`.
+
+### LAB-MM11: Los fondos cerrados que no son municipales también rinden más el mes siguiente cuando están más baratos de lo normal frente a su valor
+
+Usa precio y valor diario de fondos cerrados de acciones, bonos y otros en Yahoo, 2009–2024; una sola prueba con la regla de LAB-MM10 y seis ataques escritos antes, con frecuencia mensual.
+En diseño la superó: p = 0.0148 (umbral 0.05), exceso medio +0.196 %, 1 variante(s). Pasa la prueba principal (+19,6 pb netos por mes; +22,2 hasta junio de 2017 y +16,7 después) pero no aguanta tres de seis ataques: costo doble +6,3 (p 0,24), sin eneros ni crisis +13,4 (p 0,063) y entrar una semana después +8,6 (p 0,14). Antes de costos +33,0 (p 0,0003). 190 meses, 70 fondos. No se usa. La etiqueta es el commit con las reglas y las correcciones del sondeo, antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM11_resultados.md`.
