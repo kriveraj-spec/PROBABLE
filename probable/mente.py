@@ -961,7 +961,7 @@ INTENCIONES = (
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
                r"tu diario|tu energia|tus ideas promovidas|que operaste")),
     ("consejo", (r"tienes en cuenta|(cuanto|que|cual) .*pes[ao]|le haces caso|haces caso|en que te basas|consejo|"
-                 r"todo junto|juntas todo|tradingview|indicador")),
+                 r"todo junto|juntas todo|tradingview|indicador|cambiar de (idea|opinion)|cambiarias de")),
     ("cuentas", (r"(las|tus|esas|estas|cuantas|muchas) cuentas|cuentas (simuladas|nuevas)|cual cuenta|que cuenta |"
                  r"break ?-?even|punto de quiebre|(que|cual|cuales) (razon|razones)\b|razon(es)? .*(funcion|gana|sirv)")),
     ("footprint", (r"foot ?print|quien (empuja|manda|domina|compra|vende)|compradores|vendedores|\bdelta\b|"
@@ -1146,6 +1146,8 @@ def contar_consejo(s: Saber) -> list[str]:
     out.append(co.frase_plazos(miradas[-1]) if miradas else
                "Antes de cada operación, y cada día mientras sigue abierta, miro día, semana y mes con sus máximos y mínimos y lo anoto.")
     out.append(co.frase_marcador(s.consejo))
+    if giros := co.cambios(s.piezas, s.consejo):
+        out.append("Qué me haría cambiar de idea: " + " ".join(f"{g[0].upper()}{g[1:]}" for g in giros[:3]))
     from probable import aviso as av
     vivos = co.vivido(s.consejo)
     listas = [por[k]["nombre"] for k in w if por[k]["papel"] == "direccion" and not av.faltas(por[k], w[k], vivos.get(k))]
