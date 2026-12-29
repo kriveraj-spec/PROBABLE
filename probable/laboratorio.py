@@ -144,6 +144,9 @@ def referencia(est: Estrategia, d: pd.DataFrame) -> float:
     return float((d["cierre"] / d["apertura"] - 1).mean())
 
 
+LOTE_REMUESTREO = 250  # repeticiones por producto de matrices: acota la memoria
+
+
 def bootstrap_max_t(excesos: pd.DataFrame, n_rep: int = 2000, bloque: float = 5.0,
                     semilla: int = 20261208) -> pd.DataFrame:
     """Control de comparaciones múltiples: Reality Check de White con max-t, en un paso.
@@ -166,14 +169,18 @@ def bootstrap_max_t(excesos: pd.DataFrame, n_rep: int = 2000, bloque: float = 5.
     rng = np.random.default_rng(semilla)
     n = len(sesiones)
     medias_b = np.empty((n_rep, len(nombres)))
-    for rep in range(n_rep):
-        nuevo = rng.random(n) < 1 / bloque
-        nuevo[0] = True
-        inicio = np.where(nuevo, rng.integers(n, size=n), 0)
-        tramo = np.maximum.accumulate(np.where(nuevo, np.arange(n), 0))
-        sel = (inicio[tramo] + np.arange(n) - tramo) % n
-        cb = cuenta[sel].sum(0)
-        medias_b[rep] = suma[sel].sum(0) / np.where(cb > 0, cb, np.nan)
+    # Cada repetición se resume en cuántas veces sale cada sesión; así las sumas de un lote son un
+    # producto de matrices. El sorteo es el mismo que sumando fila por fila.
+    for desde in range(0, n_rep, LOTE_REMUESTREO):
+        veces = np.empty((min(LOTE_REMUESTREO, n_rep - desde), n))
+        for fila in veces:
+            nuevo = rng.random(n) < 1 / bloque
+            nuevo[0] = True
+            inicio = np.where(nuevo, rng.integers(n, size=n), 0)
+            tramo = np.maximum.accumulate(np.where(nuevo, np.arange(n), 0))
+            fila[:] = np.bincount((inicio[tramo] + np.arange(n) - tramo) % n, minlength=n)
+        cb = veces @ cuenta
+        medias_b[desde:desde + len(veces)] = (veces @ suma) / np.where(cb > 0, cb, np.nan)
     ee = np.nanstd(medias_b, axis=0)
     t = media / ee
     t_b = (medias_b - media) / ee

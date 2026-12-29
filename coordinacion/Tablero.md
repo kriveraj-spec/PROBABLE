@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · El laboratorio calcula su control de suerte unas 3 veces más rápido
+
+- **Origen:** Rivera pidió probar el lenguaje Blood en una simulación. Dio los mismos números 5 a 7 veces más rápido, pero es muy nuevo y obliga a mantener dos lenguajes. Queda fuera de PROBABLE.
+- **Qué cambia:** `bootstrap_max_t` (`probable/laboratorio.py`) suma por lotes con producto de matrices en vez de fila por fila. Mismo sorteo y misma semilla.
+- **Comprobado:** en cinco casos sintéticos los valores p salen iguales a los de antes y la t difiere menos de 1e-14. Con 24 reglas y 2.000 repeticiones baja de 0,47 a 0,16 s; con 108, de 0,84 a 0,22 s.
+- **Qué no cambia:** nada en vivo, ni los resultados ya publicados. No se midió `probable/miles.py`.
+
 ## 29 de diciembre de 2026 · Claude · Los demás fondos cerrados también rebotan en enero, pero no aguantan costo doble (LAB-MM13)
 
 - **Idea:** si el rebote de enero viene del fin de las ventas por impuestos, debe verse en los fondos cerrados no municipales. Se mide cuánto se acerca su precio al valor de lo que tienen. Mismas salidas y exigencias de LAB-MM9, con cuatro ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM13.md)).
