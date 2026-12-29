@@ -1060,3 +1060,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa fecha y hora de los reportes de ganancias (8-K 2.02) de unas 430 empresas de EE. UU., 2016-2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_ER1.md`.
+
+### LAB-CR1: Manejar cada operación abierta con criterio (dejar correr, asegurar, dar tiempo o salir antes según lo que se ve) contra dejarla con su plan fijo y contra leer a ciegas
+
+Usa precio, volumen y mercado general en velas SIP de 30 minutos mientras la operación está abierta, 2016-2021, con frecuencia 30 minutos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CR1.md`.
