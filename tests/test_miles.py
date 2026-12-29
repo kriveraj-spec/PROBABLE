@@ -178,7 +178,8 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     monkeypatch.setattr(hc, "SALIDA", tmp_path / "s")
     monkeypatch.setitem(hm.CASOS, "bolsa", replace(hm.CASOS["bolsa"], desde=s.index[-2].date()))
     monkeypatch.setattr(hm, "_velas", lambda ahora, k: (v.loc[v.timestamp + cu.VELA <= pd.Timestamp(ahora)], s, None))
-    monkeypatch.setattr(hm, "dibujos", list)
+    ps = [{"id": x, "activo": x, "creado": "2024-01-01T00:00:00Z", "vence": "2024-03-01T00:00:00Z", "sube": 0.6} for x in mi.BOLSA.activos]
+    monkeypatch.setattr(hm, "dibujos", lambda: ps)
     hoy = s.index[-1].date().isoformat()
 
     def en(vela: int) -> datetime:
@@ -187,6 +188,7 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     ruta = tmp_path / "s" / f"miles_casos_{hoy}.jsonl"
     antes = ruta.read_text(encoding="utf-8")
     assert antes and all("precio" not in json.loads(x) for x in antes.splitlines())
+    assert {json.loads(x)["dibujo_de_acuerdo"] for x in antes.splitlines()} == {True, False}
     assert not (tmp_path / "s" / f"miles_{hoy}.npz").exists()
     assert (tmp_path / "s" / f"miles_{s.index[-2].date()}.npz").exists()  # la de ayer, que faltaba, se completa
     assert hm.vivo(en(-1))

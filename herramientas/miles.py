@@ -144,10 +144,11 @@ def anotar(m: cu.Mercado, d: int, filas: list[np.ndarray], sen: dict, hasta: int
         va = None if p is None else round(100 * float(p["sube"]))
         nuevos.append({"hora": t.isoformat(), "anotado": datetime.now(UTC).isoformat(timespec="seconds"), "porque": clave[0], "lado": clave[1], "activo": clave[2],
                        "espera_pb": [round(float(q), 1) for q in espera[g, z]], "dibujo_id": p and p["id"], "dibujo_sube_pct": va,
-                       "dibujo_de_acuerdo": None if va is None or va == 50 else (va > 50) == (z == 0)})
+                       "dibujo_de_acuerdo": None if va is None or va == 50 else bool((va > 50) == (z == 0))})
     if nuevos:
+        texto = "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in nuevos)  # entero antes de abrir: si falla, no queda a medias
         with ruta.open("a", encoding="utf-8") as f:
-            f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in nuevos)
+            f.write(texto)
     return len(nuevos)
 
 
@@ -223,8 +224,8 @@ def resumen(dias: dict[str, dict], H: dict, q: mi.Caminos, hoy: dict, caso: Caso
         return 1e4 * total[k].sum() / max((n[k] * lote[k]).sum(), 1.0)
     gemelas = np.arange(len(q)) < u.libres
     libres = q.libre & ~q.moneda
-    frase = (f"{int((n > 0).sum()):,} cuentas operaron en {len(xs)} sesion{'es' if len(xs) > 1 else ''}. Va ganando el {v(con):.0f} % de los caminos con razones y el {v(mon):.0f} % de las que tiran "
-             f"una moneda. Las {len(w['grupos'][-1])} elegidas van US$ {w['elegidas'].sum():+.2f} por cada 1.000; las monedas elegidas igual, US$ {w['monedas'].sum():+.2f}; {u.vara}, US$ {1000 * spy.sum():+.2f}.").replace(",", ".", 1)
+    frase = (f"{_miles(int((n > 0).sum()))} cuentas operaron en {len(xs)} sesion{'es' if len(xs) > 1 else ''}. Va ganando el {v(con):.0f} % de los caminos con razones y el {v(mon):.0f} % de las que tiran "
+             f"una moneda. Las {len(w['grupos'][-1])} elegidas van US$ {w['elegidas'].sum():+.2f} por cada 1.000; las monedas elegidas igual, US$ {w['monedas'].sum():+.2f}; {u.vara}, US$ {1000 * spy.sum():+.2f}.")
     return {"mundo": caso.titulo, "vara": u.vara, "lab": caso.lab, "caminos": u.caminos, "monedas": u.monedas, "libres_n": u.libres, "libres_todas": u.libres + u.monedas_libres,
             "n_elegidas": len(w["grupos"][-1]), "n_libres": len(wl["grupos"][-1]), "cortos": u.cortos, "cuando": datetime.now(UTC).isoformat(timespec="seconds"), "frase": frase, "sesiones": len(xs), "ronda": len(w["grupos"]),
             "elegidas_usd": w["elegidas"].sum(), "elegidas_propio_usd": w["propio"].sum(), "monedas_usd": w["monedas"].sum(), "spy_usd": 1000 * spy.sum(),
@@ -244,13 +245,14 @@ def informe(r: dict) -> str:
     b, b2 = r["mejor"], r["libres"]
     L = [f"# Miles de cuentas en {r['mundo']} · {r['hora_lima']} de Lima (simulación)", "", (f"Generado por `herramientas/miles.py`. {_miles(r['caminos'])} caminos distintos y {_miles(r['monedas'])} cuentas que tiran una moneda, US$ 1.000 simulados cada una, y otras {_miles(r['libres_todas'])} sin límite de dinero ni de operaciones, "
          f"costos incluidos. Ninguna manda órdenes. Los caminos se fijaron antes y no cambian ([protocolo](../investigacion/LAB_{r['lab']}.md))."), "", r["frase"], "",
-         f"Hoy: {r['operaciones_hoy']:,} operaciones, {r['abiertas_ahora']:,} siguen abiertas, hasta {r['junto_max']} a la vez en un mismo mercado.".replace(",", ".", 2), "",
+         f"Hoy: {_miles(r['operaciones_hoy'])} operaciones nuevas. Con las que venían de sesiones anteriores, {_miles(r['abiertas_ahora'])} siguen abiertas, hasta {r['junto_max']} a la vez en un mismo mercado.", "",
          "## ¿Suerte o acierto?", "", f"- La mejor de todas es {b['cuenta']}, US$ {b['usd']:+.2f}: {b['que']}. La mejor moneda, sin saber nada, va US$ {b['mejor_moneda_usd']:+.2f}.",
          f"- Por eso no se sigue a la mejor de hoy. Cada 20 sesiones se eligen {r['n_elegidas']} con todo lo anterior y solo cuenta lo que hacen después.",
          f"- Ronda {r['ronda']}: las elegidas llevan US$ {r['elegidas_usd']:+.2f}; quitando lo que les dio {r['vara']}, US$ {r['elegidas_propio_usd']:+.2f}.", "",
          "## ¿Conviene entrar todas las veces que quiera?", "",
-         (f"Las {r['libres_n']:,} cuentas libres ponen US$ 100 en cada entrada, sin tope. Llevan {b2['operaciones']:,} operaciones y dejan {b2['rinde_pb']:+.2f} pb por dólar operado, costos incluidos. Las mismas cuentas "
-          f"con tope dejan {b2['rinde_gemelas_pb']:+.2f}. Hoy cada libre llegó a tener abiertos US$ {b2['usado_medio']:,.0f} en promedio y la que más, US$ {b2['usado_max']:,.0f}.").replace(",", "."),
+         (f"Las {_miles(r['libres_n'])} cuentas libres ponen US$ 100 en cada entrada, sin tope. "
+          + (f"Llevan {_miles(b2['operaciones'])} operaciones y dejan {b2['rinde_pb']:+.2f} pb por dólar operado, costos incluidos. Las mismas cuentas con tope dejan {b2['rinde_gemelas_pb']:+.2f}. " if b2["operaciones"] else "Todavía no han abierto operaciones nuevas. ")
+          + f"Hoy cada libre llegó a tener abiertos US$ {_miles(round(b2['usado_medio']))} en promedio y la que más, US$ {_miles(round(b2['usado_max']))}."),
          f"Las {r['n_libres']} libres elegidas llevan US$ {b2['elegidas_usd']:+.2f} cada una; las monedas libres elegidas igual, US$ {b2['monedas_usd']:+.2f}.", "", "## Las elegidas", "", "| cuenta | qué hace | US$ desde que empezó | hoy | operaciones | máximo a la vez en un mercado hoy |", "|---|---|---:|---:|---:|---:|"]
     L += [f"| {x['cuenta']} | {x['que']} | {x['usd']:+.2f} | {x['hoy']:+.2f} | {x['operaciones']} | {x['junto']} |" for x in r["elegidas"]]
     L += ["", "## ¿Se cumplió el porqué?", "", ("Cada caso es la primera vez del día que una lectura habla de un activo. Se cumple si a las 2 horas el precio fue hacia donde decía, aparte de lo que se movió "
