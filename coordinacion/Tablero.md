@@ -17,7 +17,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Cuenta de siempre:** un libro aparte en VOO (`herramientas/paper_relleno.py`), después de los demás. No cambia ninguna regla suya.
 - **Comparación:** el marcador de la rama `mercados` las muestra desde la misma hora, contra SPY y por mercado.
 - **Ensayo sin órdenes** con datos en vivo: la nueva pondría US$63.400 en SPY y la de siempre 27 acciones de VOO.
-- **Por saber:** LAB-TM2 dirá si conviene más repartir lo libre entre los 10 que más suben. Mientras tanto manda SPY, como dice su protocolo.
+- **LAB-TM2 (2022–2024):** lo libre se queda en SPY; los 10 que más suben le sacan 0,10 puntos por mes, p 0,33. Con lo libre en SPY la cuenta habría dejado −21,6 % en tres años, frente a −31,7 % con la regla sola y +27,5 % con solo SPY. La diferencia son las entradas del gráfico en coins: −48,5 %.
+- **Primera pasada en vivo (12:34):** Alpaca llenó la compra de SPY por partes y el libro anotó solo la primera (12 de 86 acciones). Corregido: una orden cuenta como llena cuando se llenó entera.
 
 ## 29 de diciembre de 2026 · Claude · Todos los mercados: qué falló la primera noche
 
