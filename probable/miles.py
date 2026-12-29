@@ -18,7 +18,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from probable import temporalidades
+from probable import blood, temporalidades
 from probable.cuentas import ACTIVOS, CAPITAL, HORA, Mercado
 from probable.cuentas import mercado as _mercado
 from probable.intradia import costo_ida_vuelta
@@ -341,11 +341,14 @@ def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Camino
     es = q.moneda
     moneda = _monedas(m.fecha(f[0]), n, u)
     cual = np.arange(int(es.sum())) % u.monedas  # las monedas libres tiran la misma moneda que su gemela
+    ultimo = n - 1 if hasta is None else min(n - 1, hasta - f[0])
+    rapida = _sesion_blood(S[:, f], moneda, cual, q, u, R, ventana, mio, tope, cada, lote, alza[f], baja[f], spy, ok, ultimo, traidas)
+    if rapida is not None:
+        return rapida
     abiertas, espera = np.zeros((N, A), np.int16), np.zeros((N, A), np.int16)
     libera = np.zeros((n + 1, N, A), np.int16)
     usd, ops, bruto, junto, usado = np.zeros((N, 3)), np.zeros(N, int), np.zeros(N), np.zeros(N, int), np.zeros(N)
     ganadas, siguen = np.zeros(N, int), np.zeros(N, int)
-    ultimo = n - 1 if hasta is None else min(n - 1, hasta - f[0])
     previas, suelta, duermen = np.zeros((N, A), np.int16), np.zeros((n + 1, N, A), np.int16), []
     if traidas is not None:
         x, j, a = traidas
@@ -391,6 +394,30 @@ def sesion(m: Mercado, d: int, filas: list[np.ndarray], S: np.ndarray, q: Camino
         usado = np.maximum(usado, (abiertas + previas).sum(axis=1) * lote)
     return {"usd": usd, "ops": ops, "bruto": bruto, "junto": junto, "ganadas": ganadas, "siguen": siguen, "usado": usado,
             "duermen": tuple(np.concatenate(v) for v in zip(*duermen, strict=True)) if duermen else None}
+
+
+def _sesion_blood(S: np.ndarray, moneda: np.ndarray, cual: np.ndarray, q: Caminos, u: Mundo, R: Resultados, ventana: np.ndarray, mio: np.ndarray,
+                  tope: np.ndarray, cada: np.ndarray, lote: np.ndarray, alza: np.ndarray, baja: np.ndarray, spy: np.ndarray, ok: np.ndarray,
+                  ultimo: int, traidas: tuple[np.ndarray, ...] | None) -> dict | None:
+    """Lo mismo que el bucle de `sesion`, hecho por Blood cuenta por cuenta. None si Blood no está compilado."""
+    if blood.biblioteca() is None:
+        return None
+    n, N, A = S.shape[1], len(q), S.shape[2]
+    fila = q.senal.copy()
+    fila[q.moneda] = len(S) + cual
+    x, j, a = traidas if traidas is not None else (np.zeros(0, int),) * 3
+    orden = np.argsort(j, kind="stable")
+    corte = np.searchsorted(j[orden], np.arange(N + 1))
+    cuenta = np.column_stack([fila, np.where(q.moneda, 1, q.sentido), ventana, q.filtro, q.salida, tope, cada, corte[:-1], corte[1:]])
+    vela = ok + 2 * (alza >= temporalidades.A_FAVOR) + 4 * (baja >= temporalidades.A_FAVOR)
+    r = blood.sesion([n, N, A, DESDE, min(n - SIN_ENTRAR, ultimo), ultimo, MERCADOS, u.cortos], cuenta, lote, mio,
+                     np.concatenate([S, moneda.transpose(1, 0, 2)]), vela, spy, R.neto, R.bruto, R.sale, np.column_stack([x, a])[orden])
+    if r is None:
+        return None
+    ent, usd, d = r
+    viejas = x >= n
+    return {"usd": usd[:, :3], "ops": ent[:, 0], "bruto": usd[:, 3], "junto": ent[:, 1], "ganadas": ent[:, 2], "siguen": ent[:, 3], "usado": usd[:, 4],
+            "duermen": tuple(np.concatenate([v[viejas] - b, w - b]) for v, w, b in ((x, d[:, 1], n), (j, d[:, 2], 0), (a, d[:, 3], 0)))}
 
 
 def correr(m: Mercado, dias: list[int], hasta: int | None = None, u: Mundo = BOLSA) -> dict[str, np.ndarray]:

@@ -14,6 +14,8 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from probable import blood
+
 # Costo por lado en fracción: medio diferencial SIP p90 medido en la caché de G01 v2 + 0,5 pb de
 # deslizamiento. Conservador a propósito: la mediana es la mitad o menos.
 DIFERENCIAL_P90_PB = {"SPY": 0.53, "QQQ": 0.90, "IWM": 1.02, "DIA": 1.30, "XLF": 4.26,
@@ -147,6 +149,27 @@ def referencia(est: Estrategia, d: pd.DataFrame) -> float:
 LOTE_REMUESTREO = 250  # repeticiones por producto de matrices: acota la memoria
 
 
+def _remuestrear(x: np.ndarray, rng: np.random.Generator, n_rep: int, p: float) -> np.ndarray:
+    """Repetición × columna: suma de `x` (sesión × columna) en las sesiones que sortea el bootstrap por bloques.
+
+    Cada repetición se resume en cuántas veces sale cada sesión; así las sumas de un lote son un producto de matrices.
+    Con Blood compilado lo hace Blood, con el mismo sorteo."""
+    rapido = blood.remuestreo(x, rng, n_rep, p)
+    if rapido is not None:
+        return rapido
+    n, out = len(x), np.empty((n_rep, x.shape[1]))
+    for desde in range(0, n_rep, LOTE_REMUESTREO):
+        veces = np.empty((min(LOTE_REMUESTREO, n_rep - desde), n))
+        for fila in veces:
+            nuevo = rng.random(n) < p
+            nuevo[0] = True
+            inicio = np.where(nuevo, rng.integers(n, size=n), 0)
+            tramo = np.maximum.accumulate(np.where(nuevo, np.arange(n), 0))
+            fila[:] = np.bincount((inicio[tramo] + np.arange(n) - tramo) % n, minlength=n)
+        out[desde:desde + len(veces)] = veces @ x
+    return out
+
+
 def bootstrap_max_t(excesos: pd.DataFrame, n_rep: int = 2000, bloque: float = 5.0,
                     semilla: int = 20261208) -> pd.DataFrame:
     """Control de comparaciones múltiples: Reality Check de White con max-t, en un paso.
@@ -168,19 +191,9 @@ def bootstrap_max_t(excesos: pd.DataFrame, n_rep: int = 2000, bloque: float = 5.
 
     rng = np.random.default_rng(semilla)
     n = len(sesiones)
-    medias_b = np.empty((n_rep, len(nombres)))
-    # Cada repetición se resume en cuántas veces sale cada sesión; así las sumas de un lote son un
-    # producto de matrices. El sorteo es el mismo que sumando fila por fila.
-    for desde in range(0, n_rep, LOTE_REMUESTREO):
-        veces = np.empty((min(LOTE_REMUESTREO, n_rep - desde), n))
-        for fila in veces:
-            nuevo = rng.random(n) < 1 / bloque
-            nuevo[0] = True
-            inicio = np.where(nuevo, rng.integers(n, size=n), 0)
-            tramo = np.maximum.accumulate(np.where(nuevo, np.arange(n), 0))
-            fila[:] = np.bincount((inicio[tramo] + np.arange(n) - tramo) % n, minlength=n)
-        cb = veces @ cuenta
-        medias_b[desde:desde + len(veces)] = (veces @ suma) / np.where(cb > 0, cb, np.nan)
+    sumas = _remuestrear(np.hstack([suma, cuenta]), rng, n_rep, 1 / bloque)
+    sb, cb = sumas[:, :len(nombres)], sumas[:, len(nombres):]
+    medias_b = sb / np.where(cb > 0, cb, np.nan)
     ee = np.nanstd(medias_b, axis=0)
     t = media / ee
     t_b = (medias_b - media) / ee

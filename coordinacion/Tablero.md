@@ -2,12 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
-## 29 de diciembre de 2026 · Claude · El laboratorio calcula su control de suerte unas 3 veces más rápido
+## 29 de diciembre de 2026 · Claude · Blood entra en dos simulaciones, con Python de respaldo
 
-- **Origen:** Rivera pidió probar el lenguaje Blood en una simulación. Dio los mismos números 5 a 7 veces más rápido, pero es muy nuevo y obliga a mantener dos lenguajes. Queda fuera de PROBABLE.
-- **Qué cambia:** `bootstrap_max_t` (`probable/laboratorio.py`) suma por lotes con producto de matrices en vez de fila por fila. Mismo sorteo y misma semilla.
-- **Comprobado:** en cinco casos sintéticos los valores p salen iguales a los de antes y la t difiere menos de 1e-14. Con 24 reglas y 2.000 repeticiones baja de 0,47 a 0,16 s; con 108, de 0,84 a 0,22 s.
-- **Qué no cambia:** nada en vivo, ni los resultados ya publicados. No se midió `probable/miles.py`.
+- **Origen:** Rivera pidió probar el lenguaje Blood y luego integrarlo donde convenga, sin cambiar todo PROBABLE.
+- **Las miles de cuentas** (`probable/miles.py`): 14 sesiones inventadas bajan de unos 2,2 a 0,8 s, con todos los números idénticos.
+- **El control de suerte del laboratorio** (`bootstrap_max_t`): primero se reescribió en NumPy, por lotes. Los valores p salen iguales a los de antes y la t difiere menos de 1e-14. Con 108 reglas y 2.000 repeticiones, el cálculo entero bajó de unos 0,8 a 0,2 s. Blood gana poco más ahí: su parte tarda 0,13 s contra 0,15 s de NumPy.
+- **Cómo se usa:** `bash herramientas/compilar_blood.sh` (Linux, versión 0.0.26 fija y con su huella). Sin compilar, o con `PROBABLE_BLOOD=0`, corre Python.
+- **Qué no cambia:** los flujos en vivo no compilan Blood, así que siguen en Python. Nada de lo que manda órdenes lo usa. En Windows también corre Python.
+- **Cuidado:** Blood es pre-alfa y puede romper compatibilidad; no subir de versión sin pasar `tests/test_blood.py`.
 
 ## 29 de diciembre de 2026 · Claude · Los demás fondos cerrados también rebotan en enero, pero no aguantan costo doble (LAB-MM13)
 
