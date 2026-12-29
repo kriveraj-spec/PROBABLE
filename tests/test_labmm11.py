@@ -24,7 +24,7 @@ def mundo(n: int = 40):
 def test_candidatos_deja_fuera_municipales_etf_y_empresas():
     t = ("symbolCode|issueName|marketClassCode\nADX|Adams Diversified Equity Fund|NYSE\nNEA|Nuveen AMT-Free Quality Municipal Income Fund|NYSE\n"
          "IBM|International Business Machines|NYSE\nSPY|SPDR S&P 500 ETF Trust|ARCA\nFAX|Aberdeen Asia-Pacific Income Fund|AMEX\n"
-         "GAMP|GAB Income Preferred Fund|NYSE\n")
+         "CRT|Cross Timbers Royalty Trust|NYSE\nVGM|Invesco Trust Investment Grade|NYSE\nGAMP|GAB Income Preferred Fund|NYSE\n")
     assert list(m.candidatos(t)) == ["ADX", "FAX"]
 
 

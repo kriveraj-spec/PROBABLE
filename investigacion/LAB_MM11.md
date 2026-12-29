@@ -8,7 +8,7 @@ Autor: Claude. Fecha: 2026-12-28. LAB-MM10 encontró que los fondos cerrados de 
 - **Dato malo:** un mes no usa el fondo cuya distancia saltó más de 25 % en un día en la ventana, porque suele ser una división de acciones ajustada en un solo lado.
 - **Una sola prueba:** comprar baratos contra la media del grupo. No se prueba vender los caros, porque no está al alcance de una cuenta pequeña.
 - **Pasa si:** p < 0,05 por permutación de signos por mes, con ganancia neta en total, hasta junio de 2017 y desde julio de 2017.
-- **Datos completos:** todos los meses, con 60 fondos o más.
+- **Datos completos:** todos los meses, con 40 fondos o más.
 
 ## Ataques, escritos antes de ver nada
 
@@ -40,6 +40,8 @@ Solo se corren si pasa. Cada uno pide lo mismo que la prueba principal, y aguant
 ## Antes de correr
 
 Un sondeo cuenta fondos, meses y saltos raros, sin rendimientos. Si obliga a corregir la lectura, se sube antes de la corrida.
+
+**Hecho el 28 de diciembre, sin mirar rendimientos.** De 208 nombres, 74 tienen precio y valor. Tres correcciones: se quitan los fideicomisos de regalías (CRT y PRT), que no son fondos y cuyo «valor» es de otro producto; se quitan VGM y VTN, que son municipales con el nombre cortado; y el mínimo por mes baja de 60 a 40 fondos, porque en 2009 solo había 43 con historia suficiente. Con 40 fondos se compran 8.
 
 ## Adenda C7
 

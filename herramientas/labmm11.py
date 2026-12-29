@@ -28,7 +28,8 @@ from probable.adaptador_comparador import calendario_nyse
 RESULTADOS = RAIZ / "investigacion" / "LAB_MM11_resultados.md"
 RESUMEN = RAIZ / "calibraciones" / "labmm11_resumen.json"
 NOMBRE = re.compile(r"\b(?:FUNDS?|FD|TRUST|TR|INCOME|CLOSED|TERM|SHS OF BENEFICIAL|BENEFICIAL INTEREST)\b", re.IGNORECASE)
-MINIMO, SALTO = 60, 0.25  # fondos por mes; salto de un día entre precio y valor que delata una división de acciones mal ajustada
+FUERA = {"VGM", "VTN"}  # municipales con el nombre cortado; lo mostró el sondeo
+MINIMO, SALTO = 40, 0.25  # fondos por mes; salto de un día entre precio y valor que delata una división de acciones mal ajustada
 RAZON = (0.5, 2.0)  # fuera de aquí, el símbolo «X…X» no es el valor de ese fondo
 REFERENCIA = "SPY"
 BASE = "comprar el 20 % más barato, contra la media del grupo"
@@ -43,6 +44,7 @@ def candidatos(texto: str) -> dict[str, str]:
     d = pd.read_csv(io.StringIO(texto), sep="|" if "|" in texto.split("\n", 1)[0] else ",", dtype=str)
     n = d.issueName.fillna("")
     bien = (d.marketClassCode.isin({"NYSE", "AMEX"}) & n.str.contains(NOMBRE) & ~n.str.contains(MUNICIPAL) & ~n.str.contains(NO_CERRADO)
+            & ~n.str.contains("ROYALTY", case=False) & ~d.symbolCode.isin(FUERA)
             & d.symbolCode.str.fullmatch(r"[A-Z]{1,4}", na=False))
     return dict(sorted(zip(d.symbolCode[bien], n[bien], strict=True)))
 
