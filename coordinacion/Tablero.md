@@ -6,10 +6,18 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera:** «para que sea más certero, meterle mayor cantidad de dinero, más ganancias, más apalancamiento».
 - **Prueba:** las cuentas de LAB-MC1 y LAB-MC2 con 1x, 2x, 3x y una escalera que sube solo si las 120 sesiones anteriores ganan, con préstamo al 8 % y quiebras ([protocolo](../investigacion/LAB_MC4.md), [resultados](../investigacion/LAB_MC4_resultados.md)).
-- **Resultado:** la escalera no pasa en ninguno de los tres mundos. Con 3x ganan menos cuentas y quiebran más: en coins, el 49,6 % contra el 22,4 % con 1x.
+- **Resultado:** la escalera no pasa en ninguno de los tres mundos. Con 3x ganan menos cuentas y quiebran más: en coins, el 49,5 % contra el 22,4 % con 1x.
 - **Lo que sí se vio:** repartir entre las elegidas terminó con más dinero usando 3x en bolsa y coins, con caídas tres veces mayores. Esa ganancia no está demostrada: es lo que miden en vivo las cuentas desde hoy.
 - **Qué cambia:** nada en vivo. Regla propuesta: subir el tamaño solo cuando una señal pase su prueba con 60 sesiones en vivo o más.
 - **Lección:** L-MC4.
+
+## 28 de diciembre de 2026 · Claude · Los bonos rebajados de categoría ganan algo, pero no aguantan los ataques (LAB-MM12)
+
+- **Idea:** cuando a una empresa le bajan la nota, muchos fondos deben vender sus bonos por regla. El fondo ANGL los compra desde 2012. Una sola prueba y cinco ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM12.md)).
+- **Resultado:** +16,9 pb por mes después de costos contra una mezcla de HYG e IEF con el mismo riesgo, en 140 meses de 2013 a 2024 (p 0,032). Pasa la prueba principal ([resultados](../investigacion/LAB_MM12_resultados.md)).
+- **Ataques:** falla tres de cinco, los tres por poco: costo doble (+11,9, p 0,093), sin las rebajas de 2020 (+13,1, p 0,066) y cambiar HYG por ANGL (+14,1, p 0,053).
+- **Qué cambia:** nada en vivo.
+- **Lección:** L-MM12.
 
 ## 28 de diciembre de 2026 · Claude · Listo para las próximas operaciones y aviso «este sí»
 
