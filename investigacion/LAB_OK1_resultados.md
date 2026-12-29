@@ -8,13 +8,13 @@ Generado por `herramientas/labok1.py`. Netos de costos y contra el promedio de l
 
 | Aviso | Qué hacer | Sesiones | Casos | pb netos | Acierto | z |
 |---|---|---:|---:|---:|---:|---:|
-| cambia sus estatutos (5.03) | ir con la reacción del primer día | 5 | 963 | -1.3 | 54.0 % | -0.08 |
-| firma un acuerdo importante (1.01) | ir con la reacción del primer día | 5 | 2777 | -6.1 | 49.5 % | -0.74 |
-| termina un acuerdo importante (1.02) | ir con la reacción del primer día | 5 | 332 | -12.8 | 44.6 % | -0.83 |
-| toma deuda (2.03) | ir con la reacción del primer día | 5 | 1775 | -16.9 | 50.2 % | -1.59 |
-| cambian directivos (5.02) | ir con la reacción del primer día | 5 | 4676 | -13.5 | 49.4 % | -2.09 |
-| otro hecho que quiso contar (8.01) | ir con la reacción del primer día | 5 | 6248 | -19.4 | 49.7 % | -2.42 |
-| aviso a inversores (7.01) | ir con la reacción del primer día | 5 | 4883 | -14.0 | 49.3 % | -2.62 |
+| cambia sus estatutos (5.03) | ir con la reacción del primer día | 5 | 963 | -1.5 | 53.9 % | -0.10 |
+| firma un acuerdo importante (1.01) | ir con la reacción del primer día | 5 | 2767 | -6.4 | 49.4 % | -0.76 |
+| termina un acuerdo importante (1.02) | ir con la reacción del primer día | 5 | 331 | -12.9 | 44.4 % | -0.83 |
+| toma deuda (2.03) | ir con la reacción del primer día | 5 | 1769 | -17.5 | 50.1 % | -1.63 |
+| cambian directivos (5.02) | ir con la reacción del primer día | 5 | 4674 | -13.6 | 49.3 % | -2.11 |
+| otro hecho que quiso contar (8.01) | ir con la reacción del primer día | 5 | 6243 | -19.5 | 49.7 % | -2.43 |
+| aviso a inversores (7.01) | ir con la reacción del primer día | 5 | 4876 | -14.2 | 49.3 % | -2.65 |
 
 ## Verificación 2022–24, una vez
 

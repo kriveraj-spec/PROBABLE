@@ -1040,5 +1040,5 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-OK1: Después de cada clase de aviso oficial a la SEC (8-K sin resultados) de unas 500 empresas, si el precio sigue 5 sesiones en la dirección de la primera reacción
 
 Usa clase y hora de los avisos 8-K de unas 500 empresas de EE. UU., 2016-2024, con frecuencia diaria.
-En diseño no la superó: p = 0.967 (umbral 0.05), exceso medio -0.295 %, 1 variante(s). Se anota la verificación 2022–24 de la única opción elegida con 2016–21 (cambios de estatutos): 588 casos, −29,5 pb netos por operación. En 2016–21 las siete opciones con 300 casos o más pierden, entre −1,3 y −19,4 pb. La potencia es la de por defecto.
+En diseño no la superó: p = 0.967 (umbral 0.05), exceso medio -0.295 %, 1 variante(s). Se anota la verificación 2022–24 de la única opción elegida con 2016–21 (cambios de estatutos): 588 casos, −29,5 pb netos por operación. En 2016–21 las siete opciones con 300 casos o más pierden, entre −1,5 y −19,5 pb. La potencia es la de por defecto.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_OK1_resultados.md`.
