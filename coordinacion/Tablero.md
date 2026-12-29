@@ -10,6 +10,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo.
 - **Lección:** L-MM12.
 
+## 28 de diciembre de 2026 · Claude · Listo para las próximas operaciones y aviso «este sí»
+
+- **Pedido de Rivera:** «que esté listo para las siguientes operaciones» y «si hay algo seguro o con alta probabilidad me avisas para meterle».
+- **Revisado:** la lista de enero está anotada y entra el 30 al cierre; el rebalanceo sale el 31 entre 15:30 y 16:00 de Nueva York; el empleo entra el 7 de enero y sale el 8. Cada calificación tiene quien la haga.
+- **Problema encontrado:** la tanda de la madrugada dependía de un solo reloj de GitHub, que el 28 llegó 11 horas tarde. El respaldo llegaba unos diez minutos antes de abrir.
+- **Arreglo:** el experimentador intenta cada media hora desde las 0:03 de Nueva York y solo la primera vez del día hace la tanda completa. No aumenta el número de tandas de búsqueda.
+- **Aviso «este sí»:** nueve exigencias fijadas antes de tener casos en vivo ([regla](../investigacion/AVISO_ESTE_SI.md)). Se revisa cada día en `coordinacion/Aviso.md` de la rama `experimentador`. Hoy ninguna señal cumple. No manda órdenes.
+- **Riesgo que queda:** la salida del 31 tiene una sola corrida dentro de su media hora (15:35). Si falta, se lanza a mano.
+
 ## 28 de diciembre de 2026 · Claude · Los demás fondos cerrados también vuelven a su valor, pero no se puede usar (LAB-MM11)
 
 - **Idea:** si LAB-MM10 tiene una causa real, debe verse también en fondos cerrados que no son municipales. Misma regla, sin cambiar un número, y seis ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM11.md)).
