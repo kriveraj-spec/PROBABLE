@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 16:17 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 16:18 de Lima (simulación)
 
 Sigue todas las operaciones abiertas y las que vienen. Mira y avisa: no manda órdenes.
 
@@ -17,7 +17,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,307 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,312 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -26,7 +26,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 124 | 42 de 124 | -0.62 % | 43 |
+| todos los mercados | 124 | 42 de 124 | -0.64 % | 43 |
 | paper, fin de mes | 5 | 3 de 5 | +0.13 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -41,9 +41,9 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| TRUMP/USD | ruptura corta | todos los mercados | -1.02 % | +94.82 % | -34.79 % | 60 % | -3 % | estancada | 29-12 21:32 |
-| FIL/USD | ruptura larga | todos los mercados | -1.98 % | +7.81 % | -1.66 % | 13 % | -55 % | cerca del freno | 01-01 01:02 |
-| FIL/USD | rebote corta | todos los mercados | +0.20 % | +2.56 % | -2.00 % | 6 % | 7 % | en plan | 30-12 04:32 |
+| TRUMP/USD | ruptura corta | todos los mercados | -1.09 % | +94.95 % | -34.74 % | 60 % | -3 % | estancada | 29-12 21:32 |
+| FIL/USD | ruptura larga | todos los mercados | -2.16 % | +8.00 % | -1.48 % | 13 % | -60 % | cerca del freno | 01-01 01:02 |
+| FIL/USD | rebote corta | todos los mercados | +0.02 % | +2.75 % | -1.83 % | 6 % | 1 % | en plan | 30-12 04:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.61 % | +1.14 % | -1.76 % | 42 % | 35 % | en plan | 31-12 16:00 |
@@ -91,7 +91,7 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Gráficos | de 79 gráficos: 11 suben, 33 bajan, 35 esperar; SPY: baja | 29-12 15:09 |
 | Ojos (altos y bajos del día) | 34 de 79 activos suben | 29-12 16:16 |
 | Compradores y vendedores | Bitcoin: En la vela mandaron los compradores: delta 18.4 de 187 (+10 %). Ether: En la vela mandaron los compradores: delta 535 de 2 337 (+23 %). SPY: En la vela mandaron los compradores: delta 871 mil de 4.0 M (+22 %). | 29-12 16:17 |
-| Noticias | 77 movimientos fuertes esperados; todas las fuentes responden | 29-12 15:56 |
+| Noticias | 77 movimientos fuertes esperados; todas las fuentes responden | 29-12 16:18 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 29-12 15:47 |
 | Cuentas simuladas | 54 cuentas, 585 movimientos hoy. 25 de 45 cuentas que ya operaron van sobre su break even. La mejor es «ruptura-3» (US$ +11.58 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.04). | 29-12 16:03 |
 | Experimentador | 4.380 ideas probadas en 26 tandas | 29-12 12:36 |
