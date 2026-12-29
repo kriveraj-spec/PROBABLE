@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · El criterio ya opina sobre las operaciones de la cuenta de todos los mercados
+
+- **Qué hace:** `criterio.yml` lee la rama `mercados`, vuelve a mirar cada operación abierta vela por vela y escribe qué haría y por qué en la rama `criterio` (`coordinacion/Criterio.md`). Se le puede preguntar en el chat: «¿qué harías con tus operaciones?».
+- **En sombra:** no manda órdenes ni cambia esa cuenta. Cuando una operación cierra en los dos lados, compara cuánto dejó el criterio y cuánto el plan fijo.
+- **Despertador:** en su primera corrida lanzó dos trabajos que no habían llegado, el investigador y el ensayo de las cuentas.
+- **Falta:** el resultado de LAB-CR1.
+
 ## 29 de diciembre de 2026 · Claude · Criterio para manejar operaciones abiertas (LAB-CR1) y los días antes del reporte (LAB-ER1)
 
 - **Pedido de Rivera:** que PROBABLE maneje lo abierto como una persona, sin objetivos inamovibles y siempre pendiente.
