@@ -14,8 +14,8 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
-| paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 5,072 (5 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.44 % | US$ 5,226 (5 %) | 2026-12-29 | 2026-12-29 |
+| paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 5,068 (5 %) | 2026-12-09 | 2026-12-28 |
+| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.43 % | US$ 5,223 (5 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (52, incluidas las retiradas) | 52,000 | **+106.49** (+0.20 %) | +0.32 % | US$ 14,853 (29 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -41,7 +41,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | DOT/USD | tendencia corta | todos los mercados | -0.94 % | +3.57 % | -0.75 % | 14 % | -56 % | cerca del freno | 30-12 01:32 |
-| FIL/USD | ruptura larga | todos los mercados | -2.30 % | +8.16 % | -1.34 % | 10 % | -64 % | cerca del freno | 01-01 01:02 |
+| FIL/USD | ruptura larga | todos los mercados | -2.21 % | +8.06 % | -1.43 % | 10 % | -61 % | cerca del freno | 01-01 01:02 |
 | SPY | dia_completo | paper, horas | -0.36 % | – | – | – | – | – | 29-12 15:50 |
 | TRUMP/USD | ruptura corta | todos los mercados | -0.52 % | +93.84 % | -35.11 % | 44 % | -1 % | en plan | 29-12 21:32 |
 | DIA | retroceso corta | todos los mercados | -0.08 % | +1.20 % | -0.66 % | 29 % | -10 % | en plan | 31-12 16:00 |
@@ -68,7 +68,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.50 % | – | – | – | – | – | 31-12 16:00 |
 | IWM | par IWM−TLT | paper, fin de mes | -0.21 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par EFA−TLT | paper, fin de mes | +0.52 % | – | – | – | – | – | 31-12 16:00 |
-| AMZN | tendencia larga | todos los mercados | +0.14 % | +5.53 % | -3.76 % | 6 % | 3 % | en plan | 13-01 16:00 |
+| AMZN | tendencia larga | todos los mercados | +0.14 % | +5.54 % | -3.75 % | 6 % | 2 % | en plan | 13-01 16:00 |
 | DIA | tendencia larga | todos los mercados | -0.08 % | +2.60 % | -1.57 % | 6 % | -5 % | en plan | 13-01 16:00 |
 
 Y 22 con salida más adelante (en salidas/vigia.json).
@@ -90,7 +90,7 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Gráficos | de 79 gráficos: 11 suben, 33 bajan, 35 esperar; SPY: baja | 29-12 13:11 |
 | Ojos (altos y bajos del día) | 28 de 79 activos suben | 29-12 14:16 |
 | Compradores y vendedores | Bitcoin: En la vela casi parejo: delta -3.26 de 96.0 (-3 %). Ether: En la vela casi parejo: delta 74.4 de 1 622 (+5 %). SPY: En la vela mandaron los compradores: delta 126 mil de 782 mil (+16 %). | 29-12 14:16 |
-| Noticias | 72 movimientos fuertes esperados; todas las fuentes responden | 29-12 13:58 |
+| Noticias | 76 movimientos fuertes esperados; todas las fuentes responden | 29-12 14:17 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 29-12 14:16 |
 | Cuentas simuladas | 52 cuentas, 385 movimientos hoy. 31 de 44 cuentas que ya operaron van sobre su break even. La mejor es «giro» (US$ +13.59 sobre 1.000). La que está más cerca de pasarlo es «fuerza-23» (le faltan US$ 0.04). | 29-12 14:15 |
 | Experimentador | 4.380 ideas probadas en 26 tandas | 29-12 12:36 |
