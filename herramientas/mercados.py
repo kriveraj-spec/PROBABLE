@@ -428,6 +428,34 @@ def informe(d: dict, uni: dict[str, str], valor: float, spy: float | None, hecho
         "## Última pasada", "", *([f"- {x}" for x in hecho] or ["- Nada que cambiar."]), ""])
 
 
+def _reparto(cli, uni: dict[str, str]) -> tuple[float, dict[str, tuple[float, float]]]:
+    """(patrimonio, mercado → (dólares puestos, ganancia sin cerrar)). Un corto cuenta en negativo. Solo lee."""
+    valor, out = float(cli.get_account().equity), {}
+    grupo = {s.replace("/", ""): g for s, g in uni.items()} | {"VOO": "EE. UU."}
+    for p in cli.get_all_positions():
+        g = grupo.get(p.symbol.replace("/", ""), "otros")
+        usd, gana = out.get(g, (0.0, 0.0))
+        out[g] = (usd + float(p.market_value or 0), gana + float(p.unrealized_pl or 0))
+    return valor, out
+
+
+def comparar(d: dict, nueva, siempre, uni: dict[str, str], spy: float | None, ahora: datetime) -> list[str]:
+    """Las dos cuentas paper lado a lado, contadas desde la misma hora. No manda órdenes en ninguna."""
+    (a, ra), (b, rb) = _reparto(nueva, uni), _reparto(siempre, uni)
+    ini = d.setdefault("duelo", {"fecha": ahora.isoformat(timespec="seconds"), "nueva": a, "siempre": b, "spy": spy})
+    pa, pb = 100 * (a / ini["nueva"] - 1), 100 * (b / ini["siempre"] - 1)
+    ps = 100 * (spy / ini["spy"] - 1) if spy and ini.get("spy") else None
+    va = "Van iguales" if abs(pa - pb) < 0.005 else f"Va ganando **la {'nueva' if pa > pb else 'de siempre'}** por {abs(pa - pb):.2f} puntos"
+    desde = datetime.fromisoformat(ini["fecha"]).astimezone(LIMA)
+    filas = [f"| {g} | {100 * ra.get(g, (0, 0))[0] / a:.0f} % | {ra.get(g, (0, 0))[1]:+,.0f} | {100 * rb.get(g, (0, 0))[0] / b:.0f} % | {rb.get(g, (0, 0))[1]:+,.0f} |"
+             for g in sorted(set(ra) | set(rb))]
+    return ["## Las dos cuentas, desde la misma hora", "",
+            f"{va}, desde el {desde:%d-%m-%Y %H:%M} Lima: nueva {pa:+.2f} %, de siempre {pb:+.2f} %" + (f", SPY {ps:+.2f} %." if ps is not None else "."), "",
+            "Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):", "",
+            "| mercado | nueva | gana | de siempre | gana |", "|---|---:|---:|---:|---:|", *filas, "",
+            "La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte el dinero entre sus libros, cada uno con su regla.", ""]
+
+
 def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
     ahora, d = datetime.now(UTC), leer_libro()
     medido = json.loads(MEDIDO.read_text(encoding="utf-8"))["activos"] if MEDIDO.exists() else {}
@@ -488,7 +516,14 @@ def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
                           cotiza, fallas, float(cli.get_account().cash))
     finally:
         guardar(d)  # lo que sí se llenó queda anotado aunque algo falle
-    INFORME.write_text(informe(d, uni, float(cli.get_account().equity), spy, hecho, ahora), encoding="utf-8")
+    texto = informe(d, uni, float(cli.get_account().equity), spy, hecho, ahora)
+    try:
+        duelo = comparar(d, cli, _cliente(os.getenv("ALPACA_API_KEY") or "", os.getenv("ALPACA_SECRET_KEY") or ""), uni, spy, ahora)
+        texto = texto.replace("## Por mercado", "\n".join([*duelo, "## Por mercado"]), 1)
+        guardar(d)
+    except Exception as e:  # noqa: BLE001 — la comparación solo informa: no frena la pasada
+        print(f"::warning::no pude comparar las dos cuentas: {str(e)[:200]}")
+    INFORME.write_text(texto, encoding="utf-8")
     print("\n".join(hecho) or "Nada que cambiar.")
 
 

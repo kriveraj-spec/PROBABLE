@@ -435,3 +435,16 @@ def test_la_razon_que_pierde_sigue_practicando_con_lo_minimo(monkeypatch):
     nuevas = hm.decidir([], _uno(), {"BTC/USD": _velas(500, deriva=0.003)}, {}, {}, 1e5, AHORA, False, True)[1]
     chicas = [o["usd_entrada"] for o in nuevas if o["lectura"] in mk.LECTURAS]
     assert chicas and chicas == pytest.approx([1.1 * hm.MINIMO[True]] * len(chicas))
+
+
+def test_las_dos_cuentas_se_comparan_desde_la_misma_hora():
+    def cuenta(valor, *pos):
+        return SimpleNamespace(get_account=lambda: SimpleNamespace(equity=str(valor)),
+                               get_all_positions=lambda: [SimpleNamespace(symbol=s, market_value=str(m), unrealized_pl=str(g)) for s, m, g in pos])
+    d, uni = {}, {"SPY": "EE. UU.", "TLT": "bonos", "BTC/USD": "coins"}
+    t = hm.comparar(d, cuenta(99_000, ("BTCUSD", 9_900, -50)), cuenta(80_000, ("VOO", 40_000, 10), ("TLT", -4_000, 5)), uni, 700.0, AHORA)
+    assert "Van iguales" in t[2]
+    t = "\n".join(hm.comparar(d, cuenta(100_980), cuenta(80_800), uni, 707.0, AHORA + timedelta(hours=1)))
+    assert "la nueva** por 1.00 puntos" in t and "nueva +2.00 %, de siempre +1.00 %, SPY +1.00 %" in t and d["duelo"]["nueva"] == 99_000
+    t = "\n".join(hm.comparar({}, cuenta(99_000, ("BTCUSD", 9_900, -50)), cuenta(80_000, ("VOO", 40_000, 10), ("TLT", -4_000, 5)), uni, None, AHORA))
+    assert "| coins | 10 % | -50 | 0 % | +0 |" in t and "| EE. UU. | 0 % | +0 | 50 % | +10 |" in t and "| bonos | 0 % | +0 | -5 % | +5 |" in t
