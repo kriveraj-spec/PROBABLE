@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-29T17:48:37+00:00",
+ "cuando": "2026-12-29T18:05:51+00:00",
  "marcador": {
   "casos": 22,
   "dias": 1,
@@ -276,7 +276,7 @@
    "plazo": "larga",
    "abierta": "2026-12-29T01:32:01+00:00",
    "lado": 0.0034000000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T17:00:00+00:00",
@@ -285,7 +285,8 @@
     }
    ],
    "avance": -0.2210137291781735,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -379.7
   },
   {
    "id": "cfa526c840",
@@ -486,7 +487,7 @@
    "plazo": "larga",
    "abierta": "2026-12-29T03:32:01+00:00",
    "lado": 0.003541,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T17:00:00+00:00",
@@ -495,7 +496,8 @@
     }
    ],
    "avance": -0.5383307779158555,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -622.3
   },
   {
    "id": "ae511b34b7",
@@ -847,7 +849,7 @@
    "plazo": "larga",
    "abierta": "2026-12-29T04:02:01+00:00",
    "lado": 0.0034000000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T17:00:00+00:00",
@@ -856,7 +858,8 @@
     }
    ],
    "avance": -0.6230216822591331,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -686.7
   },
   {
    "id": "99bfd59319",
@@ -1855,7 +1858,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.014799756516899071,
+   "avance": 0.014799756516899073,
    "neto_pb": null
   },
   {
@@ -1891,7 +1894,7 @@
      "por": "tengo 4 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.046454606920257435,
+   "avance": 0.04645460692025744,
    "neto_pb": null
   },
   {
@@ -1955,7 +1958,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.000148,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T16:30:00+00:00",
@@ -1971,7 +1974,8 @@
    "avance": -0.25222451901373355,
    "neto_pb": null,
    "visto": "2026-12-29T17:47:01+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -92.0
   },
   {
    "id": "258e16c2ab",
@@ -2703,7 +2707,7 @@
      "por": "tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.013509939452859634,
+   "avance": 0.013509939452859636,
    "neto_pb": null
   },
   {
@@ -2731,10 +2735,11 @@
    "plazo": "corta",
    "abierta": "2026-12-29T17:32:01+00:00",
    "lado": 0.003541,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [],
    "avance": 0.0,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -274.9
   },
   {
    "id": "a492de2cd1",
@@ -2785,10 +2790,11 @@
    "plazo": "corta",
    "abierta": "2026-12-29T17:32:01+00:00",
    "lado": 0.003851,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [],
    "avance": 0.0,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -156.1
   },
   {
    "id": "23faaea7c2",
@@ -2797,6 +2803,43 @@
    "plazo": "corta",
    "abierta": "2026-12-29T17:32:01+00:00",
    "lado": 0.003468,
+   "sigue_abierta": false,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null,
+   "real_pb": -166.1
+  },
+  {
+   "id": "08039e2bea",
+   "simbolo": "FXI",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-29T18:02:01+00:00",
+   "lado": 0.00020700000000000004,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "b778f7dab0",
+   "simbolo": "GOOGL",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-29T18:02:01+00:00",
+   "lado": 0.00011800000000000002,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "ab767cd05b",
+   "simbolo": "MSTR",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-29T18:02:01+00:00",
+   "lado": 0.000127,
    "sigue_abierta": true,
    "pasos": [],
    "avance": 0.0,

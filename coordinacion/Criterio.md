@@ -1,17 +1,13 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-29T17:48:37+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-29T18:05:51+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- Miré 46 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 38 y ya habría salido de 8.
+- Miré 42 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 35 y ya habría salido de 7.
 - En 22 operaciones ya cerradas, manejarlas con criterio habría dejado -82 pb cada una y el plan fijo dejó -89. El criterio fue mejor en 11 e igual en 2. Es muy poco para creerle.
-- Por ahora opino en sombra: la cuenta sigue con su plan y no mando nada.
+- En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: la cuenta sigue con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
-| UNI/USD | tendencia larga | -62 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar |
-| AAVE/USD | ruptura larga | -54 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar |
-| FCX | tendencia corta | -25 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| UNI/USD | ruptura larga | -22 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar |
 | HYG | retroceso corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | QQQ | tendencia corta | -17 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | PLTR | tendencia corta | -17 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
