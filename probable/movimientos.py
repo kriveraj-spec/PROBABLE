@@ -461,6 +461,8 @@ def contar(r: dict, pregunta: str, ahora: datetime) -> list[str]:
     simbolos = set(re.findall(r"\b[A-Z]{1,5}\b", pregunta)) & {x.get("activo") for x in rec}
     nombrados = {quien for lista in (FONDOS, ACTIVISTAS) for quien in lista if palabras & set(re.findall(r"[a-z]{4,}", quien.lower()))}
     tipos = [f for f, patron in _DE_QUE.items() if re.search(patron, q)]
+    if "cripto" in tipos and not re.search(r"13 ?f|fondos?\b", q):  # «traders de cripto» no pregunta por los grandes fondos
+        tipos = [f for f in tipos if f != "13F"]
     if simbolos:
         elegidos, titulo = [x for x in rec if x.get("activo") in simbolos], ", ".join(sorted(simbolos))
     elif por_persona:

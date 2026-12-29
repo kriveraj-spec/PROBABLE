@@ -82,6 +82,8 @@ def test_cripto_guarda_la_foto_y_luego_anota_solo_lo_nuevo(nube, monkeypatch):
     x = [y for y in sg.seguir(AHORA + timedelta(days=1)) if y["fuente"].startswith("cripto")]
     assert [(y["fuente"], y["que"], y["activo"]) for y in x] == [("cripto", mv.BAJA, "BTC/USD"), ("cripto_azar", mv.BAJA, "BTC/USD")]
     sg.publicar(sg.leer(), AHORA)
+    t = "\n".join(mv.contar(json.loads(sg.RESUMEN.read_text()), "¿qué hacen los traders de cripto?", AHORA))
+    assert "0xaaaa…1111 apuesta a que baja BTC/USD" in t and "Buffett" not in t
     assert [y["fuente"] for y in json.loads(sg.RESUMEN.read_text())["recientes"]].count("cripto_azar") == 0
 
 
