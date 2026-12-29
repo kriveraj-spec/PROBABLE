@@ -16,7 +16,9 @@ from datetime import UTC, datetime, timedelta
 import numpy as np
 import pandas as pd
 
+from herramientas import cuenta_paper as cp
 from herramientas import mercados as hm
+from herramientas import paper_relleno as pr
 from probable import mercados as mk
 
 
@@ -129,6 +131,10 @@ def main(argv=None) -> None:
     print("\n== qué haría ahora mismo (sin mandar nada)")
     hm.guardar(d)
     hm.pasada(cli, enviar=False)
+    print("\n== la cuenta de siempre: qué haría su relleno, y las dos lado a lado (sin mandar nada)")
+    pr.main([])
+    uni = mk.universo(pares)
+    print("\n".join(hm.comparar({}, cli, cp.cliente_paper(), uni, None, ahora)))
 
 
 if __name__ == "__main__":
