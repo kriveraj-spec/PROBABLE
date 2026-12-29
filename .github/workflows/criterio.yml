@@ -39,6 +39,7 @@ jobs:
         run: bash herramientas/entorno_nube.sh
       - name: Opinar y publicar
         run: |
+          set -o pipefail  # si opinar falla, no se publica la mirada anterior como si fuera nueva
           if [ -f coordinacion/APAGAR_PROBABLE ]; then echo "Apagado por Rivera"; exit 0; fi
           git fetch -q --depth 1 origin mercados
           git show FETCH_HEAD:salidas/mercados/operaciones.json > "$RUNNER_TEMP/ops.json"

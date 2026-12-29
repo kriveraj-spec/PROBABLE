@@ -1,5 +1,7 @@
 """Manejar con criterio: el freno nunca se aleja, cada cambio dice su porqué y con precios al azar no aparece una ventaja."""
 
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -109,6 +111,7 @@ def test_en_sombra_opina_anota_y_compara():
     igual = round(1e4 * (0.97 * (1 - antes) / (1 + antes) - 1), 1)
     assert d2["ops"][0]["real_pb"] == igual  # medir otro costo después no cambia la comparación
     assert d2["ops"][0]["neto_pb"] == f["neto_pb"] and d2["marcador"]["casos"] == 1
+    assert json.loads(json.dumps(d2)) == d2 and json.loads(json.dumps(cv.opinar([cerro], vs, {}, {}, ahora)))["marcador"]["casos"] == 1  # se puede guardar
     assert cr.contar(d2) == ["No tengo operaciones abiertas que revisar con criterio."]
 
 
