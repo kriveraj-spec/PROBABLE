@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Seguir a los traders de cripto que venían ganando: no pasa (LAB-HL2)
+
+- **Pedido de Rivera:** «integra lo mejor de estos datos», sobre la plataforma que muestra a los traders conocidos.
+- **Fuente:** Hyperliquid, gratis y sin clave. Ya la usa el seguidor diario. La historia por operación casi no alcanza antes de 2025, así que se probó con sus bóvedas, que son cuentas públicas a las que cualquiera puede sumarse, incluidas las que cerraron.
+- **Resultado (11 fechas de 2024, tras comisión):** la décima parte que más había ganado queda 1,0 punto por debajo de las demás cada cuatro semanas (p 0,54); la más pareja, 0,9 por encima (p 0,46), con +8,2 en la primera mitad y −5,3 en la segunda.
+- **Corrección:** la primera corrida contaba con 0 % cuentas que cerraban antes de poder entrar. Lo vio Codex, se corrigió y se repitió; no pasa en ninguna de las dos.
+- **Límites:** son pocas fechas y muy movidas, así que solo se vería una ventaja de 15 a 25 puntos cada cuatro semanas. No pasar no prueba que nadie sepa ganar. No se probaron memecoins de Solana ni los famosos de Kolscan, porque su historia es de pago.
+- **Queda:** ningún voto ni orden. El seguidor diario ya compara 20 cuentas ganadoras con 20 al azar hacia adelante, y eso es lo que puede contestar mejor.
+
 ## 29 de diciembre de 2026 · Claude · El seguidor suma a Trump y a traders de cripto
 
 - **Pedido de Rivera:** «integra lo mejor de estos datos», por un video que dice que copiar a Trump convirtió US$1.000 en US$426.000.
