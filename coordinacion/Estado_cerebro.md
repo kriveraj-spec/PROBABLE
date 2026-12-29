@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 145 hipótesis (10295 variantes en diseño) y 126 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 146 hipótesis (10296 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -988,3 +988,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa los mismos 190 meses de LAB-MM10; ataques escritos después de ver ese resultado; aguanta si cumple los cinco, con frecuencia mensual.
 En diseño la superó: p = 0.0002 (umbral 0.05), exceso medio +0.205 %, 5 variante(s). P más alta de los cinco ataques (contra MUB, descontando el riesgo: +46,8 pb por mes, +16,8 desde julio de 2017) y ganancia más baja (entrar una semana después: +20,5). Aguanta los cinco. Son los mismos 190 meses de LAB-MM10, no datos nuevos. La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM10B_resultados.md`.
+
+### LAB-MC3: Una coin muy por debajo de su precio medio del día que ya giró hacia arriba sube en dos horas más de lo que cuesta
+
+Usa rebote intradía a dos horas de coins muy por debajo de su VWAP del día, con todas las coins de Binance también las retiradas, 2018–2020, y coins fuera de LAB-MC2, 2021–2024, con frecuencia intradía.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.855 %, 1 variante(s). Hacían falta las tres al 5 % en los dos tramos; se anota la p mayor. Años no vistos, 2018–2020, 465 casos en 95 sesiones: +21,6 pb tras costos (p 0,203), +7,6 aparte de BTC (p 0,361) y +106,7 contra la misma coin otro día (p menor de 0,0001). Coins no vistas, 2021–2024, 4.713 casos en 717 sesiones: −85,5 (p 1,0), −97,7 (p 1,0) y −2,3 (p 0,546). La potencia queda en la de por defecto.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC3.md`.
