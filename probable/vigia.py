@@ -9,6 +9,7 @@ cierra solo cuando se arregla: así se sabe cuánto duró cada falla."""
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
@@ -174,7 +175,7 @@ def de_senales(consejo: list[dict], sombra: list[dict], hoy: date) -> tuple[list
 
 
 # ---------------------------------------------------------------- ¿va según su plan?
-FUERA = ("pasó su tiempo", "cerca del freno", "estancada")
+FUERA = ("pasó su tiempo", "pasó su freno", "cerca del freno", "estancada")
 MITAD, POCO = 0.5, 0.25  # parte del tiempo gastada / parte del camino recorrida: fijadas antes de mirar resultados
 
 
@@ -191,6 +192,8 @@ def plan(o: dict, ahora: datetime) -> dict:
     camino = (p - ent) / (o["objetivo"] - ent) if p >= ent else -(ent - p) / (ent - o["freno"])
     if usado >= 1:
         estado = "pasó su tiempo"
+    elif camino <= -1:
+        estado = "pasó su freno"
     elif camino <= -MITAD:
         estado = "cerca del freno"
     elif usado >= MITAD and camino < POCO:
@@ -332,7 +335,7 @@ def resumen(ops: list[dict]) -> list[dict]:
     return out
 
 
-def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float]) -> list[dict]:
+def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float], mercados_md: str = "") -> list[dict]:
     """Cuánto lleva cada cuenta desde que empezó, con el último valor que publicó, cuánto habría dado quedarse con SPY y
     cuánto está quieto: lo que no está puesto en ninguna operación."""
     out, spy = [], precios.get("SPY")
@@ -343,7 +346,9 @@ def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float
                     "spy_pct": 100 * (spy_quieto[-1][1] / spy_quieto[0][1] - 1) if spy_quieto else None,
                     "quieto": sum(max(x.get("efectivo", 0.0), 0.0) for x in libros.values()), "vale": b})
     if mercados.get("inicio") and mercados.get("valor"):
-        i, (dia, v) = mercados["inicio"], mercados["valor"][-1]
+        i, (dia, v) = mercados["inicio"], mercados["valor"][-1]  # el libro solo guarda el primer valor de cada día
+        if m := re.search(r"Va ganando US\$ ([+-][\d,.]*\d)", mercados_md):  # el de la última pasada está en su informe
+            v = i["valor"] + float(m[1].replace(",", ""))
         out.append({"cuenta": "todos los mercados", "inicio": i["valor"], "va": v - i["valor"], "desde": i["fecha"][:10], "dato": dia,
                     "spy_pct": 100 * (spy / i["spy"] - 1) if spy and i.get("spy") else None, "vale": v,
                     "quieto": max(v - sum(o["cantidad"] * precios.get(o["simbolo"], o["precio"]) for o in mercados.get("ops", [])

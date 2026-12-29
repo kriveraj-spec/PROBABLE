@@ -49,6 +49,7 @@ def test_compara_con_el_plan():
     assert va(10.1, "2026-12-29T02:18") == (10, 10, "en plan")
     assert va(10.8, "2026-12-29T07:30") == (50, 80, "adelantada")
     assert va(9.7, "2026-12-29T02:18") == (10, -60, "cerca del freno")
+    assert va(9.4, "2026-12-29T02:18")[2] == "pasó su freno"
     assert va(10.1, "2026-12-29T14:00")[2] == "pasó su tiempo"
     assert va(10.1, "2026-12-29T04:15", tarda=13)[:1] == (50,)  # si trae lo que suele tardar, manda eso
     # en bolsa solo cuenta el tiempo con la bolsa abierta: del cierre del 29 a la mitad de la sesión del 30
@@ -60,6 +61,8 @@ def test_dinero_quieto():
     m["ops"][0]["cantidad"] = 4.0
     c = {"cuentas": {"a": {"valor": 1000.0, "nacio": "2026-12-23", "pos": {"X": {"acciones": 3.0, "precio": 100.0, "ultimo": 110.0}}}}}
     lib = {"mantener_spy": {"efectivo": 5.0, "historia": [["2026-12-09", 100.0], ["2026-12-28", 103.0]]}}
+    md = "- **Va ganando US$ -1,133.43** desde el 2026-12-29"  # manda la última pasada, no el primer valor del día
+    assert round(v.dinero(m, {}, {}, {}, md)[0]["va"], 2) == -1133.43
     assert [round(d["quieto"]) for d in v.dinero(m, lib, c, {"UNI/USD": 11.0})] == [5, 56, 670]
 
 

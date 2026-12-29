@@ -129,7 +129,7 @@ def mirar(ahora: datetime, r: Ramas, previos: dict[str, dict]) -> tuple[str, dic
     if r.faltan:  # sin poder leer algo no se puede decir que se arregló
         vivos |= {x["clave"]: previos[x["clave"]] for x in fin}
         fin = []
-    plata = vg.dinero(merc, libros, cuentas, p)
+    plata = vg.dinero(merc, libros, cuentas, p, r.texto("mercados", "coordinacion/Mercados.md"))
     texto = vg.redactar(ahora, ops, vienen, vivos, fin, cer, _proximas(md), r.faltan, plata)
     estado = {"cuando": ahora.isoformat(timespec="seconds"), "hora_lima": vg.lima(ahora), "limites": "Simulación. El vigía mira y avisa; no manda órdenes ni vota.",
               "dinero": plata, "resumen": vg.resumen(ops), "avisos": vivos, "cerebros": cer, "faltan": r.faltan,

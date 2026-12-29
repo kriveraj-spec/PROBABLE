@@ -1064,6 +1064,7 @@ def _edad_min(d: dict, ahora: datetime) -> float | None:
 
 def contar_vigia(s: Saber, ahora: datetime) -> list[str]:
     """Todo lo que tiene abierto, cuánto lleva cada cuenta, qué está trabado y qué dice cada especialista."""
+    from probable import vigia
     v = s.vigia
     if not v:
         return ["Todavía no puedo ver mi vigía: no ha corrido o no pude leer lo que publicó."]
@@ -1077,7 +1078,7 @@ def contar_vigia(s: Saber, ahora: datetime) -> list[str]:
             + (f"; SPY en ese tiempo, {d['spy_pct']:+.2f} %, y la cuenta {100 * d['va'] / d['inicio']:+.2f} %" if d.get("spy_pct") is not None else "") + "."
             for d in v.get("dinero", [])]
     out += [f"Dinero quieto en {d['cuenta']}: US$ {d['quieto']:,.0f} de {d['vale']:,.0f}." for d in v.get("dinero", []) if d.get("vale")]
-    fuera = [o for o in v.get("operaciones", []) if o.get("plan") in ("pasó su tiempo", "cerca del freno", "estancada") and not o.get("control")]
+    fuera = [o for o in v.get("operaciones", []) if o.get("plan") in vigia.FUERA and not o.get("control")]
     if fuera:
         out.append(f"Fuera de su plan van {len(fuera)}: " + "; ".join(f"{o['activo']} ({o['que']}), {o['plan']}" for o in fuera[:6]) + ".")
     malos = [a for a in v.get("avisos", {}).values() if a.get("dicho")]
