@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 141 hipótesis (10285 variantes en diseño) y 124 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 142 hipótesis (10286 variantes en diseño) y 125 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -964,3 +964,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa EUR/USD, GBP/USD y USD/JPY por minuto (HistData, 2010–2022); Holm sobre 2, con frecuencia varias veces al mes.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.002 %, 2 variante(s). Ventana de Nueva York, la mejor de dos (p sin ajustar 0.60).
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_R11.md`.
+
+### LAB-WF2: Si lo que elige el experimentador con seis años de pasado gana neto el año siguiente cuando se mantiene de uno a tres meses, cada año de 2000 a 2024
+
+Usa proceso completo de elección de ideas mantenidas 20, 40 y 60 sesiones, repetido cada año con el pasado, 1994-2024, con frecuencia mensual.
+En diseño no la superó: p = 0.0689 (umbral 0.05), exceso medio +0.330 %, 1 variante(s). 9.614 operaciones, 2000–2024: +33,3 pb por operación. En 48 mercados inventados la misma cuenta da +27,4 y 40 % de falsas alarmas: la p es optimista y la ganancia es de la medida. La potencia es la de por defecto.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_WF2_resultados.md`.
