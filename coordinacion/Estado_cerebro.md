@@ -1036,3 +1036,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa opinión conjunta de 1500 reglas de canasta sobre 49 industrias, cartera diaria larga y corta, 2000-2024, con frecuencia diaria.
 En diseño no la superó: p = 0.998 (umbral 0.05), exceso medio -0.013 %, 1 variante(s). Cartera diaria de 49 industrias, 2000–2024: −3,1 % al año tras costos (p 0,9976) y −0,7 % antes (p 0,73); 6 años a favor de 25. En 48 mercados inventados del mismo tamaño no hay falsas alarmas. La potencia es la de por defecto.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CN1_resultados.md`.
+
+### LAB-OK1: Después de cada clase de aviso oficial a la SEC (8-K sin resultados) de unas 500 empresas, si el precio sigue 5 sesiones en la dirección de la primera reacción
+
+Usa clase y hora de los avisos 8-K de unas 500 empresas de EE. UU., 2016-2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_OK1.md`.
