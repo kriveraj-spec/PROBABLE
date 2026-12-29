@@ -28,11 +28,13 @@ import pandas as pd
 
 from herramientas.red import reintentar
 from probable import mercados as mk
+from probable import tiempos as tt
 
 RAIZ = Path(__file__).resolve().parents[1]
 NY, LIMA = ZoneInfo("America/New_York"), ZoneInfo("America/Lima")
 LIBRO = RAIZ / "salidas" / "mercados" / "operaciones.json"
 MEDIDO = RAIZ / "calibraciones" / "mercados.json"
+TIEMPOS = RAIZ / "calibraciones" / "tiempos.json"  # cuánto tardan las operaciones iguales (LAB-TT1)
 INFORME = RAIZ / "coordinacion" / "Mercados.md"
 APAGAR = RAIZ / "coordinacion" / "APAGAR_MERCADOS"
 MINUTOS = (2, 32)  # cada media hora, con la vela de cripto recién cerrada
@@ -135,7 +137,7 @@ def _ya_toca_salir(sale_el: str, ny: datetime) -> bool:
 
 
 def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], cerebro: dict, medido: dict, capital: float,
-            ahora: datetime, bolsa: bool, abrir: bool) -> tuple[list[tuple[dict, str]], list[dict]]:
+            ahora: datetime, bolsa: bool, abrir: bool, clases: dict | None = None) -> tuple[list[tuple[dict, str]], list[dict]]:
     """(operaciones por cerrar con su motivo, operaciones nuevas). Primero lo abierto, después lo nuevo."""
     hora, ny = ahora.isoformat(timespec="seconds"), ahora.astimezone(NY)
     cierran, nuevas, mem = [], [], mk.memoria([o for o in ops if not o.get("control")])
@@ -164,7 +166,7 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
             candidatas.append(nueva("cerebro", 3 * mk.monto("cerebro", grupo, uni, capital), "señal que ganó su voto en el cerebro", sale_el=sale_el))
         for plazo, n in mk.PLAZOS.items() if len(c) >= mk.HISTORIA else ():
             x = mk.leer(h, c, n)
-            normal = float(x["normal"][-1])
+            normal, animo = float(x["normal"][-1]), int(tt.animo(x["normal"])[-1])
             for lectura in (*mk.LECTURAS, "moneda"):
                 suyas = [o for o in mias if o["lectura"] == lectura and o.get("plazo") == plazo]
                 for o in suyas:
@@ -181,7 +183,8 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                 control = lectura == "moneda"
                 f = 1.0 if control else mk.confianza(mem, lectura, plazo, grupo, inclina)
                 candidatas.append(nueva(lectura, f * mk.monto(lectura, grupo, uni, capital), mk.PORQUE[lectura], plazo=plazo, objetivo=obj, freno=fre,
-                                        vence=mk.VENCE * n, confianza=round(f, 2), **({"control": True} if control else {})))
+                                        vence=mk.VENCE * n, confianza=round(f, 2), **tt.plan(clases, lectura, plazo, animo, grupo),
+                                        **({"control": True} if control else {})))
         for o in candidatas:
             if o.get("control"):
                 nuevas.append(o)
@@ -313,6 +316,7 @@ def informe(d: dict, uni: dict[str, str], valor: float, spy: float | None, hecho
 def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
     ahora, d = datetime.now(UTC), leer_libro()
     medido = json.loads(MEDIDO.read_text(encoding="utf-8"))["activos"] if MEDIDO.exists() else {}
+    clases = json.loads(TIEMPOS.read_text(encoding="utf-8"))["clases"] if TIEMPOS.exists() else {}
     reglas = lista_cripto(cli)
     uni = mk.universo(list(reglas))
     bolsa = bool(cli.get_clock().is_open)
@@ -334,15 +338,15 @@ def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
         raise RuntimeError("la cuenta nueva ya tenía posiciones que no son mías: no se opera")
     avisos, sobra = mk.conciliar(d["ops"], posiciones)
     todos = sorted(set(uni) | set(mk.en_libro(d["ops"])))
-    vs = velas([s for s in todos if mk.es_cripto(s)], ahora - timedelta(days=12), ahora) | velas(
-        [s for s in todos if not mk.es_cripto(s)], ahora - timedelta(days=50), ahora - RETRASO)
+    vs = velas([s for s in todos if mk.es_cripto(s)], ahora - timedelta(days=31), ahora) | velas(
+        [s for s in todos if not mk.es_cripto(s)], ahora - timedelta(days=160), ahora - RETRASO)
     spy = float(vs["SPY"].close.iloc[-1]) if "SPY" in vs else None
     if d["inicio"] is None:
         d["inicio"] = {"fecha": ahora.isoformat(timespec="seconds"), "valor": valor, "spy": spy}
     hoy = ahora.astimezone(NY).date().isoformat()
     primero = next((v for f, v in d["valor"] if f == hoy), valor)
     frenado = valor <= primero * (1 - PERDIDA_DIA)
-    cierran, nuevas = decidir(d["ops"], uni, vs, pensar_cerebro(list(uni), ahora), medido, valor, ahora, bolsa, not frenado)
+    cierran, nuevas = decidir(d["ops"], uni, vs, pensar_cerebro(list(uni), ahora), medido, valor, ahora, bolsa, not frenado, clases)
     if not enviar:
         for o, m in cierran:
             print(f"cerraría {o['simbolo']} ({o['lectura']}): {m}")

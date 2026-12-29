@@ -106,6 +106,12 @@ def test_abre_varias_a_la_vez_y_cada_una_con_su_porque(monkeypatch):
     assert len(reales) >= 3 and {"presencia"} < {o["lectura"] for o in reales}
     assert all(o["porque"] for o in reales)
     assert all(o["freno"] < o["precio"] < o["objetivo"] and o["vence"] for o in reales if o["lectura"] != "presencia")
+    # Con la tabla de tiempos entra en lo mismo y, además, anota cuánto suele tardar y qué tan probable es llegar.
+    clases = {f"{x}|{p}": {"p": {"objetivo": 0.3, "freno": 0.4}, "velas_objetivo": [3, 7, 9]} for x in mk.LECTURAS for p in mk.PLAZOS}
+    _, con = hm.decidir(ops, _uno(), {"BTC/USD": v}, {}, {}, 100_000, AHORA, False, True, clases)
+    assert [(o["lectura"], o.get("vence"), o["cantidad"]) for o in con] == [(o["lectura"], o.get("vence"), o["cantidad"]) for o in nuevas]
+    assert all((o["tarda"], o["p_objetivo"], o["p_freno"]) == (7, 0.3, 0.4) for o in con if o["lectura"] in mk.LECTURAS)
+    assert not any("tarda" in o for o in nuevas)
     _, otra = hm.decidir([*ops, *nuevas], _uno(), {"BTC/USD": v}, {}, {}, 100_000, AHORA, False, True)
     assert not [o for o in otra if not o.get("control")]  # la misma vela no repite
 

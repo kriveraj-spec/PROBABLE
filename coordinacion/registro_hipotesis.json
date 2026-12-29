@@ -3768,9 +3768,18 @@
     "familia": "gráficos",
     "informacion": "velas SIP de 30 minutos de la cuenta de todos los mercados: cómo y cuándo cierra cada operación según lectura, plazo, ánimo y mercado",
     "frecuencia": "30 minutos",
-    "etiqueta": "LAB-TT1",
-    "documento": "investigacion/LAB_TT1.md",
-    "fases": {}
+    "etiqueta": "00c567c4",
+    "documento": "investigacion/LAB_TT1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.1316,
+        "exceso": -0.00012,
+        "variantes": 2,
+        "potencia": 0.5,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm. H1 se cumple: lo dicho y lo pasado no se separan más de 5 puntos en bolsa 2018–2021, bolsa 2022–2024 ni coins, y la mitad de las que llegan lo hace antes del tiempo dicho (49 %, 51 % y 53 %). H2 +0,071 puntos de Brier (p 0,066). H3: las elegidas, +11,4 pb tras costos pero −1,2 frente a entrar al azar (p 0,60). Se usa como información, no para elegir"
+      }
+    }
   },
   {
     "id": "LAB-TT2",

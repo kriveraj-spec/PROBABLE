@@ -65,6 +65,14 @@ def estimar(tabla: dict[str, dict], lectura: str, plazo: str, an: int, grupo: st
     return next((tabla[k] for k in ks if k in tabla), None)
 
 
+def plan(tabla: dict[str, dict] | None, lectura: str, plazo: str, an: int, grupo: str) -> dict:
+    """Lo que se anota en la operación al abrirla: `tarda`, en velas, es el tiempo ideal. Es información: no cambia cuándo se sale."""
+    e = estimar(tabla or {}, lectura, plazo, an, grupo)
+    if not e:
+        return {}
+    return {"p_objetivo": e["p"]["objetivo"], "p_freno": e["p"]["freno"], **({"tarda": e["velas_objetivo"][1]} if e["velas_objetivo"] else {})}
+
+
 def ganancia_esperada(e: dict, normal: float, lado: float) -> float:
     """En fracción, después de costos."""
     return e["bruto"] * normal - 2 * lado
