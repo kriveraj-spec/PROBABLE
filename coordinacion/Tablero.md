@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Cuánto tarda cada operación en llegar (LAB-TT1 y LAB-TT2)
+
+- **Pedido de Rivera:** que PROBABLE considere «el tiempo estimado para lelgar a los estiamdos», con un primer tiempo ideal y luego otro «para moverse dentro de los limites o lelgar al objetivo».
+- **Hecho:** cada operación nueva de la cuenta de todos los mercados anota la probabilidad de llegar a su objetivo y a su freno y su tiempo ideal (`tarda`, en velas de 30 minutos), sacados de operaciones iguales ya cerradas (`probable/tiempos.py`, `calibraciones/tiempos.json`). El vigía usa ese tiempo.
+- **Resultado:** el tiempo y la probabilidad se cumplen ([TT1](../investigacion/LAB_TT1_resultados.md)). Elegir con ellos no le gana al azar, y ninguna regla de dos tiempos mejora la salida de hoy ([TT2](../investigacion/LAB_TT2_resultados.md)): cerrar al pasar el tiempo ideal deja 1,5 pb menos por operación, y revisar y dar un segundo tiempo, 0,4 menos.
+- **Queda igual:** qué se compra, cuánto y cuándo se sale.
+- **Lección:** L-TT1.
+
 ## 29 de diciembre de 2026 · Claude · El criterio opina en vivo, pero en la historia no mejora el plan fijo
 
 - **LAB-CR1 no pasa.** En 85.531 operaciones de bolsa de 2018–2021 con las mismas entradas, el plan fijo deja +9,1 pb cada una, el criterio escrito +6,8 y el aprendido +7,7. Los dos pierden en las dos mitades.

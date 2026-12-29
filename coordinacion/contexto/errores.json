@@ -2707,6 +2707,36 @@
     "objetivo móvil"
    ],
    "referencia": "L-CR1"
+  },
+  {
+   "id": "LAB-TT1",
+   "que": "elegir operaciones por lo que ganaron sus iguales: probabilidad de llegar al objetivo o al freno y tiempo que tardan",
+   "resultado": "no_pasa",
+   "causas": [
+    "informacion_repetida"
+   ],
+   "porque": "El tiempo y la probabilidad se dicen bien, pero salen de la distancia y de lo agitado del activo. Las 43.926 elegidas dejaron +11,4 pb porque la bolsa subía: entrar al azar en el mismo activo dejó 1,2 pb más.",
+   "rasgos": [
+    "tiempo hasta el objetivo",
+    "probabilidad de tocar objetivo o freno",
+    "operaciones iguales ya cerradas"
+   ],
+   "referencia": "L-TT1"
+  },
+  {
+   "id": "LAB-TT2",
+   "que": "cerrar una operación que pasó su tiempo ideal, o revisarla y darle un segundo tiempo solo si va ganando",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Que una operación tarde no dice que vaya a salir mal: las estancadas rinden, de ahí en adelante, lo mismo que cualquiera. Cerrar antes sube las ganadoras de 41 a 44 de cada 100, pero deja 1,5 pb menos por operación.",
+   "rasgos": [
+    "tiempo hasta el objetivo",
+    "operación estancada",
+    "segundo tiempo"
+   ],
+   "referencia": "L-TT1"
   }
  ]
 }

@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 156 hipótesis (10312 variantes en diseño) y 133 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 158 hipótesis (10316 variantes en diseño) y 135 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1072,3 +1072,15 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa tendencia a 65 velas de 30 minutos con velas del día anterior, en 44 fondos y empresas; el dinero libre de la cuenta de todos los mercados, con frecuencia diaria.
 En diseño no la superó: p = 0.327 (umbral 0.05), exceso medio +0.095 %, 1 variante(s). 36 meses. Lo libre en los 10 que más suben contra lo libre en SPY: +0,10 puntos por mes. Se queda SPY. De paso: la regla del gráfico en coins dejó −48,5 % del dinero inicial en tres años; en fondos y empresas, +5,8 %.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TM2.md`.
+
+### LAB-TT1: Estimar antes de abrir cuánto tarda cada operación en llegar a su objetivo o su freno y con qué probabilidad, y elegir con eso
+
+Usa velas SIP de 30 minutos de la cuenta de todos los mercados: cómo y cuándo cierra cada operación según lectura, plazo, ánimo y mercado, con frecuencia 30 minutos.
+En diseño no la superó: p = 0.132 (umbral 0.05), exceso medio -0.012 %, 2 variante(s). P ajustada por Holm. H1 se cumple: lo dicho y lo pasado no se separan más de 5 puntos en bolsa 2018–2021, bolsa 2022–2024 ni coins, y la mitad de las que llegan lo hace antes del tiempo dicho (49 %, 51 % y 53 %). H2 +0,071 puntos de Brier (p 0,066). H3: las elegidas, +11,4 pb tras costos pero −1,2 frente a entrar al azar (p 0,60). Se usa como información, no para elegir.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TT1_resultados.md`.
+
+### LAB-TT2: Dos tiempos por operación (idea de Rivera): cerrar al pasar el tiempo ideal, o revisar y dar un segundo tiempo, frente al plazo único
+
+Usa velas SIP de 30 minutos de la cuenta de todos los mercados: salida según el tiempo que tardaron las operaciones iguales, con frecuencia 30 minutos.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.004 %, 2 variante(s). P ajustada por Holm. 84.707 operaciones de bolsa, 2018–2021. Cerrar al pasar el tiempo ideal, −1,5 pb frente a la salida de hoy (p 0,92); revisar y dar un segundo tiempo, −0,4 pb (p 0,75). Las dos mitades, negativas. Libera dinero antes (14,7 velas frente a 18,4), pero cada día de dinero puesto rinde lo mismo: +6,6 a +6,7 pb. No se cambia la salida.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TT2_resultados.md`.
