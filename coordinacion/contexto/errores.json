@@ -2642,6 +2642,17 @@
    "referencia": "L-MM13"
   },
   {
+   "id": "LAB-TM2",
+   "que": "Poner el dinero libre en los 10 fondos o empresas que más suben en vez de SPY",
+   "resultado": "falla",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Le saca 0,10 puntos por mes a SPY (p 0,33), con una caída peor un poco mayor: no se distingue del azar. En el mismo estudio, las entradas del gráfico en coins se comieron 48,5 % del dinero inicial en tres años, casi todo costo.",
+   "rasgos": [],
+   "referencia": "investigacion/LAB_TM2_resultados.md"
+  },
+  {
    "id": "OPS-mercados",
    "que": "primera noche de la cuenta de todos los mercados: 47 de 49 operaciones cerradas de coins perdieron",
    "resultado": "falla",
