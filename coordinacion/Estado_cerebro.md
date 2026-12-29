@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 150 hipótesis (10302 variantes en diseño) y 129 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 151 hipótesis (10303 variantes en diseño) y 130 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1040,5 +1040,5 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-OK1: Después de cada clase de aviso oficial a la SEC (8-K sin resultados) de unas 500 empresas, si el precio sigue 5 sesiones en la dirección de la primera reacción
 
 Usa clase y hora de los avisos 8-K de unas 500 empresas de EE. UU., 2016-2024, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_OK1.md`.
+En diseño no la superó: p = 0.967 (umbral 0.05), exceso medio -0.295 %, 1 variante(s). Se anota la verificación 2022–24 de la única opción elegida con 2016–21 (cambios de estatutos): 588 casos, −29,5 pb netos por operación. En 2016–21 las siete opciones con 300 casos o más pierden, entre −1,3 y −19,4 pb. La potencia es la de por defecto.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_OK1_resultados.md`.

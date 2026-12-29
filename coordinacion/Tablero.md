@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Seguir los avisos oficiales de las empresas no gana (LAB-OK1)
+
+- **Idea:** tras un aviso a la SEC que no sea de resultados (cambio de directivos, acuerdos, deuda), ir cinco sesiones con la primera reacción del precio ([protocolo](../investigacion/LAB_OK1.md)). Información distinta del precio, como pide L-CN1.
+- **Resultado:** 492 empresas y 54.073 avisos. En 2016–21 pierden las siete clases con casos suficientes. La menos mala pierde 29,5 pb por operación en 2022–24 ([resultados](../investigacion/LAB_OK1_resultados.md)). No pasa.
+- **Control del proyecto:** rechazó el primer borrador por tener 60 opciones. Se redujo a diez antes de ver datos.
+- **Qué cambia:** nada en vivo.
+- **Lección:** L-OK1.
+
 ## 29 de diciembre de 2026 · Claude · Juntar 1.500 ideas débiles no crea una buena (LAB-CN1)
 
 - **Pedido de Rivera:** «que funcione bien su indagación y toma de decisiones principalmente» y «sigue con las cosas».
