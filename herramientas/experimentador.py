@@ -23,6 +23,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from probable import experimentador as ex
+from probable import flujo
 from probable import libro_mente as lm
 from probable import memoria_larga as ml
 from probable import retador as rt
@@ -37,6 +38,7 @@ SOMBRA = RAIZ / "salidas" / "sombra_mente.jsonl"
 LIBRO_P = RAIZ / "salidas" / "libro_mente.jsonl"
 ESTADO_P = RAIZ / "salidas" / "libro_mente_estado.json"
 DIARIO = RAIZ / "coordinacion" / "Diario_PROBABLE.md"
+HILO = RAIZ / "coordinacion" / "Hilo.md"
 CUADERNO = RAIZ / "coordinacion" / "Lo_que_se.md"
 LAB_ML1 = RAIZ / "calibraciones" / "labml1.json"
 NY = ZoneInfo("America/New_York")
@@ -177,12 +179,31 @@ def preregistrar(presupuesto: int | None, ahora: datetime) -> list[dict]:
     estado = _estado()
     if "verif" not in estado:  # estado anterior: aprende de todo lo ya verificado antes de elegir
         ex.reconstruir_aprendizaje(estado, _libro())
+    presupuesto -= int(flujo.PARTE * presupuesto)  # lo que falta lo gasta siguiendo el hilo de lo que encuentre (`seguir`)
     pedidos = habilidades.pendientes(RAIZ, estado, list(dias.UNIVERSO))
     regs = ex.preregistrar(list(dias.UNIVERSO), estado, presupuesto, ahora, semilla, _objetar(), pedidos)
+    _guardar_prereg(regs, ahora, semilla, presupuesto)
+    return regs
+
+
+def _guardar_prereg(regs: list[dict], ahora: datetime, semilla: int, presupuesto: int) -> None:
     PREREG.parent.mkdir(parents=True, exist_ok=True)
-    PREREG.write_text(json.dumps({"preregistrado": ahora.isoformat(timespec="seconds"), "semilla": semilla,
+    PREREG.write_text(json.dumps({"preregistrado": ahora.isoformat(timespec="seconds"), "semilla": semilla, "presupuesto": presupuesto,
                                   "tanda": regs}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Pre-registrados {len(regs)} experimentos en {PREREG.relative_to(RAIZ)}")
+
+
+def seguir(ahora: datetime) -> list[dict]:
+    """Deja escritas las preguntas que le nacieron de los resultados anteriores. Sin preguntas no escribe nada."""
+    previo, estado = json.loads(PREREG.read_text(encoding="utf-8")), _estado()
+    total = previo.get("presupuesto", 0) / (1 - flujo.PARTE)
+    semilla = previo["semilla"] + 1
+    regs = flujo.tomar(estado, int(flujo.PARTE * total / flujo.VUELTAS), ahora.isoformat(timespec="seconds"), semilla)
+    if regs:
+        _guardar_prereg(regs, ahora, semilla, previo["presupuesto"])
+        ESTADO.write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")
+    else:
+        print("Sin preguntas pendientes")
     return regs
 
 
@@ -234,6 +255,9 @@ def probar(carpeta: Path, ahora: datetime) -> None:
         ex.reconstruir_aprendizaje(estado, _libro())
     m = mercado(carpeta)
     nuevos, estado = ex.probar(m, estado, p["tanda"], p["semilla"])
+    nacen = flujo.seguir(estado, nuevos, [a for a in m.cierres.columns if m.cierres[a].notna().sum() > 500])
+    print(f"Preguntas nuevas que me dejó: {len(nacen)}")
+    HILO.write_text(flujo.informe(estado["flujo"], ahora.strftime("%Y-%m-%d %H:%M")), encoding="utf-8")
     nuevos += ex.metaanalisis(m, estado, ahora, p["semilla"])
     for i, x in ex.corregir(m, estado, _libro(), p["semilla"]).items():
         print(f"Corrección (LAB-AUD1): {i} {x['veredicto_antes']} -> {x['veredicto']}")
@@ -329,6 +353,7 @@ def main() -> None:
     a.add_argument("--presupuesto", default="auto", help="número o «auto» (según su energía)")
     b = sub.add_parser("probar")
     b.add_argument("carpeta", type=Path)
+    sub.add_parser("seguir")
     sub.add_parser("sombra-agendar")
     sub.add_parser("sombra-calificar")
     sub.add_parser("libro-decidir")
@@ -339,6 +364,8 @@ def main() -> None:
         preregistrar(None if args.presupuesto == "auto" else int(args.presupuesto), ahora)
     elif args.cmd == "probar":
         probar(args.carpeta, ahora)
+    elif args.cmd == "seguir":
+        sys.exit(0 if seguir(ahora) else 3)  # 3: no quedan preguntas
     elif args.cmd == "sombra-agendar":
         sombra_agendar(ahora)
     elif args.cmd == "sombra-calificar":
