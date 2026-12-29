@@ -12,7 +12,7 @@ Generado por `herramientas/labmc3.py`. 1 pb = 0,01 %. Cada sesión con señal va
 |---|---:|---|---:|
 | H1, gana dinero tras costos | +21.6 | -19.9 a +65.2 | 0.2029 |
 | H2, gana aparte de BTC, tras costos | +7.6 | -28.0 a +44.5 | 0.3610 |
-| H3, supera a comprar la misma coin a la misma hora otro día | +106.6 | +62.9 a +152.1 | 0.0000 |
+| H3, supera a comprar la misma coin a la misma hora otro día | +106.7 | +63.0 a +152.2 | 0.0000 |
 
 | año | casos | tras costos (pb) | aparte de BTC (pb) |
 |---|---:|---:|---:|
@@ -24,13 +24,13 @@ Sin el 1 % de sesiones mejores: +11.1 pb tras costos.
 
 ## Coins no vistas (2021–2024)
 
-4713 casos, 405 coins, 717 sesiones con señal. Subieron a las dos horas: 62.3 %; subieron más que el costo: 51.7 %. Mediana antes de costos: +99 pb.
+4713 casos, 405 coins, 717 sesiones con señal. Subieron a las dos horas: 62.3 %; subieron más que el costo: 51.8 %. Mediana antes de costos: +99 pb.
 
 | prueba | pb por sesión con señal | IC 90 % | p |
 |---|---:|---|---:|
 | H1, gana dinero tras costos | -85.5 | -111.4 a -58.5 | 1.0000 |
 | H2, gana aparte de BTC, tras costos | -97.7 | -122.3 a -71.7 | 1.0000 |
-| H3, supera a comprar la misma coin a la misma hora otro día | -2.2 | -28.0 a +24.9 | 0.5443 |
+| H3, supera a comprar la misma coin a la misma hora otro día | -2.3 | -28.0 a +24.8 | 0.5464 |
 
 | año | casos | tras costos (pb) | aparte de BTC (pb) |
 |---|---:|---:|---:|
