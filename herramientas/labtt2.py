@@ -55,10 +55,11 @@ def juzgar(x: pd.DataFrame, medio: date) -> dict:
 
 
 def tabla(x: pd.DataFrame) -> list[str]:
+    dia = 48 if x.simbolo.map(mk.es_cripto).all() else 13  # velas de un día: las coins no cierran
     L = ["| salida | pb por operación | ganadoras | velas abierta | pb por día de dinero puesto |", "|---|---|---|---|---|"]
     for k, n in {"": "la de hoy", **{f"_{a}": b for a, b in REGLAS.items()}}.items():
         y, v = 1e4 * x[f"neto{k}"], x[f"velas{k}"]
-        L.append(f"| {n} | {y.mean():+.1f} | {100 * (y > 0).mean():.0f} % | {v.mean():.1f} | {13 * y.sum() / v.sum():+.1f} |")
+        L.append(f"| {n} | {y.mean():+.1f} | {100 * (y > 0).mean():.0f} % | {v.mean():.1f} | {dia * y.sum() / v.sum():+.1f} |")
     return L
 
 
@@ -72,7 +73,7 @@ def informe(r: dict, viejo: pd.DataFrame, nuevo: pd.DataFrame) -> str:
     for n, x in (("Bolsa, 2018–2021 (el examen)", viejo), ("Bolsa, 2022–2024 (sin prueba)", nuevo.loc[~cri]), ("Coins, 2022–2024 (sin prueba)", nuevo.loc[cri])):
         if len(x):
             L += ["", f"## {n}: {len(x):,} operaciones; {100 * (x.velas > x.mitad_objetivo).mean():.0f} % seguía abierta al pasar su tiempo ideal", "", *tabla(x)]
-    return "\n".join([*L, "", "Una vela son 30 minutos; un día de bolsa, 13 velas. Los activos son los de hoy, los que sobrevivieron. Es simulación.", ""])
+    return "\n".join([*L, "", "Una vela son 30 minutos; un día son 13 velas en bolsa y 48 en coins. Los activos son los de hoy, los que sobrevivieron. Es simulación.", ""])
 
 
 def main(carpeta: Path) -> None:

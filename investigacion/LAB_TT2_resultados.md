@@ -27,8 +27,8 @@ Protocolo: [LAB_TT2.md](LAB_TT2.md).
 
 | salida | pb por operación | ganadoras | velas abierta | pb por día de dinero puesto |
 |---|---|---|---|---|
-| la de hoy | -74.0 | 24 % | 17.2 | -56.0 |
-| cerrar al pasar el tiempo ideal | -71.6 | 27 % | 12.7 | -73.1 |
-| revisar y dar un segundo tiempo | -73.3 | 21 % | 15.0 | -63.3 |
+| la de hoy | -74.0 | 24 % | 17.2 | -207 |
+| cerrar al pasar el tiempo ideal | -71.6 | 27 % | 12.7 | -270 |
+| revisar y dar un segundo tiempo | -73.3 | 21 % | 15.0 | -234 |
 
-Una vela son 30 minutos; un día de bolsa, 13 velas. Los activos son los de hoy, los que sobrevivieron. Es simulación.
+Una vela son 30 minutos; un día son 13 velas en bolsa y 48 en coins (lo de las coins por día se convirtió después, redondeado: la corrida usó 13). Los activos son los de hoy, los que sobrevivieron. Es simulación.
