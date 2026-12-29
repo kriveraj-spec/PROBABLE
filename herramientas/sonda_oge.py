@@ -17,10 +17,14 @@ def g(u):
 
 
 print("== API")
-for u in ["PAS+Index?ReadViewEntries&OutputFormat=JSON&ExpandView&Count=1000"] + [f"PAS+Index?ReadViewEntries&OutputFormat=JSON&StartKey={k}&Count=1000&ExpandView" for k in ("Pr", "Tr", "The", "White", "J")]:
-    s, t = g(u)
-    print(u, s, len(t), "Trump:", len(re.findall("Trump", t)), re.findall(r"[^{}]{0,200}Trump[^{}]{0,200}", t)[:3], [m for m in re.findall(r'"0": "([^\[<"]{5,90})', t)][-1:])
-for u in ("https://extapps2.oge.gov/201/Presiden.nsf?ReadViews", "https://extapps2.oge.gov/201/Presiden.nsf", "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index?OpenView",
-          "President?ReadViewEntries&OutputFormat=JSON", "PAS%20Index?SearchView&Query=Trump&Count=50"):
-    s, t = g(u)
-    print("--", u, s, len(t), "Trump:", len(re.findall("Trump", t)), sorted(set(re.findall(r"""(?:href|url|ajax|src)\W{1,4}["']([^"']{8,160})""", t)))[:60])
+s, t = g("PAS%20Filings%20by%20Date?ReadViewEntries&OutputFormat=JSON&Count=30&ExpandView")
+print(s, len(t), len(re.findall("Trump", t)), t[:1500])
+s, t = g("https://extapps2.oge.gov/web/OGE.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm")
+print("COLECCION", s, len(t), "Trump:", len(re.findall("Trump", t)))
+for m in re.finditer(r"(?i)ajax|DataTable\(|API\.xsp|rest\b", t):
+    print("...", re.sub(r"\s+", " ", t[max(0, m.start() - 150):m.start() + 500]))
+for x in set(re.findall(r'src="([^"]+)"', t)):
+    if "oge.nsf" in x.lower() and "Javascript" in x:
+        s2, t2 = g("https://extapps2.oge.gov" + x if x.startswith("/") else x)
+        for m in re.finditer(r"API\.xsp|/rest", t2):
+            print("JS", x, re.sub(r"\s+", " ", t2[max(0, m.start() - 200):m.start() + 300]))
