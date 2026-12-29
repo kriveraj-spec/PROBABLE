@@ -1071,4 +1071,4 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 
 Usa tendencia a 65 velas de 30 minutos con velas del día anterior, en 44 fondos y empresas; el dinero libre de la cuenta de todos los mercados, con frecuencia diaria.
 En diseño no la superó: p = 0.327 (umbral 0.05), exceso medio +0.095 %, 1 variante(s). 36 meses. Lo libre en los 10 que más suben contra lo libre en SPY: +0,10 puntos por mes. Se queda SPY. De paso: la regla del gráfico en coins dejó −48,5 % del dinero inicial en tres años; en fondos y empresas, +5,8 %.
-Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TM2_resultados.md`.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TM2.md`.
