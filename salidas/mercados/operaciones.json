@@ -238,7 +238,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 1575.0,
 "usd_entrada": 202.86,
-"cantidad": 0.12838008808231366,
+"cantidad": 0.12838008808231363,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -1787,12 +1787,16 @@
 "cantidad": 0.0008017681296929722,
 "porque": "viene subiendo, descansó y volvió a girar hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-29T10:02:01+00:00",
 "plazo": "corta",
 "objetivo": 49446.62823523457,
 "freno": 48147.82258713105,
 "vence": 26,
-"confianza": 0.9
+"confianza": 0.9,
+"precio_salida": 48561.054,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -73.0,
+"usd": -0.2849
 },
 {
 "id": "d9990da382",
@@ -1803,7 +1807,7 @@
 "vela": "2026-12-29T08:30:00+00:00",
 "precio": 1560.33,
 "usd_entrada": 39.04,
-"cantidad": 0.025010428917686366,
+"cantidad": 0.02501042891768636,
 "porque": "viene subiendo, descansó y volvió a girar hacia arriba",
 "cerebro": 0,
 "cerrada": null,
@@ -1926,6 +1930,26 @@
 "freno": 4.566400201863178,
 "vence": 26,
 "confianza": 0.9
+},
+{
+"id": "975a4bbb44",
+"simbolo": "SOL/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2026-12-29T10:02:01+00:00",
+"vela": "2026-12-29T09:30:00+00:00",
+"precio": 59.7745,
+"usd_entrada": 43.23,
+"cantidad": 0.7232733745480612,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 60.890948812172844,
+"freno": 59.0415965098813,
+"vence": 26,
+"confianza": 1.0,
+"control": true
 }
 ],
 "valor": [
