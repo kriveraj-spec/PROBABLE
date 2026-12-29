@@ -115,6 +115,7 @@ CONCEPTOS: dict[str, tuple[str, str]] = {
     "tendencia": (r"trend[ -]following|seguir la tendencia|moving average|media m[oó]vil|golden cross|donchian|turtle",
                   "LAB-66"),
     "impulso": (r"\bmomentum\b|relative strength|fuerza relativa", "LAB-70"),
+    "desplome en cripto": (r"desplome (de|en) 24|(bitcoin|\bbtc\b|crypto|cripto)\b.{0,40}(desplome|crash|ca[ií]da de (un )?1\d ?%|(drops?|falls?) 1\d ?%)", "LAB-R12"),
     "comprar caídas": (r"mean reversion|buy the dip|comprar (la )?ca[ií]da|reversi[oó]n a la media", "LAB-15"),
     "resultados de empresas": (r"earnings|resultados trimestrales|\bpead\b", "LAB-51"),
     "estacionalidad": (r"seasonal|estacional|sell in may|santa rally|january effect|efecto enero", ""),

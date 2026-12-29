@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Comprar la cripto que se desploma pasa la prueba (LAB-R12)
+
+- **Origen:** dos ideas que la lectura de YouTube encontró el 28 de diciembre.
+- **Pasa:** comprar una cripto cuando está 15 % por debajo de 24 horas antes y vender 24 horas después. En 14 monedas, 2018–2024: 918 operaciones, 67,1 % de acierto contra 49,1 % al azar, +3,1 % de exceso por día con señal. Positiva los siete años y en las 14 monedas ([resultados](../investigacion/LAB_R12_resultados.md)).
+- **Ataque:** aguanta siete de siete: entrar una hora tarde, costo de 1 %, sin sus tres mejores meses, sin los días en que bitcoin cayó 10 %, 18 monedas nuevas con LUNA y FTT, y caídas de 12 % y 18 % ([ataque](../investigacion/LAB_R12b_resultados.md)).
+- **No pasan:** la misma regla en bitcoin 2012–2016 (+4,0 %, pero 42 casos y p 0,09) y el cambio de tendencia en divisas (53,1 % contra 51,0 %, p 0,32).
+- **Riesgo:** caen todas juntas. Con el capital repartido, la peor caída fue de 18 % a 23 %; una operación llegó a −39 % y LUNA a −100 %.
+- **Siguiente:** seguimiento sin órdenes desde el 30 de diciembre en `coordinacion/Desplome.md` de la rama `investigador`; se juzga con 60 días con señal. Rivera decide si algún día pasa a la cuenta simulada.
+- Van 24 ideas de redes, 2 pasan. No toca órdenes ni lo que corre en vivo.
+
 ## 28 de diciembre de 2026 · Claude · PROBABLE sabe qué lo haría cambiar de idea, y lo vivido puede callar una señal
 
 - **Pedido de Rivera:** «que funcione bien su indagación y toma de decisiones principalmente».

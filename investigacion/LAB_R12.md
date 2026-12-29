@@ -34,3 +34,7 @@ Pasar da vigilancia **sin órdenes**, después de atacar el resultado. Si no pas
 ## Adenda C7
 
 Objeción: «ya van 22 ideas de redes y pasa una». Respuesta: es cierto; estas traen regla completa y se pueden juzgar en datos que sus autores no enseñan.
+
+## Adenda: vigilancia hacia adelante
+
+Escrita el 29-dic-2026, después de que D2 pasara y [aguantara el ataque](LAB_R12b_resultados.md), y antes de que exista ningún dato que vaya a usar. `herramientas/desplome_vivo.py` corre con el investigador y anota desde el 30 de diciembre de 2026, **sin órdenes**: 28 criptos que siguen cotizando, misma regla, entrando una hora tarde y con costo de 1 %. Se compara con la media de 24 horas de los 30 días previos. Se juzga una sola vez, con los primeros 60 días con señal: se propone a Rivera si exceso y neto son positivos y p < 0,05; se descarta si alguno es negativo. De enero de 2025 al 29 de diciembre de 2026 no se busca ni se cuenta ninguna señal; las últimas semanas de diciembre solo sirven para saber si el 30 hubo caída y para la media con que se comparan las primeras.
