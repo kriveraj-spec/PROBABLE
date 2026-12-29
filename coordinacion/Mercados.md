@@ -1,8 +1,8 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 07:02 Lima (12:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 07:04 Lima (12:04 UTC).
 
-- **Va ganando US$ -113.78** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ +0.00.
+- **Va ganando US$ -114.53** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ +0.00.
 - 35 operaciones abiertas en 28 de 76 activos.
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
@@ -30,7 +30,6 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 ## Última pasada
 
-- CRV/USD: abrí 1 y cerré 0
 - HYPE/USD: la orden no se llenó; queda para la próxima pasada
 - LDO/USD: la orden no se llenó; queda para la próxima pasada
 - POL/USD: la orden no se llenó; queda para la próxima pasada
