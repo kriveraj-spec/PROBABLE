@@ -3685,5 +3685,24 @@
     "etiqueta": "LAB-VP1",
     "documento": "investigacion/LAB_VP1_resultados.md",
     "fases": {}
+  },
+  {
+    "id": "LAB-CN1",
+    "descripcion": "Juntar 1.500 ideas débiles de canasta en una sola cartera de 49 industrias, con el peso que ganó cada una en los seis años anteriores",
+    "familia": "combinación de ideas",
+    "informacion": "opinión conjunta de 1500 reglas de canasta sobre 49 industrias, cartera diaria larga y corta, 2000-2024",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-CN1",
+    "documento": "investigacion/LAB_CN1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9976,
+        "exceso": -0.000125,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Cartera diaria de 49 industrias, 2000–2024: −3,1 % al año tras costos (p 0,9976) y −0,7 % antes (p 0,73); 6 años a favor de 25. En 48 mercados inventados del mismo tamaño no hay falsas alarmas. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
   }
 ]

@@ -116,8 +116,9 @@ def costo(m: Mercado, activo: str) -> float:
     return 2 * float(np.mean([m.costos.get(a, 4e-4) for a in miembros(m, activo)]))
 
 
-def casos(m: Mercado, e: Espec, anclas=None, corrida: int = 0) -> tuple[list, np.ndarray, np.ndarray, np.ndarray]:
-    """(fechas, sesión de entrada, elegidas, retornos por miembro) de cada caso. `corrida` mueve la entrada para simular azar."""
+def casos(m: Mercado, e: Espec, anclas=None, corrida: int = 0, abiertas: bool = False) -> tuple[list, np.ndarray, np.ndarray, np.ndarray]:
+    """(fechas, sesión de entrada, elegidas, retornos por miembro) de cada caso. `corrida` mueve la entrada para simular azar.
+    `abiertas`: solo lo que se sabe al entrar, aunque todavía no haya salida; el retorno es 0 donde hay precio."""
     from probable import experimentador as ex
     vacio = [], np.zeros(0, int), np.zeros((0, 0), bool), np.zeros((0, 0))
     grupo = miembros(m, e.activo)
@@ -128,13 +129,13 @@ def casos(m: Mercado, e: Espec, anclas=None, corrida: int = 0) -> tuple[list, np
     i = np.array([pos[d] for d in dias if d in pos], dtype=int)
     ent = i + e.desfase - 1
     sal = ent + e.dias
-    ok = (ent >= 1) & (sal + corrida < len(m.ses))
+    ok = (ent >= 1) & ((ent if abiertas else sal) + corrida < len(m.ses))
     i, ent, sal = i[ok], ent[ok], sal[ok]
     ok = m.condicion("SPY", e.filtro)[ent - 1] if e.filtro != "ninguno" else np.ones(len(ent), bool)
     i, ent, sal = i[ok], ent[ok], sal[ok]
     elegidas = _momento(m, e.evento, e.activo)[i] if e.evento in ex.ESTADOS and e.evento.startswith("*") else _rasgo(m, e.activo)[ent - 1]
     p = m.cierres[grupo].to_numpy(dtype=float)
-    r = p[sal + corrida] / p[ent + corrida] - 1
+    r = p[ent + corrida] * 0.0 if abiertas else p[sal + corrida] / p[ent + corrida] - 1
     hay = np.isfinite(r)
     elegidas = elegidas & hay
     ok = elegidas.any(axis=1) & (hay.sum(axis=1) >= MIEMBROS_MIN)

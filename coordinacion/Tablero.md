@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Juntar 1.500 ideas débiles no crea una buena (LAB-CN1)
+
+- **Pedido de Rivera:** «que funcione bien su indagación y toma de decisiones principalmente» y «sigue con las cosas».
+- **Prueba:** que todas sus ideas opinen a la vez, cada una con el peso que ganó en los seis años anteriores, y pagar el costo una sola vez ([protocolo](../investigacion/LAB_CN1.md)).
+- **Resultado:** −0,7 % al año antes de costos y −3,1 % después, 2000–2024, con 6 años a favor de 25 ([resultados](../investigacion/LAB_CN1_resultados.md)). No pasa.
+- **Corregido:** Codex vio que una operación necesitaba tener salida para contar y que los mercados inventados eran más chicos. Se repitió con las mismas reglas; el veredicto no cambia.
+- **Qué enseña:** en industrias, el problema no es solo el costo. Las reglas de uno a cinco días hechas solo con precios no traen información que dure. El método sí encuentra una señal plantada en precios inventados.
+- **Qué cambia:** nada en sus tandas ni órdenes. La búsqueda siguiente debe traer información distinta del precio.
+- **Lección:** L-CN1.
+
 ## 28 de diciembre de 2026 · Claude · PROBABLE sabe qué lo haría cambiar de idea, y lo vivido puede callar una señal
 
 - **Pedido de Rivera:** «que funcione bien su indagación y toma de decisiones principalmente».

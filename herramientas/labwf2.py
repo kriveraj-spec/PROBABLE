@@ -56,11 +56,11 @@ def plazos_largos():
         ex.DIAS, labwf1.elegida, labwf1.p_meses.__defaults__ = antes
 
 
-def mundo_al_azar(semilla: int, desde: str = "1994-01-03", hasta: str = "2024-12-31") -> ex.Mercado:
+def mundo_al_azar(semilla: int, desde: str = "1994-01-03", hasta: str = "2024-12-31", industrias: int = 12) -> ex.Mercado:
     """Precios sin memoria: nadie puede ganar aquí más que un día cualquiera."""
     rng = np.random.default_rng(semilla)
     ses = [d.date() for d in pd.bdate_range(desde, hasta)]
-    cols = [*ml.REPRESENTANTES, *(f"I49_{k}" for k in range(12)), *(f"I12_{k}" for k in range(9))]
+    cols = [*ml.REPRESENTANTES, *(f"I49_{k}" for k in range(industrias)), *(f"I12_{k}" for k in range(9))]
     r = rng.normal(0, 0.01, (len(ses), len(cols))) + rng.normal(0.0003, 0.008, (len(ses), 1))
     return ex.Mercado(pd.DataFrame(100 * np.cumprod(1 + r, 0), index=ses, columns=cols), dict.fromkeys(cols, 4e-4))
 
