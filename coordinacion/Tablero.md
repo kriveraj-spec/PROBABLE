@@ -11,6 +11,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Aviso «este sí»:** nueve exigencias fijadas antes de tener casos en vivo ([regla](../investigacion/AVISO_ESTE_SI.md)). Se revisa cada día en `coordinacion/Aviso.md` de la rama `experimentador`. Hoy ninguna señal cumple. No manda órdenes.
 - **Riesgo que queda:** la salida del 31 tiene una sola corrida dentro de su media hora (15:35). Si falta, se lanza a mano.
 
+## 28 de diciembre de 2026 · Claude · Los demás fondos cerrados también vuelven a su valor, pero no se puede usar (LAB-MM11)
+
+- **Idea:** si LAB-MM10 tiene una causa real, debe verse también en fondos cerrados que no son municipales. Misma regla, sin cambiar un número, y seis ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM11.md)).
+- **Resultado:** +33,0 pb por mes antes de costos y +19,6 después (p 0,015), en 70 fondos y 190 meses de 2009 a 2024. Pasa la prueba principal ([resultados](../investigacion/LAB_MM11_resultados.md)).
+- **Ataques:** aguanta tres de seis. Con costo doble queda en +6,3; sin eneros ni crisis, en +13,4 (p 0,063); entrando una semana después, en +8,6 (p 0,14).
+- **Qué cambia:** nada en vivo. No se suma al seguimiento de enero. Apoya la causa de LAB-MM10, aunque son los mismos meses.
+- **Lección:** L-MM11.
+
 ## 29 de diciembre de 2026 · Claude · El rebote de las coins que caen fuerte tampoco paga (LAB-MC3)
 
 - **Prueba:** la única lectura que llamó la atención en LAB-MC2, sin cambiarle nada, en años no vistos (2018–2020) y en 405 coins no vistas (2021–2024), también las que Binance retiró ([protocolo](../investigacion/LAB_MC3.md), [resultados](../investigacion/LAB_MC3_resultados.md)).
