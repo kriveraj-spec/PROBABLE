@@ -3617,5 +3617,24 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-MM12",
+    "descripcion": "Los bonos rebajados por debajo de grado de inversión, que muchos fondos deben vender, rinden más que otros con el mismo riesgo",
+    "familia": "flujos obligados",
+    "informacion": "precio diario de ANGL, HYG, IEF, JNK y FALN en Yahoo, 2013–2024; una sola prueba y cinco ataques escritos antes",
+    "frecuencia": "mensual",
+    "etiqueta": "60a8207",
+    "documento": "investigacion/LAB_MM12_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0318,
+        "exceso": 0.00169,
+        "variantes": 1,
+        "potencia": 0.6,
+        "nota": "Pasa la prueba principal (+16,9 pb netos por mes; +21,8 hasta 2018 y +12,1 desde 2019) pero no aguanta tres de cinco ataques: costo doble +11,9 (p 0,093), sin la ola de 2020 +13,1 (p 0,066) y cambiar HYG por ANGL sin descontar riesgo +14,1 (p 0,053). Todos los signos son positivos y los tres quedan cerca: con 140 meses falta potencia. No se usa. La etiqueta es el commit con las reglas, antes de correr",
+        "umbral": 0.05
+      }
+    }
   }
 ]

@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Los bonos rebajados de categoría ganan algo, pero no aguantan los ataques (LAB-MM12)
+
+- **Idea:** cuando a una empresa le bajan la nota, muchos fondos deben vender sus bonos por regla. El fondo ANGL los compra desde 2012. Una sola prueba y cinco ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM12.md)).
+- **Resultado:** +16,9 pb por mes después de costos contra una mezcla de HYG e IEF con el mismo riesgo, en 140 meses de 2013 a 2024 (p 0,032). Pasa la prueba principal ([resultados](../investigacion/LAB_MM12_resultados.md)).
+- **Ataques:** falla tres de cinco, los tres por poco: costo doble (+11,9, p 0,093), sin las rebajas de 2020 (+13,1, p 0,066) y cambiar HYG por ANGL (+14,1, p 0,053).
+- **Qué cambia:** nada en vivo.
+- **Lección:** L-MM12.
+
 ## 28 de diciembre de 2026 · Claude · Listo para las próximas operaciones y aviso «este sí»
 
 - **Pedido de Rivera:** «que esté listo para las siguientes operaciones» y «si hay algo seguro o con alta probabilidad me avisas para meterle».
