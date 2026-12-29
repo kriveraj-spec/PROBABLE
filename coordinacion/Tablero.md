@@ -12,6 +12,12 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo ni en el consejo.
 - **Lección:** L-MM10.
 
+## 28 de diciembre de 2026 · Claude · Ideas con plazos de uno a tres meses (LAB-WF2)
+
+- **Pedido de Rivera:** «sigue con todos los hilos». Era la pista de LAB-WF1: operar menos para que el costo pese menos.
+- **Resultado:** **no pasa.** Pareció ganar +33,3 pb por operación (p 0,069). En 48 mercados inventados, sin nada que encontrar, la misma cuenta dio +27,4: el error era de la medida ([resultados](../investigacion/LAB_WF2_resultados.md)). Lección L-WF2.
+- **Qué cambia:** no se suman esos plazos al experimentador y la familia se cierra. LAB-WF1 se revisó igual y se mantiene.
+
 ## 28 de diciembre de 2026 · Claude · La estrategia de 5 pasos de Lewis Kelly en divisas (LAB-R11)
 
 - **Origen:** la encontró sola la lectura de YouTube. El autor dice acertar 33 % ganando 6,23 veces lo arriesgado (2023–2025).
