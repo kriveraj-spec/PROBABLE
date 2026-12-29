@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **4938** en 28 tanda(s).
+- Experimentos probados en total: **4940** en 29 tanda(s).
 - Pasaron el diseño: 109. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 109 (nivel de la próxima: 0.0000).
@@ -13,16 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-94d89c62d4 | Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 59 vs 46 %, +51.0, 0.014 | — | descartada en el diseño |
-| X-0fe6bea1e6 | Vender las empresas grandes más tranquilas contra su grupo entero 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 46 vs 40 %, -7.5, 0.409 | — | descartada en el diseño |
-| X-f1ca648927 | Vender las fondos de sectores con mejor mes contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 45 vs 43 %, -5.6, 0.387 | — | descartada en el diseño |
-| X-97bf7c6855 | Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 73 vs 50 %, +115.8, 0.005 | 14 vs 49 %, -1.3 pb, p 0.556 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-ba30ec0a2b | Comprar las empresas grandes que más se mueven contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), y mantener 5 sesión(es) | 61 vs 44 %, +9.8, 0.291 | — | descartada en el diseño |
-| X-1ef9ce7478 | Vender las empresas grandes más lejos de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 65 vs 41 %, +15.3, 0.109 | — | descartada en el diseño |
-| X-23a78dd76b | Vender las empresas grandes contra su grupo entero 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 51 vs 47 %, +2.1, 0.092 | — | descartada en el diseño |
-| X-2fed3191aa | Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es) | 62 vs 45 %, +85.8, 0.064 | — | descartada en el diseño |
-| X-942b2b3352 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 37 vs 37 %, +123.3, 0.007 | — | descartada en el diseño |
-| X-2c38a21134 | Vender XLK 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es) | 50 vs 24 %, -135.0, 0.359 | — | descartada en el diseño |
+| X-1b62b1db31 | Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 59 vs 46 %, +59.5, 0.056 | — | descartada en el diseño |
+| X-94422eaf43 | Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 71 vs 47 %, +82.2, 0.010 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -71,7 +63,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLP: 8/66
 - activo:DIS: 10/82
 - activo:CVX: 5/51
-- evento:petroleo_salta: 6/60
+- evento:petroleo_salta: 6/62
 - evento:subasta_larga: 35/369
 - activo:XLY: 5/62
 - activo:AAPL: 3/48
