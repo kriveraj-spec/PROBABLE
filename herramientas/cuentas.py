@@ -55,11 +55,11 @@ def _pedir(ruta: str, params: dict, pausa: float = 0.0) -> dict:
     return r.json()
 
 
-def barras(inicio: datetime, fin: datetime, feed: str, pausa: float = 0.0) -> pd.DataFrame:
+def barras(inicio: datetime, fin: datetime, feed: str, pausa: float = 0.0, simbolos: tuple[str, ...] = cu.ACTIVOS) -> pd.DataFrame:
     partes, pagina = [], None
     while True:
         d = reintentar(lambda pagina=pagina: _pedir("/v2/stocks/bars", {
-            "symbols": ",".join(cu.ACTIVOS), "timeframe": "5Min", "start": inicio.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "symbols": ",".join(simbolos), "timeframe": "5Min", "start": inicio.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ"), "feed": feed, "adjustment": "all", "limit": 10000,
             **({"page_token": pagina} if pagina else {})}, pausa), intentos=5)
         partes += [pd.DataFrame(b).assign(symbol=a) for a, b in (d.get("bars") or {}).items() if b]
@@ -76,12 +76,12 @@ def barras(inicio: datetime, fin: datetime, feed: str, pausa: float = 0.0) -> pd
     return b.loc[(m >= 570) & (m < 960), ["symbol", "timestamp", "open", "high", "low", "close", "volume"]]
 
 
-def diarias(inicio: datetime, fin: datetime) -> pd.DataFrame:
+def diarias(inicio: datetime, fin: datetime, simbolos: tuple[str, ...] = cu.ACTIVOS) -> pd.DataFrame:
     """Barras diarias SIP de sesiones terminadas, para el mes, la semana y el día."""
     partes, pagina = [], None
     while True:
         d = reintentar(lambda pagina=pagina: _pedir("/v2/stocks/bars", {
-            "symbols": ",".join(cu.ACTIVOS), "timeframe": "1Day", "start": inicio.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "symbols": ",".join(simbolos), "timeframe": "1Day", "start": inicio.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ"), "feed": "sip", "adjustment": "all", "limit": 10000,
             **({"page_token": pagina} if pagina else {})}), intentos=5)
         partes += [pd.DataFrame(b).assign(symbol=a) for a, b in (d.get("bars") or {}).items() if b]
@@ -485,12 +485,12 @@ def _p(x: np.ndarray, rng: np.random.Generator, bloque: int = 5, n: int = 5000) 
     return float(((b - x.mean()) >= x.mean()).mean()), float(np.quantile(b, 0.05)), float(np.quantile(b, 0.95))
 
 
-def bajar_velas(ruta: Path, desde: date, hasta: date) -> pd.DataFrame:
+def bajar_velas(ruta: Path, desde: date, hasta: date, simbolos: tuple[str, ...] = cu.ACTIVOS) -> pd.DataFrame:
     """Velas SIP de 5 min, año por año y al ritmo lento para no estorbar a la cuenta paper."""
     if not ruta.exists():
         partes = []
         for y in range(desde.year, hasta.year + 1):
-            partes.append(barras(max(datetime(y, 1, 1), datetime(desde.year, desde.month, desde.day)), min(datetime(y, 12, 31, 23), datetime(hasta.year, hasta.month, hasta.day, 23)), "sip", 1.0))
+            partes.append(barras(max(datetime(y, 1, 1), datetime(desde.year, desde.month, desde.day)), min(datetime(y, 12, 31, 23), datetime(hasta.year, hasta.month, hasta.day, 23)), "sip", 1.0, simbolos))
             print(f"velas {y}: {len(partes[-1]):,}", flush=True)
         pd.concat(partes, ignore_index=True).to_parquet(ruta, index=False)
     return pd.read_parquet(ruta)

@@ -62,7 +62,7 @@ jobs:
           publicar() {
             mkdir -p "$E/salidas/cuentas" "$E/coordinacion"
             cp salidas/cuentas/* "$E/salidas/cuentas/" || true
-            for f in Cuentas Practica Miles; do if [ -f "coordinacion/$f.md" ]; then cp "coordinacion/$f.md" "$E/coordinacion/"; fi; done
+            for f in Cuentas Practica Miles Miles_global; do if [ -f "coordinacion/$f.md" ]; then cp "coordinacion/$f.md" "$E/coordinacion/"; fi; done
             # Cada vuelta es un commit: su hora prueba que la razón se escribió antes del resultado.
             ( cd "$E" && git add -A && { git diff --cached --quiet && exit 0; true; } && \
               git -c user.name=probable-cuentas -c user.email=probable-cuentas@users.noreply.github.com commit -q -m "Vuelta $(date -u +%FT%H:%MZ)" && \
@@ -80,8 +80,11 @@ jobs:
             uv run --locked --no-sync python -m herramientas.practica vivo || echo "::warning::la práctica falló en esta vuelta"
             # Miles de cuentas con varias operaciones por mercado (investigacion/LAB_MC1.md). Si falla, lo demás sigue.
             timeout 200 uv run --locked --no-sync python -m herramientas.miles vivo || echo "::warning::las miles de cuentas fallaron en esta vuelta"
+            # Las mismas en materias primas, monedas, bonos, países y sectores (investigacion/LAB_MC2.md).
+            timeout 120 uv run --locked --no-sync python -m herramientas.miles vivo --mundo global || echo "::warning::las cuentas globales fallaron en esta vuelta"
             publicar
           done
           uv run --locked --no-sync python -m herramientas.practica vivo || echo "::warning::no se pudo calificar la práctica al cierre"
           timeout 200 uv run --locked --no-sync python -m herramientas.miles vivo || echo "::warning::las miles de cuentas no cerraron la sesión"
+          timeout 200 uv run --locked --no-sync python -m herramientas.miles vivo --mundo global || echo "::warning::las cuentas globales no cerraron la sesión"
           publicar

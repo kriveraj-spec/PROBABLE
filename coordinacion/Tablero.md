@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Miles de cuentas en coins, memecoins y otros mercados (LAB-MC2)
+
+- **Pedido de Rivera:** «quiero que esté en todo lado, en todos los mercados, o memecoins, o coins».
+- **Prueba:** las mismas lecturas y la misma forma de elegir de LAB-MC1, en 25 coins (examen 2023–2024) y en 24 fondos de materias primas, monedas, bonos, países y sectores (examen 2022–2024), con el costo medido de cada uno ([protocolo](../investigacion/LAB_MC2.md)).
+- **Resultado:** ninguno de los dos pasa. Coins: +4,15 pb por sesión tras costos (p 0,135) y +1,90 aparte de BTC (p 0,271) ([resultados](../investigacion/LAB_MC2_cripto_resultados.md)). Otros mercados: −0,21 pb (p 0,906) ([resultados](../investigacion/LAB_MC2_global_resultados.md)). En los dos superan a las monedas elegidas igual, pero hacían falta las tres pruebas.
+- **En vivo, solo simulación:** desde el 30-dic, 3.250 cuentas en coins a toda hora (rama `cuentas-cripto`) y 3.250 en los otros mercados (rama `cuentas`, `coordinacion/Miles_global.md`). No mandan órdenes. Se juzgan con 60 sesiones o más.
+- **Pista por probar aparte, con años no vistos:** comprar una coin que cayó muy por debajo de su precio medio del día y ya giró. Dio +157 y +111 pb a dos horas aparte de BTC, antes de unos 85 de costo, en solo 384 casos y escogida entre decenas de lecturas.
+- **Lección:** L-MC2.
+
 ## 28 de diciembre de 2026 · Claude · Ideas con plazos de uno a tres meses (LAB-WF2)
 
 - **Pedido de Rivera:** «sigue con todos los hilos». Era la pista de LAB-WF1: operar menos para que el costo pese menos.

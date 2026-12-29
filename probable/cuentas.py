@@ -93,9 +93,10 @@ def _ema(c: np.ndarray, n: int) -> np.ndarray:
 
 
 def mercado(barras: pd.DataFrame, sesiones: pd.DataFrame, noticias: list[dict] | None = None,
-            diarias: pd.DataFrame | None = None) -> Mercado:
+            diarias: pd.DataFrame | None = None, activos: tuple[str, ...] = ACTIVOS, quietos: tuple[str, ...] = ("SPY", "TLT", "GLD")) -> Mercado:
     """barras: symbol, timestamp (inicio, UTC), open, high, low, close, volume. sesiones: market_open, market_close.
-    diarias (para revisar las temporalidades largas): symbol, fecha, high, low, close."""
+    diarias (para revisar las temporalidades largas): symbol, fecha, high, low, close.
+    El primer activo es la vara del mercado; los `quietos` no entran en la carrera de los más fuertes."""
     ini, dia, k, faltan = [], [], [], []
     for d, (a, c) in enumerate(zip(sesiones.market_open, sesiones.market_close, strict=True)):
         n = int((c - a) / VELA)
@@ -108,7 +109,7 @@ def mercado(barras: pd.DataFrame, sesiones: pd.DataFrame, noticias: list[dict] |
     b = barras.assign(timestamp=pd.to_datetime(barras.timestamp, utc=True))
 
     def campo(nombre: str) -> np.ndarray:
-        return b.pivot(index="timestamp", columns="symbol", values=nombre).reindex(index=rejilla, columns=ACTIVOS).to_numpy(float)
+        return b.pivot(index="timestamp", columns="symbol", values=nombre).reindex(index=rejilla, columns=activos).to_numpy(float)
 
     crudo, v = campo("close"), np.nan_to_num(campo("volume"))
     c = pd.DataFrame(crudo).ffill().to_numpy()
@@ -153,12 +154,12 @@ def mercado(barras: pd.DataFrame, sesiones: pd.DataFrame, noticias: list[dict] |
         x["zdia"] = np.log(c / x["apertura"]) / (x["sigma"] * raiz)
         x["zpropia"] = (np.log(c / x["apertura"]) - x["beta"] * np.log(c[:, :1] / x["apertura"][:, :1])) / (x["sigma"] * raiz)
     z = np.where(np.isfinite(x["zpropia"]), x["zpropia"], 0.0)
-    z[:, [ACTIVOS.index(a) for a in ("SPY", "TLT", "GLD")]] = 0.0  # la carrera es entre lo que se mueve con la bolsa
+    z[:, [activos.index(a) for a in quietos]] = 0.0  # la carrera es entre lo que se mueve con la bolsa
     x["puesto"] = np.argsort(np.argsort(-z, axis=1, kind="stable"), axis=1)
     m = Mercado(rejilla + VELA, dia, k, faltan, x)
     m.noticias = _noticias(m, noticias or [])
     if diarias is not None:
-        m.tf = temporalidades.calcular(m.cierres, dia, k, faltan, h, lo, c, diarias, ACTIVOS)
+        m.tf = temporalidades.calcular(m.cierres, dia, k, faltan, h, lo, c, diarias, activos)
     return m
 
 

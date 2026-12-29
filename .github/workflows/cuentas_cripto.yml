@@ -1,0 +1,54 @@
+# Miles de cuentas simuladas en cripto y memecoins, de día y de noche (pedido de Rivera, 28-dic-2026; investigacion/LAB_MC2.md).
+# Solo LEE precios públicos de Binance: no usa claves, no manda órdenes y no toca `estado-paper` ni la rama `cuentas`. Todo
+# queda en la rama `cuentas-cripto`. Los caminos están fijos en el código: si una vuelta falla, la siguiente rehace el día.
+# Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Cuentas cripto
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cuentas-cripto
+  cancel-in-progress: false
+
+jobs:
+  practicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONIOENCODING: utf-8
+      RAMA: cuentas-cripto
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Mirar, practicar y publicar
+        run: |
+          E="$RUNNER_TEMP/cripto"
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && git -C "$E" init -q -b "$RAMA" && git -C "$E" remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          mkdir -p salidas/cuentas "$E/salidas/cuentas" "$E/coordinacion"
+          cp -r "$E/salidas/cuentas/." salidas/cuentas/
+          uv run --locked --no-sync python -m herramientas.miles vivo --mundo cripto
+          cp salidas/cuentas/miles_cripto* "$E/salidas/cuentas/" 2>/dev/null || { echo "Todavía no empieza."; exit 0; }
+          cp coordinacion/Miles_cripto.md "$E/coordinacion/"
+          cd "$E" && git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          # Cada vuelta es un commit: su hora prueba que la razón se escribió antes del resultado.
+          git -c user.name=probable-cuentas -c user.email=probable-cuentas@users.noreply.github.com commit -q -m "Vuelta $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"
