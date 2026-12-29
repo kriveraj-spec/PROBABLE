@@ -3656,5 +3656,24 @@
     "etiqueta": "LAB-VL2",
     "documento": "investigacion/LAB_VL2_resultados.md",
     "fases": {}
+  },
+  {
+    "id": "LAB-MC4",
+    "descripcion": "Subir a 2x y 3x solo después de ganar hace crecer más el dinero de las cuentas elegidas que quedarse en 1x, con préstamo y quiebras",
+    "familia": "tamaño y apalancamiento",
+    "informacion": "tamaño 1x, 2x, 3x y escalera según las 120 sesiones anteriores, con préstamo y quiebra, en las cuentas elegidas cada 20 sesiones de LAB-MC1 y LAB-MC2",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-MC4",
+    "documento": "investigacion/LAB_MC4.md",
+    "fases": {
+      "diseno": {
+        "p": 0.529,
+        "exceso": -2.3e-05,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Hacían falta las dos al 1,67 % en algún mundo; se anota la p mayor del mejor, coins. Escalera, crecimiento por sesión: coins +3,50 pb (p 0,236) y −0,23 contra 1x (p 0,529); bolsa +0,99 (p 0,209) y −0,30 (p 0,807); otros mercados −0,21 (p 0,914) e igual que 1x (p 1,0). La potencia queda en la de por defecto",
+        "umbral": 0.05
+      }
+    }
   }
 ]
