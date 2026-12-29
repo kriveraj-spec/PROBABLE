@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 17:17 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 17:18 de Lima (simulación)
 
 Sigue todas las operaciones abiertas y las que vienen. Mira y avisa: no manda órdenes.
 
@@ -17,7 +17,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,262 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,261 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -44,7 +44,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TRUMP/USD | ruptura corta | todos los mercados | -1.24 % | +95.26 % | -34.64 % | 67 % | -4 % | estancada | 29-12 21:32 |
 | FIL/USD | ruptura larga | todos los mercados | -1.88 % | +7.70 % | -1.76 % | 14 % | -52 % | cerca del freno | 01-01 01:02 |
 | FIL/USD | rebote corta | todos los mercados | +0.30 % | +2.46 % | -2.10 % | 14 % | 11 % | en plan | 30-12 04:32 |
-| DOT/USD | retroceso corta | todos los mercados | +0.06 % | +2.55 % | -1.76 % | 2 % | 2 % | en plan | 30-12 06:02 |
+| DOT/USD | retroceso corta | todos los mercados | +0.04 % | +2.57 % | -1.74 % | 2 % | 2 % | en plan | 30-12 06:02 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
