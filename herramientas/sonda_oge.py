@@ -1,27 +1,25 @@
-"""Sonda temporal 4."""
+"""Sonda temporal 7: textos."""
+import base64
 import json
-import re
+import zlib
 
-import requests
+from herramientas import fuentes_publicas as fp
 
-B = "https://extapps2.oge.gov/201/Presiden.nsf/"
-H = {"User-Agent": "Mozilla/5.0 PROBABLE investigacion"}
-
-
-def g(u):
-    try:
-        r = requests.get(u if u.startswith("http") else B + u, headers=H, timeout=90)
-        return r.status_code, r.text
-    except requests.RequestException as e:
-        return 0, str(e)
-
-
+B = "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/"
 print("== API")
-s, t = g("https://extapps2.oge.gov/web/OGE.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm")
-i = t.find('"columns"')
-print(re.sub(r"\s+", " ", t[i:i + 3500]))
-A = "API.xsp/v3/rest?draw=1&start=0&length=%d&search%%5Bvalue%%5D=%s&search%%5Bregex%%5D=false&order%%5B0%%5D%%5Bcolumn%%5D=0&order%%5B0%%5D%%5Bdir%%5D=desc"
-cols = "".join(f"&columns%5B{k}%5D%5Bdata%5D={c}&columns%5B{k}%5D%5Bsearchable%5D=true&columns%5B{k}%5D%5Borderable%5D=true&columns%5B{k}%5D%5Bsearch%5D%5Bvalue%5D=" for k, c in enumerate(("docDate", "name", "agency", "title", "type")))
-for q in ("Trump", "Trump%2C%20Donald"):
-    s, t = g(A % (40, q) + cols)
-    print("--", q, s, len(t), t[:6000])
+o = {}
+for u in ("20A6220DE9740AF085258EB400334364/$FILE/Donald-J-Trump-11.01.2026-278T%20optimized%20version.pdf", "0BDCCCE7DE13AEFA85258E8A002DE2B5/$FILE/Donald-J-Trump.09.17.2026-278T.pdf",
+          "E590116FC9631E9885258E7A002DE209/$FILE/Donald-J-Trump-09.8.2026-278T.pdf"):
+    try:
+        o[u[:8]] = fp.texto_pdf(B + u)
+        print(u[:8], len(o[u[:8]]))
+    except Exception as e:
+        print(u[:8], type(e).__name__, e)
+try:
+    o["sec"] = [(x["ticker"], x["title"]) for x in json.loads(fp.bajar("https://www.sec.gov/files/company_tickers.json")).values()]
+    print("sec", len(o["sec"]))
+except Exception as e:
+    print("sec", type(e).__name__, e)
+t = base64.b64encode(zlib.compress(json.dumps(o).encode(), 9)).decode()
+for i in range(0, len(t), 3000):
+    print("BLOB", t[i:i + 3000])
