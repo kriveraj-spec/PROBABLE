@@ -1,4 +1,4 @@
-"""Buscar en 22 años y comprobar en 9 (LAB-VL1, 28-dic-2026).
+"""Buscar en 22 años y comprobar en 9 (LAB-VL1 y LAB-VL2, 28-dic-2026).
 
 Rivera: «que funcione bien su indagación». Hasta hoy la mente buscaba en 2016–21 y comprobaba en 2022–24: seis años dan pocos
 casos para ver algo y tres, para confirmarlo. Aquí una idea nueva se busca en 1994–2015 y se comprueba una sola vez en 2016–24,
@@ -21,7 +21,6 @@ from probable import memoria_larga as ml
 VIA = "larga"
 SIN_VIEJO = ("credito_sufre", "petroleo_salta", "reembolso")  # HYG, USO y el calendario del reembolso no llegan a 1994
 SIN_FILTRO_VIEJO = ("credito_sano",)
-PARTE = 0.5  # de las ideas que elige en cada tanda, cuántas van por esta vía
 
 
 def sirve(e: ex.Espec) -> bool:
@@ -29,9 +28,8 @@ def sirve(e: ex.Espec) -> bool:
 
 
 def elegir(rng: np.random.Generator, hechos: set[str], n: int) -> list[ex.Espec]:
-    """Al azar y sin repetir: mitad de un activo con sustituto, mitad de canasta."""
-    unas = [e for e in ex.sortear(list(ml.REPRESENTANTES), rng, hechos, 4 * n) if sirve(e)][:n - n // 2]
-    return unas + [e for e in canastas.sortear(rng, hechos, 4 * n) if sirve(e)][:n // 2]
+    """Canastas al azar y sin repetir. Solo canastas: con un activo, nueve años no bajan bastante el ruido (LAB-VL1)."""
+    return [e for e in canastas.sortear(rng, hechos, 4 * n) if sirve(e)][:n]
 
 
 def preregistrar(estado: dict, n: int, ahora: datetime, semilla: int, tomadas: set[str]) -> list[dict]:

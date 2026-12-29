@@ -3625,7 +3625,24 @@
     "informacion": "error típico y falsas alarmas de reglas comprobadas en 2016-2024 frente a 2022-2024, en industrias",
     "frecuencia": "diaria",
     "etiqueta": "LAB-VL1",
-    "documento": "investigacion/LAB_VL1.md",
+    "documento": "investigacion/LAB_VL1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "variantes": 1,
+        "umbral": 0.05,
+        "nota": "no cumple su propia regla: con nueve años el error de las canastas baja a 0,57 del de tres, pero el de un activo solo a 0,76 (pedía 0,65 en los dos)"
+      }
+    }
+  },
+  {
+    "id": "LAB-VL2",
+    "descripcion": "Si comprobar canastas en nueve años en vez de tres baja el error a 65 % o menos sin falsas alarmas de más, con ideas y años nuevos; método",
+    "familia": "calibración",
+    "informacion": "error típico y falsas alarmas de canastas de industrias comprobadas en nueve años frente a tres, 2004-2012 y 2016-2024",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-VL2",
+    "documento": "investigacion/LAB_VL2.md",
     "fases": {}
   }
 ]
