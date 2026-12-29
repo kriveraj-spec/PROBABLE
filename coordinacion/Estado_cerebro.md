@@ -1060,3 +1060,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa velas SIP de 30 minutos de la cuenta de todos los mercados: cómo y cuándo cierra cada operación según lectura, plazo, ánimo y mercado, con frecuencia 30 minutos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TT1.md`.
+
+### LAB-TT2: Dos tiempos por operación (idea de Rivera): cerrar al pasar el tiempo ideal, o revisar y dar un segundo tiempo, frente al plazo único
+
+Usa velas SIP de 30 minutos de la cuenta de todos los mercados: salida según el tiempo que tardaron las operaciones iguales, con frecuencia 30 minutos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TT2.md`.

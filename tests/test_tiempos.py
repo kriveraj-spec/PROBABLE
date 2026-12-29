@@ -3,7 +3,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from herramientas import labtt1
+from herramientas import labtt1, labtt2
 from probable import mercados as mk
 from probable import tiempos as tt
 
@@ -56,3 +56,16 @@ def test_anunciar_solo_usa_lo_ya_cerrado():
     assert antes.any() and (~antes).any()
     pd.testing.assert_frame_equal(a.loc[antes, k], b.loc[antes, k])
     assert not a.loc[~antes, k].equals(b.loc[~antes, k])
+
+
+def test_dos_tiempos_solo_adelanta_la_salida():
+    v = velas()
+    x = tt.cerradas("SPY", "EE. UU.", v, 1e-4)
+    y = labtt2.salidas(x.assign(mitad_objetivo=5.0), {"SPY": v})
+    assert (y.velas_ideal == np.minimum(y.velas, 5)).all()
+    assert set(y.velas_dos[y.velas > 10]) == {5, 10}  # se corta al revisar o al acabar el segundo tiempo
+    igual = y.velas <= 5
+    assert np.allclose(y.neto_ideal[igual], y.neto[igual]) and np.allclose(y.neto_dos[igual], y.neto[igual])
+    c = v.close.to_numpy()
+    f = y.loc[y.velas_dos == 10].iloc[0]
+    assert c[int(f.t0) + 5] > c[int(f.t0) + 1]  # iba ganando cuando se revisó
