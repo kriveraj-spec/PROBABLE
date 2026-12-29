@@ -3742,5 +3742,24 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-MM13",
+    "descripcion": "En enero el precio de los fondos cerrados no municipales se acerca al valor de lo que tienen, por el fin de las ventas de diciembre por impuestos",
+    "familia": "eventos",
+    "informacion": "precio y valor diario de fondos cerrados no municipales en Yahoo, 17 eneros 2008–2024; las dos salidas y exigencias de LAB-MM9, con Holm, y cuatro ataques escritos antes",
+    "frecuencia": "anual",
+    "etiqueta": "37b2189",
+    "documento": "investigacion/LAB_MM13_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.008,
+        "exceso": 0.0078,
+        "variantes": 2,
+        "potencia": 0.6,
+        "nota": "p de P1 ajustada por Holm. Pasan las dos salidas: +78 pb netos hasta la 4.ª sesión de enero y +125 hasta fin de mes (p 0,017), 17 eneros. No aguantan costo doble: +48 (p 0,077) y +95 (p 0,057). Aguantan entrar un día después, quitar el mejor enero y medirlo en dinero contra SPY, HYG e IEF (+99 y +212). Desde 2016 quedan +38 y +51. Misma causa que LAB-MM3 y LAB-MM9. No se usa. Se repitió la corrida al corregir los repartos, con el mismo veredicto. La etiqueta es el commit con las reglas, antes de correr",
+        "umbral": 0.05
+      }
+    }
   }
 ]

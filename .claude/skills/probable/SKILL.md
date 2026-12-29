@@ -23,3 +23,4 @@ description: Cómo trabajar en PROBABLE con pocos tokens. Úsala al empezar cual
    7. Actualiza la memoria y las lecciones, y abre el PR.
 5. Si cambias módulos, corre `uv run python -m herramientas.mapa` para que el mapa siga al día.
 6. En la nube: entorno con `bash herramientas/entorno_nube.sh` y pruebas con `bash herramientas/pruebas_rapidas.sh` (acepta archivos sueltos para repetir solo lo que falló).
+7. Simulaciones pesadas: `bash herramientas/compilar_blood.sh` compila en Blood el remuestreo del laboratorio y las miles de cuentas (Linux). Es opcional: sin eso corren en Python con los mismos números. Antes de pasar otro cálculo a Blood, mide y prueba primero NumPy; no lo uses en lo que manda órdenes. Ver `probable/blood.py`.

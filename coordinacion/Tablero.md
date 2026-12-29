@@ -11,6 +11,25 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Un juez aparte solo con datos futuros, descartado por ahora:** aun si la ganancia vista en 2022–24 fuera real y completa, la mejor idea de cada tema pediría unos 53 casos (empleo, 7,7 al año), 111 (subastas, 21,7 al año) o 48 (petróleo, 4 al año). Son de 5 a 12 años. Con la mitad de la ganancia, cuatro veces más. Cuenta: una cola, 5 % repartido en ocho temas, 80 % de potencia.
 - **Siguiente:** información distinta del precio y efectos que se repitan en muchos activos y fechas a la vez; ahí los casos llegan antes. No toca órdenes.
 
+## 29 de diciembre de 2026 · Claude · Blood entra en dos simulaciones, con Python de respaldo
+
+- **Origen:** Rivera pidió probar el lenguaje Blood y luego integrarlo donde convenga, sin cambiar todo PROBABLE.
+- **Las miles de cuentas** (`probable/miles.py`): 14 sesiones inventadas bajan de unos 2,2 a 0,8 s, con todos los números idénticos.
+- **El control de suerte del laboratorio** (`bootstrap_max_t`): primero se reescribió en NumPy, por lotes. Los valores p salen iguales a los de antes y la t difiere menos de 1e-14. Con 108 reglas y 2.000 repeticiones, el cálculo entero bajó de unos 0,8 a 0,2 s. Blood gana poco más ahí: su parte tarda 0,13 s contra 0,15 s de NumPy.
+- **Cómo se usa:** `bash herramientas/compilar_blood.sh` (Linux, versión 0.0.26 fija y con su huella). Sin compilar, o con `PROBABLE_BLOOD=0`, corre Python.
+- **Qué no cambia:** los flujos en vivo no compilan Blood, así que siguen en Python. Nada de lo que manda órdenes lo usa. En Windows también corre Python.
+- **Cuidado:** Blood es pre-alfa y puede romper compatibilidad; no subir de versión sin pasar `tests/test_blood.py`.
+
+## 29 de diciembre de 2026 · Claude · Los demás fondos cerrados también rebotan en enero, pero no aguantan costo doble (LAB-MM13)
+
+- **Idea:** si el rebote de enero viene del fin de las ventas por impuestos, debe verse en los fondos cerrados no municipales. Se mide cuánto se acerca su precio al valor de lo que tienen. Mismas salidas y exigencias de LAB-MM9, con cuatro ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM13.md)).
+- **Resultado:** pasan las dos salidas en 17 eneros de 2008 a 2024: +78 pb hasta la 4.ª sesión (p 0,004) y +125 hasta fin de mes (p 0,017), después de costos ([resultados](../investigacion/LAB_MM13_resultados.md)). Desde 2016 quedan +38 y +51.
+- **Ataques:** aguanta tres de cuatro. Con costo doble queda en +48 (p 0,077) y +95 (p 0,057).
+- **Corrección:** la primera corrida trataba mal los repartos de dinero; lo encontró la revisión de Codex. Al arreglarlo, el resultado casi no se movió.
+- **Qué cambia:** nada en vivo. Como no aguantó todo, no se anota lista para enero de 2027. Refuerza la causa de LAB-MM3 y LAB-MM9, que ya se siguen sin órdenes.
+- **No se corrió:** el rebote de las acciones que salen del S&P 500, por falta de casos con datos gratis.
+- **Lección:** L-MM13.
+
 ## 29 de diciembre de 2026 · Claude · Seguir los avisos oficiales de las empresas no gana (LAB-OK1)
 
 - **Idea:** tras un aviso a la SEC que no sea de resultados (cambio de directivos, acuerdos, deuda), ir cinco sesiones con la primera reacción del precio ([protocolo](../investigacion/LAB_OK1.md)). Información distinta del precio, como pide L-CN1.

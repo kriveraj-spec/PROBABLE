@@ -116,3 +116,27 @@ def test_spa_controla_el_error_global_bajo_la_nula():
         r = lab.bootstrap_max_t(_excesos_sinteticos([0.0] * 8, n=200, semilla=s), n_rep=300, bloque=1.0)
         rechazos += r["p_spa"].min() < 0.05
     assert rechazos <= 5  # 5 % esperado; holgura por 40 simulaciones
+
+
+def test_bootstrap_por_lotes_da_lo_mismo_que_sumar_fila_por_fila():
+    # 501 repeticiones: dos lotes completos y uno de una sola fila. Una estrategia sin huecos evita divisiones por cero.
+    n, n_rep, semilla = 60, 501, 3
+    r = np.random.default_rng(0)
+    x, hay = r.normal(0.001, 0.01, (n, 4)), r.random((n, 4)) < 0.6
+    hay[:, 0] = True
+    s, k = np.nonzero(hay)
+    res = lab.bootstrap_max_t(pd.DataFrame({"estrategia": k, "sesion": s, "x": x[s, k]}), n_rep=n_rep, semilla=semilla)
+
+    rng, medias = np.random.default_rng(semilla), np.empty((n_rep, 4))
+    for rep in range(n_rep):
+        salto, inicio = rng.random(n) < 1 / 5.0, rng.integers(n, size=n)
+        suma, cuenta, q = np.zeros(4), np.zeros(4), 0
+        for i in range(n):
+            q = inicio[i] if i == 0 or salto[i] else (q + 1) % n
+            suma, cuenta = suma + np.where(hay[q], x[q], 0), cuenta + hay[q]
+        medias[rep] = suma / cuenta
+    media = np.where(hay, x, 0).sum(0) / hay.sum(0)
+    t = media / medias.std(0)
+    maximo = ((medias - media) / medias.std(0)).max(1)
+    np.testing.assert_allclose(res["t"], t, rtol=1e-12)
+    np.testing.assert_array_equal(res["p_ajustado"], [(maximo >= v).mean() for v in t])
