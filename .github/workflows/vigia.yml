@@ -1,0 +1,58 @@
+# El vigía (Rivera, 29-dic-2026: «al pendiente de TODAS las operaciones»): lee lo que publica cada parte de PROBABLE, pide
+# precios y escribe un solo informe en la rama `vigia`, con su historia. NO manda órdenes ni toca otras ramas; las claves solo
+# leen precios. Si algo grave nace (una operación que no cerró a su hora, una cuenta que dejó de publicar), la corrida
+# termina en rojo una vez, después de publicar. No usa ninguna IA de pago ni instala nada: unos segundos por mirada.
+# Para detenerlo: crear coordinacion/APAGAR_PROBABLE en main o desactivar este workflow en la pestaña Actions.
+name: Vigía
+
+on:
+  workflow_run:
+    workflows: ["Cuenta paper", "Novedades", "Footprint en vivo", "Todos los mercados", "Cuentas cripto", "Experimentador"]
+    types: [completed]
+  schedule:
+    - cron: "19,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: vigia
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Mirar todo y publicar
+        run: |
+          if [ -f coordinacion/APAGAR_PROBABLE ]; then echo "Apagado por Rivera"; exit 0; fi
+          E="$RUNNER_TEMP/vigia"; mkdir -p salidas
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E"
+            cp "$E"/salidas/vigia* salidas/
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && git -C "$E" init -q -b "$RAMA" && git -C "$E" remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          python3 -m herramientas.vigia >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$E/salidas" "$E/coordinacion"
+          cp salidas/vigia.json salidas/vigia_avisos.jsonl "$E/salidas/"
+          cp coordinacion/Vigia.md "$E/coordinacion/"
+          cd "$E" && git add -A
+          git -c user.name=probable-vigia -c user.email=probable-vigia@users.noreply.github.com commit -q -m "Mirada $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"
+      - name: ¿Nació algo grave?
+        run: if [ -f salidas/vigia_grave ]; then echo "::error::$(cat salidas/vigia_grave)"; exit 1; fi
