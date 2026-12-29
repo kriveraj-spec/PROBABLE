@@ -17,14 +17,11 @@ def g(u):
 
 
 print("== API")
-s, t = g("PAS%20Filings%20by%20Date?ReadViewEntries&OutputFormat=JSON&Count=30&ExpandView")
-print(s, len(t), len(re.findall("Trump", t)), t[:1500])
 s, t = g("https://extapps2.oge.gov/web/OGE.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm")
-print("COLECCION", s, len(t), "Trump:", len(re.findall("Trump", t)))
-for m in re.finditer(r"(?i)ajax|DataTable\(|API\.xsp|rest\b", t):
-    print("...", re.sub(r"\s+", " ", t[max(0, m.start() - 150):m.start() + 500]))
-for x in set(re.findall(r'src="([^"]+)"', t)):
-    if "oge.nsf" in x.lower() and "Javascript" in x:
-        s2, t2 = g("https://extapps2.oge.gov" + x if x.startswith("/") else x)
-        for m in re.finditer(r"API\.xsp|/rest", t2):
-            print("JS", x, re.sub(r"\s+", " ", t2[max(0, m.start() - 200):m.start() + 300]))
+i = t.find('"columns"')
+print(re.sub(r"\s+", " ", t[i:i + 3500]))
+A = "API.xsp/v3/rest?draw=1&start=0&length=%d&search%%5Bvalue%%5D=%s&search%%5Bregex%%5D=false&order%%5B0%%5D%%5Bcolumn%%5D=0&order%%5B0%%5D%%5Bdir%%5D=desc"
+cols = "".join(f"&columns%5B{k}%5D%5Bdata%5D={c}&columns%5B{k}%5D%5Bsearchable%5D=true&columns%5B{k}%5D%5Borderable%5D=true&columns%5B{k}%5D%5Bsearch%5D%5Bvalue%5D=" for k, c in enumerate(("docDate", "name", "agency", "title", "type")))
+for q in ("Trump", "Trump%2C%20Donald"):
+    s, t = g(A % (40, q) + cols)
+    print("--", q, s, len(t), t[:6000])
