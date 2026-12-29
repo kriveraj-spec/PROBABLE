@@ -2483,6 +2483,39 @@
     "bonos"
    ],
    "referencia": "L-MM11"
+  },
+  {
+   "id": "LAB-VL1",
+   "que": "buscar ideas en 22 años viejos y comprobarlas en nueve en vez de tres, con un activo o con canastas",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido"
+   ],
+   "porque": "Las falsas alarmas quedan bien (1,04 % bajo 0,01), pero pedía bajar el error al 65 % en las dos formas: canastas 57 %, un activo 76 %.",
+   "rasgos": [
+    "método",
+    "más años",
+    "error típico",
+    "canastas"
+   ],
+   "referencia": "L-VL2"
+  },
+  {
+   "id": "LAB-VL2",
+   "que": "comprobar canastas en nueve años en vez de tres, con ideas y años nuevos",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "régimen"
+   ],
+   "porque": "En 2016–24 el error baja a 59 % del de tres años; en 2004–12, solo a 88 %. Los años que se suman traen 2008, donde cada caso hace mucho más ruido. Más años no bastan si una crisis pesa como los días tranquilos.",
+   "rasgos": [
+    "método",
+    "más años",
+    "crisis",
+    "canastas"
+   ],
+   "referencia": "L-VL2"
   }
  ]
 }

@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Buscar en 22 años y comprobar en nueve no se adopta (LAB-VL1 y LAB-VL2)
+
+- **Pedido de Rivera:** «sigue metiéndole investigaciones a mi ultron, que funcione bien su indagación».
+- **Prueba:** si comprobar las ideas en nueve años en vez de tres deja ver ganancias más chicas sin falsas alarmas ([primera](../investigacion/LAB_VL1.md), [segunda](../investigacion/LAB_VL2.md)). Mide el método, no qué idea gana.
+- **Resultado:** las falsas alarmas quedan bien, pero no cumple su regla. En la primera falló con un activo solo (76 % del error, pedía 65 %). En la segunda, solo con canastas, cumplió en 2016–24 (59 %) y falló en 2004–12 (88 %).
+- **Por qué:** los años que se suman traen crisis, y unos pocos días violentos ponen casi todo el ruido.
+- **Qué cambia:** nada en sus tandas. La idea se cierra.
+- **Siguiente pista, sin probar:** que cada caso pese según cuán revuelto estaba el mercado antes de entrar.
+- **Lección:** L-VL2.
+
 ## 28 de diciembre de 2026 · Claude · Listo para las próximas operaciones y aviso «este sí»
 
 - **Pedido de Rivera:** «que esté listo para las siguientes operaciones» y «si hay algo seguro o con alta probabilidad me avisas para meterle».

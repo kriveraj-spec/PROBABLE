@@ -1005,4 +1005,10 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 
 Usa error típico y falsas alarmas de reglas comprobadas en 2016-2024 frente a 2022-2024, en industrias, con frecuencia diaria.
 Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VL1.md`.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VL1_resultados.md`.
+
+### LAB-VL2: Si comprobar canastas en nueve años en vez de tres baja el error a 65 % o menos sin falsas alarmas de más, con ideas y años nuevos; método
+
+Usa error típico y falsas alarmas de canastas de industrias comprobadas en nueve años frente a tres, 2004-2012 y 2016-2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VL2_resultados.md`.
