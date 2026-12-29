@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · El rebote de las coins que caen fuerte tampoco paga (LAB-MC3)
+
+- **Prueba:** la única lectura que llamó la atención en LAB-MC2, sin cambiarle nada, en años no vistos (2018–2020) y en 405 coins no vistas (2021–2024), también las que Binance retiró ([protocolo](../investigacion/LAB_MC3.md), [resultados](../investigacion/LAB_MC3_resultados.md)).
+- **Resultado:** no pasa. 2018–2020: +21,6 pb por sesión tras costos (p 0,203). 2021–2024: −85,5 pb. Sube 62 de cada 100 veces, pero cuando falla pierde mucho más.
+- **Qué cambia:** nada en vivo. No se prueban otros umbrales ni plazos.
+- **Lección:** L-MC3.
+
 ## 28 de diciembre de 2026 · Claude · Miles de cuentas en coins, memecoins y otros mercados (LAB-MC2)
 
 - **Pedido de Rivera:** «quiero que esté en todo lado, en todos los mercados, o memecoins, o coins».
