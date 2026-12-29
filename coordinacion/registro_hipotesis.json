@@ -3725,6 +3725,25 @@
     }
   },
   {
+    "id": "LAB-OK1",
+    "descripcion": "Después de cada clase de aviso oficial a la SEC (8-K sin resultados) de unas 500 empresas, si el precio sigue 5 sesiones en la dirección de la primera reacción",
+    "familia": "eventos",
+    "informacion": "clase y hora de los avisos 8-K de unas 500 empresas de EE. UU., 2016-2024",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-OK1",
+    "documento": "investigacion/LAB_OK1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.9665,
+        "exceso": -0.00295,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Se anota la verificación 2022–24 de la única opción elegida con 2016–21 (cambios de estatutos): 588 casos, −29,5 pb netos por operación. En 2016–21 las siete opciones con 300 casos o más pierden, entre −1,5 y −19,5 pb. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-MM13",
     "descripcion": "En enero el precio de los fondos cerrados no municipales se acerca al valor de lo que tienen, por el fin de las ventas de diciembre por impuestos",
     "familia": "eventos",
