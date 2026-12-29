@@ -25,14 +25,24 @@ def mundo():
 
 def test_acercamiento_mide_solo_la_distancia(mundo):
     d, _, _ = mundo
-    ev = m.eventos(d, SES, 1, COSTO)
+    ev = m.eventos(d, d, SES, 1, COSTO)
     assert np.allclose(ev[m.P1].neto, 1 / 0.98 - 1 - COSTO) and (ev[m.P1].n == 35).all() and len(ev[m.P2]) == 17
-    assert np.allclose(m.eventos(d, SES, 5, 0.0)[m.P2].neto, 0)
+    assert np.allclose(m.eventos(d, d, SES, 5, 0.0)[m.P2].neto, 0)
+
+
+def test_un_reparto_no_mueve_la_distancia():
+    dias = SES[:4]
+    p = pd.DataFrame({"A": [9.0, 9.0, 8.0, 8.8]}, index=dias)  # reparte 1 el tercer día y luego sube 10 %
+    v = pd.DataFrame({"A": [10.0, 10.0, 9.0, 9.0]}, index=dias)
+    a = pd.DataFrame({"A": [8.0, 8.0, 8.0, 8.8]}, index=dias)
+    assert np.allclose(m.distancia(a, p, v).A, [1, 1, 1, 1.1])
+    a.iloc[0], p.iloc[0], v.iloc[0] = np.nan, np.nan, np.nan
+    assert np.allclose(m.distancia(a, p, v).A.iloc[1:], [1, 1, 1.1]) and np.isnan(m.distancia(a, p, v).A.iloc[0])
 
 
 def test_ataques_y_dinero_ven_la_misma_ganancia(mundo):
     d, a, mer = mundo
-    r = m.aguanta(m.ataques(d, a, mer, SES, True))
+    r = m.aguanta(m.ataques(d, d, a, mer, SES, True))
     assert all(x["aguanta"] for x in r.values()) and r[m.A3]["n"] == 16
     assert abs(r[m.A4]["neto"] - r[m.A3]["neto"]) < 60
 

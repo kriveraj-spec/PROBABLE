@@ -2,7 +2,7 @@
 
 Autor: Claude. Fecha: 2026-12-29. En diciembre mucha gente vende lo que perdió para pagar menos impuestos, y en enero esa presión se acaba. LAB-MM9 lo vio en los fondos cerrados de bonos municipales. Si la causa es esa, debe verse también en los fondos cerrados de acciones, bonos de empresas y otros, que también están en manos de personas. Pre-registro: este archivo, `herramientas/labmm13.py` y sus pruebas se suben a GitHub antes de calcular ningún rendimiento.
 
-**La vara es mejor que la de LAB-MM9.** Estos fondos publican cada día cuánto vale lo que tienen dentro. Se mide cuánto sube el precio respecto de ese valor, así que lo que hagan las acciones o los bonos no cuenta. Los repartos bajan los dos números a la vez y tampoco cuentan.
+**La vara es mejor que la de LAB-MM9.** Estos fondos publican cada día cuánto vale lo que tienen dentro. Se mide cuánto sube el precio respecto de ese valor, así que lo que hagan las acciones o los bonos no cuenta. Los repartos se suman a los dos números, así que tampoco cuentan.
 
 - **Fondos:** los no municipales de LAB-MM11, con precio y valor en Yahoo. Sale del enero el que tuvo un salto de más de 25 % en un día entre precio y valor en las 250 sesiones anteriores.
 - **Operación simulada:** comprar todos por partes iguales al cierre de la penúltima sesión de diciembre.
@@ -34,6 +34,12 @@ Solo se corren en la salida que pase.
 - **Son los mismos eneros de LAB-MM3 y LAB-MM9**, aunque con otros fondos. Tampoco es del todo ciego: en LAB-MM11, quitar enero y las crisis bajó la ganancia de comprar los más baratos de +19,6 a +13,4 pb por mes. Esa prueba comparaba fondos entre sí, y aquí se mide el grupo entero.
 - **Faltan los fondos que desaparecieron.**
 - **Potencia:** con 17 eneros y una dispersión supuesta de 180 pb, el error es de 44 pb y se vería una ganancia neta de 122 pb unas 4 de cada 5 veces.
+
+## Corrección después de la primera corrida (29-dic-2026)
+
+La primera corrida se subió con un error que encontró la revisión de Codex. Decía que un reparto baja precio y valor a la vez y «no cuenta», pero eso solo es cierto si el fondo cuesta lo mismo que vale. Con precio 9 y valor 10, repartir 1 deja 8 y 9, y la relación baja 123 pb sin que nadie pierda. Ahora se suman los repartos a los dos lados. Es lo que el protocolo prometía medir; fondos, salidas, costos y exigencias no cambian.
+
+Se corrige **con el resultado ya visto**, así que la primera tabla queda escrita: P1 +78 pb (p 0,004) y P2 +125 (p 0,016), y con costo doble +48 (p 0,078) y +95 (p 0,056). Vale la segunda. A4 no usaba esa relación y no debe cambiar. **Si la corrección hace pasar un ataque que antes falló, no se cuenta como aguante:** un cambio hecho después de mirar no puede mejorar el veredicto.
 
 ## Lo que se dejó de lado hoy
 

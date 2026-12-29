@@ -36,8 +36,19 @@ def elegibles(d: pd.DataFrame, entrada: date) -> list[str]:
     return [s for s in d if pd.notna(d.loc[entrada, s]) and sanos[s]]
 
 
+def distancia(a: pd.DataFrame, p: pd.DataFrame, v: pd.DataFrame) -> pd.DataFrame:
+    """Precio sobre valor, los dos con los repartos sumados. Sin esto, un reparto mueve la relación cuando el fondo no vale lo que cuesta.
+
+    El reparto sale de comparar el cierre visto con el ajustado: ajustado hoy / ayer = visto hoy / (visto ayer − reparto)."""
+    a, p, v = a.ffill(), p.ffill(), v.ffill()
+    reparto = p.shift(1) - p / (a / a.shift(1))
+    reparto = reparto.where(reparto > 1e-4 * p.shift(1), 0.0)  # lo menor es redondeo
+    paso = (a / a.shift(1)) / (v / (v.shift(1) - reparto))
+    return paso.where(paso.notna(), 1.0).cumprod().where(p.notna() & v.notna())
+
+
 def acercamiento(d: pd.DataFrame, entrada: date, salida: date, quienes: list[str]) -> float:
-    """Cambio medio de precio sobre valor. El reparto baja los dos a la vez, así que no lo mueve."""
+    """Cambio medio de la relación entre precio y valor que da `distancia`."""
     t = d.loc[(d.index >= entrada) & (d.index <= salida), quienes].ffill()
     return float((t.iloc[-1] / t.iloc[0] - 1).mean())
 
@@ -53,22 +64,23 @@ def en_dinero(a: pd.DataFrame, m: pd.DataFrame, entrada: date, salida: date, qui
     return float((t.iloc[-1] / t.iloc[0] - 1).mean() - w @ (m.loc[salida, MERCADO] / m.loc[entrada, MERCADO] - 1).to_numpy())
 
 
-def eventos(d: pd.DataFrame, ses: list[date], mes: int, costo: float) -> dict[str, pd.DataFrame]:
+def eventos(d: pd.DataFrame, g: pd.DataFrame, ses: list[date], mes: int, costo: float) -> dict[str, pd.DataFrame]:
     filas = {P1: [], P2: []}
     for entrada, corta, larga in ventanas(ses, mes):
         q = elegibles(d, entrada)
         for h, s in ((P1, corta), (P2, larga)):
-            x = acercamiento(d, entrada, s, q) - costo
+            x = acercamiento(g, entrada, s, q) - costo
             filas[h].append({"fecha": entrada, "neto": x, "x": x, "costo": costo, "n": len(q)})
     return {h: pd.DataFrame(f) for h, f in filas.items()}
 
 
-def ataques(d: pd.DataFrame, a: pd.DataFrame, m: pd.DataFrame, ses: list[date], larga: bool) -> dict[str, pd.DataFrame]:
+def ataques(d: pd.DataFrame, g: pd.DataFrame, a: pd.DataFrame, m: pd.DataFrame, ses: list[date],
+            larga: bool) -> dict[str, pd.DataFrame]:
     filas: dict[str, list] = {A1: [], A2: [], A3: [], A4: []}
     for entrada, corta, fin in ventanas(ses, 1):
         s, q, sig = fin if larga else corta, elegibles(d, entrada), ses[ses.index(entrada) + 1]
-        x = acercamiento(d, entrada, s, q)
-        tarde = acercamiento(d, sig, s, elegibles(d, sig))
+        x = acercamiento(g, entrada, s, q)
+        tarde = acercamiento(g, sig, s, elegibles(d, sig))
         for k, bruto, costo in ((A1, x, 2 * COSTO), (A2, tarde, COSTO), (A3, x, COSTO), (A4, en_dinero(a, m, entrada, s, q), COSTO)):
             filas[k].append({"fecha": entrada, "neto": bruto - costo, "x": bruto - costo, "costo": costo})
     ev = {k: pd.DataFrame(f) for k, f in filas.items()}
@@ -96,7 +108,7 @@ def main(carpeta: str) -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ses = [d for d in calendario_nyse(date(2007, 9, 10), date(2024, 12, 31)) if d < CORTE]
     a, p, v = tablas(candidatos(archivo(LISTA)), ses)
-    d = p / v
+    d, g = p / v, distancia(a, p, v)
     m = pd.DataFrame({s: yahoo(s) for s in MERCADO}).reindex(ses)
     if os.getenv("SONDEO"):
         for e, c, z in ventanas(ses, 1):
@@ -104,11 +116,11 @@ def main(carpeta: str) -> None:
             print(e, c, z, "fondos", len(q), "con dato al salir", int(d.loc[c, q].notna().sum()), int(d.loc[z, q].notna().sum()),
                   "mercado completo", bool(m.loc[[e, c, z]].notna().all().all()), "historia", int((m.index < e).sum()))
         return
-    ev = eventos(d, ses, 1, COSTO)
-    resto = [eventos(d, ses, k, COSTO) for k in range(2, 13)]
+    ev = eventos(d, g, ses, 1, COSTO)
+    resto = [eventos(d, g, ses, k, COSTO) for k in range(2, 13)]
     media = {h: float(np.mean([o[h].neto.mean() for o in resto])) * 1e4 for h in ev}
     res, pasa = juzgar(ev, media)
-    otros = {h: aguanta(ataques(d, a, m, ses, h == P2)) for h in ev if pasa[h]}
+    otros = {h: aguanta(ataques(d, g, a, m, ses, h == P2)) for h in ev if pasa[h]}
     lee = lectura(res, pasa, otros)
 
     def linea(h: str, tramo: str, r: dict, fin: str) -> str:
@@ -116,7 +128,8 @@ def main(carpeta: str) -> None:
                 f"{r['p']:.4f} | {fin} |")
     txt = ["# LAB-MM13 · resultados", "",
            ("Generado por `herramientas/labmm13.py` con el protocolo de `investigacion/LAB_MM13.md` (subido antes de la corrida). "
-            "En pb por enero, cuánto subió el precio sobre el valor del fondo, después de 30 pb de costo."), "",
+            "En pb por enero, cuánto subió el precio sobre el valor del fondo, después de 30 pb de costo. Segunda corrida, con los repartos "
+            "bien descontados; la primera está en el protocolo."), "",
            "| prueba | tramo o ataque | eneros | neto | error | peor | gana % | p | pasa |", "|---|---|---:|---:|---:|---:|---:|---:|---|"]
     for h, r in res.items():
         txt += [linea(h, "2008–2024", r["total"], "sí" if pasa[h] else "no"), linea(h, "2008–2015", r["mitad1"], ""),
