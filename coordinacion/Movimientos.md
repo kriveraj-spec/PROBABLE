@@ -1,6 +1,6 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2026-12-27 23:25 UTC. Fuentes oficiales gratis: SEC y Cámara de Representantes de EE. UU.
+Actualizado 2026-12-29 15:58 UTC. Fuentes oficiales gratis: SEC y Cámara de Representantes de EE. UU.
 
 **Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Todavía no hay compras vistas a tiempo que hayan cumplido 5 sesiones, así que no tengo marcador propio.
 
@@ -38,6 +38,12 @@ Quien pasa del 5 % de una empresa y quiere influir debe avisar en pocos días. �
 
 Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.
 
+- Coliseum Capital Management, Llc, consejero, compra UTI (Universal Technical Institute Inc), US$25.2 millones (operó el 2026-12-23, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1261654/0001193125-26-510972.txt)
+- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-24, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000063.txt)
+- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-23, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000062.txt)
+- Winklevoss Capital Fund, Llc, consejero, compra GEMI (Gemini Space Station, Inc.), US$1.5 millones (operó el 2026-12-23, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/2084694/0001104659-26-141053.txt)
+- Smith Nicholas P, Chief Investment Officer, compra MITT (Tpg Mortgage Investment Trust, Inc.), US$792,756 (operó el 2026-12-24, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1514281/0001628280-26-081305.txt)
+- Leftwich Scott, consejero, compra CLDI (Calidi Biotherapeutics, Inc.), US$500,000 (operó el 2026-12-23, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1991668/0001493152-26-058526.txt)
 - Waxman Alan, Vice President, compra Sixth Street Lending Partners, US$71.7 millones (operó el 2026-12-22, publicado el 2026-12-23). [documento](https://www.sec.gov/Archives/edgar/data/1515132/0001193125-26-508579.txt)
 - Bonita David P, consejero, compra PRLD (Prelude Therapeutics Inc), US$8.0 millones (operó el 2026-12-21, publicado el 2026-12-23). [documento](https://www.sec.gov/Archives/edgar/data/1678660/0000947871-26-001131.txt)
 - Orbimed Advisors Llc, consejero, compra PRLD (Prelude Therapeutics Inc), US$8.0 millones (operó el 2026-12-21, publicado el 2026-12-23). [documento](https://www.sec.gov/Archives/edgar/data/1678660/0000947871-26-001130.txt)
