@@ -1,12 +1,12 @@
 {
- "cuando": "2026-12-29T19:18:45+00:00",
+ "cuando": "2026-12-29T19:35:56+00:00",
  "marcador": {
-  "casos": 35,
+  "casos": 36,
   "dias": 1,
-  "criterio_pb": -126.6,
-  "plan_pb": -139.7,
-  "diferencia_pb": 13.2,
-  "mejor": 23,
+  "criterio_pb": -123.3,
+  "plan_pb": -138.3,
+  "diferencia_pb": 15.0,
+  "mejor": 24,
   "igual": 2
  },
  "ops": [
@@ -3065,6 +3065,44 @@
     }
    ],
    "avance": -0.04682254556510107,
+   "neto_pb": null
+  },
+  {
+   "id": "18d8181bbb",
+   "simbolo": "UNG",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2026-12-29T16:02:01+00:00",
+   "lado": 0.000547,
+   "sigue_abierta": false,
+   "real_pb": -88.2,
+   "pasos": [
+    {
+     "vela": "2026-12-29T17:00:00+00:00",
+     "que": "mantener",
+     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y hay más volumen al subir que al bajar"
+    },
+    {
+     "vela": "2026-12-29T17:30:00+00:00",
+     "que": "salir",
+     "por": "hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
+    }
+   ],
+   "avance": -0.06389676594252175,
+   "neto_pb": -10.9,
+   "visto": "2026-12-29T19:35:56+00:00",
+   "a_tiempo": true
+  },
+  {
+   "id": "62daef0b51",
+   "simbolo": "EWZ",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-29T19:32:01+00:00",
+   "lado": 0.000215,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
    "neto_pb": null
   }
  ]
