@@ -6,8 +6,8 @@ Aprendizaje: 2016-01-21 a 2021-12-31 (1499 sesiones). Examen: 2022-01-03 a 2024-
 
 | prueba | pb por sesión | IC 90 % | p |
 |---|---:|---|---:|
-| H1, las elegidas ganan aparte de lo que da SPY | -0.13 | -0.43 a +0.17 | 0.772 |
-| H2, las elegidas ganan dinero tras costos | -0.22 | -0.48 a +0.05 | 0.913 |
+| H1, las elegidas ganan aparte de lo que da SPY | -0.13 | -0.42 a +0.17 | 0.761 |
+| H2, las elegidas ganan dinero tras costos | -0.21 | -0.47 a +0.05 | 0.906 |
 | H3, las elegidas superan a las monedas elegidas igual | +1.15 | +0.29 a +2.06 | 0.018 |
 
 **Veredicto (hacen falta las tres al 2.5 %): no pasa.**
@@ -18,7 +18,7 @@ Aprendizaje: 2016-01-21 a 2021-12-31 (1499 sesiones). Examen: 2022-01-03 a 2024-
 |---|---:|---:|---:|
 | 2022 | +0.01 | -0.31 | -1.54 |
 | 2023 | -0.51 | -0.21 | -0.68 |
-| 2024 | -0.15 | +0.12 | -1.60 |
+| 2024 | -0.13 | +0.14 | -1.60 |
 
 ## La suerte, en números
 
@@ -39,8 +39,8 @@ Descriptivo. Las cuentas no son gemelas exactas, pero el sorteo reparte todo lo 
 
 | tope por mercado | cuentas | ganan | neto por sesión (pb) | operaciones por sesión | neto por dólar operado (pb) | peor caída media |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 500 | 5 % | -3.01 | 2.5 | -6.12 | US$ -707 |
-| 3 | 500 | 7 % | -1.89 | 5.2 | -6.04 | US$ -448 |
+| 1 | 500 | 5 % | -3.01 | 2.5 | -6.12 | US$ -706 |
+| 3 | 500 | 7 % | -1.89 | 5.2 | -6.04 | US$ -447 |
 | 6 | 464 | 6 % | -1.46 | 8.0 | -6.07 | US$ -343 |
 | 10 | 496 | 6 % | -1.03 | 9.2 | -6.06 | US$ -242 |
 
@@ -50,29 +50,29 @@ Mismos caminos, con y sin tope. Las libres ponen US$ 100 en cada entrada.
 
 | grupo | operaciones por sesión | neto por dólar operado (pb), 2016–2021 | 2022–2024 | dinero en uso, máximo medio | peor caída media |
 |---|---:|---:|---:|---:|---:|
-| caminos con tope | 6.1 | -6.13 | -5.88 | US$ 724 | US$ -463 |
-| los mismos, libres | 29.2 | -6.17 | -5.47 | US$ 13,904 | US$ -4,191 |
+| caminos con tope | 6.1 | -6.12 | -5.88 | US$ 724 | US$ -462 |
+| los mismos, libres | 29.2 | -6.17 | -5.47 | US$ 13,909 | US$ -4,190 |
 | monedas con tope | 10.9 | -6.02 | -5.98 | US$ 802 | US$ -703 |
-| las mismas, libres | 19.0 | -5.89 | -5.88 | US$ 4,834 | US$ -2,552 |
+| las mismas, libres | 19.0 | -5.89 | -5.88 | US$ 4,835 | US$ -2,552 |
 
 - **H4, entrar sin tope rinde más por dólar que con tope (2022–2024):** -1.07 pb, IC 90 % -1.90 a -0.25, p 0.981. No pasa.
-- Las 5 libres elegidas cada 20 sesiones: US$ -0.51 por sesión cada una (p 0.941); aparte de SPY, US$ -0.42 (p 0.902); contra monedas libres elegidas igual, US$ +0.02 (p 0.471). Descriptivo.
+- Las 5 libres elegidas cada 20 sesiones: US$ -0.51 por sesión cada una (p 0.941); aparte de SPY, US$ -0.42 (p 0.902); contra monedas libres elegidas igual, US$ +0.02 (p 0.474). Descriptivo.
 
 ## Por forma de salir
 
 | salida | cuentas | ganan | neto por sesión (pb) |
 |---|---:|---:|---:|
-| a los 30 min | 171 | 2 % | -4.20 |
+| a los 30 min | 171 | 2 % | -4.19 |
 | a las 2 h | 163 | 3 % | -2.81 |
 | al cierre | 166 | 6 % | -2.02 |
 | al cierre de mañana | 151 | 9 % | -1.07 |
 | al cierre de pasado mañana | 149 | 11 % | -0.64 |
 | stop 1, objetivo 2, o al cierre | 168 | 4 % | -2.81 |
-| stop 1, objetivo 2, o mañana | 165 | 6 % | -1.06 |
+| stop 1, objetivo 2, o mañana | 165 | 6 % | -1.05 |
 | stop 1, objetivo 2, o pasado mañana | 182 | 9 % | -0.70 |
-| stop móvil 1,5, o al cierre | 166 | 4 % | -2.27 |
+| stop móvil 1,5, o al cierre | 166 | 4 % | -2.26 |
 | stop móvil 1,5, o pasado mañana | 159 | 5 % | -0.79 |
-| stop 2, objetivo 1, o al cierre | 167 | 3 % | -2.66 |
+| stop 2, objetivo 1, o al cierre | 167 | 4 % | -2.65 |
 | stop 2, objetivo 1, o mañana | 153 | 8 % | -1.02 |
 
 ## ¿Se cumple el porqué?
@@ -164,7 +164,7 @@ A las 2 horas, aparte de lo que se movió SPY y antes de costos (la ida y vuelta
 | camino-1864 | sigue «rebote desde 2.0 del VWAP»; mediodía; todos; solo si 4 de 7 temporalidades a favor; sale stop 1, objetivo 2, o mañana; hasta 3 a la vez por mercado | +11 | +2 |
 | camino-0194 | va en contra de «impulso de 60 min mayor que 2.0»; mañana; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre; hasta 10 a la vez por mercado | +32 | -11 |
 | camino-0196 | va en contra de «impulso de 120 min mayor que 2.0»; tarde; sectores; solo si el mercado va para ese lado; sale al cierre de pasado mañana; hasta 6 a la vez por mercado | +12 | +2 |
-| camino-1589 | sigue «rompe el extremo del día con volumen 1.5»; mañana; materias primas; solo si el mercado va para ese lado; sale stop 1, objetivo 2, o pasado mañana; hasta 1 a la vez por mercado | +78 | +51 |
+| camino-1589 | sigue «rompe el extremo del día con volumen 1.5»; mañana; materias primas; solo si el mercado va para ese lado; sale stop 1, objetivo 2, o pasado mañana; hasta 1 a la vez por mercado | +76 | +51 |
 | camino-0554 | va en contra de «SPY se movió 1.5 y este aún no»; mediodía; países; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | +20 | -10 |
 | camino-0295 | sigue «de los más fuertes o débiles frente a SPY, 2.0»; mañana; países; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | -11 | +86 |
 | camino-0898 | va en contra de «impulso de 60 min mayor que 1.0»; todo el día; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 6 a la vez por mercado | +44 | -73 |
