@@ -2,7 +2,8 @@
 # Manda órdenes SOLO a una cuenta PAPER aparte (dinero simulado), con los secretos ALPACA_MERCADOS_API_KEY y
 # ALPACA_MERCADOS_SECRET_KEY. Sin ellos cada corrida termina en segundos. No toca la cuenta paper de siempre ni
 # `estado-paper`: sus claves solo se usan para leer precios y para comprobar que la cuenta nueva es otra.
-# Un turno dura 5 horas y media; el que espera en la cola toma la posta. El estado vive en la rama `mercados`.
+# Un turno dura 5 horas y media y al terminar lanza el siguiente: el reloj de GitHub se salta horas y queda de
+# respaldo. El estado vive en la rama `mercados`.
 # Para detenerlo: crear coordinacion/APAGAR_MERCADOS en main, o desactivar este workflow en la pestaña Actions.
 name: Todos los mercados
 
@@ -13,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # solo para lanzar el turno siguiente
 
 concurrency:
   group: mercados
@@ -61,6 +63,7 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/salidas/mercados" && cd "$E"
           if [ -d salidas/mercados ]; then cp -r salidas/mercados/. "$GITHUB_WORKSPACE/salidas/mercados/"; fi
       - name: Operar en la cuenta paper aparte
+        id: turno
         if: steps.claves.outputs.hay == 'si'
         run: |
           E="$RUNNER_TEMP/mercados"; FALLOS=0; FIN=$(( $(date +%s) + 330 * 60 ))
@@ -87,3 +90,10 @@ jobs:
             QUEDAN=$(( (FIN - $(date +%s)) / 60 ))
             if [ "$QUEDAN" -le 0 ] || ! uv run --locked --no-sync python -m herramientas.mercados esperar --minutos "$QUEDAN"; then break; fi
           done
+          # Un turno que se corta antes por fallos no lanza otro: queda en rojo y espera al reloj. Apagado, los turnos siguen pero no operan.
+          if [ "$(date +%s)" -ge $((FIN - 35 * 60)) ]; then echo "completo=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Lanzar el turno siguiente
+        if: steps.turno.outputs.completo == 'si' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run mercados.yml --repo "$GITHUB_REPOSITORY" --ref main
