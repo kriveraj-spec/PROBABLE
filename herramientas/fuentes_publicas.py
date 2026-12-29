@@ -6,6 +6,7 @@ unos 8. Se identifica como programa de investigación, sin datos personales."""
 from __future__ import annotations
 
 import io
+import json
 import re
 import threading
 import time
@@ -13,6 +14,7 @@ import zipfile
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from urllib.parse import quote
 
 import requests
 
@@ -21,6 +23,8 @@ from probable import movimientos as mv
 AGENTE = "PROBABLE investigacion research@probable.invalid"
 SEC = "https://www.sec.gov/"
 EDGAR = SEC + "Archives/"  # los índices dan la ruta desde aquí
+OGE = "https://extapps2.oge.gov/201/Presiden.nsf/"
+HYPER, HYPER_TABLA = "https://api.hyperliquid.xyz/info", "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
 CAMARA = "https://disclosures-clerk.house.gov/public_disc/"
 _turno, _ultimo = threading.Lock(), [0.0]
 
@@ -82,6 +86,27 @@ def url_camara(d: dict) -> str:
     return f"{CAMARA}ptr-pdfs/{d['anio']}/{d['doc']}.pdf"
 
 
+def informes_oge(quien: str) -> list[dict]:
+    """Informes de operaciones (278-T) de un funcionario en la Oficina de Ética del Gobierno de EE. UU., del último al primero."""
+    url = f"{OGE}API.xsp/v3/rest?draw=1&start=0&length=100&search%5Bvalue%5D={quote(quien.split(',')[0])}&order%5B0%5D%5Bcolumn%5D=0&order%5B0%5D%5Bdir%5D=desc"
+    return mv.indice_oge(json.loads(bajar(url, estricto=True) or b"{}", strict=False), quien)
+
+
+def hyperliquid(cuerpo: dict | None = None):
+    """Datos públicos y sin clave de Hyperliquid (futuros de cripto): con `cuerpo`, una consulta; sin él, su tabla de cuentas."""
+    for i in range(4):
+        try:
+            r = requests.post(HYPER, json=cuerpo, timeout=60) if cuerpo else requests.get(HYPER_TABLA, timeout=120)
+            r.raise_for_status()
+            time.sleep(1.2 if cuerpo else 0)  # con esta pausa no corta
+            return r.json()
+        except requests.RequestException:
+            if i == 3:
+                raise
+            time.sleep(10 * (i + 1))
+    return None
+
+
 def texto_pdf(url: str) -> str:
     b = bajar(url, estricto=True)
     if not b:
@@ -92,6 +117,14 @@ def texto_pdf(url: str) -> str:
     except Exception as e:  # noqa: BLE001 — un PDF roto no debe tumbar los demás
         print(f"PDF ilegible {url}: {type(e).__name__}", flush=True)
         return ""
+
+
+def nombres() -> mv.Nombres:
+    """Nombre de empresa → símbolo, con la lista oficial de la SEC."""
+    x = json.loads(bajar(f"{SEC}files/company_tickers.json", estricto=True) or b"{}")
+    if not x:
+        raise ValueError("la lista de empresas de la SEC llegó vacía")
+    return mv.Nombres([(y["ticker"], y["title"]) for y in x.values()])
 
 
 class Codigos:
