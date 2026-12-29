@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Los demás fondos cerrados también rebotan en enero, pero no aguantan costo doble (LAB-MM13)
+
+- **Idea:** si el rebote de enero viene del fin de las ventas por impuestos, debe verse en los fondos cerrados no municipales. Se mide cuánto se acerca su precio al valor de lo que tienen. Mismas salidas y exigencias de LAB-MM9, con cuatro ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM13.md)).
+- **Resultado:** pasan las dos salidas en 17 eneros de 2008 a 2024: +78 pb hasta la 4.ª sesión (p 0,004) y +125 hasta fin de mes (p 0,016), después de costos ([resultados](../investigacion/LAB_MM13_resultados.md)). Desde 2016 quedan +38 y +52.
+- **Ataques:** aguanta tres de cuatro. Con costo doble queda en +48 (p 0,078) y +95 (p 0,056).
+- **Qué cambia:** nada en vivo. Como no aguantó todo, no se anota lista para enero de 2027. Refuerza la causa de LAB-MM3 y LAB-MM9, que ya se siguen sin órdenes.
+- **No se corrió:** el rebote de las acciones que salen del S&P 500, por falta de casos con datos gratis.
+- **Lección:** L-MM13.
+
 ## 29 de diciembre de 2026 · Claude · Comprar la cripto que se desploma pasa la prueba (LAB-R12)
 
 - **Origen:** dos ideas que la lectura de YouTube encontró el 28 de diciembre.
