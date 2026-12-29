@@ -1,4 +1,4 @@
-"""Sonda temporal 3."""
+"""Sonda temporal 4."""
 import json
 import re
 
@@ -6,14 +6,21 @@ import requests
 
 B = "https://extapps2.oge.gov/201/Presiden.nsf/"
 H = {"User-Agent": "Mozilla/5.0 PROBABLE investigacion"}
-for u in ("PAS+Index?ReadViewEntries&OutputFormat=JSON&StartKey=Trump&Count=60&ExpandView",
-          "PAS+Index?ReadViewEntries&OutputFormat=JSON&Start=1001&ExpandView&Count=1000"):
-    r = requests.get(B + u, headers=H, timeout=120)
-    print("== API", u, r.status_code, len(r.content))
-    v = json.loads(r.text, strict=False)["viewentry"]
-    print(len(v), json.dumps(v[1])[:1200])
-    for x in v[:60]:
-        t = " | ".join(re.sub(r"<[^>]*>", " ", str(list(e.values())[-1].get("0", list(e.values())[-1])) if isinstance(list(e.values())[-1], dict) else "") for e in x["entrydata"])
-        print(x["@position"], t[:200])
-r = requests.get(B + "PAS%20Index?SearchView&Query=Trump&Count=50", headers=H, timeout=60)
-print("BUSCA", re.findall(r'href="([^"]*FILE[^"]*)"', r.text)[:5], len(r.text), re.findall(r"ajax[^;]{0,300}", r.text)[:3], [x for x in re.findall(r'(?:src|url)[=:]\s*["\']([^"\']+)', r.text)][-15:])
+
+
+def g(u):
+    try:
+        r = requests.get(u if u.startswith("http") else B + u, headers=H, timeout=90)
+        return r.status_code, r.text
+    except requests.RequestException as e:
+        return 0, str(e)
+
+
+print("== API")
+for u in ["PAS+Index?ReadViewEntries&OutputFormat=JSON&ExpandView&Count=1000"] + [f"PAS+Index?ReadViewEntries&OutputFormat=JSON&StartKey={k}&Count=1000&ExpandView" for k in ("Pr", "Tr", "The", "White", "J")]:
+    s, t = g(u)
+    print(u, s, len(t), "Trump:", len(re.findall("Trump", t)), re.findall(r"[^{}]{0,200}Trump[^{}]{0,200}", t)[:3], [m for m in re.findall(r'"0": "([^\[<"]{5,90})', t)][-1:])
+for u in ("https://extapps2.oge.gov/201/Presiden.nsf?ReadViews", "https://extapps2.oge.gov/201/Presiden.nsf", "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index?OpenView",
+          "President?ReadViewEntries&OutputFormat=JSON", "PAS%20Index?SearchView&Query=Trump&Count=50"):
+    s, t = g(u)
+    print("--", u, s, len(t), "Trump:", len(re.findall("Trump", t)), sorted(set(re.findall(r"""(?:href|url|ajax|src)\W{1,4}["']([^"']{8,160})""", t)))[:60])
