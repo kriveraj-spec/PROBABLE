@@ -85,7 +85,7 @@ def vivido(registros: list[dict]) -> dict[str, dict]:
         n, m = len(x), sum(x) / len(x)
         sd = math.sqrt(sum((v - m) ** 2 for v in x) / (n - 1)) if n > 1 else None
         out[k] = {"n": n, "media_pb": m, "error_pb": sd / math.sqrt(n) if sd else None,
-                  "aciertos": sum(v > 0 for v in x)}
+                  "aciertos": sum(v > 0 for v in x), "peor_pb": max(0.0, -min(x))}
     return out
 
 

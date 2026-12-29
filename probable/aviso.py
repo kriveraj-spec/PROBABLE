@@ -37,6 +37,12 @@ def piso_acierto(k: int, n: int) -> float:
     return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
 
 
+def peor(pieza: dict, vivo: dict | None) -> float | None:
+    """La mayor pérdida que ya tuvo, en la historia o en vivo (pb). None si su historia no está medida."""
+    h = (pieza.get("aviso") or {}).get("peor_pb")
+    return max(h, (vivo or {}).get("peor_pb", 0.0)) if h else None
+
+
 def faltas(pieza: dict, peso: dict, vivo: dict | None) -> list[str]:
     """Lo que le falta para el aviso; vacío si cumple todo. Un dato que no está cuenta como falta."""
     ev, v, x, g = pieza.get("evidencia") or {}, vivo or {}, pieza.get("aviso") or {}, pieza.get("regla") or {}
@@ -58,7 +64,7 @@ def faltas(pieza: dict, peso: dict, vivo: dict | None) -> list[str]:
     k, m = x.get("aciertos", 0) + v.get("aciertos", 0), x.get("n", 0) + n
     if not x.get("n") or k / m < ACIERTO_MIN or piso_acierto(k, m) <= 0.5:
         out.append(f"acierto sin demostrar ({100 * ACIERTO_MIN:.0f} % o más)")
-    if not 0 < x.get("peor_pb", 0.0) <= PEOR_MAX_PB:
+    if not 0 < (peor(pieza, v) or 0.0) <= PEOR_MAX_PB:
         out.append("falta medir su peor caso, o pasa de 10 %")
     patas = g.get("patas") or {}
     if not patas or len(patas) > SIMBOLOS_MAX or min(patas.values()) <= 0 or g.get("sentido"):
@@ -81,7 +87,7 @@ def avisos(piezas: list[dict], w: dict[str, dict], registros: list[dict], voces:
         gana = min(p["evidencia"]["media_pb"], z["media_pb"]) - costo_extra_pb()
         out.append({"tipo": "aviso", "clave": v["clave"], "pieza": p["id"], "nombre": p["nombre"], "patas": p["regla"]["patas"],
                     "entrada": v["entrada"], "hora_entra": v["hora_entra"], "salida": v["salida"], "hora_sale": v["hora_sale"],
-                    "acierto": round(k / n, 3), "casos": n, "gana_pb": round(gana, 1), "peor_pb": x["peor_pb"],
+                    "acierto": round(k / n, 3), "casos": n, "gana_pb": round(gana, 1), "peor_pb": round(peor(p, z), 1),
                     "filtro": p["regla"].get("filtro"), "registrada": ahora.isoformat(timespec="seconds")})
     return out
 

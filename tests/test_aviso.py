@@ -50,6 +50,12 @@ def test_exige_haber_aguantado_en_vivo():
     assert not salen(vivo=[{**r, "neto_pb": v} for r, v in zip(VIVO, [300, -260] * 10, strict=True)])
 
 
+def test_el_peor_caso_incluye_lo_vivido():
+    largo = VIVO * 50
+    assert salen(vivo=[*largo, {**VIVO[0], "neto_pb": -700}])[0]["peor_pb"] == 700
+    assert not salen(vivo=[*largo, {**VIVO[0], "neto_pb": -2000}])
+
+
 def test_hoy_ninguna_pieza_real_cumple():
     piezas = co.leer_piezas()
     w = co.pesos(piezas, [])
