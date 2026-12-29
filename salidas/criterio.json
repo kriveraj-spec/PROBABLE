@@ -1,12 +1,12 @@
 {
- "cuando": "2026-12-29T18:57:57+00:00",
+ "cuando": "2026-12-29T19:05:49+00:00",
  "marcador": {
-  "casos": 33,
+  "casos": 34,
   "dias": 1,
-  "criterio_pb": -126.7,
-  "plan_pb": -141.0,
-  "diferencia_pb": 14.2,
-  "mejor": 22,
+  "criterio_pb": -123.7,
+  "plan_pb": -137.7,
+  "diferencia_pb": 13.9,
+  "mejor": 23,
   "igual": 2
  },
  "ops": [
@@ -1791,7 +1791,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.00013700000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T17:00:00+00:00",
@@ -1807,7 +1807,8 @@
    "avance": -0.057351124536297995,
    "neto_pb": -24.2,
    "visto": "2026-12-29T18:17:03+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -28.7
   },
   {
    "id": "c9ce0b8a27",
@@ -1886,7 +1887,7 @@
      "por": "tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.018504338798739004,
+   "avance": -0.018504338798739,
    "neto_pb": null
   },
   {
@@ -1922,7 +1923,7 @@
      "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.04645460692025744,
+   "avance": 0.046454606920257435,
    "neto_pb": null
   },
   {
@@ -2145,7 +2146,7 @@
      "por": "tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": -0.13286133224978952,
+   "avance": -0.1328613322497895,
    "neto_pb": null
   },
   {
@@ -2188,7 +2189,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": -0.0707543557640756,
+   "avance": -0.07075435576407561,
    "neto_pb": null
   },
   {
@@ -2639,7 +2640,7 @@
      "por": "hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
     }
    ],
-   "avance": -0.17051806965405422,
+   "avance": -0.17051806965405425,
    "neto_pb": null,
    "visto": "2026-12-29T18:47:04+00:00",
    "a_tiempo": true
@@ -2759,7 +2760,7 @@
      "por": "tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.06752709594287061,
+   "avance": 0.0675270959428706,
    "neto_pb": null
   },
   {
@@ -3032,6 +3033,18 @@
     }
    ],
    "avance": 0.02316415195455644,
+   "neto_pb": null
+  },
+  {
+   "id": "1c281eb175",
+   "simbolo": "EWW",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-29T19:02:01+00:00",
+   "lado": 0.0005420000000000001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
    "neto_pb": null
   }
  ]
