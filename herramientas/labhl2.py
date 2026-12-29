@@ -49,6 +49,8 @@ def panel(curvas: dict[str, pd.DataFrame]) -> pd.DataFrame:
             if len(antes) < 3 or not len(luego) or v.valor[v.index <= t].iloc[-1] < MINIMO:
                 continue
             entra = luego.index[0]
+            if luego.valor.iloc[0] < MINIMO:  # cerró o se vació antes de poder entrar: no hay a qué sumarse
+                continue
             r = luego.r[(luego.index > entra) & (luego.index <= entra + HOLD + pd.Timedelta(days=7))]
             if entra - t > pd.Timedelta(days=21) or t + HOLD + pd.Timedelta(days=21) >= SELLO:
                 continue

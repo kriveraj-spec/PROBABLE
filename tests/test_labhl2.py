@@ -30,6 +30,14 @@ def test_la_nota_no_mira_el_futuro_y_la_cerrada_cuenta():
     assert (q[q.boveda == "cierra"].neto <= 0).any()
 
 
+def test_la_que_cierra_antes_de_entrar_no_cuenta():
+    d = _detalle([0.02] * 14)  # último punto con dinero: 2023-12-14
+    p = d["portfolio"][0][1]
+    p["accountValueHistory"][-1][1] = "0"
+    q = h.panel({"a": h.curva(d), "b": h.curva(_detalle([0.02] * 20))})
+    assert not (q[q.boveda == "a"].fecha >= "2023-12-01").any() and (q.boveda == "b").any()
+
+
 def test_sin_habilidad_no_pasa_y_con_habilidad_si():
     g = np.random.default_rng(3)
     azar = {str(i): h.curva(_detalle(g.normal(0, 0.08, 40))) for i in range(400)}

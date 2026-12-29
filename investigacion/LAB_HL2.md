@@ -20,6 +20,8 @@ En cada fecha, cada 28 días desde el 1 de diciembre de 2023, entran las bóveda
 
 Se entra en el primer punto **posterior** a la fecha (hasta 14 días de espera), se queda cuatro a cinco semanas y se paga el 10 % de la ganancia. Una bóveda que cierra se queda con lo que tenía, no se borra. El rendimiento de cada tramo es lo ganado entre lo que había más lo que entró. Todo termina antes de 2025; 2025–2026 sigue sellado.
 
+**Corrección tras la primera corrida (29-dic, la vio Codex en el PR 342):** una bóveda que cerraba entre la fecha y el primer punto posterior quedaba dentro con 0 %, como si se hubiera podido entrar. Ahora también se piden los US$10.000 en el punto de entrada, algo que se ve en ese momento. La primera corrida dio p 0,44 y 0,49; se repite con las mismas bóvedas y reglas.
+
 ## Prueba
 
 - **Exceso** = elegidas − promedio de todas las demás de esa fecha.
