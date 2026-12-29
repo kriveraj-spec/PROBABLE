@@ -2,6 +2,23 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Las dos cuentas paper, siempre con todo el dinero y compitiendo
+
+- **Pedido de Rivera:** «las 2 cuentas siempre operando, siempre con todo el dinero, siempre buscando nuevas inversiones», y comparar cuál gana aunque coincidan en mercados.
+- **Punto de partida:** a las 10:32 de Lima la cuenta nueva tenía puesto cerca del 30 % y la de siempre, 77 %.
+- **Cuenta nueva:** lo que ninguna operación usa va a SPY en la misma pasada y se vende cuando otra entrada lo pide. Queda 5 % para las coins de noche. Primero vende y luego compra; sin efectivo, espera.
+- **Cuenta de siempre:** un libro aparte en VOO (`herramientas/paper_relleno.py`), después de los demás. No cambia ninguna regla suya.
+- **Comparación:** el marcador de la rama `mercados` las muestra desde la misma hora, contra SPY y por mercado.
+- **Ensayo sin órdenes** con datos en vivo: la nueva pondría US$63.400 en SPY y la de siempre 27 acciones de VOO.
+- **Por saber:** LAB-TM2 dirá si conviene más repartir lo libre entre los 10 que más suben. Mientras tanto manda SPY, como dice su protocolo.
+
+## 29 de diciembre de 2026 · Claude · Todos los mercados: qué falló la primera noche
+
+- **Pedido de Rivera:** que siga funcionando y, si se equivoca, que se equivoque y vuelva a meterle.
+- **Revisión sin órdenes** (`herramientas/revisar_mercados.py`, opción `revisar_mercados` del laboratorio): 47 de 49 coins cerradas perdieron. La regla con las velas del mismo día da casi lo mismo, así que fue la bajada y el costo, no el código.
+- **Corregido:** se cobraba dos veces la diferencia entre compra y venta (las notas viejas se recalculan solas: −154 pb y no −176); no se entra si la vela no cuadra con la cotización de ahora o trae un salto absurdo (TRUMP); lo que Alpaca no llena a mercado se prueba con precio límite y, si falla 3 veces, descansa 6 horas (HYPE, LDO, POL y WIF); se espera a que una cancelación termine.
+- **No cambia:** las lecturas, los montos ni la frecuencia. Lección L-TM2.
+
 ## 29 de diciembre de 2026 · Claude · El criterio ya opina sobre las operaciones de la cuenta de todos los mercados
 
 - **Qué hace:** `criterio.yml` lee la rama `mercados`, vuelve a mirar cada operación abierta vela por vela y escribe qué haría y por qué en la rama `criterio` (`coordinacion/Criterio.md`). Se le puede preguntar en el chat: «¿qué harías con tus operaciones?».
@@ -34,6 +51,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Los cerebros:** nueve especialistas dicen lo último que vieron. No votan aquí: solo el consejo junta y decide, con sus reglas de siempre.
 - **Qué no hace:** no manda órdenes, no cambia libros ni pesos y no estima el tiempo probable al objetivo (va en otro estudio). Solo biblioteca estándar, sin IA de pago.
 - **Dónde:** `coordinacion/Vigia.md` en la rama `vigia`; también «¿cómo van todas las operaciones?» a la mente.
+
 ## 29 de diciembre de 2026 · Claude · Las miles de cuentas se trabaron en su primera hora: arreglo y aviso solo
 
 - **Qué pasó:** arrancaron a las 9:35 de Lima y se trabaron a las 9:45. Un dato que solo aparece con dibujos reales no se podía guardar, y la prueba automática usaba una lista de dibujos vacía. Volvieron a las 10:25 y recalcularon la mañana ([PR 328](https://github.com/kriveraj-spec/probable/pull/328)).

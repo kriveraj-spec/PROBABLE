@@ -1066,3 +1066,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa precio, volumen y mercado general en velas SIP de 30 minutos mientras la operación está abierta, 2016-2021, con frecuencia 30 minutos.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CR1.md`.
+
+### LAB-TM2: Poner el dinero que ninguna operación usa en los 10 fondos o empresas que más suben, frente a ponerlo en SPY, 2022–2024
+
+Usa tendencia a 65 velas de 30 minutos con velas del día anterior, en 44 fondos y empresas; el dinero libre de la cuenta de todos los mercados, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TM2.md`.

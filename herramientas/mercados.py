@@ -41,6 +41,7 @@ VIEJA = {True: timedelta(hours=2), False: timedelta(hours=1, minutes=30)}  # cri
 PERDIDA_DIA = 0.02  # con esta caída en el día ya no abre nada nuevo hasta mañana; lo abierto se sigue cuidando
 MINIMO = {True: 11.0, False: 2.0}  # US$ por orden: Alpaca pide 10 en cripto y 1 en acciones
 LLENADO = 20  # segundos que espera a que una orden se llene
+INTENTOS, DESCANSO = 3, timedelta(hours=6)  # tras tantas compras seguidas sin llenarse, un activo se reintenta cada tanto
 
 
 # ---------------- conexión ----------------
@@ -72,7 +73,8 @@ def cuenta_aparte():
 def lista_cripto(cli) -> dict[str, dict]:
     from alpaca.trading.enums import AssetClass, AssetStatus
     from alpaca.trading.requests import GetAssetsRequest
-    return {a.symbol: {"minimo": float(a.min_order_size or 0), "paso": float(a.min_trade_increment or 1e-9), "corto": bool(a.shortable)}
+    return {a.symbol: {"minimo": float(a.min_order_size or 0), "paso": float(a.min_trade_increment or 1e-9), "corto": bool(a.shortable),
+                       "tic": float(a.price_increment or 0)}
             for a in cli.get_all_assets(GetAssetsRequest(asset_class=AssetClass.CRYPTO, status=AssetStatus.ACTIVE)) if a.tradable}
 
 
@@ -111,6 +113,17 @@ def velas(simbolos: list[str], desde: datetime, hasta: datetime) -> dict[str, pd
     return out
 
 
+def cotizar(pares: list[str]) -> dict[str, tuple[float, float]]:
+    """(compra, venta) de ahora en cripto. Si no responde, se sigue solo con las velas."""
+    from alpaca.data.requests import CryptoLatestQuoteRequest
+    try:
+        q = reintentar(lambda: _clientes_datos()[1].get_crypto_latest_quote(CryptoLatestQuoteRequest(symbol_or_symbols=pares)))
+        return {s: (float(x.bid_price), float(x.ask_price)) for s, x in q.items() if x.ask_price >= x.bid_price > 0}
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::sin cotizaciones de cripto: {str(e)[:120]}")
+        return {}
+
+
 def pensar_cerebro(simbolos: list[str], ahora: datetime) -> dict[str, tuple[int, str, str]]:
     """Qué dice hoy el cerebro de PROBABLE de cada activo: (hacia dónde se inclina, acción, fecha de salida)."""
     try:
@@ -127,6 +140,12 @@ def pensar_cerebro(simbolos: list[str], ahora: datetime) -> dict[str, tuple[int,
 
 
 # ---------------- una pasada ----------------
+def precio_ahora(vela: float, cotiza: tuple[float, float] | None) -> tuple[float, bool]:
+    """El de la vela, o la cotización si la vela no se le parece (y True)."""
+    medio = float(np.mean(cotiza)) if cotiza else vela
+    return (medio, True) if abs(np.log(vela / medio)) > mk.LEJOS else (vela, False)
+
+
 def _ya_toca_salir(sale_el: str, ny: datetime) -> bool:
     """Las señales del cerebro salen en la última hora de su fecha: dos pasadas antes del cierre, también si cierra temprano."""
     from probable import trader
@@ -135,18 +154,21 @@ def _ya_toca_salir(sale_el: str, ny: datetime) -> bool:
 
 
 def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], cerebro: dict, medido: dict, capital: float,
-            ahora: datetime, bolsa: bool, abrir: bool) -> tuple[list[tuple[dict, str]], list[dict]]:
-    """(operaciones por cerrar con su motivo, operaciones nuevas). Primero lo abierto, después lo nuevo."""
+            ahora: datetime, bolsa: bool, abrir: bool, cotiza: dict[str, tuple[float, float]] | None = None,
+            pausa: frozenset[str] = frozenset()) -> tuple[list[tuple[dict, str]], list[dict]]:
+    """(operaciones por cerrar con su motivo, operaciones nuevas). Primero lo abierto, después lo nuevo. `cotiza`: compra y
+    venta de ahora; si la vela no se le parece, se cuida lo abierto con la cotización y no se entra. `pausa`: sin compras."""
     hora, ny = ahora.isoformat(timespec="seconds"), ahora.astimezone(NY)
     cierran, nuevas, mem = [], [], mk.memoria([o for o in ops if not o.get("control")])
-    puesto = sum(o["cantidad"] * float(vs[o["simbolo"]].close.iloc[-1]) if o["simbolo"] in vs else o["usd_entrada"]
-                 for o in mk.abiertas(ops))
+    quieto, puesto = _puesto(ops, vs, relleno=True), _puesto(ops, vs, relleno=False)
     for s, grupo in uni.items():
         cripto, v = mk.es_cripto(s), vs.get(s)
         if v is None or not (cripto or bolsa) or ahora - (v.timestamp.iloc[-1] + pd.Timedelta(minutes=30)) > VIEJA[cripto]:
             continue  # cerrado o con datos viejos: ni entra ni sale a ciegas
         c, h, lado = v.close.to_numpy(float), v.high.to_numpy(float), mk.costo(s, grupo, medido)
         precio, vela = float(c[-1]), v.timestamp.iloc[-1].isoformat()
+        precio, falsa = precio_ahora(precio, (cotiza or {}).get(s))
+        ciego = falsa or mk.velas_rotas(c)  # las lecturas no valen; objetivo, freno y plazo sí, con la cotización
         inclina, accion, sale_el = cerebro.get(s, (0, "", ""))
         mias = [o for o in mk.abiertas(ops, reales=False) if o["simbolo"] == s]
         for o in mias:
@@ -169,63 +191,146 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                 suyas = [o for o in mias if o["lectura"] == lectura and o.get("plazo") == plazo]
                 for o in suyas:
                     velas_pasadas = int((v.timestamp > pd.Timestamp(o["vela"])).sum())
-                    if motivo := mk.salida(o, precio, velas_pasadas, bool(x["sale"][lectura][-1])):
+                    if motivo := mk.salida(o, precio, velas_pasadas, not ciego and bool(x["sale"][lectura][-1])):
                         cierran.append((o, motivo))
                 quedan = len(suyas) - sum(o is z for o in suyas for z, _ in cierran)
                 ultima = max((o["vela"] for o in ops if (o["simbolo"], o["lectura"], o.get("plazo")) == (s, lectura, plazo)), default=None)
                 lejos = ultima is None or int((v.timestamp > pd.Timestamp(ultima)).sum()) >= n // 2
                 quiere = mk.moneda(s, plazo, vela) if lectura == "moneda" else bool(x["entra"][lectura][-1])
-                if not (quiere and lejos and quedan < mk.POR_LECTURA and mk.paga(normal, lado)):
+                if not (quiere and not ciego and lejos and quedan < mk.POR_LECTURA and mk.paga(normal, lado)):
                     continue
                 obj, fre = mk.niveles(precio, normal)
                 control = lectura == "moneda"
                 f = 1.0 if control else mk.confianza(mem, lectura, plazo, grupo, inclina)
-                candidatas.append(nueva(lectura, f * mk.monto(lectura, grupo, uni, capital), mk.PORQUE[lectura], plazo=plazo, objetivo=obj, freno=fre,
+                entero = mk.monto(lectura, grupo, uni, capital)
+                usd = max(f * entero, min(entero, 1.1 * MINIMO[cripto]))  # la razón que pierde sigue practicando, con lo mínimo
+                candidatas.append(nueva(lectura, usd, mk.PORQUE[lectura], plazo=plazo, objetivo=obj, freno=fre,
                                         vence=mk.VENCE * n, confianza=round(f, 2), **({"control": True} if control else {})))
         for o in candidatas:
             if o.get("control"):
                 nuevas.append(o)
-            elif abrir and puesto + o["usd_entrada"] <= mk.TOPE * capital:
+            elif (abrir and s not in pausa and not falsa and puesto + o["usd_entrada"] <= mk.TOPE * capital
+                  and (bolsa or quieto + puesto + o["usd_entrada"] <= mk.LLENO * capital)):  # de noche no se puede vender el relleno
                 nuevas.append(o)
                 puesto += o["usd_entrada"]
     return cierran, nuevas
+
+
+def _puesto(ops: list[dict], vs: dict[str, pd.DataFrame], relleno: bool) -> float:
+    return sum(o["cantidad"] * float(vs[o["simbolo"]].close.iloc[-1]) if o["simbolo"] in vs else o["usd_entrada"]
+               for o in mk.abiertas(ops) if (o["lectura"] == "relleno") is relleno)
+
+
+def rellenar(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], cierran: list[tuple[dict, str]], nuevas: list[dict],
+             capital: float, ahora: datetime, abrir: bool) -> tuple[list[tuple[dict, str]], list[dict]]:
+    """El dinero que ninguna operación usa va a los destinos del relleno, y sale de ahí cuando otra entrada lo pide. Solo con
+    la bolsa abierta. Lo que se cierra ahora vuelve a entrar en esta misma pasada. Cambia `ops` al partir una compra."""
+    def fresca(s: str) -> bool:
+        return s in vs and ahora - (vs[s].timestamp.iloc[-1] + pd.Timedelta(minutes=30)) <= VIEJA[False]
+    precio = {s: float(vs[s].close.iloc[-1]) for s in uni if not mk.es_cripto(s) and fresca(s)}
+    usa = _puesto(ops, vs, relleno=False) + sum(o["usd_entrada"] for o in nuevas if not o.get("control"))
+    usa -= sum(o["cantidad"] * float(vs[o["simbolo"]].close.iloc[-1]) for o, _ in cierran if not o.get("control") and o["simbolo"] in vs)
+    libre = max(mk.TOPE * capital - usa, 0.0)
+    fuerzas = {} if mk.RELLENO == "SPY" else {s: mk.fuerza(vs[s].high.to_numpy(float), vs[s].close.to_numpy(float)) for s in precio}
+    meta = {s: w * libre for s, w in mk.destinos(fuerzas).items()}
+    hora, fuera, dentro = ahora.isoformat(timespec="seconds"), [], []
+    for s in sorted(set(meta) | {o["simbolo"] for o in mk.abiertas(ops) if o["lectura"] == "relleno"}):
+        if s not in precio:
+            continue
+        mios = [o for o in mk.abiertas(ops) if o["simbolo"] == s and o["lectura"] == "relleno"]
+        falta = meta.get(s, 0.0) - sum(o["cantidad"] for o in mios) * precio[s]
+        if abs(falta) <= mk.MUEVE * capital and meta.get(s):
+            continue
+        if falta > 0 and abrir:
+            dentro.append({"id": uuid.uuid4().hex[:10], "simbolo": s, "grupo": uni[s], "lectura": "relleno", "abierta": hora,
+                           "vela": vs[s].timestamp.iloc[-1].isoformat(), "precio": precio[s], "usd_entrada": round(falta, 2),
+                           "cantidad": falta / precio[s], "porque": "nadie más usa este dinero ahora", "cerebro": 0, "cerrada": None})
+        vende = -falta / precio[s]
+        for o in mios:  # primero lo más antiguo
+            if vende <= 1e-6:
+                break
+            if o["cantidad"] > vende + 1e-6:
+                o = mk.partir(o, vende, uuid.uuid4().hex[:10])
+                ops.append(o)
+            fuera.append((o, "otra operación pidió este dinero" if meta.get(s) else "dejó de ser de los que más suben"))
+            vende -= o["cantidad"]
+    return fuera, dentro
 
 
 def _redondear(q: float, paso: float) -> float:
     return round(int(q / paso + 1e-6) * paso, 9)
 
 
-def mandar(cli, s: str, delta: float, paso: float) -> tuple[float, float]:
-    """Una orden a mercado por el neto. Devuelve (cantidad llenada con signo, precio medio)."""
-    from alpaca.trading.enums import OrderSide, TimeInForce
-    from alpaca.trading.requests import MarketOrderRequest
-    r = cli.submit_order(MarketOrderRequest(symbol=s, qty=_redondear(abs(delta), paso), side=OrderSide.BUY if delta > 0 else OrderSide.SELL,
-                                            time_in_force=TimeInForce.GTC if mk.es_cripto(s) else TimeInForce.DAY,
-                                            client_order_id=f"mercados-{uuid.uuid4().hex[:16]}"))
-    for i in range(LLENADO):
+def _esperar_llenado(cli, r, segundos: int):
+    """La orden ya terminada: llena, o cancelada con lo que alcanzó a llenarse."""
+    o = r
+    for _ in range(segundos):
         o = cli.get_order_by_id(r.id)
         if o.filled_at:
-            break
-        if i == LLENADO - 1:
-            cli.cancel_order_by_id(r.id)
-            time.sleep(1)
-            o = cli.get_order_by_id(r.id)
+            return o
         time.sleep(1)
+    try:
+        cli.cancel_order_by_id(r.id)
+    except Exception as e:  # noqa: BLE001 — se llenó justo antes de cancelarla
+        print(f"::warning::no se pudo cancelar: {str(e)[:120]}")
+    for _ in range(5):  # la cancelación tarda: lo que se llene mientras tanto también cuenta
+        time.sleep(1)
+        o = cli.get_order_by_id(r.id)
+        if o.filled_at or o.canceled_at:
+            break
+    return o
+
+
+def mandar(cli, s: str, delta: float, paso: float, limite: float | None = None) -> tuple[float, float]:
+    """Una orden a mercado por el neto. Devuelve (cantidad llenada con signo, precio medio). En cripto, si no se llena nada,
+    prueba una vez con precio `limite`: Alpaca acepta algunas monedas a mercado y nunca las llena."""
+    from alpaca.trading.enums import OrderSide, TimeInForce
+    from alpaca.trading.requests import LimitOrderRequest, MarketOrderRequest
+
+    def orden(clase, **mas):
+        return clase(symbol=s, qty=_redondear(abs(delta), paso), side=OrderSide.BUY if delta > 0 else OrderSide.SELL,
+                     time_in_force=TimeInForce.GTC if mk.es_cripto(s) else TimeInForce.DAY,
+                     client_order_id=f"mercados-{uuid.uuid4().hex[:16]}", **mas)
+    o = _esperar_llenado(cli, cli.submit_order(orden(MarketOrderRequest)), LLENADO)
+    if limite and o.canceled_at and not float(o.filled_qty or 0):
+        try:
+            o = _esperar_llenado(cli, cli.submit_order(orden(LimitOrderRequest, limit_price=limite)), LLENADO)
+            print(f"{s}: a mercado no se llenó; con precio límite, {o.filled_qty or 0} de {o.qty}")
+        except Exception as e:  # noqa: BLE001 — cuenta como no llenada
+            print(f"::warning::{s}: Alpaca rechazó el precio límite ({str(e)[:120]})")
     q = float(o.filled_qty or 0)
     return (q if delta > 0 else -q), float(o.filled_avg_price or 0)
 
 
+def _limite(s: str, delta: float, cotiza: dict[str, tuple[float, float]], tic: float) -> float | None:
+    """1 % peor que la punta de enfrente, para que cruce. Redondeado al paso de precio de Alpaca."""
+    if s not in cotiza or not tic:
+        return None
+    p = cotiza[s][1] * 1.01 if delta > 0 else cotiza[s][0] * 0.99
+    return float(round(round(p / tic) * tic, 12)) or None
+
+
+def en_pausa(fallas: dict[str, dict], ahora: datetime) -> frozenset[str]:
+    return frozenset(s for s, f in fallas.items() if f["seguidas"] >= INTENTOS and ahora - datetime.fromisoformat(f["ultima"]) < DESCANSO)
+
+
 def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list[dict], sobra: dict[str, float], uni: dict[str, str],
-             reglas: dict[str, dict], medido: dict, precios: dict[str, float], ahora: datetime) -> list[str]:
+             reglas: dict[str, dict], medido: dict, precios: dict[str, float], ahora: datetime,
+             cotiza: dict[str, tuple[float, float]] | None = None, fallas: dict[str, dict] | None = None,
+             caja: float = float("inf")) -> list[str]:
     """Junta lo de cada activo en una sola orden: Alpaca rechaza comprar y vender lo mismo a la vez. Lo que no se llenó no
-    se anota como hecho: queda para la próxima pasada."""
-    hora, hecho = ahora.isoformat(timespec="seconds"), []
+    se anota como hecho: queda para la próxima pasada. `caja`: efectivo de la cuenta; una compra que no cabe espera."""
+    hora, hecho, fallas = ahora.isoformat(timespec="seconds"), [], {} if fallas is None else fallas
     lado = {s: mk.costo(s, g, medido) for s, g in uni.items()}
     for o, motivo in cierran:
         if o.get("control"):
             mk.cerrar(o, precios[o["simbolo"]], hora, motivo, lado[o["simbolo"]])
     ops += [o for o in nuevas if o.get("control")]
-    for s in sorted({o["simbolo"] for o, _ in cierran} | {o["simbolo"] for o in nuevas} | (set(sobra) & set(precios))):
+    def neto(s: str) -> float:
+        return precios[s] * (sum(o["cantidad"] for o in nuevas if o["simbolo"] == s and not o.get("control"))
+                             - sum(o["cantidad"] for o, _ in cierran if o["simbolo"] == s and not o.get("control")) - sobra.get(s, 0.0))
+    # Primero lo que se vende: con ese dinero se compra lo demás, sin deuda.
+    for s in sorted({o["simbolo"] for o, _ in cierran} | {o["simbolo"] for o in nuevas} | (set(sobra) & set(precios)), key=lambda s: (neto(s) >= 0, s)):
         fuera = [(o, m) for o, m in cierran if o["simbolo"] == s and not o.get("control")]
         dentro = [o for o in nuevas if o["simbolo"] == s and not o.get("control")]
         vende = sum(o["cantidad"] for o, _ in fuera) + sobra.get(s, 0.0)
@@ -236,13 +341,20 @@ def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list
         q = _redondear(abs(delta), r["paso"])
         if delta and (q * precios[s] < MINIMO[mk.es_cripto(s)] or q < r["minimo"]):
             continue  # muy chica: se juntará con la próxima
+        if delta > 0 and q * precios[s] > caja:
+            hecho.append(f"{s}: no alcanza el efectivo; espera a la próxima pasada")
+            continue
         try:
-            lleno, precio = mandar(cli, s, delta, r["paso"]) if delta else (0.0, precios[s])
+            lleno, precio = mandar(cli, s, delta, r["paso"], _limite(s, delta, cotiza or {}, r.get("tic", 0.0))) if delta else (0.0, precios[s])
         except Exception as e:  # noqa: BLE001 — se dice y se reintenta en la próxima pasada
             hecho.append(f"{s}: Alpaca rechazó la orden ({str(e)[:120]})")
             continue
+        caja -= lleno * precio
         parte = min(abs(lleno) / q, 1.0) if delta else 1.0
-        if not parte:
+        if parte:
+            fallas.pop(s, None)
+        else:
+            fallas[s] = {"seguidas": fallas.get(s, {}).get("seguidas", 0) + 1, "ultima": hora}
             hecho.append(f"{s}: la orden no se llenó; queda para la próxima pasada")
             continue
         # Llenado a medias: el lado que empuja la orden se achica para que el libro siga igual a la cuenta.
@@ -271,7 +383,11 @@ def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list
 
 # ---------------- estado e informe ----------------
 def leer_libro() -> dict:
-    return json.loads(LIBRO.read_text(encoding="utf-8")) if LIBRO.exists() else {"inicio": None, "ops": [], "valor": []}
+    d = json.loads(LIBRO.read_text(encoding="utf-8")) if LIBRO.exists() else {"inicio": None, "ops": [], "valor": []}
+    for o in d["ops"]:  # hasta el 29-dic-2026 las de verdad pagaban dos veces la diferencia entre compra y venta
+        if o.get("precio_salida") and not o.get("control"):
+            mk.calificar(o, mk.comision(o["simbolo"]))
+    return d
 
 
 def guardar(d: dict) -> None:
@@ -300,14 +416,44 @@ def informe(d: dict, uni: dict[str, str], valor: float, spy: float | None, hecho
     return "\n".join([
         "# PROBABLE en todos los mercados", "",
         f"Cuenta paper aparte: **dinero simulado**. Última pasada: {ahora.astimezone(LIMA):%d-%m-%Y %H:%M} Lima ({ahora:%H:%M} UTC).", "",
-        f"- **Va ganando US$ {gano:+,.2f}** desde el {ini['fecha'][:10]}, con US$ {ini['valor']:,.0f}.{contra}",
+        f"- **Va {'perdiendo' if gano < 0 else 'ganando'} US$ {abs(gano):,.2f}** desde el {ini['fecha'][:10]}, con US$ {ini['valor']:,.0f}.{contra}",
         f"- {len(mk.abiertas(ops))} operaciones abiertas en {len({o['simbolo'] for o in mk.abiertas(ops)})} de {len(uni)} activos.",
+        (f"- Dinero trabajando: {100 * sum(o['usd_entrada'] for o in mk.abiertas(ops)) / valor:.0f} %"
+        f" (de eso, {100 * sum(o['usd_entrada'] for o in mk.abiertas(ops) if o['lectura'] == 'relleno') / valor:.0f} % espera en el relleno a que otra operación lo pida)."),
         "- La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.", "",
         "## Por mercado", "", cab.format("mercado"), *_tabla(reales, lambda o: o["grupo"]), "",
         "## Por razón", "", cab.format("razón"), *_tabla(reales, lambda o: mk.razon(o["lectura"], o.get("plazo", "")).strip()),
         *_tabla(monedas, lambda o: "moneda al aire (control, sin órdenes)"), "",
         "Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero subiendo.", "",
         "## Última pasada", "", *([f"- {x}" for x in hecho] or ["- Nada que cambiar."]), ""])
+
+
+def _reparto(cli, uni: dict[str, str]) -> tuple[float, dict[str, tuple[float, float]]]:
+    """(patrimonio, mercado → (dólares puestos, ganancia sin cerrar)). Un corto cuenta en negativo. Solo lee."""
+    valor, out = float(cli.get_account().equity), {}
+    grupo = {s.replace("/", ""): g for s, g in uni.items()} | {"VOO": "EE. UU."}
+    for p in cli.get_all_positions():
+        g = grupo.get(p.symbol.replace("/", ""), "otros")
+        usd, gana = out.get(g, (0.0, 0.0))
+        out[g] = (usd + float(p.market_value or 0), gana + float(p.unrealized_pl or 0))
+    return valor, out
+
+
+def comparar(d: dict, nueva, siempre, uni: dict[str, str], spy: float | None, ahora: datetime) -> list[str]:
+    """Las dos cuentas paper lado a lado, contadas desde la misma hora. No manda órdenes en ninguna."""
+    (a, ra), (b, rb) = _reparto(nueva, uni), _reparto(siempre, uni)
+    ini = d.setdefault("duelo", {"fecha": ahora.isoformat(timespec="seconds"), "nueva": a, "siempre": b, "spy": spy})
+    pa, pb = 100 * (a / ini["nueva"] - 1), 100 * (b / ini["siempre"] - 1)
+    ps = 100 * (spy / ini["spy"] - 1) if spy and ini.get("spy") else None
+    va = "Van iguales" if abs(pa - pb) < 0.005 else f"Va ganando **la {'nueva' if pa > pb else 'de siempre'}** por {abs(pa - pb):.2f} puntos"
+    desde = datetime.fromisoformat(ini["fecha"]).astimezone(LIMA)
+    filas = [f"| {g} | {100 * ra.get(g, (0, 0))[0] / a:.0f} % | {ra.get(g, (0, 0))[1]:+,.0f} | {100 * rb.get(g, (0, 0))[0] / b:.0f} % | {rb.get(g, (0, 0))[1]:+,.0f} |"
+             for g in sorted(set(ra) | set(rb))]
+    return ["## Las dos cuentas, desde la misma hora", "",
+            f"{va}, desde el {desde:%d-%m-%Y %H:%M} Lima: nueva {pa:+.2f} %, de siempre {pb:+.2f} %" + (f", SPY {ps:+.2f} %." if ps is not None else "."), "",
+            "Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):", "",
+            "| mercado | nueva | gana | de siempre | gana |", "|---|---:|---:|---:|---:|", *filas, "",
+            "La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte el dinero entre sus libros, cada uno con su regla.", ""]
 
 
 def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
@@ -342,7 +488,12 @@ def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
     hoy = ahora.astimezone(NY).date().isoformat()
     primero = next((v for f, v in d["valor"] if f == hoy), valor)
     frenado = valor <= primero * (1 - PERDIDA_DIA)
-    cierran, nuevas = decidir(d["ops"], uni, vs, pensar_cerebro(list(uni), ahora), medido, valor, ahora, bolsa, not frenado)
+    cotiza, fallas = cotizar([s for s in uni if mk.es_cripto(s)]), d.setdefault("fallas", {})
+    pausa = en_pausa(fallas, ahora)
+    cierran, nuevas = decidir(d["ops"], uni, vs, pensar_cerebro(list(uni), ahora), medido, valor, ahora, bolsa, not frenado, cotiza, pausa)
+    if bolsa:
+        fuera, dentro = rellenar(d["ops"], uni, vs, cierran, nuevas, valor, ahora, not frenado)
+        cierran, nuevas = cierran + fuera, nuevas + dentro
     if not enviar:
         for o, m in cierran:
             print(f"cerraría {o['simbolo']} ({o['lectura']}): {m}")
@@ -352,14 +503,27 @@ def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
         return
     if hoy not in {f for f, _ in d["valor"]}:
         d["valor"].append([hoy, valor])
-    precios = {s: float(v.close.iloc[-1]) for s, v in vs.items() if mk.es_cripto(s) or bolsa}
+    precios = {s: precio_ahora(float(v.close.iloc[-1]), cotiza.get(s))[0] for s, v in vs.items() if mk.es_cripto(s) or bolsa}
     guardar(d)
     hecho = avisos + (["perdió 2 % en el día: hoy no abre nada más"] if frenado else [])
+    if pausa:
+        hecho.append(f"Alpaca acepta la orden y no la llena en {', '.join(sorted(pausa))}: reintento cada {DESCANSO.seconds // 3600} horas")
+    rotas = [s for s, v in vs.items() if s in cotiza and (mk.velas_rotas(v.close.to_numpy(float)) or precio_ahora(float(v.close.iloc[-1]), cotiza[s])[1])]
+    if rotas:
+        hecho.append(f"velas que no cuadran en {', '.join(sorted(rotas))}: ahí no leo el gráfico")
     try:
-        hecho += ejecutar(cli, d["ops"], cierran, nuevas, sobra, uni | {s: "EE. UU." for s in todos if s not in uni}, reglas, medido, precios, ahora)
+        hecho += ejecutar(cli, d["ops"], cierran, nuevas, sobra, uni | {s: "EE. UU." for s in todos if s not in uni}, reglas, medido, precios, ahora,
+                          cotiza, fallas, float(cli.get_account().cash))
     finally:
         guardar(d)  # lo que sí se llenó queda anotado aunque algo falle
-    INFORME.write_text(informe(d, uni, float(cli.get_account().equity), spy, hecho, ahora), encoding="utf-8")
+    texto = informe(d, uni, float(cli.get_account().equity), spy, hecho, ahora)
+    try:
+        duelo = comparar(d, cli, _cliente(os.getenv("ALPACA_API_KEY") or "", os.getenv("ALPACA_SECRET_KEY") or ""), uni, spy, ahora)
+        texto = texto.replace("## Por mercado", "\n".join([*duelo, "## Por mercado"]), 1)
+        guardar(d)
+    except Exception as e:  # noqa: BLE001 — la comparación solo informa: no frena la pasada
+        print(f"::warning::no pude comparar las dos cuentas: {str(e)[:200]}")
+    INFORME.write_text(texto, encoding="utf-8")
     print("\n".join(hecho) or "Nada que cambiar.")
 
 

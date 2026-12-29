@@ -2642,6 +2642,19 @@
    "referencia": "L-MM13"
   },
   {
+   "id": "OPS-mercados",
+   "que": "primera noche de la cuenta de todos los mercados: 47 de 49 operaciones cerradas de coins perdieron",
+   "resultado": "falla",
+   "causas": [
+    "costos",
+    "ruido",
+    "operacion"
+   ],
+   "porque": "Más mala noche y costos que falla de código: 41 de las 56 entradas en vivo son las mismas que la regla hace con las velas del día, y ese día la regla sola ganó en 7,5 % de 53 (en 16 de los últimos 18 días perdió en promedio). Doce entraron juntas a las 04:02 UTC, cerca del máximo, y casi todas salieron en la misma bajada: es una apuesta repetida, no 49. Sí hubo cuatro fallas: el libro cobraba dos veces la diferencia entre compra y venta (−176 pb anotados, −154 de verdad); las velas de TRUMP iban 42 % lejos del precio real y su freno quedó a 30 %; HYPE, LDO, POL y WIF aceptaron 31 órdenes cada una sin llenar ninguna; y al cancelar se leía el llenado demasiado pronto.",
+   "rasgos": [],
+   "referencia": "L-TM2"
+  },
+  {
    "id": "OPS-reloj",
    "que": "Trabajos importantes que dependían solo del reloj de GitHub",
    "resultado": "falla",

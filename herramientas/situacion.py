@@ -16,6 +16,7 @@ from herramientas import (
     paper_fomc,
     paper_intradia,
     paper_rebalanceo,
+    paper_relleno,
     paper_subastas,
 )
 from herramientas import pronostico_diario as pdx
@@ -86,6 +87,8 @@ def main() -> None:
     # para que la conciliación no los tome por descuadre y se informan aparte.
     cortos = paper_subastas.abiertas()
     # La base de PROBABLE real (SPY siempre invertido) y los pares de fin de mes tampoco son de los libros diarios.
+    # El relleno (VOO) es un libro aparte: no hay pronóstico ni decisión por ese símbolo.
+    relleno = posiciones.pop(paper_relleno.SIMBOLO, None) if paper_relleno.leer() else None
     apartadas = [cortos, paper_base.abiertas(), paper_rebalanceo.abiertas()]
     for grupo in apartadas:
         for s, q in grupo.items():
@@ -102,6 +105,8 @@ def main() -> None:
     aviso = paper_intradia.aviso_latidos(ahora.astimezone(paper_intradia.NY).date().isoformat())
     if aviso:
         avisos.append(aviso)
+    if relleno:
+        avisos.append(f"El dinero que ningún libro usa está en VOO ({relleno['cantidad']:g} acciones, simulación); se vende cuando otro libro lo pide.")
     for s, q in cortos.items():
         avisos.append(f"Posición de evento abierta (simulación): {s} en corto {-q:g} acciones antes de la subasta del Tesoro "
                       "(libro subastas_previa o su placebo); se recompra al cierre del día de la subasta.")
