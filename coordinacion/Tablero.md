@@ -11,6 +11,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **No vota ni ordena.** No se probó con precios pasados porque sus operaciones son de 2025–2026, años guardados para el examen final. Solo se califica hacia adelante, y si el error es como el de LAB-T4, con un año de datos solo se vería una ventaja de 15 a 27 % al año.
 - **Siguiente:** ver la primera corrida con estas fuentes. Las primeras apuestas de cripto aparecen desde la segunda, porque la primera solo guarda la foto.
 
+## 29 de diciembre de 2026 · Claude · PROBABLE sigue el hilo: cada resultado le deja la siguiente pregunta
+
+- **Pedido de Rivera (14:31 de Lima):** que siga sin parar, desarrollando lo suyo, y que «cada descubrimiento genere una nueva pregunta».
+- **Qué faltaba:** el experimentador ya elegía y probaba unas 200 ideas por tanda, pero de lo que fallaba no preguntaba por qué.
+- **Ahora (`probable/flujo.py`):** mira la razón de cada resultado y pregunta eso (¿era el activo?, ¿pocos casos?, ¿el costo?, ¿solo un tipo de mercado?, ¿otro día?). Lo anota con su porqué, lo prueba en la misma corrida, hasta cinco vueltas, y lo que queda pasa a la tanda siguiente. Cada hilo dura cinco preguntas como mucho.
+- **Sin engañarse:** la tanda no crece (70 % ideas sueltas, 30 % hilo), el examen es el de siempre y lo que pasó en 2022–24 nunca decide una pregunta. En 12 mercados al azar, 0 hallazgos. Ahí las preguntas pasan la primera parte más que las ideas sueltas (5,6 % contra 1,2 %): esa mejora no es prueba de nada.
+- **Dónde verlo:** `coordinacion/Hilo.md` en la rama `experimentador`, o preguntándole «¿en qué estás pensando?».
+- **Límite:** solo pregunta sobre los datos que ya sabe leer. Una fuente nueva todavía hay que conectársela.
+
 ## 29 de diciembre de 2026 · Claude · Entradas de US$ 12 en coins
 
 - **Decisión de Rivera (tarjeta, 13:48 Lima):** cada entrada por gráfico en coins y memecoins de la cuenta de todos los mercados baja a US$ 12, desde unos US$ 40. En 2022–2024 esas entradas se comieron 48,5 % del dinero inicial, casi todo en costos.
