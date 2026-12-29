@@ -9,6 +9,13 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Corregido:** se cobraba dos veces la diferencia entre compra y venta (las notas viejas se recalculan solas: −154 pb y no −176); no se entra si la vela no cuadra con la cotización de ahora o trae un salto absurdo (TRUMP); lo que Alpaca no llena a mercado se prueba con precio límite y, si falla 3 veces, descansa 6 horas (HYPE, LDO, POL y WIF); se espera a que una cancelación termine.
 - **No cambia:** las lecturas, los montos ni la frecuencia. Lección L-TM2.
 
+## 29 de diciembre de 2026 · Claude · Las miles de cuentas se trabaron en su primera hora: arreglo y aviso solo
+
+- **Qué pasó:** arrancaron a las 9:35 de Lima y se trabaron a las 9:45. Un dato que solo aparece con dibujos reales no se podía guardar, y la prueba automática usaba una lista de dibujos vacía. Volvieron a las 10:25 y recalcularon la mañana ([PR 328](https://github.com/kriveraj-spec/probable/pull/328)).
+- **Pedido de Rivera:** «que no pasen esas cosas, corrige y aprende».
+- **Qué cambia:** cada madrugada se ensaya la última sesión completa con precios y dibujos reales, en los tres grupos de mercados. Si una vuelta falla, toma el código nuevo de main, lo intenta otra vez y, si sigue mal, lo escribe arriba de su informe. Si el día termina con alguna trabada, la corrida queda en rojo.
+- **Lección:** L-OP1.
+
 ## 29 de diciembre de 2026 · Claude · Revisión de la mañana: qué hace sola la indagación y su límite
 
 - **Lecturas:** 26 el 28 de diciembre (UTC), sin fuentes caídas. Calificó 25 casos en que leyó algo sin esperar nada fuera de lo normal: ninguno se movió fuerte y lo normal eran 7. Decía «todavía no venció ninguna expectativa»; ahora lo cuenta.
