@@ -47,3 +47,11 @@ jobs:
         run: uv run --locked ruff check .
       - name: Pruebas
         run: uv run --locked pytest -o addopts='' -q
+      # Al final: lo de arriba prueba el respaldo en Python. Si Blood no se puede bajar, el PR no se frena.
+      - name: Compilar Blood (opcional)
+        id: blood
+        continue-on-error: true
+        run: bash herramientas/compilar_blood.sh
+      - name: Blood da lo mismo que Python
+        if: steps.blood.outcome == 'success'
+        run: uv run --locked pytest -o addopts='' -q tests/test_blood.py tests/test_miles.py tests/test_laboratorio.py
