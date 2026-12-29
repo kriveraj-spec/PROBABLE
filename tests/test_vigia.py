@@ -66,6 +66,17 @@ def test_dinero_quieto():
     assert [round(d["quieto"]) for d in v.dinero(m, lib, c, {"UNI/USD": 11.0})] == [5, 56, 670]
 
 
+def test_el_relleno_no_es_dinero_quieto_ni_una_operacion_trabada():
+    f = {"simbolo": "VOO", "precio": None, "patrimonio": 1000.0, "usado_por_otros": 600.0}
+    filas = [f | {"llenada": 4.0}, f | {"llenada": -1.0}, f | {"llenada": None}]
+    lib = {"a": {"efectivo": 400.0, "historia": [["2026-12-09", 100.0], ["2026-12-28", 103.0]]}}
+    d, = v.dinero({}, lib, {}, {"VOO": 100.0}, "", filas)
+    assert (d["quieto"], d["vale"]) == (100.0, 1000.0)
+    ops = v.de_paper({}, [], [], {"VOO": 100.0}, filas) + v.de_mercados(_merc(lectura="relleno", simbolo="SPY", objetivo=None, freno=None, vence=None), {"SPY": 9.0})
+    assert [o["activo"] for o in ops] == ["VOO", "SPY"] and all("pide ese dinero" in o["sale"] for o in ops)
+    assert v.revisar_operaciones(ops, [], [], h("2027-03-01T16:00")) == []
+
+
 def test_avisa_si_no_cierra_a_su_hora():
     ops = v.de_mercados(_merc(), {"UNI/USD": 10.0})
     assert v.revisar_operaciones(ops, [], [], h("2026-12-29T14:40")) == []

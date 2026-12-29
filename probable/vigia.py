@@ -106,6 +106,9 @@ def _op(libro: str, clave: str, activo: str, que: str, abierta: str, lado: int =
             "sale": sale, **mas}
 
 
+SIN_PLAZO = {"presencia": "no tiene: está siempre en ese mercado", "relleno": "cuando otra operación pide ese dinero"}
+
+
 def de_mercados(d: dict, precios: dict[str, float]) -> list[dict]:
     """La cuenta aparte de todos los mercados: objetivo, freno y plazo de cada operación."""
     out = []
@@ -127,12 +130,13 @@ def de_mercados(d: dict, precios: dict[str, float]) -> list[dict]:
                 mas["falta_pct"] = round((o["objetivo"] / p - 1) * 100, 2)
                 mas["al_freno_pct"] = round((o["freno"] / p - 1) * 100, 2)
         out.append(_op("todos los mercados", o["id"], o["simbolo"], f"{o['lectura']} {o.get('plazo') or ''}".strip(), o["abierta"], 1, o["precio"], p,
-                       limite, "no tiene: está siempre en ese mercado" if o["lectura"] == "presencia" else "", usd=o.get("usd_entrada"),
+                       limite, SIN_PLAZO.get(o["lectura"], ""), usd=o.get("usd_entrada"),
                        control=bool(o.get("control")), **mas))
     return out
 
 
-def de_paper(libros: dict, horas: list[dict], pares: list[dict], precios: dict[str, float]) -> list[dict]:
+def de_paper(libros: dict, horas: list[dict], pares: list[dict], precios: dict[str, float],
+             relleno: list[dict] | None = None) -> list[dict]:
     """La cuenta paper de siempre: operaciones de horas, pares de fin de mes y libros de largo plazo."""
     out = []
     for o in horas:
@@ -149,7 +153,17 @@ def de_paper(libros: dict, horas: list[dict], pares: list[dict], precios: dict[s
             if abs(q) > 1e-6:
                 out.append(_op("paper, largo plazo", f"{nombre}|{s}", s, nombre, "", 1 if q > 0 else -1, None, precios.get(s), None,
                                "lo decide cada noche con su regla", control=nombre.startswith(("azar", "aleatorio"))))
+    for s, q in en_relleno(relleno or []).items():
+        out.append(_op("paper, largo plazo", f"relleno|{s}", s, "relleno", "", 1, None, precios.get(s), None, SIN_PLAZO["relleno"]))
     return out
+
+
+def en_relleno(filas: list[dict]) -> dict[str, float]:
+    """Lo que tiene puesto el libro que ocupa el dinero libre: la suma de lo llenado."""
+    c: Counter = Counter()
+    for f in filas:
+        c[f["simbolo"]] += f.get("llenada") or 0.0
+    return {s: q for s, q in c.items() if q > 1e-6}
 
 
 def de_cuentas(estado: dict) -> list[dict]:
@@ -335,7 +349,8 @@ def resumen(ops: list[dict]) -> list[dict]:
     return out
 
 
-def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float], mercados_md: str = "") -> list[dict]:
+def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float], mercados_md: str = "",
+           relleno: list[dict] | None = None) -> list[dict]:
     """Cuánto lleva cada cuenta desde que empezó, con el último valor que publicó, cuánto habría dado quedarse con SPY y
     cuánto está quieto: lo que no está puesto en ninguna operación."""
     out, spy = [], precios.get("SPY")
@@ -345,6 +360,10 @@ def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float
         out.append({"cuenta": f"paper de siempre ({len(h)} libros)", "inicio": a, "va": b - a, "desde": min(x[0][0] for x in h), "dato": max(x[-1][0] for x in h),
                     "spy_pct": 100 * (spy_quieto[-1][1] / spy_quieto[0][1] - 1) if spy_quieto else None,
                     "quieto": sum(max(x.get("efectivo", 0.0), 0.0) for x in libros.values()), "vale": b})
+        if relleno:  # la cuenta entera: lo que no usa ningún libro ni el relleno
+            u = relleno[-1]
+            puesto = sum(q * precios.get(s, u.get("precio") or 0.0) for s, q in en_relleno(relleno).items())
+            out[-1] |= {"vale": u["patrimonio"], "quieto": max(u["patrimonio"] - u["usado_por_otros"] - puesto, 0.0)}
     if mercados.get("inicio") and mercados.get("valor"):
         i, (dia, v) = mercados["inicio"], mercados["valor"][-1]  # el libro solo guarda el primer valor de cada día
         if m := re.search(r"Va ganando US\$ ([+-][\d,.]*\d)", mercados_md):  # el de la última pasada está en su informe
