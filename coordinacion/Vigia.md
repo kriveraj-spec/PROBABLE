@@ -26,7 +26,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 124 | 44 de 124 | -0.66 % | 43 |
+| todos los mercados | 124 | 44 de 124 | -0.65 % | 43 |
 | paper, fin de mes | 5 | 3 de 5 | +0.13 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -42,8 +42,8 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | TRUMP/USD | ruptura corta | todos los mercados | -1.10 % | +94.97 % | -34.74 % | 60 % | -3 % | estancada | 29-12 21:32 |
-| FIL/USD | ruptura larga | todos los mercados | -2.42 % | +8.29 % | -1.22 % | 13 % | -67 % | cerca del freno | 01-01 01:02 |
-| FIL/USD | rebote corta | todos los mercados | -0.24 % | +3.02 % | -1.57 % | 6 % | -13 % | en plan | 30-12 04:32 |
+| FIL/USD | ruptura larga | todos los mercados | -2.39 % | +8.26 % | -1.25 % | 13 % | -66 % | cerca del freno | 01-01 01:02 |
+| FIL/USD | rebote corta | todos los mercados | -0.21 % | +2.99 % | -1.60 % | 6 % | -12 % | en plan | 30-12 04:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.61 % | +1.14 % | -1.76 % | 42 % | 35 % | en plan | 31-12 16:00 |
