@@ -2,6 +2,23 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · PROBABLE sabe qué lo haría cambiar de idea, y lo vivido puede callar una señal
+
+- **Pedido de Rivera:** «que funcione bien su indagación y toma de decisiones principalmente».
+- **Problema encontrado:** su voto a favor del empleo no se quitaba ni con 400 casos en vivo sin ganar nada. Su historia pesaba tanto que la realidad no podía desmentirla.
+- **Arreglo:** con 20 casos en vivo o más, si una señal no gana nada y queda claramente por debajo de lo que prometía su historia, deja de votar. Solo puede quitar votos, nunca darlos. Queda fijado sin ningún caso en vivo calificado.
+- **Medido con 1.500 vidas simuladas de la señal de empleo, 12 años:** si ya no vale nada, la calla en 76 de 100; si pierde 10 pb, en 95; si sigue valiendo lo de su historia, la calla en falso en 14.
+- **Nuevo en su informe:** «Qué me haría cambiar de idea», con cuántos casos y años faltan por señal. La más cercana es la víspera de la Fed: 9 casos como los de su historia.
+- **Qué cambia hoy:** ningún voto ni tamaño. Solo el consejo ficticio; ninguna orden.
+
+## 28 de diciembre de 2026 · Claude · Poner menos cuando el mercado está revuelto no se adopta (LAB-VP1)
+
+- **Pedido de Rivera:** «que funcione bien su indagación y toma de decisiones principalmente».
+- **Prueba:** si darle a cada caso un tamaño según lo revuelto que estaba el grupo antes de entrar deja ver mejor las ganancias ([protocolo](../investigacion/LAB_VP1.md)). 300 canastas, cuatro tramos, una sola prueba.
+- **Resultado:** las falsas alarmas quedan bien. Si la señal gana igual siempre, se ve 22 % y 13 % más clara en los tramos con crisis. Si gana más cuando hay movimiento, solo 5 % y 4 %; pedía 10 % en los dos supuestos ([resultados](../investigacion/LAB_VP1_resultados.md)).
+- **Qué cambia:** nada en sus tandas ni en sus tamaños. No se ajusta la regla para que pase.
+- **Lección:** L-VP1.
+
 ## 29 de diciembre de 2026 · Claude · Más dinero y préstamo: agranda, no mejora (LAB-MC4)
 
 - **Pedido de Rivera:** «para que sea más certero, meterle mayor cantidad de dinero, más ganancias, más apalancamiento».

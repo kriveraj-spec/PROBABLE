@@ -144,3 +144,31 @@ def test_la_mente_usa_el_consejo():
     j = "\n".join(m.juntar(m.Saber(piezas=co.leer_piezas(), consejo=[freno]), datetime(2027, 1, 7, 15, 0, tzinfo=UTC)))
     assert "no entro" in j and "Hoy sí hay algo que pesa" not in j and "2027-01-07 al cierre: acciones" not in j
     assert any("se ganaron votar" in p.texto for p in m.pensar(s, AHORA))
+
+
+# ---------------------------------------------------------------- cambiar de idea
+def _con_historia(**k):
+    return {"id": "x", "nombre": "x", "papel": "direccion", "paso": True, "lab": "L", "regla": {"evento": "fomc"},
+            "evidencia": {"media_pb": 20.0, "error_pb": 6.0, "n": 170}, **k}
+
+
+def test_lo_vivido_puede_desmentir_la_historia_pero_no_dar_votos():
+    p = _con_historia()
+    assert co.pesar(p)["vota"]
+    malo = {"n": 60, "media_pb": -2.0, "error_pb": 9.0, "aciertos": 28}
+    assert not co.pesar(p, malo)["vota"] and "dejo de hacerle caso" in co.pesar(p, malo)["motivo"]
+    assert co.pesar(p, malo)["peso"] == 0
+    assert not co.desmentida(p, {**malo, "n": 19})  # pocos casos
+    assert not co.desmentida(p, {**malo, "media_pb": 1.0, "error_pb": 1.0})  # gana algo: no se calla por ganar menos
+    assert not co.desmentida(p, {**malo, "error_pb": 40.0})  # puede ser mala suerte
+    floja = _con_historia(evidencia={"media_pb": 1.0, "error_pb": 6.0, "n": 170})
+    assert not co.pesar(floja, malo)["vota"]
+
+
+def test_dice_cuantos_casos_la_harian_cambiar():
+    si, no = _con_historia(), _con_historia(evidencia={"media_pb": 19.0, "error_pb": 9.0, "n": 66})
+    a, b = co.cambiaria(si), co.cambiaria(no)
+    assert a["vota"] and a["casos"] >= co.VIVO_MIN and a["anos"] == round(a["casos"] / 8, 1)
+    assert not b["vota"] and 0 < b["casos"] < 60
+    assert co.cambiaria(_con_historia(paso=False)) is None
+    assert "dejaría de hacerle caso" in co.cambios([si], [])[0] and "le haría caso" in co.cambios([no], [])[0]

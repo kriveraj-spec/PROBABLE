@@ -1024,3 +1024,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa tamaño 1x, 2x, 3x y escalera según las 120 sesiones anteriores, con préstamo y quiebra, en las cuentas elegidas cada 20 sesiones de LAB-MC1 y LAB-MC2, con frecuencia diaria.
 En diseño no la superó: p = 0.529 (umbral 0.05), exceso medio -0.002 %, 3 variante(s). Hacían falta las dos al 1,67 % en algún mundo; se anota la p mayor del mejor, coins. Escalera, crecimiento por sesión: coins +3,50 pb (p 0,236) y −0,23 contra 1x (p 0,529); bolsa +0,99 (p 0,209) y −0,30 (p 0,807); otros mercados −0,21 (p 0,914) e igual que 1x (p 1,0). La potencia queda en la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC4.md`.
+
+### LAB-VP1: Si dar a cada caso un tamaño según lo revuelto del grupo antes de entrar deja ver mejor las ganancias, sin falsas alarmas de más; método
+
+Usa claridad y falsas alarmas de canastas de industrias con tamaño según la dispersión reciente del grupo, 2004-2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VP1_resultados.md`.

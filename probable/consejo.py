@@ -39,10 +39,10 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
 NY = ZoneInfo("America/New_York")
-VERSION = 2
+VERSION = 3  # 28-dic-2026: lo vivido puede desmentir la historia (`desmentida`)
 TAU = 2.5  # pb: cuánto creemos, antes de ver nada, que puede dar una señal pública (LAB-CAL1 y LAB-CAL2)
 TAU_INICIAL = 20.0  # la del 23 al 25-dic-2026
-PRIMERA = {"tau": TAU_INICIAL, "con_vieja": False}  # la cuenta de la versión 1, para repetir los laboratorios hechos con ella
+PRIMERA = {"tau": TAU_INICIAL, "con_vieja": False, "desmiente": False}  # la cuenta de la versión 1, para repetir los laboratorios hechos con ella
 VOTA_DESDE = 0.80
 VIVO_MIN = 20
 ALFA = 0.05
@@ -93,7 +93,18 @@ def _pct(p: float) -> str:
     return "más de 99 %" if p > 0.99 else f"{100 * p:.0f} %"
 
 
-def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1, tau: float = TAU, con_vieja: bool = True) -> dict:
+def desmentida(pieza: dict, vivo: dict | None) -> bool:
+    """¿Lo vivido contradice su historia? Con 20 casos o más, no gana nada y queda claramente por debajo de lo prometido
+    (una cola, 5 % por mirada; mirando 12 años se calla en falso cerca de 14 de 100 veces). Solo puede quitar un voto, nunca darlo. Fijado el 28-dic-2026, sin casos en vivo."""
+    ev, vivo = pieza.get("evidencia") or {}, vivo or {}
+    e = error_pb(ev)
+    if vivo.get("n", 0) < VIVO_MIN or not vivo.get("error_pb") or not e or vivo["media_pb"] > 0:
+        return False
+    return (ev["media_pb"] - vivo["media_pb"]) / math.hypot(e, vivo["error_pb"]) > _Z.inv_cdf(1 - ALFA)
+
+
+def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1, tau: float = TAU, con_vieja: bool = True,
+          desmiente: bool = True) -> dict:
     """Peso de una pieza: pb esperados tras encoger, probabilidad de que la ventaja sea real, si vota y por qué."""
     r = {"id": pieza["id"], "espero_pb": 0.0, "prob": 0.5, "peso": 0.0, "vota": False, "credito": 0.5 ** len(pieza.get("dudas") or [])}
     if pieza["papel"] != "direccion":
@@ -123,6 +134,10 @@ def pesar(pieza: dict, vivo: dict | None = None, intentan: int = 1, tau: float =
     dudas = pieza.get("dudas") or []
     peso = max(0.0, media) * 0.5 ** len(dudas)
     vota = prob >= VOTA_DESDE and peso > 0
+    if vota and desmiente and desmentida(pieza, vivo):
+        return {**r, "espero_pb": round(media, 1), "prob": round(prob, 3),
+                "motivo": f"en vivo da {vivo['media_pb']:+.0f} pb por caso en {vivo['n']} casos y su historia prometía "
+                          f"{ev['media_pb']:+.0f}; es difícil que sea solo mala suerte, así que dejo de hacerle caso"}
     motivo = f"espero {media:+.1f} pb tras encoger ({_pct(prob)} de que la ventaja sea real)"
     if dudas:
         motivo += f"; pesa {'la mitad' if len(dudas) == 1 else 'un cuarto' if len(dudas) == 2 else 'menos'} por: " + "; ".join(dudas)
@@ -139,6 +154,47 @@ def pesos(piezas: list[dict], registros: list[dict], **cuenta) -> dict[str, dict
 
 
 # ---------------------------------------------------------------- qué viene y qué decide
+POR_ANO = {"fomc": 8, "empleo": 8, "fin_mes": 12, "fin_anio": 1}  # entradas al año; empleo, solo con el mercado al alza
+MAX_CASOS = 400
+
+
+def cambiaria(pieza: dict, vivo: dict | None = None) -> dict | None:
+    """Cuántos casos nuevos harían falta para cambiar el voto de una pieza que pasó su prueba: si vota, ganando cero en
+    promedio; si no vota, ganando lo mismo que en su historia. Usa la misma cuenta que `pesar`; no cambia ningún voto."""
+    ev, vivo = pieza.get("evidencia") or {}, vivo or {}
+    e = error_pb(ev)
+    if pieza["papel"] != "direccion" or pieza.get("paso") is not True or not e or not ev.get("n"):
+        return None
+    vota = pesar(pieza, vivo)["vota"]
+    n0, m0, sd = vivo.get("n", 0), vivo.get("media_pb") or 0.0, e * math.sqrt(ev["n"])
+    media = 0.0 if vota else float(ev["media_pb"])
+    casos = None
+    for k in range(1, MAX_CASOS + 1):
+        n = n0 + k
+        x = {"n": n, "media_pb": (n0 * m0 + k * media) / n, "error_pb": sd / math.sqrt(n), "aciertos": 0}
+        if pesar(pieza, x)["vota"] != vota:
+            casos = k
+            break
+    por = POR_ANO.get((pieza.get("regla") or {}).get("evento"))
+    return {"pieza": pieza["id"], "vota": vota, "media_pb": media, "casos": casos, "anos": round(casos / por, 1) if casos and por else None}
+
+
+def frase_cambiaria(nombre: str, c: dict) -> str:
+    si = "dejaría de hacerle caso" if c["vota"] else "le haría caso"
+    como = "sin ganar nada en promedio" if c["vota"] else f"ganando {c['media_pb']:+.0f} pb en promedio, como en su historia"
+    if c["casos"] is None:
+        return f"{nombre}: {si} con más de {MAX_CASOS} casos nuevos {como}; solo con casos en vivo no va a cambiar pronto."
+    tiempo = "" if c["anos"] is None else f", unos {c['anos']:.0f} años" if c["anos"] >= 1.5 else ", alrededor de un año"
+    return f"{nombre}: {si} tras {c['casos']} casos nuevos {como}{tiempo}."
+
+
+def cambios(piezas: list[dict], registros: list[dict]) -> list[str]:
+    """Lo que la haría cambiar de idea, de lo más cercano a lo más lejano."""
+    vivo = vivido(registros)
+    c = [(p["nombre"], x) for p in piezas if (x := cambiaria(p, vivo.get(p["id"])))]
+    return [frase_cambiaria(n, x) for n, x in sorted(c, key=lambda y: (y[1]["casos"] is None, y[1]["anos"] or 0, y[1]["casos"] or 0))]
+
+
 def agenda(piezas: list[dict], ses: list[date], eventos: dict[str, list[date]], hoy: date, hasta: date) -> list[dict]:
     """Entradas con fecha conocida entre `hoy` y `hasta`. `ses` son sesiones reales; `eventos`, calendarios ya
     publicados. No se adivina ninguna fecha."""
@@ -465,5 +521,7 @@ def informe(piezas: list[dict], w: dict[str, dict], voces: list[dict], registros
     if miradas:
         L += ["", "## Los plazos antes y durante cada operación", ""] + [f"- {r['dia']}, {por[r['pieza']]['nombre']}: {frase_plazos(r)}"
                                                                   for r in reversed(miradas)]
+    if giros := cambios(piezas, registros):
+        L += ["", "## Qué me haría cambiar de idea", ""] + [f"- {f}" for f in giros]
     L += ["", "## ¿Sirve pesar así?", "", frase_marcador(registros), ""]
     return "\n".join(L)
