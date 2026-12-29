@@ -29,6 +29,12 @@ MIN_ELEGIR, MIN_VERIFICAR = 300, 100
 CIERRE = time(16, 0)
 
 
+def cierre(d: date) -> time:
+    """Hora de cierre de la NYSE en una sesión: 13:00 el 3 de julio, el 24 de diciembre y el viernes tras Acción de Gracias."""
+    corto = (d.month, d.day) in ((7, 3), (12, 24)) or (d.month == 11 and d.weekday() == 4 and 23 <= d.day <= 29)
+    return time(13, 0) if corto else CIERRE
+
+
 def empresas(wikitexto: str) -> pd.DataFrame:
     """Símbolo, fecha en que entró al índice y número de la SEC de cada empresa de la lista."""
     filas = []
@@ -75,7 +81,7 @@ def eventos(a: pd.DataFrame, horas: pd.Series, e: pd.DataFrame, ses: list[date])
     filas, resultados = set(), set()
     for sim, h, items in zip(a.simbolo, horas, a["items"], strict=True):
         i = int(np.searchsorted(s, np.datetime64(h.date())))
-        if i < len(ses) and ses[i] == h.date() and h.time() >= CIERRE:
+        if i < len(ses) and ses[i] == h.date() and h.time() >= cierre(ses[i]):
             i += 1
         if i >= len(ses) or h.date() < desde[sim]:
             continue
@@ -102,12 +108,13 @@ def medir(ev: pd.DataFrame, o: pd.DataFrame, c: pd.DataFrame, miembros: pd.DataF
                 medias[f.i] = [float(np.nanmean(np.where(M[f.i], x, np.nan))) for x in (C[f.i] / C[f.i - 1] - 1, C[d1] / O[d0] - 1)]
         r1, r = C[f.i, j] / C[f.i - 1, j] - 1 - medias[f.i][0], C[d1, j] / O[d0, j] - 1 - medias[f.i][1]
         if np.isfinite(r1) and np.isfinite(r):
-            filas.append((f.simbolo, f.clase, ses[d0], r1, r, lab39.costo(f.simbolo) + lab39.costo("SPY")))
-    return pd.DataFrame(filas, columns=["simbolo", "clase", "entrada", "reaccion", "exceso", "costo"])
+            filas.append((f.simbolo, f.clase, ses[d0], ses[d1], r1, r, lab39.costo(f.simbolo) + lab39.costo("SPY")))
+    return pd.DataFrame(filas, columns=["simbolo", "clase", "entrada", "salida", "reaccion", "exceso", "costo"])
 
 
 def resumen(t: pd.DataFrame, clase: str, modo: str, tramo: tuple[date, date]) -> dict:
-    x = t.loc[(t.clase == clase) & (t.entrada >= tramo[0]) & (t.entrada <= tramo[1])]
+    """Solo operaciones que entran y salen dentro del tramo: elegir no puede usar ningún precio de la verificación."""
+    x = t.loc[(t.clase == clase) & (t.entrada >= tramo[0]) & (t.salida <= tramo[1])]
     if x.empty:
         return {"casos": 0}
     signo = {"comprar": 1.0, "vender": -1.0}.get(modo, np.sign(x.reaccion))

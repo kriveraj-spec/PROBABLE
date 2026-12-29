@@ -71,3 +71,13 @@ def test_entra_despues_de_la_reaccion():
     c.loc[ses[7]:, "A"] = 121.0
     t = ok.medir(pd.DataFrame([("A", 2, "8.01")], columns=["simbolo", "i", "clase"]), o, c, c > 0, 5)
     assert t.entrada[0] == ses[3] and abs(t.reaccion[0] - 0.05) < 1e-9 and abs(t.exceso[0] - 0.05) < 1e-9
+
+
+def test_cierre_corto_y_tramos_que_no_se_tocan():
+    ses = [date(2020, 11, 25), date(2020, 11, 27), date(2020, 11, 30)]
+    e = pd.DataFrame({"simbolo": ["A"], "desde": [date(2010, 1, 1)]})
+    a = pd.DataFrame({"simbolo": "A", "hora": pd.to_datetime(["2020-11-25 14:00", "2020-11-27 14:00"]), "items": "8.01"})
+    assert list(ok.eventos(a, a.hora, e, ses).i) == [0, 2]
+    t = pd.DataFrame({"clase": "8.01", "entrada": [date(2021, 12, 20), date(2021, 12, 29)], "salida": [date(2021, 12, 27), date(2022, 1, 4)],
+                      "reaccion": 0.01, "exceso": 0.01, "costo": 0.0})
+    assert ok.resumen(t, "8.01", "seguir", ok.ELEGIR)["casos"] == 1 and ok.resumen(t, "8.01", "seguir", ok.VERIFICAR)["casos"] == 0

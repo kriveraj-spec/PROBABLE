@@ -43,3 +43,12 @@ Entra como pieza que se escucha, sin voto, y se anota en vivo. Ninguna orden. An
 Objeción: «es la misma idea que copiar compras de directivos (LAB-81) o picos de atención (LAB-83), que no pasaron». Respuesta: esas miraban quién compra y cuánta gente busca. Esta mira qué hecho declara la empresa. Otra: «diez opciones es buscar hasta encontrar». Por eso solo una llega a 2022–2024, y esa parte no se usa para elegir. El primer borrador tenía 60 opciones (también comprar o vender siempre, y 20 sesiones); el control del proyecto lo rechazó y se redujo antes de ver ningún dato.
 
 De dónde salen los números: LAB-NV1 contó 349 cambios de directivos en 47 empresas en 2022–2024, unos 3.000 en 500 empresas quitando los cercanos a resultados. Una acción grande se separa del índice cerca de 4 % en una semana.
+
+## Adenda 1 · dos correcciones de fechas (29-dic-2026, después de la primera corrida)
+
+La primera corrida no pasó: −29,5 pb netos por operación en 2022–24. La revisión de Codex encontró dos fallas y se repite todo con las mismas reglas y límites:
+
+- las operaciones que entraban a fines de 2021 y salían en 2022 contaban para elegir. Ahora cada tramo solo usa operaciones que entran y salen dentro de él;
+- los días en que la bolsa cierra a las 13:00, un aviso posterior al cierre se asignaba a esa misma sesión. Ahora pasa a la siguiente.
+
+Vale la corrida nueva, salga lo que salga.
