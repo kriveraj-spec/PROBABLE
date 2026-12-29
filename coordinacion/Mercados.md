@@ -1,8 +1,8 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 07:04 Lima (12:04 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 07:32 Lima (12:32 UTC).
 
-- **Va ganando US$ -114.53** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ +0.00.
+- **Va ganando US$ -113.32** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ +0.00.
 - 35 operaciones abiertas en 28 de 76 activos.
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
