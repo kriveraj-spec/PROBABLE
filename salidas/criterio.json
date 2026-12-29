@@ -1,12 +1,12 @@
 {
- "cuando": "2026-12-29T20:18:39+00:00",
+ "cuando": "2026-12-29T20:35:47+00:00",
  "marcador": {
-  "casos": 40,
+  "casos": 42,
   "dias": 1,
-  "criterio_pb": -116.5,
-  "plan_pb": -134.0,
-  "diferencia_pb": 17.5,
-  "mejor": 27,
+  "criterio_pb": -115.8,
+  "plan_pb": -132.3,
+  "diferencia_pb": 16.5,
+  "mejor": 28,
   "igual": 2
  },
  "ops": [
@@ -1886,7 +1886,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.00010600000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T18:00:00+00:00",
@@ -1902,7 +1902,8 @@
    "avance": -0.048122018504176516,
    "neto_pb": -9.4,
    "visto": "2026-12-29T19:17:00+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": 3.7
   },
   {
    "id": "740d413d11",
@@ -1929,7 +1930,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.0005420000000000001,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T19:00:00+00:00",
@@ -1942,10 +1943,11 @@
      "por": "hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
     }
    ],
-   "avance": -0.05578850063760429,
+   "avance": -0.055788500637604294,
    "neto_pb": null,
    "visto": "2026-12-29T20:16:58+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -36.0
   },
   {
    "id": "51fa26c6cf",
@@ -2211,7 +2213,7 @@
      "por": "tengo 4 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": -0.12103452224888628,
+   "avance": -0.12103452224888626,
    "neto_pb": null
   },
   {
@@ -2866,7 +2868,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T17:32:01+00:00",
    "lado": 0.003393,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T18:30:00+00:00",
@@ -2882,7 +2884,8 @@
    "avance": -0.5330147966229829,
    "neto_pb": -196.7,
    "visto": "2026-12-29T19:46:57+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -204.1
   },
   {
    "id": "5662896b19",
@@ -3094,7 +3097,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T19:02:01+00:00",
    "lado": 0.0005420000000000001,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T19:00:00+00:00",
@@ -3110,7 +3113,8 @@
    "avance": -0.08430420932829269,
    "neto_pb": null,
    "visto": "2026-12-29T20:16:58+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -40.2
   },
   {
    "id": "18d8181bbb",
@@ -3233,6 +3237,116 @@
      "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "0e7b1402b4",
+   "simbolo": "UNG",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2026-12-29T16:02:01+00:00",
+   "lado": 0.000547,
+   "sigue_abierta": false,
+   "real_pb": -44.0,
+   "pasos": [
+    {
+     "vela": "2026-12-29T17:00:00+00:00",
+     "que": "mantener",
+     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y hay más volumen al subir que al bajar"
+    },
+    {
+     "vela": "2026-12-29T17:30:00+00:00",
+     "que": "salir",
+     "por": "hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
+    }
+   ],
+   "avance": -0.06389676594252175,
+   "neto_pb": -10.9,
+   "visto": "2026-12-29T20:35:47+00:00",
+   "a_tiempo": false
+  },
+  {
+   "id": "42f4485905",
+   "simbolo": "DIA",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-29T20:32:00+00:00",
+   "lado": 0.0001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "02177b487a",
+   "simbolo": "FIL/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-29T20:32:00+00:00",
+   "lado": 0.0042120000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "9da49a3a4d",
+   "simbolo": "FIL/USD",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-29T20:32:00+00:00",
+   "lado": 0.0042120000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "b0efff7b26",
+   "simbolo": "JPM",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-29T20:32:00+00:00",
+   "lado": 0.000162,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "58bc5713d9",
+   "simbolo": "XLF",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-29T20:32:00+00:00",
+   "lado": 0.00013900000000000002,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "6096b75be9",
+   "simbolo": "XLV",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2026-12-29T20:32:00+00:00",
+   "lado": 0.0001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "437b3429b3",
+   "simbolo": "XLV",
+   "lectura": "tendencia",
+   "plazo": "larga",
+   "abierta": "2026-12-29T20:32:00+00:00",
+   "lado": 0.0001,
+   "sigue_abierta": true,
+   "pasos": [],
    "avance": 0.0,
    "neto_pb": null
   }

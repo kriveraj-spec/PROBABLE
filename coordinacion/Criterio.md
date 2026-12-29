@@ -1,14 +1,13 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-29T20:18:39+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-29T20:35:47+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- Miré 47 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 35 y ya habría salido de 12.
-- En 40 operaciones ya cerradas, manejarlas con criterio habría dejado -116 pb cada una y el plan fijo dejó -134. El criterio fue mejor en 27 e igual en 2. Es muy poco para creerle.
+- Miré 43 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 35 y ya habría salido de 8.
+- En 42 operaciones ya cerradas, manejarlas con criterio habría dejado -116 pb cada una y el plan fijo dejó -132. El criterio fue mejor en 28 e igual en 2. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: la cuenta sigue con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
-| DOT/USD | tendencia corta | -53 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FIL/USD | ruptura larga | -50 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | HYG | retroceso corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWG | tendencia larga | -19 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
@@ -20,13 +19,10 @@ Mirado 2026-12-29T20:18:39+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | XLK | tendencia larga | -10 % | mantener | tengo 2 de 6 señales a favor: cada bajada se queda más arriba y el mercado en general acompaña |
 | EWZ | tendencia corta | -9 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | FXI | retroceso larga | -9 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y el mercado en general acompaña |
-| EWW | tendencia corta | -8 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | GOOGL | retroceso larga | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | META | retroceso larga | -6 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y el mercado en general acompaña |
 | SPY | tendencia larga | -6 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y el mercado en general acompaña |
 | UNG | ruptura corta | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| EWW | tendencia corta | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| EWJ | ruptura corta | -5 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UUP | tendencia corta | -5 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | EWJ | tendencia corta | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWJ | tendencia larga | -3 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
