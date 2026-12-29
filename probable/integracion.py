@@ -32,6 +32,7 @@ DONDE = {
     "LAB-MM10B": "ataques de LAB-MM10",
     "LAB-MM11": "no se adopta: no aguanta costo doble ni entrar una semana después",
     "LAB-MM12": "no se adopta: no aguanta costo doble ni quitar las rebajas de 2020",
+    "LAB-MM13": "no se adopta: misma causa que la pieza de enero y no aguanta costo doble",
 }
 # Documentos de laboratorio sin línea propia en el registro: dónde vive su resultado.
 DOCUMENTOS = {
