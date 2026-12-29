@@ -17,7 +17,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,304 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,307 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -26,7 +26,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 124 | 42 de 124 | -0.61 % | 43 |
+| todos los mercados | 124 | 42 de 124 | -0.62 % | 43 |
 | paper, fin de mes | 5 | 3 de 5 | +0.13 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -41,9 +41,9 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| TRUMP/USD | ruptura corta | todos los mercados | -1.00 % | +94.78 % | -34.80 % | 60 % | -3 % | estancada | 29-12 21:32 |
-| FIL/USD | ruptura larga | todos los mercados | -1.93 % | +7.75 % | -1.71 % | 13 % | -54 % | cerca del freno | 01-01 01:02 |
-| FIL/USD | rebote corta | todos los mercados | +0.26 % | +2.51 % | -2.06 % | 6 % | 9 % | en plan | 30-12 04:32 |
+| TRUMP/USD | ruptura corta | todos los mercados | -1.02 % | +94.82 % | -34.79 % | 60 % | -3 % | estancada | 29-12 21:32 |
+| FIL/USD | ruptura larga | todos los mercados | -1.98 % | +7.81 % | -1.66 % | 13 % | -55 % | cerca del freno | 01-01 01:02 |
+| FIL/USD | rebote corta | todos los mercados | +0.20 % | +2.56 % | -2.00 % | 6 % | 7 % | en plan | 30-12 04:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.61 % | +1.14 % | -1.76 % | 42 % | 35 % | en plan | 31-12 16:00 |
