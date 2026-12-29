@@ -3429,6 +3429,101 @@
     }
   },
   {
+    "id": "LAB-AN1",
+    "descripcion": "Leer el gráfico paso a paso (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y calificar cada paso a 10 sesiones",
+    "familia": "gráficos",
+    "informacion": "velas SIP de 79 activos: lectura por pasos, con nota separada para tendencia, tramos parecidos, niveles y 15 minutos",
+    "frecuencia": "diaria",
+    "etiqueta": "fd554dd",
+    "documento": "investigacion/LAB_AN1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00144,
+        "variantes": 4,
+        "potencia": 0.5,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm. Seguir la conclusión, −14,4 pb a 10 sesiones frente a comprar siempre o a repartir al azar. Por paso, frente al azar: tendencia −1,0 puntos, tramos parecidos +0,5, objetivo −0,5, 15 minutos +0,2, conclusión −0,2. La credibilidad por combinación no mejora a la base. No se adopta como señal"
+      }
+    }
+  },
+  {
+    "id": "LAB-AN2",
+    "descripcion": "Rango que se ensancha (altos más altos y bajos más bajos) como aviso de caída, y altos y bajos bajando como aviso de rebote, a 10 sesiones en 49 industrias 1926–2015",
+    "familia": "gráficos",
+    "informacion": "cierres diarios de 49 industrias de Kenneth French 1926-2015: forma de los altos y bajos de la serpiente",
+    "frecuencia": "diaria",
+    "etiqueta": "719db3e",
+    "documento": "investigacion/LAB_AN2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -0.00068,
+        "variantes": 2,
+        "potencia": 0.99,
+        "umbral": 0.05,
+        "nota": "p ajustada por Holm (H1 0,81; H2 0,56). 49 industrias, 1926–2015, 1.088.116 lecturas. Tras ensancharse rindió 6,8 pb más que el resto, al revés de la pista; el signo cambia entre mitades. Con altos y bajos bajando, −1,2 pb frente a subiendo. Una diferencia de 40 pb se habría visto. No se adopta"
+      }
+    }
+  },
+  {
+    "id": "LAB-WF1",
+    "descripcion": "Si lo que pasa el primer filtro del experimentador con seis años de pasado sigue ganando el año siguiente, repetido cada año de 2000 a 2024",
+    "familia": "meta",
+    "informacion": "proceso completo de elección de ideas de fechas y momentos, repetido cada año con el pasado, 1994-2024",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-WF1",
+    "documento": "investigacion/LAB_WF1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.7925,
+        "exceso": -0.0003,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "4.534 operaciones, 2000–2024. Lo elegido deja −3,0 pb por operación tras costos (p 0,79); 8,3 pb mejor que lo no elegido (p 0,011). Un activo +0,5 y canasta −10,8. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-R11",
+    "descripcion": "Estrategia de 5 pasos de Lewis Kelly en divisas: barrido de Asia, cambio de estructura y retroceso a favor de la tendencia de 15 minutos, en Londres y Nueva York",
+    "familia": "lectura de gráficos",
+    "informacion": "EUR/USD, GBP/USD y USD/JPY por minuto (HistData, 2010–2022); Holm sobre 2",
+    "frecuencia": "varias veces al mes",
+    "etiqueta": "99a0db5",
+    "documento": "investigacion/LAB_R11.md",
+    "fases": {
+      "diseno": {
+        "p": 1.0,
+        "exceso": -2.2e-05,
+        "variantes": 2,
+        "potencia": 0.5,
+        "nota": "Ventana de Nueva York, la mejor de dos (p sin ajustar 0.60)",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-WF2",
+    "descripcion": "Si lo que elige el experimentador con seis años de pasado gana neto el año siguiente cuando se mantiene de uno a tres meses, cada año de 2000 a 2024",
+    "familia": "meta",
+    "informacion": "proceso completo de elección de ideas mantenidas 20, 40 y 60 sesiones, repetido cada año con el pasado, 1994-2024",
+    "frecuencia": "mensual",
+    "etiqueta": "LAB-WF2",
+    "documento": "investigacion/LAB_WF2_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0689,
+        "exceso": 0.0033,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "9.614 operaciones, 2000–2024: +33,3 pb por operación. En 48 mercados inventados la misma cuenta da +27,4 y 40 % de falsas alarmas: la p es optimista y la ganancia es de la medida. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-MC2",
     "descripcion": "En cripto y en fondos de otros mercados, las cuentas elegidas cada 20 sesiones con lo pasado siguen ganando tras costos y superan a monedas elegidas igual",
     "familia": "selección de cuentas",

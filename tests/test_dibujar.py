@@ -74,3 +74,9 @@ def test_el_olvido_del_laboratorio_se_conserva():
     assert ap.w[1] == pytest.approx(0.4)  # el peso de los gráficos parecidos pasa a la base de riesgo
     otra = dibujar.cargar_aprendiz(c, dibujar.foto(ap, "2026-10-06"))
     np.testing.assert_allclose(otra.w, ap.w)
+
+
+def test_el_dibujo_del_cierre_vale_hasta_la_sesion_siguiente(vivo):
+    _, _, correr = vivo
+    assert len(correr("2026-10-05T23:15")["previsiones"]) and correr("2026-10-05T23:40") is None
+    assert {x["k"] for x in correr("2026-10-06T14:47")["previsiones"] if x["plazo"] == "dia"} == {3}

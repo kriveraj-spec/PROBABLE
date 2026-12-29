@@ -190,9 +190,11 @@ def seguir(pl: dict, dias: np.ndarray) -> dict | None:
     return {"fin": fin, "pct": gana / o, "r": gana / abs(pl["entrada"] - stop)}
 
 
-def chances(p: dict[str, np.ndarray], t: int, pl: dict, semilla: int = 0, caminos: int = CAMINOS) -> dict[str, float] | None:
+def chances(p: dict[str, np.ndarray], t: int, pl: dict, semilla: int = 0, caminos: int = CAMINOS,
+            al_cierre: bool = False) -> dict[str, float] | None:
     """Con bloques de días pasados del activo, a la volatilidad de hoy y sin tendencia: qué parte de los futuros toca primero el
-    objetivo 1, el stop o ninguno en el plazo."""
+    objetivo 1, el stop o ninguno en el plazo. Un plan se compra en la apertura siguiente y no entra si ya abre pasado un nivel;
+    con `al_cierre` se cuenta desde el cierre, con todos los futuros."""
     ini = max(30, t - HISTORIA + 1)
     x = p["dias"][ini:t + 1]
     if len(x) < 150:
@@ -209,7 +211,7 @@ def chances(p: dict[str, np.ndarray], t: int, pl: dict, semilla: int = 0, camino
     c, d = pl["entrada"], pl["lado"]
     s, m = abs(np.log(pl["stop"] / c)), abs(np.log(pl["objetivo1"] / c))
     ab = antes[:, 0] + z[:, 0, 0]
-    entra = (d * ab > -s) & (d * ab < m)
+    entra = np.full(len(ab), True) if al_cierre else (d * ab > -s) & (d * ab < m)
     mal, bien = (lo <= -s, h >= m) if d > 0 else (h >= s, lo <= -m)
     im = np.where(mal.any(axis=1), mal.argmax(axis=1), PLAZO)
     ib = np.where(bien.any(axis=1), bien.argmax(axis=1), PLAZO)

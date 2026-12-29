@@ -25,9 +25,9 @@ SERPIENTE = ["sentido", "tramo", "edad", *(f"t{j}" for j in range(1, TRAMOS)), *
 CORTO = ["acuerdo_hoy", "acuerdo_ayer", "acuerdo_semana"]
 
 
-def serpiente(c: np.ndarray, s: np.ndarray) -> np.ndarray:
+def serpiente(c: np.ndarray, s: np.ndarray, guardar: list[tuple[int, float]] | None = None) -> np.ndarray:
     """Por sesión, el estado de la serpiente con lo visto hasta ese cierre. `c`: cierres en logaritmo; `s`: movimiento
-    diario normal. Un giro solo cuenta cuando el precio ya se alejó `GIRO` movimientos de ese extremo."""
+    diario normal. Un giro solo cuenta cuando el precio ya se alejó `GIRO` movimientos de ese extremo. En `guardar`, si se da, quedan los giros confirmados."""
     n = len(c)
     out = np.full((n, len(SERPIENTE) - 3), np.nan)
     giros: list[tuple[int, float]] = []  # (sesión, precio) de los extremos confirmados
@@ -65,6 +65,8 @@ def serpiente(c: np.ndarray, s: np.ndarray) -> np.ndarray:
         altos, bajos = (del_uno, del_otro) if lado > 0 else (del_otro, del_uno)
         niveles = [y for _, y in g] + [x]
         out[t] = [lado, tam[0], dur[0], *tam[1:], *dur[1:], altos, bajos, np.sign(altos) + np.sign(bajos), (max(niveles) - x) / u, (x - min(niveles)) / u]
+    if guardar is not None:
+        guardar.extend(giros)
     return out
 
 

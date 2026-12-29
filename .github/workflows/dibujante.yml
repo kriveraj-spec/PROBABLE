@@ -53,7 +53,11 @@ jobs:
           if [ -d "$E/salidas/dibujos" ]; then cp -r "$E/salidas/dibujos" "$GITHUB_WORKSPACE/salidas/"; fi
       - name: Dibujar y calificar
         run: uv run --locked --no-sync python -m herramientas.dibujar
+      - name: Analizar paso a paso (LAB-AN1; una vez por cierre)
+        if: ${{ !cancelled() }}
+        run: uv run --locked --no-sync python -m herramientas.lecturas
       - name: Publicar
+        if: ${{ !cancelled() }}
         run: |
           E="$RUNNER_TEMP/dib"
           [ -d salidas/dibujos ] || exit 0

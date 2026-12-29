@@ -11,6 +11,38 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pista por probar aparte, con años no vistos:** comprar una coin que cayó muy por debajo de su precio medio del día y ya giró. Dio +157 y +111 pb a dos horas aparte de BTC, antes de unos 85 de costo, en solo 384 casos y escogida entre decenas de lecturas.
 - **Lección:** L-MC2.
 
+## 28 de diciembre de 2026 · Claude · Ideas con plazos de uno a tres meses (LAB-WF2)
+
+- **Pedido de Rivera:** «sigue con todos los hilos». Era la pista de LAB-WF1: operar menos para que el costo pese menos.
+- **Resultado:** **no pasa.** Pareció ganar +33,3 pb por operación (p 0,069). En 48 mercados inventados, sin nada que encontrar, la misma cuenta dio +27,4: el error era de la medida ([resultados](../investigacion/LAB_WF2_resultados.md)). Lección L-WF2.
+- **Qué cambia:** no se suman esos plazos al experimentador y la familia se cierra. LAB-WF1 se revisó igual y se mantiene.
+
+## 28 de diciembre de 2026 · Claude · La estrategia de 5 pasos de Lewis Kelly en divisas (LAB-R11)
+
+- **Origen:** la encontró sola la lectura de YouTube. El autor dice acertar 33 % ganando 6,23 veces lo arriesgado (2023–2025).
+- **Qué se probó:** euro, libra y yen por minuto, 2010–2022, en Londres y Nueva York, con la regla fijada antes de ver resultados.
+- **Resultado:** no pasa. Acierta 35,2 % y 34,4 %; al azar, 36,5 % y 35,9 %. Sin costos queda en cero y con costos pierde. En 2023–2024 tampoco sale lo que él dice ([resultados](../investigacion/LAB_R11_resultados.md)).
+- **Límite:** el video no da medidas exactas; es mi lectura de la regla. El yen de 2010–2011 y el año 2023 tienen días incompletos.
+- Van 22 ideas de redes, 1 pasa. No toca órdenes ni lo que corre en vivo.
+
+## 28 de diciembre de 2026 · Claude · ¿Su manera de elegir ideas gana? (LAB-WF1)
+
+- **Pedido de Rivera:** «sigue con todos los hilos».
+- **Prueba:** revivir 2000–2024 año por año. Cada año elige con los seis anteriores y sigue lo elegido el año siguiente, 4.534 operaciones.
+- **Resultado:** **no pasa.** Pierde 3,0 pb por operación tras costos (p 0,79). Sí es 8,3 pb mejor que lo que descartó (p 0,011): distingue algo, pero menos de lo que cuesta operar ([resultados](../investigacion/LAB_WF1_resultados.md)). Lección L-WF1.
+- **Qué cambia:** nada en lo que corre. Confirma su regla: una idea que solo pasó el primer filtro se sigue sin apostar.
+- **Pista:** buscar menos vueltas y plazos más largos, donde el costo pesa menos.
+
+## 28 de diciembre de 2026 · Claude · El análisis del gráfico, paso a paso y con nota (LAB-AN1)
+
+- **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», con «el posible grafico, porcentaje de crediilidad» y «bajos mas bajos y altos mas altos».
+- **Hecho:** tras cada cierre lee 79 gráficos en su orden (tendencia en días, tramos parecidos, qué debería tocar, 15 minutos, conclusión) y pone nota a cada paso 10 sesiones después. Sale en `salidas/dibujos/analisis.json` (rama `dibujante`); la pantalla es el PR 303.
+- **Resultado:** ningún paso sirve para adivinar el rumbo ([resultados](../investigacion/LAB_AN1_resultados.md)). El peor es la tendencia en días: −1,0 puntos frente al azar. La conclusión acierta 51,0 % y el azar 51,2 %.
+- **Segunda prueba (LAB-AN2):** «altos más altos y bajos más bajos» parecía avisar de caídas en 2022–2024. En 49 industrias de 1926 a 2015 no avisa nada: 56,6 % terminó arriba, y cualquier día 56,1 % ([resultados](../investigacion/LAB_AN2_resultados.md)).
+- **Arreglo:** los dibujos del cierre se perdían, porque después de las 15:35 nada despierta al dibujante hasta las 18:15. Ahora valen hasta que abra la sesión siguiente.
+- **Queda:** no vota en el consejo ni toca órdenes. Falta el sí de Rivera para fusionar (PR 306).
+- **Lecciones:** L-AN1 y L-AN2.
+
 ## 28 de diciembre de 2026 · Claude · El rebote de enero también aparece en los fondos de bonos municipales (LAB-MM9 y LAB-MM9B)
 
 - **Idea:** en diciembre mucha gente vende lo que va perdiendo para pagar menos impuestos, y en enero esos precios se recuperan. Es la causa supuesta en LAB-MM3, probada en otro activo: fondos cerrados de bonos municipales contra MUB. Reglas subidas antes ([protocolo](../investigacion/LAB_MM9.md), [resultados](../investigacion/LAB_MM9_resultados.md)).
@@ -36,7 +68,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** la mitad de cada tanda son canastas (`probable/canastas.py`): la misma idea en 48 empresas o 14 fondos de sectores a la vez, contra su grupo. El error típico baja de 49,4 a 14,6 pb y no hay falsas alarmas de más: 0,88 % donde se espera 1 % ([resultados](../investigacion/LAB_PO1_resultados.md)). El examen es el mismo.
 - **Cuidado:** esas 48 empresas se eligieron sabiendo que crecieron. Una canasta de empresas no se apuesta, ni en su libro ficticio, si 1994–2015 no la confirma con las 49 industrias.
 - **No promete nada:** una ganancia de 20 pb seguiría sin verse (3 %). Con 40 pb la encontraría 24 de cada 100 veces, contra 1.
-- **Falta:** el sí de Rivera para fusionar.
+- **Hecho:** PR 307 fusionado con el sí de Rivera. Primera tanda desde main: 200 ideas, 100 de canasta, ninguna pasa.
 
 ## 28 de diciembre de 2026 · Claude · PROBABLE dibuja cómo podría seguir el gráfico (LAB-DB1 y LAB-DB2)
 
@@ -45,6 +77,14 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Resultado:** ninguna de las 8 pruebas pasa ([una sesión y una semana](../investigacion/LAB_DB1_resultados.md), [de lo grande a lo chico](../investigacion/LAB_DB2_resultados.md)). Sus probabilidades se cumplen, pero salen de lo agitado que está el mercado; mirar la forma no las mejora. Acierta el rumbo tanto como decir siempre «sube».
 - **Queda:** práctica diaria que se anota antes y se califica después (rama `dibujante`, cuando esté en main) y pestaña «Futuro» en la app, las dos con ese aviso. No vota en el consejo ni toca órdenes.
 - **Lección:** L-DB1.
+
+## 28 de diciembre de 2026 · Claude · La lectura paso a paso, en la app
+
+- **Pedido de Rivera:** «no es necesario mejorar el dibujo si no el analizes con lo q te expliqué», «añadelo a la interfaz» y «añade lo de el posible grafico, porcentaje de crediilidad y q se deberia hacer ahora».
+- **Hecho:** pestaña «Lectura», la primera al terminar «Analizar». Muestra la tendencia en días, a qué tramo anterior se parece, qué debería tocar y qué la desmiente, los 15 minutos y la conclusión. Encima de las velas dibuja la serpiente, los dos precios y el posible gráfico.
+- **Credibilidad:** cuántas lecturas parecidas de antes se cumplieron, al lado de lo que acierta apostar a ese lado cualquier día. Si no le gana, lo dice. También se ve qué paso acierta y cuál falla.
+- **Qué hacer ahora:** es la misma decisión de `trader`; la lectura no la cambia ni vota.
+- **De dónde sale:** `salidas/dibujos/analisis.json` (rama `dibujante`), que hace el hilo del dibujante. La app solo lo muestra.
 
 ## 28 de diciembre de 2026 · Claude · Las acciones con más apuestas en contra no rinden menos que las otras (LAB-MM8)
 
