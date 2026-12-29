@@ -2,6 +2,22 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Criterio para manejar operaciones abiertas (LAB-CR1) y los días antes del reporte (LAB-ER1)
+
+- **Pedido de Rivera:** que PROBABLE maneje lo abierto como una persona, sin objetivos inamovibles y siempre pendiente.
+- **Hecho:** `probable/criterio.py` se pregunta en cada vela «¿entraría hoy aquí?» y elige mantener, dejar correr, asegurar la mitad, dar más tiempo o salir, con su porqué. El freno solo se acerca.
+- **Corriendo:** la prueba contra el plan fijo y contra leer a ciegas, 2018–2021 ([protocolo](../investigacion/LAB_CR1.md)). En 16 mundos al azar ninguna forma pasó. No toca ninguna cuenta.
+- **LAB-ER1 no pasa:** comprar cinco sesiones antes del reporte en 391 empresas nuevas deja +0,2 pb netos en 11.269 casos, p 0,48 ([resultados](../investigacion/LAB_ER1_resultados.md)). Se cierra la pista de LAB-51.
+
+## 29 de diciembre de 2026 · Claude · Un despertador para los trabajos que GitHub se salta
+
+- **Pedido de Rivera:** «que no pasen esas cosas, corrige y aprende».
+- **Qué se vio:** las corridas de la cuenta paper que lanza el reloj externo llegan al segundo. Las que dependen del reloj de GitHub llegan horas tarde o no llegan; el seguidor de movimientos no llegó solo nunca.
+- **Qué cambia:** `despertador.yml` mira seis trabajos (investigador, movimientos, indicadores, cuentas cripto, novedades y el ensayo de las cuentas) y lanza el que lleve 40 minutos de atraso (a los que corren cada media hora les pide una corrida cada dos horas). Lo despiertan la cuenta paper y otros tres trabajos. También despierta al experimentador, que conserva su regla de una primera tanda por día.
+- **Límite:** entre las 18:15 y las 9:05 de Nueva York no hay reloj externo. De noche basta con que llegue uno de los otros. Si no llega ninguno, la cuenta paper de las 9:05 lanza la primera tanda, 25 minutos antes de abrir.
+- **Aprendido:** OPS-reloj en la memoria de errores y lección L-OPS1. Una prueba impide guardar un trabajo programado sin segundo aviso.
+- **No toca:** órdenes, `paper.yml` ni «Todos los mercados», que ya lanza su propio turno siguiente.
+
 ## 29 de diciembre de 2026 · Claude · El vigía: todas las operaciones en un solo lugar
 
 - **Origen:** Rivera pidió que PROBABLE esté al pendiente de todas las operaciones, las de ahora y las que vienen, «con múltiples cerebros».

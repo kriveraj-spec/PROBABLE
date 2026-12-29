@@ -3761,5 +3761,34 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-ER1",
+    "descripcion": "Comprar cinco sesiones antes del reporte de ganancias y vender antes de que salga, en unas 430 empresas que LAB-51 no miró",
+    "familia": "eventos",
+    "informacion": "fecha y hora de los reportes de ganancias (8-K 2.02) de unas 430 empresas de EE. UU., 2016-2024",
+    "frecuencia": "diaria",
+    "etiqueta": "LAB-ER1",
+    "documento": "investigacion/LAB_ER1_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.4809,
+        "exceso": 2e-05,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "391 empresas nuevas y 11.269 reportes: +8,6 pb brutos y +0,2 netos. 2016–21 −7,8 netos, 2022–24 +13,1 (p 0,07). La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-CR1",
+    "descripcion": "Manejar cada operación abierta con criterio (dejar correr, asegurar, dar tiempo o salir antes según lo que se ve) contra dejarla con su plan fijo y contra leer a ciegas",
+    "familia": "salidas",
+    "informacion": "precio, volumen y mercado general en velas SIP de 30 minutos mientras la operación está abierta, 2016-2021",
+    "frecuencia": "30 minutos",
+    "etiqueta": "LAB-CR1",
+    "documento": "investigacion/LAB_CR1.md",
+    "fases": {}
   }
 ]
