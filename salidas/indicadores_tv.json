@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-29T04:14:25+00:00",
- "cierre": "2026-12-28",
+ "actualizado": "2026-12-29T23:03:03+00:00",
+ "cierre": "2026-12-29",
  "uso": "solo sombra: no manda órdenes ni vota; LAB-85 no pasó, así que un aviso no es motivo para entrar",
  "que_hace": {
   "supertrend": "compra cuando el cierre supera la banda de 3 ATR y vende cuando la pierde",
@@ -115,28 +115,28 @@
  },
  "en_vivo": {
   "supertrend": {
-   "abiertas": 9,
+   "abiertas": 10,
    "cerradas": 0,
    "acierto_%": null,
    "pb_por_operacion": null,
    "suma_cuenta_%": 0
   },
   "ut_bot": {
-   "abiertas": 1,
+   "abiertas": 3,
    "cerradas": 0,
    "acierto_%": null,
    "pb_por_operacion": null,
    "suma_cuenta_%": 0
   },
   "chandelier": {
-   "abiertas": 8,
+   "abiertas": 9,
    "cerradas": 0,
    "acierto_%": null,
    "pb_por_operacion": null,
    "suma_cuenta_%": 0
   },
   "squeeze": {
-   "abiertas": 11,
+   "abiertas": 16,
    "cerradas": 0,
    "acierto_%": null,
    "pb_por_operacion": null,
@@ -144,13 +144,13 @@
   },
   "wavetrend": {
    "abiertas": 1,
-   "cerradas": 0,
-   "acierto_%": null,
-   "pb_por_operacion": null,
-   "suma_cuenta_%": 0
+   "cerradas": 1,
+   "acierto_%": 0.0,
+   "pb_por_operacion": -166.0,
+   "suma_cuenta_%": -0.52
   },
   "hull": {
-   "abiertas": 7,
+   "abiertas": 20,
    "cerradas": 0,
    "acierto_%": null,
    "pb_por_operacion": null,
@@ -375,7 +375,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 161.74,
     "stop": 147.9716,
     "distancia": 0.085127,
@@ -431,7 +431,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 47.23,
     "stop": 43.55,
     "distancia": 0.077917,
@@ -655,7 +655,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 32.56,
     "stop": 31.23,
     "distancia": 0.040848,
@@ -702,7 +702,7 @@
    "wavetrend": {
     "lado": -1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 132.2,
     "stop": 133.97,
     "distancia": 0.013389,
@@ -767,7 +767,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 213.21,
     "stop": 190.45,
     "distancia": 0.106749,
@@ -879,7 +879,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 504.08,
     "stop": 474.51,
     "distancia": 0.058661,
@@ -1047,7 +1047,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 100.21,
     "stop": 94.82,
     "distancia": 0.053787,
@@ -1233,13 +1233,13 @@
     "parte": 0.1378
    },
    "ut_bot": {
-    "lado": 1,
-    "desde": "2026-12-21",
-    "nuevo": false,
-    "cierre": 30.89,
-    "stop": 30.4875,
-    "distancia": 0.01303,
-    "parte": 0.3837
+    "lado": -1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 31.21,
+    "stop": 31.6072,
+    "distancia": 0.012728,
+    "parte": 0.3928
    },
    "chandelier": {
     "lado": 1,
@@ -1392,13 +1392,13 @@
   },
   "GLD": {
    "supertrend": {
-    "lado": 1,
-    "desde": "2026-12-09",
-    "nuevo": false,
-    "cierre": 352.71,
-    "stop": 324.6881,
-    "distancia": 0.079447,
-    "parte": 0.0629
+    "lado": -1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 324.24,
+    "stop": 343.9367,
+    "distancia": 0.060747,
+    "parte": 0.0823
    },
    "ut_bot": {
     "lado": -1,
@@ -1421,7 +1421,7 @@
    "squeeze": {
     "lado": -1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 329.02,
     "stop": 341.32,
     "distancia": 0.037384,
@@ -1589,7 +1589,7 @@
    "squeeze": {
     "lado": -1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 817.37,
     "stop": 833.84,
     "distancia": 0.02015,
@@ -1607,7 +1607,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 817.37,
     "stop": 770.09,
     "distancia": 0.057844,
@@ -1802,13 +1802,13 @@
     "parte": 0.9606
    },
    "chandelier": {
-    "lado": 1,
-    "desde": "2026-11-20",
-    "nuevo": false,
-    "cierre": 91.01,
-    "stop": 89.9605,
-    "distancia": 0.011532,
-    "parte": 0.4336
+    "lado": -1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 90.51,
+    "stop": 91.1873,
+    "distancia": 0.007483,
+    "parte": 0.6681
    },
    "squeeze": {
     "lado": 1,
@@ -1943,7 +1943,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 267.21,
     "stop": 255.45,
     "distancia": 0.04401,
@@ -1963,7 +1963,7 @@
    "ut_bot": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 259.13,
     "stop": 254.4774,
     "distancia": 0.017955,
@@ -2075,7 +2075,7 @@
    "ut_bot": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 94.86,
     "stop": 93.5172,
     "distancia": 0.014155,
@@ -2335,7 +2335,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 287.81,
     "stop": 274.8,
     "distancia": 0.045203,
@@ -2362,13 +2362,13 @@
     "parte": 0.1979
    },
    "chandelier": {
-    "lado": -1,
-    "desde": "2026-12-15",
-    "nuevo": false,
-    "cierre": 178.25,
-    "stop": 190.9322,
-    "distancia": 0.071148,
-    "parte": 0.0703
+    "lado": 1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 190.66,
+    "stop": 180.8485,
+    "distancia": 0.05146,
+    "parte": 0.0972
    },
    "squeeze": {
     "lado": 1,
@@ -2501,13 +2501,13 @@
     "parte": 0.0856
    },
    "hull": {
-    "lado": -1,
-    "desde": "2026-11-20",
-    "nuevo": false,
-    "cierre": 165.67,
-    "stop": 192.0055,
-    "distancia": 0.158964,
-    "parte": 0.0315
+    "lado": 1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 166.79,
+    "stop": 157.995,
+    "distancia": 0.052731,
+    "parte": 0.0948
    }
   },
   "MSFT": {
@@ -2557,13 +2557,13 @@
     "parte": 0.107
    },
    "hull": {
-    "lado": -1,
-    "desde": "2026-11-12",
-    "nuevo": false,
-    "cierre": 521.99,
-    "stop": 558.07,
-    "distancia": 0.06912,
-    "parte": 0.0723
+    "lado": 1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 461.84,
+    "stop": 418.67,
+    "distancia": 0.093474,
+    "parte": 0.0535
    }
   },
   "NEM": {
@@ -2597,7 +2597,7 @@
    "squeeze": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 107.98,
     "stop": 100.42,
     "distancia": 0.070013,
@@ -2633,13 +2633,13 @@
     "parte": 0.0513
    },
    "ut_bot": {
-    "lado": 1,
-    "desde": "2026-12-18",
-    "nuevo": false,
-    "cierre": 61.53,
-    "stop": 59.5392,
-    "distancia": 0.032355,
-    "parte": 0.1545
+    "lado": -1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 63.03,
+    "stop": 64.8258,
+    "distancia": 0.028491,
+    "parte": 0.1755
    },
    "chandelier": {
     "lado": 1,
@@ -2893,13 +2893,13 @@
     "parte": 0.1139
    },
    "hull": {
-    "lado": -1,
-    "desde": "2026-12-03",
-    "nuevo": false,
-    "cierre": 138.03,
-    "stop": 143.88,
-    "distancia": 0.042382,
-    "parte": 0.118
+    "lado": 1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 141.85,
+    "stop": 134.4,
+    "distancia": 0.05252,
+    "parte": 0.0952
    }
   },
   "PFE": {
@@ -3243,17 +3243,17 @@
     "lado": -1,
     "desde": "2026-10-12",
     "nuevo": false,
-    "cierre": 589.43,
-    "stop": 635.6628,
-    "distancia": 0.078437,
-    "parte": 0.0637
+    "cierre": 589.21,
+    "stop": 635.417,
+    "distancia": 0.078422,
+    "parte": 0.0638
    },
    "ut_bot": {
     "lado": -1,
     "desde": "2026-12-22",
     "nuevo": false,
-    "cierre": 443.85,
-    "stop": 466.987,
+    "cierre": 443.68,
+    "stop": 466.8081,
     "distancia": 0.052128,
     "parte": 0.0959
    },
@@ -3261,37 +3261,37 @@
     "lado": -1,
     "desde": "2026-10-14",
     "nuevo": false,
-    "cierre": 563.25,
-    "stop": 587.8943,
-    "distancia": 0.043754,
+    "cierre": 563.04,
+    "stop": 587.6756,
+    "distancia": 0.043755,
     "parte": 0.1143
    },
    "squeeze": {
     "lado": 1,
-    "desde": "2026-09-22",
-    "nuevo": false,
-    "cierre": 605.86,
-    "stop": 536.31,
-    "distancia": 0.114795,
-    "parte": 0.0436
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 444.03,
+    "stop": 408.18,
+    "distancia": 0.080738,
+    "parte": 0.0619
    },
    "wavetrend": {
     "lado": 1,
     "desde": "2026-11-30",
     "nuevo": false,
-    "cierre": 448.03,
-    "stop": 392.84,
-    "distancia": 0.123184,
+    "cierre": 447.87,
+    "stop": 392.69,
+    "distancia": 0.123205,
     "parte": 0.0406
    },
    "hull": {
     "lado": 1,
     "desde": "2026-12-18",
     "nuevo": false,
-    "cierre": 469.37,
-    "stop": 408.33,
-    "distancia": 0.130047,
-    "parte": 0.0384
+    "cierre": 469.19,
+    "stop": 408.18,
+    "distancia": 0.130033,
+    "parte": 0.0385
    }
   },
   "SPY": {
@@ -3408,13 +3408,13 @@
   },
   "TLT": {
    "supertrend": {
-    "lado": 1,
-    "desde": "2026-11-25",
-    "nuevo": false,
-    "cierre": 81.58,
-    "stop": 79.4091,
-    "distancia": 0.026611,
-    "parte": 0.1879
+    "lado": -1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 79.45,
+    "stop": 81.0776,
+    "distancia": 0.020486,
+    "parte": 0.2441
    },
    "ut_bot": {
     "lado": -1,
@@ -3522,7 +3522,7 @@
    "supertrend": {
     "lado": -1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 8.97,
     "stop": 10.4533,
     "distancia": 0.165363,
@@ -3540,7 +3540,7 @@
    "chandelier": {
     "lado": -1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 8.97,
     "stop": 10.3275,
     "distancia": 0.151338,
@@ -3623,7 +3623,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 355.21,
     "stop": 325.25,
     "distancia": 0.084344,
@@ -3717,7 +3717,7 @@
    "squeeze": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 447.08,
     "stop": 412.5635,
     "distancia": 0.077204,
@@ -3773,7 +3773,7 @@
    "squeeze": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 98.08,
     "stop": 93.02,
     "distancia": 0.051591,
@@ -3901,13 +3901,13 @@
     "parte": 0.0869
    },
    "hull": {
-    "lado": -1,
-    "desde": "2026-11-20",
-    "nuevo": false,
-    "cierre": 78.62,
-    "stop": 86.86,
-    "distancia": 0.104808,
-    "parte": 0.0477
+    "lado": 1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 79.33,
+    "stop": 72.52,
+    "distancia": 0.085844,
+    "parte": 0.0582
    }
   },
   "WMT": {
@@ -4181,13 +4181,13 @@
     "parte": 0.1558
    },
    "hull": {
-    "lado": -1,
-    "desde": "2026-11-20",
-    "nuevo": false,
-    "cierre": 54.36,
-    "stop": 58.85,
-    "distancia": 0.082597,
-    "parte": 0.0605
+    "lado": 1,
+    "desde": "2026-12-29",
+    "nuevo": true,
+    "cierre": 55.97,
+    "stop": 52.29,
+    "distancia": 0.06575,
+    "parte": 0.076
    }
   },
   "XLI": {
@@ -4407,7 +4407,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 43.63,
     "stop": 41.33,
     "distancia": 0.052716,
@@ -4519,7 +4519,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 118.51,
     "stop": 112.24,
     "distancia": 0.052907,
@@ -4575,7 +4575,7 @@
    "hull": {
     "lado": 1,
     "desde": "2026-12-28",
-    "nuevo": true,
+    "nuevo": false,
     "cierre": 161.4,
     "stop": 145.68,
     "distancia": 0.097398,
