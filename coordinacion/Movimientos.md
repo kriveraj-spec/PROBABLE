@@ -1,6 +1,6 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2026-12-29 15:58 UTC. Fuentes oficiales gratis: SEC y Cámara de Representantes de EE. UU.
+Actualizado 2026-12-29 20:12 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
 **Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Todavía no hay compras vistas a tiempo que hayan cumplido 5 sesiones, así que no tengo marcador propio.
 
@@ -82,6 +82,7 @@ Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.
 
 Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un rango; aquí va el mínimo. Últimos 30 días.
 
+- David J. Taylor, OH02, compra MPC, al menos US$1,001 (operó el 2026-12-21, publicado el 2026-12-28). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038113.pdf)
 - Dwight Evans, PA03, vende NVDA, al menos US$1,001 (operó el 2026-12-11, publicado el 2026-12-23). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038106.pdf)
 - Kevin Hern, OK01, vende ROK, al menos US$300,003 (operó el 2026-11-27, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
 - Kevin Hern, OK01, vende CVX, al menos US$31,003 (operó el 2026-11-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
@@ -121,5 +122,56 @@ Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un ran
 - Lucia Kay Ms McBath, GA07, compra BMY, al menos US$2,002 (operó el 2026-10-05, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
 - Lucia Kay Ms McBath, GA07, vende CIEN, al menos US$2,002 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
 - Lucia Kay Ms McBath, GA07, vende COST, al menos US$2,002 (operó el 2026-09-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, vende XOM, al menos US$2,002 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Y 328 más en `salidas/movimientos.jsonl`.
+- Y 329 más en `salidas/movimientos.jsonl`.
+
+## Presidente Trump
+
+Según la Casa Blanca, esas cuentas las manejan gestores externos con programas que siguen índices. Los informes salen semanas después y solo dan rangos: va el mínimo. Copiarlo no está probado. Último [informe](https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/20A6220DE9740AF085258EB400334364/$FILE/Donald-J-Trump-11.01.2026-278T%20optimized%20version.pdf), publicado el 2026-11-19: 572 operaciones que no son bonos; 115 son fondos o empresas que no reconocí y 108 renglones no se pudieron leer (es un escaneo).
+
+- Donald Trump compra y vende MCD, al menos US$1.1 millones (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende FIS, al menos US$1.0 millones (operó desde el 2026-09-23, publicado el 2026-11-19).
+- Donald Trump vende HD, al menos US$1.0 millones (operó desde el 2026-09-11, publicado el 2026-11-19).
+- Donald Trump compra y vende CMCSA, al menos US$1.0 millones (operó desde el 2026-09-02, publicado el 2026-11-19).
+- Donald Trump compra y vende NKE, al menos US$503,004 (operó desde el 2026-09-11, publicado el 2026-11-19).
+- Donald Trump compra y vende TJX, al menos US$502,004 (operó desde el 2026-09-10, publicado el 2026-11-19).
+- Donald Trump compra y vende STZ, al menos US$502,003 (operó desde el 2026-09-11, publicado el 2026-11-19).
+- Donald Trump compra y vende NFLX, al menos US$268,005 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende JPM, al menos US$251,002 (operó desde el 2026-09-02, publicado el 2026-11-19).
+- Donald Trump compra NRG, al menos US$250,001 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende ORCL, al menos US$202,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra IBM, al menos US$202,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende NVDA, al menos US$153,005 (operó desde el 2026-09-02, publicado el 2026-11-19).
+- Donald Trump compra y vende COST, al menos US$118,005 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende AMZN, al menos US$117,004 (operó desde el 2026-09-02, publicado el 2026-11-19).
+- Donald Trump compra TSLA, al menos US$117,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra PEP, al menos US$117,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra CME, al menos US$115,002 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende BSX, al menos US$103,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende MSI, al menos US$101,002 (operó desde el 2026-09-15, publicado el 2026-11-19).
+- Donald Trump compra MSFT, al menos US$101,002 (operó desde el 2026-09-02, publicado el 2026-11-19).
+- Donald Trump vende QCOM, al menos US$101,002 (operó desde el 2026-09-09, publicado el 2026-11-19).
+- Donald Trump compra TTD, al menos US$100,002 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump vende CORT, al menos US$100,001 (operó desde el 2026-09-21, publicado el 2026-11-19).
+- Donald Trump vende GS, al menos US$100,001 (operó desde el 2026-09-10, publicado el 2026-11-19).
+- Donald Trump compra APH, al menos US$100,001 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra ROL, al menos US$100,001 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende ZTS, al menos US$67,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende APP, al menos US$53,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende GOOGL, al menos US$53,004 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump vende CRH, al menos US$52,003 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende CEG, al menos US$52,003 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra ORLY, al menos US$52,003 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende BLDR, al menos US$51,002 (operó desde el 2026-09-21, publicado el 2026-11-19).
+- Donald Trump compra y vende CIEN, al menos US$51,002 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra MA, al menos US$51,002 (operó desde el 2026-09-02, publicado el 2026-11-19).
+- Donald Trump vende LHX, al menos US$51,002 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump vende AON, al menos US$51,002 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra y vende HONA, al menos US$51,002 (operó desde el 2026-09-01, publicado el 2026-11-19).
+- Donald Trump compra META, al menos US$51,002 (operó desde el 2026-09-02, publicado el 2026-11-19).
+- Y 241 más en `salidas/movimientos.jsonl`.
+
+## Traders de cripto
+
+Son las 20 cuentas que más habían ganado en Hyperliquid el día que fijé la lista. Haber ganado antes no prueba que sigan ganando: las comparo con 20 cuentas al azar. Solo apuestas nuevas de al menos una cuarta parte de su cuenta. Últimos 30 días.
+
+Nada en el periodo.
