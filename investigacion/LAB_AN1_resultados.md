@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | H1 seguir la conclusión, frente a comprar siempre y a repartir al azar los mismos lados (la peor), pb | -14.395 | -40.785 a +10.979 | 0.8277 | no pasa |
 | H2 los 15 minutos a favor frente a en contra, pb | +0.732 | -15.026 a +17.074 | 0.4695 | no pasa |
-| H3 toca primero lo que debía, frente a lo simulado sin rumbo, puntos | -0.505 | -2.026 a +0.912 | 0.7110 | no pasa |
+| H3 toca primero lo que debía, frente a lo simulado sin rumbo, puntos | -0.316 | -1.829 a +1.102 | 0.6360 | no pasa |
 | H4 la credibilidad se equivoca menos que la base, puntos de Brier | -0.017 | -0.055 a +0.021 | 0.7682 | no pasa |
 
 ## Nota de cada paso
@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|---|
 | 1. Tendencia en días | 39,817 | 49.1 % | 50.1 % | -1.0 | -0.6 | 54.0 % |
 | 2. Tramos parecidos | 39,772 | 52.0 % | 51.5 % | +0.5 | +1.5 | 53.2 % |
-| 3. Toca lo que debía | 38,998 | 29.6 % | 30.1 % | -0.5 | +1.3 | — |
+| 3. Toca lo que debía | 38,998 | 29.6 % | 29.9 % | -0.3 | +1.5 | — |
 | 4. Los 15 minutos | 28,790 | 50.4 % | 50.2 % | +0.2 | -1.1 | 53.1 % |
 | 5. Conclusión | 28,546 | 51.0 % | 51.2 % | -0.2 | +0.3 | 53.2 % |
 
