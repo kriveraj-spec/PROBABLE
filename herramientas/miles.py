@@ -185,19 +185,21 @@ def vivo(ahora: datetime | None = None, mundo: str = "bolsa") -> bool:
     if not falta:
         return True
     r = mi.correr(m, list(range(falta[0] - 2, falta[-1] + 1)), hasta, k.u)
-    spy, hoy_ = spy_diario(m, filas, falta), None
+    spy, hoy_, fijas = spy_diario(m, filas, falta), None, {}
     for d, y in zip(falta, spy, strict=True):
         i, fecha = d - falta[0] + 2, fechas[d].isoformat()
         x = {"usd": r["usd"][i].astype(np.float32), "ops": r["ops"][i].astype(np.int16), "spy": np.float32(y),
              "porques": mi.por_sesion(mi.casos(m, d, filas, S, hasta if d == len(s) - 1 else None, k.u)[1])}
         if hasta >= filas[d][-1]:  # sesión terminada: queda fija
-            np.savez_compressed(k.dia(fecha), **x)
+            fijas[fecha] = x
         guardados[fecha], hoy_ = x, {n: z[i] for n, z in r.items()}
         anotar(m, d, filas, sen, hasta, H["espera"], k.casos(fecha), k.u)
     R = resumen(guardados, H, q, hoy_, k)
     R["hora_lima"] = hc._lima(m.cierres[hasta].isoformat(), "%d-%m %H:%M")
     (hc.SALIDA / f"miles{k.cola}.json").write_text(json.dumps(R, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     k.informe.write_text(informe(R), encoding="utf-8")
+    for fecha, x in fijas.items():  # al final: si algo de arriba falla, el intento siguiente rehace el día y su informe
+        np.savez_compressed(k.dia(fecha), **x)
     print(R["frase"], flush=True)
     return True
 
@@ -212,7 +214,11 @@ def ensayo(mundo: str, ahora: datetime | None = None) -> None:
     s = k.sesiones(hoy - timedelta(days=10), hoy)
     s = s.loc[s.market_close < pd.Timestamp(ahora)].iloc[-1]
     abre, cierra = s.market_open, s.market_close
-    ps = [p | {"creado": "2000-01-01T00:00:00Z", "vence": "2100-01-01T00:00:00Z"} for p in reales()]
+    ps = reales()
+    con_dibujo = {p["activo"] for p in ps}
+    print(f"Dibujos reales: {len(con_dibujo & set(k.u.activos))} de {len(k.u.activos)} activos; los demás llevan uno de muestra.", flush=True)
+    ps += [{"id": f"muestra-{a}", "activo": a, "sube": 0.6} for a in k.u.activos if a not in con_dibujo]
+    ps = [p | {"creado": "2000-01-01T00:00:00Z", "vence": "2100-01-01T00:00:00Z"} for p in ps]
     with tempfile.TemporaryDirectory() as tmp:
         try:
             CASOS[mundo], hc.SALIDA = replace(k, desde=abre.tz_convert(ZONA).date(), carpeta=Path(tmp)), Path(tmp)
@@ -225,8 +231,7 @@ def ensayo(mundo: str, ahora: datetime | None = None) -> None:
             fecha = CASOS[mundo].desde.isoformat()
             casos = [json.loads(x) for x in CASOS[mundo].casos(fecha).read_text(encoding="utf-8").splitlines()]
             con = sum(x["dibujo_de_acuerdo"] is not None for x in casos)
-            esperados = {p["activo"] for p in ps} & {x["activo"] for x in casos}
-            if not (r["operaciones_hoy"] and casos and CASOS[mundo].dia(fecha).exists() and CASOS[mundo].informe.exists()) or esperados and not con:
+            if not (r["operaciones_hoy"] and con and CASOS[mundo].dia(fecha).exists() and CASOS[mundo].informe.exists()):
                 raise RuntimeError(f"el ensayo de {mundo} salió vacío: {r['operaciones_hoy']} operaciones, {len(casos)} casos, {con} con dibujo")
             print(f"Ensayo de {mundo} bien: {len(casos)} casos, {con} con dibujo.")
         finally:

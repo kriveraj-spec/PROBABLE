@@ -322,7 +322,22 @@ def test_el_ensayo_ve_el_fallo_del_29_de_diciembre(monkeypatch, tmp_path):
     monkeypatch.setattr(hm, "bool", np.bool_, raising=False)
     with pytest.raises(TypeError):
         hm.ensayo("cripto", ahora)
+    monkeypatch.setattr(hm, "dibujos", list)  # si los dibujos no llegan, el ensayo usa unos de muestra y lo ve igual
+    with pytest.raises(TypeError):
+        hm.ensayo("cripto", ahora)
     assert hm.CASOS["cripto"] is k
+
+
+def test_si_falla_al_cerrar_el_intento_siguiente_rehace_el_informe(monkeypatch, tmp_path):
+    s = _cripto_en_vivo(monkeypatch, tmp_path)
+    cierre = (s.market_close.iloc[-1] + pd.Timedelta(minutes=1)).to_pydatetime().astimezone(UTC)
+    informe = hm.informe
+    monkeypatch.setattr(hm, "informe", lambda r: 1 / 0)
+    with pytest.raises(ZeroDivisionError):
+        hm.vivo(cierre, "cripto")
+    assert not list(tmp_path.glob("miles_cripto_20*.npz"))
+    monkeypatch.setattr(hm, "informe", informe)
+    assert hm.vivo(cierre, "cripto") and (tmp_path / "Miles_cripto.md").exists() and len(list(tmp_path.glob("miles_cripto_20*.npz"))) == 2
 
 
 def test_si_se_traba_lo_dice_una_vez_arriba_del_informe(monkeypatch, tmp_path):
