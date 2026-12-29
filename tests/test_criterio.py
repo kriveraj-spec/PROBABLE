@@ -104,7 +104,10 @@ def test_en_sombra_opina_anota_y_compara():
     assert len(d["ops"]) == 1 and f["pasos"][-1]["que"] == "salir" and f["neto_pb"] < 0 and f["a_tiempo"] and d["marcador"] == {"casos": 0}
     assert "ya habría salido de 1" in cr.contar(d)[0] and "DOT/USD" in cv.informe(d)
     cerro = o | {"cerrada": ahora.isoformat(), "precio_salida": base[-1] * 0.97}
-    d2 = cv.opinar([cerro], {}, d, {}, ahora)  # ya decidido: no vuelve a pedir velas ni cambia lo dicho
+    antes = f["lado"]
+    d2 = cv.opinar([cerro], {}, d, {"DOT/USD": {"media_dif_pb": 900}}, ahora)  # ya decidido: no vuelve a pedir velas ni cambia lo dicho
+    igual = round(1e4 * (0.97 * (1 - antes) / (1 + antes) - 1), 1)
+    assert d2["ops"][0]["real_pb"] == igual  # medir otro costo después no cambia la comparación
     assert d2["ops"][0]["neto_pb"] == f["neto_pb"] and d2["marcador"]["casos"] == 1
     assert cr.contar(d2) == ["No tengo operaciones abiertas que revisar con criterio."]
 

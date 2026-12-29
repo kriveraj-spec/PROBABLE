@@ -29,7 +29,8 @@ def opinar(ops: list[dict], vs: dict[str, pd.DataFrame], antes: dict, medido: di
         if not o.get("plazo") or o.get("control") or o.get("anulada"):
             continue
         f = viejas.get(o["id"], {"id": o["id"], "simbolo": o["simbolo"], "lectura": o["lectura"], "plazo": o["plazo"], "abierta": o["abierta"]})
-        s, lado = o["simbolo"], mk.costo(o["simbolo"], o["grupo"], medido)
+        s = o["simbolo"]
+        lado = f.setdefault("lado", mk.costo(s, o["grupo"], medido))  # el mismo costo siempre, aunque después se mida otro
         f["sigue_abierta"] = o.get("cerrada") is None
         if o.get("cerrada") and o.get("precio_salida"):
             f["real_pb"] = round(1e4 * (o["precio_salida"] / o["precio"] * (1 - lado) / (1 + lado) - 1), 1)
