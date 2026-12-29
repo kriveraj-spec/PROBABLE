@@ -44,3 +44,24 @@ def test_con_precios_al_azar_no_gana():
     e = d.assign(fecha=[f.replace(year=f.year + 6) if f.year < 2016 else f.replace(year=2023, day=1) for f in d.fecha])
     res = {r.D1: r.juicio(d, r.D1), r.D2: r.juicio(e, r.D2), r.S1: r.juicio(ops, r.S1)}
     assert set(r.veredicto(res)) == set(res) and "S1" in r.informe(res, r.veredicto(res))
+
+
+def test_el_ataque_no_borra_a_la_moneda_que_quiebra():
+    from herramientas import labr12b as b
+    i = pd.date_range("2022-05-01", periods=200, freq="h")
+    s = pd.Series(np.r_[np.full(100, 100.0), 80.0, 40.0, 1.0, np.full(97, np.nan)], i).dropna()
+    s[pd.Timestamp("2022-06-01")] = 9.0  # vuelve a cotizar otra moneda con el mismo nombre
+    ops = b.operar(s, "LUNA", pd.Series(100.0, i), np.random.default_rng(0))
+    assert ops.neto[0] == pytest.approx(1 / 80 - 1 - 0.003) and ops.btc[0] == 0
+    c = b.cuenta(ops.iloc[:1], 10)
+    assert c["total"] == c["caida"] == pytest.approx(-9.905)
+
+
+def test_el_ataque_corre_entero():
+    from herramientas import labr12b as b
+    g = np.random.default_rng(2)
+    i = pd.date_range("2019-01-01", periods=30000, freq="h")
+    m = {x: pd.Series(100 * np.exp(np.cumsum(g.normal(0, 0.02, len(i)))), i) for x in ("ETH", "LTC", "SOL", "LUNA", "BTC")}
+    res = b.pruebas({x: m[x] for x in ("ETH", "LTC")}, {x: m[x] for x in ("SOL", "LUNA")}, m["BTC"])
+    ok = b.aguanta(res)
+    assert len(ok) == 7 and not all(ok.values()) and "NO AGUANTA" in b.informe(res, ok)
