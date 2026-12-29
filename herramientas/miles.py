@@ -3,6 +3,7 @@ Solo LEE precios de Alpaca: no manda órdenes, no toca la cuenta paper ni la ram
 
     uv run python -m herramientas.miles vivo                # tras cada vuelta de las cuentas; queda en la rama `cuentas`
     uv run python -m herramientas.miles vivo --mundo cripto # cripto y memecoins, a cualquier hora (también: global)
+    uv run python -m herramientas.miles ensayo --mundo global # la última sesión completa, con precios reales, sin publicar nada
     uv run python -m herramientas.miles historia CARPETA    # hasta 2024 (nunca pide 2025+)
 
 En vivo no guarda posiciones: los caminos están fijos en el código, así que repetir la sesión con las velas ya cerradas da
@@ -15,7 +16,9 @@ import json
 import os
 import subprocess
 import sys
-from dataclasses import dataclass
+import tempfile
+import time
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from multiprocessing import get_context
 from pathlib import Path
@@ -44,6 +47,7 @@ class Caso:
     titulo: str
     desde: date = VIVO_DESDE
     nivel: float = 0.05  # en LAB-MC2 son dos mundos: la mitad para cada uno
+    carpeta: Path | None = None  # en el ensayo, el informe va aparte
 
     @property
     def cola(self) -> str:
@@ -55,7 +59,7 @@ class Caso:
 
     @property
     def informe(self) -> Path:
-        return hc.RAIZ / "coordinacion" / f"Miles{self.cola}.md"
+        return (self.carpeta or hc.RAIZ / "coordinacion") / f"Miles{self.cola}.md"
 
     @property
     def resultados(self) -> Path:
@@ -196,6 +200,52 @@ def vivo(ahora: datetime | None = None, mundo: str = "bolsa") -> bool:
     k.informe.write_text(informe(R), encoding="utf-8")
     print(R["frase"], flush=True)
     return True
+
+
+def ensayo(mundo: str, ahora: datetime | None = None) -> None:
+    """La última sesión completa, a media hora de abrir, a la mitad y al cierre, con precios y dibujos reales y todo escrito en una
+    carpeta aparte. Falla si algo se traba o sale vacío. El 29-dic-2026 las cuentas se trabaron en la primera hora por algo que
+    solo aparecía con dibujos de verdad."""
+    global dibujos
+    ahora, k, reales, salida = ahora or datetime.now(UTC), CASOS[mundo], dibujos, hc.SALIDA
+    hoy = pd.Timestamp(ahora).tz_convert(ZONA).date()
+    s = k.sesiones(hoy - timedelta(days=10), hoy)
+    s = s.loc[s.market_close < pd.Timestamp(ahora)].iloc[-1]
+    abre, cierra = s.market_open, s.market_close
+    ps = [p | {"creado": "2000-01-01T00:00:00Z", "vence": "2100-01-01T00:00:00Z"} for p in reales()]
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            CASOS[mundo], hc.SALIDA = replace(k, desde=abre.tz_convert(ZONA).date(), carpeta=Path(tmp)), Path(tmp)
+            dibujos = lambda: ps
+            for t in (abre + pd.Timedelta(minutes=30), abre + (cierra - abre) / 2, cierra + pd.Timedelta(minutes=1)):
+                reloj = time.monotonic()
+                vivo(t.to_pydatetime().astimezone(UTC), mundo)
+                r = json.loads((Path(tmp) / f"miles{k.cola}.json").read_text(encoding="utf-8"))
+                print(f"{mundo} a las {t.isoformat()}: {r['operaciones_hoy']} operaciones, {time.monotonic() - reloj:.0f} s", flush=True)
+            fecha = CASOS[mundo].desde.isoformat()
+            casos = [json.loads(x) for x in CASOS[mundo].casos(fecha).read_text(encoding="utf-8").splitlines()]
+            con = sum(x["dibujo_de_acuerdo"] is not None for x in casos)
+            esperados = {p["activo"] for p in ps} & {x["activo"] for x in casos}
+            if not (r["operaciones_hoy"] and casos and CASOS[mundo].dia(fecha).exists() and CASOS[mundo].informe.exists()) or esperados and not con:
+                raise RuntimeError(f"el ensayo de {mundo} salió vacío: {r['operaciones_hoy']} operaciones, {len(casos)} casos, {con} con dibujo")
+            print(f"Ensayo de {mundo} bien: {len(casos)} casos, {con} con dibujo.")
+        finally:
+            CASOS[mundo], hc.SALIDA, dibujos = k, salida, reales
+
+
+AVISO = "> **Trabadas:**"
+
+
+def trabada(mundo: str, error: str, ahora: datetime | None = None) -> None:
+    """Lo dice arriba del informe, para que un informe viejo no parezca de ahora. La primera vuelta buena lo borra."""
+    ruta = CASOS[mundo].informe
+    viejo = ruta.read_text(encoding="utf-8") if ruta.exists() else f"# Miles de cuentas en {CASOS[mundo].titulo}\n"
+    if AVISO in viejo:
+        return
+    hora = pd.Timestamp(ahora or datetime.now(UTC)).tz_convert("America/Lima").strftime("%d-%m %H:%M")
+    ultima = next((x.strip() for x in reversed(error.splitlines()) if x.strip()), "sin mensaje (¿tardó demasiado?)")[:160]
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(f"{AVISO} desde el {hora} de Lima no se actualizan y lo de abajo es viejo. Se vuelve a intentar en cada vuelta. `{ultima}`\n\n{viejo}", encoding="utf-8")
 
 
 def resumen(dias: dict[str, dict], H: dict, q: mi.Caminos, hoy: dict, caso: Caso) -> dict:
@@ -418,12 +468,19 @@ def historia(carpeta: Path, mundo: str = "bolsa") -> None:
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("que", choices=["vivo", "historia"])
+    ap.add_argument("que", choices=["vivo", "ensayo", "trabada", "historia"])
     ap.add_argument("carpeta", nargs="?", default="datos")
     ap.add_argument("--mundo", choices=list(CASOS), default="bolsa")
     a = ap.parse_args(argv)
     if a.que == "historia":
         historia(Path(a.carpeta), a.mundo)
+        return 0
+    if a.que == "trabada":
+        ruta = Path(a.carpeta)  # lo que dijo la vuelta que falló
+        trabada(a.mundo, ruta.read_text(encoding="utf-8", errors="replace") if ruta.is_file() else "")
+        return 0
+    if a.que == "ensayo":
+        ensayo(a.mundo)
         return 0
     return 0 if vivo(mundo=a.mundo) else 1
 
