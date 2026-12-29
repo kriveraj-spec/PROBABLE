@@ -1,73 +1,73 @@
-# Las cuentas de PROBABLE · 29-12 14:30 de Lima (simulación)
+# Las cuentas de PROBABLE · 29-12 14:35 de Lima (simulación)
 
 Generado por `herramientas/cuentas.py`. Cada cuenta empezó con US$ 1.000 simulados. Miran 14 gráficos cada 5 minutos con precios reales. No se manda ninguna orden.
 
 
-53 cuentas, 397 movimientos hoy. 32 de 45 cuentas que ya operaron van sobre su break even. La mejor es «giro» (US$ +14.04 sobre 1.000). La que está más cerca de pasarlo es «tendencia-4-7s» (le faltan US$ 0.03).
+53 cuentas, 402 movimientos hoy. 35 de 45 cuentas que ya operaron van sobre su break even. La mejor es «giro» (US$ +13.94 sobre 1.000). La que está más cerca de pasarlo es «fuerza-15-7s» (le faltan US$ 0.22).
 
-Ahora mismo: SPY bajando, media sesión. Todas las cuentas activas juntas: US$ +187.13 antes de costos, US$ 59.39 de costos, **US$ +127.73** al final. Las que tiran una moneda van en promedio US$ -2.18.
+Ahora mismo: SPY bajando, última hora y media. Todas las cuentas activas juntas: US$ +197.64 antes de costos, US$ 59.47 de costos, **US$ +138.13** al final. Las que tiran una moneda van en promedio US$ -2.18.
 
 ## Marcador
 
 | cuenta | gana o pierde US$ | antes de costos | costos | SPY en ese tiempo | movimientos | acierto | tiene ahora |
 |---|---:|---:|---:|---:|---:|---:|---|
-| giro | **+14.04** | +15.66 | 1.61 | +2.97 | 29 | 54 % de 13 | corto NVDA, corto SPY, corto QQQ |
-| ruptura | **+13.60** | +14.56 | 0.96 | +2.97 | 13 | 60 % de 5 | corto GLD, corto NVDA, corto QQQ |
-| ruptura-3 | **+13.47** | +14.78 | 1.31 | -5.21 | 17 | 43 % de 7 | corto GLD, corto FCX, corto NVDA |
-| tendencia-7t | **+8.67** | +11.01 | 2.34 | +3.10 | 31 | 43 % de 14 | corto GLD, corto IWM, corto FCX |
-| tendencia-10 | **+8.01** | +10.08 | 2.07 | -1.46 | 25 | 36 % de 11 | corto GLD, corto IWM, corto FCX |
-| azar-3 | **+7.67** | +14.67 | 7.00 | +2.97 | 91 | 51 % de 45 | compra AMD |
-| tendencia | **+7.53** | +11.24 | 3.71 | +2.97 | 47 | 41 % de 22 | corto GLD, corto IWM, corto FCX |
-| giro-14 | **+7.24** | +8.52 | 1.28 | -2.99 | 21 | 44 % de 9 | corto QQQ, corto NVDA, compra SPY |
-| tendencia-17 | **+7.16** | +8.23 | 1.07 | -5.08 | 13 | 60 % de 5 | corto GLD, corto IWM, corto FCX |
-| ruptura-7t | **+5.97** | +6.62 | 0.65 | +3.10 | 11 | 25 % de 4 | corto GLD, corto NVDA, corto QQQ |
-| ruptura-7s | **+5.97** | +6.62 | 0.65 | +2.82 | 11 | 25 % de 4 | corto GLD, corto NVDA, corto QQQ |
-| tendencia-7s | **+5.80** | +8.21 | 2.41 | +2.82 | 35 | 44 % de 18 | corto GLD, corto IWM, corto FCX |
-| fuerza-7t | **+4.63** | +6.11 | 1.48 | +3.10 | 17 | 43 % de 7 | corto MSFT, corto FCX, corto NVDA |
-| fuerza-16-7t | **+4.58** | +5.11 | 0.53 | -4.23 | 7 | 50 % de 2 | corto MSFT, compra DIA, corto FCX |
-| noticias | **+4.30** | +4.95 | 0.65 | +2.97 | 7 | 100 % de 3 | corto GLD |
-| giro-7t | **+3.97** | +5.70 | 1.73 | +3.10 | 26 | 58 % de 12 | corto NVDA, corto QQQ |
-| giro-7s | **+3.77** | +6.14 | 2.38 | +2.82 | 42 | 40 % de 25 | corto NVDA, corto QQQ |
-| cerebro-7t | **+3.70** | +5.60 | 1.90 | +3.10 | 27 | 42 % de 12 | corto IWM, corto GLD, corto SMH |
-| ruptura-20 | **+3.39** | +3.94 | 0.55 | -3.15 | 7 | 0 % de 2 | corto FCX, corto NVDA, corto QQQ |
-| cerebro-7s | **+2.87** | +5.39 | 2.52 | +2.82 | 42 | 25 % de 24 | corto IWM, corto GLD, corto SMH |
-| mantener-spy | **+2.85** | +2.97 | 0.12 | +2.97 | 1 | – | compra SPY |
-| fuerza-8-7s | **+2.38** | +3.67 | 1.29 | -1.37 | 19 | 27 % de 11 | corto FCX, corto MSFT, corto NVDA |
-| fuerza-13 | **+2.01** | +4.00 | 1.99 | -3.33 | 21 | 33 % de 9 | corto MSFT, corto NVDA, corto FCX |
-| giro-22 | **+1.96** | +2.14 | 0.18 | -2.27 | 3 | – | corto SPY, compra QQQ, corto NVDA |
-| fuerza-12-7t | **+1.88** | +2.59 | 0.70 | -3.52 | 7 | 50 % de 2 | corto MSFT, corto FCX, corto NVDA |
-| tendencia-6-7s | **+1.54** | +3.17 | 1.63 | -7.27 | 23 | 18 % de 11 | corto GLD, corto IWM, corto FCX |
-| fuerza-7s | **+1.51** | +4.09 | 2.58 | +2.82 | 37 | 23 % de 22 | corto FCX, corto MSFT, corto NVDA |
-| noticias-7t | **+1.47** | +1.71 | 0.24 | +3.10 | 3 | 100 % de 1 | corto GLD |
-| noticias-7s | **+1.47** | +1.71 | 0.24 | +2.82 | 3 | 100 % de 1 | corto GLD |
-| tendencia-19 | **+1.26** | +2.05 | 0.79 | -4.57 | 9 | 0 % de 3 | corto GLD, corto IWM, corto FCX |
-| ruptura-24 | **+1.01** | +1.37 | 0.37 | -1.15 | 6 | 0 % de 2 | corto GLD, corto QQQ |
-| fuerza-2 | **+0.90** | +3.19 | 2.29 | +2.86 | 24 | 55 % de 11 | corto MSFT, corto FCX |
-| ruptura-25 | **+0.55** | +0.72 | 0.17 | -1.46 | 4 | 0 % de 1 | corto QQQ, corto GLD |
-| fuerza-23 | **+0.15** | +0.39 | 0.24 | -1.97 | 3 | – | corto MSFT, corto FCX, compra QQQ |
-| rebote | **+0.00** | +0.00 | 0.00 | +2.97 | 0 | – | nada |
-| rebote-7t | **+0.00** | +0.00 | 0.00 | +3.10 | 0 | – | nada |
-| rebote-7s | **+0.00** | +0.00 | 0.00 | +2.82 | 0 | – | nada |
-| rebote-28 | **+0.00** | +0.00 | 0.00 | +0.00 | 0 | – | nada |
-| tendencia-4-7s | **-0.03** | +1.96 | 1.99 | -6.54 | 30 | 20 % de 15 | corto GLD, corto IWM, corto FCX |
-| ruptura-27 | **-0.04** | +0.00 | 0.04 | -0.46 | 1 | – | corto GLD |
-| fuerza-21-7t | **-0.22** | +0.08 | 0.30 | -1.94 | 3 | – | corto FCX, corto MSFT, corto NVDA |
-| fuerza-15-7s | **-0.32** | +0.70 | 1.02 | -3.95 | 15 | 22 % de 9 | corto FCX, compra DIA |
-| giro-7-7s | **-0.46** | +1.06 | 1.52 | -6.76 | 27 | 25 % de 16 | corto NVDA, corto QQQ |
-| ruptura-26 | **-0.51** | -0.30 | 0.21 | -0.71 | 5 | 0 % de 2 | corto GLD |
-| fuerza-9-7s | **-1.11** | +0.50 | 1.60 | -3.27 | 21 | 8 % de 12 | corto FCX, corto MSFT, corto NVDA |
-| fuerza-11-7s | **-1.24** | +0.36 | 1.60 | -1.77 | 21 | 8 % de 12 | corto FCX, corto MSFT, corto NVDA |
-| tendencia-1 | **-2.15** | -1.75 | 0.40 | +3.10 | 4 | 0 % de 2 | nada |
-| azar-2 | **-2.33** | +4.76 | 7.09 | +2.97 | 89 | 46 % de 43 | corto QQQ, corto XLK, corto AMD |
-| cerebro | **-2.40** | -0.21 | 2.19 | +2.97 | 35 | 38 % de 16 | corto NVDA, corto SPY, corto QQQ |
-| fuerza | **-3.31** | -0.52 | 2.79 | +2.97 | 29 | 38 % de 13 | corto MSFT, corto FCX, compra AMD |
-| fuerza-5 | **-3.62** | -1.44 | 2.18 | -6.82 | 23 | 50 % de 10 | corto MSFT, corto FCX, compra AMD |
-| fuerza-18 | **-3.62** | -2.58 | 1.04 | -4.63 | 11 | 50 % de 4 | corto MSFT, compra QQQ, corto FCX |
-| azar-1 | **-11.87** | -5.38 | 6.49 | +2.97 | 80 | 31 % de 39 | compra XLK, corto MSFT |
+| giro | **+13.94** | +15.55 | 1.61 | +3.16 | 29 | 54 % de 13 | corto NVDA, corto SPY, corto QQQ |
+| ruptura-3 | **+13.89** | +15.20 | 1.31 | -5.02 | 17 | 43 % de 7 | corto GLD, corto FCX, corto NVDA |
+| ruptura | **+13.83** | +14.79 | 0.96 | +3.16 | 13 | 60 % de 5 | corto GLD, corto NVDA, corto QQQ |
+| tendencia-7t | **+9.13** | +11.47 | 2.34 | +3.29 | 31 | 43 % de 14 | corto GLD, corto IWM, corto FCX |
+| tendencia-10 | **+8.47** | +10.54 | 2.07 | -1.27 | 25 | 36 % de 11 | corto GLD, corto IWM, corto FCX |
+| tendencia | **+7.99** | +11.70 | 3.71 | +3.16 | 47 | 41 % de 22 | corto GLD, corto IWM, corto FCX |
+| azar-3 | **+7.73** | +14.79 | 7.06 | +3.16 | 92 | 51 % de 45 | compra AMD, compra XLK |
+| tendencia-17 | **+7.63** | +8.70 | 1.07 | -4.89 | 13 | 60 % de 5 | corto GLD, corto IWM, corto FCX |
+| giro-14 | **+7.26** | +8.54 | 1.28 | -2.80 | 21 | 44 % de 9 | corto QQQ, corto NVDA, compra SPY |
+| ruptura-7t | **+6.19** | +6.84 | 0.65 | +3.29 | 11 | 25 % de 4 | corto GLD, corto NVDA, corto QQQ |
+| ruptura-7s | **+6.19** | +6.84 | 0.65 | +3.02 | 11 | 25 % de 4 | corto GLD, corto NVDA, corto QQQ |
+| tendencia-7s | **+6.16** | +8.57 | 2.41 | +3.02 | 35 | 44 % de 18 | corto GLD, corto IWM, corto FCX |
+| fuerza-7t | **+4.91** | +6.39 | 1.48 | +3.29 | 17 | 43 % de 7 | corto MSFT, corto FCX, corto NVDA |
+| fuerza-16-7t | **+4.91** | +5.44 | 0.53 | -4.04 | 7 | 50 % de 2 | corto MSFT, compra DIA, corto FCX |
+| noticias | **+4.53** | +5.22 | 0.69 | +3.16 | 8 | 100 % de 3 | corto GLD, corto QQQ |
+| cerebro-7t | **+3.95** | +5.85 | 1.90 | +3.29 | 27 | 42 % de 12 | corto IWM, corto GLD, corto SMH |
+| giro-7t | **+3.93** | +5.66 | 1.73 | +3.29 | 26 | 58 % de 12 | corto NVDA, corto QQQ |
+| giro-7s | **+3.75** | +6.12 | 2.38 | +3.02 | 42 | 40 % de 25 | corto NVDA, corto QQQ |
+| ruptura-20 | **+3.55** | +4.09 | 0.55 | -2.96 | 7 | 0 % de 2 | corto FCX, corto NVDA, corto QQQ |
+| cerebro-7s | **+3.12** | +5.65 | 2.52 | +3.02 | 42 | 25 % de 24 | corto IWM, corto GLD, corto SMH |
+| mantener-spy | **+3.04** | +3.16 | 0.12 | +3.16 | 1 | – | compra SPY |
+| fuerza-8-7s | **+2.50** | +3.79 | 1.29 | -1.18 | 19 | 27 % de 11 | corto FCX, corto MSFT, corto NVDA |
+| fuerza-13 | **+2.29** | +4.28 | 1.99 | -3.14 | 21 | 33 % de 9 | corto MSFT, corto NVDA, corto FCX |
+| fuerza-12-7t | **+2.16** | +2.86 | 0.70 | -3.33 | 7 | 50 % de 2 | corto MSFT, corto FCX, corto NVDA |
+| tendencia-6-7s | **+1.90** | +3.53 | 1.63 | -7.08 | 23 | 18 % de 11 | corto GLD, corto IWM, corto FCX |
+| giro-22 | **+1.84** | +2.03 | 0.18 | -2.08 | 3 | – | corto SPY, compra QQQ, corto NVDA |
+| noticias-7t | **+1.73** | +1.98 | 0.24 | +3.29 | 3 | 100 % de 1 | corto GLD |
+| noticias-7s | **+1.73** | +1.98 | 0.24 | +3.02 | 3 | 100 % de 1 | corto GLD |
+| tendencia-19 | **+1.72** | +2.51 | 0.79 | -4.38 | 9 | 0 % de 3 | corto GLD, corto IWM, corto FCX |
+| fuerza-7s | **+1.62** | +4.21 | 2.58 | +3.02 | 37 | 23 % de 22 | corto FCX, corto MSFT, corto NVDA |
+| ruptura-24 | **+1.28** | +1.64 | 0.37 | -0.96 | 6 | 0 % de 2 | corto GLD, corto QQQ |
+| fuerza-2 | **+1.23** | +3.52 | 2.29 | +3.05 | 24 | 55 % de 11 | corto MSFT, corto FCX |
+| ruptura-25 | **+0.82** | +0.99 | 0.17 | -1.27 | 4 | 0 % de 1 | corto QQQ, corto GLD |
+| fuerza-23 | **+0.47** | +0.72 | 0.24 | -1.78 | 3 | – | corto MSFT, corto FCX, compra QQQ |
+| tendencia-4-7s | **+0.33** | +2.32 | 1.99 | -6.35 | 30 | 20 % de 15 | corto GLD, corto IWM, corto FCX |
+| ruptura-27 | **+0.22** | +0.27 | 0.04 | -0.27 | 1 | – | corto GLD |
+| fuerza-21-7t | **+0.06** | +0.36 | 0.30 | -1.75 | 3 | – | corto FCX, corto MSFT, corto NVDA |
+| rebote | **+0.00** | +0.00 | 0.00 | +3.16 | 0 | – | nada |
+| rebote-7t | **+0.00** | +0.00 | 0.00 | +3.29 | 0 | – | nada |
+| rebote-7s | **+0.00** | +0.00 | 0.00 | +3.02 | 0 | – | nada |
+| rebote-28 | **+0.00** | +0.00 | 0.00 | +0.19 | 0 | – | nada |
+| fuerza-15-7s | **-0.22** | +0.79 | 1.02 | -3.76 | 15 | 22 % de 9 | corto FCX, compra DIA |
+| ruptura-26 | **-0.25** | -0.04 | 0.21 | -0.52 | 5 | 0 % de 2 | corto GLD |
+| giro-7-7s | **-0.48** | +1.04 | 1.52 | -6.58 | 27 | 25 % de 16 | corto NVDA, corto QQQ |
+| fuerza-9-7s | **-0.99** | +0.61 | 1.60 | -3.08 | 21 | 8 % de 12 | corto FCX, corto MSFT, corto NVDA |
+| fuerza-11-7s | **-1.13** | +0.47 | 1.60 | -1.58 | 21 | 8 % de 12 | corto FCX, corto MSFT, corto NVDA |
+| tendencia-1 | **-2.15** | -1.75 | 0.40 | +3.29 | 4 | 0 % de 2 | nada |
+| azar-2 | **-2.41** | +4.74 | 7.15 | +3.16 | 90 | 48 % de 44 | corto QQQ, corto AMD |
+| cerebro | **-2.50** | -0.31 | 2.19 | +3.16 | 35 | 38 % de 16 | corto NVDA, corto SPY, corto QQQ |
+| fuerza | **-2.86** | -0.07 | 2.79 | +3.16 | 29 | 38 % de 13 | corto MSFT, corto FCX, compra AMD |
+| fuerza-5 | **-3.18** | -1.00 | 2.18 | -6.63 | 23 | 50 % de 10 | corto MSFT, corto FCX, compra AMD |
+| fuerza-18 | **-3.34** | -2.25 | 1.08 | -4.44 | 12 | 40 % de 5 | corto MSFT, corto FCX |
+| azar-1 | **-11.87** | -5.34 | 6.53 | +3.16 | 81 | 31 % de 39 | compra XLK, corto MSFT, compra SPY |
 
 ## ¿Sirve revisar todas las temporalidades antes de entrar?
 
-Las 7 cuentas «-7t» solo entran si al menos 4 de 7 temporalidades (mes, semana, día, 4 h, 1 h, 15 min, 5 min) van a favor y el precio no está pegado al máximo o mínimo. Van US$ +28.41 en 50 operaciones; las mismas cuentas sin obedecerla, US$ +33.76 en 72. Las «-7s» además repiten el análisis con la operación abierta y reducen, salen o se dan la vuelta: US$ +21.39 en 94.
+Las 7 cuentas «-7t» solo entran si al menos 4 de 7 temporalidades (mes, semana, día, 4 h, 1 h, 15 min, 5 min) van a favor y el precio no está pegado al máximo o mínimo. Van US$ +29.84 en 50 operaciones; las mismas cuentas sin obedecerla, US$ +34.93 en 72. Las «-7s» además repiten el análisis con la operación abierta y reducen, salen o se dan la vuelta: US$ +22.57 en 94.
 
 ## Noticias de la última hora
 
@@ -80,172 +80,173 @@ Leyó 41 titulares; 3 tocan a los 14 activos.
 
 | cuenta | operación | entró | va (pb, sin costos) | a favor al entrar → ahora | el seguimiento dice |
 |---|---|---|---:|:-:|---|
-| giro | corto NVDA a 141.75 | 09:45 | +156 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| giro | corto SPY a 736.34 | 11:00 | +19 | 3 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| giro | corto QQQ a 675.90 | 12:10 | +36 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| ruptura | corto GLD a 326.15 | 10:25 | +59 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| ruptura | corto NVDA a 140.32 | 12:05 | +55 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-3 | corto GLD a 326.15 | 10:25 | +59 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| ruptura-3 | corto FCX a 51.09 | 11:05 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-3 | corto NVDA a 140.32 | 12:05 | +55 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-7t | corto GLD a 327.26 | 10:00 | +93 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia-7t | corto IWM a 266.61 | 10:20 | +28 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-7t | corto FCX a 51.22 | 11:00 | +79 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-10 | corto GLD a 327.55 | 09:50 | +101 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia-10 | corto IWM a 266.28 | 10:25 | +15 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-10 | corto FCX a 50.90 | 11:25 | +18 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| azar-3 | compra AMD a 475.74 | 14:30 | +0 | – → – | recién abierta |
-| tendencia | corto GLD a 327.55 | 09:50 | +101 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia | corto IWM a 266.28 | 10:25 | +15 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia | corto FCX a 50.90 | 11:25 | +18 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| giro-14 | corto QQQ a 677.68 | 10:55 | +62 | 1 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 1) |
-| giro-14 | corto NVDA a 141.26 | 10:55 | +122 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| giro-14 | compra SPY a 735.64 | 14:05 | -10 | 3 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| tendencia-17 | corto GLD a 327.85 | 09:45 | +110 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia-17 | corto IWM a 266.28 | 10:25 | +15 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-17 | corto FCX a 50.90 | 11:25 | +18 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-7t | corto GLD a 326.15 | 10:25 | +59 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| ruptura-7t | corto NVDA a 140.32 | 12:05 | +55 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-7t | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-7s | corto GLD a 326.15 | 10:25 | +59 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| ruptura-7s | corto NVDA a 140.32 | 12:05 | +55 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-7s | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-7s | corto GLD a 327.26 | 10:00 | +93 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-7s | corto FCX a 51.22 | 11:00 | +79 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-7t | corto MSFT a 462.19 | 10:00 | +33 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-7t | corto FCX a 50.83 | 11:30 | +4 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-7t | corto NVDA a 139.70 | 13:30 | +11 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-16-7t | corto MSFT a 462.20 | 09:50 | +33 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-16-7t | compra DIA a 504.47 | 10:10 | -25 | 5 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-16-7t | corto FCX a 51.06 | 11:10 | +50 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| noticias | corto GLD a 324.23 | 14:30 | +0 | – → – | recién abierta |
-| giro-7t | corto NVDA a 140.95 | 11:35 | +100 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| giro-7t | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| giro-7s | corto NVDA a 141.24 | 11:00 | +120 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| giro-7s | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| cerebro-7t | corto IWM a 266.61 | 10:20 | +28 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| cerebro-7t | corto GLD a 326.15 | 10:25 | +59 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| giro | corto NVDA a 141.75 | 09:45 | +157 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| giro | corto SPY a 736.34 | 11:00 | +18 | 3 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| giro | corto QQQ a 675.90 | 12:10 | +37 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| ruptura-3 | corto GLD a 326.15 | 10:25 | +67 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| ruptura-3 | corto FCX a 51.09 | 11:05 | +62 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-3 | corto NVDA a 140.32 | 12:05 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura | corto GLD a 326.15 | 10:25 | +67 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| ruptura | corto NVDA a 140.32 | 12:05 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-7t | corto GLD a 327.26 | 10:00 | +100 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-7t | corto IWM a 266.61 | 10:20 | +28 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-7t | corto FCX a 51.22 | 11:00 | +85 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-10 | corto GLD a 327.55 | 09:50 | +109 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-10 | corto IWM a 266.28 | 10:25 | +15 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-10 | corto FCX a 50.90 | 11:25 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia | corto GLD a 327.55 | 09:50 | +109 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia | corto IWM a 266.28 | 10:25 | +15 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia | corto FCX a 50.90 | 11:25 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| azar-3 | compra AMD a 475.74 | 14:30 | -0 | 1 → 1 | reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 1) |
+| azar-3 | compra XLK a 165.85 | 14:35 | +0 | – → – | recién abierta |
+| tendencia-17 | corto GLD a 327.85 | 09:45 | +118 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-17 | corto IWM a 266.28 | 10:25 | +15 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-17 | corto FCX a 50.90 | 11:25 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| giro-14 | corto QQQ a 677.68 | 10:55 | +64 | 1 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 1) |
+| giro-14 | corto NVDA a 141.26 | 10:55 | +123 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| giro-14 | compra SPY a 735.64 | 14:05 | -8 | 3 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| ruptura-7t | corto GLD a 326.15 | 10:25 | +67 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| ruptura-7t | corto NVDA a 140.32 | 12:05 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-7t | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-7s | corto GLD a 326.15 | 10:25 | +67 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| ruptura-7s | corto NVDA a 140.32 | 12:05 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-7s | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-7s | corto GLD a 327.26 | 10:00 | +100 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-7s | corto FCX a 51.22 | 11:00 | +85 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-7t | corto MSFT a 462.19 | 10:00 | +36 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-7t | corto FCX a 50.83 | 11:30 | +10 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-7t | corto NVDA a 139.70 | 13:30 | +12 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-16-7t | corto MSFT a 462.20 | 09:50 | +37 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-16-7t | compra DIA a 504.47 | 10:10 | -23 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-16-7t | corto FCX a 51.06 | 11:10 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| noticias | corto GLD a 324.23 | 14:30 | +8 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| noticias | corto QQQ a 673.38 | 14:35 | +0 | – → – | recién abierta |
+| cerebro-7t | corto IWM a 266.61 | 10:20 | +28 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| cerebro-7t | corto GLD a 326.15 | 10:25 | +67 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
 | cerebro-7t | corto SMH a 444.69 | 12:10 | +40 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| ruptura-20 | corto FCX a 51.09 | 11:05 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-20 | corto NVDA a 140.32 | 12:05 | +55 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-20 | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| cerebro-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| cerebro-7s | corto GLD a 326.15 | 10:25 | +59 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| giro-7t | corto NVDA a 140.95 | 11:35 | +101 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| giro-7t | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| giro-7s | corto NVDA a 141.24 | 11:00 | +121 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| giro-7s | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-20 | corto FCX a 51.09 | 11:05 | +62 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-20 | corto NVDA a 140.32 | 12:05 | +56 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-20 | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| cerebro-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| cerebro-7s | corto GLD a 326.15 | 10:25 | +67 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
 | cerebro-7s | corto SMH a 444.69 | 12:10 | +40 | 5 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-8-7s | corto FCX a 50.98 | 11:15 | +34 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-8-7s | corto MSFT a 461.34 | 12:15 | +14 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-8-7s | corto NVDA a 140.07 | 12:15 | +38 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-13 | corto MSFT a 463.55 | 09:45 | +62 | 3 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| fuerza-13 | corto NVDA a 140.07 | 12:15 | +38 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-13 | corto FCX a 50.92 | 13:15 | +23 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| giro-22 | corto SPY a 736.27 | 11:35 | +18 | 3 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| giro-22 | compra QQQ a 677.01 | 11:35 | -52 | 2 → 1 | voltear: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2) |
-| giro-22 | corto NVDA a 140.95 | 11:35 | +100 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-12-7t | corto MSFT a 462.19 | 10:00 | +33 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-12-7t | corto FCX a 50.83 | 11:30 | +4 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-12-7t | corto NVDA a 139.70 | 13:30 | +11 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| tendencia-6-7s | corto GLD a 327.26 | 10:00 | +93 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia-6-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-6-7s | corto FCX a 51.22 | 11:00 | +79 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-7s | corto FCX a 50.83 | 11:30 | +4 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-7s | corto MSFT a 460.12 | 12:30 | -12 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-7s | corto NVDA a 139.70 | 13:30 | +11 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| noticias-7t | corto GLD a 324.23 | 14:30 | +0 | – → – | recién abierta |
-| noticias-7s | corto GLD a 324.23 | 14:30 | +0 | – → – | recién abierta |
-| tendencia-19 | corto GLD a 327.39 | 10:10 | +96 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia-19 | corto IWM a 266.77 | 10:15 | +34 | 3 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| tendencia-19 | corto FCX a 50.90 | 11:25 | +18 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-24 | corto GLD a 325.05 | 12:45 | +25 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| ruptura-24 | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-2 | corto MSFT a 461.29 | 10:15 | +13 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-2 | corto FCX a 50.91 | 11:45 | +20 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| ruptura-25 | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-25 | corto GLD a 324.23 | 14:30 | +0 | – → – | recién abierta |
-| fuerza-23 | corto MSFT a 461.31 | 12:10 | +14 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-23 | corto FCX a 50.99 | 12:10 | +35 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-23 | compra QQQ a 675.90 | 12:10 | -36 | 2 → 1 | voltear: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2) |
-| tendencia-4-7s | corto GLD a 327.26 | 10:00 | +93 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
-| tendencia-4-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 5 | mantener: 5 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| tendencia-4-7s | corto FCX a 51.22 | 11:00 | +79 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-27 | corto GLD a 324.23 | 14:30 | +0 | – → – | recién abierta |
-| fuerza-21-7t | corto FCX a 50.83 | 11:30 | +4 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-21-7t | corto MSFT a 460.12 | 12:30 | -12 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-21-7t | corto NVDA a 139.70 | 13:30 | +11 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-15-7s | corto FCX a 50.98 | 11:15 | +34 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-15-7s | compra DIA a 503.52 | 14:10 | -6 | 4 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| giro-7-7s | corto NVDA a 141.24 | 11:00 | +120 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| giro-7-7s | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| ruptura-26 | corto GLD a 324.23 | 14:30 | +0 | – → – | recién abierta |
-| fuerza-9-7s | corto FCX a 50.83 | 11:30 | +4 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-9-7s | corto MSFT a 460.12 | 12:30 | -12 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-9-7s | corto NVDA a 139.70 | 13:30 | +11 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-11-7s | corto FCX a 50.83 | 11:30 | +4 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-11-7s | corto MSFT a 460.12 | 12:30 | -12 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-11-7s | corto NVDA a 139.70 | 13:30 | +11 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| azar-2 | corto QQQ a 675.06 | 13:30 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| azar-2 | corto XLK a 166.08 | 13:40 | +11 | 4 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-8-7s | corto FCX a 50.98 | 11:15 | +40 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-8-7s | corto MSFT a 461.34 | 12:15 | +18 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-8-7s | corto NVDA a 140.07 | 12:15 | +39 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-13 | corto MSFT a 463.55 | 09:45 | +66 | 3 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| fuerza-13 | corto NVDA a 140.07 | 12:15 | +39 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-13 | corto FCX a 50.92 | 13:15 | +28 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-12-7t | corto MSFT a 462.19 | 10:00 | +36 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-12-7t | corto FCX a 50.83 | 11:30 | +10 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-12-7t | corto NVDA a 139.70 | 13:30 | +12 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| tendencia-6-7s | corto GLD a 327.26 | 10:00 | +100 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-6-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-6-7s | corto FCX a 51.22 | 11:00 | +85 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| giro-22 | corto SPY a 736.27 | 11:35 | +17 | 3 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| giro-22 | compra QQQ a 677.01 | 11:35 | -54 | 2 → 1 | salir: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2) |
+| giro-22 | corto NVDA a 140.95 | 11:35 | +101 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| noticias-7t | corto GLD a 324.23 | 14:30 | +8 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| noticias-7s | corto GLD a 324.23 | 14:30 | +8 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-19 | corto GLD a 327.39 | 10:10 | +104 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-19 | corto IWM a 266.77 | 10:15 | +34 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| tendencia-19 | corto FCX a 50.90 | 11:25 | +24 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-7s | corto FCX a 50.83 | 11:30 | +10 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-7s | corto MSFT a 460.12 | 12:30 | -8 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-7s | corto NVDA a 139.70 | 13:30 | +12 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| ruptura-24 | corto GLD a 325.05 | 12:45 | +33 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| ruptura-24 | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-2 | corto MSFT a 461.29 | 10:15 | +17 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-2 | corto FCX a 50.91 | 11:45 | +26 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| ruptura-25 | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-25 | corto GLD a 324.23 | 14:30 | +8 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| fuerza-23 | corto MSFT a 461.31 | 12:10 | +18 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-23 | corto FCX a 50.99 | 12:10 | +41 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-23 | compra QQQ a 675.90 | 12:10 | -37 | 2 → 1 | salir: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2) |
+| tendencia-4-7s | corto GLD a 327.26 | 10:00 | +100 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| tendencia-4-7s | corto IWM a 266.61 | 10:20 | +28 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| tendencia-4-7s | corto FCX a 51.22 | 11:00 | +85 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-27 | corto GLD a 324.23 | 14:30 | +8 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| fuerza-21-7t | corto FCX a 50.83 | 11:30 | +10 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-21-7t | corto MSFT a 460.12 | 12:30 | -8 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-21-7t | corto NVDA a 139.70 | 13:30 | +12 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-15-7s | corto FCX a 50.98 | 11:15 | +40 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-15-7s | compra DIA a 503.52 | 14:10 | -4 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| ruptura-26 | corto GLD a 324.23 | 14:30 | +8 | 7 → 7 | mantener: 7 de 7 temporalidades siguen a favor (al entrar eran 7) |
+| giro-7-7s | corto NVDA a 141.24 | 11:00 | +121 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| giro-7-7s | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-9-7s | corto FCX a 50.83 | 11:30 | +10 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-9-7s | corto MSFT a 460.12 | 12:30 | -8 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-9-7s | corto NVDA a 139.70 | 13:30 | +12 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-11-7s | corto FCX a 50.83 | 11:30 | +10 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-11-7s | corto MSFT a 460.12 | 12:30 | -8 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-11-7s | corto NVDA a 139.70 | 13:30 | +12 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| azar-2 | corto QQQ a 675.06 | 13:30 | +25 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
 | azar-2 | corto AMD a 476.90 | 13:55 | +24 | 3 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| cerebro | corto NVDA a 141.75 | 09:45 | +156 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| cerebro | corto SPY a 736.34 | 11:00 | +19 | 3 → 3 | reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3) |
-| cerebro | corto QQQ a 674.51 | 13:35 | +15 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza | corto MSFT a 462.19 | 10:00 | +33 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza | corto FCX a 50.83 | 11:30 | +4 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza | compra AMD a 477.03 | 14:00 | -26 | 2 → 1 | reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 2) |
-| fuerza-5 | corto MSFT a 461.29 | 10:15 | +13 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-5 | corto FCX a 50.91 | 11:45 | +20 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| fuerza-5 | compra AMD a 478.88 | 13:15 | -65 | 1 → 1 | reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 1) |
-| fuerza-18 | corto MSFT a 461.29 | 10:15 | +13 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
-| fuerza-18 | compra QQQ a 677.72 | 10:15 | -63 | 2 → 1 | voltear: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2) |
-| fuerza-18 | corto FCX a 50.91 | 11:45 | +20 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
-| azar-1 | compra XLK a 166.22 | 14:00 | -19 | 1 → 1 | reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 1) |
-| azar-1 | corto MSFT a 461.06 | 14:05 | +8 | 2 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 2) |
+| cerebro | corto NVDA a 141.75 | 09:45 | +157 | 3 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| cerebro | corto SPY a 736.34 | 11:00 | +18 | 3 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 3) |
+| cerebro | corto QQQ a 674.51 | 13:35 | +17 | 4 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza | corto MSFT a 462.19 | 10:00 | +36 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza | corto FCX a 50.83 | 11:30 | +10 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza | compra AMD a 477.03 | 14:00 | -27 | 2 → 1 | reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 2) |
+| fuerza-5 | corto MSFT a 461.29 | 10:15 | +17 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-5 | corto FCX a 50.91 | 11:45 | +26 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| fuerza-5 | compra AMD a 478.88 | 13:15 | -66 | 1 → 1 | reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 1) |
+| fuerza-18 | corto MSFT a 461.29 | 10:15 | +17 | 4 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 4) |
+| fuerza-18 | corto FCX a 50.91 | 11:45 | +26 | 5 → 4 | mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5) |
+| azar-1 | compra XLK a 166.22 | 14:00 | -22 | 1 → 1 | reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 1) |
+| azar-1 | corto MSFT a 461.06 | 14:05 | +12 | 2 → 2 | reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 2) |
+| azar-1 | compra SPY a 735.05 | 14:35 | +0 | – → – | recién abierta |
 
 Solo las cuentas «-7s» obedecen el seguimiento; en las demás queda escrito para comparar.
 
 | activo | precio | mes | semana | día | 4 h | 1 h | 15 min | 5 min | mínimo de hoy | máximo de hoy | ¿comprar? | ¿vender? |
 |---|---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---:|---|---|
-| SPY | 734.91 | ↑ | → | ↑ | ↑ | ↓ | ↓ | ↓ | 734.55 | 738.63 | no | no |
-| QQQ | 673.47 | → | → | ↑ | ↓ | ↓ | ↓ | ↓ | 673.30 | 679.31 | no | la revisión lo aprueba |
-| IWM | 265.87 | → | ↓ | ↑ | ↓ | ↓ | ↓ | ↓ | 265.73 | 267.68 | no | no |
-| DIA | 503.20 | ↑ | ↓ | ↑ | ↑ | ↓ | ↓ | → | 502.99 | 504.80 | no | no |
-| XLK | 165.90 | → | → | ↑ | ↓ | → | ↓ | ↓ | 165.86 | 167.71 | no | no |
-| SMH | 442.89 | → | ↓ | ↑ | ↓ | ↓ | ↓ | ↓ | 442.89 | 450.58 | no | la revisión lo aprueba |
-| NVDA | 139.54 | ↓ | ↓ | ↑ | → | ↓ | ↓ | → | 139.34 | 143.12 | no | no |
-| AAPL | 343.22 | ↑ | → | ↑ | ↑ | ↓ | → | → | 341.64 | 345.18 | no | no |
-| MSFT | 460.68 | ↑ | ↓ | ↑ | → | ↓ | → | ↑ | 459.37 | 465.22 | no | no |
-| AMD | 475.77 | → | → | ↑ | ↓ | → | ↓ | ↓ | 474.81 | 483.75 | no | no |
-| TSLA | 383.15 | → | ↑ | ↑ | ↓ | → | ↓ | ↓ | 383.04 | 389.57 | no | no |
-| GLD | 324.23 | ↓ | ↓ | ↓ | ↓ | ↓ | ↓ | ↓ | 324.23 | 328.81 | no | la revisión lo aprueba |
-| TLT | 79.39 | ↓ | → | ↓ | ↓ | ↓ | ↓ | ↓ | 79.27 | 79.50 | no | la revisión lo aprueba |
-| FCX | 50.81 | ↓ | ↓ | ↑ | → | → | ↓ | ↓ | 50.81 | 51.60 | no | la revisión lo aprueba |
+| SPY | 735.02 | ↑ | → | ↑ | ↑ | ↓ | ↓ | → | 734.55 | 738.63 | no | no |
+| QQQ | 673.38 | → | → | ↑ | ↓ | ↓ | ↓ | ↓ | 673.30 | 679.31 | no | no |
+| IWM | 265.87 | → | ↓ | ↑ | ↓ | ↓ | ↓ | → | 265.73 | 267.68 | no | no |
+| DIA | 503.31 | ↑ | ↓ | ↑ | ↑ | ↓ | ↓ | ↑ | 502.99 | 504.80 | la revisión lo aprueba | no |
+| XLK | 165.85 | → | → | ↑ | ↓ | → | ↓ | ↓ | 165.85 | 167.71 | no | no |
+| SMH | 442.93 | → | ↓ | ↑ | ↓ | ↓ | ↓ | ↓ | 442.82 | 450.58 | no | no |
+| NVDA | 139.53 | ↓ | ↓ | ↑ | → | ↓ | ↓ | → | 139.34 | 143.12 | no | no |
+| AAPL | 343.06 | ↑ | → | ↑ | ↑ | ↓ | → | → | 341.64 | 345.18 | no | no |
+| MSFT | 460.50 | ↑ | ↓ | ↑ | → | ↓ | → | → | 459.37 | 465.22 | no | no |
+| AMD | 475.73 | → | → | ↑ | ↓ | → | ↓ | ↓ | 474.81 | 483.75 | no | no |
+| TSLA | 383.21 | → | ↑ | ↑ | ↓ | → | ↓ | ↓ | 383.04 | 389.57 | no | no |
+| GLD | 323.97 | ↓ | ↓ | ↓ | ↓ | ↓ | ↓ | ↓ | 323.97 | 328.81 | no | la revisión lo aprueba |
+| TLT | 79.42 | ↓ | → | ↓ | ↓ | ↓ | ↓ | ↑ | 79.27 | 79.50 | no | la revisión lo aprueba |
+| FCX | 50.78 | ↓ | ↓ | ↑ | → | → | ↓ | ↓ | 50.76 | 51.60 | no | la revisión lo aprueba |
 
 «La revisión lo aprueba» no es una recomendación: solo dice que las temporalidades no se contradicen.
 
 ## Lo último que hicieron
 
+- 14:35 · **fuerza-18** sale de QQQ a 673.38: US$ -2.22 tras costos, falló. El gráfico me desmintió: 1.6 veces lo que se mueve en una hora, en contra.
+- 14:35 · **azar-3** compra XLK a 165.85. Razón: moneda al aire. Revisión: 1 de 7 temporalidades a favor (día), en contra 4 h, 15 min, 5 min; está al 0 % entre el mínimo 165.85 y el máximo 167.71 de hoy.
+- 14:35 · **azar-2** sale de XLK a 165.85: US$ +0.35 tras costos, acertó el mercado. Moneda al aire.
+- 14:35 · **azar-1** compra SPY a 735.05. Razón: moneda al aire. Revisión: 3 de 7 temporalidades a favor (mes, día, 4 h), en contra 1 h, 15 min; está al 12 % entre el mínimo 734.55 y el máximo 738.63 de hoy.
+- 14:35 · **noticias** vende en corto QQQ a 673.38. Razón: el precio bajó con la noticia «Michigan Public Service Commission Approves New Tariff Provisions for Large Utility Loads». Revisión: 4 de 7 temporalidades a favor (4 h, 1 h, 15 min, 5 min), en contra día; está al 1 % entre el mínimo 673.30 y el máximo 679.31 de hoy; ojo: vende pegado al mínimo de 1 h, 15 min, 5 min, hoy sin romperlo.
+- 14:35 · **fuerza-23** seguimiento QQQ: salir: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2).
+- 14:35 · **giro-22** seguimiento QQQ: salir: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2).
+- 14:35 · **fuerza-18** seguimiento QQQ: salir: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 2).
+- 14:35 · **fuerza-16-7t** seguimiento DIA: mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 5).
+- 14:35 · **fuerza-15-7s** seguimiento DIA: mantener: 4 de 7 temporalidades siguen a favor (al entrar eran 4).
+- 14:35 · **azar-3** seguimiento AMD: reducir: solo 1 de 7 temporalidades siguen a favor (al entrar eran 1).
 - 14:30 · **rebote-28** nace: hija de rebote (z 3.0, stop 1.58).
 - 14:30 · **ruptura-27** vende en corto GLD a 324.23. Razón: rompió el mínimo del día 324.40 con 1.7 veces el volumen normal. Revisión: 7 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h, 15 min, 5 min); está al 0 % entre el mínimo 324.23 y el máximo 328.81 de hoy.
 - 14:30 · **ruptura-26** vende en corto GLD a 324.23. Razón: rompió el mínimo del día 324.40 con 1.7 veces el volumen normal. Revisión: 7 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h, 15 min, 5 min); está al 0 % entre el mínimo 324.23 y el máximo 328.81 de hoy.
 - 14:30 · **ruptura-25** vende en corto GLD a 324.23. Razón: rompió el mínimo del día 324.40 con 1.7 veces el volumen normal. Revisión: 7 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h, 15 min, 5 min); está al 0 % entre el mínimo 324.23 y el máximo 328.81 de hoy.
-- 14:30 · **fuerza-15-7s** reduce a la mitad DIA a 503.20: US$ -0.15 tras costos, falló. Seguimiento: solo 3 de 7 temporalidades siguen a favor (al entrar eran 4).
-- 14:30 · **fuerza-2** sale de QQQ a 673.39: US$ -2.22 tras costos, falló. El gráfico me desmintió: 1.6 veces lo que se mueve en una hora, en contra.
-- 14:30 · **noticias-7s** vende en corto GLD a 324.23. Razón: el precio bajó con la noticia «Michigan Public Service Commission Approves New Tariff Provisions for Large Utility Loads». Revisión: 7 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h, 15 min, 5 min); está al 0 % entre el mínimo 324.23 y el máximo 328.81 de hoy.
-- 14:30 · **noticias-7t** vende en corto GLD a 324.23. Razón: el precio bajó con la noticia «Michigan Public Service Commission Approves New Tariff Provisions for Large Utility Loads». Revisión: 7 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h, 15 min, 5 min); está al 0 % entre el mínimo 324.23 y el máximo 328.81 de hoy.
-- 14:30 · **azar-3** compra AMD a 475.74. Razón: moneda al aire. Revisión: 1 de 7 temporalidades a favor (día), en contra 4 h, 15 min, 5 min; está al 11 % entre el mínimo 474.81 y el máximo 483.75 de hoy.
-- 14:30 · **azar-3** sale de QQQ a 673.39: US$ +0.47 tras costos, acertó el mercado. Moneda al aire.
-- 14:30 · **azar-1** sale de DIA a 503.20: US$ -0.91 tras costos, falló. Moneda al aire.
-- 14:30 · **noticias** vende en corto GLD a 324.23. Razón: el precio bajó con la noticia «Michigan Public Service Commission Approves New Tariff Provisions for Large Utility Loads». Revisión: 7 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h, 15 min, 5 min); está al 0 % entre el mínimo 324.23 y el máximo 328.81 de hoy.
-- 14:30 · **giro-22** seguimiento SPY: reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3).
-- 14:30 · **fuerza-16-7t** seguimiento DIA: reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 5).
-- 14:30 · **fuerza-15-7s** seguimiento DIA: reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 4).
 
 ## ¿Sus razones eran ciertas? (hoy)
 
-- Falló: 128
+- Falló: 129
 - Acertó por su razón: 16
-- Acertó el mercado: 6
+- Acertó el mercado: 7
 - Ganó porque se movió todo el mercado: 6
 - Acertó la dirección, pero el costo se la comió: 3
 
@@ -255,7 +256,7 @@ Memoria que usa la cuenta `cerebro`. Una sesión entera vale como una sola obser
 
 | razón | situación | sesiones (en vivo) | operaciones | acierto | neto por operación (pb) | espera (pb) |
 |---|---|---:|---:|---:|---:|---:|
-| fuerza al alza | todas | 757 (4) | 2063 | 42 % | +12.9 | +11.8 |
+| fuerza al alza | todas | 757 (4) | 2064 | 42 % | +12.9 | +11.8 |
 | tendencia a la baja | SPY subiendo, primera hora | 202 (1) | 360 | 33 % | +15.6 | +11.4 |
 | fuerza al alza | SPY subiendo, primera hora | 304 (3) | 508 | 41 % | +6.7 | +7.7 |
 | fuerza al alza | SPY subiendo, última hora y media | 40 (2) | 45 | 51 % | +1.5 | +7.6 |
