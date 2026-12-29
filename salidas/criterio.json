@@ -1,12 +1,12 @@
 {
- "cuando": "2026-12-29T18:17:56+00:00",
+ "cuando": "2026-12-29T18:35:59+00:00",
  "marcador": {
-  "casos": 23,
+  "casos": 26,
   "dias": 1,
-  "criterio_pb": -82.2,
-  "plan_pb": -89.1,
-  "diferencia_pb": 6.8,
-  "mejor": 12,
+  "criterio_pb": -77.4,
+  "plan_pb": -90.0,
+  "diferencia_pb": 12.6,
+  "mejor": 15,
   "igual": 2
  },
  "ops": [
@@ -2111,7 +2111,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.0001,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T15:30:00+00:00",
@@ -2127,7 +2127,8 @@
    "avance": -0.1183312294362132,
    "neto_pb": -74.5,
    "visto": "2026-12-29T17:03:27+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -172.8
   },
   {
    "id": "f4eea393f3",
@@ -2190,7 +2191,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.0001,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T16:30:00+00:00",
@@ -2206,7 +2207,8 @@
    "avance": -0.17416811512302385,
    "neto_pb": -36.2,
    "visto": "2026-12-29T17:47:01+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -60.0
   },
   {
    "id": "ea53d5b1d5",
@@ -2449,7 +2451,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.0001,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T15:00:00+00:00",
@@ -2465,7 +2467,8 @@
    "avance": -0.014733412170757706,
    "neto_pb": -12.2,
    "visto": "2026-12-29T17:03:27+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -60.1
   },
   {
    "id": "44cdd97177",
@@ -2791,7 +2794,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T17:32:01+00:00",
    "lado": 0.005508,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T17:30:00+00:00",
@@ -2800,7 +2803,8 @@
     }
    ],
    "avance": -0.2221456283243259,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -210.4
   },
   {
    "id": "817061ac06",
@@ -2923,7 +2927,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T18:02:01+00:00",
    "lado": 0.000127,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T17:30:00+00:00",
@@ -2934,7 +2938,56 @@
    "avance": 0.07035170034347522,
    "neto_pb": null,
    "visto": "2026-12-29T18:17:03+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -25.1
+  },
+  {
+   "id": "82a2d6a3e1",
+   "simbolo": "AMD",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-29T18:32:00+00:00",
+   "lado": 0.000257,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "aad4b28994",
+   "simbolo": "UUP",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-29T18:32:00+00:00",
+   "lado": 0.000219,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "bd82fd8c29",
+   "simbolo": "XLE",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-29T18:32:00+00:00",
+   "lado": 0.000131,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "8b40f26563",
+   "simbolo": "XLE",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2026-12-29T18:32:00+00:00",
+   "lado": 0.000131,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ]
 }
