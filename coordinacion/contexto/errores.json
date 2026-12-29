@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-25",
+ "actualizado": "2026-12-29",
  "causas": {
   "costos": "La ganancia por apuesta es menor que lo que cuesta entrar y salir.",
   "ruido": "No hay señal: acierta como una moneda.",
@@ -2640,6 +2640,17 @@
     "distancia al valor"
    ],
    "referencia": "L-MM13"
+  },
+  {
+   "id": "OPS-reloj",
+   "que": "Trabajos importantes que dependían solo del reloj de GitHub",
+   "resultado": "falla",
+   "causas": [
+    "operacion"
+   ],
+   "porque": "Falló varias veces: el 11-dic no llegó ninguna corrida en horario de mercado; el 28-dic la primera tanda llegó 11 horas tarde; el 29-dic llegó a las 8:22 de Lima y la cuenta de todos los mercados pasó más de 8 horas sin lanzarse. El seguidor de grandes inversores no llegó solo nunca. El reloj externo de la cuenta paper sí llegó puntual. Regla: todo trabajo programado necesita un segundo aviso (otro trabajo que lo despierte o el Despertador), y lo que tiene hora límite se comprueba antes de esa hora.",
+   "rasgos": [],
+   "referencia": "L-OPS1"
   }
  ]
 }

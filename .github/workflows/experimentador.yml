@@ -17,7 +17,7 @@ on:
   # Desde el 29-dic también lo despiertan el investigador y el footprint, que corren de madrugada: ese día sus 9 horas de reloj
   # propio llegaron una sola vez, a las 13:22 UTC.
   workflow_run:
-    workflows: ["Cuenta paper", "Investigador", "Footprint en vivo"]
+    workflows: ["Cuenta paper", "Investigador", "Footprint en vivo", "Despertador"]
     types: [completed]
   workflow_dispatch:
     inputs:

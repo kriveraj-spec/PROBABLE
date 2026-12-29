@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Un despertador para los trabajos que GitHub se salta
+
+- **Pedido de Rivera:** «que no pasen esas cosas, corrige y aprende».
+- **Qué se vio:** las corridas de la cuenta paper que lanza el reloj externo llegan al segundo. Las que dependen del reloj de GitHub llegan horas tarde o no llegan; el seguidor de movimientos no llegó solo nunca.
+- **Qué cambia:** `despertador.yml` mira cinco trabajos (investigador, movimientos, indicadores, cuentas cripto y novedades) y lanza el que lleve 40 minutos de atraso. Lo despiertan la cuenta paper y otros tres trabajos. También despierta al experimentador, que conserva su regla de una primera tanda por día.
+- **Límite:** entre las 18:15 y las 9:05 de Nueva York no hay reloj externo. De noche basta con que llegue uno de los otros. Si no llega ninguno, la cuenta paper de las 9:05 lanza la primera tanda, 25 minutos antes de abrir.
+- **Aprendido:** OPS-reloj en la memoria de errores y lección L-OPS1. Una prueba impide guardar un trabajo programado sin segundo aviso.
+- **No toca:** órdenes, `paper.yml` ni «Todos los mercados», que ya lanza su propio turno siguiente.
+
 ## 29 de diciembre de 2026 · Claude · Revisión de la mañana: qué hace sola la indagación y su límite
 
 - **Lecturas:** 26 el 28 de diciembre (UTC), sin fuentes caídas. Calificó 25 casos en que leyó algo sin esperar nada fuera de lo normal: ninguno se movió fuerte y lo normal eran 7. Decía «todavía no venció ninguna expectativa»; ahora lo cuenta.
