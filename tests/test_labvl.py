@@ -7,11 +7,11 @@ from herramientas.labwf2 import mundo_al_azar
 
 
 def test_no_deja_cambiado_labpo1_y_mide_los_dos_tramos():
-    antes = labpo1.TRAMO, labpo1.SEMILLA
+    antes = labpo1.TRAMO
     r = labvl2.estudio(mundo_al_azar(2), 8, 1)
-    assert (labpo1.TRAMO, labpo1.SEMILLA) == antes
+    assert labpo1.TRAMO == antes
     assert r["adopta"] == all(x["ahora"]["honrada"] and x["razon"] <= labvl1.MENOS_RUIDO for x in r["tramos"].values())
-    assert all(x["ahora"]["casos_canasta"] > x["antes"]["casos_canasta"] for x in r["tramos"].values())
+    assert all(x["ahora"]["casos_canasta"] > 2 * x["antes"]["casos_canasta"] for x in r["tramos"].values())
 
 
 def test_lo_guardado_dice_que_no_se_adopta():

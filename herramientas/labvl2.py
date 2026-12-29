@@ -21,14 +21,9 @@ TRAMOS = {"2016–24": (labvl1.ANTES, labvl1.AHORA), "2004–12": ((date(2010, 1
 
 
 def estudio(m: ex.Mercado, ideas: int = labpo1.IDEAS, corridas: int = labpo1.CORRIDAS) -> dict:
-    antes = labpo1.SEMILLA
-    labpo1.SEMILLA = SEMILLA
-    try:
-        r = {k: {"antes": labvl1.medir(m, a, ideas, 1), "ahora": labvl1.medir(m, b, ideas, corridas)} for k, (a, b) in TRAMOS.items()}
-    finally:
-        labpo1.SEMILLA = antes
+    r = {k: labvl1.comparar(m, a, b, ideas, corridas, SEMILLA) for k, (a, b) in TRAMOS.items()}
     for x in r.values():
-        x["razon"] = round(x["ahora"]["error_canasta_pb"] / x["antes"]["error_canasta_pb"], 3)
+        x["razon"] = x["razon_canasta"]
         x["bien"] = bool(x["ahora"]["honrada"] and x["razon"] <= labvl1.MENOS_RUIDO)
     return {"tramos": r, "adopta": all(x["bien"] for x in r.values())}
 

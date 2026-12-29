@@ -27,3 +27,7 @@ Es la última prueba de esta idea. Si falla en uno de los tramos, se cierra. Si 
 ## Adenda C7
 
 Objeción: «es repetir hasta que salga». Respuesta: usa ideas nuevas y años nuevos, exige lo mismo en los dos tramos y es la última.
+
+## Adenda 1 · mismas ideas en los dos tramos (28-dic-2026, antes de repetir)
+
+Codex encontró un error de medida al revisar el PR 319: la primera corrida saltaba las ideas con pocos casos en tres años, pero las aceptaba en nueve. Comparaba grupos distintos de ideas. Ahora solo entran las que tienen casos suficientes en los dos tramos, y se miden esas mismas. Semilla, número de ideas y límites no cambian. El resultado que vale es el de esta repetición, salga lo que salga.

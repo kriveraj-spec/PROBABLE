@@ -37,3 +37,7 @@ Si se adopta, la mitad de las ideas que elige en cada tanda va por esta vía.
 Objeción: «LAB-PO1 ya midió esto». Respuesta: aquel cambió de un activo a muchos con los mismos años. Este cambia los años.
 
 Objeción: «LAB-ML1 ya buscó en 1994–2015». Respuesta: recorrió una grilla fija una sola vez, con 12 activos. Esto es una vía diaria, con canastas y la misma cuenta de pruebas.
+
+## Adenda 1 · mismas ideas en los dos tramos (28-dic-2026, antes de repetir)
+
+Codex encontró un error de medida al revisar el PR 319: la primera corrida saltaba las ideas con pocos casos en tres años, pero las aceptaba en nueve. Comparaba grupos distintos de ideas. Ahora solo entran las que tienen casos suficientes en los dos tramos, y se miden esas mismas. Semilla, número de ideas y límites no cambian. El resultado que vale es el de esta repetición, salga lo que salga.
