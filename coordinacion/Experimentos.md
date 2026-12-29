@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **4940** en 29 tanda(s).
+- Experimentos probados en total: **4941** en 30 tanda(s).
 - Pasaron el diseño: 109. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 109 (nivel de la próxima: 0.0000).
@@ -13,8 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-1b62b1db31 | Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 59 vs 46 %, +59.5, 0.056 | — | descartada en el diseño |
-| X-94422eaf43 | Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 71 vs 47 %, +82.2, 0.010 | — | descartada en el diseño |
+| X-d7ef613e4b | Ir contra el movimiento de 5 sesiones de IWM 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 54 vs 47 %, -15.3, 0.609 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -63,7 +62,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLP: 8/66
 - activo:DIS: 10/82
 - activo:CVX: 5/51
-- evento:petroleo_salta: 6/62
+- evento:petroleo_salta: 6/63
 - evento:subasta_larga: 35/369
 - activo:XLY: 5/62
 - activo:AAPL: 3/48

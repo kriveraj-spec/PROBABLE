@@ -2,10 +2,12 @@
 
 Escrito por ella el 2026-12-29 22:14 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-Llevo 12 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
+Llevo 13 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
 
 ## Lo último que se preguntó
 
+- **Vio:** Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Ir contra el movimiento de 5 sesiones de IWM 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es). **Respuesta:** no (-15 pb por operación, p 0.61). Fin de este hilo.
 - **Vio:** Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
   **Probó:** Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es). **Respuesta:** algo, no lo suficiente (+82 pb por operación, p 0.01).
 - **Vio:** Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
@@ -31,6 +33,5 @@ Llevo 12 preguntas hechas así; con menos de 100 no sé si sirve más que probar
 - **Vio:** Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
   **Probó:** Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es). **Respuesta:** algo, no lo suficiente (+51 pb por operación, p 0.01).
 
-## Lo que quiere saber ahora (1 en la cola)
+## Lo que quiere saber ahora (0 en la cola)
 
-- Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?

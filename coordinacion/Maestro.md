@@ -6,19 +6,19 @@ Generado por `herramientas/maestro.py`. Mira las apuestas a dos horas de la liga
 
 | alumno | sesiones | apuestas | acierto % | al azar % | elegir el día | elegir el activo | error | errores / aciertos con el mercado % | dice baja: acierta / baja de verdad % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| autoaprendiz-v1 | 8 | 790 | 55 | 55 | -1 | +0 | 3 | 64 / 79 | 35 / 35 |
-| chartista-v1 | 8 | 621 | 50 | 50 | -0 | -0 | 2 | 66 / 72 | 39 / 39 |
-| explorador-v1 | 7 | 598 | 53 | 54 | +2 | -4 | 5 | 65 / 76 | 37 / 40 |
-| explorador-v2 | 7 | 662 | 53 | 54 | +2 | -3 | 5 | 62 / 78 | 36 / 38 |
-| claude | 9 | 116 | 47 | 52 | -6 | +1 | 8 | 84 / 91 | 34 / 46 |
+| autoaprendiz-v1 | 8 | 880 | 52 | 54 | -2 | -0 | 5 | 68 / 77 | 34 / 38 |
+| chartista-v1 | 8 | 706 | 51 | 50 | -0 | +1 | 3 | 67 / 73 | 44 / 42 |
+| explorador-v1 | 7 | 688 | 51 | 52 | +3 | -4 | 5 | 68 / 75 | 41 / 43 |
+| explorador-v2 | 7 | 752 | 52 | 53 | +2 | -2 | 4 | 64 / 78 | 41 / 42 |
+| claude | 10 | 118 | 47 | 51 | -6 | +1 | 8 | 84 / 91 | 37 / 47 |
 
 ## Lecciones
 
-- autoaprendiz-v1: acertó 55 % en 8 sesiones; al azar, con los mismos «sube», saldría 55 %. Faltan 12 sesiones para concluir.
-- chartista-v1: acertó 50 % en 8 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 12 sesiones para concluir.
-- explorador-v1: acertó 53 % en 7 sesiones; al azar, con los mismos «sube», saldría 54 %. Faltan 13 sesiones para concluir.
-- explorador-v2: acertó 53 % en 7 sesiones; al azar, con los mismos «sube», saldría 54 %. Faltan 13 sesiones para concluir.
-- claude: acertó 47 % en 9 sesiones; al azar, con los mismos «sube», saldría 52 %. Faltan 11 sesiones para concluir.
+- autoaprendiz-v1: acertó 52 % en 8 sesiones; al azar, con los mismos «sube», saldría 54 %. Faltan 12 sesiones para concluir.
+- chartista-v1: acertó 51 % en 8 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 12 sesiones para concluir.
+- explorador-v1: acertó 51 % en 7 sesiones; al azar, con los mismos «sube», saldría 52 %. Faltan 13 sesiones para concluir.
+- explorador-v2: acertó 52 % en 7 sesiones; al azar, con los mismos «sube», saldría 53 %. Faltan 13 sesiones para concluir.
+- claude: acertó 47 % en 10 sesiones; al azar, con los mismos «sube», saldría 51 %. Faltan 10 sesiones para concluir.
 
 ## Examen del maestro (solo sesiones desde el 2026-12-28)
 
