@@ -67,13 +67,20 @@ def medir(e: pd.DataFrame) -> dict:
     return r
 
 
+def completa(e: pd.DataFrame, ses: list[date]) -> bool:
+    """Todos los meses desde el primero que se pudo medir hasta el último, y con precio."""
+    return bool(len(e) and len(e) == sum(a >= e.fecha.iloc[0] for a, _ in meses(ses)) and not e.neto.isna().any())
+
+
 def ataques(p: pd.DataFrame, ses: list[date]) -> dict[str, dict]:
     base = serie(p, ses, ANGL, [HYG, IEF])
+    jnk, faln = serie(p, ses, ANGL, [JNK, IEF]), serie(p, ses, FALN, [HYG, IEF])
     r = {A1: medir(serie(p, ses, ANGL, [HYG, IEF], 2 * COSTO)),
          A2: medir(base[[not OLA[0] <= d < OLA[1] for d in base.fecha]].reset_index(drop=True)),
-         A3: medir(serie(p, ses, ANGL, [JNK, IEF])), A4: medir(serie(p, ses, ANGL, [HYG, IEF], riesgo=False)),
-         A5: medir(serie(p, ses, FALN, [HYG, IEF]))}
-    r[A5]["pasa"] = bool(r[A5]["total"]["neto"] > 0)  # pocos años: solo se le pide el mismo signo
+         A3: medir(jnk), A4: medir(serie(p, ses, ANGL, [HYG, IEF], riesgo=False)),
+         A5: medir(faln)}
+    r[A3]["pasa"] = r[A3]["pasa"] and completa(jnk, ses) and len(jnk) == len(base)
+    r[A5]["pasa"] = bool(r[A5]["total"]["neto"] > 0 and completa(faln, ses))  # pocos años: solo se le pide el mismo signo
     return r
 
 
@@ -98,7 +105,7 @@ def main(carpeta: str) -> None:
                   "días sin cambio %", round(100 * float((q.pct_change(fill_method=None) == 0).mean()), 1))
         print("meses", len(e), "desde", e.fecha.iloc[0], "hasta", e.fecha.iloc[-1], "; con FALN", len(serie(p, ses, FALN, [HYG, IEF])))
         return
-    completo = len(e) == sum(a >= e.fecha.iloc[0] for a, _ in meses(ses)) and len(e) >= 135 and not e.neto.isna().any()
+    completo = completa(e, ses) and len(e) >= 135
     base = medir(e)
     otros = ataques(p, ses) if completo and base["pasa"] else {}
     lee = lectura(completo, base, otros)

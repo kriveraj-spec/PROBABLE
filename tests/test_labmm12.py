@@ -55,3 +55,10 @@ def test_lectura():
     si, no = {"pasa": True}, {"pasa": False}
     assert [m.lectura(False, si, {}), m.lectura(True, no, {}), m.lectura(True, si, {"a": si}), m.lectura(True, si, {"a": no})] == \
         ["faltan datos", "no", "pasa y aguanta", "pasa, pero no aguanta los ataques"]
+
+
+def test_un_hueco_en_jnk_o_faln_impide_que_el_ataque_pase():
+    p = precios(0.0002)
+    p.loc[date(2020, 6, 30), [m.JNK, m.FALN]] = np.nan
+    r = m.ataques(p, SES)
+    assert r[m.A1]["pasa"] and not r[m.A3]["pasa"] and not r[m.A5]["pasa"]
