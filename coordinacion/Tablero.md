@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · El vigía: todas las operaciones en un solo lugar
+
+- **Origen:** Rivera pidió que PROBABLE esté al pendiente de todas las operaciones, las de ahora y las que vienen, «con múltiples cerebros».
+- **Qué hace:** cada vez que otra parte publica, junta la cuenta paper de siempre, la de todos los mercados, las cuentas simuladas y las señales con fecha. Dice cuánto va cada una, cuánto le falta para su objetivo y su freno, cuándo sale a más tardar y cuánto lleva cada cuenta contra quedarse con SPY.
+- **Contra su plan:** compara el tiempo gastado con el camino recorrido y marca las estancadas, las que están cerca del freno y las que pasaron su tiempo. Usa el plazo máximo hasta que cada operación traiga lo que suele tardar (`tarda`). Muestra también el dinero quieto de cada cuenta. Marcar no es ordenar un cierre: si conviene salir antes se prueba aparte.
+- **Avisa si algo se traba:** una operación que no cerró a su hora, un precio que ya pasó su nivel y sigue abierto 45 minutos después, un par al que le falta una mitad, una señal sin nota o un trabajo que dejó de publicar. Cada aviso guarda cuándo empezó y cuánto duró. Uno grave deja la corrida en rojo una sola vez.
+- **Los cerebros:** nueve especialistas dicen lo último que vieron. No votan aquí: solo el consejo junta y decide, con sus reglas de siempre.
+- **Qué no hace:** no manda órdenes, no cambia libros ni pesos y no estima el tiempo probable al objetivo (va en otro estudio). Solo biblioteca estándar, sin IA de pago.
+- **Dónde:** `coordinacion/Vigia.md` en la rama `vigia`; también «¿cómo van todas las operaciones?» a la mente.
+
 ## 29 de diciembre de 2026 · Claude · Seguir los avisos oficiales de las empresas no gana (LAB-OK1)
 
 - **Idea:** tras un aviso a la SEC que no sea de resultados (cambio de directivos, acuerdos, deuda), ir cinco sesiones con la primera reacción del precio ([protocolo](../investigacion/LAB_OK1.md)). Información distinta del precio, como pide L-CN1.

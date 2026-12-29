@@ -93,6 +93,7 @@ class Saber:
     lectura: dict = field(default_factory=dict)  # 4 horas, día, semana, mes y plan por activo (probable/lectura.py)
     planes: list[dict] = field(default_factory=list)  # planes del gráfico anotados antes y cómo terminaron
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
+    vigia: dict = field(default_factory=dict)  # todas las operaciones y lo que se trabó (rama vigia, probable/vigia.py)
     curiosidad: dict = field(default_factory=dict)  # sus preguntas y su cuaderno (rama novedades, probable/curiosidad.py)
     mundo: dict = field(default_factory=dict)  # lo que leyó de internet y lo que espera (rama novedades, probable/mundo.py)
     dibujos: dict = field(default_factory=dict)  # cómo cree que seguirá cada gráfico y cómo le fue (rama dibujante, LAB-DB1)
@@ -150,6 +151,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.planes = _leer_jsonl(estado / "salidas" / "planes.jsonl")
     s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
     s.mundo = _leer_json(estado / "salidas" / "novedades_resumen.json", {})
+    s.vigia = _leer_json(estado / "salidas" / "vigia.json", {})
     s.curiosidad = _leer_json(estado / "salidas" / "curiosidad.json", {})
     s.trader = _leer_jsonl(estado / "salidas" / "trader.jsonl")
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
@@ -616,6 +618,8 @@ def pensar(s: Saber, ahora: datetime) -> list[Pensamiento]:
         p.append(Pensamiento("concluyo", f"De mis {len(s.piezas)} piezas, {len(votan)} se ganaron votar la dirección: "
                              + "; ".join(f"{nombre[k]} ({w[k]['peso']:.1f} pb)" for k in votan)
                              + f". {co.frase_marcador(s.consejo)}", ["calibraciones/piezas"]))
+    for a in [a for a in s.vigia.get("avisos", {}).values() if a.get("dicho") and a.get("grave")][:3]:
+        p.append(Pensamiento("observo", f"Mi vigía avisa: {a['texto']}.", ["salidas/vigia.json"]))
     if s.cuentas:
         p.append(Pensamiento("observo", lectura_razones(s), ["salidas/cuentas/resumen.json"]))
     utiles = [h for h in s.hallazgos if h.get("util")]
@@ -958,6 +962,8 @@ INTENCIONES = (
                      r"tudor jones|\bpeltz\b|pelosi|13 ?[fd]\b|activistas?\b|congresistas?|\bcongreso\b|politicos|"
                      r"\binsiders?\b|(que|cuales?) .*(directivos|ejecutivos)|(directivos|ejecutivos).*(compr|vend)|formulario 4|"
                      r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a")),
+    ("vigia", (r"todas (las|tus|mis|nuestras) operaciones|operaciones (abiertas|pendientes|por hacer)|que tienes abierto|vigia|"
+               r"(algo|que) .*(trabad|atascad)|cerebros|(cuanto|se) (gano|perdio|hemos ganado|hemos perdido)")),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
                r"tu diario|tu energia|tus ideas promovidas|que operaste")),
     ("consejo", (r"tienes en cuenta|(cuanto|que|cual) .*pes[ao]|le haces caso|haces caso|en que te basas|consejo|"
@@ -1054,6 +1060,30 @@ def _edad_min(d: dict, ahora: datetime) -> float | None:
         return (ahora - datetime.fromisoformat(d["cuando"])).total_seconds() / 60
     except (KeyError, TypeError, ValueError):
         return None
+
+
+def contar_vigia(s: Saber, ahora: datetime) -> list[str]:
+    """Todo lo que tiene abierto, cuánto lleva cada cuenta, qué está trabado y qué dice cada especialista."""
+    v = s.vigia
+    if not v:
+        return ["Todavía no puedo ver mi vigía: no ha corrido o no pude leer lo que publicó."]
+    edad, out = _edad_min(v, ahora), []
+    if edad is None or edad > 120:
+        out.append("Ojo: no es de este momento, es lo último que publicó.")
+    abiertas = [r for r in v.get("resumen", []) if r["abiertas"]]
+    out.append(f"A las {v.get('hora_lima', '?')} (Lima) sigo {sum(r['abiertas'] for r in abiertas)} operaciones simuladas: "
+               + ", ".join(f"{r['abiertas']} en {r['libro']}" for r in abiertas) + ".")
+    out += [f"{d['cuenta'].capitalize()}: US$ {d['va']:+,.2f} desde el {d['desde']}"
+            + (f"; SPY en ese tiempo, {d['spy_pct']:+.2f} %, y la cuenta {100 * d['va'] / d['inicio']:+.2f} %" if d.get("spy_pct") is not None else "") + "."
+            for d in v.get("dinero", [])]
+    out += [f"Dinero quieto en {d['cuenta']}: US$ {d['quieto']:,.0f} de {d['vale']:,.0f}." for d in v.get("dinero", []) if d.get("vale")]
+    fuera = [o for o in v.get("operaciones", []) if o.get("plan") in ("pasó su tiempo", "cerca del freno", "estancada") and not o.get("control")]
+    if fuera:
+        out.append(f"Fuera de su plan van {len(fuera)}: " + "; ".join(f"{o['activo']} ({o['que']}), {o['plan']}" for o in fuera[:6]) + ".")
+    malos = [a for a in v.get("avisos", {}).values() if a.get("dicho")]
+    out += [f"Por atender: {a['texto']}." for a in sorted(malos, key=lambda a: not a["grave"])[:5]] or ["No hay nada trabado."]
+    out += [f"{c['cerebro']}: {c['dice'].rstrip('.')}." for c in v.get("cerebros", [])]
+    return out
 
 
 def contar_cuentas(s: Saber, ahora: datetime) -> list[str]:
@@ -1325,6 +1355,10 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += contar_consejo(s)
         evidencia += ["calibraciones/piezas", "salidas/consejo.jsonl (rama experimentador)"]
         confianza = "media: los pesos salen de pruebas pasadas; falta ver si pesar así gana en vivo"
+    elif tipo == "vigia":
+        lineas += contar_vigia(s, ahora)
+        evidencia.append("salidas/vigia.json (rama vigia)")
+        confianza = "alta en qué hay abierto y qué se trabó; no dice qué va a subir"
     elif tipo == "cuentas":
         lineas += contar_cuentas(s, ahora)
         evidencia.append("salidas/cuentas/resumen.json (rama cuentas)")
