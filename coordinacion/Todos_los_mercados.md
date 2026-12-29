@@ -19,9 +19,10 @@ Cada media hora, las 24 horas, mira todos los activos. La bolsa solo se opera cu
 
 - **Siempre adentro:** el 35 % del dinero se queda comprado, repartido en todos los mercados.
 - **Metiéndole:** el resto entra y sale según el gráfico, con hasta 24 operaciones a la vez por activo.
+- **Nada quieto:** el dinero que ninguna operación usa se pone en SPY en la misma pasada y se vende cuando otra entrada lo pide. Solo con la bolsa abierta. Queda un 5 % en efectivo para entrar a coins de noche ([LAB-TM2](../investigacion/LAB_TM2_resultados.md)).
 - **Cada operación** anota antes de entrar su porqué, su objetivo, su freno y cuánto puede durar.
 - **El cerebro actual opina:** si una señal suya ganó su voto, entra por ella. Si se inclina en contra de un activo, las entradas del gráfico van a la mitad.
-- **Aprende:** pone más en lo que viene ganando en ese mercado y menos en lo que pierde.
+- **Aprende:** pone más en lo que viene ganando en ese mercado y menos en lo que pierde. Lo que pierde mucho sigue practicando con el monto mínimo.
 - **Cuida la plata:** no usa deuda, no entra si el objetivo no cubre 3 veces el costo, no entra con datos viejos, y si pierde 2 % en el día deja de abrir hasta el siguiente.
 - **Control:** una moneda al aire hace lo mismo sin mandar órdenes. Si una razón no le gana a la moneda, no sabe nada.
 
@@ -44,6 +45,12 @@ La misma regla, probada con 2022–2024 en 63 activos, **no ganó** ([LAB-TM1](.
 - En conjunto quedó un poco por debajo de entrar al azar en los mismos activos (p 0,77), así que el gráfico solo no acertó el momento.
 - No se pudo probar lo que opina el cerebro ni el tamaño que aprende de sus operaciones. Eso se ve en vivo.
 - Con estas reglas no se propone dinero real. La cuenta sirve para practicar y aprender.
+
+## La competencia con la cuenta de siempre
+
+- Cada cuenta decide por su lado, aunque coincidan en mercados. El marcador las muestra juntas, contadas desde la misma hora y contra SPY.
+- La cuenta de siempre también tiene todo el dinero puesto: lo que sus libros no usan va a VOO, un fondo que sigue el mismo índice que SPY, en un libro aparte (`herramientas/paper_relleno.py`). Sus demás reglas no cambian.
+- Con casi todo el dinero puesto, si el mercado cae, las dos caen con él.
 
 ## Qué tiene que hacer Rivera (una sola vez)
 
