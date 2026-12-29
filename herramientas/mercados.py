@@ -42,6 +42,7 @@ RETRASO = timedelta(minutes=16)  # el SIP gratis llega 15 minutos tarde
 VIEJA = {True: timedelta(hours=2), False: timedelta(hours=1, minutes=30)}  # cripto / bolsa: con datos más viejos no se entra
 PERDIDA_DIA = 0.02  # con esta caída en el día ya no abre nada nuevo hasta mañana; lo abierto se sigue cuidando
 MINIMO = {True: 11.0, False: 2.0}  # US$ por orden: Alpaca pide 10 en cripto y 1 en acciones
+VENDE_CRIPTO = 10.0  # al vender se llega hasta el mínimo de Alpaca: una entrada de US$ 12 puede salir aunque caiga 16 %
 LLENADO = 20  # segundos que espera a que una orden se llene
 INTENTOS, DESCANSO = 3, timedelta(hours=6)  # tras tantas compras seguidas sin llenarse, un activo se reintenta cada tanto
 
@@ -206,6 +207,8 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                 f = 1.0 if control else mk.confianza(mem, lectura, plazo, grupo, inclina)
                 entero = mk.monto(lectura, grupo, uni, capital)
                 usd = max(f * entero, min(entero, 1.1 * MINIMO[cripto]))  # la razón que pierde sigue practicando, con lo mínimo
+                if cripto:
+                    usd = min(usd, mk.ENTRADA_CRIPTO)
                 candidatas.append(nueva(lectura, usd, mk.PORQUE[lectura], plazo=plazo, objetivo=obj, freno=fre,
                                         vence=mk.VENCE * n, confianza=round(f, 2), **tt.plan(clases, lectura, plazo, animo, grupo),
                                         **({"control": True} if control else {})))
@@ -347,7 +350,7 @@ def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list
             continue
         r = reglas.get(s) or {"minimo": 0.0, "paso": 1e-6}
         q = _redondear(abs(delta), r["paso"])
-        if delta and (q * precios[s] < MINIMO[mk.es_cripto(s)] or q < r["minimo"]):
+        if delta and (q * precios[s] < (VENDE_CRIPTO if delta < 0 and mk.es_cripto(s) else MINIMO[mk.es_cripto(s)]) or q < r["minimo"]):
             continue  # muy chica: se juntará con la próxima
         if delta > 0 and q * precios[s] > caja:
             hecho.append(f"{s}: no alcanza el efectivo; espera a la próxima pasada")

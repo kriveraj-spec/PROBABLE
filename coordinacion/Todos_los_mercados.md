@@ -22,6 +22,7 @@ Cada media hora, las 24 horas, mira todos los activos. La bolsa solo se opera cu
 - **Nada quieto:** el dinero que ninguna operación usa se pone en SPY en la misma pasada y se vende cuando otra entrada lo pide. Solo con la bolsa abierta. Queda un 5 % en efectivo para entrar a coins de noche ([LAB-TM2](../investigacion/LAB_TM2_resultados.md)).
 - **Cada operación** anota antes de entrar su porqué, su objetivo, su freno y cuánto puede durar.
 - **El cerebro actual opina:** si una señal suya ganó su voto, entra por ella. Si se inclina en contra de un activo, las entradas del gráfico van a la mitad.
+- **Coins y memecoins:** cada entrada por gráfico es de US$ 12, elegido por Rivera el 29-dic-2026. Entrar y salir cuesta 0,5 % solo en comisión. La parte siempre comprada no cambia, y lo que se libera va a SPY con la bolsa abierta.
 - **Aprende:** pone más en lo que viene ganando en ese mercado y menos en lo que pierde. Lo que pierde mucho sigue practicando con el monto mínimo.
 - **Cuida la plata:** no usa deuda, no entra si el objetivo no cubre 3 veces el costo, no entra con datos viejos, y si pierde 2 % en el día deja de abrir hasta el siguiente.
 - **Control:** una moneda al aire hace lo mismo sin mandar órdenes. Si una razón no le gana a la moneda, no sabe nada.
