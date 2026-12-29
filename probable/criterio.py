@@ -105,7 +105,7 @@ def seguir(o: dict, v: pd.DataFrame, rota: np.ndarray, S: np.ndarray, lado: floa
                 return {"pasos": pasos, "avance": avance(op, c[-1]), "neto_pb": None}
             if que == "salir":
                 neto = (vuelve + parte * vende[t + 1]) / o["precio"] * (1 - lado) / (1 + lado) - 1
-                return {"pasos": pasos, "avance": avance(op, c[t]), "neto_pb": round(1e4 * neto, 1)}
+                return {"pasos": pasos, "avance": avance(op, c[t]), "neto_pb": round(1e4 * float(neto), 1)}
             vuelve, parte = 0.5 * vende[t + 1], 0.5
     return {"pasos": pasos, "avance": avance(op, c[-1]) if t0 + 1 < len(c) else 0.0, "neto_pb": None}
 
@@ -115,7 +115,7 @@ def marcador(filas: list[dict]) -> dict:
     x = [f for f in filas if f.get("neto_pb") is not None and f.get("real_pb") is not None and f.get("a_tiempo")]
     if not x:
         return {"casos": 0}
-    d = [f["neto_pb"] - f["real_pb"] for f in x]
+    d = [float(f["neto_pb"] - f["real_pb"]) for f in x]
     return {"casos": len(x), "dias": len({f["abierta"][:10] for f in x}), "criterio_pb": round(float(np.mean([f["neto_pb"] for f in x])), 1),
             "plan_pb": round(float(np.mean([f["real_pb"] for f in x])), 1), "diferencia_pb": round(float(np.mean(d)), 1),
             "mejor": sum(y > 0 for y in d), "igual": sum(y == 0 for y in d)}
