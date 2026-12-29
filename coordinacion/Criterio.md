@@ -1,9 +1,9 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-29T17:19:58+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-29T17:35:48+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- Miré 46 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 39 y ya habría salido de 7.
-- En 21 operaciones ya cerradas, manejarlas con criterio habría dejado -84 pb cada una y el plan fijo dejó -91. El criterio fue mejor en 10 e igual en 2. Es muy poco para creerle.
+- Miré 45 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 39 y ya habría salido de 6.
+- En 22 operaciones ya cerradas, manejarlas con criterio habría dejado -82 pb cada una y el plan fijo dejó -89. El criterio fue mejor en 11 e igual en 2. Es muy poco para creerle.
 - Por ahora opino en sombra: la cuenta sigue con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -11,7 +11,6 @@ Mirado 2026-12-29T17:19:58+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | UNI/USD | tendencia larga | -63 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | AAVE/USD | ruptura larga | -58 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar |
 | FCX | tendencia corta | -27 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar |
-| EWG | tendencia corta | -26 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UNI/USD | ruptura larga | -23 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | HYG | retroceso corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FIL/USD | ruptura larga | -17 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
