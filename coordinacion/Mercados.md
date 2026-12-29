@@ -1,16 +1,16 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 06:32 Lima (11:32 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 07:02 Lima (12:02 UTC).
 
-- **Va ganando US$ -119.37** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ +0.00.
-- 34 operaciones abiertas en 28 de 76 activos.
+- **Va ganando US$ -113.78** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ +0.00.
+- 35 operaciones abiertas en 28 de 76 activos.
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Por mercado
 
 | mercado | abiertas | cerradas | ganadoras | ganancia media tras costos |
 |---|---:|---:|---:|---:|
-| coins | 29 | 37 | 5 % | -1.77 % |
+| coins | 30 | 37 | 5 % | -1.77 % |
 | memecoins | 5 | 8 | 0 % | -1.87 % |
 
 ## Por razón
@@ -18,7 +18,7 @@ Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 06:32 Lima 
 | razón | abiertas | cerradas | ganadoras | ganancia media tras costos |
 |---|---:|---:|---:|---:|
 | presencia | 28 | 0 | – | – |
-| retroceso corta | 2 | 8 | 0 % | -1.79 % |
+| retroceso corta | 3 | 8 | 0 % | -1.79 % |
 | retroceso larga | 0 | 1 | 0 % | -1.71 % |
 | ruptura corta | 0 | 10 | 10 % | -1.46 % |
 | ruptura larga | 2 | 1 | 0 % | -1.90 % |
@@ -30,8 +30,8 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 ## Última pasada
 
+- CRV/USD: abrí 1 y cerré 0
 - HYPE/USD: la orden no se llenó; queda para la próxima pasada
 - LDO/USD: la orden no se llenó; queda para la próxima pasada
 - POL/USD: la orden no se llenó; queda para la próxima pasada
-- SUSHI/USD: abrí 1 y cerré 0
 - WIF/USD: la orden no se llenó; queda para la próxima pasada
