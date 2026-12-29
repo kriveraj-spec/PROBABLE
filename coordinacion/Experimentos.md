@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **4947** en 29 tanda(s).
+- Experimentos probados en total: **4949** en 30 tanda(s).
 - Pasaron el diseño: 111. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 111 (nivel de la próxima: 0.0000).
@@ -13,10 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-1b62b1db31 | Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 59 vs 46 %, +59.5, 0.054 | — | descartada en el diseño |
-| X-4a4552ae46 | Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 57 vs 43 %, +11.9, 0.040 | — | descartada en el diseño |
-| X-c70aa273b2 | Comprar TLT 1 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es) | 46 vs 51 %, -9.2, 0.830 | — | descartada en el diseño |
-| X-94422eaf43 | Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 71 vs 47 %, +82.2, 0.010 | — | descartada en el diseño |
+| X-dbe60a2613 | Comprar las fondos de sectores con peor semana contra su grupo entero 3 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 56 vs 43 %, -11.7, 0.530 | — | descartada en el diseño |
+| X-d7ef613e4b | Ir contra el movimiento de 5 sesiones de IWM 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 54 vs 47 %, -15.3, 0.580 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -65,7 +63,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLP: 9/68
 - activo:XLB: 12/95
 - activo:DIS: 10/83
-- evento:petroleo_salta: 7/66
+- evento:petroleo_salta: 7/67
 - activo:CVX: 5/51
 - activo:XLY: 5/59
 - evento:subasta_larga: 35/371
