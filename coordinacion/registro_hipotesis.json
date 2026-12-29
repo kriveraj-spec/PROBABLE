@@ -3600,6 +3600,25 @@
     }
   },
   {
+    "id": "LAB-MM11",
+    "descripcion": "Los fondos cerrados que no son municipales también rinden más el mes siguiente cuando están más baratos de lo normal frente a su valor",
+    "familia": "reversión",
+    "informacion": "precio y valor diario de fondos cerrados de acciones, bonos y otros en Yahoo, 2009–2024; una sola prueba con la regla de LAB-MM10 y seis ataques escritos antes",
+    "frecuencia": "mensual",
+    "etiqueta": "5bb030c",
+    "documento": "investigacion/LAB_MM11_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0148,
+        "exceso": 0.00196,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Pasa la prueba principal (+19,6 pb netos por mes; +22,2 hasta junio de 2017 y +16,7 después) pero no aguanta tres de seis ataques: costo doble +6,3 (p 0,24), sin eneros ni crisis +13,4 (p 0,063) y entrar una semana después +8,6 (p 0,14). Antes de costos +33,0 (p 0,0003). 190 meses, 70 fondos. No se usa. La etiqueta es el commit con las reglas y las correcciones del sondeo, antes de correr",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
     "id": "LAB-MC4",
     "descripcion": "Subir a 2x y 3x solo después de ganar hace crecer más el dinero de las cuentas elegidas que quedarse en 1x, con préstamo y quiebras",
     "familia": "tamaño y apalancamiento",
@@ -3607,6 +3626,15 @@
     "frecuencia": "diaria",
     "etiqueta": "LAB-MC4",
     "documento": "investigacion/LAB_MC4.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.529,
+        "exceso": -2.3e-05,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Hacían falta las dos al 1,67 % en algún mundo; se anota la p mayor del mejor, coins. Escalera, crecimiento por sesión: coins +3,50 pb (p 0,236) y −0,23 contra 1x (p 0,529); bolsa +0,99 (p 0,209) y −0,30 (p 0,807); otros mercados −0,21 (p 0,914) e igual que 1x (p 1,0). La potencia queda en la de por defecto",
+        "umbral": 0.05
+      }
+    }
   }
 ]

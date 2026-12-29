@@ -2,6 +2,32 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Más dinero y préstamo: agranda, no mejora (LAB-MC4)
+
+- **Pedido de Rivera:** «para que sea más certero, meterle mayor cantidad de dinero, más ganancias, más apalancamiento».
+- **Prueba:** las cuentas de LAB-MC1 y LAB-MC2 con 1x, 2x, 3x y una escalera que sube solo si las 120 sesiones anteriores ganan, con préstamo al 8 % y quiebras ([protocolo](../investigacion/LAB_MC4.md), [resultados](../investigacion/LAB_MC4_resultados.md)).
+- **Resultado:** la escalera no pasa en ninguno de los tres mundos. Con 3x ganan menos cuentas y quiebran más: en coins, el 49,6 % contra el 22,4 % con 1x.
+- **Lo que sí se vio:** repartir entre las elegidas terminó con más dinero usando 3x en bolsa y coins, con caídas tres veces mayores. Esa ganancia no está demostrada: es lo que miden en vivo las cuentas desde hoy.
+- **Qué cambia:** nada en vivo. Regla propuesta: subir el tamaño solo cuando una señal pase su prueba con 60 sesiones en vivo o más.
+- **Lección:** L-MC4.
+
+## 28 de diciembre de 2026 · Claude · Listo para las próximas operaciones y aviso «este sí»
+
+- **Pedido de Rivera:** «que esté listo para las siguientes operaciones» y «si hay algo seguro o con alta probabilidad me avisas para meterle».
+- **Revisado:** la lista de enero está anotada y entra el 30 al cierre; el rebalanceo sale el 31 entre 15:30 y 16:00 de Nueva York; el empleo entra el 7 de enero y sale el 8. Cada calificación tiene quien la haga.
+- **Problema encontrado:** la tanda de la madrugada dependía de un solo reloj de GitHub, que el 28 llegó 11 horas tarde. El respaldo llegaba unos diez minutos antes de abrir.
+- **Arreglo:** el experimentador intenta cada media hora desde las 0:03 de Nueva York y solo la primera vez del día hace la tanda completa. No aumenta el número de tandas de búsqueda.
+- **Aviso «este sí»:** nueve exigencias fijadas antes de tener casos en vivo ([regla](../investigacion/AVISO_ESTE_SI.md)). Se revisa cada día en `coordinacion/Aviso.md` de la rama `experimentador`. Hoy ninguna señal cumple. No manda órdenes.
+- **Riesgo que queda:** la salida del 31 tiene una sola corrida dentro de su media hora (15:35). Si falta, se lanza a mano.
+
+## 28 de diciembre de 2026 · Claude · Los demás fondos cerrados también vuelven a su valor, pero no se puede usar (LAB-MM11)
+
+- **Idea:** si LAB-MM10 tiene una causa real, debe verse también en fondos cerrados que no son municipales. Misma regla, sin cambiar un número, y seis ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM11.md)).
+- **Resultado:** +33,0 pb por mes antes de costos y +19,6 después (p 0,015), en 70 fondos y 190 meses de 2009 a 2024. Pasa la prueba principal ([resultados](../investigacion/LAB_MM11_resultados.md)).
+- **Ataques:** aguanta tres de seis. Con costo doble queda en +6,3; sin eneros ni crisis, en +13,4 (p 0,063); entrando una semana después, en +8,6 (p 0,14).
+- **Qué cambia:** nada en vivo. No se suma al seguimiento de enero. Apoya la causa de LAB-MM10, aunque son los mismos meses.
+- **Lección:** L-MM11.
+
 ## 29 de diciembre de 2026 · Claude · El rebote de las coins que caen fuerte tampoco paga (LAB-MC3)
 
 - **Prueba:** la única lectura que llamó la atención en LAB-MC2, sin cambiarle nada, en años no vistos (2018–2020) y en 405 coins no vistas (2021–2024), también las que Binance retiró ([protocolo](../investigacion/LAB_MC3.md), [resultados](../investigacion/LAB_MC3_resultados.md)).
