@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 12:17 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 12:18 de Lima (simulación)
 
 Sigue todas las operaciones abiertas y las que vienen. Mira y avisa: no manda órdenes.
 
@@ -7,6 +7,7 @@ Sigue todas las operaciones abiertas y las que vienen. Mira y avisa: no manda ó
 ## Por atender
 
 - 🟡 al par EFA−TLT le cerraron una mitad antes de tiempo; queda abierto TLT hasta el 2026-12-31: ya no mide la señal. Visto desde el 29-12 10:58.
+- ⚪ No pude leer: los precios de cripto (HTTP Error 429: Too Many Requests).
 
 ## Cuánto se ha ganado o perdido
 
@@ -15,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 23,434 (23 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-191.90** (-0.19 %) | -0.36 % | US$ 70,306 (70 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-191.90** (-0.19 %) | -0.36 % | US$ 70,229 (70 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (48, incluidas las retiradas) | 48,000 | **+36.68** (+0.08 %) | +0.44 % | US$ 16,381 (34 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,9 +25,9 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 117 | 29 de 117 | -0.55 % | 36 |
+| todos los mercados | 117 | 27 de 84 | -0.23 % | 36 |
 | paper, horas | 1 | 0 de 1 | -0.28 % | 0 |
-| paper, fin de mes | 5 | 3 de 5 | +0.10 % | 0 |
+| paper, fin de mes | 5 | 3 de 5 | +0.09 % | 0 |
 | paper, largo plazo | 25 | – | – | 4 |
 | cuentas simuladas | 90 | 45 de 90 | +0.08 % | 6 |
 | señales, consejo | 2 | – | – | 0 |
@@ -34,42 +35,42 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-44 en plan, 2 cerca del freno.
+41 en plan.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar.
 
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| AAVE/USD | ruptura larga | todos los mercados | -3.41 % | +10.46 % | -0.84 % | 21 % | -81 % | cerca del freno | 31-12 15:32 |
-| UNI/USD | tendencia larga | todos los mercados | -4.34 % | +13.05 % | -0.79 % | 20 % | -85 % | cerca del freno | 31-12 16:02 |
 | SPY | dia_completo | paper, horas | -0.28 % | – | – | – | – | – | 29-12 15:50 |
-| TRUMP/USD | ruptura corta | todos los mercados | -0.17 % | +93.16 % | -35.34 % | 29 % | 0 % | en plan | 29-12 21:32 |
-| UNI/USD | ruptura larga | todos los mercados | -1.18 % | +8.99 % | -3.68 % | 24 % | -25 % | en plan | 31-12 13:32 |
-| DIA | retroceso corta | todos los mercados | -0.03 % | +1.15 % | -0.71 % | 14 % | -4 % | en plan | 31-12 16:00 |
-| EEM | ruptura corta | todos los mercados | -0.12 % | +2.30 % | -1.30 % | 14 % | -9 % | en plan | 31-12 16:00 |
+| TRUMP/USD | ruptura corta | todos los mercados | – | – | – | – | – | – | 29-12 21:32 |
+| UNI/USD | ruptura larga | todos los mercados | – | – | – | – | – | – | 31-12 13:32 |
+| AAVE/USD | ruptura larga | todos los mercados | – | – | – | – | – | – | 31-12 15:32 |
+| DIA | retroceso corta | todos los mercados | -0.04 % | +1.15 % | -0.70 % | 14 % | -5 % | en plan | 31-12 16:00 |
+| EEM | ruptura corta | todos los mercados | -0.14 % | +2.31 % | -1.28 % | 14 % | -10 % | en plan | 31-12 16:00 |
 | EWG | tendencia corta | todos los mercados | -0.43 % | +1.87 % | -0.52 % | 14 % | -45 % | en plan | 31-12 16:00 |
-| EWJ | ruptura corta | todos los mercados | +0.04 % | +1.48 % | -1.04 % | 14 % | 3 % | en plan | 31-12 16:00 |
+| EWJ | ruptura corta | todos los mercados | +0.03 % | +1.49 % | -1.03 % | 14 % | 2 % | en plan | 31-12 16:00 |
 | EWW | tendencia corta | todos los mercados | -0.01 % | +1.53 % | -0.99 % | 14 % | -1 % | en plan | 31-12 16:00 |
-| EWZ | ruptura corta | todos los mercados | +0.20 % | +1.52 % | -1.33 % | 14 % | 12 % | en plan | 31-12 16:00 |
-| FCX | tendencia corta | todos los mercados | -0.63 % | +3.56 % | -1.27 % | 14 % | -33 % | en plan | 31-12 16:00 |
-| NVDA | tendencia corta | todos los mercados | -1.36 % | +7.00 % | -2.21 % | 14 % | -38 % | en plan | 31-12 16:00 |
-| PLTR | ruptura corta | todos los mercados | -0.75 % | +4.89 % | -1.92 % | 14 % | -28 % | en plan | 31-12 16:00 |
-| QQQ | tendencia corta | todos los mercados | -0.31 % | +2.52 % | -1.13 % | 14 % | -22 % | en plan | 31-12 16:00 |
-| XLE | tendencia corta | todos los mercados | +0.24 % | +1.52 % | -1.39 % | 14 % | 14 % | en plan | 31-12 16:00 |
-| XLE | ruptura corta | todos los mercados | +0.24 % | +1.52 % | -1.39 % | 14 % | 14 % | en plan | 31-12 16:00 |
+| EWZ | ruptura corta | todos los mercados | +0.12 % | +1.60 % | -1.25 % | 14 % | 7 % | en plan | 31-12 16:00 |
+| FCX | tendencia corta | todos los mercados | -0.64 % | +3.57 % | -1.26 % | 14 % | -34 % | en plan | 31-12 16:00 |
+| NVDA | tendencia corta | todos los mercados | -1.36 % | +7.01 % | -2.21 % | 14 % | -38 % | en plan | 31-12 16:00 |
+| PLTR | ruptura corta | todos los mercados | -0.75 % | +4.90 % | -1.91 % | 14 % | -28 % | en plan | 31-12 16:00 |
+| QQQ | tendencia corta | todos los mercados | -0.33 % | +2.53 % | -1.11 % | 14 % | -23 % | en plan | 31-12 16:00 |
+| XLE | tendencia corta | todos los mercados | +0.26 % | +1.50 % | -1.41 % | 14 % | 15 % | en plan | 31-12 16:00 |
+| XLE | ruptura corta | todos los mercados | +0.26 % | +1.50 % | -1.41 % | 14 % | 15 % | en plan | 31-12 16:00 |
 | XLK | tendencia corta | todos los mercados | -0.38 % | +3.27 % | -1.51 % | 14 % | -20 % | en plan | 31-12 16:00 |
-| HYG | retroceso corta | todos los mercados | -0.01 % | +0.24 % | -0.14 % | 10 % | -9 % | en plan | 31-12 16:00 |
-| PLTR | tendencia corta | todos los mercados | -0.79 % | +4.89 % | -1.85 % | 10 % | -30 % | en plan | 31-12 16:00 |
-| UNG | ruptura corta | todos los mercados | -0.61 % | +7.83 % | -3.93 % | 10 % | -13 % | en plan | 31-12 16:00 |
-| EWZ | tendencia corta | todos los mercados | +0.13 % | +1.56 % | -1.24 % | 6 % | 8 % | en plan | 31-12 16:00 |
+| HYG | retroceso corta | todos los mercados | -0.01 % | +0.23 % | -0.14 % | 10 % | -4 % | en plan | 31-12 16:00 |
+| PLTR | tendencia corta | todos los mercados | -0.80 % | +4.90 % | -1.84 % | 10 % | -30 % | en plan | 31-12 16:00 |
+| UNG | ruptura corta | todos los mercados | -0.55 % | +7.77 % | -3.99 % | 10 % | -12 % | en plan | 31-12 16:00 |
+| EWZ | tendencia corta | todos los mercados | +0.05 % | +1.64 % | -1.16 % | 6 % | 3 % | en plan | 31-12 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.02 % | +0.54 % | -0.39 % | 6 % | 3 % | en plan | 31-12 16:00 |
 | UUP | retroceso corta | todos los mercados | +0.02 % | +0.54 % | -0.39 % | 6 % | 3 % | en plan | 31-12 16:00 |
-| XLV | retroceso corta | todos los mercados | +0.07 % | +1.00 % | -0.79 % | 2 % | 7 % | en plan | 31-12 16:00 |
-| TLT | par QQQ−TLT | paper, fin de mes | -0.48 % | – | – | – | – | – | 31-12 16:00 |
-| QQQ (en contra) | par QQQ−TLT | paper, fin de mes | -0.06 % | – | – | – | – | – | 31-12 16:00 |
-| TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.46 % | – | – | – | – | – | 31-12 16:00 |
-| IWM | par IWM−TLT | paper, fin de mes | +0.08 % | – | – | – | – | – | 31-12 16:00 |
-| TLT (en contra) | par EFA−TLT | paper, fin de mes | +0.48 % | – | – | – | – | – | 31-12 16:00 |
+| XLV | retroceso corta | todos los mercados | +0.08 % | +1.00 % | -0.79 % | 2 % | 7 % | en plan | 31-12 16:00 |
+| TLT | par QQQ−TLT | paper, fin de mes | -0.43 % | – | – | – | – | – | 31-12 16:00 |
+| QQQ (en contra) | par QQQ−TLT | paper, fin de mes | -0.04 % | – | – | – | – | – | 31-12 16:00 |
+| TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.41 % | – | – | – | – | – | 31-12 16:00 |
+| IWM | par IWM−TLT | paper, fin de mes | +0.06 % | – | – | – | – | – | 31-12 16:00 |
+| TLT (en contra) | par EFA−TLT | paper, fin de mes | +0.43 % | – | – | – | – | – | 31-12 16:00 |
+| UNI/USD | tendencia larga | todos los mercados | – | – | – | – | – | – | 31-12 16:02 |
 
 Y 22 con salida más adelante (en salidas/vigia.json).
 
