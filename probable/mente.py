@@ -1146,6 +1146,11 @@ def contar_consejo(s: Saber) -> list[str]:
     out.append(co.frase_plazos(miradas[-1]) if miradas else
                "Antes de cada operación, y cada día mientras sigue abierta, miro día, semana y mes con sus máximos y mínimos y lo anoto.")
     out.append(co.frase_marcador(s.consejo))
+    from probable import aviso as av
+    vivos = co.vivido(s.consejo)
+    listas = [por[k]["nombre"] for k in w if por[k]["papel"] == "direccion" and not av.faltas(por[k], w[k], vivos.get(k))]
+    out.append(f"Para dinero de verdad cumple todo: {'; '.join(listas)}. Te aviso con un día o más antes de entrar." if listas else
+               "Para dinero de verdad, hoy no te diría que sí a ninguna: no cumplen todo lo que pido, y no lo bajo para que salga alguna.")
     return out
 
 

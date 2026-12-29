@@ -7,7 +7,9 @@ name: Experimentador
 
 on:
   schedule:
-    - cron: "3 9 * * *"
+    # GitHub se salta o atrasa horas sus relojes (el 28-dic la de las 9:03 llegó a las 19:56): varias horas antes de abrir, y solo la
+    # primera que llegue hace la tanda. Así las decisiones del día quedan anotadas antes de las 9:30 de Nueva York.
+    - cron: "3,33 5-13 * * *"
   # GitHub se salta a veces los horarios programados (11 y 23 de diciembre). Respaldo: tras cada corrida de la
   # cuenta paper (que despierta cron-job.org) se revisa cuándo fue la última tanda. No toca paper.yml.
   # Desde el 28-dic-2026 (Rivera: «que siga corriendo siempre por su cuenta buscando mejoras») no espera a la noche: si pasaron
@@ -50,7 +52,7 @@ jobs:
                "https://api.github.com/repos/${{ github.repository }}/contents/coordinacion/APAGAR_PROBABLE?ref=main" >/dev/null; then
             echo "Apagada por Rivera"; echo "correr=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if [ "$EVENTO" != "workflow_run" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; echo "primera=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENTO" = "workflow_dispatch" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; echo "primera=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           git init -q t && cd t
           ultima=ninguna
           if git fetch -q --depth 1 "$URL" experimentador; then
@@ -64,7 +66,7 @@ jobs:
           ny, ahora, u = ZoneInfo("America/New_York"), datetime.now(UTC), os.environ["ULTIMA"]
           t = None if u == "ninguna" else datetime.fromisoformat(u)
           primera = t is None or t.astimezone(ny).date() != ahora.astimezone(ny).date()
-          correr = primera or ahora - t >= timedelta(hours=4)
+          correr = primera or os.environ["EVENTO"] != "schedule" and ahora - t >= timedelta(hours=4)
           print(f"Última tanda: {u}. ¿Primera de hoy? {primera}. ¿Corre? {correr}", file=sys.stderr)
           print(f"correr={str(correr).lower()}\nprimera={str(primera).lower()}")
           PY
@@ -103,7 +105,7 @@ jobs:
           cp "$E"/salidas/experimentador_estado.json "$E"/salidas/experimentos_mente.jsonl salidas/ 2>/dev/null || true
           cp "$E"/salidas/sombra_mente.jsonl "$E"/salidas/libro_mente.jsonl "$E"/salidas/libro_mente_estado.json salidas/ 2>/dev/null || true
           cp "$E"/salidas/experimentos_preregistro.json salidas/ 2>/dev/null || true
-          cp "$E"/salidas/consejo.jsonl "$E"/salidas/trader.jsonl "$E"/salidas/rangos.jsonl "$E"/salidas/lectura.json "$E"/salidas/planes.jsonl salidas/ 2>/dev/null || true
+          cp "$E"/salidas/consejo.jsonl "$E"/salidas/trader.jsonl "$E"/salidas/rangos.jsonl "$E"/salidas/lectura.json "$E"/salidas/planes.jsonl "$E"/salidas/avisos.jsonl salidas/ 2>/dev/null || true
           # Subastas largas ya anunciadas (las guarda la cuenta paper en estado-paper) para el calendario de la sombra.
           git fetch -q --depth 1 origin estado-paper && git show FETCH_HEAD:salidas/subastas_proximas.jsonl > salidas/subastas_proximas.jsonl || rm -f salidas/subastas_proximas.jsonl
           # Lo que miró la cuenta paper (indicadores diarios, rangos y titulares), para la decisión de trader.
@@ -118,6 +120,8 @@ jobs:
           uv run --locked --no-sync python -m herramientas.experimentador libro-decidir || { echo "::warning::libro-decidir falló"; echo "libro-decidir" >> "$RUNNER_TEMP/fallos"; }
           # El consejo: pesa cada pieza por su evidencia y anota su decisión antes de la entrada, en el mismo commit.
           uv run --locked --no-sync python -m herramientas.consejo decidir || { echo "::warning::consejo decidir falló"; echo "consejo decidir" >> "$RUNNER_TEMP/fallos"; }
+          # ¿Alguna señal merece que Rivera piense en ponerle dinero suyo? Casi siempre dirá que no (investigacion/AVISO_ESTE_SI.md).
+          uv run --locked --no-sync python -m herramientas.consejo avisar || { echo "::warning::consejo avisar falló"; echo "consejo avisar" >> "$RUNNER_TEMP/fallos"; }
           # Y si hoy toca operar o hay algo abierto, mira día, semana y mes de cada activo y lo anota (frena si está pegado al extremo: LAB-EX2).
           uv run --locked --no-sync python -m herramientas.consejo revisar || { echo "::warning::consejo revisar falló"; echo "consejo revisar" >> "$RUNNER_TEMP/fallos"; }
           # Decisión de trader: junta todo por activo y anota hacia dónde se inclina antes de abrir; califica lo de ayer. Sin órdenes.
@@ -134,7 +138,8 @@ jobs:
           cp coordinacion/Diario_PROBABLE.md "$E/coordinacion/" 2>/dev/null || true
           cp coordinacion/Lo_que_se.md "$E/coordinacion/" 2>/dev/null || true
           cp salidas/consejo.jsonl "$E/salidas/" 2>/dev/null || true
-          cp coordinacion/Consejo.md "$E/coordinacion/" 2>/dev/null || true
+          cp coordinacion/Consejo.md coordinacion/Aviso.md "$E/coordinacion/" 2>/dev/null || true
+          cp salidas/avisos.jsonl "$E/salidas/" 2>/dev/null || true
           cd "$E"
           git add -A
           git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Pre-registro de la tanda (corrida ${{ github.run_id }})"

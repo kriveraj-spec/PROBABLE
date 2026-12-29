@@ -1,6 +1,7 @@
 """El consejo de PROBABLE (probable/consejo.py) en la nube, dentro de la tanda nocturna del experimentador.
 
     uv run python -m herramientas.consejo decidir      # de madrugada, antes de abrir: pesa, decide y anota
+    uv run python -m herramientas.consejo avisar       # ¿alguna merece dinero de Rivera? (investigacion/AVISO_ESTE_SI.md)
     uv run python -m herramientas.consejo revisar      # al entrar y mientras sigue abierta: mira los plazos y lo anota
     uv run python -m herramientas.consejo calificar    # después: califica lo anotado con precios reales
     uv run python -m herramientas.consejo pesos        # solo muestra cuánto pesa cada pieza
@@ -17,12 +18,14 @@ import sys
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
+from probable import aviso as av
 from probable import consejo as co
 from probable import sombra_mente as sm
 
 RAIZ = Path(__file__).resolve().parents[1]
 REGISTRO = RAIZ / "salidas" / "consejo.jsonl"
 INFORME = RAIZ / "coordinacion" / "Consejo.md"
+AVISOS, AVISO = RAIZ / "salidas" / "avisos.jsonl", RAIZ / "coordinacion" / "Aviso.md"
 ANOTA_DIAS = 7  # se anota la semana que viene; lo demás solo se muestra
 
 
@@ -63,6 +66,22 @@ def decidir(ahora: datetime) -> list[dict]:
     _informe(piezas, voces, ahora)
     print(f"Consejo: {len(nuevas)} decisión(es) nuevas, {sum(d['accion'] == 'APOSTAR' for d in nuevas)} con apuesta")
     return nuevas
+
+
+def avisar(ahora: datetime) -> list[dict]:
+    """¿Alguna señal que viene merece que Rivera piense en ponerle dinero suyo? (investigacion/AVISO_ESTE_SI.md). Sin órdenes."""
+    piezas, regs, hechos = co.leer_piezas(), sm.leer(REGISTRO), sm.leer(AVISOS)
+    hoy = ahora.astimezone(co.NY).date()
+    w = co.pesos(piezas, regs)
+    nuevos = av.avisos(piezas, w, regs, _agenda(piezas, hoy), ahora, {a["clave"] for a in hechos}, cierres_nyse(hoy, hoy + timedelta(days=14)))
+    if nuevos:
+        AVISOS.parent.mkdir(parents=True, exist_ok=True)
+        with AVISOS.open("a", encoding="utf-8") as f:
+            f.writelines(json.dumps(a, ensure_ascii=False) + "\n" for a in nuevos)
+    AVISO.parent.mkdir(parents=True, exist_ok=True)
+    AVISO.write_text(av.informe(piezas, w, regs, [a for a in hechos + nuevos if a["entrada"] >= hoy.isoformat()]), encoding="utf-8")
+    print(f"Aviso «este sí»: {len(nuevos)} nuevo(s)")
+    return nuevos
 
 
 def precios_alpaca(ahora: datetime):
@@ -150,11 +169,13 @@ def calificar(ahora: datetime, precio_fn=precios_alpaca) -> list[dict]:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("decidir", "revisar", "calificar", "pesos"))
+    ap.add_argument("cmd", choices=("decidir", "avisar", "revisar", "calificar", "pesos"))
     cmd = ap.parse_args().cmd
     ahora = datetime.now(UTC)
     if cmd == "decidir":
         decidir(ahora)
+    elif cmd == "avisar":
+        avisar(ahora)
     elif cmd == "revisar":
         revisar(ahora)
     elif cmd == "calificar":
