@@ -36,3 +36,14 @@ def test_el_informe_se_escribe_y_el_azar_no_pasa():
     assert not pasa and any(x.startswith("| escalera | con razones") for x in li)
     p, _ = l4.cartera(r[200:], r[200:], np.arange(30).reshape(15, 2))
     assert np.isclose(p[mi.RONDA, 0], r[200 + mi.RONDA, [2, 3]].mean())
+
+
+def test_despues_de_quebrar_la_serie_no_sigue_ganando():
+    y = np.array([0.1, -0.95, 5.0, 5.0])
+    assert np.allclose(l4.crecimiento(y), [np.log(1.1), np.log(0.05), 0, 0])
+    assert np.allclose(l4.crecimiento(y[2:]), np.log(6))
+
+
+def test_el_prestamo_de_las_coins_se_reparte_en_365_dias():
+    r, uso = np.zeros((365, 1)), np.ones((365, 1))
+    assert np.isclose(-l4.rinde(r, uso, 2.0, l4.INTERES / 365).sum(), l4.INTERES)

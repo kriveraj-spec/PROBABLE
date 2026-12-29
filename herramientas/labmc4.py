@@ -17,7 +17,8 @@ from probable import miles as mi
 from probable.cuentas import CAPITAL
 
 INFORME = hm.hc.RAIZ / "investigacion" / "LAB_MC4_resultados.md"
-TASA = 0.08 / 252  # del préstamo, por sesión con dinero prestado
+INTERES = 0.08  # del préstamo, al año
+TASA = INTERES / 252  # por sesión con dinero prestado; las coins tienen sesión los 365 días
 QUIEBRA = 0.10  # si queda menos del 10 % de lo que puso, la cuenta se cierra
 MIRA, SUBE_2, SUBE_3 = 120, 1.0, 2.0  # la escalera: estadístico t de las últimas 120 sesiones
 NOMBRES = ("1x", "2x", "3x", "escalera")
@@ -37,10 +38,10 @@ def escalera(r: np.ndarray) -> np.ndarray:
     return out
 
 
-def rinde(r: np.ndarray, uso: np.ndarray, x: np.ndarray | float) -> np.ndarray:
+def rinde(r: np.ndarray, uso: np.ndarray, x: np.ndarray | float, tasa: float = TASA) -> np.ndarray:
     """Rendimiento de cada sesión sobre lo que tiene la cuenta. r ya trae sus costos, que crecen igual que el tamaño; el préstamo
     es lo que se usa por encima del dinero propio. No se puede perder más de lo que hay."""
-    return np.maximum(x * r - np.maximum(x * uso - 1, 0) * TASA, -1.0)
+    return np.maximum(x * r - np.maximum(x * uso - 1, 0) * tasa, -1.0)
 
 
 def recorrido(y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -54,13 +55,20 @@ def recorrido(y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return fin, quebro, (v / np.maximum(np.maximum.accumulate(v, axis=0), 1.0) - 1).min(axis=0)
 
 
+def crecimiento(y: np.ndarray) -> np.ndarray:
+    """Crecimiento logarítmico de cada sesión de una sola cuenta. Después de quebrar no opera más: crece 0."""
+    rota = np.cumprod(1 + y) < QUIEBRA
+    cerrada = np.r_[False, np.maximum.accumulate(rota)[:-1]]
+    return np.where(cerrada, 0.0, np.log(np.maximum(1 + y, 1e-6)))
+
+
 def cartera(r: np.ndarray, uso: np.ndarray, grupos: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Una cuenta que reparte su dinero entre las elegidas de cada ronda."""
     g = np.repeat(np.arange(len(grupos)), mi.RONDA)[: len(r)]
     return tuple(np.array([z[i, grupos[j]].mean() for i, j in enumerate(g)])[:, None] for z in (r, uso))
 
 
-def mundo(titulo: str, r: np.ndarray, uso: np.ndarray, spy: np.ndarray, ops: np.ndarray, moneda: np.ndarray, corte: int) -> tuple[list[str], bool]:
+def mundo(titulo: str, r: np.ndarray, uso: np.ndarray, spy: np.ndarray, ops: np.ndarray, moneda: np.ndarray, corte: int, tasa: float = TASA) -> tuple[list[str], bool]:
     """r y uso: sesión × cuenta, como parte del capital. Las primeras `corte` sesiones solo sirven para elegir y para la escalera."""
     c = CAPITAL
     w = mi.caminata(r[corte:] * c, spy[corte:], ops[corte:], moneda, mi.sumas(r[:corte] * c, spy[:corte], ops[:corte]))
@@ -69,18 +77,18 @@ def mundo(titulo: str, r: np.ndarray, uso: np.ndarray, spy: np.ndarray, ops: np.
     li = [f"## {titulo}", "", f"{len(r)} sesiones de examen. Cada cuenta empieza con US$ 1.000 y reinvierte.", "",
           "| tamaño | quién | termina ganando | quiebra | la del medio termina con | la mejor | peor caída típica |", "|---|---|---:|---:|---:|---:|---:|"]
     for n in NOMBRES:
-        fin, rota, cae = recorrido(rinde(r, uso, tam[n]))
+        fin, rota, cae = recorrido(rinde(r, uso, tam[n], tasa))
         for quien, z in (("con razones", ~moneda), ("monedas", moneda)):
             li.append(f"| {n} | {quien} | {100 * (fin[z] > 1).mean():.1f} % | {100 * rota[z].mean():.1f} % | US$ {1000 * np.median(fin[z]):,.0f} | US$ {1000 * fin[z].max():,.0f} | {100 * np.median(cae[z]):.0f} % |")
     p, u = cartera(r, uso, w["grupos"])
-    y = {n: rinde(p, u, x) for n, x in (("1x", 1.0), ("2x", 2.0), ("3x", 3.0))}
+    y = {n: rinde(p, u, x, tasa) for n, x in (("1x", 1.0), ("2x", 2.0), ("3x", 3.0))}
     x = escalera(p)
-    y["escalera"] = rinde(p, u, x)
+    y["escalera"] = rinde(p, u, x, tasa)
     li += ["", "Una sola cuenta que reparte entre las elegidas cada 20 sesiones:", "", "| tamaño | US$ 1.000 terminan en | peor caída |", "|---|---:|---:|"]
     for n in NOMBRES:
         fin, rota, cae = recorrido(y[n])
         li.append(f"| {n} | US$ {1000 * fin[0]:,.0f}{' (quebró)' if rota[0] else ''} | {100 * cae[0]:.1f} % |")
-    crece = {n: np.log(np.maximum(1 + y[n][:, 0], 1e-6)) for n in NOMBRES}
+    crece = {n: crecimiento(y[n][:, 0]) for n in NOMBRES}
     h1, h2 = prueba(crece["escalera"]), prueba(crece["escalera"] - crece["1x"])
     li += ["", f"La escalera estuvo en 2x el {100 * (x == 2).mean():.0f} % de las sesiones y en 3x el {100 * (x == 3).mean():.0f} %.", "",
            "| prueba | crece por sesión (pb) | IC 90 % | p |", "|---|---:|---|---:|"]
@@ -98,7 +106,7 @@ def main(carpeta: Path) -> None:
         m, fechas = hm.mercado_historico(carpeta, k)
         r, _, f, spy = hm.correr_todo(m, fechas, k)
         q, g = mi.caminos(tuple(mi.senales(m, k.u)), k.u), k.grupos[0]
-        t, ok = mundo(k.titulo[0].upper() + k.titulo[1:], r["usd"][:, g] / CAPITAL, r["usado"][:, g] / CAPITAL, spy, r["ops"][:, g], q.moneda[g], int((f < k.corte).sum()))
+        t, ok = mundo(k.titulo[0].upper() + k.titulo[1:], r["usd"][:, g] / CAPITAL, r["usado"][:, g] / CAPITAL, spy, r["ops"][:, g], q.moneda[g], int((f < k.corte).sum()), INTERES / (365 if nombre == "cripto" else 252))
         li += t
         pasan.append(ok)
         cabeza = ["# LAB-MC4 · dinero prestado, resultados", "", "Generado por `herramientas/labmc4.py`. Costos, préstamo (8 % al año) y quiebras incluidos. Examen: después del corte de cada mundo y hasta 2024.", "",
