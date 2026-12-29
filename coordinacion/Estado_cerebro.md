@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 143 hipótesis (10288 variantes en diseño) y 126 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 145 hipótesis (10295 variantes en diseño) y 126 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -976,3 +976,15 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa persistencia de 2.000 caminos de hasta dos noches elegidos cada 20 sesiones en 25 criptos 2021–2024 y en 24 fondos de materias primas, divisas, bonos, países y sectores 2016–2024, frente a 500 monedas, con frecuencia diaria.
 En diseño no la superó: p = 0.906 (umbral 0.05), exceso medio -0.002 %, 2 variante(s). Hacían falta las tres al 2,5 % en alguno de los dos mundos; se anota la p mayor de las tres. Cripto, 2023–2024, 731 sesiones: aparte de BTC +1,90 pb por sesión (p 0,271), tras costos +4,15 (p 0,135), contra monedas elegidas igual +7,10 (p 0,005). Otros mercados, 2022–2024, 753 sesiones: aparte de SPY −0,13 (p 0,761), tras costos −0,21 (p 0,906), contra monedas +1,15 (p 0,018). La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC2.md`.
+
+### LAB-MM10: Los fondos cerrados municipales más baratos de lo normal frente a lo que valen sus bonos rinden más el mes siguiente que los demás
+
+Usa precio y valor diario de los fondos cerrados municipales en Yahoo, 2009–2024; Holm sobre 2 y las dos mitades positivas, la segunda posterior al artículo de 2017, con frecuencia mensual.
+En diseño la superó: p = 0.0001 (umbral 0.05), exceso medio +0.389 %, 2 variante(s). P ajustada por Holm, por debajo de 0,0001. Comprar el 20 % más barato contra la media del grupo: +38,9 pb netos por mes, +43,6 hasta junio de 2017 y +33,5 después. Comprar baratos y vender caros: +54,5. 190 meses, 57 fondos. Faltan 51 fondos que Yahoo ya no tiene o que no traen valor. La etiqueta es el commit que subió las reglas antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM10_resultados.md`.
+
+### LAB-MM10B: Comprar los fondos cerrados municipales más baratos de lo normal aguanta costo doble, quitar eneros y crisis, entrar una semana después, limpiar valores raros y compararse con MUB
+
+Usa los mismos 190 meses de LAB-MM10; ataques escritos después de ver ese resultado; aguanta si cumple los cinco, con frecuencia mensual.
+En diseño la superó: p = 0.0002 (umbral 0.05), exceso medio +0.205 %, 5 variante(s). P más alta de los cinco ataques (contra MUB, descontando el riesgo: +46,8 pb por mes, +16,8 desde julio de 2017) y ganancia más baja (entrar una semana después: +20,5). Aguanta los cinco. Son los mismos 190 meses de LAB-MM10, no datos nuevos. La potencia no se declaró y queda la de por defecto.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM10B_resultados.md`.

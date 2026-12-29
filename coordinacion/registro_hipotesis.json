@@ -3541,5 +3541,43 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-MM10",
+    "descripcion": "Los fondos cerrados municipales más baratos de lo normal frente a lo que valen sus bonos rinden más el mes siguiente que los demás",
+    "familia": "reversión",
+    "informacion": "precio y valor diario de los fondos cerrados municipales en Yahoo, 2009–2024; Holm sobre 2 y las dos mitades positivas, la segunda posterior al artículo de 2017",
+    "frecuencia": "mensual",
+    "etiqueta": "e026b11",
+    "documento": "investigacion/LAB_MM10_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0001,
+        "exceso": 0.00389,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "p ajustada por Holm, por debajo de 0,0001. Comprar el 20 % más barato contra la media del grupo: +38,9 pb netos por mes, +43,6 hasta junio de 2017 y +33,5 después. Comprar baratos y vender caros: +54,5. 190 meses, 57 fondos. Faltan 51 fondos que Yahoo ya no tiene o que no traen valor. La etiqueta es el commit que subió las reglas antes de correr",
+        "umbral": 0.05
+      }
+    }
+  },
+  {
+    "id": "LAB-MM10B",
+    "descripcion": "Comprar los fondos cerrados municipales más baratos de lo normal aguanta costo doble, quitar eneros y crisis, entrar una semana después, limpiar valores raros y compararse con MUB",
+    "familia": "reversión",
+    "informacion": "los mismos 190 meses de LAB-MM10; ataques escritos después de ver ese resultado; aguanta si cumple los cinco",
+    "frecuencia": "mensual",
+    "etiqueta": "d7be476",
+    "documento": "investigacion/LAB_MM10B_resultados.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0002,
+        "exceso": 0.00205,
+        "variantes": 5,
+        "potencia": 0.5,
+        "nota": "p más alta de los cinco ataques (contra MUB, descontando el riesgo: +46,8 pb por mes, +16,8 desde julio de 2017) y ganancia más baja (entrar una semana después: +20,5). Aguanta los cinco. Son los mismos 190 meses de LAB-MM10, no datos nuevos. La potencia no se declaró y queda la de por defecto",
+        "umbral": 0.05
+      }
+    }
   }
 ]

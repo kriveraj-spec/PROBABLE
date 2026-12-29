@@ -2,6 +2,16 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Comprar fondos cerrados más baratos de lo normal pasa y aguanta cinco ataques (LAB-MM10 y LAB-MM10B)
+
+- **Idea:** un fondo cerrado tiene un precio y un valor de sus bonos, y los dos se publican cada día. Cuando el precio se aleja más de lo normal, tiende a volver. Cada mes se compra el 20 % más barato entre los fondos de bonos municipales ([protocolo](../investigacion/LAB_MM10.md)).
+- **Resultado:** +38,9 pb por mes contra la media del grupo, después de costos, en 190 meses de 2009 a 2024 ([resultados](../investigacion/LAB_MM10_resultados.md)). Desde julio de 2017, ya publicado el artículo, +33,5. Gana en 75 de cada 100 meses.
+- **Ataques:** aguanta los cinco ([resultados](../investigacion/LAB_MM10B_resultados.md)). Con costo doble, +24,2; entrando una semana después, +20,5; contra MUB descontando el riesgo, +46,8 en total y +16,8 desde julio de 2017.
+- **Límites:** el costo de 15 pb por lado es un supuesto, y faltan 51 de los 108 fondos porque Yahoo no tiene su precio o su valor.
+- **Siguiente:** seguimiento mensual sin órdenes ([protocolo](../investigacion/FONDOS_BARATOS.md)). La primera lista se anota entre el 1 y el 4 de enero de 2027 con la opción `fondos_baratos`. Con 12 meses se decide si se propone para el consejo.
+- **Qué cambia:** nada en vivo ni en el consejo.
+- **Lección:** L-MM10.
+
 ## 28 de diciembre de 2026 · Claude · Miles de cuentas en coins, memecoins y otros mercados (LAB-MC2)
 
 - **Pedido de Rivera:** «quiero que esté en todo lado, en todos los mercados, o memecoins, o coins».
