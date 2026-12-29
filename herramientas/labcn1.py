@@ -59,13 +59,14 @@ def opinion(m: ex.Mercado, n: int = IDEAS, anios: tuple[int, ...] = ANIOS) -> np
         if not len(ent):
             continue
         x = canastas._diferencia(s, r)
+        _, viva, s, r = canastas.casos(m, e, abiertas=True)  # para opinar basta lo que se sabe al entrar
         hay = np.isfinite(r)
         v = s / s.sum(1)[:, None] - hay / hay.sum(1)[:, None]
         for y in anios:
-            ok = (ent >= corte[y]) & (ent < corte[y + 1])
+            ok = (viva >= corte[y]) & (viva < corte[y + 1])
             if ok.any() and (w := peso(x, ent, e.dias, corte[y - ATRAS], corte[y])):
-                np.add.at(cambio, ent[ok], w * v[ok])
-                np.add.at(cambio, ent[ok] + e.dias, -w * v[ok])
+                np.add.at(cambio, viva[ok], w * v[ok])
+                np.add.at(cambio, np.minimum(viva[ok] + e.dias, len(m.ses)), -w * v[ok])
     return cambio.cumsum(0)[:-1]
 
 
@@ -110,7 +111,7 @@ def estudio(m: ex.Mercado, n: int = IDEAS, anios: tuple[int, ...] = ANIOS) -> di
 
 
 def _uno(semilla: int) -> dict:
-    return estudio(mundo_al_azar(semilla), IDEAS // 5)
+    return estudio(mundo_al_azar(semilla, industrias=49), IDEAS)
 
 
 def azar(semillas: range = SEMILLAS) -> dict:

@@ -5,6 +5,7 @@ import pytest
 
 from herramientas import labcn1 as cn
 from herramientas.labwf2 import mundo_al_azar
+from probable import canastas
 from probable import experimentador as ex
 
 
@@ -19,6 +20,17 @@ def test_no_mira_el_futuro(m):
     c.iloc[k:] *= np.random.default_rng(0).lognormal(0, 0.2, c.iloc[k:].shape)
     a, b = (cn.opinion(x, 60) for x in (m, ex.Mercado(c, m.costos)))
     assert np.allclose(a[:k], b[:k]) and not np.allclose(a[k + 20 :], b[k + 20 :])
+
+
+def test_opina_igual_sin_conocer_la_salida(m):
+    k = 5000
+    roto = m.cierres.copy()
+    roto.iloc[k + 1 :, [i for i, c in enumerate(roto.columns) if c == "I49_3"]] = np.nan
+    a, b = (cn.opinion(x, 60, tuple(range(2008, 2014))) for x in (m, ex.Mercado(roto, m.costos)))
+    assert np.allclose(a[: k + 1], b[: k + 1]) and not np.allclose(a[k + 9 :], b[k + 9 :])
+    e = next(e for e in cn.ideas(60) if e.dias == 5 and e.evento.startswith("*"))
+    ultima = [canastas.casos(m, e, abiertas=x)[1][-1] for x in (False, True)]
+    assert ultima[0] + 5 < len(m.ses) <= ultima[1] + 25
 
 
 def test_cartera_neutral_y_sin_industrias_que_no_existen():

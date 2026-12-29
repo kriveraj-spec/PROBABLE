@@ -37,3 +37,12 @@ Entra como una pieza más a escuchar, sin voto, y se anota en vivo desde ese dí
 ## Adenda C7
 
 Objeción: «LAB-9 ya juntó señales con aprendizaje automático y dejó de servir desde 2010». Respuesta: LAB-9 decidía cuánto tener de 16 mercados con sus tendencias. Aquí se comparan industrias entre sí con reglas de días, y 2012–2024 tiene que ser positivo por separado. Otra: «L16 dice que promediar señales parecidas diluye». Por eso se mide el resultado de la suma y no se supone.
+
+## Adenda 1 · dos correcciones a la medida (29-dic-2026, después de la primera corrida)
+
+La primera corrida dio −0,7 % al año antes de costos y −3,1 % después: no pasa. La revisión de Codex encontró dos fallas y se repite todo con las mismas reglas y límites:
+
+- la opinión de un día solo contaba las operaciones que ya tenían salida en los datos, así que miraba si la industria seguiría teniendo precio;
+- los mercados inventados usaban 300 ideas y 12 industrias, y la prueba real 1.500 y 49. Ahora son iguales.
+
+Vale la corrida nueva, salga lo que salga.
