@@ -775,7 +775,7 @@
    "que": "gráficos a 1 minuto: 10 reglas clásicas (ruptura, VWAP, impulso, RSI, Bollinger, EMA, volumen, envolvente, martillo) × 1/5/15 min y un modelo de gradiente con 17 rasgos, 8 activos líquidos",
    "resultado": "no_pasa",
    "causas": [
-    "costo",
+    "costos",
     "ruido"
    ],
    "porque": "Antes de costos casi nada: las 30 reglas quedan entre −0,9 y +0,5 pb por operación en 2022–24; el costo de ida y vuelta es ~2,5–3 pb. El modelo que junta todo sí ve algo fuera de muestra (+1,2 pb brutos a 5 min, +1,1 a 15 min) pero no alcanza a pagar el costo (−1,7 pb netos). Nota: el costo de medio tick usa precios ajustados por splits y exagera el costo de NVDA/TSLA/AAPL en años viejos; no cambia la conclusión porque el bruto ya es ~0.",
@@ -794,7 +794,7 @@
    "que": "«hasta dónde toca»: 7 figuras (línea de tendencia, soporte/resistencia, canal, Fibonacci, doble suelo/techo, bandera, VWAP) operadas con entrada, objetivo y stop en 1 min, 5 min y diario, contra placebo con el mismo objetivo y stop",
    "resultado": "no_pasa",
    "causas": [
-    "costo",
+    "costos",
     "ruido",
     "regimen"
    ],
@@ -840,7 +840,7 @@
    "que": "FLUJOS-01 (protocolo de Codex): continuación SPY al cierre con ETF apalancados activos, SPY−IWM el día del rebalanceo trimestral del S&P, IWM−SPY en la reconstitución de Russell, traspaso de futuros VX, reversión SPY−TLT a fin de trimestre, corto TLT antes del reembolso del Tesoro",
    "resultado": "no_pasa",
    "causas": [
-    "costo",
+    "costos",
     "ruido"
    ],
    "porque": "Ninguna de las 6 pasa Holm. Al cierre los flujos de ETF apalancados, S&P y Russell son conocidos y ya están arbitrados: bruto entre −11 y +16 pb y el costo de las dos patas se lo come. VX gana en bruto (+83/+32 pb) pero el costo de 4 ejecuciones lo vuelve −25 en 2022–24. Fin de trimestre SPY−TLT entrando un día después que LAB-74 pierde (−34 pb): el rebalanceo mensual ya captura el efecto y el trimestral no suma. El reembolso del Tesoro no se pudo evaluar (fechas no leídas del archivo, cobertura 0 %).",
@@ -995,7 +995,7 @@
    "resultado": "no_pasa",
    "causas": [
     "efecto_publicado_desaparecido",
-    "costo"
+    "costos"
    ],
    "porque": "48.581 eventos, 22.281 operables. Frente a otras acciones con compras le gana el 50,2 % (2016–21) y el 50,3 % (2022–24, +0,14 % neto, p 0,28); frente a SPY pierde −0,79 % por evento (p 0,91). Solo 2016 y 2018 se parecen a lo publicado; 2020 −2,5 %. En acciones operables (≥ US$5 y ≥ US$2 M diarios) el efecto ya no se ve.",
    "rasgos": [
@@ -1013,7 +1013,7 @@
    "resultado": "no_pasa",
    "causas": [
     "ruido",
-    "costo"
+    "costos"
    ],
    "porque": "736 subastas nominales 2016–2024. Diseño: mismo día −4,9 pb (46,6 %), día siguiente −2,5 pb (52,0 %). 2022–24: −6,5 pb por subasta (p 0,94), acierto 48,8 %; TLT −6,3 e IEF −6,7. El resultado de la subasta se descuenta en minutos; no deja tendencia para el resto del día.",
    "rasgos": [
@@ -1072,7 +1072,7 @@
    "que": "muchas cuentas simuladas que operan toda la sesión en velas de 5 minutos (tendencia, rebote, ruptura, giro, fuerza relativa) y un cerebro que elige razones según su memoria por situación",
    "resultado": "no_pasa",
    "causas": [
-    "costo",
+    "costos",
     "ruido"
    ],
    "porque": "Ninguna de 6 cuentas con datos gana dinero en 2022–24 (753 sesiones): entre −0,9 y −9,4 pb por sesión, contra +3,9 de SPY sin tocar. Los estilos que operan ganan 1,8 a 3,4 pb por operación antes de costos (la moneda, −0,3), pero ida y vuelta cuesta 3,6 a 5,2. La memoria de razones no arregla el costo. Noticias no se probó: la fuente gratuita no tiene titulares de 2024.",
@@ -1091,7 +1091,7 @@
    "resultado": "no_pasa",
    "causas": [
     "ruido",
-    "costo"
+    "costos"
    ],
    "porque": "Las aprobadas pierden 1,55 pb por operación y las rechazadas 2,30: diferencia +0,75 pb, p 0,32. Más temporalidades a favor no da más ganancia (con 6 de 7: −4,9 pb; con 0 de 7: +2,9). Varias cuentas pierden menos porque operan menos, no porque elijan mejor.",
    "rasgos": [
@@ -1107,7 +1107,7 @@
    "que": "repetir la revisión de 7 temporalidades con la operación abierta y reducir, salir o darse la vuelta cuando cambian",
    "resultado": "no_pasa",
    "causas": [
-    "costo"
+    "costos"
    ],
    "porque": "Empeora: −1,53 pb por sesión frente a dejar correr (IC 90 % −2,45 a −0,69), porque hace de 27 a 103 % más movimientos y paga más costos. Tampoco reduce la peor caída, salvo un poco en rebote.",
    "rasgos": [
@@ -1123,7 +1123,7 @@
    "que": "comprar intradía los 2 activos más fuertes del día frente a SPY (la mejor razón de 2022–24), juzgada en 2016–2021",
    "resultado": "no_pasa",
    "causas": [
-    "costo"
+    "costos"
    ],
    "porque": "Elegir sí suma: +6,2 pb por sesión antes de costos frente a la media de los mismos 14 activos (p < 0,001, positivo los seis años). Pero la cuenta termina en −0,3 pb por sesión (p 0,55; US$ 1.000 quedan en 872 y SPY en 2.731) porque hace 4,6 operaciones por sesión y el costo se come la ventaja.",
    "rasgos": [
@@ -1183,7 +1183,7 @@
    "resultado": "no_pasa",
    "causas": [
     "ruido",
-    "costo"
+    "costos"
    ],
    "porque": "En acciones que no se habían mirado, elegir las más fuertes no suma nada: −0,55 pb por sesión frente a la media de las 31 (p 0,73). Tras costos pierde 4,4 pb por sesión (p 1,00; US$ 1.000 quedan en 362). La ventaja de LAB-CM4 no se repite fuera de sus 14 activos, casi todos fondos y tecnología.",
    "rasgos": [
@@ -2523,7 +2523,7 @@
    "resultado": "no_pasa",
    "causas": [
     "ruido",
-    "régimen"
+    "regimen"
    ],
    "porque": "En 2016–24 el error baja a 50 % del de tres años; en 2004–12, solo a 73 %, y pedía 65 % en los dos. Los años que se suman traen 2008, donde cada caso hace mucho más ruido. Más años ayudan, pero una crisis dentro pesa demasiado.",
    "rasgos": [
@@ -2558,7 +2558,7 @@
    "resultado": "no_pasa",
    "causas": [
     "ruido",
-    "régimen"
+    "regimen"
    ],
    "porque": "Si la señal gana lo mismo siempre, se ve 22 % y 13 % más clara en los tramos con crisis. Si gana más cuando hay más movimiento, solo 5 % y 4 %, y pedía 10 % en los dos supuestos. En 2010–12 empeora 3 %.",
    "rasgos": [
@@ -2568,6 +2568,24 @@
     "canastas"
    ],
    "referencia": "L-VP1"
+  },
+  {
+   "id": "LAB-CN1",
+   "que": "juntar 1.500 ideas débiles de canasta en una sola cartera de industrias, para que se refuercen y paguen el costo una vez",
+   "resultado": "no_pasa",
+   "causas": [
+    "ruido",
+    "costos"
+   ],
+   "porque": "Juntas no aciertan ni antes de costos: −0,7 % al año en 2000–2024 (p 0,73); con costos, −3,1 %, con 6 años a favor de 25. Lo que ganó una regla en seis años no dice nada de lo que gana después. En una señal inventada a propósito el método sí la encuentra.",
+   "rasgos": [
+    "combinar ideas",
+    "canastas",
+    "industrias",
+    "corto plazo",
+    "solo precios"
+   ],
+   "referencia": "L-CN1"
   }
  ]
 }
