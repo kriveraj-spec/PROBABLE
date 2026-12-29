@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from herramientas import labtm1
+from herramientas import labtm1, labtm2
 from herramientas import mercados as hm
 from probable import mercados as mk
 
@@ -263,7 +263,7 @@ def test_una_pasada_entera_guarda_informa_y_no_repite(tmp_path, monkeypatch):
     vs = {s: _velas(500, semilla=i, deriva=0.003, fin=ahora) for i, s in enumerate(("BTC/USD", "PEPE/USD", "SPY"))}
     cli = Alpaca({s: float(v.close.iloc[-1]) for s, v in vs.items()})
     cli.get_clock = lambda: SimpleNamespace(is_open=False)
-    cli.get_account = lambda: SimpleNamespace(equity="100000")
+    cli.get_account = lambda: SimpleNamespace(equity="100000", cash="100000")
     cli.get_all_positions = lambda: [SimpleNamespace(symbol=s.replace("/", ""), qty=str(q)) for s, q in cli.pos.items() if q]
     cli.get_orders = list
     monkeypatch.setattr(hm, "lista_cripto", lambda c: {s: {"minimo": 0.0, "paso": 1e-6} for s in ("BTC/USD", "PEPE/USD")})
@@ -341,3 +341,97 @@ def test_la_revision_aguanta_ordenes_sin_llenar_y_operaciones_viejas(capsys):
     rm.regla(d | {"ops": [vieja]}, {"BTC/USD": v}, {})
     t = capsys.readouterr().out
     assert "ninguna se llenó" in t and "1 cerradas" in t and "ninguna cerrada" in t
+
+
+# ---------------------------------------------------------------- LAB-TM2: el dinero que nadie usa
+def test_el_dinero_libre_va_a_los_que_suben_y_el_resto_a_spy():
+    assert mk.destinos({"NVDA": 2.0}, "SPY") == {"SPY": 1.0}
+    w = mk.destinos({"NVDA": 2.0, "SPY": 1.0, "TLT": None}, "mejores")
+    assert w["NVDA"] == pytest.approx(0.1) and w["SPY"] == pytest.approx(0.9) and sum(w.values()) == pytest.approx(1)
+    w = mk.destinos({f"A{i}": float(i) for i in range(15)}, "mejores")
+    assert set(w) == {f"A{i}" for i in range(5, 15)} and sum(w.values()) == pytest.approx(1)
+    c = _velas(600, deriva=0.002, vol=0.001).close.to_numpy()
+    assert mk.fuerza(c * 1.001, c) > 0 and mk.fuerza(c[::-1] * 1.001, c[::-1]) is None
+
+
+def test_la_cartera_de_la_historia_cuadra_a_mano():
+    t = pd.date_range("2022-01-03 15:00", periods=5, freq="30min", tz="UTC")
+    precios = pd.DataFrame({"SPY": [100.0, 110, 120, 120, 90]}, index=t)
+    ops = pd.DataFrame([(t[1], t[3], "SPY", 0.11)], columns=["entra", "sale", "s", "usd"])
+    gana, vale = labtm2.cartera(ops, precios, {"SPY": 0.01})
+    assert gana.iloc[-1] == pytest.approx(0.01 - 0.0011 - 0.0012) and vale.tolist() == pytest.approx([0, 0.11, 0.12, 0, 0])
+    r = labtm2.rellenar(precios, vale, {t[0].date(): {"SPY": 1.0}}, t[:3], {"SPY": 0.0})
+    assert r.iloc[-1] == pytest.approx(0.95 / 100 * 10 + 0.84 / 110 * 10)
+    o = pd.DataFrame([(t[0], t[2], "a", 0.6), (t[1], t[2], "b", 0.6), (t[2], t[3], "c", 0.6)], columns=["entra", "sale", "s", "usd"])
+    assert labtm2.caben(o, 0.0).tolist() == [True, False, True]
+
+
+def test_el_relleno_de_la_historia_decide_con_el_dia_anterior():
+    v = _velas(3000, deriva=0.001, vol=0.004, fin=datetime(2022, 3, 5, tzinfo=UTC))
+    dias = labtm2.pesos_diarios({"SPY": v, "NVDA": v}, "mejores")
+    corte = pd.Timestamp("2022-02-10", tz="UTC")
+    otra = v.copy()
+    otra.loc[otra.timestamp >= corte, ["close", "high"]] *= 0.5
+    cambio = labtm2.pesos_diarios({"SPY": v, "NVDA": otra}, "mejores")
+    assert all(dias[d] == cambio[d] for d in dias if d <= corte.date()) and any(dias[d] != cambio[d] for d in dias)
+
+
+def test_el_estudio_del_dinero_libre_corre_entero():
+    fin = datetime(2024, 12, 31, tzinfo=UTC)
+    base = _velas(54000, vol=0.004, deriva=0.00001, fin=fin)
+    ny = base.timestamp.dt.tz_convert("America/New_York")
+    bolsa = base.loc[(ny.dt.hour * 60 + ny.dt.minute).between(570, 959) & (ny.dt.dayofweek < 5)].reset_index(drop=True)
+    uni = {"SPY": "EE. UU.", "NVDA": "empresas", "BTC/USD": "coins"}
+    r = labtm2.correr({"SPY": bolsa, "NVDA": bolsa.assign(close=bolsa.close * 2, high=bolsa.high * 2), "BTC/USD": base}, uni, {})
+    assert r["operaciones"] > 100 and 0 < r["puesto_medio_pct"] <= 100 and set(r["casos"]["solo SPY"]["por_ano"]) == {2022, 2023, 2024}
+    # Lo libre en SPY rinde lo que SPY por la parte libre: con más dinero trabajando, más se parece a tener solo SPY.
+    assert r["casos"]["+ lo libre en SPY"]["total"] != r["casos"]["regla actual"]["total"]
+
+
+def _spy_y_btc():
+    return {"SPY": _velas(500, semilla=3, vol=0.001), "BTC/USD": _velas(500, semilla=4)}, {"SPY": "EE. UU.", "BTC/USD": "coins"}
+
+
+def test_lo_que_sale_vuelve_a_entrar_y_se_vende_solo_lo_que_otro_pide():
+    vs, uni = _spy_y_btc()
+    p = float(vs["SPY"].close.iloc[-1])
+    fuera, dentro = hm.rellenar([], uni, vs, [], [], 1e5, AHORA, True)
+    assert not fuera and [(o["simbolo"], o["usd_entrada"]) for o in dentro] == [("SPY", 95000.0)]
+    assert not hm.rellenar([], uni, vs, [], [], 1e5, AHORA, False)[1]  # frenado por la pérdida del día
+    ops = dentro
+    assert hm.rellenar(ops, uni, vs, [], [], 1e5, AHORA, True) == ([], [])  # ya está todo trabajando
+    pide = _op(1.0, usd_entrada=10000.0)
+    (sale, _), = hm.rellenar(ops, uni, vs, [], [pide], 1e5, AHORA, True)[0]
+    assert sale["cantidad"] * p == pytest.approx(10000) and sum(o["cantidad"] for o in ops) * p == pytest.approx(95000)
+    c = float(vs["BTC/USD"].close.iloc[-1])
+    vencida = _op(20000 / c, abierta="b")
+    ops = [ops[0], vencida]
+    assert hm.rellenar(ops, uni, vs, [(vencida, "venció")], [], 1e5, AHORA, True)[1][0]["usd_entrada"] == pytest.approx(10000, rel=1e-3)
+    vieja = {s: v.assign(timestamp=v.timestamp - pd.Timedelta(hours=5)) for s, v in vs.items()}
+    assert hm.rellenar([], uni, vieja, [], [], 1e5, AHORA, True) == ([], [])
+
+
+def test_primero_vende_y_no_compra_lo_que_no_cabe_en_efectivo():
+    cli = Alpaca({"SPY": 100.0, "BTC/USD": 100.0}, {"SPY": 50.0})
+    relleno = _op(50.0, simbolo="SPY", grupo="EE. UU.", lectura="relleno")
+    reglas, uni, precios = {"BTC/USD": {"minimo": 0, "paso": 1e-6}}, {"SPY": "EE. UU.", "BTC/USD": "coins"}, {"SPY": 100.0, "BTC/USD": 100.0}
+    ops = [relleno]
+    hm.ejecutar(cli, ops, [(relleno, "x")], [_op(40.0)], {}, uni, reglas, {}, precios, AHORA, caja=0.0)
+    assert [o.symbol for o in cli.ordenes.values()] == ["SPY", "BTC/USD"] and cli.pos["BTC/USD"] == 40
+    hecho = hm.ejecutar(cli, ops, [], [_op(40.0)], {}, uni, reglas, {}, precios, AHORA, caja=100.0)
+    assert len(cli.ordenes) == 2 and "efectivo" in hecho[0]
+
+
+def test_de_noche_las_coins_usan_solo_el_efectivo_que_queda():
+    vs = {"BTC/USD": _velas(500, deriva=0.003)}
+    lleno = _op(980.0, simbolo="SPY", grupo="EE. UU.", lectura="relleno", usd_entrada=98000.0)
+    assert not [o for o in hm.decidir([lleno], _uno(), vs, {}, {}, 1e5, AHORA, False, True)[1] if not o.get("control")]
+    lleno["usd_entrada"] = 80000.0
+    assert [o for o in hm.decidir([lleno], _uno(), vs, {}, {}, 1e5, AHORA, False, True)[1] if not o.get("control")]
+
+
+def test_la_razon_que_pierde_sigue_practicando_con_lo_minimo(monkeypatch):
+    monkeypatch.setattr(mk, "confianza", lambda *a: 0.0001)
+    nuevas = hm.decidir([], _uno(), {"BTC/USD": _velas(500, deriva=0.003)}, {}, {}, 1e5, AHORA, False, True)[1]
+    chicas = [o["usd_entrada"] for o in nuevas if o["lectura"] in mk.LECTURAS]
+    assert chicas and chicas == pytest.approx([1.1 * hm.MINIMO[True]] * len(chicas))

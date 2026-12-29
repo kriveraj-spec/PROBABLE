@@ -160,8 +160,7 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
     venta de ahora; si la vela no se le parece, se cuida lo abierto con la cotización y no se entra. `pausa`: sin compras."""
     hora, ny = ahora.isoformat(timespec="seconds"), ahora.astimezone(NY)
     cierran, nuevas, mem = [], [], mk.memoria([o for o in ops if not o.get("control")])
-    puesto = sum(o["cantidad"] * float(vs[o["simbolo"]].close.iloc[-1]) if o["simbolo"] in vs else o["usd_entrada"]
-                 for o in mk.abiertas(ops))
+    quieto, puesto = _puesto(ops, vs, relleno=True), _puesto(ops, vs, relleno=False)
     for s, grupo in uni.items():
         cripto, v = mk.es_cripto(s), vs.get(s)
         if v is None or not (cripto or bolsa) or ahora - (v.timestamp.iloc[-1] + pd.Timedelta(minutes=30)) > VIEJA[cripto]:
@@ -203,15 +202,59 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                 obj, fre = mk.niveles(precio, normal)
                 control = lectura == "moneda"
                 f = 1.0 if control else mk.confianza(mem, lectura, plazo, grupo, inclina)
-                candidatas.append(nueva(lectura, f * mk.monto(lectura, grupo, uni, capital), mk.PORQUE[lectura], plazo=plazo, objetivo=obj, freno=fre,
+                entero = mk.monto(lectura, grupo, uni, capital)
+                usd = max(f * entero, min(entero, 1.1 * MINIMO[cripto]))  # la razón que pierde sigue practicando, con lo mínimo
+                candidatas.append(nueva(lectura, usd, mk.PORQUE[lectura], plazo=plazo, objetivo=obj, freno=fre,
                                         vence=mk.VENCE * n, confianza=round(f, 2), **({"control": True} if control else {})))
         for o in candidatas:
             if o.get("control"):
                 nuevas.append(o)
-            elif abrir and s not in pausa and not falsa and puesto + o["usd_entrada"] <= mk.TOPE * capital:
+            elif (abrir and s not in pausa and not falsa and puesto + o["usd_entrada"] <= mk.TOPE * capital
+                  and (bolsa or quieto + puesto + o["usd_entrada"] <= mk.LLENO * capital)):  # de noche no se puede vender el relleno
                 nuevas.append(o)
                 puesto += o["usd_entrada"]
     return cierran, nuevas
+
+
+def _puesto(ops: list[dict], vs: dict[str, pd.DataFrame], relleno: bool) -> float:
+    return sum(o["cantidad"] * float(vs[o["simbolo"]].close.iloc[-1]) if o["simbolo"] in vs else o["usd_entrada"]
+               for o in mk.abiertas(ops) if (o["lectura"] == "relleno") is relleno)
+
+
+def rellenar(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], cierran: list[tuple[dict, str]], nuevas: list[dict],
+             capital: float, ahora: datetime, abrir: bool) -> tuple[list[tuple[dict, str]], list[dict]]:
+    """El dinero que ninguna operación usa va a los destinos del relleno, y sale de ahí cuando otra entrada lo pide. Solo con
+    la bolsa abierta. Lo que se cierra ahora vuelve a entrar en esta misma pasada. Cambia `ops` al partir una compra."""
+    def fresca(s: str) -> bool:
+        return s in vs and ahora - (vs[s].timestamp.iloc[-1] + pd.Timedelta(minutes=30)) <= VIEJA[False]
+    precio = {s: float(vs[s].close.iloc[-1]) for s in uni if not mk.es_cripto(s) and fresca(s)}
+    usa = _puesto(ops, vs, relleno=False) + sum(o["usd_entrada"] for o in nuevas if not o.get("control"))
+    usa -= sum(o["cantidad"] * float(vs[o["simbolo"]].close.iloc[-1]) for o, _ in cierran if not o.get("control") and o["simbolo"] in vs)
+    libre = max(mk.TOPE * capital - usa, 0.0)
+    fuerzas = {} if mk.RELLENO == "SPY" else {s: mk.fuerza(vs[s].high.to_numpy(float), vs[s].close.to_numpy(float)) for s in precio}
+    meta = {s: w * libre for s, w in mk.destinos(fuerzas).items()}
+    hora, fuera, dentro = ahora.isoformat(timespec="seconds"), [], []
+    for s in sorted(set(meta) | {o["simbolo"] for o in mk.abiertas(ops) if o["lectura"] == "relleno"}):
+        if s not in precio:
+            continue
+        mios = [o for o in mk.abiertas(ops) if o["simbolo"] == s and o["lectura"] == "relleno"]
+        falta = meta.get(s, 0.0) - sum(o["cantidad"] for o in mios) * precio[s]
+        if abs(falta) <= mk.MUEVE * capital and meta.get(s):
+            continue
+        if falta > 0 and abrir:
+            dentro.append({"id": uuid.uuid4().hex[:10], "simbolo": s, "grupo": uni[s], "lectura": "relleno", "abierta": hora,
+                           "vela": vs[s].timestamp.iloc[-1].isoformat(), "precio": precio[s], "usd_entrada": round(falta, 2),
+                           "cantidad": falta / precio[s], "porque": "nadie más usa este dinero ahora", "cerebro": 0, "cerrada": None})
+        vende = -falta / precio[s]
+        for o in mios:  # primero lo más antiguo
+            if vende <= 1e-6:
+                break
+            if o["cantidad"] > vende + 1e-6:
+                o = mk.partir(o, vende, uuid.uuid4().hex[:10])
+                ops.append(o)
+            fuera.append((o, "otra operación pidió este dinero" if meta.get(s) else "dejó de ser de los que más suben"))
+            vende -= o["cantidad"]
+    return fuera, dentro
 
 
 def _redondear(q: float, paso: float) -> float:
@@ -273,16 +316,21 @@ def en_pausa(fallas: dict[str, dict], ahora: datetime) -> frozenset[str]:
 
 def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list[dict], sobra: dict[str, float], uni: dict[str, str],
              reglas: dict[str, dict], medido: dict, precios: dict[str, float], ahora: datetime,
-             cotiza: dict[str, tuple[float, float]] | None = None, fallas: dict[str, dict] | None = None) -> list[str]:
+             cotiza: dict[str, tuple[float, float]] | None = None, fallas: dict[str, dict] | None = None,
+             caja: float = float("inf")) -> list[str]:
     """Junta lo de cada activo en una sola orden: Alpaca rechaza comprar y vender lo mismo a la vez. Lo que no se llenó no
-    se anota como hecho: queda para la próxima pasada."""
+    se anota como hecho: queda para la próxima pasada. `caja`: efectivo de la cuenta; una compra que no cabe espera."""
     hora, hecho, fallas = ahora.isoformat(timespec="seconds"), [], {} if fallas is None else fallas
     lado = {s: mk.costo(s, g, medido) for s, g in uni.items()}
     for o, motivo in cierran:
         if o.get("control"):
             mk.cerrar(o, precios[o["simbolo"]], hora, motivo, lado[o["simbolo"]])
     ops += [o for o in nuevas if o.get("control")]
-    for s in sorted({o["simbolo"] for o, _ in cierran} | {o["simbolo"] for o in nuevas} | (set(sobra) & set(precios))):
+    def neto(s: str) -> float:
+        return precios[s] * (sum(o["cantidad"] for o in nuevas if o["simbolo"] == s and not o.get("control"))
+                             - sum(o["cantidad"] for o, _ in cierran if o["simbolo"] == s and not o.get("control")) - sobra.get(s, 0.0))
+    # Primero lo que se vende: con ese dinero se compra lo demás, sin deuda.
+    for s in sorted({o["simbolo"] for o, _ in cierran} | {o["simbolo"] for o in nuevas} | (set(sobra) & set(precios)), key=lambda s: (neto(s) >= 0, s)):
         fuera = [(o, m) for o, m in cierran if o["simbolo"] == s and not o.get("control")]
         dentro = [o for o in nuevas if o["simbolo"] == s and not o.get("control")]
         vende = sum(o["cantidad"] for o, _ in fuera) + sobra.get(s, 0.0)
@@ -293,11 +341,15 @@ def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list
         q = _redondear(abs(delta), r["paso"])
         if delta and (q * precios[s] < MINIMO[mk.es_cripto(s)] or q < r["minimo"]):
             continue  # muy chica: se juntará con la próxima
+        if delta > 0 and q * precios[s] > caja:
+            hecho.append(f"{s}: no alcanza el efectivo; espera a la próxima pasada")
+            continue
         try:
             lleno, precio = mandar(cli, s, delta, r["paso"], _limite(s, delta, cotiza or {}, r.get("tic", 0.0))) if delta else (0.0, precios[s])
         except Exception as e:  # noqa: BLE001 — se dice y se reintenta en la próxima pasada
             hecho.append(f"{s}: Alpaca rechazó la orden ({str(e)[:120]})")
             continue
+        caja -= lleno * precio
         parte = min(abs(lleno) / q, 1.0) if delta else 1.0
         if parte:
             fallas.pop(s, None)
@@ -366,6 +418,8 @@ def informe(d: dict, uni: dict[str, str], valor: float, spy: float | None, hecho
         f"Cuenta paper aparte: **dinero simulado**. Última pasada: {ahora.astimezone(LIMA):%d-%m-%Y %H:%M} Lima ({ahora:%H:%M} UTC).", "",
         f"- **Va {'perdiendo' if gano < 0 else 'ganando'} US$ {abs(gano):,.2f}** desde el {ini['fecha'][:10]}, con US$ {ini['valor']:,.0f}.{contra}",
         f"- {len(mk.abiertas(ops))} operaciones abiertas en {len({o['simbolo'] for o in mk.abiertas(ops)})} de {len(uni)} activos.",
+        (f"- Dinero trabajando: {100 * sum(o['usd_entrada'] for o in mk.abiertas(ops)) / valor:.0f} %"
+        f" (de eso, {100 * sum(o['usd_entrada'] for o in mk.abiertas(ops) if o['lectura'] == 'relleno') / valor:.0f} % espera en el relleno a que otra operación lo pida)."),
         "- La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.", "",
         "## Por mercado", "", cab.format("mercado"), *_tabla(reales, lambda o: o["grupo"]), "",
         "## Por razón", "", cab.format("razón"), *_tabla(reales, lambda o: mk.razon(o["lectura"], o.get("plazo", "")).strip()),
@@ -409,6 +463,9 @@ def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
     cotiza, fallas = cotizar([s for s in uni if mk.es_cripto(s)]), d.setdefault("fallas", {})
     pausa = en_pausa(fallas, ahora)
     cierran, nuevas = decidir(d["ops"], uni, vs, pensar_cerebro(list(uni), ahora), medido, valor, ahora, bolsa, not frenado, cotiza, pausa)
+    if bolsa:
+        fuera, dentro = rellenar(d["ops"], uni, vs, cierran, nuevas, valor, ahora, not frenado)
+        cierran, nuevas = cierran + fuera, nuevas + dentro
     if not enviar:
         for o, m in cierran:
             print(f"cerraría {o['simbolo']} ({o['lectura']}): {m}")
@@ -428,7 +485,7 @@ def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
         hecho.append(f"velas que no cuadran en {', '.join(sorted(rotas))}: ahí no leo el gráfico")
     try:
         hecho += ejecutar(cli, d["ops"], cierran, nuevas, sobra, uni | {s: "EE. UU." for s in todos if s not in uni}, reglas, medido, precios, ahora,
-                          cotiza, fallas)
+                          cotiza, fallas, float(cli.get_account().cash))
     finally:
         guardar(d)  # lo que sí se llenó queda anotado aunque algo falle
     INFORME.write_text(informe(d, uni, float(cli.get_account().equity), spy, hecho, ahora), encoding="utf-8")

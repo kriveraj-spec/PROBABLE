@@ -50,6 +50,10 @@ VECES_COSTO = 3.0
 AZAR = 0.03  # por vela y plazo
 SALTO = 0.25  # en una vela de 30 minutos; TRUMP «cayó» 42 % de golpe el 29-dic-2026 y su freno quedó a 30 %
 LEJOS = 0.03  # si la vela y la cotización de ahora distan más que esto, la vela no sirve para entrar
+RELLENO = "SPY"  # adónde va el dinero que ninguna operación usa: "SPY" o "mejores" (LAB-TM2 eligió)
+MEJORES = 10  # con "mejores": tantos fondos y empresas, un décimo del dinero libre cada uno
+LLENO = 0.99  # con el relleno puesto, las coins entran de noche con lo que queda en efectivo, hasta aquí
+MUEVE = 0.01  # parte del dinero que tiene que sobrar o faltar para mover el relleno: así no se paga por migajas
 PORQUE = {"tendencia": "la media rápida va sobre la lenta y el precio sobre las dos",
           "ruptura": "rompió su máximo reciente", "rebote": "cayó mucho más de lo normal y ya giró hacia arriba",
           "retroceso": "viene subiendo, descansó y volvió a girar hacia arriba", "moneda": "control: entró al azar"}
@@ -169,6 +173,36 @@ def porcion(grupo: str, uni: dict[str, str], capital: float) -> float:
 def monto(lectura: str, grupo: str, uni: dict[str, str], capital: float) -> float:
     p = porcion(grupo, uni, capital)
     return p * PRESENCIA if lectura == "presencia" else p * (TOPE - PRESENCIA) / NORMALES
+
+
+# ---------------------------------------------------------------- el dinero que nadie usa
+def fuerza(alto: np.ndarray, cierre: np.ndarray) -> float | None:
+    """Cuánto le saca el precio a su media larga, en movimientos normales. None si no viene subiendo a plazo largo."""
+    n = PLAZOS["larga"]
+    if len(cierre) < HISTORIA:
+        return None
+    x = leer(alto, cierre, n)
+    f = float(np.log(cierre[-1] / cierre[-4 * n:].mean()) / x["normal"][-1])
+    return f if x["entra"]["tendencia"][-1] and np.isfinite(f) else None
+
+
+def destinos(fuerzas: dict[str, float | None], relleno: str = RELLENO) -> dict[str, float]:
+    """Símbolo → parte del dinero libre. Lo que no encuentra un activo subiendo va a SPY."""
+    if relleno == "SPY":
+        return {"SPY": 1.0}
+    suben = sorted((s for s, f in fuerzas.items() if f is not None), key=lambda s: -fuerzas[s])[:MEJORES]
+    out = {s: 1 / MEJORES for s in suben}
+    if len(suben) < MEJORES:
+        out["SPY"] = out.get("SPY", 0.0) + 1 - len(suben) / MEJORES
+    return out
+
+
+def partir(o: dict, q: float, nuevo: str) -> dict:
+    """Separa `q` de una operación en otra igual, para poder cerrar solo esa parte."""
+    parte = q / o["cantidad"]
+    sale = o | {"id": nuevo, "cantidad": q, "usd_entrada": round(o["usd_entrada"] * parte, 2)}
+    o |= {"cantidad": o["cantidad"] - q, "usd_entrada": round(o["usd_entrada"] * (1 - parte), 2)}
+    return sale
 
 
 # ---------------------------------------------------------------- historia: la misma regla, vela por vela
