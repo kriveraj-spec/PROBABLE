@@ -49,6 +49,7 @@ def test_compara_con_el_plan():
     assert va(10.1, "2026-12-29T02:18") == (10, 10, "en plan")
     assert va(10.8, "2026-12-29T07:30") == (50, 80, "adelantada")
     assert va(9.7, "2026-12-29T02:18") == (10, -60, "cerca del freno")
+    assert va(9.4, "2026-12-29T02:18")[2] == "pasó su freno"
     assert va(10.1, "2026-12-29T14:00")[2] == "pasó su tiempo"
     assert va(10.1, "2026-12-29T04:15", tarda=13)[:1] == (50,)  # si trae lo que suele tardar, manda eso
     # en bolsa solo cuenta el tiempo con la bolsa abierta: del cierre del 29 a la mitad de la sesión del 30
@@ -60,7 +61,20 @@ def test_dinero_quieto():
     m["ops"][0]["cantidad"] = 4.0
     c = {"cuentas": {"a": {"valor": 1000.0, "nacio": "2026-12-23", "pos": {"X": {"acciones": 3.0, "precio": 100.0, "ultimo": 110.0}}}}}
     lib = {"mantener_spy": {"efectivo": 5.0, "historia": [["2026-12-09", 100.0], ["2026-12-28", 103.0]]}}
+    md = "- **Va ganando US$ -1,133.43** desde el 2026-12-29"  # manda la última pasada, no el primer valor del día
+    assert round(v.dinero(m, {}, {}, {}, md)[0]["va"], 2) == -1133.43
     assert [round(d["quieto"]) for d in v.dinero(m, lib, c, {"UNI/USD": 11.0})] == [5, 56, 670]
+
+
+def test_el_relleno_no_es_dinero_quieto_ni_una_operacion_trabada():
+    f = {"simbolo": "VOO", "precio": None, "patrimonio": 1000.0, "usado_por_otros": 600.0}
+    filas = [f | {"llenada": 4.0}, f | {"llenada": -1.0}, f | {"llenada": None}]
+    lib = {"a": {"efectivo": 400.0, "historia": [["2026-12-09", 100.0], ["2026-12-28", 103.0]]}}
+    d, = v.dinero({}, lib, {}, {"VOO": 100.0}, "", filas)
+    assert (d["quieto"], d["vale"]) == (100.0, 1000.0)
+    ops = v.de_paper({}, [], [], {"VOO": 100.0}, filas) + v.de_mercados(_merc(lectura="relleno", simbolo="SPY", objetivo=None, freno=None, vence=None), {"SPY": 9.0})
+    assert [o["activo"] for o in ops] == ["VOO", "SPY"] and all("pide ese dinero" in o["sale"] for o in ops)
+    assert v.revisar_operaciones(ops, [], [], h("2027-03-01T16:00")) == []
 
 
 def test_avisa_si_no_cierra_a_su_hora():

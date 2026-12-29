@@ -2653,6 +2653,33 @@
    "porque": "Más mala noche y costos que falla de código: 41 de las 56 entradas en vivo son las mismas que la regla hace con las velas del día, y ese día la regla sola ganó en 7,5 % de 53 (en 16 de los últimos 18 días perdió en promedio). Doce entraron juntas a las 04:02 UTC, cerca del máximo, y casi todas salieron en la misma bajada: es una apuesta repetida, no 49. Sí hubo cuatro fallas: el libro cobraba dos veces la diferencia entre compra y venta (−176 pb anotados, −154 de verdad); las velas de TRUMP iban 42 % lejos del precio real y su freno quedó a 30 %; HYPE, LDO, POL y WIF aceptaron 31 órdenes cada una sin llenar ninguna; y al cancelar se leía el llenado demasiado pronto.",
    "rasgos": [],
    "referencia": "L-TM2"
+  },
+  {
+   "id": "OPS-reloj",
+   "que": "Trabajos importantes que dependían solo del reloj de GitHub",
+   "resultado": "falla",
+   "causas": [
+    "operacion"
+   ],
+   "porque": "Falló varias veces: el 11-dic no llegó ninguna corrida en horario de mercado; el 28-dic la primera tanda llegó 11 horas tarde; el 29-dic llegó a las 8:22 de Lima y la cuenta de todos los mercados pasó más de 8 horas sin lanzarse. El seguidor de grandes inversores no llegó solo nunca. El reloj externo de la cuenta paper sí llegó puntual. Regla: todo trabajo programado necesita un segundo aviso (otro trabajo que lo despierte o el Despertador), y lo que tiene hora límite se comprueba antes de esa hora.",
+   "rasgos": [],
+   "referencia": "L-OPS1"
+  },
+  {
+   "id": "LAB-ER1",
+   "que": "comprar cinco sesiones antes del reporte de ganancias y vender antes de que salga, en 391 empresas nuevas",
+   "resultado": "no_pasa",
+   "causas": [
+    "costos",
+    "regimen"
+   ],
+   "porque": "Suben +8,6 pb más que el resto y el costo se los lleva (+0,2 netos, p 0,48). Casi todo viene de 2022–24; en 2016–21 pierde 7,8.",
+   "rasgos": [
+    "reportes de ganancias",
+    "fechas conocidas",
+    "antes del evento"
+   ],
+   "referencia": "L-ER1"
   }
  ]
 }
