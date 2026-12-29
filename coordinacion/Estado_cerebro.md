@@ -1065,7 +1065,7 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 
 Usa precio, volumen y mercado general en velas SIP de 30 minutos mientras la operación está abierta, 2016-2021, con frecuencia 30 minutos.
 En diseño no la superó: p = 0.94 (umbral 0.05), exceso medio -0.025 %, 2 variante(s). 85.531 operaciones, 2018–2021. Frente al plan fijo: criterio escrito −2,5 pb por operación (p 0,94), aprendido −1,5 (p 0,999); las dos peores en las dos mitades. Frente a leer a ciegas: +1,1 (p 0,16) y −0,7. La potencia es la de por defecto.
-Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CR1_resultados.md`.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CR1.md`.
 
 ### LAB-TM2: Poner el dinero que ninguna operación usa en los 10 fondos o empresas que más suben, frente a ponerlo en SPY, 2022–2024
 
