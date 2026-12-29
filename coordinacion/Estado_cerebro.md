@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 148 hipótesis (10298 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 149 hipótesis (10301 variantes en diseño) y 128 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1018,6 +1018,12 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa error típico y falsas alarmas de canastas de industrias comprobadas en nueve años frente a tres, 2004-2012 y 2016-2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VL2_resultados.md`.
+
+### LAB-MC4: Subir a 2x y 3x solo después de ganar hace crecer más el dinero de las cuentas elegidas que quedarse en 1x, con préstamo y quiebras
+
+Usa tamaño 1x, 2x, 3x y escalera según las 120 sesiones anteriores, con préstamo y quiebra, en las cuentas elegidas cada 20 sesiones de LAB-MC1 y LAB-MC2, con frecuencia diaria.
+En diseño no la superó: p = 0.529 (umbral 0.05), exceso medio -0.002 %, 3 variante(s). Hacían falta las dos al 1,67 % en algún mundo; se anota la p mayor del mejor, coins. Escalera, crecimiento por sesión: coins +3,50 pb (p 0,236) y −0,23 contra 1x (p 0,529); bolsa +0,99 (p 0,209) y −0,30 (p 0,807); otros mercados −0,21 (p 0,914) e igual que 1x (p 1,0). La potencia queda en la de por defecto.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC4.md`.
 
 ### LAB-VP1: Si dar a cada caso un tamaño según lo revuelto del grupo antes de entrar deja ver mejor las ganancias, sin falsas alarmas de más; método
 

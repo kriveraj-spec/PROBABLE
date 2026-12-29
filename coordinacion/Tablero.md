@@ -19,6 +19,15 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en sus tandas ni en sus tamaños. No se ajusta la regla para que pase.
 - **Lección:** L-VP1.
 
+## 29 de diciembre de 2026 · Claude · Más dinero y préstamo: agranda, no mejora (LAB-MC4)
+
+- **Pedido de Rivera:** «para que sea más certero, meterle mayor cantidad de dinero, más ganancias, más apalancamiento».
+- **Prueba:** las cuentas de LAB-MC1 y LAB-MC2 con 1x, 2x, 3x y una escalera que sube solo si las 120 sesiones anteriores ganan, con préstamo al 8 % y quiebras ([protocolo](../investigacion/LAB_MC4.md), [resultados](../investigacion/LAB_MC4_resultados.md)).
+- **Resultado:** la escalera no pasa en ninguno de los tres mundos. Con 3x ganan menos cuentas y quiebran más: en coins, el 49,5 % contra el 22,4 % con 1x.
+- **Lo que sí se vio:** repartir entre las elegidas terminó con más dinero usando 3x en bolsa y coins, con caídas tres veces mayores. Esa ganancia no está demostrada: es lo que miden en vivo las cuentas desde hoy.
+- **Qué cambia:** nada en vivo. Regla propuesta: subir el tamaño solo cuando una señal pase su prueba con 60 sesiones en vivo o más.
+- **Lección:** L-MC4.
+
 ## 28 de diciembre de 2026 · Claude · Buscar en 22 años y comprobar en nueve no se adopta (LAB-VL1 y LAB-VL2)
 
 - **Pedido de Rivera:** «sigue metiéndole investigaciones a mi ultron, que funcione bien su indagación».
