@@ -29,7 +29,7 @@ def test_encuentra_el_rebote_y_lo_mide_desde_la_vela_siguiente():
         o = np.r_[100.0, c[:-1]]
         partes.append(pd.DataFrame({"symbol": a, "timestamp": t, "open": o, "high": np.maximum(o, c), "low": np.minimum(o, c), "close": c, "volume": 1.0}))
     v = pd.concat(partes, ignore_index=True)
-    q = l3.casos(v, s, ("BTC/USD", "X/USD"), {("X/USD", "2020-01")})
+    q = l3.casos(pd.concat([v, v.iloc[-3:]]), s, ("BTC/USD", "X/USD"), {("X/USD", "2020-01")})
     q = q.loc[q.fecha == s.index[13].date()]
     assert len(q) == 1 and q.vela.item() == 105 and abs(q.sube.item() - 0.02) < 0.003 and abs(q.cualquier_dia.item()) < 0.002
     assert l3.casos(v, s, ("BTC/USD", "X/USD"), set()).empty

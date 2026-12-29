@@ -65,7 +65,7 @@ def elegibles(diarias: pd.DataFrame) -> set[tuple[str, str]]:
 def casos(v: pd.DataFrame, sesiones: pd.DataFrame, activos: tuple[str, ...], buenos: set[tuple[str, str]]) -> pd.DataFrame:
     """La primera vez del día que la lectura habla de cada coin; se compra en la vela siguiente y se vende dos horas después."""
     u = mi.Mundo("rebote", {"todas": activos}, {"todo el día": (0, 300)}, 288, 300, 4.9, lambda _: COSTO, cortos=False, huecos=True)
-    m = mi.mercado(v, sesiones, None, u)
+    m = mi.mercado(v.drop_duplicates(["symbol", "timestamp"]), sesiones, None, u)  # algún archivo de Binance repite velas
     x, S = m.x, mi.senales(m, u)[SENAL] == 1
     filas = [np.flatnonzero(m.dia == d) for d in range(len(sesiones))]
     out = []

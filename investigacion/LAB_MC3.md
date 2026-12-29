@@ -37,6 +37,8 @@ Bootstrap por bloques de 5 sesiones, unilateral, 20.000 sorteos. **Pasa solo si 
 - En 2018–2020 comprar y vender coins chicas costaba más que hoy, sobre todo en plena caída. El resultado saldrá mejor de lo que habría sido.
 - Muchas de estas coins no están en Alpaca. Si pasa, solo se vigila en simulación con las que sí están.
 
+La primera corrida se cayó a la mitad porque un archivo de Binance repite velas. Solo mostró cuántos casos había. Se quitan las repetidas y se corre de nuevo con las mismas reglas.
+
 ## Adenda C7
 
 Objeción: «potencia insuficiente: con estos datos el efecto esperado no se detectaría». Respuesta: puede ser. Con 300 sesiones con señal y movimientos de unos 400 pb se vería una ventaja de 57 pb o más; la esperada es de unos 40. «No pasa» querrá decir «no se demostró». Se corre porque son los únicos años limpios y no cuesta dinero.
