@@ -1,6 +1,6 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-29T20:56:36+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-29T20:57:44+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - Miré 48 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 38 y ya habría salido de 10.
 - En 44 operaciones ya cerradas, manejarlas con criterio habría dejado -112 pb cada una y el plan fijo dejó -128. El criterio fue mejor en 28 e igual en 4. Es muy poco para creerle.
