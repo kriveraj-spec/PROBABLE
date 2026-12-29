@@ -31,6 +31,7 @@ DONDE = {
     "LAB-MM10": "todavía no apuesta: seguimiento mensual sin órdenes en fondos_baratos.json hasta juntar 12 meses",
     "LAB-MM10B": "ataques de LAB-MM10",
     "LAB-MM11": "no se adopta: no aguanta costo doble ni entrar una semana después",
+    "LAB-MM12": "no se adopta: no aguanta costo doble ni quitar las rebajas de 2020",
 }
 # Documentos de laboratorio sin línea propia en el registro: dónde vive su resultado.
 DOCUMENTOS = {

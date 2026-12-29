@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 147 hipótesis (10297 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 148 hipótesis (10298 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1000,6 +1000,12 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa precio y valor diario de fondos cerrados de acciones, bonos y otros en Yahoo, 2009–2024; una sola prueba con la regla de LAB-MM10 y seis ataques escritos antes, con frecuencia mensual.
 En diseño la superó: p = 0.0148 (umbral 0.05), exceso medio +0.196 %, 1 variante(s). Pasa la prueba principal (+19,6 pb netos por mes; +22,2 hasta junio de 2017 y +16,7 después) pero no aguanta tres de seis ataques: costo doble +6,3 (p 0,24), sin eneros ni crisis +13,4 (p 0,063) y entrar una semana después +8,6 (p 0,14). Antes de costos +33,0 (p 0,0003). 190 meses, 70 fondos. No se usa. La etiqueta es el commit con las reglas y las correcciones del sondeo, antes de correr.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM11_resultados.md`.
+
+### LAB-MM12: Los bonos rebajados por debajo de grado de inversión, que muchos fondos deben vender, rinden más que otros con el mismo riesgo
+
+Usa precio diario de ANGL, HYG, IEF, JNK y FALN en Yahoo, 2013–2024; una sola prueba y cinco ataques escritos antes, con frecuencia mensual.
+En diseño la superó: p = 0.0318 (umbral 0.05), exceso medio +0.169 %, 1 variante(s). Pasa la prueba principal (+16,9 pb netos por mes; +21,8 hasta 2018 y +12,1 desde 2019) pero no aguanta tres de cinco ataques: costo doble +11,9 (p 0,093), sin la ola de 2020 +13,1 (p 0,066) y cambiar HYG por ANGL sin descontar riesgo +14,1 (p 0,053). Todos los signos son positivos y los tres quedan cerca: con 140 meses falta potencia. No se usa. La etiqueta es el commit con las reglas, antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM12_resultados.md`.
 
 ### LAB-VL1: Si buscar ideas en 1994–2015 y comprobarlas una vez en 2016–24 ve ganancias más chicas que buscar en seis años y comprobar en tres, sin falsas alarmas de más; método
 
