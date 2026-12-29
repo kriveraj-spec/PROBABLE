@@ -278,19 +278,23 @@ def _tramo(dias: list[int]) -> tuple[dict, np.ndarray]:
     return {k: v[-len(dias):].astype(np.float32) for k, v in r.items()}, P
 
 
-def estudiar(m: cu.Mercado, fechas: list[str], procesos: int = 4, k: Caso = CASOS["bolsa"]) -> tuple[str, dict]:
+def correr_todo(m: cu.Mercado, fechas: list[str], k: Caso, procesos: int = 4) -> tuple[dict, np.ndarray, np.ndarray, np.ndarray]:
+    """Todas las cuentas en todas las sesiones: lo de cada una, los casos de cada lectura, las fechas y la vara."""
     global _M, _U
     _M, _U = m, k.u
     dias = list(range(cu.PREVIAS + 2, len(fechas)))
     trozos = [list(x) for x in np.array_split(dias, max(1, len(dias) // 120))]
     with get_context("fork").Pool(procesos) as p:
         partes = p.map(_tramo, trozos, chunksize=1)
-    r = {k: np.concatenate([x[0][k] for x in partes]).astype(float) for k in partes[0][0]}
-    P = np.concatenate([x[1] for x in partes])
+    r = {c: np.concatenate([x[0][c] for x in partes]).astype(float) for c in partes[0][0]}
     filas = [np.flatnonzero(m.dia == d) for d in range(len(fechas))]
+    return r, np.concatenate([x[1] for x in partes]), np.array(fechas)[dias], spy_diario(m, filas, dias)
+
+
+def estudiar(m: cu.Mercado, fechas: list[str], procesos: int = 4, k: Caso = CASOS["bolsa"]) -> tuple[str, dict]:
+    r, P, f, spy = correr_todo(m, fechas, k, procesos)
     sen = tuple(mi.senales(m, k.u))
-    q, spy = mi.caminos(sen, k.u), spy_diario(m, filas, dias)
-    f = np.array(fechas)[dias]
+    q = mi.caminos(sen, k.u)
     i = int((f < k.corte).sum())
     w, wl = (mi.caminata(r["usd"][i:, g], spy[i:], r["ops"][i:, g], q.moneda[g], mi.sumas(r["usd"][:i, g], spy[:i], r["ops"][:i, g])) for g in k.grupos)
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -382,11 +386,11 @@ def _libres(r: dict, wl: dict, q: mi.Caminos, i: int, lote: np.ndarray, antes: s
             f"contra monedas libres elegidas igual, US$ {(e - m).mean():+.2f} (p {p3:.3f}). Descriptivo.")]
 
 
-def historia(carpeta: Path, mundo: str = "bolsa") -> None:
+def mercado_historico(carpeta: Path, k: Caso) -> tuple[cu.Mercado, list[str]]:
+    """Las velas hasta 2024, que se bajan una sola vez a `carpeta`, y las fechas de sus sesiones."""
     load_dotenv(hc.RAIZ / ".env")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     carpeta.mkdir(parents=True, exist_ok=True)
-    k = CASOS[mundo]
     ruta = carpeta / f"miles{k.cola}_5m.parquet"
     if k.u is mundos.CRIPTO:
         s = k.sesiones(date(2021, 1, 1), hc.FIN)
@@ -397,7 +401,13 @@ def historia(carpeta: Path, mundo: str = "bolsa") -> None:
         d = hc.diarias(datetime(2016, 1, 1), datetime(2024, 12, 31, 23), k.u.activos)
     m = mi.mercado(v, s, d, k.u)
     print(f"mercado listo: {m.x['c'].shape}", flush=True)
-    texto, H = estudiar(m, [x.date().isoformat() for x in s.index], k=k)
+    return m, [x.date().isoformat() for x in s.index]
+
+
+def historia(carpeta: Path, mundo: str = "bolsa") -> None:
+    k = CASOS[mundo]
+    m, fechas = mercado_historico(carpeta, k)
+    texto, H = estudiar(m, fechas, k=k)
     np.savez_compressed(k.historia, **H)
     k.resultados.write_text(texto, encoding="utf-8")
     print(texto)

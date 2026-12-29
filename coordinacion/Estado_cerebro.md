@@ -994,3 +994,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa rebote intradía a dos horas de coins muy por debajo de su VWAP del día, con todas las coins de Binance también las retiradas, 2018–2020, y coins fuera de LAB-MC2, 2021–2024, con frecuencia intradía.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.855 %, 1 variante(s). Hacían falta las tres al 5 % en los dos tramos; se anota la p mayor. Años no vistos, 2018–2020, 465 casos en 95 sesiones: +21,6 pb tras costos (p 0,203), +7,6 aparte de BTC (p 0,361) y +106,7 contra la misma coin otro día (p menor de 0,0001). Coins no vistas, 2021–2024, 4.713 casos en 717 sesiones: −85,5 (p 1,0), −97,7 (p 1,0) y −2,3 (p 0,546). La potencia queda en la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC3.md`.
+
+### LAB-MC4: Subir a 2x y 3x solo después de ganar hace crecer más el dinero de las cuentas elegidas que quedarse en 1x, con préstamo y quiebras
+
+Usa tamaño 1x, 2x, 3x y escalera según las 120 sesiones anteriores, con préstamo y quiebra, en las cuentas elegidas cada 20 sesiones de LAB-MC1 y LAB-MC2, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MC4.md`.
