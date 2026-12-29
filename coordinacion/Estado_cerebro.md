@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 147 hipótesis (10297 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 148 hipótesis (10298 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1004,5 +1004,5 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 ### LAB-MM12: Los bonos rebajados por debajo de grado de inversión, que muchos fondos deben vender, rinden más que otros con el mismo riesgo
 
 Usa precio diario de ANGL, HYG, IEF, JNK y FALN en Yahoo, 2013–2024; una sola prueba y cinco ataques escritos antes, con frecuencia mensual.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**.
+En diseño la superó: p = 0.0318 (umbral 0.05), exceso medio +0.169 %, 1 variante(s). Pasa la prueba principal (+16,9 pb netos por mes; +21,8 hasta 2018 y +12,1 desde 2019) pero no aguanta tres de cinco ataques: costo doble +11,9 (p 0,093), sin la ola de 2020 +13,1 (p 0,066) y cambiar HYG por ANGL sin descontar riesgo +14,1 (p 0,053). Todos los signos son positivos y los tres quedan cerca: con 140 meses falta potencia. No se usa. La etiqueta es el commit con las reglas, antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM12_resultados.md`.
