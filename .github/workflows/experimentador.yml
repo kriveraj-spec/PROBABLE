@@ -14,8 +14,10 @@ on:
   # cuenta paper (que despierta cron-job.org) se revisa cuándo fue la última tanda. No toca paper.yml.
   # Desde el 28-dic-2026 (Rivera: «que siga corriendo siempre por su cuenta buscando mejoras») no espera a la noche: si pasaron
   # 4 horas prueba otra tanda. La primera del día hace todo; las demás solo eligen, pre-registran y prueban.
+  # Desde el 29-dic también lo despiertan el investigador y el footprint, que corren de madrugada: ese día sus 9 horas de reloj
+  # propio llegaron una sola vez, a las 13:22 UTC.
   workflow_run:
-    workflows: ["Cuenta paper"]
+    workflows: ["Cuenta paper", "Investigador", "Footprint en vivo"]
     types: [completed]
   workflow_dispatch:
     inputs:
