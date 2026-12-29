@@ -159,6 +159,22 @@ jobs:
           uv run --locked --no-sync python -m herramientas.consejo calificar || { echo "::warning::consejo calificar falló"; echo "consejo calificar" >> "$RUNNER_TEMP/fallos"; }
           fi
           uv run --locked --no-sync python -m herramientas.experimentador probar datos
+      - name: 2b · Seguir el hilo (cada resultado deja una pregunta; se anota antes de probarla)
+        run: |
+          E="$RUNNER_TEMP/exp"
+          guardar() {
+            cp salidas/experimentos_preregistro.json salidas/experimentador_estado.json salidas/experimentos_mente.jsonl "$E/salidas/"
+            cp coordinacion/Experimentos.md coordinacion/Hilo.md "$E/coordinacion/"
+            git -C "$E" add -A
+            git -C "$E" -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "$1"
+            git -C "$E" push -q $FUERZA origin "$RAMA"
+          }
+          for v in 1 2 3 4 5; do
+            rc=0; uv run --locked --no-sync python -m herramientas.experimentador seguir || rc=$?
+            if [ "$rc" = 3 ]; then break; elif [ "$rc" != 0 ]; then echo "::warning::seguir falló"; echo "seguir" >> "$RUNNER_TEMP/fallos"; break; fi
+            guardar "Preguntas de la vuelta $v, antes de probarlas (corrida ${{ github.run_id }})"
+            uv run --locked --no-sync python -m herramientas.experimentador probar datos || { echo "::warning::probar la vuelta $v falló"; echo "vuelta $v" >> "$RUNNER_TEMP/fallos"; break; }
+          done
       - name: 3 · El maestro explica los errores de la liga en vivo (no opera ni vota)
         run: |
           M="$RUNNER_TEMP/maestro"; mkdir -p "$M"
@@ -178,7 +194,7 @@ jobs:
           cp coordinacion/Lo_que_se.md "$E/coordinacion/" 2>/dev/null || true
           cp salidas/consejo.jsonl "$E/salidas/" 2>/dev/null || true
           cp coordinacion/Consejo.md "$E/coordinacion/" 2>/dev/null || true
-          cp coordinacion/Experimentos.md "$E/coordinacion/"
+          cp coordinacion/Experimentos.md coordinacion/Hilo.md "$E/coordinacion/"
           cd "$E"
           git add -A
           git -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "Resultados de la tanda (corrida ${{ github.run_id }})"

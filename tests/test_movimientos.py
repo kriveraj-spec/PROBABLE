@@ -132,3 +132,32 @@ def test_estudio_encuentra_un_efecto_plantado_y_no_inventa_uno():
     assert all(x["pasa"] for x in con["carteras"].values())
     assert not any(x["pasa"] for x in sin["carteras"].values())
     assert "¿pasa?" in labt4.redactar(con) and not re.search(r"\bnan\b", labt4.redactar(con))  # los precios empiezan el mismo día que el estudio
+
+
+def test_lee_el_escaneo_de_la_oge_sin_adivinar():
+    """Renglones reales (nov-2026), con las letras que cambia el escáner."""
+    t = """Donald J Trump Page 04 of25 Amount 67 NETFLIXINC sale 9/24/2026 No $1 001-$15000
+120 CONSTEUATlON BRANDS INC lourchaso 9124/2026 No S1 001 • $15 000
+9 AT&T INC exchange 9/24/2026 No $1 001 - $15 000
+1010 WORKDAY INCCL A IPUrchaSO 9/1/2026 Yos $D00 001 • $1 000,000
+AUTOZONE INC
+9110/2026 No $1 001 -$15,000"""
+    ops, sin_leer = mv.operaciones_oge(t, date(2026, 11, 19))
+    assert [(o["empresa"], o["que"], o["monto_min"]) for o in ops] == [
+        ("NETFLIXINC", "vende", 1001), ("CONSTEUATlON BRANDS INC", "compra", 1001), ("WORKDAY INCCL A", "compra", 500001)]
+    assert ops[0]["operado"] == ops[1]["operado"] == date(2026, 9, 24) and sin_leer == 2
+
+
+def test_reconoce_empresas_mal_escaneadas_pero_no_inventa():
+    n = mv.Nombres([("NFLX", "NETFLIX INC"), ("STZ", "CONSTELLATION BRANDS, INC."), ("SCHW", "SCHWAB CHARLES CORP"), ("AMZN", "AMAZON COM INC"),
+                    ("INO", "INOVIO PHARMACEUTICALS, INC."), ("ORCRY", "Organo Corporation/ADR"), ("PEG", "PUBLIC SERVICE ENTERPRISE GROUP INC")])
+    assert [n.simbolo(x) for x in ("NETFLIXINC", "CONSTEUATlON BRANDS INC", "CHARLES SCHWAB CORP", "AMAZON.COM INC", "PUBLIC SVC ENTERPRISE GR")] == [
+        "NFLX", "STZ", "SCHW", "AMZN", "PEG"]
+    assert [n.simbolo(x) for x in ("INDIVIOR PHARMACEUTICALS", "ORGANON&CO", "VANGUARD RUSSELL 2000 ETF", "Rlxf\"'-")] == [None] * 4
+
+
+def test_del_buscador_de_la_oge_solo_los_informes_de_operaciones():
+    a = "<a href='https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/20A6220DE9740AF085258EB400334364/$FILE/x.pdf'>%s</a>"
+    f = lambda tipo, quien="Trump, Donald J": {"type": a % tipo, "name": quien, "docDate": "2026-11-19T04:19:55"}
+    x = mv.indice_oge({"data": [f("278 Transaction"), f("Annual (2026)"), f("278 Transaction", "Trumpy, Ann")]}, "Trump, Donald J")
+    assert [(y["doc"], y["publicado"]) for y in x] == [("20A6220DE9740AF085258EB400334364", date(2026, 11, 19))]

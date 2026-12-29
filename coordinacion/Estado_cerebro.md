@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 158 hipótesis (10316 variantes en diseño) y 135 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 159 hipótesis (10318 variantes en diseño) y 136 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1084,3 +1084,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa velas SIP de 30 minutos de la cuenta de todos los mercados: salida según el tiempo que tardaron las operaciones iguales, con frecuencia 30 minutos.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.004 %, 2 variante(s). P ajustada por Holm. 84.707 operaciones de bolsa, 2018–2021. Cerrar al pasar el tiempo ideal, −1,5 pb frente a la salida de hoy (p 0,92); revisar y dar un segundo tiempo, −0,4 pb (p 0,75). Las dos mitades, negativas. Libera dinero antes (14,7 velas frente a 18,4), pero cada día de dinero puesto rinde lo mismo: +6,6 a +6,7 pb. No se cambia la salida.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TT2_resultados.md`.
+
+### LAB-HL2: Seguir las bóvedas públicas de Hyperliquid que venían ganando más o de forma más pareja, contando las que cerraron
+
+Usa curvas de 3.500 bóvedas al azar (Hyperliquid, 2023–2024); Holm sobre 2, con frecuencia cada cuatro semanas.
+En diseño no la superó: p = 0.881 (umbral 0.05), exceso medio +1.210 %, 2 variante(s). Las que más ganaron, la mejor de dos (p sin ajustar 0.44); 12 fechas.
+Estimación interna de ventaja: 4.9 %. Decisión: **descartar**. Detalle en `investigacion/LAB_HL2.md`.

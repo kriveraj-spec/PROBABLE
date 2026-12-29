@@ -93,6 +93,7 @@ class Saber:
     lectura: dict = field(default_factory=dict)  # 4 horas, día, semana, mes y plan por activo (probable/lectura.py)
     planes: list[dict] = field(default_factory=list)  # planes del gráfico anotados antes y cómo terminaron
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
+    hilo: dict = field(default_factory=dict)  # lo que se pregunta a partir de sus resultados (probable/flujo.py)
     criterio: dict = field(default_factory=dict)  # qué haría con cada operación abierta (rama criterio, probable/criterio.py)
     vigia: dict = field(default_factory=dict)  # todas las operaciones y lo que se trabó (rama vigia, probable/vigia.py)
     curiosidad: dict = field(default_factory=dict)  # sus preguntas y su cuaderno (rama novedades, probable/curiosidad.py)
@@ -175,6 +176,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     from probable import experimentador as ex
     est = _leer_json(estado / "salidas" / "experimentador_estado.json", {})
     s.experimentos = ex.vigente(s.experimentos, est if est.get("corregidas") else lab)
+    s.hilo = est.get("flujo", {})
     s.buscadas = lab.get("descubrir", [])
     s.sombra = _leer_jsonl(estado / "salidas" / "sombra_mente.jsonl")
     s.libro = _leer_json(estado / "salidas" / "libro_mente_estado.json", {})
@@ -963,7 +965,10 @@ INTENCIONES = (
     ("movimientos", (r"buffett|ackman|druckenmiller|\bsoros\b|tepper|\bloeb\b|icahn|klarman|einhorn|\bburry\b|cathie wood|\bdalio\b|"
                      r"tudor jones|\bpeltz\b|pelosi|13 ?[fd]\b|activistas?\b|congresistas?|\bcongreso\b|politicos|"
                      r"\binsiders?\b|(que|cuales?) .*(directivos|ejecutivos)|(directivos|ejecutivos).*(compr|vend)|formulario 4|"
-                     r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a")),
+                     r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a|"
+                     r"(compr|vend|copi|segui|sigu|operacion|cartera|accion|movimiento|invert|invier).*\b(trump|presidente)\b|"
+                     r"\b(trump|presidente)\b.*(compr|vend|operacion|cartera|accion|movimiento|invert|invier)|"
+                     r"hyperliquid|traders? de (cripto|bitcoin)")),
     ("criterio", (r"(entrarias|comprarias) hoy|(las|la|lo) (cerrarias|mantendrias|venderias)|(cerrarias|mantendrias|aguantarias|venderias) (alguna|tus|las|la)|"
                   r"con criterio|tu criterio|que (haces|harias) con (tus|las|lo|la) (operacion|abiert)|manejas? (tus|las) operaciones")),
     ("vigia", (r"todas (las|tus|mis|nuestras) operaciones|operaciones (abiertas|pendientes|por hacer)|que tienes abierto|vigia|"
@@ -980,6 +985,8 @@ INTENCIONES = (
                  r"grafico futuro|futuro del grafico|recorrido")),
     ("ojos", (r"que ves en|que ves ahora|los graficos|el grafico|que llama la atencion|tus ojos|que miras|"
               r"como se ve el mercado|que esta pasando en el mercado")),
+    ("hilo", (r"en que (estas |andas )?(piensas|pensando|concentrad\w*|metid[oa])|que (te )?(ronda|intriga)|tu hilo|sigu\w* el hilo|"
+              r"que quieres (saber|averiguar|entender)|en la zona|\bflow\b")),
     ("experimentos", (r"experiment|que probaste|que has probado|que aprendiste|que descubriste|tus pruebas|pistas|"
                      r"que encontraste|metaanalisis")),
     ("saludo", (r"^\W*(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|que hubo|habla)\b|"
@@ -1399,6 +1406,11 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += contar_libro(s)
         evidencia += ["salidas/libro_mente_estado.json", "salidas/libro_mente.jsonl"]
         confianza = "alta: es mi propio libro, escrito antes de cada resultado"
+    elif tipo == "hilo":
+        from probable import flujo
+        lineas += flujo.contar(s.hilo) or ["Todavía no tengo un hilo abierto: nace con mi próxima tanda de experimentos."]
+        evidencia.append("salidas/experimentador_estado.json (rama experimentador)")
+        confianza = "alta en lo que probé; ninguna de estas ideas opera"
     elif tipo == "experimentos":
         lineas += contar_experimentos(s)
         evidencia.append("salidas/experimentos_mente.jsonl")

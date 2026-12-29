@@ -2,6 +2,32 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Seguir a los traders de cripto que venían ganando: no pasa (LAB-HL2)
+
+- **Pedido de Rivera:** «integra lo mejor de estos datos», sobre la plataforma que muestra a los traders conocidos.
+- **Fuente:** Hyperliquid, gratis y sin clave. Ya la usa el seguidor diario. La historia por operación casi no alcanza antes de 2025, así que se probó con sus bóvedas, que son cuentas públicas a las que cualquiera puede sumarse, incluidas las que cerraron.
+- **Resultado (12 fechas de 2023–24, tras comisión):** la décima parte que más había ganado saca +1,2 puntos cada cuatro semanas a las demás (p 0,44); la más pareja, +0,2 (p 0,49). Las dos ganan en la primera mitad y pierden en la segunda.
+- **Límites:** son pocas fechas y muy movidas, así que solo se vería una ventaja de unos 20 puntos cada cuatro semanas o más. No pasar no prueba que nadie sepa ganar. No se probaron memecoins de Solana ni los famosos de Kolscan, porque su historia es de pago.
+- **Queda:** ningún voto ni orden. El seguidor diario ya compara 20 cuentas ganadoras con 20 al azar hacia adelante, y eso es lo que puede contestar mejor.
+
+## 29 de diciembre de 2026 · Claude · El seguidor suma a Trump y a traders de cripto
+
+- **Pedido de Rivera:** «integra lo mejor de estos datos», por un video que dice que copiar a Trump convirtió US$1.000 en US$426.000.
+- **Qué pasa con ese número:** la captura muestra 25 acciones que ya habían subido, medidas desde enero de 2024. En partes iguales, US$1.000 darían unos US$16.300; todo en la mejor, unos US$68.200. Tener esas acciones no llega a US$426.000.
+- **Hecho:** cada madrugada el seguidor busca informes nuevos de Trump (278-T) en la oficina oficial de ética y mira qué tienen abierto 20 cuentas de cripto de Hyperliquid, elegidas una sola vez por lo que habían ganado, más otras 20 al azar para comparar. Se le puede preguntar «¿qué compró Trump?».
+- **Límites:** los informes son escaneos y salen semanas después. Del último (19-nov) se leyeron 572 operaciones que no son bonos, se reconoció la empresa en 457 y 108 renglones no se pudieron leer. La Casa Blanca dice que esas cuentas las manejan terceros siguiendo índices.
+- **No vota ni ordena.** No se probó con precios pasados porque sus operaciones son de 2025–2026, años guardados para el examen final. Solo se califica hacia adelante, y si el error es como el de LAB-T4, con un año de datos solo se vería una ventaja de 15 a 27 % al año.
+- **Siguiente:** ver la primera corrida con estas fuentes. Las primeras apuestas de cripto aparecen desde la segunda, porque la primera solo guarda la foto.
+
+## 29 de diciembre de 2026 · Claude · PROBABLE sigue el hilo: cada resultado le deja la siguiente pregunta
+
+- **Pedido de Rivera (14:31 de Lima):** que siga sin parar, desarrollando lo suyo, y que «cada descubrimiento genere una nueva pregunta».
+- **Qué faltaba:** el experimentador ya elegía y probaba unas 200 ideas por tanda, pero de lo que fallaba no preguntaba por qué.
+- **Ahora (`probable/flujo.py`):** mira la razón de cada resultado y pregunta eso (¿era el activo?, ¿pocos casos?, ¿el costo?, ¿solo un tipo de mercado?, ¿otro día?). Lo anota con su porqué, lo prueba en la misma corrida, hasta cinco vueltas, y lo que queda pasa a la tanda siguiente. Cada hilo dura cinco preguntas como mucho.
+- **Sin engañarse:** la tanda no crece (70 % ideas sueltas, 30 % hilo), el examen es el de siempre y lo que pasó en 2022–24 nunca decide una pregunta. En 12 mercados al azar, 0 hallazgos. Ahí las preguntas pasan la primera parte más que las ideas sueltas (5,6 % contra 1,2 %): esa mejora no es prueba de nada.
+- **Dónde verlo:** `coordinacion/Hilo.md` en la rama `experimentador`, o preguntándole «¿en qué estás pensando?».
+- **Límite:** solo pregunta sobre los datos que ya sabe leer. Una fuente nueva todavía hay que conectársela.
+
 ## 29 de diciembre de 2026 · Claude · Entradas de US$ 12 en coins
 
 - **Decisión de Rivera (tarjeta, 13:48 Lima):** cada entrada por gráfico en coins y memecoins de la cuenta de todos los mercados baja a US$ 12, desde unos US$ 40. En 2022–2024 esas entradas se comieron 48,5 % del dinero inicial, casi todo en costos.

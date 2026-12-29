@@ -6,7 +6,8 @@ a grandes inversores y congresistas). Lee cada noche las fuentes oficiales grati
     uv run python -m herramientas.movimientos contar [Buffett|NVDA]    # lo mismo que responde la mente
 
 Fuentes: 13F (cartera trimestral de 20 inversores), 13D (activistas con más de 5 %), formulario 4 (compras de directivos
-desde US$500.000) y declaraciones de la Cámara de Representantes. Salidas, en la rama `movimientos`:
+desde US$500.000), declaraciones de la Cámara de Representantes, informes 278-T del presidente Trump (oficina de ética, OGE) y
+posiciones abiertas de 20 cuentas de cripto de Hyperliquid, con otras 20 al azar para comparar. Salidas, en la rama `movimientos`:
 - `salidas/movimientos.jsonl`: un renglón por movimiento, con cuándo se publicó y cuándo lo vio PROBABLE.
 - `salidas/movimientos_estado.json`: hasta dónde leyó. `salidas/movimientos_resumen.json`: para la mente.
 - `coordinacion/Movimientos.md`: para leer.
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import sys
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
@@ -35,6 +37,8 @@ INFORME = RAIZ / "coordinacion" / "Movimientos.md"
 MIN_DIRECTIVO = 500_000  # US$ comprados en bolsa en una presentación
 DIAS_ATRAS, A_TIEMPO = 10, 4  # cuánto mira hacia atrás la primera vez; días entre publicarse y verse para que cuente
 PLAZOS, COSTO = (5, 21, 63), 0.003
+# Cuentas de Hyperliquid (reglas fijadas el 29-dic-2026, antes de ver un solo resultado)
+N_CUENTAS, MIN_CUENTA, PESO_CRIPTO, PLAZOS_CRIPTO, COSTO_CRIPTO = 20, 100_000, 0.25, (1, 5, 21), 0.002
 TARDISIMO = 90  # días entre operar y publicar: más que eso es una declaración muy atrasada, se guarda pero no se muestra ni cuenta
 GENERICAS = {"AMERICAN", "FIRST", "UNITED", "GENERAL", "NATIONAL", "NEW", "THE", "INTERNATIONAL", "GLOBAL", "ISHARES", "SPDR", "VANGUARD"}
 COMPRAS = ("compra", "compra nueva", "entra con más de 5 %")
@@ -159,6 +163,61 @@ def congreso(hoy: date, desde: date, conocidas: set[str]) -> list[dict]:
     return out
 
 
+def presidente(hoy: date, conocidas: set[str], estado: dict) -> list[dict]:
+    """Operaciones de Trump según sus informes 278-T, que salen más o menos una vez al mes. La primera vez, solo el último."""
+    informes = fp.informes_oge("Trump, Donald J")
+    if not informes:
+        raise ValueError("el buscador de la OGE no devolvió ningún informe")
+    nuevos = [d for d in informes if d["doc"] not in conocidas and (d is informes[0] or (hoy - d["publicado"]).days <= DIAS_ATRAS)]
+    out = []
+    nombres = fp.nombres() if nuevos else None
+    for d in reversed(nuevos):
+        ops, sin_leer = mv.operaciones_oge(fp.texto_pdf(d["enlace"]), d["publicado"])
+        if not ops and not sin_leer:
+            raise ValueError(f"no se pudo leer {d['enlace']}")
+        juntas, sin_nombre = mv.juntar_oge(ops, nombres.simbolo)
+        out += [{"id": f"{d['doc']}#{x['activo']}", "fuente": "presidente", "quien": mv.TRUMP, "que": x["que"],
+                 "activo": fp.en_alpaca(x["activo"].replace("-", ".")), "empresa": "", "monto": x["monto"], "veces": x["veces"],
+                 "publicado": str(d["publicado"]), "enlace": d["enlace"]} | ({"operado": str(x["operado"])} if x["operado"] else {}) for x in juntas]
+        estado.update(publicado=str(d["publicado"]), enlace=d["enlace"], leidas=len(ops), sin_nombre=sin_nombre, sin_leer=sin_leer)
+        conocidas.add(d["doc"])
+    return out
+
+
+def elegir_cuentas(filas: list[dict], hoy: date) -> dict:
+    """La lista de Hyperliquid se fija una sola vez: las 20 que más ganaron desde siempre y 20 al azar de la misma tabla."""
+    def dato(f: dict, ventana: str, cual: str) -> float:
+        return float(dict(f["windowPerformances"]).get(ventana, {}).get(cual, 0))
+    aptas = sorted((f for f in filas if float(f["accountValue"]) >= MIN_CUENTA and dato(f, "month", "vlm") > 0), key=lambda f: -dato(f, "allTime", "pnl"))
+    corta = [{"cuenta": f["ethAddress"], "nombre": f.get("displayName") or f"{f['ethAddress'][:6]}…{f['ethAddress'][-4:]}"} for f in aptas]
+    if len(corta) < 2 * N_CUENTAS:
+        raise ValueError("la tabla de Hyperliquid llegó incompleta")
+    return {"fijada": str(hoy), "cripto": corta[:N_CUENTAS], "cripto_azar": random.Random(1).sample(corta[N_CUENTAS:], N_CUENTAS)}
+
+
+def traders_cripto(ahora: datetime, estado: dict) -> list[dict]:
+    """Apuestas nuevas de esas cuentas: lo que hoy tienen abierto y ayer no. El primer día solo se guarda la foto."""
+    if "fijada" not in estado:
+        estado.update(elegir_cuentas(fp.hyperliquid()["leaderboardRows"], ahora.date()))
+    antes, fotos, out = estado.get("fotos", {}), {}, []
+    for f in ("cripto", "cripto_azar"):
+        for c in estado[f]:
+            r = fp.hyperliquid({"type": "clearinghouseState", "user": c["cuenta"]})
+            total = float(r["marginSummary"]["accountValue"])
+            foto = {}
+            for p in (x["position"] for x in r["assetPositions"]):
+                valor = float(p["positionValue"])
+                if total > 0 and valor >= PESO_CRIPTO * total:
+                    foto[p["coin"]] = mv.SUBE if float(p["szi"]) > 0 else mv.BAJA
+                    if c["cuenta"] in antes and antes[c["cuenta"]].get(p["coin"]) != foto[p["coin"]]:
+                        out.append({"id": f"{c['cuenta']}#{p['coin']}#{ahora:%Y%m%d}", "fuente": f, "quien": c["nombre"], "que": foto[p["coin"]],
+                                    "activo": f"{p['coin']}/USD", "empresa": "", "monto": round(valor), "publicado": str(ahora.date()),
+                                    "enlace": f"https://app.hyperliquid.xyz/explorer/address/{c['cuenta']}"})
+            fotos[c["cuenta"]] = foto
+    estado["fotos"] = fotos
+    return out
+
+
 def seguir(ahora: datetime) -> list[dict]:
     """Lee lo publicado desde la última vez. Si una fuente falla, las demás se guardan y esa se reintenta mañana."""
     est, diario = _json(ESTADO), leer()
@@ -220,6 +279,22 @@ def seguir(ahora: datetime) -> list[dict]:
     if est.get("pendiente_13f", True) or any(f[0] == "13F-HR" and mv.persona(f[1], mv.FONDOS) for f in diarias):
         est["pendiente_13f"] = not intentar("grandes fondos (13F)", trece_f)  # si falla, se reintenta aunque nadie más presente
     intentar("Cámara de Representantes", camara)
+
+    def oge() -> list[dict]:
+        leidos, p = set(conocidas), dict(est.get("presidente", {}))
+        x = presidente(hoy, leidos, p)
+        conocidas.update(leidos)
+        est["presidente"] = p
+        return x
+
+    def hyper() -> list[dict]:
+        c = dict(est.get("cripto", {}))
+        x = traders_cripto(ahora, c)
+        est["cripto"] = c
+        return x
+
+    intentar("Presidente Trump (OGE)", oge)
+    intentar("traders de cripto (Hyperliquid)", hyper)
 
     ya = {x["id"] for x in diario}
     agregados = []
@@ -288,12 +363,36 @@ def calificar(diario: list[dict], o, c, cerradas: date) -> int:
     return puestas
 
 
+def calificar_cripto(diario: list[dict], ahora: datetime) -> int:
+    """Nota de cada apuesta de cripto: apertura del día (UTC) siguiente a verla → cierre a 1, 5 y 21 días, a favor o en
+    contra según su lado, con costo. Se compara con las cuentas al azar, no con SPY."""
+    pendientes: dict[str, list[dict]] = {}
+    for x in diario:
+        if x["fuente"].startswith("cripto") and len(x.get("notas", {})) < len(PLAZOS_CRIPTO):
+            pendientes.setdefault(x["activo"].removesuffix("/USD"), []).append(x)
+    puestas = 0
+    for moneda, xs in pendientes.items():
+        desde = min(datetime.fromisoformat(x["visto"]) for x in xs)
+        velas_ = fp.hyperliquid({"type": "candleSnapshot", "req": {"coin": moneda, "interval": "1d", "startTime": int(desde.timestamp() * 1000),
+                                                                   "endTime": int(ahora.timestamp() * 1000)}}) or []
+        dias = {datetime.fromtimestamp(v["t"] / 1000, UTC).date(): (float(v["o"]), float(v["c"])) for v in velas_ if v["T"] < ahora.timestamp() * 1000}
+        for x in xs:
+            d0 = datetime.fromisoformat(x["visto"]).date() + timedelta(days=1)
+            for p in PLAZOS_CRIPTO:
+                d1 = d0 + timedelta(days=p - 1)
+                if str(p) not in x.get("notas", {}) and d0 in dias and d1 in dias:
+                    r = (dias[d1][1] / dias[d0][0] - 1) * (1 if x["que"] == mv.SUBE else -1) - COSTO_CRIPTO
+                    x.setdefault("notas", {})[str(p)] = round(100 * r, 2)
+                    puestas += 1
+    return puestas
+
+
 def marcador(diario: list[dict]) -> dict:
     out = {}
-    for f in ("13F", "13D", "directivo", "congreso"):
-        for p in PLAZOS:
+    for f in ("13F", "13D", "directivo", "congreso", "presidente", "cripto", "cripto_azar"):
+        for p in PLAZOS_CRIPTO if f.startswith("cripto") else PLAZOS:
             # la misma compra declarada por varios (socios, un fondo y su consejero) cuenta una vez
-            n = list({(x["activo"], x["visto"][:10]): x["notas"][str(p)] for x in diario
+            n = list({(x["activo"], x["visto"][:10], x["que"] == mv.BAJA): x["notas"][str(p)] for x in diario
                       if x["fuente"] == f and str(p) in x.get("notas", {})}.values())
             if n:
                 out.setdefault(f, {})[str(p)] = {"compras": len(n), "media_%": round(float(np.mean(n)), 2),
@@ -304,7 +403,9 @@ def marcador(diario: list[dict]) -> dict:
 def publicar(diario: list[dict], ahora: datetime) -> None:
     est = _json(ESTADO)
     corte = str(ahora.date() - timedelta(days=30))
-    recientes = [x for x in diario if x["publicado"] >= corte and x["fuente"] != "13F" and not vieja(x)]
+    recientes = [x for x in diario if x["publicado"] >= corte and x["fuente"] not in ("13F", "presidente", "cripto_azar") and not vieja(x)]
+    del_presidente = est.get("presidente", {})  # sale una vez al mes: manda el último informe, tenga la fecha que tenga
+    recientes += [x for x in diario if x["fuente"] == "presidente" and x["publicado"] == del_presidente.get("publicado") and not vieja(x)]
     # la última cartera leída manda, aunque no trajera cambios: si no, seguiría contando los del trimestre anterior
     ultimo13f = {q: c["publicado"] for q, c in est.get("carteras", {}).items()}
     for x in diario:
@@ -312,7 +413,7 @@ def publicar(diario: list[dict], ahora: datetime) -> None:
             ultimo13f[x["quien"]] = max(ultimo13f.get(x["quien"], ""), x["publicado"])
     recientes += [x for x in diario if x["fuente"] == "13F" and x["publicado"] == ultimo13f[x["quien"]]]
     r = {"generado": ahora.isoformat(timespec="seconds"), "vota": False, "fallas": est.get("fallas", []),
-         "sec_hasta": est.get("sec_hasta"), "carteras": est.get("carteras", {}), "marcador": marcador(diario),
+         "sec_hasta": est.get("sec_hasta"), "carteras": est.get("carteras", {}), "presidente": del_presidente, "marcador": marcador(diario),
          "recientes": sorted(recientes, key=lambda x: (x["publicado"], x.get("monto") or 0), reverse=True)}
     _escribir(RESUMEN, json.dumps(r, ensure_ascii=False))
     _escribir(INFORME, mv.informe(r))
@@ -331,7 +432,7 @@ def main(args: list[str]) -> int:
     else:
         from zoneinfo import ZoneInfo
         diario = leer()
-        pendientes = [x for x in diario if x.get("a_tiempo") and x.get("activo") and x["que"] in COMPRAS
+        pendientes = [x for x in diario if x.get("a_tiempo") and x.get("activo") and x["que"] in COMPRAS and not x["fuente"].startswith("cripto")
                       and len(x.get("notas", {})) < len(PLAZOS) and (ahora.date() - date.fromisoformat(x["publicado"])).days < 200]
         if pendientes:
             ny = ahora.astimezone(ZoneInfo("America/New_York"))
@@ -339,7 +440,11 @@ def main(args: list[str]) -> int:
             desde = min(date.fromisoformat(x["publicado"]) for x in pendientes)
             o, c = velas(sorted({x["activo"] for x in pendientes} | {"SPY"}), desde)
             print(f"{calificar(diario, o, c, cerradas)} notas nuevas en {len(pendientes)} compras pendientes", flush=True)
-            _escribir(DIARIO, "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in diario))
+        try:
+            print(f"{calificar_cripto(diario, ahora)} notas nuevas de cripto", flush=True)
+        except Exception as e:  # noqa: BLE001 — sin esa fuente, las demás notas se guardan igual
+            print(f"::warning::notas de cripto: {type(e).__name__}: {e}", flush=True)
+        _escribir(DIARIO, "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in diario))
     publicar(diario, ahora)
     return 0
 

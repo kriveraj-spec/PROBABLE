@@ -3856,5 +3856,24 @@
         "nota": "p ajustada por Holm. 84.707 operaciones de bolsa, 2018–2021. Cerrar al pasar el tiempo ideal, −1,5 pb frente a la salida de hoy (p 0,92); revisar y dar un segundo tiempo, −0,4 pb (p 0,75). Las dos mitades, negativas. Libera dinero antes (14,7 velas frente a 18,4), pero cada día de dinero puesto rinde lo mismo: +6,6 a +6,7 pb. No se cambia la salida"
       }
     }
+  },
+  {
+    "id": "LAB-HL2",
+    "descripcion": "Seguir las bóvedas públicas de Hyperliquid que venían ganando más o de forma más pareja, contando las que cerraron",
+    "familia": "traders",
+    "informacion": "curvas de 3.500 bóvedas al azar (Hyperliquid, 2023–2024); Holm sobre 2",
+    "frecuencia": "cada cuatro semanas",
+    "etiqueta": "bd24b3a",
+    "documento": "investigacion/LAB_HL2.md",
+    "fases": {
+      "diseno": {
+        "p": 0.8814,
+        "exceso": 0.0121,
+        "variantes": 2,
+        "potencia": 0.07,
+        "nota": "Las que más ganaron, la mejor de dos (p sin ajustar 0.44); 12 fechas",
+        "umbral": 0.05
+      }
+    }
   }
 ]

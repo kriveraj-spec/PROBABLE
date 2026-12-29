@@ -724,6 +724,13 @@ def reconstruir_aprendizaje(estado: dict, libro: list[dict]) -> dict:
 # Una noche de experimentos
 # ---------------------------------------------------------------------------------------------------------------
 
+def costo_de(m: Mercado, e: Espec) -> float:
+    if canastas.es(e.activo):
+        return canastas.costo(m, e.activo)
+    otro = m.costos.get(e.modo[3:], 4e-4) if e.modo in ("vs_SPY", "vs_TLT") else 0.0
+    return m.costos.get(e.activo, 4e-4) + otro
+
+
 def _limpio(d: dict | None) -> dict | None:
     return None if d is None else {k: v for k, v in d.items() if k != "g"}
 
@@ -765,6 +772,11 @@ def probar(m: Mercado, estado: dict, registros: list[dict], semilla: int) -> tup
             pistas = [x for x in estado.setdefault("pistas", []) if x["id"] != e.id]
             pistas.append({"id": e.id, "espec": asdict(e), "p": d["p"]})
             estado["pistas"] = sorted(pistas, key=lambda x: x["p"])[:60]
+        if d.get("n"):  # lo que el hilo de preguntas necesita para saber por qué falló
+            g = d["g"]
+            d["mitades"] = [round(1e4 * float(x.mean()), 1) if len(x) else 0.0 for x in (g[g.index < MITAD], g[g.index >= MITAD])]
+            d["costo_pb"] = round(1e4 * costo_de(m, e), 1)
+        d["pasa"] = ok
         reg["diseno"], reg["motivo"], reg["verificacion"] = _limpio(d), motivo, None
         if ok:
             lord["pruebas"] += 1
