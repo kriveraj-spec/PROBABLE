@@ -2588,6 +2588,25 @@
    "referencia": "L-CN1"
   },
   {
+   "id": "LAB-R12",
+   "que": "comprar una cripto cuando está 15 % por debajo de 24 horas antes y vender 24 horas después (Jack's Backtesting); y cambio de tendencia con estructura diaria y ruptura a 15 minutos en divisas (Algovibes)",
+   "resultado": "mixto",
+   "causas": [
+    "sin_replica",
+    "costos"
+   ],
+   "porque": "El desplome sí pasa en 14 criptos, 2018–2024: +3,1 % de exceso por día con señal, 67 % de acierto contra 49 % al azar, 918 operaciones en 215 días, y aguanta siete ataques, entre ellos entrar una hora tarde, costo de 1 % y 18 monedas nuevas con LUNA y FTT. En bitcoin 2012–2016 va en el mismo sentido (+4,0 %) pero con 42 casos no alcanza (p 0,09). Riesgo: caen todas juntas, hubo operaciones de −39 % y en LUNA de −100 %. El cambio de tendencia no pasa: 53,1 % contra 51,0 % al azar, exceso +3,2 pb, p 0,32.",
+   "rasgos": [
+    "desplome de 24 horas",
+    "cripto",
+    "rebote",
+    "estructura diaria",
+    "cambio de tendencia",
+    "divisas"
+   ],
+   "referencia": "L-R12"
+  },
+  {
    "id": "LAB-OK1",
    "que": "seguir la primera reacción del precio a los avisos oficiales de las empresas (8-K) durante cinco sesiones",
    "resultado": "no_pasa",

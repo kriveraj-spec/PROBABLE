@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 151 hipótesis (10303 variantes en diseño) y 130 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 152 hipótesis (10306 variantes en diseño) y 130 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1036,6 +1036,12 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa opinión conjunta de 1500 reglas de canasta sobre 49 industrias, cartera diaria larga y corta, 2000-2024, con frecuencia diaria.
 En diseño no la superó: p = 0.998 (umbral 0.05), exceso medio -0.013 %, 1 variante(s). Cartera diaria de 49 industrias, 2000–2024: −3,1 % al año tras costos (p 0,9976) y −0,7 % antes (p 0,73); 6 años a favor de 25. En 48 mercados inventados del mismo tamaño no hay falsas alarmas. La potencia es la de por defecto.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CN1_resultados.md`.
+
+### LAB-R12: Comprar una cripto que cae 15 % en 24 horas y vender 24 horas después, en monedas y años que el autor no enseñó; y cambio de tendencia con estructura diaria en divisas
+
+Usa 15 criptos por hora (Bitstamp 2012–2016, Binance 2018–2024) y tres divisas por minuto (HistData, 2010–2022); Holm sobre 3, con frecuencia varios días al mes, a rachas.
+En diseño la superó: p = 0.0003 (umbral 0.05), exceso medio +3.086 %, 3 variante(s). Catorce criptos, 2018–2024, por día con señal; p tope ajustada por tres. Bitcoin 2012–2016 p 0,09 y cambio de tendencia p 0,32 no pasan.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_R12.md`.
 
 ### LAB-OK1: Después de cada clase de aviso oficial a la SEC (8-K sin resultados) de unas 500 empresas, si el precio sigue 5 sesiones en la dirección de la primera reacción
 
