@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 5,072 (5 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.44 % | US$ 5,224 (5 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.44 % | US$ 5,226 (5 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (52, incluidas las retiradas) | 52,000 | **+106.49** (+0.20 %) | +0.32 % | US$ 14,853 (29 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 121 | 27 de 121 | -0.78 % | 37 |
+| todos los mercados | 121 | 27 de 121 | -0.79 % | 37 |
 | paper, horas | 1 | 0 de 1 | -0.36 % | 0 |
 | paper, fin de mes | 5 | 3 de 5 | +0.10 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
@@ -40,8 +40,8 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| DOT/USD | tendencia corta | todos los mercados | -0.90 % | +3.52 % | -0.79 % | 13 % | -53 % | cerca del freno | 30-12 01:32 |
-| FIL/USD | ruptura larga | todos los mercados | -2.23 % | +8.08 % | -1.41 % | 10 % | -62 % | cerca del freno | 01-01 01:02 |
+| DOT/USD | tendencia corta | todos los mercados | -0.94 % | +3.57 % | -0.75 % | 14 % | -56 % | cerca del freno | 30-12 01:32 |
+| FIL/USD | ruptura larga | todos los mercados | -2.30 % | +8.16 % | -1.34 % | 10 % | -64 % | cerca del freno | 01-01 01:02 |
 | SPY | dia_completo | paper, horas | -0.36 % | – | – | – | – | – | 29-12 15:50 |
 | TRUMP/USD | ruptura corta | todos los mercados | -0.52 % | +93.84 % | -35.11 % | 44 % | -1 % | en plan | 29-12 21:32 |
 | DIA | retroceso corta | todos los mercados | -0.08 % | +1.20 % | -0.66 % | 29 % | -10 % | en plan | 31-12 16:00 |
@@ -57,8 +57,8 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | EWZ | tendencia corta | todos los mercados | +0.43 % | +1.26 % | -1.54 % | 21 % | 25 % | en plan | 31-12 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.07 % | +0.49 % | -0.44 % | 21 % | 12 % | en plan | 31-12 16:00 |
 | UUP | retroceso corta | todos los mercados | +0.07 % | +0.49 % | -0.44 % | 21 % | 12 % | en plan | 31-12 16:00 |
-| XLV | retroceso corta | todos los mercados | +0.15 % | +0.93 % | -0.86 % | 17 % | 14 % | en plan | 31-12 16:00 |
-| EWJ | tendencia corta | todos los mercados | -0.07 % | +1.58 % | -0.93 % | 13 % | -7 % | en plan | 31-12 16:00 |
+| XLV | retroceso corta | todos los mercados | +0.14 % | +0.93 % | -0.85 % | 17 % | 13 % | en plan | 31-12 16:00 |
+| EWJ | tendencia corta | todos los mercados | -0.07 % | +1.58 % | -0.93 % | 14 % | -7 % | en plan | 31-12 16:00 |
 | UUP | tendencia corta | todos los mercados | -0.07 % | +0.60 % | -0.29 % | 6 % | -19 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | -0.03 % | +1.76 % | -1.10 % | 6 % | -3 % | en plan | 31-12 16:00 |
 | XLE | ruptura corta | todos los mercados | -0.03 % | +1.76 % | -1.10 % | 6 % | -3 % | en plan | 31-12 16:00 |
@@ -68,7 +68,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.50 % | – | – | – | – | – | 31-12 16:00 |
 | IWM | par IWM−TLT | paper, fin de mes | -0.21 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par EFA−TLT | paper, fin de mes | +0.52 % | – | – | – | – | – | 31-12 16:00 |
-| AMZN | tendencia larga | todos los mercados | +0.14 % | +5.53 % | -3.75 % | 6 % | 3 % | en plan | 13-01 16:00 |
+| AMZN | tendencia larga | todos los mercados | +0.14 % | +5.53 % | -3.76 % | 6 % | 3 % | en plan | 13-01 16:00 |
 | DIA | tendencia larga | todos los mercados | -0.08 % | +2.60 % | -1.57 % | 6 % | -5 % | en plan | 13-01 16:00 |
 
 Y 22 con salida más adelante (en salidas/vigia.json).
