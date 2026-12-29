@@ -1018,3 +1018,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 Usa error típico y falsas alarmas de canastas de industrias comprobadas en nueve años frente a tres, 2004-2012 y 2016-2024, con frecuencia diaria.
 Todavía no tiene resultados.
 Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VL2_resultados.md`.
+
+### LAB-VP1: Si dar a cada caso un tamaño según lo revuelto del grupo antes de entrar deja ver mejor las ganancias, sin falsas alarmas de más; método
+
+Usa claridad y falsas alarmas de canastas de industrias con tamaño según la dispersión reciente del grupo, 2004-2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VP1.md`.
