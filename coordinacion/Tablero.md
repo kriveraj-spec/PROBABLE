@@ -9,6 +9,16 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Qué cambia:** nada en vivo. No se prueban otros umbrales ni plazos.
 - **Lección:** L-MC3.
 
+## 28 de diciembre de 2026 · Claude · Comprar fondos cerrados más baratos de lo normal pasa y aguanta cinco ataques (LAB-MM10 y LAB-MM10B)
+
+- **Idea:** un fondo cerrado tiene un precio y un valor de sus bonos, y los dos se publican cada día. Cuando el precio se aleja más de lo normal, tiende a volver. Cada mes se compra el 20 % más barato entre los fondos de bonos municipales ([protocolo](../investigacion/LAB_MM10.md)).
+- **Resultado:** +38,9 pb por mes contra la media del grupo, después de costos, en 190 meses de 2009 a 2024 ([resultados](../investigacion/LAB_MM10_resultados.md)). Desde julio de 2017, ya publicado el artículo, +33,5. Gana en 75 de cada 100 meses.
+- **Ataques:** aguanta los cinco ([resultados](../investigacion/LAB_MM10B_resultados.md)). Con costo doble, +24,2; entrando una semana después, +20,5; contra MUB descontando el riesgo, +46,8 en total y +16,8 desde julio de 2017.
+- **Límites:** el costo de 15 pb por lado es un supuesto, y faltan 51 de los 108 fondos porque Yahoo no tiene su precio o su valor.
+- **Siguiente:** seguimiento mensual sin órdenes ([protocolo](../investigacion/FONDOS_BARATOS.md)). La primera lista se anota entre el 1 y el 4 de enero de 2027 con la opción `fondos_baratos`. Con 12 meses se decide si se propone para el consejo.
+- **Qué cambia:** nada en vivo ni en el consejo.
+- **Lección:** L-MM10.
+
 ## 28 de diciembre de 2026 · Claude · Miles de cuentas en coins, memecoins y otros mercados (LAB-MC2)
 
 - **Pedido de Rivera:** «quiero que esté en todo lado, en todos los mercados, o memecoins, o coins».
@@ -106,7 +116,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Pedido de Rivera:** «quiero que esté en todos los mercados o memecoins o coins», «que siga metiéndole, si quieres crea otra cuenta».
 - **Hecho:** un operador para una segunda cuenta paper, con 76 activos en ocho mercados y hasta 24 operaciones por activo, cada media hora las 24 horas ([guía](Todos_los_mercados.md)). Usa el cerebro actual. La cuenta de siempre no cambia.
 - **Prueba 2022–2024:** **no pasa.** −13,7 pb por operación tras costos y −3,5 frente a entrar al azar en el mismo activo (p 0,77). Las coins pierden 74,6 pb por operación, casi todo costo ([resultados](../investigacion/LAB_TM1_resultados.md)). Lección L-TM1.
-- **Falta:** que Rivera cree la cuenta, guarde sus claves en GitHub y dé el sí para fusionar el PR 301. Hasta entonces no manda órdenes. Sirve para practicar; no para dinero real.
+- **En vivo desde el 28-dic, 20:28 de Lima**, con la cuenta nueva de Rivera (US$100.000 simulados) y su sí al PR 301: 34 operaciones en 28 coins en la primera pasada. El marcador está en `coordinacion/Mercados.md` de la rama `mercados`. Sirve para practicar; no para dinero real.
+- **Relevo:** el reloj de GitHub no lo lanzó ni una vez en 7 horas. Cada turno lanza ahora el siguiente.
 
 ## 28 de diciembre de 2026 · Claude · Miles de cuentas para separar suerte de acierto (LAB-MC1)
 

@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 144 hipótesis (10289 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 146 hipótesis (10296 variantes en diseño) y 127 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -977,8 +977,20 @@ Usa persistencia de 2.000 caminos de hasta dos noches elegidos cada 20 sesiones 
 En diseño no la superó: p = 0.906 (umbral 0.05), exceso medio -0.002 %, 2 variante(s). Hacían falta las tres al 2,5 % en alguno de los dos mundos; se anota la p mayor de las tres. Cripto, 2023–2024, 731 sesiones: aparte de BTC +1,90 pb por sesión (p 0,271), tras costos +4,15 (p 0,135), contra monedas elegidas igual +7,10 (p 0,005). Otros mercados, 2022–2024, 753 sesiones: aparte de SPY −0,13 (p 0,761), tras costos −0,21 (p 0,906), contra monedas +1,15 (p 0,018). La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC2.md`.
 
+### LAB-MM10: Los fondos cerrados municipales más baratos de lo normal frente a lo que valen sus bonos rinden más el mes siguiente que los demás
+
+Usa precio y valor diario de los fondos cerrados municipales en Yahoo, 2009–2024; Holm sobre 2 y las dos mitades positivas, la segunda posterior al artículo de 2017, con frecuencia mensual.
+En diseño la superó: p = 0.0001 (umbral 0.05), exceso medio +0.389 %, 2 variante(s). P ajustada por Holm, por debajo de 0,0001. Comprar el 20 % más barato contra la media del grupo: +38,9 pb netos por mes, +43,6 hasta junio de 2017 y +33,5 después. Comprar baratos y vender caros: +54,5. 190 meses, 57 fondos. Faltan 51 fondos que Yahoo ya no tiene o que no traen valor. La etiqueta es el commit que subió las reglas antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM10_resultados.md`.
+
+### LAB-MM10B: Comprar los fondos cerrados municipales más baratos de lo normal aguanta costo doble, quitar eneros y crisis, entrar una semana después, limpiar valores raros y compararse con MUB
+
+Usa los mismos 190 meses de LAB-MM10; ataques escritos después de ver ese resultado; aguanta si cumple los cinco, con frecuencia mensual.
+En diseño la superó: p = 0.0002 (umbral 0.05), exceso medio +0.205 %, 5 variante(s). P más alta de los cinco ataques (contra MUB, descontando el riesgo: +46,8 pb por mes, +16,8 desde julio de 2017) y ganancia más baja (entrar una semana después: +20,5). Aguanta los cinco. Son los mismos 190 meses de LAB-MM10, no datos nuevos. La potencia no se declaró y queda la de por defecto.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM10B_resultados.md`.
+
 ### LAB-MC3: Una coin muy por debajo de su precio medio del día que ya giró hacia arriba sube en dos horas más de lo que cuesta
 
 Usa rebote intradía a dos horas de coins muy por debajo de su VWAP del día, con todas las coins de Binance también las retiradas, 2018–2020, y coins fuera de LAB-MC2, 2021–2024, con frecuencia intradía.
-En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.855 %, 1 variante(s). Hacían falta las tres al 5 % en los dos tramos; se anota la p mayor. Años no vistos, 2018–2020, 465 casos en 95 sesiones: +21,6 pb tras costos (p 0,203), +7,6 aparte de BTC (p 0,361) y +106,6 contra la misma coin otro día (p menor de 0,0001). Coins no vistas, 2021–2024, 4.713 casos en 717 sesiones: −85,5 (p 1,0), −97,7 (p 1,0) y −2,2 (p 0,544). La potencia queda en la de por defecto.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio -0.855 %, 1 variante(s). Hacían falta las tres al 5 % en los dos tramos; se anota la p mayor. Años no vistos, 2018–2020, 465 casos en 95 sesiones: +21,6 pb tras costos (p 0,203), +7,6 aparte de BTC (p 0,361) y +106,7 contra la misma coin otro día (p menor de 0,0001). Coins no vistas, 2021–2024, 4.713 casos en 717 sesiones: −85,5 (p 1,0), −97,7 (p 1,0) y −2,3 (p 0,546). La potencia queda en la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC3.md`.

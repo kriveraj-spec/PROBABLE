@@ -96,9 +96,9 @@ def juzgar(ev: dict[str, pd.DataFrame], otros: dict[str, float]) -> tuple[dict, 
 
 # ---------------- datos (solo en el runner) ----------------
 
-def yahoo(simbolo: str) -> pd.Series:
-    """Cierre ajustado por dividendos hasta 2024. Vacío si Yahoo ya no tiene el símbolo."""
-    a, z = (int(datetime(*f, tzinfo=UTC).timestamp()) for f in ((2007, 9, 1), (2025, 1, 1)))
+def yahoo(simbolo: str, ajustado: bool = True, corte: date = CORTE) -> pd.Series:
+    """Cierre anterior a `corte` (2025, por el sello), ajustado por dividendos o tal como se vio. Vacío si Yahoo ya no tiene el símbolo."""
+    a, z = (int(datetime(*f, tzinfo=UTC).timestamp()) for f in ((2007, 9, 1), (corte.year, corte.month, corte.day)))
     for intento in range(6):
         r = requests.get(f"https://query{1 + intento % 2}.finance.yahoo.com/v8/finance/chart/{simbolo}", timeout=60,
                          headers={"User-Agent": "Mozilla/5.0"},
@@ -113,8 +113,9 @@ def yahoo(simbolo: str) -> pd.Series:
     if not x.get("timestamp"):
         return pd.Series(dtype=float)
     dias = [datetime.fromtimestamp(t, ZoneInfo("America/New_York")).date() for t in x["timestamp"]]
-    s = pd.Series(x["indicators"]["adjclose"][0]["adjclose"], index=dias, dtype=float).dropna()
-    s = s[(s > 0) & (s.index < CORTE)]
+    valores = x["indicators"]["adjclose"][0]["adjclose"] if ajustado else x["indicators"]["quote"][0]["close"]
+    s = pd.Series(valores, index=dias, dtype=float).dropna()
+    s = s[(s > 0) & (s.index < corte)]
     return s[~s.index.duplicated(keep="last")]
 
 
