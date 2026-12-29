@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Entradas de US$ 12 en coins
+
+- **Decisión de Rivera (tarjeta, 13:48 Lima):** cada entrada por gráfico en coins y memecoins de la cuenta de todos los mercados baja a US$ 12, desde unos US$ 40. En 2022–2024 esas entradas se comieron 48,5 % del dinero inicial, casi todo en costos.
+- **Queda igual:** cuándo entra y sale, la parte siempre comprada, las señales del cerebro y los demás mercados. Lo que ya está abierto sale con su plan.
+- **Detalle:** vender cripto se permite desde US$ 10 (antes 11), para que una entrada chica pueda salir en su freno.
+- **Siguiente:** confirmarlo en el turno que empieza cerca de las 18:00 de Lima.
+
 ## 29 de diciembre de 2026 · Claude · Cuánto tarda cada operación en llegar (LAB-TT1 y LAB-TT2)
 
 - **Pedido de Rivera:** que PROBABLE considere «el tiempo estimado para lelgar a los estiamdos», con un primer tiempo ideal y luego otro «para moverse dentro de los limites o lelgar al objetivo».

@@ -40,6 +40,7 @@ COSTO_PB = {"EE. UU.": 2.0, "empresas": 2.0, "países": 4.0, "materias primas": 
             "coins": 35.0, "memecoins": 45.0}
 
 PRESENCIA, TOPE = 0.35, 0.95  # parte del dinero siempre puesta / tope de lo invertido, sin deuda
+ENTRADA_CRIPTO = 12.0  # US$ por entrada del gráfico en coins y memecoins: lo eligió Rivera el 29-dic-2026 (LAB-TM2: ahí se iba el dinero en costos)
 NORMALES = 8  # operaciones con las que un activo usa su parte entera
 PLAZOS = {"corta": 13, "larga": 65}  # velas de 30 min: 1 y 5 sesiones de bolsa; 6,5 y 32 horas en cripto
 LECTURAS = ("tendencia", "ruptura", "rebote", "retroceso")

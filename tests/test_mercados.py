@@ -430,7 +430,7 @@ def test_primero_vende_y_no_compra_lo_que_no_cabe_en_efectivo():
 
 def test_de_noche_las_coins_usan_solo_el_efectivo_que_queda():
     vs = {"BTC/USD": _velas(500, deriva=0.003)}
-    lleno = _op(980.0, simbolo="SPY", grupo="EE. UU.", lectura="relleno", usd_entrada=98000.0)
+    lleno = _op(989.95, simbolo="SPY", grupo="EE. UU.", lectura="relleno", usd_entrada=98995.0)
     assert not [o for o in hm.decidir([lleno], _uno(), vs, {}, {}, 1e5, AHORA, False, True)[1] if not o.get("control")]
     lleno["usd_entrada"] = 80000.0
     assert [o for o in hm.decidir([lleno], _uno(), vs, {}, {}, 1e5, AHORA, False, True)[1] if not o.get("control")]
@@ -440,7 +440,20 @@ def test_la_razon_que_pierde_sigue_practicando_con_lo_minimo(monkeypatch):
     monkeypatch.setattr(mk, "confianza", lambda *a: 0.0001)
     nuevas = hm.decidir([], _uno(), {"BTC/USD": _velas(500, deriva=0.003)}, {}, {}, 1e5, AHORA, False, True)[1]
     chicas = [o["usd_entrada"] for o in nuevas if o["lectura"] in mk.LECTURAS]
-    assert chicas and chicas == pytest.approx([1.1 * hm.MINIMO[True]] * len(chicas))
+    assert chicas and chicas == pytest.approx([mk.ENTRADA_CRIPTO] * len(chicas))
+
+
+def test_las_entradas_del_grafico_en_coins_son_chicas_y_pueden_salir():
+    nuevas = hm.decidir([], _uno(), {"BTC/USD": _velas(500, deriva=0.003)}, {}, {}, 1e6, AHORA, False, True)[1]
+    usd = {o["lectura"]: o["usd_entrada"] for o in nuevas if not o.get("control")}
+    assert usd.pop("presencia") > 1000 and usd and set(usd.values()) == {mk.ENTRADA_CRIPTO}
+    assert mk.ENTRADA_CRIPTO >= hm.MINIMO[True]
+    cli, o = Alpaca({"BTC/USD": 100.0}, {"BTC/USD": 0.105}), _op(0.105)  # vale US$ 10,50: cabe vender, no comprar
+    regla = {"BTC/USD": {"minimo": 0, "paso": 1e-6}}
+    hm.ejecutar(cli, [o], [(o, "tocó su freno")], [], {}, _uno(), regla, {}, {"BTC/USD": 100.0}, AHORA)
+    assert o["cerrada"] and len(cli.ordenes) == 1
+    hm.ejecutar(cli, [], [], [_op(0.105)], {}, _uno(), regla, {}, {"BTC/USD": 100.0}, AHORA)
+    assert len(cli.ordenes) == 1
 
 
 def test_las_dos_cuentas_se_comparan_desde_la_misma_hora():
