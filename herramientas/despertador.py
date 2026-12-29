@@ -17,6 +17,8 @@ from datetime import UTC, datetime, timedelta
 GRACIA = timedelta(minutes=40)  # cuánto se le espera al reloj propio antes de lanzarlo
 TODOS = tuple(range(7))
 # Archivo: (días en UTC con lunes = 0, horas, minuto) en que ya debería haber corrido.
+# Cuentas cripto y novedades corren cada media hora, pero aquí se les pide una cada dos: cada vuelta rehace lo que faltó, y con
+# turnos más seguidos cuentas cripto y el despertador se llamarían uno al otro todo el día.
 HORARIOS = {"investigador.yml": (TODOS, (0, 6, 12, 18), 41), "movimientos.yml": ((1, 2, 3, 4, 5), (7,), 41),
             "indicadores.yml": ((0, 1, 2, 3, 4), (22,), 20), "cuentas_cripto.yml": (TODOS, tuple(range(0, 24, 2)), 13),
             "novedades.yml": (TODOS, tuple(range(0, 24, 2)), 11)}

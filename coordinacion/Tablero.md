@@ -6,7 +6,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera:** «que no pasen esas cosas, corrige y aprende».
 - **Qué se vio:** las corridas de la cuenta paper que lanza el reloj externo llegan al segundo. Las que dependen del reloj de GitHub llegan horas tarde o no llegan; el seguidor de movimientos no llegó solo nunca.
-- **Qué cambia:** `despertador.yml` mira cinco trabajos (investigador, movimientos, indicadores, cuentas cripto y novedades) y lanza el que lleve 40 minutos de atraso. Lo despiertan la cuenta paper y otros tres trabajos. También despierta al experimentador, que conserva su regla de una primera tanda por día.
+- **Qué cambia:** `despertador.yml` mira cinco trabajos (investigador, movimientos, indicadores, cuentas cripto y novedades) y lanza el que lleve 40 minutos de atraso (a los que corren cada media hora les pide una corrida cada dos horas). Lo despiertan la cuenta paper y otros tres trabajos. También despierta al experimentador, que conserva su regla de una primera tanda por día.
 - **Límite:** entre las 18:15 y las 9:05 de Nueva York no hay reloj externo. De noche basta con que llegue uno de los otros. Si no llega ninguno, la cuenta paper de las 9:05 lanza la primera tanda, 25 minutos antes de abrir.
 - **Aprendido:** OPS-reloj en la memoria de errores y lección L-OPS1. Una prueba impide guardar un trabajo programado sin segundo aviso.
 - **No toca:** órdenes, `paper.yml` ni «Todos los mercados», que ya lanza su propio turno siguiente.
