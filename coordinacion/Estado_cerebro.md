@@ -1007,6 +1007,18 @@ Usa precio diario de ANGL, HYG, IEF, JNK y FALN en Yahoo, 2013–2024; una sola 
 En diseño la superó: p = 0.0318 (umbral 0.05), exceso medio +0.169 %, 1 variante(s). Pasa la prueba principal (+16,9 pb netos por mes; +21,8 hasta 2018 y +12,1 desde 2019) pero no aguanta tres de cinco ataques: costo doble +11,9 (p 0,093), sin la ola de 2020 +13,1 (p 0,066) y cambiar HYG por ANGL sin descontar riesgo +14,1 (p 0,053). Todos los signos son positivos y los tres quedan cerca: con 140 meses falta potencia. No se usa. La etiqueta es el commit con las reglas, antes de correr.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM12_resultados.md`.
 
+### LAB-VL1: Si buscar ideas en 1994–2015 y comprobarlas una vez en 2016–24 ve ganancias más chicas que buscar en seis años y comprobar en tres, sin falsas alarmas de más; método
+
+Usa error típico y falsas alarmas de reglas comprobadas en 2016-2024 frente a 2022-2024, en industrias, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VL1_resultados.md`.
+
+### LAB-VL2: Si comprobar canastas en nueve años en vez de tres baja el error a 65 % o menos sin falsas alarmas de más, con ideas y años nuevos; método
+
+Usa error típico y falsas alarmas de canastas de industrias comprobadas en nueve años frente a tres, 2004-2012 y 2016-2024, con frecuencia diaria.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VL2_resultados.md`.
+
 ### LAB-MC4: Subir a 2x y 3x solo después de ganar hace crecer más el dinero de las cuentas elegidas que quedarse en 1x, con préstamo y quiebras
 
 Usa tamaño 1x, 2x, 3x y escalera según las 120 sesiones anteriores, con préstamo y quiebra, en las cuentas elegidas cada 20 sesiones de LAB-MC1 y LAB-MC2, con frecuencia diaria.

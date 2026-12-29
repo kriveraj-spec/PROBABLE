@@ -118,7 +118,7 @@ def test_evidencia_acepta_numeros_de_numpy():
 
 
 # Juzgadas sin una p de ganancia que se pueda anotar: su veredicto está en el archivo de resultados.
-SIN_P_DE_GANANCIA = {"LAB-T8", "LAB-EX1", "LAB-CAL1"}
+SIN_P_DE_GANANCIA = {"LAB-T8", "LAB-EX1", "LAB-CAL1", "LAB-VL2"}
 
 
 def test_una_prueba_que_no_paso_tiene_su_resultado_en_el_registro():
