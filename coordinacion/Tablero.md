@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · El criterio opina en vivo, pero en la historia no mejora el plan fijo
+
+- **LAB-CR1 no pasa.** En 85.531 operaciones de bolsa de 2018–2021 con las mismas entradas, el plan fijo deja +9,1 pb cada una, el criterio escrito +6,8 y el aprendido +7,7. Los dos pierden en las dos mitades.
+- **Por qué:** cambió la salida en la mitad de las operaciones, casi siempre para salir antes, y lo que soltó siguió subiendo en promedio. No fue por costos.
+- **Qué queda:** opina en sombra sobre cada operación abierta (rama `criterio`) y se compara con lo que de verdad pasó. No entra en ninguna cuenta. No se ajustan las señales con estos años.
+- **Siguiente:** ver LAB-TT1 y LAB-TT2 (tiempo de cada operación), que son de otro hilo.
+
 ## 29 de diciembre de 2026 · Claude · Las dos cuentas paper, siempre con todo el dinero y compitiendo
 
 - **Pedido de Rivera:** «las 2 cuentas siempre operando, siempre con todo el dinero, siempre buscando nuevas inversiones», y comparar cuál gana aunque coincidan en mercados.

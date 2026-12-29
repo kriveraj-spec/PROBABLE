@@ -3789,7 +3789,16 @@
     "frecuencia": "30 minutos",
     "etiqueta": "LAB-CR1",
     "documento": "investigacion/LAB_CR1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.9395,
+        "exceso": -0.00025,
+        "variantes": 2,
+        "potencia": 0.8,
+        "nota": "85.531 operaciones, 2018–2021. Frente al plan fijo: criterio escrito −2,5 pb por operación (p 0,94), aprendido −1,5 (p 0,999); las dos peores en las dos mitades. Frente a leer a ciegas: +1,1 (p 0,16) y −0,7. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
   },
   {
     "id": "LAB-TM2",
