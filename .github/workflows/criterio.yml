@@ -1,0 +1,61 @@
+# PROBABLE se pregunta por cada operación abierta «con lo que veo ahora, ¿entraría hoy aquí?» (Rivera, 29-dic-2026: «siempre
+# pendiente con criterio»). Opina en sombra: lee la rama `mercados` y velas, escribe en la rama `criterio` y NO manda órdenes.
+# Para detenerlo: crear coordinacion/APAGAR_PROBABLE en main o desactivar este workflow en la pestaña Actions.
+name: Criterio
+
+on:
+  workflow_run:
+    workflows: ["Vigía", "Cuenta paper"]
+    types: [completed]
+  schedule:
+    - cron: "22,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: criterio
+  cancel-in-progress: false
+
+jobs:
+  opinar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      PYTHONIOENCODING: utf-8
+      RAMA: criterio
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Opinar y publicar
+        run: |
+          set -o pipefail  # si opinar falla, no se publica la mirada anterior como si fuera nueva
+          if [ -f coordinacion/APAGAR_PROBABLE ]; then echo "Apagado por Rivera"; exit 0; fi
+          git fetch -q --depth 1 origin mercados
+          git show FETCH_HEAD:salidas/mercados/operaciones.json > "$RUNNER_TEMP/ops.json"
+          E="$RUNNER_TEMP/criterio"; mkdir -p salidas
+          rc=0; git ls-remote --exit-code "$URL" "refs/heads/$RAMA" > /dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git clone -q --depth 1 --branch "$RAMA" "$URL" "$E" && cp "$E/salidas/criterio.json" salidas/
+          elif [ "$rc" = 2 ]; then
+            mkdir -p "$E" && git -C "$E" init -q -b "$RAMA" && git -C "$E" remote add origin "$URL"
+          else
+            echo "::error::no se pudo leer la rama $RAMA"; exit 1
+          fi
+          uv run --locked --no-sync python -m herramientas.criterio_vivo "$RUNNER_TEMP/ops.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$E/salidas" "$E/coordinacion"
+          cp salidas/criterio.json "$E/salidas/" && cp coordinacion/Criterio.md "$E/coordinacion/"
+          cd "$E" && git add -A
+          # Cada mirada es un commit: su hora prueba que la opinión se escribió antes de saber cómo terminó.
+          git -c user.name=probable-criterio -c user.email=probable-criterio@users.noreply.github.com commit -q -m "Mirada $(date -u +%FT%H:%MZ)"
+          git push -q origin "$RAMA"

@@ -124,6 +124,8 @@ jobs:
             uv run --locked --no-sync python -m herramientas.paper_rebalanceo --enviar || echo "::warning::paper_rebalanceo falló"
             # Base de PROBABLE real: SPY siempre invertido (mitad si la tendencia larga se rompe). 15:30–16:00 NY.
             uv run --locked --no-sync python -m herramientas.paper_base --enviar || echo "::warning::paper_base falló"
+            # Lo que ningún libro usa trabaja en VOO (Rivera, 29-dic-2026). Va después de todos: si piden dinero, vende.
+            uv run --locked --no-sync python -m herramientas.paper_relleno --enviar || echo "::warning::paper_relleno falló"
             # Aviso «qué tener puesto hoy» + marcador en US$ (coordinacion/Probable_real.md).
             uv run --locked --no-sync python -m herramientas.probable_real || echo "::warning::probable_real falló"
             # Rango a dos horas vigente durante la sesión: en cada corrida (:05 y :35).

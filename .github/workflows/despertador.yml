@@ -1,0 +1,34 @@
+# Lanza los trabajos programados que el reloj de GitHub se saltó (Rivera, 29-dic-2026: «que no pasen esas cosas, corrige y
+# aprende»). La cuenta paper llega puntual porque la lanza un reloj externo; al terminar despierta a este. No lanza nada que
+# mande órdenes ni lee claves. Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Despertador
+
+on:
+  # Novedades, Investigador y Experimentador no van aquí: este ya los despierta y se llamarían en círculo.
+  workflow_run:
+    workflows: ["Cuenta paper", "Todos los mercados", "Cuentas cripto", "Footprint en vivo"]
+    types: [completed]
+  schedule:
+    - cron: "27,57 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write  # solo para lanzar los atrasados
+
+concurrency:
+  group: despertador
+  cancel-in-progress: false
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: herramientas
+      - run: python3 herramientas/despertador.py
