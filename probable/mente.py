@@ -963,7 +963,10 @@ INTENCIONES = (
     ("movimientos", (r"buffett|ackman|druckenmiller|\bsoros\b|tepper|\bloeb\b|icahn|klarman|einhorn|\bburry\b|cathie wood|\bdalio\b|"
                      r"tudor jones|\bpeltz\b|pelosi|13 ?[fd]\b|activistas?\b|congresistas?|\bcongreso\b|politicos|"
                      r"\binsiders?\b|(que|cuales?) .*(directivos|ejecutivos)|(directivos|ejecutivos).*(compr|vend)|formulario 4|"
-                     r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a")),
+                     r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a|"
+                     r"(compr|vend|copi|segui|sigu|operacion|cartera|accion|movimiento|invert|invier).*\b(trump|presidente)\b|"
+                     r"\b(trump|presidente)\b.*(compr|vend|operacion|cartera|accion|movimiento|invert|invier)|"
+                     r"hyperliquid|traders? de (cripto|bitcoin)")),
     ("criterio", (r"(entrarias|comprarias) hoy|(las|la|lo) (cerrarias|mantendrias|venderias)|(cerrarias|mantendrias|aguantarias|venderias) (alguna|tus|las|la)|"
                   r"con criterio|tu criterio|que (haces|harias) con (tus|las|lo|la) (operacion|abiert)|manejas? (tus|las) operaciones")),
     ("vigia", (r"todas (las|tus|mis|nuestras) operaciones|operaciones (abiertas|pendientes|por hacer)|que tienes abierto|vigia|"

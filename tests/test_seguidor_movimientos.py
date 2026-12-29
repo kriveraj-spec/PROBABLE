@@ -1,5 +1,5 @@
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 
 import pandas as pd
 import pytest
@@ -33,7 +33,66 @@ def nube(monkeypatch, tmp_path):
     monkeypatch.setattr(fp, "texto_pdf", lambda url: "NVIDIA (NVDA) [ST] P 11/20/2026 12/01/2026 $1,000,001 - $5,000,000")
     monkeypatch.setattr(fp, "codigos", lambda a, b: fp.Codigos([
         ("20261101", "037833100", "AAPL"), ("20261101", "594918104", "MSFT"), ("20261101", "191216100", "KO")]))
+    monkeypatch.setattr(fp, "informes_oge", lambda quien: [{"doc": "F1", "enlace": "https://x/F1.pdf", "publicado": date(2026, 11, 19)}])
+    monkeypatch.setattr(fp, "nombres", lambda: mv.Nombres([("INTC", "INTEL CORP"), ("KR", "KROGER CO")]))
+    camara = fp.texto_pdf
+    monkeypatch.setattr(fp, "texto_pdf", lambda url: OGE if url.endswith("F1.pdf") else camara(url))
+    monkeypatch.setattr(sg, "N_CUENTAS", 1)
+    monkeypatch.setattr(fp, "hyperliquid", lambda c=None: _posicion("BTC", 1) if c else {"leaderboardRows": [_cuenta("0xaaaa1111", 9), _cuenta("0xbbbb2222", 1)]})
     return diario
+
+
+OGE = """1 INTEL CORP lourchaso 9/2412026 No $1 001 • $15 000
+2 INTELCORP purchase 9/24/2026 No $15,001 - $50,000
+3 KROGER CO purchase 9/24/2026 No $1 001 • $15 000
+4 KROGER CO salo 9/10/2026 Yos $1 001 -$15 000
+5 MIAMI DADE CNTY FL AVIATION REV 5.00 % Due Oct 1, 2031 lourchaso 9/7/2026 Yes $1 000 001 - $5 000 000"""
+
+
+def _cuenta(x, gano):
+    return {"ethAddress": x, "accountValue": "200000", "displayName": None, "windowPerformances": [["month", {"vlm": "5"}], ["allTime", {"pnl": str(gano)}]]}
+
+
+def _posicion(moneda, signo, valor=100_000):
+    return {"marginSummary": {"accountValue": "200000"}, "assetPositions": [{"position": {"coin": moneda, "szi": str(signo), "positionValue": str(valor)}}]}
+
+
+def test_trump_se_junta_por_empresa_y_solo_sale_el_ultimo_informe(nube):
+    x = {y["activo"]: y for y in sg.seguir(AHORA) if y["fuente"] == "presidente"}
+    assert x.keys() == {"INTC", "KR"} and x["INTC"]["monto"] == 16_002 and x["INTC"]["que"] == "compra"
+    assert x["KR"]["que"] == mv.AMBOS and x["KR"]["que"] not in sg.COMPRAS and not x["INTC"]["a_tiempo"]
+    sg.publicar(sg.leer(), AHORA)
+    r = json.loads(sg.RESUMEN.read_text())
+    t = "\n".join(mv.contar(r, "¿Qué compró Donald Trump?", AHORA))
+    assert "INTC, al menos US$16,002" in t and "gestores externos" in t and "Pelosi" not in t
+    assert m.intencion("¿conviene copiar las operaciones de Trump?") == "movimientos" == m.intencion("¿qué compró Trump?")
+
+
+def test_si_el_buscador_de_la_oge_llega_vacio_avisa(nube, monkeypatch):
+    monkeypatch.setattr(fp, "informes_oge", lambda quien: [])
+    assert not [y for y in sg.seguir(AHORA) if y["fuente"] == "presidente"]
+    assert json.loads(sg.ESTADO.read_text())["fallas"] == ["Presidente Trump (OGE)"]
+
+
+def test_cripto_guarda_la_foto_y_luego_anota_solo_lo_nuevo(nube, monkeypatch):
+    assert not [y for y in sg.seguir(AHORA) if y["fuente"].startswith("cripto")]
+    c = json.loads(sg.ESTADO.read_text())["cripto"]
+    assert c["cripto"][0]["cuenta"] == "0xaaaa1111" and c["cripto_azar"][0]["cuenta"] == "0xbbbb2222"
+    monkeypatch.setattr(fp, "hyperliquid", lambda c=None: _posicion("BTC", -1))  # la tabla ya no se vuelve a pedir
+    x = [y for y in sg.seguir(AHORA + timedelta(days=1)) if y["fuente"].startswith("cripto")]
+    assert [(y["fuente"], y["que"], y["activo"]) for y in x] == [("cripto", mv.BAJA, "BTC/USD"), ("cripto_azar", mv.BAJA, "BTC/USD")]
+    sg.publicar(sg.leer(), AHORA)
+    assert [y["fuente"] for y in json.loads(sg.RESUMEN.read_text())["recientes"]].count("cripto_azar") == 0
+
+
+def test_cripto_se_califica_desde_el_dia_siguiente_y_segun_su_lado(monkeypatch):
+    t = lambda d: int(datetime(2026, 12, d, tzinfo=UTC).timestamp() * 1000)
+    monkeypatch.setattr(fp, "hyperliquid", lambda c: [{"t": t(d), "T": t(d + 1) - 1, "o": "100", "c": "90"} for d in (23, 24, 25)])
+    d = [{"fuente": "cripto", "que": mv.BAJA, "activo": "BTC/USD", "visto": AHORA.isoformat(), "publicado": "2026-12-23"}]
+    assert sg.calificar_cripto(d, datetime(2026, 12, 24, 12, tzinfo=UTC)) == 0  # el día 24 aún no cierra
+    assert sg.calificar_cripto(d, datetime(2026, 12, 25, 12, tzinfo=UTC)) == 1 and d[0]["notas"] == {"1": 9.8}
+    d.append(d[0] | {"fuente": "cripto_azar", "notas": {"1": -1.0}})
+    assert "al azar: -1.00 %" in mv._marcador(sg.marcador(d))
 
 
 def test_anota_lo_nuevo_una_vez_y_distingue_lo_que_vio_tarde(nube):
@@ -50,7 +109,7 @@ def test_si_una_fuente_falla_guarda_las_demas_y_la_reintenta(nube, monkeypatch):
     def roto(filas, cod):
         raise ValueError("caída")
     monkeypatch.setattr(sg, "activistas", roto)
-    assert {y["fuente"] for y in sg.seguir(AHORA)} == {"13F", "congreso"}
+    assert {y["fuente"] for y in sg.seguir(AHORA)} == {"13F", "congreso", "presidente"}
     est = json.loads(sg.ESTADO.read_text())
     assert est["fallas"] == ["activistas (13D)"] and "sec_hasta" not in est
 

@@ -82,7 +82,6 @@ jobs:
       - name: Ensayo del seguidor de movimientos (no guarda estado; el de verdad es movimientos.yml)
         if: env.LAB == 'movimientos'
         run: |
-          if [ "${{ inputs.sondeo }}" = trump ]; then uv run --locked --no-sync --with pypdf python -m herramientas.sonda_oge; exit 0; fi
           uv run --locked --no-sync --with pypdf python -m herramientas.movimientos seguir
           uv run --locked --no-sync python -m herramientas.movimientos calificar
           cat coordinacion/Movimientos.md
