@@ -976,3 +976,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa persistencia de 2.000 caminos de hasta dos noches elegidos cada 20 sesiones en 25 criptos 2021–2024 y en 24 fondos de materias primas, divisas, bonos, países y sectores 2016–2024, frente a 500 monedas, con frecuencia diaria.
 En diseño no la superó: p = 0.906 (umbral 0.05), exceso medio -0.002 %, 2 variante(s). Hacían falta las tres al 2,5 % en alguno de los dos mundos; se anota la p mayor de las tres. Cripto, 2023–2024, 731 sesiones: aparte de BTC +1,90 pb por sesión (p 0,271), tras costos +4,15 (p 0,135), contra monedas elegidas igual +7,10 (p 0,005). Otros mercados, 2022–2024, 753 sesiones: aparte de SPY −0,13 (p 0,761), tras costos −0,21 (p 0,906), contra monedas +1,15 (p 0,018). La potencia no se declaró y queda la de por defecto.
 Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_MC2.md`.
+
+### LAB-MC3: Una coin muy por debajo de su precio medio del día que ya giró hacia arriba sube en dos horas más de lo que cuesta
+
+Usa rebote intradía a dos horas de coins muy por debajo de su VWAP del día, con todas las coins de Binance también las retiradas, 2018–2020, y coins fuera de LAB-MC2, 2021–2024, con frecuencia intradía.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_MC3.md`.
