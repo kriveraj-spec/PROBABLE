@@ -79,3 +79,48 @@ def test_con_precios_al_azar_no_inventa_y_con_memoria_aprende():
     r = _mundo(3, 0.0)
     assert not any(r["pasa"].values()) and abs(r["escrito"]["contra_ciego"]) < 15
     assert _mundo(4, 0.35)["aprendido"]["contra_ciego"] > 0
+
+
+def _velas(c, inicio="2026-12-01"):
+    t = pd.date_range(inicio, periods=len(c), freq="30min", tz="UTC")
+    c = np.asarray(c, float)
+    return pd.DataFrame({"timestamp": t, "open": c, "high": c * 1.001, "low": c * 0.999, "close": c, "volume": 1.0})
+
+
+def test_en_sombra_opina_anota_y_compara():
+    from datetime import timedelta
+
+    from herramientas import criterio_vivo as cv
+    base = 100 * np.exp(np.cumsum(np.random.default_rng(2).normal(0, 0.002, 900)))
+    cae = np.concatenate([base, base[-1] * np.exp(-0.01 * np.arange(1, 6))])
+    v = _velas(cae)
+    o = {"id": "a", "simbolo": "DOT/USD", "grupo": "coins", "lectura": "tendencia", "plazo": "corta", "abierta": "x", "vela": v.timestamp[899].isoformat(),
+         "precio": base[-1], "objetivo": base[-1] * 1.05, "freno": base[-1] * 0.97, "vence": 26, "cerrada": None}
+    otras = [o | {"id": "b", "control": True}, {k: x for k, x in o.items() if k != "plazo"} | {"id": "c"}]
+    vs = {"DOT/USD": v, "BTC/USD": _velas(cae)}
+    ahora = v.timestamp.iloc[-1].to_pydatetime() + timedelta(minutes=30)
+    d = cv.opinar([o, *otras], vs, {}, {}, ahora)
+    f = d["ops"][0]
+    assert len(d["ops"]) == 1 and f["pasos"][-1]["que"] == "salir" and f["neto_pb"] < 0 and f["a_tiempo"] and d["marcador"] == {"casos": 0}
+    assert "ya habría salido de 1" in cr.contar(d)[0] and "DOT/USD" in cv.informe(d)
+    cerro = o | {"cerrada": ahora.isoformat(), "precio_salida": base[-1] * 0.97}
+    antes = f["lado"]
+    d2 = cv.opinar([cerro], {}, d, {"DOT/USD": {"media_dif_pb": 900}}, ahora)  # ya decidido: no vuelve a pedir velas ni cambia lo dicho
+    igual = round(1e4 * (0.97 * (1 - antes) / (1 + antes) - 1), 1)
+    assert d2["ops"][0]["real_pb"] == igual  # medir otro costo después no cambia la comparación
+    assert d2["ops"][0]["neto_pb"] == f["neto_pb"] and d2["marcador"]["casos"] == 1
+    assert cr.contar(d2) == ["No tengo operaciones abiertas que revisar con criterio."]
+
+
+def test_la_mente_lo_cuenta():
+    from datetime import UTC, datetime
+
+    from probable import mente
+    for q in ("¿cerrarías alguna de tus operaciones?", "¿qué harías con tus operaciones?", "¿entrarías hoy en esas?"):
+        assert mente.intencion(q) == "criterio", q
+    assert mente.intencion("cómo van todas tus operaciones") == "vigia"
+    s = mente.Saber(criterio={"cuando": "2026-12-29T16:00:00+00:00", "marcador": {"casos": 0}, "ops": [
+        {"simbolo": "SPY", "lectura": "tendencia", "plazo": "corta", "avance": -0.2, "sigue_abierta": True,
+         "pasos": [{"vela": "x", "que": "salir", "por": "hoy no entraría aquí"}]}]})
+    r = mente.responder(s, "¿qué harías con tus operaciones?", datetime(2026, 12, 29, 16, 5, tzinfo=UTC))
+    assert "Hoy no entraría aquí" in str(r) and "en sombra" in str(r)

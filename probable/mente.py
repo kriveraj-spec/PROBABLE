@@ -93,6 +93,7 @@ class Saber:
     lectura: dict = field(default_factory=dict)  # 4 horas, día, semana, mes y plan por activo (probable/lectura.py)
     planes: list[dict] = field(default_factory=list)  # planes del gráfico anotados antes y cómo terminaron
     titulares: list[dict] = field(default_factory=list)  # los últimos que recogió la cuenta paper
+    criterio: dict = field(default_factory=dict)  # qué haría con cada operación abierta (rama criterio, probable/criterio.py)
     vigia: dict = field(default_factory=dict)  # todas las operaciones y lo que se trabó (rama vigia, probable/vigia.py)
     curiosidad: dict = field(default_factory=dict)  # sus preguntas y su cuaderno (rama novedades, probable/curiosidad.py)
     mundo: dict = field(default_factory=dict)  # lo que leyó de internet y lo que espera (rama novedades, probable/mundo.py)
@@ -152,6 +153,7 @@ def conocer(raiz: Path = RAIZ, estado: Path | None = None) -> Saber:
     s.titulares = _leer_jsonl(estado / "salidas" / "titulares.jsonl")[-400:]
     s.mundo = _leer_json(estado / "salidas" / "novedades_resumen.json", {})
     s.vigia = _leer_json(estado / "salidas" / "vigia.json", {})
+    s.criterio = _leer_json(estado / "salidas" / "criterio.json", {})
     s.curiosidad = _leer_json(estado / "salidas" / "curiosidad.json", {})
     s.trader = _leer_jsonl(estado / "salidas" / "trader.jsonl")
     s.dialogo = _leer_jsonl(raiz / "coordinacion" / "contexto" / "dialogo_mente.jsonl")
@@ -962,6 +964,8 @@ INTENCIONES = (
                      r"tudor jones|\bpeltz\b|pelosi|13 ?[fd]\b|activistas?\b|congresistas?|\bcongreso\b|politicos|"
                      r"\binsiders?\b|(que|cuales?) .*(directivos|ejecutivos)|(directivos|ejecutivos).*(compr|vend)|formulario 4|"
                      r"grandes (traders|inversor|inversion|fondos)|mejores traders|movimientos (publicos|de (otros|los))|copiar a")),
+    ("criterio", (r"(entrarias|comprarias) hoy|(las|la|lo) (cerrarias|mantendrias|venderias)|(cerrarias|mantendrias|aguantarias|venderias) (alguna|tus|las|la)|"
+                  r"con criterio|tu criterio|que (haces|harias) con (tus|las|lo|la) (operacion|abiert)|manejas? (tus|las) operaciones")),
     ("vigia", (r"todas (las|tus|mis|nuestras) operaciones|operaciones (abiertas|pendientes|por hacer)|que tienes abierto|vigia|"
                r"(algo|que) .*(trabad|atascad)|cerebros|(cuanto|se) (gano|perdio|hemos ganado|hemos perdido)")),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
@@ -1356,6 +1360,14 @@ def responder(s: Saber, pregunta: str, ahora: datetime, historial: dict | None =
         lineas += contar_consejo(s)
         evidencia += ["calibraciones/piezas", "salidas/consejo.jsonl (rama experimentador)"]
         confianza = "media: los pesos salen de pruebas pasadas; falta ver si pesar así gana en vivo"
+    elif tipo == "criterio":
+        from probable import criterio
+        edad = _edad_min(s.criterio, ahora) if s.criterio else None
+        if edad is None or edad > 180:
+            lineas.append("Ojo: no es de este momento, es lo último que revisé." if s.criterio else "Todavía no revisé mis operaciones con criterio.")
+        lineas += criterio.contar(s.criterio) if s.criterio else []
+        evidencia.append("salidas/criterio.json (rama criterio)")
+        confianza = "baja: este criterio todavía no demostró ganar más que el plan fijo"
     elif tipo == "vigia":
         lineas += contar_vigia(s, ahora)
         evidencia.append("salidas/vigia.json (rama vigia)")
