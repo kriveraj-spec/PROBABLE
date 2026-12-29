@@ -1,8 +1,8 @@
-# El vigía de PROBABLE · 29-12 17:18 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 18:02 de Lima (simulación)
 
 Sigue todas las operaciones abiertas y las que vienen. Mira y avisa: no manda órdenes.
 
-**164 operaciones abiertas** y 50 de control al azar. **3 cosas por atender.**
+**167 operaciones abiertas** y 53 de control al azar. **3 cosas por atender.**
 
 ## Por atender
 
@@ -17,7 +17,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,261 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.34 % | US$ 4,164 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -26,7 +26,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 125 | 49 de 125 | -0.57 % | 46 |
+| todos los mercados | 128 | 51 de 128 | -0.54 % | 49 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -35,16 +35,17 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-48 en plan, 1 estancada, 1 cerca del freno.
+52 en plan, 1 estancada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar.
 
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| TRUMP/USD | ruptura corta | todos los mercados | -1.24 % | +95.26 % | -34.64 % | 67 % | -4 % | estancada | 29-12 21:32 |
-| FIL/USD | ruptura larga | todos los mercados | -1.88 % | +7.70 % | -1.76 % | 14 % | -52 % | cerca del freno | 01-01 01:02 |
-| FIL/USD | rebote corta | todos los mercados | +0.30 % | +2.46 % | -2.10 % | 14 % | 11 % | en plan | 30-12 04:32 |
-| DOT/USD | retroceso corta | todos los mercados | +0.04 % | +2.57 % | -1.74 % | 2 % | 2 % | en plan | 30-12 06:02 |
+| TRUMP/USD | ruptura corta | todos los mercados | -0.82 % | +94.42 % | -34.92 % | 73 % | -2 % | estancada | 29-12 21:32 |
+| DOT/USD | retroceso corta | todos los mercados | +0.29 % | +2.31 % | -1.99 % | 8 % | 11 % | en plan | 30-12 06:02 |
+| ONDO/USD | ruptura corta | todos los mercados | -0.05 % | +3.07 % | -1.91 % | 4 % | -3 % | en plan | 30-12 06:32 |
+| SUSHI/USD | ruptura corta | todos los mercados | -0.14 % | +2.82 % | -1.61 % | 4 % | -8 % | en plan | 30-12 06:32 |
+| DOT/USD | tendencia corta | todos los mercados | -0.13 % | +2.74 % | -1.58 % | 0 % | -7 % | en plan | 30-12 07:02 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
@@ -70,9 +71,8 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TLT | par QQQ−TLT | paper, fin de mes | -0.52 % | – | – | – | – | – | 31-12 16:00 |
 | QQQ (en contra) | par QQQ−TLT | paper, fin de mes | +0.25 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.50 % | – | – | – | – | – | 31-12 16:00 |
-| IWM | par IWM−TLT | paper, fin de mes | -0.06 % | – | – | – | – | – | 31-12 16:00 |
 
-Y 25 con salida más adelante (en salidas/vigia.json).
+Y 28 con salida más adelante (en salidas/vigia.json).
 
 ## Señales con fecha
 
