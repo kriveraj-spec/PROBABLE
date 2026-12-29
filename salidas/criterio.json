@@ -1,11 +1,11 @@
 {
- "cuando": "2026-12-29T22:27:11+00:00",
+ "cuando": "2026-12-29T23:03:09+00:00",
  "marcador": {
-  "casos": 45,
+  "casos": 46,
   "dias": 1,
-  "criterio_pb": -112.5,
-  "plan_pb": -128.3,
-  "diferencia_pb": 15.8,
+  "criterio_pb": -112.7,
+  "plan_pb": -125.8,
+  "diferencia_pb": 13.1,
   "mejor": 29,
   "igual": 4
  },
@@ -3305,7 +3305,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T20:32:00+00:00",
    "lado": 0.0042120000000000005,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T20:30:00+00:00",
@@ -3316,7 +3316,8 @@
    "avance": -0.15422879501312145,
    "neto_pb": -120.6,
    "visto": "2026-12-29T21:18:05+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -12.0
   },
   {
    "id": "9da49a3a4d",
@@ -3417,6 +3418,60 @@
    "lectura": "retroceso",
    "plazo": "corta",
    "abierta": "2026-12-29T22:02:00+00:00",
+   "lado": 0.003393,
+   "sigue_abierta": true,
+   "pasos": [
+    {
+     "vela": "2026-12-29T22:00:00+00:00",
+     "que": "mantener",
+     "por": "tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña"
+    }
+   ],
+   "avance": 0.08134302638409771,
+   "neto_pb": null
+  },
+  {
+   "id": "80de151f5f",
+   "simbolo": "ONDO/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2026-12-29T22:32:00+00:00",
+   "lado": 0.00493,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "5e11435165",
+   "simbolo": "SUSHI/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2026-12-29T22:32:00+00:00",
+   "lado": 0.003468,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "65f78424c0",
+   "simbolo": "UNI/USD",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-29T22:32:00+00:00",
+   "lado": 0.0034000000000000002,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "66f6fa6b20",
+   "simbolo": "DOT/USD",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-29T23:02:01+00:00",
    "lado": 0.003393,
    "sigue_abierta": true,
    "pasos": [],

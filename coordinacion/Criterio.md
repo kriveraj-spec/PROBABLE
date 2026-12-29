@@ -1,9 +1,9 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-29T22:27:11+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-29T23:03:09+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- Miré 49 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 38 y ya habría salido de 11.
-- En 45 operaciones ya cerradas, manejarlas con criterio habría dejado -112 pb cada una y el plan fijo dejó -128. El criterio fue mejor en 29 e igual en 4. Es muy poco para creerle.
+- Miré 49 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 39 y ya habría salido de 10.
+- En 46 operaciones ya cerradas, manejarlas con criterio habría dejado -113 pb cada una y el plan fijo dejó -126. El criterio fue mejor en 29 e igual en 4. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: la cuenta sigue con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -12,7 +12,6 @@ Mirado 2026-12-29T22:27:11+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | EWZ | tendencia corta | -26 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | HYG | retroceso corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWG | tendencia larga | -17 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
-| FIL/USD | rebote corta | -15 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | QQQ | tendencia larga | -11 % | mantener | tengo 4 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | NVDA | tendencia larga | -11 % | mantener | tengo 2 de 6 señales a favor: cada bajada se queda más arriba y el mercado en general acompaña |
 | EWW | tendencia larga | -10 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
@@ -46,6 +45,7 @@ Mirado 2026-12-29T22:27:11+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | EWZ | ruptura corta | +5 % | salir | el gráfico dejó de darle la razón |
 | AMZN | tendencia larga | +5 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | AMZN | retroceso corta | +8 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
+| DOT/USD | retroceso corta | +8 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLE | tendencia corta | +10 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLE | ruptura corta | +10 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | UUP | ruptura larga | +11 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
