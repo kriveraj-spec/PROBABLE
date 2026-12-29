@@ -21,7 +21,7 @@ TODOS = tuple(range(7))
 # turnos más seguidos cuentas cripto y el despertador se llamarían uno al otro todo el día.
 HORARIOS = {"investigador.yml": (TODOS, (0, 6, 12, 18), 41), "movimientos.yml": ((1, 2, 3, 4, 5), (7,), 41),
             "indicadores.yml": ((0, 1, 2, 3, 4), (22,), 20), "cuentas_cripto.yml": (TODOS, tuple(range(0, 24, 2)), 13),
-            "novedades.yml": (TODOS, tuple(range(0, 24, 2)), 11)}
+            "novedades.yml": (TODOS, tuple(range(0, 24, 2)), 11), "ensayo_cuentas.yml": (TODOS, (11,), 10)}
 
 
 def ultimo_turno(horario: tuple, ahora: datetime) -> datetime:
