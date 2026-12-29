@@ -1,8 +1,8 @@
 # PROBABLE practica: predicciones en muchos activos y plazos
 
-Actualizado 29-12 12:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
+Actualizado 29-12 14:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
 
-Lleva 5,690 predicciones escritas y 1,727 ya calificadas en 3 sesiones.
+Lleva 6,610 predicciones escritas y 1,727 ya calificadas en 3 sesiones.
 
 ## Comparación fijada al emitir
 
@@ -227,19 +227,19 @@ Cada una predice sola cuando ve algo. La última columna usa como referencia ret
 | 30 min · hull | 164 | 45 % | -25.6 |
 | 30 min · fibonacci | 42 | 38 % | -26.2 |
 
-## Pronósticos pendientes de la última tanda (2026-12-29, 12:30)
+## Pronósticos pendientes de la última tanda (2026-12-29, 14:30)
 
 | activo | plazo | dice | probabilidad |
 |---|---|---|---:|
-| UPS | 5 días | sube | 59 % |
+| UPS | 5 días | sube | 58 % |
 | MO | 5 días | sube | 58 % |
+| ABBV | 5 días | sube | 58 % |
+| SBUX | 5 días | sube | 57 % |
 | XLV | 5 días | sube | 57 % |
-| PM | 5 días | sube | 57 % |
+| HON | 5 días | sube | 57 % |
+| AAPL | 5 días | sube | 57 % |
 | UNH | 5 días | sube | 57 % |
-| XLY | 5 días | sube | 57 % |
-| ABBV | 5 días | sube | 57 % |
-| PEP | 5 días | sube | 57 % |
+| SO | 5 días | sube | 57 % |
+| TMO | 5 días | sube | 57 % |
 | UNP | 5 días | sube | 57 % |
-| MSFT | 5 días | sube | 57 % |
-| INTC | 5 días | sube | 57 % |
-| JPM | 5 días | sube | 57 % |
+| COST | 5 días | sube | 57 % |
