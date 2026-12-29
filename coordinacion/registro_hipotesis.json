@@ -3704,5 +3704,24 @@
         "umbral": 0.05
       }
     }
+  },
+  {
+    "id": "LAB-R12",
+    "descripcion": "Comprar una cripto que cae 15 % en 24 horas y vender 24 horas después, en monedas y años que el autor no enseñó; y cambio de tendencia con estructura diaria en divisas",
+    "familia": "reversión",
+    "informacion": "15 criptos por hora (Bitstamp 2012–2016, Binance 2018–2024) y tres divisas por minuto (HistData, 2010–2022); Holm sobre 3",
+    "frecuencia": "varios días al mes, a rachas",
+    "etiqueta": "149d17d",
+    "documento": "investigacion/LAB_R12.md",
+    "fases": {
+      "diseno": {
+        "p": 0.0003,
+        "exceso": 0.03086,
+        "variantes": 3,
+        "potencia": 0.5,
+        "nota": "Catorce criptos, 2018–2024, por día con señal; p tope ajustada por tres. Bitcoin 2012–2016 p 0,09 y cambio de tendencia p 0,32 no pasan",
+        "umbral": 0.05
+      }
+    }
   }
 ]

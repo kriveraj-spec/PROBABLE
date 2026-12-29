@@ -38,7 +38,7 @@ DOCUMENTOS = {
     "LAB-E1": "pieza de empleo", "LAB-E2": "pieza de empleo: los días del IPC no la repiten", "LAB10_original": "copia de LAB-10",
     "LAB20": "alertas horarias de caída", "LAB37": "rango diario", "LAB38": "pieza del rango de 2 horas", "LAB42": "liga en vivo",
     "LAB67b": "costo del retraso de LAB-67", "LAB84": "las señales juntas en una cuenta", "LAB_AUD1": "correcciones del experimentador",
-    "LAB_GB1b": "parte de LAB-GB1", "LAB_MC2_cripto": "parte de LAB-MC2", "LAB_MC2_global": "parte de LAB-MC2", "LAB_QC2": "comprobación de LAB-QC1 con fondos reales", "LAB_R9b": "ataque de LAB-R9",
+    "LAB_GB1b": "parte de LAB-GB1", "LAB_MC2_cripto": "parte de LAB-MC2", "LAB_MC2_global": "parte de LAB-MC2", "LAB_QC2": "comprobación de LAB-QC1 con fondos reales", "LAB_R9b": "ataque de LAB-R9", "LAB_R12b": "ataque de LAB-R12",
     "LAB_SR1_robustez": "ataque de LAB-SR1", "LAB_TR1_robustez": "ataque de LAB-TR1",
 }
 
