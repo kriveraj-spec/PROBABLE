@@ -35,7 +35,8 @@ def ordenes(cli) -> None:
     for o in todas:
         por[o.symbol].append(o)
     tarda = [(o.filled_at - o.submitted_at).total_seconds() for o in todas if o.filled_at]
-    print(f"segundos en llenarse: mediana {np.median(tarda):.2f}, 95 % {np.quantile(tarda, 0.95):.1f}, máximo {max(tarda):.1f}")
+    print(f"segundos en llenarse: mediana {np.median(tarda):.2f}, 95 % {np.quantile(tarda, 0.95):.1f}, máximo {max(tarda):.1f}"
+          if tarda else "ninguna se llenó")
     for s, os_ in sorted(por.items()):
         malas = [o for o in os_ if o.status.value != "filled"]
         if malas:
@@ -66,8 +67,10 @@ def cotizaciones(simbolos: list[str], cri) -> None:
 
 def regla(d: dict, vs: dict[str, pd.DataFrame], medido: dict) -> None:
     """Lo vivo contra lo mismo hecho con las velas ya cerradas, y contra lo que hizo la coin media en ese rato."""
-    ops = [o for o in d["ops"] if mk.es_cripto(o["simbolo"]) and not o.get("anulada") and o.get("plazo")]
-    ini = pd.Timestamp(d["inicio"]["fecha"])
+    # Solo lo que abrió con velas a la vista: el historial que se baja es corto y la cuenta va a durar más.
+    desde = max(v.timestamp.iloc[mk.HISTORIA - 1] for v in vs.values()) + pd.Timedelta(minutes=30)
+    ini = max(pd.Timestamp(d["inicio"]["fecha"]), desde)
+    ops = [o for o in d["ops"] if o["simbolo"] in vs and not o.get("anulada") and o.get("plazo") and pd.Timestamp(o["abierta"]) >= ini]
     grid = pd.DataFrame({s: v.set_index("timestamp").close for s, v in vs.items()}).sort_index().ffill()
     media = np.exp(np.log(grid).diff().mean(axis=1).cumsum())
 
@@ -82,6 +85,8 @@ def regla(d: dict, vs: dict[str, pd.DataFrame], medido: dict) -> None:
         filas.append({"compra": 1e4 * (o["precio"] / entra - 1), "venta": 1e4 * (o["precio_salida"] / sale - 1),
                       "coin": 1e4 * (sale / entra - 1), "mercado": 1e4 * (nivel(media, o["cerrada"]) / nivel(media, o["abierta"]) - 1),
                       "neto": o["neto_pb"], "lado": 1e4 * mk.costo(o["simbolo"], o["grupo"], medido)})
+    if not filas:
+        return print("\n== ninguna cerrada con velas a la vista")
     f = pd.DataFrame(filas)
     print(f"\n== {len(f)} cerradas, en puntos básicos. compra y venta: distancia al precio de la vela con que se decidió")
     print(f.describe().loc[["mean", "50%", "min", "max"]].round(1).to_string())

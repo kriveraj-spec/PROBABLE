@@ -326,3 +326,18 @@ def test_lo_que_no_se_llena_prueba_con_limite_y_luego_descansa():
     v = _velas(500, deriva=0.003)
     assert not [o for o in hm.decidir([], _uno(), {"BTC/USD": v}, {}, {}, 1e5, AHORA, False, True, None, frozenset(fallas))[1] if not o.get("control")]
     assert hm._limite("BTC/USD", 1, cotiza, 0.01) == 101.1 and hm._limite("BTC/USD", -1, cotiza, 0.01) == 98.9
+
+
+def test_la_revision_aguanta_ordenes_sin_llenar_y_operaciones_viejas(capsys):
+    from herramientas import revisar_mercados as rm
+    orden = SimpleNamespace(status=SimpleNamespace(value="canceled"), symbol="BTC/USD", filled_at=None, model_dump=dict)
+    rm.ordenes(SimpleNamespace(get_orders=lambda f: [orden]))
+    v = _velas(900)
+    vieja, nueva = (_op(1.0, vela=v.timestamp.iloc[-9].isoformat(), abierta=(AHORA - timedelta(hours=h)).isoformat()) for h in (24 * 60, 4))
+    for o in (vieja, nueva):
+        mk.cerrar(o, 101.0, (pd.Timestamp(o["abierta"]) + pd.Timedelta(hours=2)).isoformat(), "x", 0.0035)
+    d = {"inicio": {"fecha": (AHORA - timedelta(days=61)).isoformat()}, "ops": [vieja, nueva]}
+    rm.regla(d, {"BTC/USD": v}, {})
+    rm.regla(d | {"ops": [vieja]}, {"BTC/USD": v}, {})
+    t = capsys.readouterr().out
+    assert "ninguna se llenó" in t and "1 cerradas" in t and "ninguna cerrada" in t
