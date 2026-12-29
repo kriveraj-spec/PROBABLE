@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,322.50** (+1.70 %) | +3.23 % | US$ 18,012 (23 %) | 2026-12-09 | 2026-12-28 |
-| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.30 % | US$ 69,931 (70 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-47.71** (-0.05 %) | -0.31 % | US$ 69,933 (70 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (45, incluidas las retiradas) | 45,000 | **+56.77** (+0.13 %) | +0.48 % | US$ 19,552 (43 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -25,9 +25,9 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 123 | 21 de 123 | -0.54 % | 24 |
-| paper, horas | 1 | 0 de 1 | -0.22 % | 1 |
-| paper, fin de mes | 5 | 3 de 5 | +0.05 % | 0 |
+| todos los mercados | 123 | 19 de 123 | -0.54 % | 24 |
+| paper, horas | 1 | 0 de 1 | -0.23 % | 1 |
+| paper, fin de mes | 5 | 3 de 5 | +0.06 % | 0 |
 | paper, largo plazo | 25 | – | – | 4 |
 | cuentas simuladas | 74 | 28 de 74 | -0.03 % | 7 |
 | señales, consejo | 2 | – | – | 0 |
@@ -42,31 +42,31 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | UNI/USD | retroceso corta | todos los mercados | -1.28 % | +5.00 % | -1.09 % | 53 % | -54 % | cerca del freno | 29-12 17:02 |
-| PEPE/USD | tendencia corta | todos los mercados | -1.06 % | +3.47 % | -0.50 % | 23 % | -68 % | cerca del freno | 29-12 21:02 |
-| FIL/USD | tendencia corta | todos los mercados | -2.26 % | +4.94 % | +0.60 % | 11 % | -135 % | cerca del freno | 29-12 22:32 |
-| FIL/USD | ruptura corta | todos los mercados | -2.26 % | +4.94 % | +0.60 % | 11 % | -135 % | cerca del freno | 29-12 22:32 |
-| AAVE/USD | ruptura larga | todos los mercados | -3.52 % | +10.58 % | -0.73 % | 19 % | -83 % | cerca del freno | 31-12 15:32 |
+| PEPE/USD | tendencia corta | todos los mercados | -0.79 % | +3.19 % | -0.76 % | 23 % | -51 % | cerca del freno | 29-12 21:02 |
+| FIL/USD | tendencia corta | todos los mercados | -2.22 % | +4.90 % | +0.56 % | 11 % | -133 % | cerca del freno | 29-12 22:32 |
+| FIL/USD | ruptura corta | todos los mercados | -2.22 % | +4.90 % | +0.56 % | 11 % | -133 % | cerca del freno | 29-12 22:32 |
+| AAVE/USD | ruptura larga | todos los mercados | -3.52 % | +10.58 % | -0.74 % | 19 % | -83 % | cerca del freno | 31-12 15:32 |
 | UNI/USD | tendencia larga | todos los mercados | -4.39 % | +13.12 % | -0.73 % | 18 % | -86 % | cerca del freno | 31-12 16:02 |
-| SPY | dia_completo | paper, horas | -0.22 % | – | – | – | – | – | 29-12 15:50 |
+| SPY | dia_completo | paper, horas | -0.23 % | – | – | – | – | – | 29-12 15:50 |
 | UNI/USD | retroceso corta | todos los mercados | -0.84 % | +4.56 % | -1.56 % | 23 % | -35 % | en plan | 29-12 21:02 |
-| TRUMP/USD | ruptura corta | todos los mercados | -0.37 % | +93.54 % | -35.21 % | 19 % | -1 % | en plan | 29-12 21:32 |
+| TRUMP/USD | ruptura corta | todos los mercados | -0.33 % | +93.48 % | -35.24 % | 19 % | -1 % | en plan | 29-12 21:32 |
 | UNI/USD | ruptura larga | todos los mercados | -1.24 % | +9.05 % | -3.63 % | 22 % | -26 % | en plan | 31-12 13:32 |
-| AMZN | tendencia corta | todos los mercados | -0.17 % | +2.67 % | -1.47 % | 3 % | -10 % | en plan | 31-12 16:00 |
-| COIN | tendencia corta | todos los mercados | -0.02 % | +5.23 % | -3.31 % | 3 % | -1 % | en plan | 31-12 16:00 |
+| AMZN | tendencia corta | todos los mercados | -0.19 % | +2.70 % | -1.45 % | 3 % | -12 % | en plan | 31-12 16:00 |
+| COIN | tendencia corta | todos los mercados | -0.10 % | +5.31 % | -3.23 % | 3 % | -3 % | en plan | 31-12 16:00 |
 | DIA | tendencia corta | todos los mercados | -0.07 % | +1.19 % | -0.67 % | 3 % | -9 % | en plan | 31-12 16:00 |
 | DIA | ruptura corta | todos los mercados | -0.07 % | +1.19 % | -0.67 % | 3 % | -9 % | en plan | 31-12 16:00 |
 | DIA | retroceso corta | todos los mercados | -0.07 % | +1.19 % | -0.67 % | 3 % | -9 % | en plan | 31-12 16:00 |
 | EEM | ruptura corta | todos los mercados | -0.12 % | +2.30 % | -1.30 % | 3 % | -9 % | en plan | 31-12 16:00 |
 | EWG | tendencia corta | todos los mercados | -0.09 % | +1.52 % | -0.86 % | 3 % | -9 % | en plan | 31-12 16:00 |
-| EWJ | ruptura corta | todos los mercados | -0.01 % | +1.52 % | -0.99 % | 3 % | -1 % | en plan | 31-12 16:00 |
+| EWJ | ruptura corta | todos los mercados | -0.02 % | +1.54 % | -0.98 % | 3 % | -2 % | en plan | 31-12 16:00 |
 | EWW | tendencia corta | todos los mercados | +0.04 % | +1.48 % | -1.04 % | 3 % | 3 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.13 % | +1.59 % | -1.26 % | 3 % | 8 % | en plan | 31-12 16:00 |
-| FCX | tendencia corta | todos los mercados | -0.27 % | +3.18 % | -1.62 % | 3 % | -14 % | en plan | 31-12 16:00 |
-| FCX | ruptura corta | todos los mercados | -0.27 % | +3.18 % | -1.62 % | 3 % | -14 % | en plan | 31-12 16:00 |
-| IWM | retroceso corta | todos los mercados | -0.03 % | +1.37 % | -0.85 % | 3 % | -4 % | en plan | 31-12 16:00 |
+| FCX | tendencia corta | todos los mercados | -0.37 % | +3.29 % | -1.53 % | 3 % | -20 % | en plan | 31-12 16:00 |
+| FCX | ruptura corta | todos los mercados | -0.37 % | +3.29 % | -1.53 % | 3 % | -20 % | en plan | 31-12 16:00 |
+| IWM | retroceso corta | todos los mercados | -0.01 % | +1.35 % | -0.87 % | 3 % | -2 % | en plan | 31-12 16:00 |
 | JPM | tendencia corta | todos los mercados | -0.04 % | +1.70 % | -1.05 % | 3 % | -4 % | en plan | 31-12 16:00 |
-| MSTR | tendencia corta | todos los mercados | -0.06 % | +7.96 % | -4.87 % | 3 % | -1 % | en plan | 31-12 16:00 |
-| NVDA | tendencia corta | todos los mercados | -0.50 % | +6.08 % | -3.05 % | 3 % | -14 % | en plan | 31-12 16:00 |
+| MSTR | tendencia corta | todos los mercados | -0.19 % | +8.09 % | -4.75 % | 3 % | -4 % | en plan | 31-12 16:00 |
+| NVDA | tendencia corta | todos los mercados | -0.52 % | +6.10 % | -3.04 % | 3 % | -15 % | en plan | 31-12 16:00 |
 | PLTR | ruptura corta | todos los mercados | -0.03 % | +4.14 % | -2.62 % | 3 % | -1 % | en plan | 31-12 16:00 |
 | QQQ | tendencia corta | todos los mercados | -0.08 % | +2.28 % | -1.36 % | 3 % | -6 % | en plan | 31-12 16:00 |
 | SLV | ruptura corta | todos los mercados | -0.13 % | +3.39 % | -1.98 % | 3 % | -6 % | en plan | 31-12 16:00 |
