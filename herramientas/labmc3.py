@@ -152,7 +152,7 @@ def main(carpeta: Path) -> None:
     btc = bajar([("BTC/USD", m) for m in meses], "5m")
     for j in range(0, len(activos), TROZO):
         grupo = activos[j : j + TROZO]
-        piden = {(a, str(pd.Period(m) - k)) for a, m in buenos if a in grupo for k in (0, 1)}  # y el mes anterior, para saber qué es normal
+        piden = {(a, x) for a, m in buenos if a in grupo for k in (-1, 0, 1) if (x := str(pd.Period(m) + k)) <= "2024-12"}  # los meses vecinos: lo normal y la comparación con otros días
         v = pd.concat([btc, bajar(sorted(piden), "5m")], ignore_index=True)
         partes.append(casos(v, s, ("BTC/USD", *grupo), buenos))
         print(f"{j + len(grupo)}/{len(activos)}: {len(partes[-1])} casos", flush=True)
