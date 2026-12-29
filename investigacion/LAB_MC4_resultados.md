@@ -12,11 +12,11 @@ Generado por `herramientas/labmc4.py`. Costos, préstamo (8 % al año) y quiebra
 |---|---|---:|---:|---:|---:|---:|
 | 1x | con razones | 17.3 % | 22.4 % | US$ 576 | US$ 2,645 | -53 % |
 | 1x | monedas | 1.4 % | 38.2 % | US$ 192 | US$ 1,159 | -83 % |
-| 2x | con razones | 15.4 % | 40.3 % | US$ 294 | US$ 5,039 | -79 % |
-| 2x | monedas | 1.0 % | 68.0 % | US$ 99 | US$ 1,288 | -90 % |
-| 3x | con razones | 14.0 % | 49.6 % | US$ 113 | US$ 7,210 | -90 % |
-| 3x | monedas | 1.0 % | 80.2 % | US$ 99 | US$ 1,376 | -90 % |
-| escalera | con razones | 14.7 % | 22.4 % | US$ 543 | US$ 3,242 | -55 % |
+| 2x | con razones | 15.4 % | 40.2 % | US$ 294 | US$ 5,047 | -79 % |
+| 2x | monedas | 1.0 % | 67.8 % | US$ 100 | US$ 1,288 | -90 % |
+| 3x | con razones | 14.1 % | 49.5 % | US$ 115 | US$ 7,249 | -90 % |
+| 3x | monedas | 1.0 % | 80.0 % | US$ 99 | US$ 1,376 | -90 % |
+| escalera | con razones | 14.7 % | 22.4 % | US$ 543 | US$ 3,245 | -55 % |
 | escalera | monedas | 0.2 % | 38.2 % | US$ 186 | US$ 1,012 | -84 % |
 
 Una sola cuenta que reparte entre las elegidas cada 20 sesiones:
@@ -25,7 +25,7 @@ Una sola cuenta que reparte entre las elegidas cada 20 sesiones:
 |---|---:|---:|
 | 1x | US$ 1,313 | -13.1 % |
 | 2x | US$ 1,625 | -24.9 % |
-| 3x | US$ 1,898 | -35.6 % |
+| 3x | US$ 1,899 | -35.6 % |
 | escalera | US$ 1,292 | -22.5 % |
 
 La escalera estuvo en 2x el 21 % de las sesiones y en 3x el 0 %.
