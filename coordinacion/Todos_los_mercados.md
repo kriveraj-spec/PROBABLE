@@ -43,6 +43,7 @@ La misma regla, probada con 2022–2024 en 63 activos, **no ganó** ([LAB-TM1](.
 
 - En coins se pierde casi lo mismo entrando al azar: es el costo. Alpaca cobra 0,25 % al comprar y 0,25 % al vender, más la diferencia entre los dos precios.
 - En conjunto quedó un poco por debajo de entrar al azar en los mismos activos (p 0,77), así que el gráfico solo no acertó el momento.
+- Con el dinero libre en SPY, la cuenta entera habría dejado −21,6 % en 2022–2024; solo SPY, +27,5 %. Las entradas del gráfico en coins se comieron 48,5 % del dinero inicial, casi todo costo ([LAB-TM2](../investigacion/LAB_TM2_resultados.md)).
 - No se pudo probar lo que opina el cerebro ni el tamaño que aprende de sus operaciones. Eso se ve en vivo.
 - Con estas reglas no se propone dinero real. La cuenta sirve para practicar y aprender.
 

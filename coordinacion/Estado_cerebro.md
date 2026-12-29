@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 157 hipótesis (10315 variantes en diseño) y 134 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 158 hipótesis (10316 variantes en diseño) y 135 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1070,8 +1070,8 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-TM2: Poner el dinero que ninguna operación usa en los 10 fondos o empresas que más suben, frente a ponerlo en SPY, 2022–2024
 
 Usa tendencia a 65 velas de 30 minutos con velas del día anterior, en 44 fondos y empresas; el dinero libre de la cuenta de todos los mercados, con frecuencia diaria.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_TM2.md`.
+En diseño no la superó: p = 0.327 (umbral 0.05), exceso medio +0.095 %, 1 variante(s). 36 meses. Lo libre en los 10 que más suben contra lo libre en SPY: +0,10 puntos por mes. Se queda SPY. De paso: la regla del gráfico en coins dejó −48,5 % del dinero inicial en tres años; en fondos y empresas, +5,8 %.
+Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `investigacion/LAB_TM2.md`.
 
 ### LAB-TT1: Estimar antes de abrir cuánto tarda cada operación en llegar a su objetivo o su freno y con qué probabilidad, y elegir con eso
 

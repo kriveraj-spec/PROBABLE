@@ -33,7 +33,7 @@ class Alpaca:
         q *= llena
         self.pos[r.symbol] = self.pos.get(r.symbol, 0.0) + q
         i = f"o{len(self.ordenes)}"
-        self.ordenes[i] = SimpleNamespace(id=i, filled_at=llena == 1.0 or None, canceled_at=None, qty=r.qty, filled_qty=abs(q), filled_avg_price=self.p[r.symbol], symbol=r.symbol)
+        self.ordenes[i] = SimpleNamespace(id=i, filled_at=True if q else None, canceled_at=None, qty=r.qty, filled_qty=abs(q), filled_avg_price=self.p[r.symbol], symbol=r.symbol)
         return self.ordenes[i]
 
     def get_order_by_id(self, i):
@@ -454,3 +454,15 @@ def test_las_dos_cuentas_se_comparan_desde_la_misma_hora():
     assert "la nueva** por 1.00 puntos" in t and "nueva +2.00 %, de siempre +1.00 %, SPY +1.00 %" in t and d["duelo"]["nueva"] == 99_000
     t = "\n".join(hm.comparar({}, cuenta(99_000, ("BTCUSD", 9_900, -50)), cuenta(80_000, ("VOO", 40_000, 10), ("TLT", -4_000, 5)), uni, None, AHORA))
     assert "| coins | 10 % | -50 | 0 % | +0 |" in t and "| EE. UU. | 0 % | +0 | 50 % | +10 |" in t and "| bonos | 0 % | +0 | -5 % | +5 |" in t
+
+
+def test_una_orden_a_medias_no_cuenta_como_llena():
+    """29-dic-2026: Alpaca puso `filled_at` con 12 de 86 acciones de SPY y el libro se quedó con 12."""
+    cli, vueltas = Alpaca({"SPY": 100.0}), []
+
+    def ver(i):
+        vueltas.append(i)
+        cli.ordenes[i].filled_qty = min(12.0 * len(vueltas), 86.0)
+        return cli.ordenes[i]
+    cli.get_order_by_id = ver
+    assert hm.mandar(cli, "SPY", 86.0, 1e-6) == (86.0, 100.0) and len(vueltas) == 8

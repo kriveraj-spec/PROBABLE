@@ -264,12 +264,17 @@ def _redondear(q: float, paso: float) -> float:
     return round(int(q / paso + 1e-6) * paso, 9)
 
 
+def _llena(o) -> bool:
+    """¿Se llenó entera? `filled_at` no sirve: Alpaca lo pone con la primera parte (29-dic-2026: 12 de 86 acciones de SPY)."""
+    return float(o.filled_qty or 0) >= float(o.qty) * (1 - 1e-9)
+
+
 def _esperar_llenado(cli, r, segundos: int):
     """La orden ya terminada: llena, o cancelada con lo que alcanzó a llenarse."""
     o = r
     for _ in range(segundos):
         o = cli.get_order_by_id(r.id)
-        if o.filled_at:
+        if _llena(o):
             return o
         time.sleep(1)
     try:
@@ -279,7 +284,7 @@ def _esperar_llenado(cli, r, segundos: int):
     for _ in range(5):  # la cancelación tarda: lo que se llene mientras tanto también cuenta
         time.sleep(1)
         o = cli.get_order_by_id(r.id)
-        if o.filled_at or o.canceled_at:
+        if _llena(o) or o.canceled_at:
             break
     return o
 
