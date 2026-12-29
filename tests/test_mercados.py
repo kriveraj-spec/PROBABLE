@@ -22,24 +22,25 @@ def _velas(n=500, semilla=1, vol=0.01, deriva=0.0, fin=AHORA, precio=100.0):
 class Alpaca:
     """Cuenta falsa: llena todo al precio que se le diga y rechaza lo que Alpaca rechaza."""
 
-    def __init__(self, precios, posiciones=None, llena=1.0):
-        self.p, self.pos, self.llena, self.ordenes = precios, dict(posiciones or {}), llena, {}
+    def __init__(self, precios, posiciones=None, llena=1.0, solo_limite=False):
+        self.p, self.pos, self.llena, self.ordenes, self.solo_limite = precios, dict(posiciones or {}), llena, {}, solo_limite
 
     def submit_order(self, r):
         q = float(r.qty) * (1 if r.side.value == "buy" else -1)
         if self.pos.get(r.symbol, 0.0) + q < -1e-9:
             raise RuntimeError("insufficient qty")
-        q *= self.llena
+        llena = 0.0 if self.solo_limite and r.type.value == "market" else self.llena
+        q *= llena
         self.pos[r.symbol] = self.pos.get(r.symbol, 0.0) + q
         i = f"o{len(self.ordenes)}"
-        self.ordenes[i] = SimpleNamespace(id=i, filled_at=self.llena == 1.0 or None, filled_qty=abs(q), filled_avg_price=self.p[r.symbol], symbol=r.symbol)
+        self.ordenes[i] = SimpleNamespace(id=i, filled_at=llena == 1.0 or None, canceled_at=None, qty=r.qty, filled_qty=abs(q), filled_avg_price=self.p[r.symbol], symbol=r.symbol)
         return self.ordenes[i]
 
     def get_order_by_id(self, i):
         return self.ordenes[i]
 
     def cancel_order_by_id(self, i):
-        pass
+        self.ordenes[i].canceled_at = True
 
 
 @pytest.fixture(autouse=True)
@@ -163,7 +164,7 @@ def test_una_sola_orden_por_activo_y_el_libro_iguala_a_la_cuenta():
     _ejecutar(cli, ops, [(vieja, "tocó su freno")], [_op(5.0)])
     assert len(cli.ordenes) == 1 and cli.pos["BTC/USD"] == pytest.approx(5.0)
     assert mk.en_libro(ops) == {"BTC/USD": pytest.approx(5.0)}
-    assert vieja["neto_pb"] == pytest.approx(1e4 * (1.02 * 0.9965 / 1.0035 - 1), abs=0.1)
+    assert vieja["neto_pb"] == pytest.approx(1e4 * (1.02 * 0.9975 / 1.0025 - 1), abs=0.1)
     assert ops[1]["precio"] == 102.0 and ops[1]["objetivo"] == pytest.approx(112.2)
 
 
@@ -267,6 +268,7 @@ def test_una_pasada_entera_guarda_informa_y_no_repite(tmp_path, monkeypatch):
     monkeypatch.setattr(hm, "lista_cripto", lambda c: {s: {"minimo": 0.0, "paso": 1e-6} for s in ("BTC/USD", "PEPE/USD")})
     monkeypatch.setattr(hm, "velas", lambda ss, a, b: {s: v for s, v in vs.items() if s in ss})
     monkeypatch.setattr(hm, "pensar_cerebro", lambda ss, a: {})
+    monkeypatch.setattr(hm, "cotizar", lambda ss: {})
     hm.pasada(cli, True)
     ops = hm.leer_libro()["ops"]
     assert {o["simbolo"] for o in mk.abiertas(ops)} == {"BTC/USD", "PEPE/USD"}  # con la bolsa cerrada, solo cripto
@@ -278,3 +280,48 @@ def test_una_pasada_entera_guarda_informa_y_no_repite(tmp_path, monkeypatch):
     hm.LIBRO.unlink()
     with pytest.raises(RuntimeError, match="no son mías"):  # sin libro no toca lo que encuentre
         hm.pasada(cli, True)
+
+
+def test_la_de_verdad_paga_solo_comision_y_el_control_tambien_la_diferencia(tmp_path, monkeypatch):
+    real, control = _op(1.0), _op(1.0, control=True)
+    for o in (real, control):
+        mk.cerrar(o, 100.0, AHORA.isoformat(), "x", 0.0045)
+    assert real["neto_pb"] == pytest.approx(-49.9, abs=0.1) and control["neto_pb"] == pytest.approx(-89.6, abs=0.1)
+    real["neto_pb"] = -89.6  # como quedó anotada antes del arreglo
+    monkeypatch.setattr(hm, "LIBRO", tmp_path / "libro.json")
+    hm.guardar({"inicio": None, "ops": [real, control], "valor": []})
+    assert [o["neto_pb"] for o in hm.leer_libro()["ops"]] == [pytest.approx(-49.9, abs=0.1), pytest.approx(-89.6, abs=0.1)]
+
+
+def test_vela_que_no_cuadra_no_entra_pero_cuida_lo_abierto():
+    v = _velas(500, deriva=0.003)
+    c = float(v.close.iloc[-1])
+    o = _op(1.0, precio=c * 0.6, objetivo=c * 0.7, freno=c * 0.5, vela=v.timestamp.iloc[-2].isoformat(), vence=26)
+    cerca, lejos = {"BTC/USD": (c * 0.999, c * 1.001)}, {"BTC/USD": (c * 0.58, c * 0.58)}
+    assert [m for _, m in hm.decidir([o], _uno(), {"BTC/USD": v}, {}, {}, 1e5, AHORA, False, True, cerca)[0]] == ["llegó a su objetivo"]
+    cierran, nuevas = hm.decidir([o], _uno(), {"BTC/USD": v}, {}, {}, 1e5, AHORA, False, True, lejos)
+    assert not cierran and not nuevas  # la vela diría «objetivo»; la cotización dice que no
+
+
+def test_un_salto_absurdo_en_las_velas_apaga_las_lecturas():
+    v = _velas(500, deriva=0.003)
+    v.loc[v.index[:-20], ["open", "high", "low", "close"]] *= 1.7
+    assert mk.velas_rotas(v.close.to_numpy()) and not mk.velas_rotas(_velas(500).close.to_numpy())
+    _, nuevas = hm.decidir([], _uno(), {"BTC/USD": v}, {}, {}, 1e5, AHORA, False, True)
+    assert {o["lectura"] for o in nuevas} == {"presencia"}
+
+
+def test_lo_que_no_se_llena_prueba_con_limite_y_luego_descansa():
+    reglas, cotiza = {"BTC/USD": {"minimo": 0, "paso": 1e-6, "tic": 0.01}}, {"BTC/USD": (99.9, 100.1)}
+
+    def corre(cli, fallas):
+        return hm.ejecutar(cli, [], [], [_op(1.0)], {}, _uno(), reglas, {}, {"BTC/USD": 100.0}, AHORA, cotiza, fallas)
+    cli, fallas = Alpaca({"BTC/USD": 100.0}, solo_limite=True), {}
+    corre(cli, fallas)
+    assert cli.pos["BTC/USD"] == pytest.approx(1.0) and len(cli.ordenes) == 2 and not fallas
+    for _ in range(3):
+        corre(Alpaca({"BTC/USD": 100.0}, llena=0.0), fallas)
+    assert hm.en_pausa(fallas, AHORA) == {"BTC/USD"} and not hm.en_pausa(fallas, AHORA + timedelta(hours=7))
+    v = _velas(500, deriva=0.003)
+    assert not [o for o in hm.decidir([], _uno(), {"BTC/USD": v}, {}, {}, 1e5, AHORA, False, True, None, frozenset(fallas))[1] if not o.get("control")]
+    assert hm._limite("BTC/USD", 1, cotiza, 0.01) == 101.1 and hm._limite("BTC/USD", -1, cotiza, 0.01) == 98.9

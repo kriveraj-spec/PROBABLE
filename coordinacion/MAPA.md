@@ -444,6 +444,7 @@ Generado por `herramientas/mapa.py`; no editar a mano. Pensado para buscar con g
 - MOD `herramientas.replica_e1` · CMD `uv run python -m herramientas.replica_e1` · Auditoría independiente LAB-E1 según LAB_M03.md. Sólo 1993–2024.
 - MOD `herramientas.replica_f1` · CMD `uv run python -m herramientas.replica_f1` · Reproduce la memoria de F1 por sesión cerrada, sin red. Solo diseño SIP 2016–2021.
 - MOD `herramientas.replicar_2h` · CMD `uv run python -m herramientas.replicar_2h` · Reproduce las carteras de dos horas y genera el relevo agregado para Claude y Codex.
+- MOD `herramientas.revisar_mercados` · CMD `uv run python -m herramientas.revisar_mercados` · Revisa la cuenta paper de todos los mercados sin mandar órdenes: ¿lo que falla es la conexión, el precio al que se llena o la regla? Tres preguntas: qué contest…
 - MOD `herramientas.revisar_salidas_2h` · CMD `uv run python -m herramientas.revisar_salidas_2h` · Reconstruye las salidas posibles de las compras históricas del selector de dos horas.
 - MOD `herramientas.revision_cx04` · CMD `uv run python -m herramientas.revision_cx04` · Revisión de Claude del PR 261 (CX04, laboratorio de Codex): rehace con código propio las vueltas A a E, G y H. uv run python -m herramientas.revision_cx04 datos…
 - MOD `herramientas.revision_impulso` · CMD `uv run python -m herramientas.revision_impulso` · Revisión de Claude de LAB-2 y LAB-3 (PR #19) sobre las salidas de diseño.

@@ -2,6 +2,13 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Todos los mercados: qué falló la primera noche
+
+- **Pedido de Rivera:** que siga funcionando y, si se equivoca, que se equivoque y vuelva a meterle.
+- **Revisión sin órdenes** (`herramientas/revisar_mercados.py`, opción `revisar_mercados` del laboratorio): 47 de 49 coins cerradas perdieron. La regla con las velas del mismo día da casi lo mismo, así que fue la bajada y el costo, no el código.
+- **Corregido:** se cobraba dos veces la diferencia entre compra y venta (las notas viejas se recalculan solas: −154 pb y no −176); no se entra si la vela no cuadra con la cotización de ahora o trae un salto absurdo (TRUMP); lo que Alpaca no llena a mercado se prueba con precio límite y, si falla 3 veces, descansa 6 horas (HYPE, LDO, POL y WIF); se espera a que una cancelación termine.
+- **No cambia:** las lecturas, los montos ni la frecuencia. Lección L-TM2.
+
 ## 29 de diciembre de 2026 · Claude · Revisión de la mañana: qué hace sola la indagación y su límite
 
 - **Lecturas:** 26 el 28 de diciembre (UTC), sin fuentes caídas. Calificó 25 casos en que leyó algo sin esperar nada fuera de lo normal: ninguno se movió fuerte y lo normal eran 7. Decía «todavía no venció ninguna expectativa»; ahora lo cuenta.

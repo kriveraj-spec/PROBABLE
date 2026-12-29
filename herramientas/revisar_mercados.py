@@ -121,6 +121,9 @@ def main(argv=None) -> None:
     vs = {s: v for s, v in hm.velas(pares, ahora - timedelta(days=20), ahora).items() if len(v) >= mk.HISTORIA}
     print("sin velas suficientes:", sorted(set(pares) - set(vs)))
     regla(d, vs, medido)
+    print("\n== qué haría ahora mismo (sin mandar nada)")
+    hm.guardar(d)
+    hm.pasada(cli, enviar=False)
 
 
 if __name__ == "__main__":

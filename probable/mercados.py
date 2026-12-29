@@ -48,6 +48,8 @@ VOL, HISTORIA = 130, 400  # velas para medir lo normal / las que hacen falta par
 OBJETIVO, FRENO, VENCE = 1.5, 1.0, 2  # en movimientos normales del plazo / plazos
 VECES_COSTO = 3.0
 AZAR = 0.03  # por vela y plazo
+SALTO = 0.25  # en una vela de 30 minutos; TRUMP «cayó» 42 % de golpe el 29-dic-2026 y su freno quedó a 30 %
+LEJOS = 0.03  # si la vela y la cotización de ahora distan más que esto, la vela no sirve para entrar
 PORQUE = {"tendencia": "la media rápida va sobre la lenta y el precio sobre las dos",
           "ruptura": "rompió su máximo reciente", "rebote": "cayó mucho más de lo normal y ya giró hacia arriba",
           "retroceso": "viene subiendo, descansó y volvió a girar hacia arriba", "moneda": "control: entró al azar"}
@@ -73,6 +75,17 @@ def costo(s: str, grupo: str, medido: dict | None = None) -> float:
     if m is None:
         return COSTO_PB[grupo] * 1e-4
     return (max(m, 0.5) + (COMISION_CRIPTO if es_cripto(s) else 0.5)) * 1e-4
+
+
+def comision(s: str) -> float:
+    """Por lado, en fracción, sobre un precio de verdad: el llenado ya trae dentro la diferencia entre compra y venta."""
+    return (COMISION_CRIPTO if es_cripto(s) else 0.5) * 1e-4
+
+
+def velas_rotas(cierre: np.ndarray) -> bool:
+    """¿Hay un salto de `SALTO` o más en una sola vela de las que miden lo normal? Las lecturas y el freno salen absurdos."""
+    c = cierre[-VOL - 1:]
+    return bool((np.abs(np.diff(np.log(c))) > SALTO).any())
 
 
 # ---------------------------------------------------------------- lo que dice el gráfico
@@ -215,6 +228,11 @@ def conciliar(ops: list[dict], cuenta: dict[str, float], tolerancia: float = 0.0
 
 
 def cerrar(o: dict, precio: float, hora: str, motivo: str, lado: float) -> None:
-    neto = precio / o["precio"] * (1 - lado) / (1 + lado) - 1
-    o |= {"cerrada": hora, "precio_salida": precio, "por_que_cerro": motivo, "neto_pb": round(1e4 * neto, 1),
-          "usd": round(neto * o["precio"] * o["cantidad"], 4)}
+    """`lado`: costo supuesto para el control, que no manda órdenes. Las de verdad pagan solo la comisión."""
+    o |= {"cerrada": hora, "precio_salida": precio, "por_que_cerro": motivo}
+    calificar(o, lado if o.get("control") else comision(o["simbolo"]))
+
+
+def calificar(o: dict, lado: float) -> None:
+    neto = o["precio_salida"] / o["precio"] * (1 - lado) / (1 + lado) - 1
+    o |= {"neto_pb": round(1e4 * neto, 1), "usd": round(neto * o["precio"] * o["cantidad"], 4)}

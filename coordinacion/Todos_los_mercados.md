@@ -57,4 +57,5 @@ Sin esas claves no manda ninguna orden. Si por error se guardan las de la cuenta
 
 - Marcador: `coordinacion/Mercados.md` en la rama `mercados`, al día en cada pasada.
 - Apagar: crear el archivo `coordinacion/APAGAR_MERCADOS` en main. No abre ni cierra nada más; lo comprado se queda en la cuenta simulada.
+- Si algo se ve raro: el laboratorio tiene la opción `revisar_mercados`, que solo lee. Dice qué contestó Alpaca a cada orden, a qué precio se llenó y si lo que hizo en vivo es lo que manda la regla.
 - Lo que falta: conectar el modelo que dibuja el gráfico (PR 295) cuando esté en main.
