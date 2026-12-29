@@ -2,6 +2,15 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29 de diciembre de 2026 · Claude · Revisión de la mañana: qué hace sola la indagación y su límite
+
+- **Lecturas:** 26 el 28 de diciembre (UTC), sin fuentes caídas. Calificó 25 casos en que leyó algo sin esperar nada fuera de lo normal: ninguno se movió fuerte y lo normal eran 7. Decía «todavía no venció ninguna expectativa»; ahora lo cuenta.
+- **Madrugada:** el reloj propio del experimentador llegó una sola vez, a las 13:22 UTC. Ahora también lo despiertan el investigador (07:39 ese día) y el footprint (11:21). La regla de una primera tanda por día y cuatro horas entre las demás no cambia.
+- **Sombra:** no anotó nada nuevo porque ya tenía anotado todo lo que vence en cinco sesiones. No es una falla.
+- **Límite de la búsqueda:** tras 104 comprobaciones, el examen de 2022–24 pide p cercano a 0,00001. Casi nada nuevo puede pasar ahí, y no se relaja.
+- **Un juez aparte solo con datos futuros, descartado por ahora:** aun si la ganancia vista en 2022–24 fuera real y completa, la mejor idea de cada tema pediría unos 53 casos (empleo, 7,7 al año), 111 (subastas, 21,7 al año) o 48 (petróleo, 4 al año). Son de 5 a 12 años. Con la mitad de la ganancia, cuatro veces más. Cuenta: una cola, 5 % repartido en ocho temas, 80 % de potencia.
+- **Siguiente:** información distinta del precio y efectos que se repitan en muchos activos y fechas a la vez; ahí los casos llegan antes. No toca órdenes.
+
 ## 29 de diciembre de 2026 · Claude · Blood entra en dos simulaciones, con Python de respaldo
 
 - **Origen:** Rivera pidió probar el lenguaje Blood y luego integrarlo donde convenga, sin cambiar todo PROBABLE.
