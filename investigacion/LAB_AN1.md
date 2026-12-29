@@ -61,4 +61,4 @@ Objeción: «potencia insuficiente: con estos datos el efecto esperado no se det
 
 La revisión de Codex encontró que H3 comparaba dos cosas distintas. Lo que pasó se contaba desde el cierre, con huecos incluidos; la probabilidad simulada, en cambio, dejaba fuera los futuros que abrían ya pasado un nivel, porque así se usa en los planes de LAB-PL1. Ahora la simulación también cuenta desde el cierre. Se repite el estudio con los mismos datos y umbrales: solo puede cambiar H3 y la base del paso «qué debería tocar». No es una prueba nueva, y el primer resultado queda en el historial de Git.
 
-Resultado de la repetición: H3 pasa de −0,5 a −0,3 puntos (p de 0,71 a 0,64) y sigue sin pasar. Todo lo demás queda igual.
+Resultado de la repetición: H3 pasa de −0,5 a −0,3 puntos (p de 0,71 a 0,64) y sigue sin pasar. Todo lo demás queda igual. El registro conserva la cifra original, porque lo ya registrado no se reescribe.
