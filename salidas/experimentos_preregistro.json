@@ -1,246 +1,54 @@
 {
- "preregistrado": "2026-12-29T22:14:06+00:00",
- "semilla": 202612292214,
+ "preregistrado": "2026-12-29T22:14:10+00:00",
+ "semilla": 202612292215,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-94d89c62d4",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
+   "id": "X-1b62b1db31",
+   "preregistrado": "2026-12-29T22:14:10+00:00",
    "version": 1,
-   "semilla": 202612292214,
+   "semilla": 202612292215,
+   "espec": {
+    "evento": "petroleo_salta",
+    "activo": "SPY",
+    "desfase": 2,
+    "dias": 2,
+    "modo": "revierte5",
+    "filtro": "vol_alta"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+   "curiosidad": 1.0,
+   "porque": "«Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
+   "flujo": {
+    "de": "X-97bf7c6855",
+    "de_que": "Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+    "raiz": "X-88fc13b056",
+    "nivel": 2,
+    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
+   }
+  },
+  {
+   "id": "X-94422eaf43",
+   "preregistrado": "2026-12-29T22:14:10+00:00",
+   "version": 1,
+   "semilla": 202612292215,
    "espec": {
     "evento": "petroleo_salta",
     "activo": "IWM",
     "desfase": 3,
     "dias": 1,
     "modo": "revierte5",
-    "filtro": "ninguno"
+    "filtro": "vol_alta"
    },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)",
-   "curiosidad": 1.0,
-   "porque": "«Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
+   "descripcion": "Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.6,
+   "porque": "«Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
    "flujo": {
-    "de": "X-36b3f4d3ad",
-    "de_que": "Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)",
+    "de": "X-94d89c62d4",
+    "de_que": "Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)",
     "raiz": "X-36b3f4d3ad",
-    "nivel": 1,
-    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
-   }
-  },
-  {
-   "id": "X-0fe6bea1e6",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "vispera_feriado",
-    "activo": "@acciones:calmado",
-    "desfase": -5,
-    "dias": 2,
-    "modo": "corto",
-    "filtro": "bonos_arriba"
-   },
-   "descripcion": "Vender las empresas grandes más tranquilas contra su grupo entero 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.984,
-   "porque": "«Vender las empresas grandes más tranquilas contra su grupo entero 3 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-a0962ecd02",
-    "de_que": "Vender las empresas grandes más tranquilas contra su grupo entero 3 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-a0962ecd02",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-f1ca648927",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "ipc",
-    "activo": "@sectores:mejor20",
-    "desfase": -2,
-    "dias": 3,
-    "modo": "corto",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Vender las fondos de sectores con mejor mes contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.982,
-   "porque": "«Vender las fondos de sectores con mejor mes contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-4f94f944f9",
-    "de_que": "Vender las fondos de sectores con mejor mes contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-4f94f944f9",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-97bf7c6855",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "petroleo_salta",
-    "activo": "DIA",
-    "desfase": 2,
-    "dias": 2,
-    "modo": "revierte5",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
-   "curiosidad": 0.787,
-   "porque": "«Ir contra el movimiento de 5 sesiones de DIA 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-88fc13b056",
-    "de_que": "Ir contra el movimiento de 5 sesiones de DIA 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
-    "raiz": "X-88fc13b056",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-ba30ec0a2b",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "fin_trimestre",
-    "activo": "@acciones:movido",
-    "desfase": -2,
-    "dias": 5,
-    "modo": "largo",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar las empresas grandes que más se mueven contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), y mantener 5 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las empresas grandes que más se mueven contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-0c28a38ada",
-    "de_que": "Comprar las empresas grandes que más se mueven contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "raiz": "X-0c28a38ada",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-1ef9ce7478",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "cupones",
-    "activo": "@acciones:lejos",
-    "desfase": -2,
-    "dias": 2,
-    "modo": "corto",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Vender las empresas grandes más lejos de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Vender las empresas grandes más lejos de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-894d79f7fd",
-    "de_que": "Vender las empresas grandes más lejos de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-894d79f7fd",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-23a78dd76b",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "*salto_abajo",
-    "activo": "@acciones",
-    "desfase": 2,
-    "dias": 3,
-    "modo": "corto",
-    "filtro": "bonos_arriba"
-   },
-   "descripcion": "Vender las empresas grandes contra su grupo entero 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Vender XLY 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-e53efcc3c9",
-    "de_que": "Vender XLY 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-e53efcc3c9",
-    "nivel": 1,
+    "nivel": 2,
     "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-2fed3191aa",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "*salto_arriba",
-    "activo": "SPY",
-    "desfase": 3,
-    "dias": 5,
-    "modo": "revierte5",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 5 sesión(es)»: solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-9c829a9f52",
-    "de_que": "Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 5 sesión(es)",
-    "raiz": "X-9c829a9f52",
-    "nivel": 1,
-    "pregunta": "solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-942b2b3352",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "credito_sufre",
-    "activo": "IEF",
-    "desfase": 2,
-    "dias": 3,
-    "modo": "vs_SPY",
-    "filtro": "bonos_arriba"
-   },
-   "descripcion": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-d55c14c19e",
-    "de_que": "Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-d55c14c19e",
-    "nivel": 1,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-2c38a21134",
-   "preregistrado": "2026-12-29T22:14:06+00:00",
-   "version": 1,
-   "semilla": 202612292214,
-   "espec": {
-    "evento": "*salto_abajo",
-    "activo": "XLK",
-    "desfase": 2,
-    "dias": 5,
-    "modo": "corto",
-    "filtro": "castigado"
-   },
-   "descripcion": "Vender XLK 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Vender SMH 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es)»: ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-adab878079",
-    "de_que": "Vender SMH 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es)",
-    "raiz": "X-adab878079",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]
