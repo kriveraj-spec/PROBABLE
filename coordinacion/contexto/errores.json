@@ -2487,11 +2487,11 @@
   {
    "id": "LAB-VL1",
    "que": "buscar ideas en 22 años viejos y comprobarlas en nueve en vez de tres, con un activo o con canastas",
-   "resultado": "no_pasa",
+   "resultado": "mixto",
    "causas": [
     "ruido"
    ],
-   "porque": "Las falsas alarmas quedan bien (1,04 % bajo 0,01), pero pedía bajar el error al 65 % en las dos formas: canastas 57 %, un activo 76 %.",
+   "porque": "Con las mismas ideas en los dos tramos cumple su regla: el error baja a 50 % con canastas y a 60 % con un activo, y las falsas alarmas quedan en 0,68 % bajo 0,01. La primera corrida comparaba grupos distintos de ideas y salió que no. LAB-VL2, escrita después como la definitiva, no cumple en 2004–12, así que no se usa.",
    "rasgos": [
     "método",
     "más años",
@@ -2508,7 +2508,7 @@
     "ruido",
     "régimen"
    ],
-   "porque": "En 2016–24 el error baja a 59 % del de tres años; en 2004–12, solo a 88 %. Los años que se suman traen 2008, donde cada caso hace mucho más ruido. Más años no bastan si una crisis pesa como los días tranquilos.",
+   "porque": "En 2016–24 el error baja a 50 % del de tres años; en 2004–12, solo a 73 %, y pedía 65 % en los dos. Los años que se suman traen 2008, donde cada caso hace mucho más ruido. Más años ayudan, pero una crisis dentro pesa demasiado.",
    "rasgos": [
     "método",
     "más años",

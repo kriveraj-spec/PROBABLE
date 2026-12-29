@@ -2,21 +2,11 @@
  "tramos": {
   "2016–24": {
    "antes": {
-    "ideas_solas": 300,
-    "ideas_canasta": 300,
-    "pruebas_al_azar": 299,
-    "falsas": {
-     "0.05": 0.05351,
-     "0.01": 0.00334,
-     "0.001": 0.0,
-     "0.0001": 0.0
-    },
     "error_sola_pb": 37.4,
-    "error_canasta_pb": 12.8,
+    "error_canasta_pb": 12.7,
     "necesita_sola_pb": 159.6,
-    "necesita_canasta_pb": 54.7,
-    "costo_canasta_pb": 12.0,
-    "casos_canasta": 119,
+    "necesita_canasta_pb": 54.1,
+    "casos_canasta": 136,
     "detecta": {
      "10": {
       "sola": 0.003,
@@ -24,140 +14,122 @@
      },
      "20": {
       "sola": 0.004,
-      "canasta": 0.041
+      "canasta": 0.042
      },
      "40": {
       "sola": 0.018,
-      "canasta": 0.299
+      "canasta": 0.325
      },
      "80": {
       "sola": 0.122,
-      "canasta": 0.748
+      "canasta": 0.801
      }
-    },
-    "honrada": true,
-    "menos_ruido": true,
-    "adopta": true
+    }
    },
    "ahora": {
-    "ideas_solas": 300,
-    "ideas_canasta": 300,
-    "pruebas_al_azar": 5982,
-    "falsas": {
-     "0.05": 0.04714,
-     "0.01": 0.01053,
-     "0.001": 0.00067,
-     "0.0001": 0.0
-    },
-    "error_sola_pb": 25.8,
-    "error_canasta_pb": 7.5,
-    "necesita_sola_pb": 109.8,
-    "necesita_canasta_pb": 31.9,
-    "costo_canasta_pb": 12.0,
-    "casos_canasta": 227,
+    "error_sola_pb": 21.6,
+    "error_canasta_pb": 6.3,
+    "necesita_sola_pb": 92.3,
+    "necesita_canasta_pb": 26.7,
+    "casos_canasta": 405,
     "detecta": {
      "10": {
-      "sola": 0.007,
-      "canasta": 0.029
+      "sola": 0.004,
+      "canasta": 0.043
      },
      "20": {
-      "sola": 0.014,
-      "canasta": 0.242
+      "sola": 0.015,
+      "canasta": 0.327
      },
      "40": {
-      "sola": 0.061,
-      "canasta": 0.623
+      "sola": 0.09,
+      "canasta": 0.769
      },
      "80": {
-      "sola": 0.317,
-      "canasta": 0.92
+      "sola": 0.42,
+      "canasta": 0.968
      }
     },
-    "honrada": true,
-    "menos_ruido": true,
-    "adopta": true
+    "falsas": {
+     "0.05": 0.05433,
+     "0.01": 0.01017,
+     "0.001": 0.0,
+     "0.0001": 0.0
+    },
+    "pruebas_al_azar": 6000,
+    "honrada": true
    },
-   "razon": 0.586,
+   "ideas_solas": 300,
+   "ideas_canasta": 300,
+   "razon_sola": 0.578,
+   "razon_canasta": 0.496,
+   "razon": 0.496,
    "bien": true
   },
   "2004–12": {
    "antes": {
-    "ideas_solas": 300,
-    "ideas_canasta": 300,
-    "pruebas_al_azar": 299,
-    "falsas": {
-     "0.05": 0.03679,
-     "0.01": 0.00334,
-     "0.001": 0.0,
-     "0.0001": 0.0
-    },
     "error_sola_pb": 35.8,
-    "error_canasta_pb": 8.2,
+    "error_canasta_pb": 7.8,
     "necesita_sola_pb": 152.7,
-    "necesita_canasta_pb": 34.9,
-    "costo_canasta_pb": 12.0,
-    "casos_canasta": 111,
+    "necesita_canasta_pb": 33.4,
+    "casos_canasta": 115,
     "detecta": {
      "10": {
       "sola": 0.007,
-      "canasta": 0.015
+      "canasta": 0.023
      },
      "20": {
       "sola": 0.009,
-      "canasta": 0.19
+      "canasta": 0.226
      },
      "40": {
       "sola": 0.038,
-      "canasta": 0.616
+      "canasta": 0.624
      },
      "80": {
       "sola": 0.177,
-      "canasta": 0.947
+      "canasta": 0.931
      }
-    },
-    "honrada": true,
-    "menos_ruido": true,
-    "adopta": true
+    }
    },
    "ahora": {
-    "ideas_solas": 300,
-    "ideas_canasta": 300,
-    "pruebas_al_azar": 5992,
-    "falsas": {
-     "0.05": 0.04389,
-     "0.01": 0.00701,
-     "0.001": 0.00033,
-     "0.0001": 0.0
-    },
-    "error_sola_pb": 30.3,
-    "error_canasta_pb": 7.2,
-    "necesita_sola_pb": 129.2,
-    "necesita_canasta_pb": 30.9,
-    "costo_canasta_pb": 12.0,
-    "casos_canasta": 196,
+    "error_sola_pb": 23.1,
+    "error_canasta_pb": 5.7,
+    "necesita_sola_pb": 98.5,
+    "necesita_canasta_pb": 24.3,
+    "casos_canasta": 387,
     "detecta": {
      "10": {
       "sola": 0.007,
-      "canasta": 0.049
+      "canasta": 0.086
      },
      "20": {
-      "sola": 0.012,
-      "canasta": 0.305
+      "sola": 0.016,
+      "canasta": 0.395
      },
      "40": {
-      "sola": 0.055,
-      "canasta": 0.66
+      "sola": 0.086,
+      "canasta": 0.785
      },
      "80": {
-      "sola": 0.266,
-      "canasta": 0.936
+      "sola": 0.376,
+      "canasta": 0.982
      }
     },
-    "honrada": true,
-    "menos_ruido": true,
-    "adopta": true
+    "falsas": {
+     "0.05": 0.044,
+     "0.01": 0.00667,
+     "0.001": 0.00017,
+     "0.0001": 0.0
+    },
+    "pruebas_al_azar": 6000,
+    "honrada": true
    },
-   "razon": 0.878,
+   "ideas_solas": 300,
+   "ideas_canasta": 300,
+   "razon_sola": 0.645,
+   "razon_canasta": 0.731,
+   "razon": 0.731,
    "bien": false
   }
  },

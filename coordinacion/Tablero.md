@@ -6,7 +6,8 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera:** «sigue metiéndole investigaciones a mi ultron, que funcione bien su indagación».
 - **Prueba:** si comprobar las ideas en nueve años en vez de tres deja ver ganancias más chicas sin falsas alarmas ([primera](../investigacion/LAB_VL1.md), [segunda](../investigacion/LAB_VL2.md)). Mide el método, no qué idea gana.
-- **Resultado:** las falsas alarmas quedan bien, pero no cumple su regla. En la primera falló con un activo solo (76 % del error, pedía 65 %). En la segunda, solo con canastas, cumplió en 2016–24 (59 %) y falló en 2004–12 (88 %).
+- **Resultado:** las falsas alarmas quedan bien. La primera cumple (error al 50 % con canastas y 60 % con un activo; pedía 65 %). La segunda, escrita como definitiva, cumple en 2016–24 (50 %) y falla en 2004–12 (73 %).
+- **Error corregido:** Codex vio que la primera corrida comparaba grupos distintos de ideas. Se repitió con las mismas ideas y los mismos límites; estas son las cifras que valen.
 - **Por qué:** los años que se suman traen crisis, y unos pocos días violentos ponen casi todo el ruido.
 - **Qué cambia:** nada en sus tandas. La idea se cierra.
 - **Siguiente pista, sin probar:** que cada caso pese según cuán revuelto estaba el mercado antes de entrar.

@@ -14,7 +14,7 @@ def test_no_deja_cambiado_labpo1_y_mide_los_dos_tramos():
     assert all(x["ahora"]["casos_canasta"] > 2 * x["antes"]["casos_canasta"] for x in r["tramos"].values())
 
 
-def test_lo_guardado_dice_que_no_se_adopta():
-    for x in (labvl1, labvl2):
-        r = json.loads(x.SALIDA.read_text(encoding="utf-8"))
-        assert not r["adopta"] and x.INFORME.read_text(encoding="utf-8") == x.texto(r)
+def test_lo_guardado_es_lo_que_dice_el_informe():
+    r = {x: json.loads(x.SALIDA.read_text(encoding="utf-8")) for x in (labvl1, labvl2)}
+    assert all(x.INFORME.read_text(encoding="utf-8") == x.texto(d) for x, d in r.items())
+    assert r[labvl1]["adopta"] and not r[labvl2]["adopta"]  # la segunda era la definitiva: no se usa
