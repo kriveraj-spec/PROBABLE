@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Poner menos cuando el mercado está revuelto no se adopta (LAB-VP1)
+
+- **Pedido de Rivera:** «que funcione bien su indagación y toma de decisiones principalmente».
+- **Prueba:** si darle a cada caso un tamaño según lo revuelto que estaba el grupo antes de entrar deja ver mejor las ganancias ([protocolo](../investigacion/LAB_VP1.md)). 300 canastas, cuatro tramos, una sola prueba.
+- **Resultado:** las falsas alarmas quedan bien. Si la señal gana igual siempre, se ve 22 % y 13 % más clara en los tramos con crisis. Si gana más cuando hay movimiento, solo 5 % y 4 %; pedía 10 % en los dos supuestos ([resultados](../investigacion/LAB_VP1_resultados.md)).
+- **Qué cambia:** nada en sus tandas ni en sus tamaños. No se ajusta la regla para que pase.
+- **Lección:** L-VP1.
+
 ## 28 de diciembre de 2026 · Claude · Buscar en 22 años y comprobar en nueve no se adopta (LAB-VL1 y LAB-VL2)
 
 - **Pedido de Rivera:** «sigue metiéndole investigaciones a mi ultron, que funcione bien su indagación».

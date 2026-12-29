@@ -1023,4 +1023,4 @@ Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detal
 
 Usa claridad y falsas alarmas de canastas de industrias con tamaño según la dispersión reciente del grupo, 2004-2024, con frecuencia diaria.
 Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VP1.md`.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_VP1_resultados.md`.
