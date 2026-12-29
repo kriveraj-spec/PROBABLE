@@ -1,102 +1,54 @@
 {
- "preregistrado": "2026-12-29T19:37:40+00:00",
- "semilla": 202612291938,
+ "preregistrado": "2026-12-29T19:37:44+00:00",
+ "semilla": 202612291939,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-1b62b1db31",
-   "preregistrado": "2026-12-29T19:37:40+00:00",
+   "id": "X-dbe60a2613",
+   "preregistrado": "2026-12-29T19:37:44+00:00",
    "version": 1,
-   "semilla": 202612291938,
-   "espec": {
-    "evento": "petroleo_salta",
-    "activo": "SPY",
-    "desfase": 2,
-    "dias": 2,
-    "modo": "revierte5",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
-   "curiosidad": 1.0,
-   "porque": "«Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
-   "flujo": {
-    "de": "X-97bf7c6855",
-    "de_que": "Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
-    "raiz": "X-88fc13b056",
-    "nivel": 2,
-    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
-   }
-  },
-  {
-   "id": "X-4a4552ae46",
-   "preregistrado": "2026-12-29T19:37:40+00:00",
-   "version": 1,
-   "semilla": 202612291938,
+   "semilla": 202612291939,
    "espec": {
     "evento": "fin_mes",
     "activo": "@sectores:peor5",
-    "desfase": -2,
+    "desfase": -3,
     "dias": 3,
     "modo": "largo",
     "filtro": "spy_arriba"
    },
-   "descripcion": "Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.8,
-   "porque": "«Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
+   "descripcion": "Comprar las fondos de sectores con peor semana contra su grupo entero 3 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.96,
+   "porque": "«Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-d0b75d3e39",
-    "de_que": "Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es)",
+    "de": "X-4a4552ae46",
+    "de_que": "Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
     "raiz": "X-a7585e4dbd",
-    "nivel": 2,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-c70aa273b2",
-   "preregistrado": "2026-12-29T19:37:40+00:00",
-   "version": 1,
-   "semilla": 202612291938,
-   "espec": {
-    "evento": "*tres_caidas",
-    "activo": "TLT",
-    "desfase": 2,
-    "dias": 1,
-    "modo": "largo",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar TLT 1 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es)",
-   "curiosidad": 0.774,
-   "porque": "«Comprar TLT 2 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-85360ce5a8",
-    "de_que": "Comprar TLT 2 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es)",
-    "raiz": "X-c1f4042daa",
-    "nivel": 2,
+    "nivel": 3,
     "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-94422eaf43",
-   "preregistrado": "2026-12-29T19:37:40+00:00",
+   "id": "X-d7ef613e4b",
+   "preregistrado": "2026-12-29T19:37:44+00:00",
    "version": 1,
-   "semilla": 202612291938,
+   "semilla": 202612291939,
    "espec": {
     "evento": "petroleo_salta",
     "activo": "IWM",
-    "desfase": 3,
+    "desfase": 2,
     "dias": 1,
     "modo": "revierte5",
     "filtro": "vol_alta"
    },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
+   "descripcion": "Ir contra el movimiento de 5 sesiones de IWM 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.79,
+   "porque": "«Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-94d89c62d4",
-    "de_que": "Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)",
+    "de": "X-94422eaf43",
+    "de_que": "Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
     "raiz": "X-36b3f4d3ad",
-    "nivel": 2,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
+    "nivel": 3,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   }
  ]

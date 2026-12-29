@@ -2,10 +2,18 @@
 
 Escrito por ella el 2026-12-29 19:37 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-Llevo 15 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
+Llevo 19 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
 
 ## Lo último que se preguntó
 
+- **Vio:** Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+  **Probó:** Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es). **Respuesta:** algo, no lo suficiente (+82 pb por operación, p 0.01).
+- **Vio:** Comprar TLT 2 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar TLT 1 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es). **Respuesta:** no (-9 pb por operación, p 0.83). Fin de este hilo.
+- **Vio:** Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+  **Probó:** Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es). **Respuesta:** algo, no lo suficiente (+12 pb por operación, p 0.04).
+- **Vio:** Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+  **Probó:** Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es). **Respuesta:** no (+59 pb por operación, p 0.05). Fin de este hilo.
 - **Vio:** Vender IEF 2 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
   **Probó:** Comprar TLT 2 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es). **Respuesta:** algo, no lo suficiente (+18 pb por operación, p 0.03).
 - **Vio:** Comprar IWM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?
@@ -28,18 +36,8 @@ Llevo 15 preguntas hechas así; con menos de 100 no sé si sirve más que probar
   **Probó:** Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es). **Respuesta:** no (-15 pb por operación, p 0.75). Fin de este hilo.
 - **Vio:** Comprar las fondos de sectores con peor semana contra su grupo entero 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
   **Probó:** Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+17 pb por operación, p 0.02). Fin de este hilo.
-- **Vio:** Comprar las empresas grandes con mejor semana contra su grupo entero 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las empresas grandes con mejor semana contra su grupo entero 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** no (-10 pb por operación, p 0.42). Fin de este hilo.
-- **Vio:** Comprar las empresas grandes con peor año contra su grupo entero 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-17 pb por operación, p 0.72). Fin de este hilo.
-- **Vio:** Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
-  **Probó:** Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es). **Respuesta:** algo, no lo suficiente (+51 pb por operación, p 0.01).
-- **Vio:** Comprar las empresas grandes con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
-  **Probó:** Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es). **Respuesta:** algo, no lo suficiente (+12 pb por operación, p 0.03).
 
-## Lo que quiere saber ahora (4 en la cola)
+## Lo que quiere saber ahora (2 en la cola)
 
-- Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
-- Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
-- Comprar TLT 2 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?

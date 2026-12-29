@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **4943** en 28 tanda(s).
+- Experimentos probados en total: **4947** en 29 tanda(s).
 - Pasaron el diseño: 111. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 111 (nivel de la próxima: 0.0000).
@@ -13,21 +13,10 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-d0b75d3e39 | Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es) | 53 vs 44 %, +11.8, 0.032 | — | descartada en el diseño |
-| X-94d89c62d4 | Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 59 vs 46 %, +51.0, 0.010 | — | descartada en el diseño |
-| X-ea8f650d66 | Comprar las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 39 vs 32 %, -17.4, 0.715 | — | descartada en el diseño |
-| X-377016f7ba | Comprar las empresas grandes con mejor semana contra su grupo entero 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 42 vs 41 %, -9.9, 0.417 | — | descartada en el diseño |
-| X-a5eb5ce9e2 | Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 60 vs 37 %, +17.4, 0.016 | — | descartada en el diseño |
-| X-42bf373f0f | Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 41 vs 46 %, -15.0, 0.754 | — | descartada en el diseño |
-| X-97bf7c6855 | Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 73 vs 50 %, +115.8, 0.007 | 14 vs 49 %, -1.3 pb, p 0.555 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-9f667e783b | Vender las fondos de sectores con peor mes contra su grupo entero 2 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es) | 54 vs 44 %, -0.4, 0.281 | — | descartada en el diseño |
-| X-a899236a09 | Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 5 sesión(es) | 50 vs 48 %, -8.2, 0.481 | — | descartada en el diseño |
-| X-a70cb7a87a | Comprar las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 5 sesión(es) | 58 vs 52 %, +24.6, 0.196 | — | descartada en el diseño |
-| X-ee1d3e5f3f | Vender SCCO 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 54 vs 46 %, -7.8, 0.374 | — | descartada en el diseño |
-| X-ee0e7a2ff6 | Ir contra el movimiento de 5 sesiones de HYG 5 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es) | 58 vs 43 %, +1.2, 0.381 | — | descartada en el diseño |
-| X-22a553c9cc | Comprar NVDA contra TLT 1 sesión(es) antes del evento (sesión después de un feriado bursátil), y mantener 1 sesión(es) | 48 vs 53 %, -12.5, 0.765 | — | descartada en el diseño |
-| X-98758da999 | Comprar IWM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es) | 51 vs 56 %, +75.2, 0.081 | — | descartada en el diseño |
-| X-85360ce5a8 | Comprar TLT 2 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es) | 58 vs 51 %, +18.5, 0.026 | — | descartada en el diseño |
+| X-1b62b1db31 | Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 59 vs 46 %, +59.5, 0.054 | — | descartada en el diseño |
+| X-4a4552ae46 | Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 57 vs 43 %, +11.9, 0.040 | — | descartada en el diseño |
+| X-c70aa273b2 | Comprar TLT 1 cierre(s) después de que cae tres sesiones seguidas, y mantener 1 sesión(es) | 46 vs 51 %, -9.2, 0.830 | — | descartada en el diseño |
+| X-94422eaf43 | Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 71 vs 47 %, +82.2, 0.010 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -76,7 +65,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLP: 9/68
 - activo:XLB: 12/95
 - activo:DIS: 10/83
-- evento:petroleo_salta: 7/64
+- evento:petroleo_salta: 7/66
 - activo:CVX: 5/51
 - activo:XLY: 5/59
 - evento:subasta_larga: 35/371
