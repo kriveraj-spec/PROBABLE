@@ -1042,3 +1042,9 @@ Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `inv
 Usa 15 criptos por hora (Bitstamp 2012–2016, Binance 2018–2024) y tres divisas por minuto (HistData, 2010–2022); Holm sobre 3, con frecuencia varios días al mes, a rachas.
 En diseño la superó: p = 0.0003 (umbral 0.05), exceso medio +3.086 %, 3 variante(s). Catorce criptos, 2018–2024, por día con señal; p tope ajustada por tres. Bitcoin 2012–2016 p 0,09 y cambio de tendencia p 0,32 no pasan.
 Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_R12.md`.
+
+### LAB-MM13: En enero el precio de los fondos cerrados no municipales se acerca al valor de lo que tienen, por el fin de las ventas de diciembre por impuestos
+
+Usa precio y valor diario de fondos cerrados no municipales en Yahoo, 17 eneros 2008–2024; las dos salidas y exigencias de LAB-MM9, con Holm, y cuatro ataques escritos antes, con frecuencia anual.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**.
