@@ -1,0 +1,137 @@
+{
+ "tramos": {
+  "2016–24": {
+   "antes": {
+    "error_sola_pb": 37.4,
+    "error_canasta_pb": 12.7,
+    "necesita_sola_pb": 159.6,
+    "necesita_canasta_pb": 54.1,
+    "casos_canasta": 136,
+    "detecta": {
+     "10": {
+      "sola": 0.003,
+      "canasta": 0.001
+     },
+     "20": {
+      "sola": 0.004,
+      "canasta": 0.042
+     },
+     "40": {
+      "sola": 0.018,
+      "canasta": 0.325
+     },
+     "80": {
+      "sola": 0.122,
+      "canasta": 0.801
+     }
+    }
+   },
+   "ahora": {
+    "error_sola_pb": 21.6,
+    "error_canasta_pb": 6.3,
+    "necesita_sola_pb": 92.3,
+    "necesita_canasta_pb": 26.7,
+    "casos_canasta": 405,
+    "detecta": {
+     "10": {
+      "sola": 0.004,
+      "canasta": 0.043
+     },
+     "20": {
+      "sola": 0.015,
+      "canasta": 0.327
+     },
+     "40": {
+      "sola": 0.09,
+      "canasta": 0.769
+     },
+     "80": {
+      "sola": 0.42,
+      "canasta": 0.968
+     }
+    },
+    "falsas": {
+     "0.05": 0.05433,
+     "0.01": 0.01017,
+     "0.001": 0.0,
+     "0.0001": 0.0
+    },
+    "pruebas_al_azar": 6000,
+    "honrada": true
+   },
+   "ideas_solas": 300,
+   "ideas_canasta": 300,
+   "razon_sola": 0.578,
+   "razon_canasta": 0.496,
+   "razon": 0.496,
+   "bien": true
+  },
+  "2004–12": {
+   "antes": {
+    "error_sola_pb": 35.8,
+    "error_canasta_pb": 7.8,
+    "necesita_sola_pb": 152.7,
+    "necesita_canasta_pb": 33.4,
+    "casos_canasta": 115,
+    "detecta": {
+     "10": {
+      "sola": 0.007,
+      "canasta": 0.023
+     },
+     "20": {
+      "sola": 0.009,
+      "canasta": 0.226
+     },
+     "40": {
+      "sola": 0.038,
+      "canasta": 0.624
+     },
+     "80": {
+      "sola": 0.177,
+      "canasta": 0.931
+     }
+    }
+   },
+   "ahora": {
+    "error_sola_pb": 23.1,
+    "error_canasta_pb": 5.7,
+    "necesita_sola_pb": 98.5,
+    "necesita_canasta_pb": 24.3,
+    "casos_canasta": 387,
+    "detecta": {
+     "10": {
+      "sola": 0.007,
+      "canasta": 0.086
+     },
+     "20": {
+      "sola": 0.016,
+      "canasta": 0.395
+     },
+     "40": {
+      "sola": 0.086,
+      "canasta": 0.785
+     },
+     "80": {
+      "sola": 0.376,
+      "canasta": 0.982
+     }
+    },
+    "falsas": {
+     "0.05": 0.044,
+     "0.01": 0.00667,
+     "0.001": 0.00017,
+     "0.0001": 0.0
+    },
+    "pruebas_al_azar": 6000,
+    "honrada": true
+   },
+   "ideas_solas": 300,
+   "ideas_canasta": 300,
+   "razon_sola": 0.645,
+   "razon_canasta": 0.731,
+   "razon": 0.731,
+   "bien": false
+  }
+ },
+ "adopta": false
+}

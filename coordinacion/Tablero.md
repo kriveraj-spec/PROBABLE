@@ -2,6 +2,17 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 28 de diciembre de 2026 · Claude · Buscar en 22 años y comprobar en nueve no se adopta (LAB-VL1 y LAB-VL2)
+
+- **Pedido de Rivera:** «sigue metiéndole investigaciones a mi ultron, que funcione bien su indagación».
+- **Prueba:** si comprobar las ideas en nueve años en vez de tres deja ver ganancias más chicas sin falsas alarmas ([primera](../investigacion/LAB_VL1.md), [segunda](../investigacion/LAB_VL2.md)). Mide el método, no qué idea gana.
+- **Resultado:** las falsas alarmas quedan bien. La primera cumple (error al 50 % con canastas y 60 % con un activo; pedía 65 %). La segunda, escrita como definitiva, cumple en 2016–24 (50 %) y falla en 2004–12 (73 %).
+- **Error corregido:** Codex vio que la primera corrida comparaba grupos distintos de ideas. Se repitió con las mismas ideas y los mismos límites; estas son las cifras que valen.
+- **Por qué:** los años que se suman traen crisis, y unos pocos días violentos ponen casi todo el ruido.
+- **Qué cambia:** nada en sus tandas. La idea se cierra.
+- **Siguiente pista, sin probar:** que cada caso pese según cuán revuelto estaba el mercado antes de entrar.
+- **Lección:** L-VL2.
+
 ## 28 de diciembre de 2026 · Claude · Los bonos rebajados de categoría ganan algo, pero no aguantan los ataques (LAB-MM12)
 
 - **Idea:** cuando a una empresa le bajan la nota, muchos fondos deben vender sus bonos por regla. El fondo ANGL los compra desde 2012. Una sola prueba y cinco ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM12.md)).
