@@ -6,7 +6,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera (14:31 de Lima):** que siga sin parar, desarrollando lo suyo, y que «cada descubrimiento genere una nueva pregunta».
 - **Qué faltaba:** el experimentador ya elegía y probaba unas 200 ideas por tanda, pero de lo que fallaba no preguntaba por qué.
-- **Ahora (`probable/flujo.py`):** mira la razón de cada resultado y pregunta eso (¿era el activo?, ¿pocos casos?, ¿el costo?, ¿solo un tipo de mercado?, ¿otro día?). Lo anota con su porqué, lo prueba en la misma corrida, hasta tres vueltas, y lo que queda pasa a la tanda siguiente. Cada hilo dura cinco pasos como mucho.
+- **Ahora (`probable/flujo.py`):** mira la razón de cada resultado y pregunta eso (¿era el activo?, ¿pocos casos?, ¿el costo?, ¿solo un tipo de mercado?, ¿otro día?). Lo anota con su porqué, lo prueba en la misma corrida, hasta cinco vueltas, y lo que queda pasa a la tanda siguiente. Cada hilo dura cinco preguntas como mucho.
 - **Sin engañarse:** la tanda no crece (70 % ideas sueltas, 30 % hilo), el examen es el de siempre y lo que pasó en 2022–24 nunca decide una pregunta. En 12 mercados al azar, 0 hallazgos. Ahí las preguntas pasan la primera parte más que las ideas sueltas (5,6 % contra 1,2 %): esa mejora no es prueba de nada.
 - **Dónde verlo:** `coordinacion/Hilo.md` en la rama `experimentador`, o preguntándole «¿en qué estás pensando?».
 - **Límite:** solo pregunta sobre los datos que ya sabe leer. Una fuente nueva todavía hay que conectársela.

@@ -169,7 +169,7 @@ jobs:
             git -C "$E" -c user.name=probable-mente -c user.email=probable-mente@users.noreply.github.com commit -q -m "$1"
             git -C "$E" push -q $FUERZA origin "$RAMA"
           }
-          for v in 1 2 3; do
+          for v in 1 2 3 4 5; do
             rc=0; uv run --locked --no-sync python -m herramientas.experimentador seguir || rc=$?
             if [ "$rc" = 3 ]; then break; elif [ "$rc" != 0 ]; then echo "::warning::seguir falló"; echo "seguir" >> "$RUNNER_TEMP/fallos"; break; fi
             guardar "Preguntas de la vuelta $v, antes de probarlas (corrida ${{ github.run_id }})"

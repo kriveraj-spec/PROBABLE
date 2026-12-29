@@ -21,7 +21,7 @@ from probable import canastas
 if TYPE_CHECKING:
     from probable.experimentador import Espec
 
-VUELTAS = 3  # preguntas sobre las respuestas dentro de una misma corrida
+VUELTAS = 5  # preguntas sobre las respuestas dentro de una misma corrida
 PARTE = 0.3  # de la tanda de siempre, cuánto se guarda para seguir el hilo
 HONDO = 5
 COLA = 60
@@ -92,9 +92,9 @@ def seguir(estado: dict, registros: list[dict], activos: list[str]) -> list[dict
         nivel, sale = (viene or {}).get("nivel", 0), preguntar(e, d)
         sigue = next((x for x in sale[2] if x.id not in hechos and ex.vale(x, activos)), None) if sale and nivel < HONDO else None
         if viene:
-            r["flujo"] = {**viene, "respuesta": respuesta(d), "sigue": bool(sigue)}
+            r["flujo"] = {**viene, "respuesta": respuesta(d, str(r.get("veredicto", ""))), "sigue": bool(sigue)}
             f["hilos"] = [*f["hilos"], {"cuando": r["preregistrado"], "de": viene["de_que"], "pregunta": viene["pregunta"], "probe": r["descripcion"],
-                                        "respuesta": respuesta(d), "nivel": nivel, "sigue": bool(sigue)}][-30:]
+                                        "respuesta": respuesta(d, str(r.get("veredicto", ""))), "nivel": nivel, "sigue": bool(sigue)}][-30:]
         if sigue:
             hechos.add(sigue.id)
             fuerza = sale[1] + 0.1 * canastas.es(sigue.activo) + 0.1 * (sigue.evento in ex.EVENTOS)  # muchos casos o una fecha antes que otro precio
@@ -104,12 +104,13 @@ def seguir(estado: dict, registros: list[dict], activos: list[str]) -> list[dict
     return nuevas
 
 
-def respuesta(d: dict) -> str:
+def respuesta(d: dict, veredicto: str = "") -> str:
+    """`veredicto` solo se cuenta aquí: no decide la pregunta siguiente."""
     if d.get("n", 0) < 18:
         return f"no alcanzan los casos ({d.get('n', 0)})"
     cifra = f"{d['media_pb']:+.0f} pb por operación, p {d['p']:.2f}"
     if d.get("pasa"):
-        return f"sí en 2016–21 ({cifra}); falta el examen"
+        return f"sí en 2016–21 ({cifra}); con los años que no había mirado, {'aguantó' if veredicto.startswith(('PASA', 'prometedora')) else 'no aguantó'}"
     return f"{'algo, no lo suficiente' if d['p'] < 0.05 and d['media_pb'] > 0 else 'no'} ({cifra})"
 
 

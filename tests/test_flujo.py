@@ -90,8 +90,14 @@ def test_la_herramienta_respeta_el_tamano_de_la_tanda(tmp_path, monkeypatch):
     est["flujo"] = {"cola": [{"id": f"X-{i}", "espec": asdict(E), "pregunta": "¿?", "de": "a", "de_que": "b", "raiz": f"r{i}", "nivel": 1, "fuerza": 1.0}
                              for i in range(40)]}
     h.ESTADO.write_text(json.dumps(est), encoding="utf-8")
-    assert [len(h.seguir(ahora)) for _ in range(5)] == [10, 10, 10, 10, 0]
+    assert [len(h.seguir(ahora)) for _ in range(5)] == [6, 6, 6, 6, 6]
     assert json.loads(h.PREREG.read_text(encoding="utf-8"))["presupuesto"] == 70
+
+
+def test_las_vueltas_del_flujo_son_las_del_codigo():
+    from pathlib import Path
+    yml = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "experimentador.yml").read_text(encoding="utf-8")
+    assert f"for v in {' '.join(str(i + 1) for i in range(flujo.VUELTAS))}; do" in yml
 
 
 def test_la_mente_cuenta_su_hilo():
