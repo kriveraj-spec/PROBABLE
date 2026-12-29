@@ -241,7 +241,8 @@ def test_informe_cuenta_por_mercado_y_razon():
     mk.cerrar(a, 110.0, AHORA.isoformat(), "llegó a su objetivo", 0.0035)
     d = {"inicio": {"fecha": AHORA.isoformat(), "valor": 1000.0, "spy": 700.0}, "ops": [a, b], "valor": []}
     t = hm.informe(d, _uno(), 1010.0, 707.0, [], AHORA)
-    assert "US$ +10.00" in t and "ruptura corta" in t and "moneda al aire" in t and "simulado" in t
+    assert "Va perdiendo US$ 10.00" in hm.informe(d, _uno(), 990.0, 707.0, [], AHORA)
+    assert "Va ganando US$ 10.00" in t and "ruptura corta" in t and "moneda al aire" in t and "simulado" in t
 
 
 def test_con_precios_al_azar_que_suben_la_prueba_no_ve_ventaja():

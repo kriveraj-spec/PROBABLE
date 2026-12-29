@@ -364,7 +364,7 @@ def informe(d: dict, uni: dict[str, str], valor: float, spy: float | None, hecho
     return "\n".join([
         "# PROBABLE en todos los mercados", "",
         f"Cuenta paper aparte: **dinero simulado**. Última pasada: {ahora.astimezone(LIMA):%d-%m-%Y %H:%M} Lima ({ahora:%H:%M} UTC).", "",
-        f"- **Va ganando US$ {gano:+,.2f}** desde el {ini['fecha'][:10]}, con US$ {ini['valor']:,.0f}.{contra}",
+        f"- **Va {'perdiendo' if gano < 0 else 'ganando'} US$ {abs(gano):,.2f}** desde el {ini['fecha'][:10]}, con US$ {ini['valor']:,.0f}.{contra}",
         f"- {len(mk.abiertas(ops))} operaciones abiertas en {len({o['simbolo'] for o in mk.abiertas(ops)})} de {len(uni)} activos.",
         "- La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.", "",
         "## Por mercado", "", cab.format("mercado"), *_tabla(reales, lambda o: o["grupo"]), "",
