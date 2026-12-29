@@ -1,0 +1,42 @@
+# Ensayo de las miles de cuentas antes de cada apertura (pedido de Rivera, 29-dic-2026: «que no pasen esas cosas»).
+# Repite la última sesión completa con precios y dibujos reales, en los tres grupos de mercados. Solo LEE: no manda órdenes y no
+# publica nada. Si sale en rojo, las cuentas se trabarían al abrir. Al cambiar su código se ensaya con cripto, que no usa claves.
+# Para detenerlo: desactivar este workflow en la pestaña Actions.
+name: Ensayo de las cuentas
+
+on:
+  schedule:
+    - cron: "10 11 * * *"
+  pull_request:
+    paths: [herramientas/miles.py, herramientas/cripto.py, herramientas/cuentas.py, probable/miles.py, probable/mundos.py, probable/cuentas.py, probable/temporalidades.py, .github/workflows/ensayo_cuentas.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ensayo-cuentas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ensayar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mundo: ${{ github.event_name == 'pull_request' && fromJSON('["cripto"]') || fromJSON('["cripto", "global", "bolsa"]') }}
+    env:
+      ALPACA_API_KEY: ${{ matrix.mundo != 'cripto' && secrets.ALPACA_API_KEY || '' }}
+      ALPACA_SECRET_KEY: ${{ matrix.mundo != 'cripto' && secrets.ALPACA_SECRET_KEY || '' }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Dependencias (sin torch ni CUDA)
+        run: bash herramientas/entorno_nube.sh
+      - name: Ensayar
+        run: uv run --locked --no-sync python -m herramientas.miles ensayo --mundo ${{ matrix.mundo }}

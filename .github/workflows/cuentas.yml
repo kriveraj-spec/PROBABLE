@@ -68,10 +68,28 @@ jobs:
               git -c user.name=probable-cuentas -c user.email=probable-cuentas@users.noreply.github.com commit -q -m "Vuelta $(date -u +%FT%H:%MZ)" && \
               git push -q origin "$RAMA" ) || echo "::warning::no se pudo publicar esta vuelta"
           }
+          # Si algo falla, quizá ya esté arreglado en main: toma el código nuevo sin esperar a otro turno.
+          renovar() {
+            git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- herramientas probable blood calibraciones || echo "::warning::no se pudo traer el código nuevo"
+          }
+          # Una vuelta de las miles de cuentas. Si falla: código nuevo, otro intento y, si sigue mal, lo dice en su informe.
+          TRABADAS=""
+          miles() {
+            for INTENTO in 1 2; do
+              if timeout "$2" uv run --locked --no-sync python -m herramientas.miles vivo --mundo "$1" 2> "$RUNNER_TEMP/error_$1.txt"; then
+                TRABADAS="${TRABADAS//$1 /}"; return 0
+              fi
+              cat "$RUNNER_TEMP/error_$1.txt"
+              if [ "$INTENTO" = 1 ]; then renovar; fi
+            done
+            echo "::error::las miles de cuentas ($1) están trabadas"
+            uv run --locked --no-sync python -m herramientas.miles trabada "$RUNNER_TEMP/error_$1.txt" --mundo "$1" || true
+            TRABADAS="${TRABADAS//$1 /}$1 "
+          }
           while QUEDAN=$(( (FIN - $(date +%s)) / 60 )); [ "$QUEDAN" -gt 0 ] && \
                 uv run --locked --no-sync python -m herramientas.cuentas esperar --minutos "$QUEDAN"; do
             if ! uv run --locked --no-sync python -m herramientas.cuentas mirar; then
-              FALLOS=$((FALLOS + 1)); echo "::warning::vuelta fallida ($FALLOS)"
+              FALLOS=$((FALLOS + 1)); echo "::warning::vuelta fallida ($FALLOS)"; renovar
               if [ "$FALLOS" -ge 8 ]; then exit 1; fi
               sleep 45; continue
             fi
@@ -79,12 +97,14 @@ jobs:
             # Práctica de predicciones (investigacion/LAB_PR1.md): actúa sola a las 10:30, 12:30, 14:30 y al cierre. Si falla, las cuentas siguen.
             uv run --locked --no-sync python -m herramientas.practica vivo || echo "::warning::la práctica falló en esta vuelta"
             # Miles de cuentas con varias operaciones por mercado (investigacion/LAB_MC1.md). Si falla, lo demás sigue.
-            timeout 200 uv run --locked --no-sync python -m herramientas.miles vivo || echo "::warning::las miles de cuentas fallaron en esta vuelta"
+            miles bolsa 200
             # Las mismas en materias primas, monedas, bonos, países y sectores (investigacion/LAB_MC2.md).
-            timeout 120 uv run --locked --no-sync python -m herramientas.miles vivo --mundo global || echo "::warning::las cuentas globales fallaron en esta vuelta"
+            miles global 120
             publicar
           done
           uv run --locked --no-sync python -m herramientas.practica vivo || echo "::warning::no se pudo calificar la práctica al cierre"
-          timeout 200 uv run --locked --no-sync python -m herramientas.miles vivo || echo "::warning::las miles de cuentas no cerraron la sesión"
-          timeout 200 uv run --locked --no-sync python -m herramientas.miles vivo --mundo global || echo "::warning::las cuentas globales no cerraron la sesión"
+          miles bolsa 200
+          miles global 200
           publicar
+          # En rojo si el día terminó con alguna trabada: así GitHub avisa.
+          if [ -n "$TRABADAS" ]; then echo "::error::terminaron trabadas: $TRABADAS"; exit 1; fi

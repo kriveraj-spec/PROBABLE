@@ -44,11 +44,18 @@ jobs:
           fi
           mkdir -p salidas/cuentas "$E/salidas/cuentas" "$E/coordinacion"
           cp -r "$E/salidas/cuentas/." salidas/cuentas/
-          uv run --locked --no-sync python -m herramientas.miles vivo --mundo cripto
-          cp salidas/cuentas/miles_cripto* "$E/salidas/cuentas/" 2>/dev/null || { echo "Todavía no empieza."; exit 0; }
+          # Cada corrida parte del código de main. Si falla, lo dice en su informe, lo publica y termina en rojo.
+          MAL=0
+          if ! timeout 600 uv run --locked --no-sync python -m herramientas.miles vivo --mundo cripto 2> "$RUNNER_TEMP/error.txt"; then
+            MAL=1; cat "$RUNNER_TEMP/error.txt"; echo "::error::las cuentas de cripto están trabadas"
+            if [ -f "$E/coordinacion/Miles_cripto.md" ]; then cp "$E/coordinacion/Miles_cripto.md" coordinacion/; fi
+            uv run --locked --no-sync python -m herramientas.miles trabada "$RUNNER_TEMP/error.txt" --mundo cripto
+          fi
+          cp salidas/cuentas/miles_cripto* "$E/salidas/cuentas/" 2>/dev/null || [ "$MAL" = 1 ] || { echo "Todavía no empieza."; exit 0; }
           cp coordinacion/Miles_cripto.md "$E/coordinacion/"
           cd "$E" && git add -A
-          if git diff --cached --quiet; then exit 0; fi
+          if git diff --cached --quiet; then exit "$MAL"; fi
           # Cada vuelta es un commit: su hora prueba que la razón se escribió antes del resultado.
           git -c user.name=probable-cuentas -c user.email=probable-cuentas@users.noreply.github.com commit -q -m "Vuelta $(date -u +%FT%H:%MZ)"
           git push -q origin "$RAMA"
+          exit "$MAL"
