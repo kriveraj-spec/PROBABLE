@@ -1,0 +1,5 @@
+Package {
+    name: "probable"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["probable_remuestreo", "probable_sesion"] }
+}

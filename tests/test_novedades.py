@@ -120,6 +120,16 @@ def test_anota_antes_de_abrir_califica_despues_y_no_reescribe(leer):
     assert r["marcador"]["casos"] == 1  # solo vale la última versión anotada antes de abrir
 
 
+def test_lo_leido_sin_esperar_nada_distinto_tambien_se_cuenta():
+    from probable import mundo
+    filas = [{"sesion": "2026-12-28", "activo": a, "manda": None, "vara": 0.3, "prob": 0.3, "fuerte": 0} for a in "ABCDEFGHIJ"]
+    m = nv.marcador(filas)
+    assert m == {"casos": 0, "sin_cambio": 10, "sin_cambio_fuertes": 0, "sin_cambio_normal": 3.0}
+    t = mundo._marcador(m)
+    assert "10 casos" in t and "fuerte en 0 y lo normal eran 3" in t
+    assert "Todavía no venció ninguna expectativa" in mundo._marcador(nv.marcador([]))
+
+
 def test_lo_visto_tarde_no_se_apunta_como_acierto(leer):
     r = leer("2026-12-29T15:00", [_nov("1", "2026-12-28T21:30:00+00:00", ["AAPL"], ["resultados"])])  # 10:00 en Nueva York: ya abrió
     assert r["novedades"][0]["juzga"] == "2026-12-29" and r["expectativas"] == []

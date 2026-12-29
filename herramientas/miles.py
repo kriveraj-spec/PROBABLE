@@ -3,6 +3,7 @@ Solo LEE precios de Alpaca: no manda órdenes, no toca la cuenta paper ni la ram
 
     uv run python -m herramientas.miles vivo                # tras cada vuelta de las cuentas; queda en la rama `cuentas`
     uv run python -m herramientas.miles vivo --mundo cripto # cripto y memecoins, a cualquier hora (también: global)
+    uv run python -m herramientas.miles ensayo --mundo global # la última sesión completa, con precios reales, sin publicar nada
     uv run python -m herramientas.miles historia CARPETA    # hasta 2024 (nunca pide 2025+)
 
 En vivo no guarda posiciones: los caminos están fijos en el código, así que repetir la sesión con las velas ya cerradas da
@@ -15,7 +16,9 @@ import json
 import os
 import subprocess
 import sys
-from dataclasses import dataclass
+import tempfile
+import time
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from multiprocessing import get_context
 from pathlib import Path
@@ -44,6 +47,7 @@ class Caso:
     titulo: str
     desde: date = VIVO_DESDE
     nivel: float = 0.05  # en LAB-MC2 son dos mundos: la mitad para cada uno
+    carpeta: Path | None = None  # en el ensayo, el informe va aparte
 
     @property
     def cola(self) -> str:
@@ -55,7 +59,7 @@ class Caso:
 
     @property
     def informe(self) -> Path:
-        return hc.RAIZ / "coordinacion" / f"Miles{self.cola}.md"
+        return (self.carpeta or hc.RAIZ / "coordinacion") / f"Miles{self.cola}.md"
 
     @property
     def resultados(self) -> Path:
@@ -144,10 +148,11 @@ def anotar(m: cu.Mercado, d: int, filas: list[np.ndarray], sen: dict, hasta: int
         va = None if p is None else round(100 * float(p["sube"]))
         nuevos.append({"hora": t.isoformat(), "anotado": datetime.now(UTC).isoformat(timespec="seconds"), "porque": clave[0], "lado": clave[1], "activo": clave[2],
                        "espera_pb": [round(float(q), 1) for q in espera[g, z]], "dibujo_id": p and p["id"], "dibujo_sube_pct": va,
-                       "dibujo_de_acuerdo": None if va is None or va == 50 else (va > 50) == (z == 0)})
+                       "dibujo_de_acuerdo": None if va is None or va == 50 else bool((va > 50) == (z == 0))})
     if nuevos:
+        texto = "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in nuevos)  # entero antes de abrir: si falla, no queda a medias
         with ruta.open("a", encoding="utf-8") as f:
-            f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in nuevos)
+            f.write(texto)
     return len(nuevos)
 
 
@@ -180,21 +185,72 @@ def vivo(ahora: datetime | None = None, mundo: str = "bolsa") -> bool:
     if not falta:
         return True
     r = mi.correr(m, list(range(falta[0] - 2, falta[-1] + 1)), hasta, k.u)
-    spy, hoy_ = spy_diario(m, filas, falta), None
+    spy, hoy_, fijas = spy_diario(m, filas, falta), None, {}
     for d, y in zip(falta, spy, strict=True):
         i, fecha = d - falta[0] + 2, fechas[d].isoformat()
         x = {"usd": r["usd"][i].astype(np.float32), "ops": r["ops"][i].astype(np.int16), "spy": np.float32(y),
              "porques": mi.por_sesion(mi.casos(m, d, filas, S, hasta if d == len(s) - 1 else None, k.u)[1])}
         if hasta >= filas[d][-1]:  # sesión terminada: queda fija
-            np.savez_compressed(k.dia(fecha), **x)
+            fijas[fecha] = x
         guardados[fecha], hoy_ = x, {n: z[i] for n, z in r.items()}
         anotar(m, d, filas, sen, hasta, H["espera"], k.casos(fecha), k.u)
     R = resumen(guardados, H, q, hoy_, k)
     R["hora_lima"] = hc._lima(m.cierres[hasta].isoformat(), "%d-%m %H:%M")
     (hc.SALIDA / f"miles{k.cola}.json").write_text(json.dumps(R, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     k.informe.write_text(informe(R), encoding="utf-8")
+    for fecha, x in fijas.items():  # al final: si algo de arriba falla, el intento siguiente rehace el día y su informe
+        np.savez_compressed(k.dia(fecha), **x)
     print(R["frase"], flush=True)
     return True
+
+
+def ensayo(mundo: str, ahora: datetime | None = None) -> None:
+    """La última sesión completa, a media hora de abrir, a la mitad y al cierre, con precios y dibujos reales y todo escrito en una
+    carpeta aparte. Falla si algo se traba o sale vacío. El 29-dic-2026 las cuentas se trabaron en la primera hora por algo que
+    solo aparecía con dibujos de verdad."""
+    global dibujos
+    ahora, k, reales, salida = ahora or datetime.now(UTC), CASOS[mundo], dibujos, hc.SALIDA
+    hoy = pd.Timestamp(ahora).tz_convert(ZONA).date()
+    s = k.sesiones(hoy - timedelta(days=10), hoy)
+    s = s.loc[s.market_close < pd.Timestamp(ahora)].iloc[-1]
+    abre, cierra = s.market_open, s.market_close
+    ps = reales()
+    con_dibujo = {p["activo"] for p in ps}
+    print(f"Dibujos reales: {len(con_dibujo & set(k.u.activos))} de {len(k.u.activos)} activos; los demás llevan uno de muestra.", flush=True)
+    ps += [{"id": f"muestra-{a}", "activo": a, "sube": 0.6} for a in k.u.activos if a not in con_dibujo]
+    ps = [p | {"creado": "2000-01-01T00:00:00Z", "vence": "2100-01-01T00:00:00Z"} for p in ps]
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            CASOS[mundo], hc.SALIDA = replace(k, desde=abre.tz_convert(ZONA).date(), carpeta=Path(tmp)), Path(tmp)
+            dibujos = lambda: ps
+            for t in (abre + pd.Timedelta(minutes=30), abre + (cierra - abre) / 2, cierra + pd.Timedelta(minutes=1)):
+                reloj = time.monotonic()
+                vivo(t.to_pydatetime().astimezone(UTC), mundo)
+                r = json.loads((Path(tmp) / f"miles{k.cola}.json").read_text(encoding="utf-8"))
+                print(f"{mundo} a las {t.isoformat()}: {r['operaciones_hoy']} operaciones, {time.monotonic() - reloj:.0f} s", flush=True)
+            fecha = CASOS[mundo].desde.isoformat()
+            casos = [json.loads(x) for x in CASOS[mundo].casos(fecha).read_text(encoding="utf-8").splitlines()]
+            con = sum(x["dibujo_de_acuerdo"] is not None for x in casos)
+            if not (r["operaciones_hoy"] and con and CASOS[mundo].dia(fecha).exists() and CASOS[mundo].informe.exists()):
+                raise RuntimeError(f"el ensayo de {mundo} salió vacío: {r['operaciones_hoy']} operaciones, {len(casos)} casos, {con} con dibujo")
+            print(f"Ensayo de {mundo} bien: {len(casos)} casos, {con} con dibujo.")
+        finally:
+            CASOS[mundo], hc.SALIDA, dibujos = k, salida, reales
+
+
+AVISO = "> **Trabadas:**"
+
+
+def trabada(mundo: str, error: str, ahora: datetime | None = None) -> None:
+    """Lo dice arriba del informe, para que un informe viejo no parezca de ahora. La primera vuelta buena lo borra."""
+    ruta = CASOS[mundo].informe
+    viejo = ruta.read_text(encoding="utf-8") if ruta.exists() else f"# Miles de cuentas en {CASOS[mundo].titulo}\n"
+    if AVISO in viejo:
+        return
+    hora = pd.Timestamp(ahora or datetime.now(UTC)).tz_convert("America/Lima").strftime("%d-%m %H:%M")
+    ultima = next((x.strip() for x in reversed(error.splitlines()) if x.strip()), "sin mensaje (¿tardó demasiado?)")[:160]
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(f"{AVISO} desde el {hora} de Lima no se actualizan y lo de abajo es viejo. Se vuelve a intentar en cada vuelta. `{ultima}`\n\n{viejo}", encoding="utf-8")
 
 
 def resumen(dias: dict[str, dict], H: dict, q: mi.Caminos, hoy: dict, caso: Caso) -> dict:
@@ -223,8 +279,8 @@ def resumen(dias: dict[str, dict], H: dict, q: mi.Caminos, hoy: dict, caso: Caso
         return 1e4 * total[k].sum() / max((n[k] * lote[k]).sum(), 1.0)
     gemelas = np.arange(len(q)) < u.libres
     libres = q.libre & ~q.moneda
-    frase = (f"{int((n > 0).sum()):,} cuentas operaron en {len(xs)} sesion{'es' if len(xs) > 1 else ''}. Va ganando el {v(con):.0f} % de los caminos con razones y el {v(mon):.0f} % de las que tiran "
-             f"una moneda. Las {len(w['grupos'][-1])} elegidas van US$ {w['elegidas'].sum():+.2f} por cada 1.000; las monedas elegidas igual, US$ {w['monedas'].sum():+.2f}; {u.vara}, US$ {1000 * spy.sum():+.2f}.").replace(",", ".", 1)
+    frase = (f"{_miles(int((n > 0).sum()))} cuentas operaron en {len(xs)} sesion{'es' if len(xs) > 1 else ''}. Va ganando el {v(con):.0f} % de los caminos con razones y el {v(mon):.0f} % de las que tiran "
+             f"una moneda. Las {len(w['grupos'][-1])} elegidas van US$ {w['elegidas'].sum():+.2f} por cada 1.000; las monedas elegidas igual, US$ {w['monedas'].sum():+.2f}; {u.vara}, US$ {1000 * spy.sum():+.2f}.")
     return {"mundo": caso.titulo, "vara": u.vara, "lab": caso.lab, "caminos": u.caminos, "monedas": u.monedas, "libres_n": u.libres, "libres_todas": u.libres + u.monedas_libres,
             "n_elegidas": len(w["grupos"][-1]), "n_libres": len(wl["grupos"][-1]), "cortos": u.cortos, "cuando": datetime.now(UTC).isoformat(timespec="seconds"), "frase": frase, "sesiones": len(xs), "ronda": len(w["grupos"]),
             "elegidas_usd": w["elegidas"].sum(), "elegidas_propio_usd": w["propio"].sum(), "monedas_usd": w["monedas"].sum(), "spy_usd": 1000 * spy.sum(),
@@ -244,13 +300,14 @@ def informe(r: dict) -> str:
     b, b2 = r["mejor"], r["libres"]
     L = [f"# Miles de cuentas en {r['mundo']} · {r['hora_lima']} de Lima (simulación)", "", (f"Generado por `herramientas/miles.py`. {_miles(r['caminos'])} caminos distintos y {_miles(r['monedas'])} cuentas que tiran una moneda, US$ 1.000 simulados cada una, y otras {_miles(r['libres_todas'])} sin límite de dinero ni de operaciones, "
          f"costos incluidos. Ninguna manda órdenes. Los caminos se fijaron antes y no cambian ([protocolo](../investigacion/LAB_{r['lab']}.md))."), "", r["frase"], "",
-         f"Hoy: {r['operaciones_hoy']:,} operaciones, {r['abiertas_ahora']:,} siguen abiertas, hasta {r['junto_max']} a la vez en un mismo mercado.".replace(",", ".", 2), "",
+         f"Hoy: {_miles(r['operaciones_hoy'])} operaciones nuevas. Con las que venían de sesiones anteriores, {_miles(r['abiertas_ahora'])} siguen abiertas, hasta {r['junto_max']} a la vez en un mismo mercado.", "",
          "## ¿Suerte o acierto?", "", f"- La mejor de todas es {b['cuenta']}, US$ {b['usd']:+.2f}: {b['que']}. La mejor moneda, sin saber nada, va US$ {b['mejor_moneda_usd']:+.2f}.",
          f"- Por eso no se sigue a la mejor de hoy. Cada 20 sesiones se eligen {r['n_elegidas']} con todo lo anterior y solo cuenta lo que hacen después.",
          f"- Ronda {r['ronda']}: las elegidas llevan US$ {r['elegidas_usd']:+.2f}; quitando lo que les dio {r['vara']}, US$ {r['elegidas_propio_usd']:+.2f}.", "",
          "## ¿Conviene entrar todas las veces que quiera?", "",
-         (f"Las {r['libres_n']:,} cuentas libres ponen US$ 100 en cada entrada, sin tope. Llevan {b2['operaciones']:,} operaciones y dejan {b2['rinde_pb']:+.2f} pb por dólar operado, costos incluidos. Las mismas cuentas "
-          f"con tope dejan {b2['rinde_gemelas_pb']:+.2f}. Hoy cada libre llegó a tener abiertos US$ {b2['usado_medio']:,.0f} en promedio y la que más, US$ {b2['usado_max']:,.0f}.").replace(",", "."),
+         (f"Las {_miles(r['libres_n'])} cuentas libres ponen US$ 100 en cada entrada, sin tope. "
+          + (f"Llevan {_miles(b2['operaciones'])} operaciones y dejan {b2['rinde_pb']:+.2f} pb por dólar operado, costos incluidos. Las mismas cuentas con tope dejan {b2['rinde_gemelas_pb']:+.2f}. " if b2["operaciones"] else "Todavía no han abierto operaciones nuevas. ")
+          + f"Hoy cada libre llegó a tener abiertos US$ {_miles(round(b2['usado_medio']))} en promedio y la que más, US$ {_miles(round(b2['usado_max']))}."),
          f"Las {r['n_libres']} libres elegidas llevan US$ {b2['elegidas_usd']:+.2f} cada una; las monedas libres elegidas igual, US$ {b2['monedas_usd']:+.2f}.", "", "## Las elegidas", "", "| cuenta | qué hace | US$ desde que empezó | hoy | operaciones | máximo a la vez en un mercado hoy |", "|---|---|---:|---:|---:|---:|"]
     L += [f"| {x['cuenta']} | {x['que']} | {x['usd']:+.2f} | {x['hoy']:+.2f} | {x['operaciones']} | {x['junto']} |" for x in r["elegidas"]]
     L += ["", "## ¿Se cumplió el porqué?", "", ("Cada caso es la primera vez del día que una lectura habla de un activo. Se cumple si a las 2 horas el precio fue hacia donde decía, aparte de lo que se movió "
@@ -416,12 +473,19 @@ def historia(carpeta: Path, mundo: str = "bolsa") -> None:
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("que", choices=["vivo", "historia"])
+    ap.add_argument("que", choices=["vivo", "ensayo", "trabada", "historia"])
     ap.add_argument("carpeta", nargs="?", default="datos")
     ap.add_argument("--mundo", choices=list(CASOS), default="bolsa")
     a = ap.parse_args(argv)
     if a.que == "historia":
         historia(Path(a.carpeta), a.mundo)
+        return 0
+    if a.que == "trabada":
+        ruta = Path(a.carpeta)  # lo que dijo la vuelta que falló
+        trabada(a.mundo, ruta.read_text(encoding="utf-8", errors="replace") if ruta.is_file() else "")
+        return 0
+    if a.que == "ensayo":
+        ensayo(a.mundo)
         return 0
     return 0 if vivo(mundo=a.mundo) else 1
 

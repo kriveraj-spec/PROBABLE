@@ -216,9 +216,11 @@ def calificar(filas: list[dict], c: pd.DataFrame, ahora: datetime) -> int:
 
 def marcador(filas: list[dict]) -> dict:
     """Cómo le va en vivo donde puso un número distinto de lo normal, contra no haber leído nada."""
-    x = [e for e in validas(filas) if e.get("manda")]
+    todas = validas(filas)
+    x = [e for e in todas if e.get("manda")]
     if not x:
-        return {"casos": 0}
+        return {"casos": 0, "sin_cambio": len(todas), "sin_cambio_fuertes": int(sum(e["fuerte"] for e in todas)),
+                "sin_cambio_normal": round(float(sum(e["vara"] for e in todas)), 1)}
     y, p, v = (np.array([e[k] for e in x], float) for k in ("fuerte", "prob", "vara"))
     return {"casos": len(x), "sesiones": len({e["sesion"] for e in x}), "prometido": round(float(p.mean()), 4), "paso": round(float(y.mean()), 4),
             "vara": round(float(v.mean()), 4), "mejora_%": round(100 * float(1 - ((y - p) ** 2).mean() / max(((y - v) ** 2).mean(), 1e-9)), 1)}

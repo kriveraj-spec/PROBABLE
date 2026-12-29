@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 152 hipótesis (10306 variantes en diseño) y 130 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 153 hipótesis (10308 variantes en diseño) y 130 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1048,3 +1048,9 @@ Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pr
 Usa clase y hora de los avisos 8-K de unas 500 empresas de EE. UU., 2016-2024, con frecuencia diaria.
 En diseño no la superó: p = 0.967 (umbral 0.05), exceso medio -0.295 %, 1 variante(s). Se anota la verificación 2022–24 de la única opción elegida con 2016–21 (cambios de estatutos): 588 casos, −29,5 pb netos por operación. En 2016–21 las siete opciones con 300 casos o más pierden, entre −1,5 y −19,5 pb. La potencia es la de por defecto.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_OK1_resultados.md`.
+
+### LAB-MM13: En enero el precio de los fondos cerrados no municipales se acerca al valor de lo que tienen, por el fin de las ventas de diciembre por impuestos
+
+Usa precio y valor diario de fondos cerrados no municipales en Yahoo, 17 eneros 2008–2024; las dos salidas y exigencias de LAB-MM9, con Holm, y cuatro ataques escritos antes, con frecuencia anual.
+En diseño la superó: p = 0.008 (umbral 0.05), exceso medio +0.780 %, 2 variante(s). P de P1 ajustada por Holm. Pasan las dos salidas: +78 pb netos hasta la 4.ª sesión de enero y +125 hasta fin de mes (p 0,017), 17 eneros. No aguantan costo doble: +48 (p 0,077) y +95 (p 0,057). Aguantan entrar un día después, quitar el mejor enero y medirlo en dinero contra SPY, HYG e IEF (+99 y +212). Desde 2016 quedan +38 y +51. Misma causa que LAB-MM3 y LAB-MM9. No se usa. Se repitió la corrida al corregir los repartos, con el mismo veredicto. La etiqueta es el commit con las reglas, antes de correr.
+Estimación interna de ventaja: 5.0 %. Decisión: **candidata: siguiente fase pre-registrada**. Detalle en `investigacion/LAB_MM13_resultados.md`.

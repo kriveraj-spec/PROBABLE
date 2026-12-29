@@ -11,6 +11,40 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 - **Los cerebros:** nueve especialistas dicen lo último que vieron. No votan aquí: solo el consejo junta y decide, con sus reglas de siempre.
 - **Qué no hace:** no manda órdenes, no cambia libros ni pesos y no estima el tiempo probable al objetivo (va en otro estudio). Solo biblioteca estándar, sin IA de pago.
 - **Dónde:** `coordinacion/Vigia.md` en la rama `vigia`; también «¿cómo van todas las operaciones?» a la mente.
+## 29 de diciembre de 2026 · Claude · Las miles de cuentas se trabaron en su primera hora: arreglo y aviso solo
+
+- **Qué pasó:** arrancaron a las 9:35 de Lima y se trabaron a las 9:45. Un dato que solo aparece con dibujos reales no se podía guardar, y la prueba automática usaba una lista de dibujos vacía. Volvieron a las 10:25 y recalcularon la mañana ([PR 328](https://github.com/kriveraj-spec/probable/pull/328)).
+- **Pedido de Rivera:** «que no pasen esas cosas, corrige y aprende».
+- **Qué cambia:** cada madrugada se ensaya la última sesión completa con precios y dibujos reales, en los tres grupos de mercados. Si una vuelta falla, toma el código nuevo de main, lo intenta otra vez y, si sigue mal, lo escribe arriba de su informe. Si el día termina con alguna trabada, la corrida queda en rojo.
+- **Lección:** L-OP1.
+
+## 29 de diciembre de 2026 · Claude · Revisión de la mañana: qué hace sola la indagación y su límite
+
+- **Lecturas:** 26 el 28 de diciembre (UTC), sin fuentes caídas. Calificó 25 casos en que leyó algo sin esperar nada fuera de lo normal: ninguno se movió fuerte y lo normal eran 7. Decía «todavía no venció ninguna expectativa»; ahora lo cuenta.
+- **Madrugada:** el reloj propio del experimentador llegó una sola vez, a las 13:22 UTC. Ahora también lo despiertan el investigador (07:39 ese día) y el footprint (11:21). La regla de una primera tanda por día y cuatro horas entre las demás no cambia.
+- **Sombra:** no anotó nada nuevo porque ya tenía anotado todo lo que vence en cinco sesiones. No es una falla.
+- **Límite de la búsqueda:** tras 104 comprobaciones, el examen de 2022–24 pide p cercano a 0,00001. Casi nada nuevo puede pasar ahí, y no se relaja.
+- **Un juez aparte solo con datos futuros, descartado por ahora:** aun si la ganancia vista en 2022–24 fuera real y completa, la mejor idea de cada tema pediría unos 53 casos (empleo, 7,7 al año), 111 (subastas, 21,7 al año) o 48 (petróleo, 4 al año). Son de 5 a 12 años. Con la mitad de la ganancia, cuatro veces más. Cuenta: una cola, 5 % repartido en ocho temas, 80 % de potencia.
+- **Siguiente:** información distinta del precio y efectos que se repitan en muchos activos y fechas a la vez; ahí los casos llegan antes. No toca órdenes.
+
+## 29 de diciembre de 2026 · Claude · Blood entra en dos simulaciones, con Python de respaldo
+
+- **Origen:** Rivera pidió probar el lenguaje Blood y luego integrarlo donde convenga, sin cambiar todo PROBABLE.
+- **Las miles de cuentas** (`probable/miles.py`): 14 sesiones inventadas bajan de unos 2,2 a 0,8 s, con todos los números idénticos.
+- **El control de suerte del laboratorio** (`bootstrap_max_t`): primero se reescribió en NumPy, por lotes. Los valores p salen iguales a los de antes y la t difiere menos de 1e-14. Con 108 reglas y 2.000 repeticiones, el cálculo entero bajó de unos 0,8 a 0,2 s. Blood gana poco más ahí: su parte tarda 0,13 s contra 0,15 s de NumPy.
+- **Cómo se usa:** `bash herramientas/compilar_blood.sh` (Linux, versión 0.0.26 fija y con su huella). Sin compilar, o con `PROBABLE_BLOOD=0`, corre Python.
+- **Qué no cambia:** los flujos en vivo no compilan Blood, así que siguen en Python. Nada de lo que manda órdenes lo usa. En Windows también corre Python.
+- **Cuidado:** Blood es pre-alfa y puede romper compatibilidad; no subir de versión sin pasar `tests/test_blood.py`.
+
+## 29 de diciembre de 2026 · Claude · Los demás fondos cerrados también rebotan en enero, pero no aguantan costo doble (LAB-MM13)
+
+- **Idea:** si el rebote de enero viene del fin de las ventas por impuestos, debe verse en los fondos cerrados no municipales. Se mide cuánto se acerca su precio al valor de lo que tienen. Mismas salidas y exigencias de LAB-MM9, con cuatro ataques escritos antes de correr ([protocolo](../investigacion/LAB_MM13.md)).
+- **Resultado:** pasan las dos salidas en 17 eneros de 2008 a 2024: +78 pb hasta la 4.ª sesión (p 0,004) y +125 hasta fin de mes (p 0,017), después de costos ([resultados](../investigacion/LAB_MM13_resultados.md)). Desde 2016 quedan +38 y +51.
+- **Ataques:** aguanta tres de cuatro. Con costo doble queda en +48 (p 0,077) y +95 (p 0,057).
+- **Corrección:** la primera corrida trataba mal los repartos de dinero; lo encontró la revisión de Codex. Al arreglarlo, el resultado casi no se movió.
+- **Qué cambia:** nada en vivo. Como no aguantó todo, no se anota lista para enero de 2027. Refuerza la causa de LAB-MM3 y LAB-MM9, que ya se siguen sin órdenes.
+- **No se corrió:** el rebote de las acciones que salen del S&P 500, por falta de casos con datos gratis.
+- **Lección:** L-MM13.
 
 ## 29 de diciembre de 2026 · Claude · Seguir los avisos oficiales de las empresas no gana (LAB-OK1)
 

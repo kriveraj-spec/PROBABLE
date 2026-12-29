@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 
 import numpy as np
 import pandas as pd
@@ -178,7 +178,8 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     monkeypatch.setattr(hc, "SALIDA", tmp_path / "s")
     monkeypatch.setitem(hm.CASOS, "bolsa", replace(hm.CASOS["bolsa"], desde=s.index[-2].date()))
     monkeypatch.setattr(hm, "_velas", lambda ahora, k: (v.loc[v.timestamp + cu.VELA <= pd.Timestamp(ahora)], s, None))
-    monkeypatch.setattr(hm, "dibujos", list)
+    ps = [{"id": x, "activo": x, "creado": "2024-01-01T00:00:00Z", "vence": "2024-03-01T00:00:00Z", "sube": 0.6} for x in mi.BOLSA.activos]
+    monkeypatch.setattr(hm, "dibujos", lambda: ps)
     hoy = s.index[-1].date().isoformat()
 
     def en(vela: int) -> datetime:
@@ -187,6 +188,7 @@ def test_una_sesion_en_vivo_de_principio_a_fin(mundo, monkeypatch, tmp_path):
     ruta = tmp_path / "s" / f"miles_casos_{hoy}.jsonl"
     antes = ruta.read_text(encoding="utf-8")
     assert antes and all("precio" not in json.loads(x) for x in antes.splitlines())
+    assert {json.loads(x)["dibujo_de_acuerdo"] for x in antes.splitlines()} == {True, False}
     assert not (tmp_path / "s" / f"miles_{hoy}.npz").exists()
     assert (tmp_path / "s" / f"miles_{s.index[-2].date()}.npz").exists()  # la de ayer, que faltaba, se completa
     assert hm.vivo(en(-1))
@@ -292,12 +294,11 @@ def test_donde_no_hubo_negocio_se_paga_el_primer_precio_que_aparece():
     assert R.sale[0, 0, 15, a] == 24 and R.sale[0, 0, 14, a] == 24 and R.sale[0, 0, 13, a] == 20
 
 
-def test_cripto_en_vivo_a_cualquier_hora(monkeypatch, tmp_path):
+def _cripto_en_vivo(monkeypatch, tmp_path) -> pd.DataFrame:
     s, v = _cripto()
-    k = replace(hm.CASOS["cripto"], desde=s.index[-2].date())
+    k = replace(hm.CASOS["cripto"], desde=s.index[-2].date(), carpeta=tmp_path)
     monkeypatch.setitem(hm.CASOS, "cripto", k)
     monkeypatch.setattr(hm.Caso, "historia", tmp_path / "h.npz")
-    monkeypatch.setattr(hm.Caso, "informe", tmp_path / "Miles_cripto.md")
     monkeypatch.setattr(hc, "SALIDA", tmp_path)
     monkeypatch.setattr(hc, "RAIZ", tmp_path)
     monkeypatch.setattr(hm, "dibujos", list)
@@ -305,8 +306,54 @@ def test_cripto_en_vivo_a_cualquier_hora(monkeypatch, tmp_path):
     monkeypatch.setattr(cripto, "diarias", lambda activos, hoy: v.assign(fecha=v.timestamp.dt.date).groupby(["symbol", "fecha"]).agg(high=("high", "max"), low=("low", "min"), close=("close", "last")).reset_index())
     nombres = tuple(mi.senales(mi.mercado(v, s, None, k.u), k.u))
     np.savez(tmp_path / "h.npz", sumas=np.zeros((7, 3250)), nombres=np.array(nombres), espera=np.zeros((len(nombres), 2, 3)), cumple=np.zeros((len(nombres), 2, 3)))
-    ahora = s.market_open.iloc[-1] + pd.Timedelta(hours=5, minutes=3)
     monkeypatch.setattr(hm.Caso, "sesiones", lambda self, a, b, sesiones=hm.Caso.sesiones: sesiones(self, max(a, date(2024, 3, 1)), b))
+    return s
+
+
+def test_el_ensayo_ve_el_fallo_del_29_de_diciembre(monkeypatch, tmp_path):
+    """Con un dibujo de verdad, el acuerdo salía como booleano de numpy, no se podía guardar y las cuentas se trababan."""
+    s = _cripto_en_vivo(monkeypatch, tmp_path)
+    ps = [{"id": a, "activo": a, "creado": "2026-12-29T00:00:00Z", "vence": "2026-12-30T00:00:00Z", "sube": 0.6, "plazo": "dia"} for a in hm.CASOS["cripto"].u.activos]
+    monkeypatch.setattr(hm, "dibujos", lambda: ps)
+    k, ahora = hm.CASOS["cripto"], (s.market_close.iloc[-1] + pd.Timedelta(hours=1)).to_pydatetime().astimezone(UTC)
+    antes = sorted(tmp_path.rglob("*miles*"))
+    hm.ensayo("cripto", ahora)
+    assert hm.CASOS["cripto"] is k and hc.SALIDA == tmp_path and hm.dibujos() is ps and sorted(tmp_path.rglob("*miles*")) == antes  # no deja rastro
+    monkeypatch.setattr(hm, "bool", np.bool_, raising=False)
+    with pytest.raises(TypeError):
+        hm.ensayo("cripto", ahora)
+    monkeypatch.setattr(hm, "dibujos", list)  # si los dibujos no llegan, el ensayo usa unos de muestra y lo ve igual
+    with pytest.raises(TypeError):
+        hm.ensayo("cripto", ahora)
+    assert hm.CASOS["cripto"] is k
+
+
+def test_si_falla_al_cerrar_el_intento_siguiente_rehace_el_informe(monkeypatch, tmp_path):
+    s = _cripto_en_vivo(monkeypatch, tmp_path)
+    cierre = (s.market_close.iloc[-1] + pd.Timedelta(minutes=1)).to_pydatetime().astimezone(UTC)
+    informe = hm.informe
+    monkeypatch.setattr(hm, "informe", lambda r: 1 / 0)
+    with pytest.raises(ZeroDivisionError):
+        hm.vivo(cierre, "cripto")
+    assert not list(tmp_path.glob("miles_cripto_20*.npz"))
+    monkeypatch.setattr(hm, "informe", informe)
+    assert hm.vivo(cierre, "cripto") and (tmp_path / "Miles_cripto.md").exists() and len(list(tmp_path.glob("miles_cripto_20*.npz"))) == 2
+
+
+def test_si_se_traba_lo_dice_una_vez_arriba_del_informe(monkeypatch, tmp_path):
+    monkeypatch.setitem(hm.CASOS, "global", replace(hm.CASOS["global"], carpeta=tmp_path))
+    ruta = tmp_path / "Miles_global.md"
+    ruta.write_text("# Miles\n", encoding="utf-8")
+    t = datetime(2026, 12, 29, 14, 45, tzinfo=UTC)
+    hm.trabada("global", "Traceback\nTypeError: algo\n", t)
+    hm.trabada("global", "otro", t + timedelta(minutes=5))
+    x = ruta.read_text(encoding="utf-8")
+    assert x.startswith(hm.AVISO) and "29-12 09:45" in x and "TypeError: algo" in x and x.endswith("# Miles\n") and x.count(hm.AVISO) == 1
+
+
+def test_cripto_en_vivo_a_cualquier_hora(monkeypatch, tmp_path):
+    s = _cripto_en_vivo(monkeypatch, tmp_path)
+    ahora = s.market_open.iloc[-1] + pd.Timedelta(hours=5, minutes=3)
     assert hm.vivo(ahora.to_pydatetime().astimezone(UTC), "cripto")
     r = json.loads((tmp_path / "miles_cripto.json").read_text(encoding="utf-8"))
     assert r["sesiones"] == 2 and r["operaciones_hoy"] > 0 and r["vara"] == "BTC"

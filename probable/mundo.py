@@ -89,6 +89,10 @@ def importantes(s: mente.Saber, desde: datetime, mios: dict[str, str]) -> list[d
 
 
 def _marcador(m: dict) -> str:
+    if not m.get("casos") and (n := m.get("sin_cambio")):
+        return (f"Ya revisé {n} casos en que leí algo sin esperar nada fuera de lo normal: se movió fuerte en {m['sin_cambio_fuertes']} "
+                f"y lo normal eran {m['sin_cambio_normal']:.0f}. "
+                "Todavía no venció ninguno en que sí esperara algo distinto.")
     if not m.get("casos"):
         return "Todavía no venció ninguna expectativa mía; las anoto antes de abrir y las reviso al cierre."
     cola = " Aún es poco para creerle." if m["casos"] < 100 or m["sesiones"] < 20 else ""
