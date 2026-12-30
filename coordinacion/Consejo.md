@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-29 08:24 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-30 02:25 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -9,6 +9,7 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 | acciones contra bonos el día del informe de empleo, con el mercado al alza | sí | 0.7 | espero +2.7 pb tras encoger (88 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246) |
 | bajo más bajo con más volumen, idea de Rivera | no | 0.0 | no pasó su prueba (LAB-R10); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | bajo más bajo con menos volumen, idea de Rivera | no | 0.0 | no pasó su prueba (LAB-R10); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| seguir a los traders de cripto que venían ganando (Hyperliquid) | no | 0.0 | no pasó su prueba (LAB-HL2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | copiar lo que compran inversores famosos, activistas y congresistas | no | 0.0 | no pasó su prueba (LAB-T4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | informe COT de los comerciales («smart money») | no | 0.0 | no pasó su prueba (LAB-COT1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | mis cuentas simuladas que aprenden por razón | no | 0.0 | no vota dirección: la uso para contrastar |
@@ -27,8 +28,10 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 | bala de plata de ICT, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | barrido de liquidez (CRT / Turtle Soup), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | calendario de energía, de Lay Quant | no | 0.0 | no pasó su prueba (LAB-R8); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| cambio de tendencia con estructura diaria en divisas, de Algovibes | no | 0.0 | no pasó su prueba (LAB-R12); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | ciclo de los sectores en el mes, de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R7); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | correlaciones que se aceleran, de Quantpedia | no | 0.0 | no pasó su prueba (LAB-R4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
+| comprar la cripto que cae 15 % en 24 horas, de Jack's Backtesting | no | 0.0 | no vota dirección: la uso para contrastar |
 | comprar dólares antes de la fijación de Tokio, de Bessho y otros | no | 0.0 | no vota dirección: la uso para contrastar |
 | vender dólares tras la fijación de Tokio, de Algovibes | no | 0.0 | no pasó su prueba (LAB-R9); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | vender el hueco a la baja, de QuantRocket | no | 0.0 | no pasó su prueba (LAB-R4); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
