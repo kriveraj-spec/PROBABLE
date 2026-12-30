@@ -502,3 +502,21 @@ def test_solo_se_reparten_nuevas_si_hay_tabla(monkeypatch):
         _, n = hm.decidir([], _uno("SPY"), vs, {}, {}, 1e5, AHORA, True, True, tabla=tabla)
         n = [o for o in n if o["lectura"] in mk.LECTURAS]
         assert n and all((o.get("maneja") == "opciones") is hay for o in n)
+
+
+def test_si_escoger_falla_el_freno_del_plan_igual_vende(monkeypatch, capsys):
+    from probable import opciones as op
+    vs, _ = _spy_y_btc()
+    v = vs["SPY"] = vs["SPY"].assign(volume=1.0, low=vs["SPY"].close)
+    p = float(v.close.iloc[-1])
+    base = _op(1.0) | {"simbolo": "SPY", "grupo": "EE. UU.", "lectura": "tendencia", "plazo": "larga", "precio": p * 1.1, "objetivo": p * 1.5, "freno": p * 0.5,
+                       "vence": 130, "vela": v.timestamp.iloc[-3].isoformat(), "maneja": "opciones", "plan": {"objetivo": p * 1.5, "freno": p * 1.01}}
+    def falla(*a):
+        raise ValueError("roto")
+    for f in ("decidir", "segun_plan", "contar"):
+        monkeypatch.setattr(op, f, falla)
+    vendida = base | {"id": "v", "cerrada": "x"}
+    cierran, _ = hm.decidir([base, vendida], {"SPY": "EE. UU."}, vs, {}, {}, 1e5, AHORA, True, True, tabla={})
+    assert [m for _, m in cierran] == ["tocó su freno"] and "::warning::" in capsys.readouterr().out
+    d = {"ops": [base], "inicio": {"valor": 1e5, "fecha": "2026-12-28T00:00:00+00:00", "spy": p}}
+    assert "PROBABLE en todos los mercados" in hm.informe(d, {"SPY": "EE. UU."}, 1e5, p, [], AHORA)

@@ -158,13 +158,19 @@ def test_el_plan_se_sigue_anotando_despues_de_sacarla():
 
 
 def test_el_marcador_descuenta_lo_que_hizo_spy():
-    o = _abierta(cerrada="h1", precio_salida=101.0, spy_sale=600.0, usd_entrada=10, segun_plan={"precio": 98.0, "hora": "h3", "motivo": "x", "spy": 606.0})
+    o = _abierta(cerrada="h1", precio_salida=100.7, precio_vela=101.0, spy_sale=600.0, usd_entrada=10, segun_plan={"precio": 98.0, "hora": "h3", "motivo": "x", "spy": 606.0})
     m = op.marcador([o, _abierta()])
     assert m["casos"] == 1 and m["contra_plan"] == pytest.approx(1e4 * (np.log(101 / 98) + np.log(606 / 600)), abs=0.1)
 
 
+def test_si_no_se_aparto_del_plan_la_diferencia_es_cero():
+    o = _abierta()
+    assert op.decidir(o, 97.0, 5, False, 3, {}, 600.0, "h1") == "tocó su freno"
+    assert op.marcador([o | {"cerrada": "h1", "precio_salida": 96.8}])["contra_plan"] == 0
+
+
 def test_cuenta_en_simple_lo_que_decidio():
-    o = _abierta(cerrada="h1", precio_salida=101.0, spy_sale=600.0, segun_plan={"precio": 98.0, "hora": "h3", "motivo": "x", "spy": 606.0})
+    o = _abierta(cerrada="h1", precio_salida=100.7, precio_vela=101.0, spy_sale=600.0, segun_plan={"precio": 98.0, "hora": "h3", "motivo": "x", "spy": 606.0})
     assert "Todavía" in " ".join(op.contar([_abierta()])) and "1 operación" in " ".join(op.contar([o]))
     assert op.contar([]) == []
 

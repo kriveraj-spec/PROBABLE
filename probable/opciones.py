@@ -95,14 +95,15 @@ def decidir(o: dict, precio: float, velas: int, rota: bool, fuerza: int | None, 
                     o["objetivo"], o["freno"] = cambiar(que, precio, normal, o["objetivo"], o["freno"])
                     motivo = None
     if motivo:
-        o |= {"vender": motivo, "spy_sale": spy}
+        o |= {"vender": motivo, "precio_vela": precio, "spy_sale": spy}
     return motivo
 
 
 def marcador(ops: list[dict]) -> dict:
-    """Las que ya terminaron de las dos formas. Positivo: escoger dejó más que el plan."""
-    x = [o for o in ops if o.get("maneja") == "opciones" and o.get("cerrada") and not o.get("anulada") and o.get("segun_plan") and o.get("precio_salida")]
-    mas = [1e4 * float(np.log(o["precio_salida"] / o["segun_plan"]["precio"]) - (np.log(o["spy_sale"] / o["segun_plan"]["spy"])
+    """Las que ya terminaron de las dos formas. Positivo: escoger dejó más que el plan.
+    Vela contra vela: así el llenado no carga solo a un lado y, si no se apartó del plan, da 0."""
+    x = [o for o in ops if o.get("maneja") == "opciones" and o.get("cerrada") and not o.get("anulada") and o.get("segun_plan") and o.get("precio_vela")]
+    mas = [1e4 * float(np.log(o["precio_vela"] / o["segun_plan"]["precio"]) - (np.log(o["spy_sale"] / o["segun_plan"]["spy"])
            if o.get("spy_sale") and o["segun_plan"].get("spy") else 0.0)) for o in x]
     return {"casos": len(x), "cambio": sum(bool(o.get("opciones")) for o in x), "contra_plan": round(float(np.mean(mas)), 1) if x else None}
 

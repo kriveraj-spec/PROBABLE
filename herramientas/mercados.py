@@ -201,11 +201,13 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                 for o in ops:  # las que ya vendió y su plan todavía tendría abiertas
                     if (o.get("maneja") and o.get("cerrada") and not o.get("anulada") and "segun_plan" not in o
                             and (o["simbolo"], o["lectura"], o["plazo"]) == (s, lectura, plazo)):
-                        op.segun_plan(o, precio, int((v.timestamp > pd.Timestamp(o["vela"])).sum()), rota, spy, hora)
+                        _intentar(op.segun_plan, o, precio, int((v.timestamp > pd.Timestamp(o["vela"])).sum()), rota, spy, hora)
                 for o in suyas:
                     velas_pasadas = int((v.timestamp > pd.Timestamp(o["vela"])).sum())
                     if o.get("maneja"):
-                        motivo = op.decidir(o, precio, velas_pasadas, rota, None if ciego else _fuerza(v, vs.get("SPY"), n), tabla or {}, spy, hora)
+                        fuerza = None if ciego else _intentar(_fuerza, v, vs.get("SPY"), n)
+                        motivo = _intentar(op.decidir, o, precio, velas_pasadas, rota, fuerza, tabla or {}, spy, hora,
+                                           si_falla=lambda o=o, k=velas_pasadas, r=rota, p=precio: mk.salida(o | (o.get("plan") or {}), p, k, r))
                     else:
                         motivo = mk.salida(o, precio, velas_pasadas, rota)
                     if motivo:
@@ -236,6 +238,15 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                 nuevas.append(o)
                 puesto += o["usd_entrada"]
     return cierran, nuevas
+
+
+def _intentar(f, *a, si_falla=lambda: None):
+    """Escoger es un añadido: si falla se avisa y la cuenta sigue con el plan, sin perder la pasada."""
+    try:
+        return f(*a)
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::escoger la mejor opción falló ({f.__name__}): {type(e).__name__}: {str(e)[:160]}")
+        return si_falla()
 
 
 def _fuerza(v: pd.DataFrame, spy: pd.DataFrame | None, n: int) -> int | None:
@@ -459,7 +470,7 @@ def informe(d: dict, uni: dict[str, str], valor: float, spy: float | None, hecho
         "## Por mercado", "", cab.format("mercado"), *_tabla(reales, lambda o: o["grupo"]), "",
         "## Por razón", "", cab.format("razón"), *_tabla(reales, lambda o: mk.razon(o["lectura"], o.get("plazo", "")).strip()),
         *_tabla(monedas, lambda o: "moneda al aire (control, sin órdenes)"), "",
-        *(["## Escoger la mejor opción en cada revisión", "", *(f"- {x}" for x in escoge), ""] if (escoge := op.contar(ops)) else []),
+        *(["## Escoger la mejor opción en cada revisión", "", *(f"- {x}" for x in escoge), ""] if (escoge := _intentar(op.contar, ops)) else []),
         "Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero subiendo.", "",
         "## Última pasada", "", *([f"- {x}" for x in hecho] or ["- Nada que cambiar."]), ""])
 
