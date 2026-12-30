@@ -184,7 +184,14 @@ def de_senales(consejo: list[dict], sombra: list[dict], hoy: date) -> tuple[list
             ent, sal = date.fromisoformat(r["entrada"]), date.fromisoformat(r["salida"])
             x = _op(f"señales, {quien}", r["clave"], "–", r.get("nombre") or r.get("descripcion", ""), r["entrada"], 1, None, None, horario(sal)[1],
                     apuesta=r.get("accion") == "APOSTAR", entra=r["entrada"])
-            (vienen if ent > hoy else abiertas if sal >= hoy else sin_nota).append(x)
+            # Una idea que sale antes de su evento se califica cuando el evento pasa (sombra_mente.calificar): hasta entonces no le falta nota.
+            nota = max(sal, date.fromisoformat(r.get("evento_fecha") or r["salida"]))
+            if ent > hoy:
+                vienen.append(x)
+            elif sal >= hoy:
+                abiertas.append(x)
+            elif nota < hoy:
+                sin_nota.append(x | {"nota": horario(nota)[1].isoformat()})
     return abiertas, vienen, sin_nota
 
 
@@ -215,6 +222,32 @@ def plan(o: dict, ahora: datetime) -> dict:
     else:
         estado = "adelantada" if camino >= MITAD and camino > usado else "en plan"
     return {"tiempo_pct": round(100 * usado), "camino_pct": round(100 * camino), "plan": estado}
+
+
+def recordar(ops: list[dict], previas: dict[str, dict], ahora: datetime, todo: bool = True) -> dict[str, dict]:
+    """Lo mejor y lo peor que se le vio a cada operación abierta y cuándo; se lo apunta también a la operación. Sin eso no se
+    sabe si una que va en cero nunca subió o ya devolvió su ganancia. Solo cuenta lo visto por el vigía, no lo anterior.
+    `todo`: se pudo leer todo; si no, se guarda la memoria de las que faltan en vez de darlas por cerradas."""
+    hora = ahora.isoformat(timespec="seconds")
+    out = {} if todo else dict(previas)
+    for o in ops:
+        k, va = o["clave"], o["va_pct"]
+        h = previas.get(k)
+        if va is not None:
+            h = dict(h) if h else {"mejor_pct": va, "mejor_hora": hora, "peor_pct": va, "peor_hora": hora, "vista_desde": hora}
+            if va > h["mejor_pct"]:
+                h |= {"mejor_pct": va, "mejor_hora": hora}
+            if va < h["peor_pct"]:
+                h |= {"peor_pct": va, "peor_hora": hora}
+        if not h:
+            continue
+        out[k] = h
+        o |= h
+        if o.get("objetivo") and o.get("entrada") and va is not None:
+            mejor = h["mejor_pct"] / (100 * (o["objetivo"] / o["entrada"] - 1))
+            o["mejor_camino_pct"] = round(100 * mejor)
+            o["devolvio"] = mejor >= MITAD and va <= 0
+    return out
 
 
 # ---------------------------------------------------------------- lo que está mal
@@ -250,7 +283,7 @@ def revisar_operaciones(ops: list[dict], sin_nota: list[dict], pares: list[dict]
             out.append(_aviso(f"par|{fecha}|{par}", f"al par {par} le cerraron una mitad antes de tiempo; queda abierto {quedan} hasta el {sale}: "
                               "ya no mide la señal", False))
     for x in sin_nota:
-        if cierres(_t(x["limite"]), ahora) >= 2:
+        if cierres(_t(x["nota"]), ahora) >= 2:
             out.append(_aviso(f"nota|{x['clave']}", f"«{x['que']}» terminó el {x['limite'][:10]} y todavía no tiene nota", False))
     return out
 
@@ -349,6 +382,12 @@ def resumen(ops: list[dict]) -> list[dict]:
     return out
 
 
+def va_mercados(md: str) -> float | None:
+    """Lo que el informe de la cuenta de todos los mercados dice que gana (+) o pierde (-), en US$."""
+    m = re.search(r"Va (ganando|perdiendo) US\$ ([+-]?)([\d,]*\.?\d+)", md)
+    return None if m is None else float(m[3].replace(",", "")) * (-1 if m[1] == "perdiendo" or m[2] == "-" else 1)
+
+
 def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float], mercados_md: str = "",
            relleno: list[dict] | None = None) -> list[dict]:
     """Cuánto lleva cada cuenta desde que empezó, con el último valor que publicó, cuánto habría dado quedarse con SPY y
@@ -366,8 +405,8 @@ def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float
             out[-1] |= {"vale": u["patrimonio"], "quieto": max(u["patrimonio"] - u["usado_por_otros"] - puesto, 0.0)}
     if mercados.get("inicio") and mercados.get("valor"):
         i, (dia, v) = mercados["inicio"], mercados["valor"][-1]  # el libro solo guarda el primer valor de cada día
-        if m := re.search(r"Va ganando US\$ ([+-][\d,.]*\d)", mercados_md):  # el de la última pasada está en su informe
-            v = i["valor"] + float(m[1].replace(",", ""))
+        if (va := va_mercados(mercados_md)) is not None:  # el de la última pasada está en su informe
+            v = i["valor"] + va
         out.append({"cuenta": "todos los mercados", "inicio": i["valor"], "va": v - i["valor"], "desde": i["fecha"][:10], "dato": dia,
                     "spy_pct": 100 * (spy / i["spy"] - 1) if spy and i.get("spy") else None, "vale": v,
                     "quieto": max(v - sum(o["cantidad"] * precios.get(o["simbolo"], o["precio"]) for o in mercados.get("ops", [])
@@ -395,7 +434,7 @@ def redactar(ahora: datetime, ops: list[dict], vienen: list[dict], vivos: dict[s
     dichos = sorted((a for a in vivos.values() if a["dicho"]), key=lambda a: (not a["grave"], a["desde"]))
     reales = [o for o in ops if not o.get("control")]
     L = [f"# El vigía de PROBABLE · {lima(ahora)} de Lima (simulación)", "",
-         "Sigue todas las operaciones abiertas y las que vienen. Mira y avisa: no manda órdenes.", "",
+         "Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.", "",
          f"**{len(reales)} operaciones abiertas** y {len(ops) - len(reales)} de control al azar. " +
          (f"**{len(dichos)} cosas por atender.**" if dichos else "Nada trabado."), "", "## Por atender", ""]
     L += [f"- {'🔴' if a['grave'] else '🟡'} {a['texto']}. Visto desde el {lima(_t(a['desde']))}." for a in dichos] or ["- Nada."]
@@ -416,10 +455,14 @@ def redactar(ahora: datetime, ops: list[dict], vienen: list[dict], vivos: dict[s
     L += ["", "## Las que tienen hora de salida, contra su plan", "",
           (", ".join(f"{n} {k}" for k, n in fuera.most_common()) + "." if fuera else "Sin precios para comparar con el plan."), "",
           ("Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y "
-          "recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar."), "", "| activo | por qué | libro | va | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |",
-          "|---|---|---|---:|---:|---:|---:|---:|---|---|"]
-    L += [f"| {o['activo']}{' (en contra)' if o['lado'] < 0 else ''} | {o['que']} | {o['libro']} | {_n(o['va_pct'])} | {_n(o.get('falta_pct'))} | "
-          f"{_n(o.get('al_freno_pct'))} | {_p(o.get('tiempo_pct'))} | {_p(o.get('camino_pct'))} | {o.get('plan', '–')} | {lima(_t(o['limite']))} |" for o in con[:30]] or ["| – | ninguna | | | | | | | | |"]
+          "recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira."), "",
+          "| activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |",
+          "|---|---|---|---:|---:|---:|---:|---:|---:|---|---|"]
+    L += [f"| {o['activo']}{' (en contra)' if o['lado'] < 0 else ''} | {o['que']} | {o['libro']} | {_n(o['va_pct'])} | {_n(o.get('mejor_pct'))} | {_n(o.get('falta_pct'))} | "
+          f"{_n(o.get('al_freno_pct'))} | {_p(o.get('tiempo_pct'))} | {_p(o.get('camino_pct'))} | {o.get('plan', '–')} | {lima(_t(o['limite']))} |" for o in con[:30]] or ["| – | ninguna | | | | | | | | | |"]
+    if dev := [o for o in con if o.get("devolvio")]:
+        L += ["", "Llegaron a la mitad del camino o más y ya devolvieron esa ganancia: "
+              + ", ".join(f"{o['activo']} (llegó a {_n(o['mejor_pct'])}, va {_n(o['va_pct'])})" for o in dev[:10]) + "."]
     if len(con) > 30:
         L += ["", f"Y {len(con) - 30} con salida más adelante (en salidas/vigia.json)."]
     sen, ideas = [o for o in ops if o["libro"] == "señales, consejo"], [o for o in ops if o["libro"] == "señales, ideas propias"]
