@@ -20,7 +20,7 @@ import requests
 from herramientas import labmm10, labmm11
 from herramientas.labmm3 import RAIZ
 from herramientas.labmm8 import archivo
-from herramientas.labmm9 import CORTE, LISTA, fondos, ventanas
+from herramientas.labmm9 import CORTE, LISTA, fondos
 from probable.adaptador_comparador import calendario_nyse
 
 RESULTADOS = RAIZ / "investigacion" / "COSTO_FONDOS_resultados.md"
@@ -36,14 +36,15 @@ GRUPOS = ("municipales", "municipales más baratos", "otros")
 def dias(ses: list[date]) -> list[tuple[date, str]]:
     """Primera sesión de febrero, mayo, agosto y noviembre, y la penúltima de cada diciembre."""
     primeras = [(b, "trimestre") for a, b in itertools.pairwise(ses) if a.month != b.month and b.month in TRIMESTRES]
-    fin = [(e, "fin de año") for e, _, _ in ventanas([d for d in calendario_nyse(date(2007, 11, 1), date(2024, 12, 31))], 1) if e >= ses[0]]
+    dic = {y: [d for d in ses if (d.year, d.month) == (y, 12)] for y in {d.year for d in ses}}
+    fin = [(d[-2], "fin de año") for d in dic.values() if d]
     return sorted(primeras + fin)
 
 
 def medio_ancho(filas: list[dict]) -> float | None:
     """Mediana de la mitad de la distancia, en pb del precio medio. Sin cotizaciones sanas, nada."""
     x = [1e4 * (q["ap"] - q["bp"]) / (q["ap"] + q["bp"]) for q in filas
-         if q["bp"] > 0 and 0 < q["ap"] - q["bp"] <= ANCHO * (q["ap"] + q["bp"]) / 2]
+         if q["bp"] > 0 and 0 <= q["ap"] - q["bp"] <= ANCHO * (q["ap"] + q["bp"]) / 2]
     return float(pd.Series(x).median()) if x else None
 
 
@@ -101,7 +102,7 @@ def main(carpeta: str) -> None:
     partes = {"2016–2019, trimestres": viejo & (t.fecha < date(2020, 1, 1)) & (t.tipo == "trimestre"),
               "2020–2024, trimestres": viejo & (t.fecha >= date(2020, 1, 1)) & (t.tipo == "trimestre"),
               "2016–2024, trimestres": viejo & (t.tipo == "trimestre"), "2016–2024, fin de diciembre": viejo & (t.tipo == "fin de año"),
-              "2025–2026, trimestres": ~viejo}
+              "2025–2026, trimestres": ~viejo & (t.tipo == "trimestre"), "2025, fin de diciembre": ~viejo & (t.tipo == "fin de año")}
     r = {g: {k: resumen(t[f & (t.grupo == g)]) for k, f in partes.items() if (f & (t.grupo == g)).any()} for g in GRUPOS}
     unicas = t[t.grupo != "municipales más baratos"]
     txt = ["# Costo real de los fondos cerrados · resultados", "",
