@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5408** en 39 tanda(s).
+- Experimentos probados en total: **5410** en 40 tanda(s).
 - Pasaron el diseño: 126. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 126 (nivel de la próxima: 0.0000).
@@ -13,14 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-3af93c2e03 | Comprar las empresas grandes con peor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), y mantener 5 sesión(es) | 57 vs 43 %, +19.6, 0.169 | — | descartada en el diseño |
-| X-3d77414a20 | Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 40 vs 42 %, -6.7, 0.418 | — | descartada en el diseño |
-| X-5f9554004d | Comprar HYG contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 59 vs 49 %, +105.6, 0.012 | — | descartada en el diseño |
-| X-60de3173ea | Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 47 vs 42 %, +335.9, 0.000 | — | descartada en el diseño |
-| X-5fbcfde37d | Vender CVX 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 58 vs 46 %, +139.4, 0.007 | 42 vs 46 %, +54.8 pb, p 0.145 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-ed14a7d727 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 37 vs 37 %, +136.8, 0.005 | — | descartada en el diseño |
-| X-d1fc336db6 | Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es) | 44 vs 43 %, +164.2, 0.000 | — | descartada en el diseño |
-| X-f8f7ccd127 | Comprar SMH contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, y mantener 2 sesión(es) | 57 vs 55 %, +20.6, 0.405 | — | descartada en el diseño |
+| X-4d48c7a51f | Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 53 vs 42 %, +306.9, 0.000 | — | descartada en el diseño |
+| X-17d03f3f94 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 54 vs 37 %, +263.3, 0.001 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
