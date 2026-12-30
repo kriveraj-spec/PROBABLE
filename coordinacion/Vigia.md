@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 21:43 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 21:53 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,094.30** (+1.40 %) | +2.91 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-29 |
-| todos los mercados | 100,000 | **-97.67** (-0.10 %) | -0.34 % | US$ 4,240 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-97.67** (-0.10 %) | -0.34 % | US$ 4,248 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 128 | 49 de 128 | -0.62 % | 54 |
+| todos los mercados | 128 | 48 de 128 | -0.65 % | 54 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -39,11 +39,11 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| DOT/USD | tendencia corta | todos los mercados | -0.90 % | -0.13 % | +3.54 % | -0.81 % | 28 % | -53 % | cerca del freno | 30-12 07:02 |
-| DOT/USD | retroceso corta | todos los mercados | -0.49 % | +0.28 % | +3.11 % | -1.22 % | 36 % | -29 % | en plan | 30-12 06:02 |
-| GRT/USD | ruptura corta | todos los mercados | -0.74 % | -0.10 % | +3.72 % | -1.20 % | 26 % | -38 % | en plan | 30-12 09:32 |
-| BTC/USD | ruptura corta | todos los mercados | -0.21 % | -0.21 % | +1.86 % | -0.87 % | 5 % | -20 % | en plan | 30-12 10:32 |
-| ETH/USD | ruptura corta | todos los mercados | -0.19 % | -0.19 % | +1.95 % | -0.97 % | 5 % | -16 % | en plan | 30-12 10:32 |
+| DOT/USD | tendencia corta | todos los mercados | -1.06 % | -0.13 % | +3.72 % | -0.65 % | 30 % | -62 % | cerca del freno | 30-12 07:02 |
+| DOT/USD | retroceso corta | todos los mercados | -0.65 % | +0.28 % | +3.28 % | -1.06 % | 37 % | -38 % | en plan | 30-12 06:02 |
+| GRT/USD | ruptura corta | todos los mercados | -0.95 % | -0.10 % | +3.94 % | -0.99 % | 30 % | -49 % | en plan | 30-12 09:32 |
+| BTC/USD | ruptura corta | todos los mercados | -0.27 % | -0.21 % | +1.92 % | -0.81 % | 9 % | -25 % | en plan | 30-12 10:32 |
+| ETH/USD | ruptura corta | todos los mercados | -0.22 % | -0.18 % | +1.99 % | -0.93 % | 9 % | -19 % | en plan | 30-12 10:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
@@ -93,5 +93,5 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 29-12 21:36 |
 | Cuentas simuladas | 54 cuentas, 585 movimientos hoy. 25 de 45 cuentas que ya operaron van sobre su break even. La mejor es «ruptura-3» (US$ +11.58 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.04). | 29-12 18:15 |
 | Experimentador | 4.683 ideas probadas en 33 tandas | 29-12 21:38 |
-| Investigador | 98 hallazgos leídos | 29-12 15:38 |
+| Investigador | 102 hallazgos leídos | 29-12 21:52 |
 | Consejo (el que decide) | escucha 43 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 29-12 21:38 |
