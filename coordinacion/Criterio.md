@@ -1,12 +1,12 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T18:19:42+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T18:35:27+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 6 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
+- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 3 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
-- En 2 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 51 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 27 y ya habría salido de 24.
-- En 157 operaciones ya cerradas, manejarlas con criterio habría dejado -77 pb cada una y el plan fijo dejó -98. El criterio fue mejor en 123 e igual en 6. Es muy poco para creerle.
+- En 5 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
+- Miré 47 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 24 y ya habría salido de 23.
+- En 158 operaciones ya cerradas, manejarlas con criterio habría dejado -77 pb cada una y el plan fijo dejó -98. El criterio fue mejor en 123 e igual en 7. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -27,14 +27,10 @@ Mirado 2026-12-30T18:19:42+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | EWZ | tendencia larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SPY | tendencia larga | -22 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | PLTR | ruptura larga | -20 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
-| EWJ | ruptura corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| BONK/USD | ruptura larga | -19 % | mantener | tengo 4 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | NVDA | tendencia larga | -19 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
-| DOT/USD | ruptura larga | -19 % | mantener | tengo 4 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | EFA | tendencia larga | -19 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | DIA | tendencia larga | -18 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FXY | ruptura corta | -18 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| BAT/USD | ruptura larga | -18 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | FXI | ruptura corta | -18 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | QQQ | retroceso larga | -17 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar |
 | XLV | tendencia larga | -14 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |

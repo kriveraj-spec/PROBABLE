@@ -1,13 +1,13 @@
 {
- "cuando": "2026-12-30T18:19:42+00:00",
+ "cuando": "2026-12-30T18:35:27+00:00",
  "marcador": {
-  "casos": 157,
+  "casos": 158,
   "dias": 2,
-  "criterio_pb": -77.1,
-  "plan_pb": -98.2,
-  "diferencia_pb": 21.2,
+  "criterio_pb": -76.8,
+  "plan_pb": -97.8,
+  "diferencia_pb": 21.0,
   "mejor": 123,
-  "igual": 6
+  "igual": 7
  },
  "ops": [
   {
@@ -3954,7 +3954,7 @@
    "plazo": "larga",
    "abierta": "2026-12-30T05:32:01+00:00",
    "lado": 0.005508,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T17:30:00+00:00",
@@ -3963,7 +3963,8 @@
     }
    ],
    "avance": -0.1785640682761442,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -273.4
   },
   {
    "id": "7d67b4677b",
@@ -3972,7 +3973,7 @@
    "plazo": "larga",
    "abierta": "2026-12-30T05:32:01+00:00",
    "lado": 0.007905,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T17:30:00+00:00",
@@ -3981,7 +3982,8 @@
     }
    ],
    "avance": -0.1948420394501912,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -387.9
   },
   {
    "id": "56c40c81da",
@@ -4088,7 +4090,7 @@
    "plazo": "larga",
    "abierta": "2026-12-30T05:32:01+00:00",
    "lado": 0.003393,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T17:30:00+00:00",
@@ -4097,7 +4099,8 @@
     }
    ],
    "avance": -0.18664758836106463,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -242.2
   },
   {
    "id": "dafc6b97a0",
@@ -6176,7 +6179,7 @@
    "plazo": "corta",
    "abierta": "2026-12-30T15:32:01+00:00",
    "lado": 0.00010600000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T16:30:00+00:00",
@@ -6192,7 +6195,8 @@
    "avance": -0.19868170339587612,
    "neto_pb": -36.5,
    "visto": "2026-12-30T17:47:07+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -36.5
   },
   {
    "id": "501a66f449",
@@ -6552,11 +6556,23 @@
    "pasos": [],
    "avance": 0.0,
    "neto_pb": null
+  },
+  {
+   "id": "193c7f4393",
+   "simbolo": "UUP",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-30T18:32:00+00:00",
+   "lado": 0.000219,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ],
  "opciones": [
-  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 6 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
+  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 3 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
   "Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.",
-  "En 2 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
+  "En 5 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
  ]
 }
