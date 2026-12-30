@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29-dic-2026 · PROBABLE escoge la mejor opción en cada revisión (LAB-CR2)
+
+Rivera, 19:05 y 19:06 de Lima: «que siempre mire […] y si probable con su criterio decide sacarla o como ps», «osea que escoja la mejor opcion ps». En la cuenta simulada nueva, una de cada tres entradas nuevas de bolsa la maneja `probable/opciones.py`: en cada revisión compara dejarla, sacarla, cuidarla o dejarla correr con lo que dejó cada opción en operaciones iguales de 2016–2021, y se aparta del plan solo si otra fue claramente mejor. El freno solo se acerca. Cada una anota cuándo y a cuánto habría salido con su plan. No cambian entradas, montos, coins, la cuenta de siempre ni `paper.yml`. Protocolo: [LAB-CR2](../investigacion/LAB_CR2.md). Para apagarlo, borrar `calibraciones/labcr2.json`.
+
+**Resultado: no pasa.** En ninguna de las 180 situaciones otra opción le ganó con claridad al plan, así que hoy la mejor opción es siempre seguirlo y no sacará ninguna antes. El mecanismo queda puesto, revisa y puede vender, pero solo actuará cuando haya una tabla con evidencia. Siguiente: probar información distinta del gráfico (noticias, resultados de la empresa) para decidir cuándo salir.
+
 ## 29 de diciembre de 2026 · Claude · El vigía ya no se va: mira cada minuto, también de noche
 
 - **Pedido de Rivera (19:05 de Lima):** «que siempre mire para saber cómo va todo».

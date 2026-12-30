@@ -479,3 +479,52 @@ def test_una_orden_a_medias_no_cuenta_como_llena():
         return cli.ordenes[i]
     cli.get_order_by_id = ver
     assert hm.mandar(cli, "SPY", 86.0, 1e-6) == (86.0, 100.0) and len(vueltas) == 8
+
+
+def test_probable_saca_una_operacion_cuando_es_la_mejor_opcion():
+    from probable import opciones as op
+    vs, _ = _spy_y_btc()
+    v = vs["SPY"] = vs["SPY"].assign(volume=1.0, low=vs["SPY"].close)
+    p = float(v.close.iloc[-1])
+    o = _op(1.0) | {"simbolo": "SPY", "grupo": "EE. UU.", "lectura": "tendencia", "plazo": "larga", "precio": p, "objetivo": p * 1.5, "freno": p * 0.5, "vence": 130,
+                    "vela": v.timestamp.iloc[-3].isoformat(), "maneja": "opciones"}
+    todas = {"larga": {str(c): {"sacar": {"pb": 9.0, "t": 5.0, "n": 500}} for c in range(op.CELDAS)}}
+    plan = dict(o) | {"maneja": None}
+    cierran, _ = hm.decidir([o, plan], {"SPY": "EE. UU."}, vs, {}, {}, 1e5, AHORA, True, True, tabla=todas)
+    assert [z is o for z, _ in cierran] == [True] and "sacarla" in cierran[0][1] and o["spy_sale"] == p
+
+
+def test_solo_se_reparten_nuevas_si_hay_tabla(monkeypatch):
+    from probable import opciones as op
+    monkeypatch.setattr(op, "le_toca", lambda *a: True)
+    vs = {"SPY": _velas(deriva=0.001)}
+    for tabla, hay in ((None, False), ({"corta": {}}, True)):
+        _, n = hm.decidir([], _uno("SPY"), vs, {}, {}, 1e5, AHORA, True, True, tabla=tabla)
+        n = [o for o in n if o["lectura"] in mk.LECTURAS]
+        assert n and all((o.get("maneja") == "opciones") is hay for o in n)
+
+
+def test_si_escoger_falla_el_freno_del_plan_igual_vende(monkeypatch, capsys):
+    from probable import opciones as op
+    vs, _ = _spy_y_btc()
+    v = vs["SPY"] = vs["SPY"].assign(volume=1.0, low=vs["SPY"].close)
+    p = float(v.close.iloc[-1])
+    base = _op(1.0) | {"simbolo": "SPY", "grupo": "EE. UU.", "lectura": "tendencia", "plazo": "larga", "precio": p * 1.1, "objetivo": p * 1.5, "freno": p * 0.5,
+                       "vence": 130, "vela": v.timestamp.iloc[-3].isoformat(), "maneja": "opciones", "plan": {"objetivo": p * 1.5, "freno": p * 1.01}}
+    def falla(*a):
+        raise ValueError("roto")
+    for f in ("decidir", "segun_plan", "contar"):
+        monkeypatch.setattr(op, f, falla)
+    vendida = base | {"id": "v", "cerrada": "x"}
+    cierran, _ = hm.decidir([base, vendida], {"SPY": "EE. UU."}, vs, {}, {}, 1e5, AHORA, True, True, tabla={})
+    assert [m for _, m in cierran] == ["tocó su freno"] and "::warning::" in capsys.readouterr().out
+    d = {"ops": [base], "inicio": {"valor": 1e5, "fecha": "2026-12-28T00:00:00+00:00", "spy": p}}
+    assert "PROBABLE en todos los mercados" in hm.informe(d, {"SPY": "EE. UU."}, 1e5, p, [], AHORA)
+
+
+def test_la_memoria_solo_deja_fuera_las_que_se_apartaron_del_plan(monkeypatch):
+    vistas = []
+    monkeypatch.setattr(mk, "memoria", lambda ops: vistas.extend(o["id"] for o in ops) or {})
+    ops = [_op(1.0) | {"id": "igual", "maneja": "opciones"}, _op(1.0) | {"id": "aparte", "maneja": "opciones", "opciones": [{"que": "sacar"}]}, _op(1.0) | {"id": "normal"}]
+    hm.decidir(ops, {}, {}, {}, {}, 1e5, AHORA, True, True)
+    assert vistas == ["igual", "normal"]
