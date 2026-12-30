@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 30-12 04:43 de Lima (simulación)
+# El vigía de PROBABLE · 30-12 04:53 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,094.30** (+1.40 %) | +2.91 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-29 |
-| todos los mercados | 100,000 | **-69.35** (-0.07 %) | -0.34 % | US$ 3,670 (4 %) | 2026-12-29 | 2026-12-30 |
+| todos los mercados | 100,000 | **-69.35** (-0.07 %) | -0.34 % | US$ 3,668 (4 %) | 2026-12-29 | 2026-12-30 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 169 | 87 de 169 | +0.05 % | 51 |
+| todos los mercados | 169 | 89 de 169 | +0.08 % | 51 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -33,42 +33,42 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-84 en plan, 5 pasó su tiempo, 5 estancada.
+83 en plan, 5 pasó su tiempo, 5 estancada, 1 cerca del freno.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| GRT/USD | ruptura corta | todos los mercados | +2.44 % | +2.62 % | +0.51 % | -4.26 % | 182 % | 83 % | pasó su tiempo | 30-12 09:32 |
-| ARB/USD | ruptura corta | todos los mercados | +0.85 % | +1.33 % | +1.94 % | -2.65 % | 105 % | 30 % | pasó su tiempo | 30-12 13:32 |
-| BTC/USD | ruptura corta | todos los mercados | +0.15 % | +0.62 % | +1.67 % | -1.34 % | 105 % | 8 % | pasó su tiempo | 30-12 13:32 |
-| ETH/USD | ruptura corta | todos los mercados | +0.22 % | +0.68 % | +1.80 % | -1.54 % | 105 % | 11 % | pasó su tiempo | 30-12 13:32 |
-| LINK/USD | ruptura corta | todos los mercados | -0.11 % | +0.41 % | +2.60 % | -1.51 % | 93 % | -7 % | estancada | 30-12 13:32 |
-| SOL/USD | ruptura corta | todos los mercados | +0.45 % | +1.12 % | +1.68 % | -1.84 % | 105 % | 21 % | pasó su tiempo | 30-12 13:32 |
-| UNI/USD | ruptura corta | todos los mercados | -0.16 % | +0.99 % | +3.79 % | -2.18 % | 93 % | -7 % | estancada | 30-12 13:32 |
-| ETH/USD | tendencia corta | todos los mercados | -0.24 % | +0.22 % | +2.28 % | -1.09 % | 71 % | -18 % | estancada | 30-12 14:32 |
-| FIL/USD | tendencia corta | todos los mercados | +0.25 % | +0.77 % | +2.72 % | -2.18 % | 64 % | 8 % | estancada | 30-12 14:32 |
-| SOL/USD | tendencia corta | todos los mercados | +0.53 % | +1.20 % | +1.60 % | -1.92 % | 71 % | 25 % | estancada | 30-12 14:32 |
-| DOT/USD | ruptura corta | todos los mercados | +1.15 % | +1.81 % | +1.68 % | -2.97 % | 93 % | 40 % | en plan | 30-12 13:32 |
-| FIL/USD | ruptura corta | todos los mercados | +0.84 % | +1.35 % | +2.10 % | -2.73 % | 93 % | 28 % | en plan | 30-12 13:32 |
-| GRT/USD | ruptura corta | todos los mercados | +0.90 % | +1.08 % | +2.09 % | -2.84 % | 93 % | 30 % | en plan | 30-12 13:32 |
-| SUSHI/USD | ruptura corta | todos los mercados | +1.18 % | +2.24 % | +1.59 % | -2.97 % | 93 % | 42 % | en plan | 30-12 13:32 |
-| YFI/USD | ruptura corta | todos los mercados | +1.11 % | +1.38 % | +1.09 % | -2.53 % | 93 % | 50 % | en plan | 30-12 13:32 |
-| DOT/USD | tendencia corta | todos los mercados | +1.37 % | +2.03 % | +1.47 % | -3.19 % | 74 % | 48 % | en plan | 30-12 14:02 |
-| SUSHI/USD | tendencia corta | todos los mercados | +1.42 % | +2.49 % | +1.35 % | -3.20 % | 74 % | 51 % | en plan | 30-12 14:02 |
-| AAVE/USD | ruptura corta | todos los mercados | +0.50 % | +1.08 % | +2.99 % | -2.75 % | 38 % | 14 % | en plan | 30-12 16:02 |
-| BAT/USD | tendencia corta | todos los mercados | +0.90 % | +2.09 % | +2.43 % | -3.05 % | 34 % | 27 % | en plan | 30-12 16:02 |
-| BAT/USD | ruptura corta | todos los mercados | +0.90 % | +2.09 % | +2.43 % | -3.05 % | 38 % | 27 % | en plan | 30-12 16:02 |
-| YFI/USD | tendencia corta | todos los mercados | +0.98 % | +1.25 % | +1.21 % | -2.39 % | 34 % | 44 % | en plan | 30-12 16:02 |
-| BTC/USD | tendencia corta | todos los mercados | +0.04 % | +0.52 % | +1.76 % | -1.23 % | 27 % | 2 % | en plan | 30-12 16:32 |
-| CRV/USD | ruptura corta | todos los mercados | +0.66 % | +1.19 % | +2.39 % | -2.63 % | 27 % | 22 % | en plan | 30-12 16:32 |
-| GRT/USD | tendencia corta | todos los mercados | +0.06 % | +0.23 % | +2.86 % | -1.96 % | 24 % | 2 % | en plan | 30-12 16:32 |
-| SKY/USD | tendencia corta | todos los mercados | +0.38 % | +0.73 % | +1.90 % | -1.86 % | 27 % | 16 % | en plan | 30-12 16:32 |
-| SKY/USD | ruptura corta | todos los mercados | +0.38 % | +0.73 % | +1.90 % | -1.86 % | 30 % | 16 % | en plan | 30-12 16:32 |
-| ARB/USD | ruptura corta | todos los mercados | -0.70 % | -0.23 % | +3.50 % | -1.12 % | 17 % | -39 % | en plan | 30-12 17:02 |
-| DOT/USD | tendencia corta | todos los mercados | -0.49 % | +0.16 % | +3.45 % | -1.43 % | 14 % | -26 % | en plan | 30-12 17:02 |
-| DOT/USD | ruptura corta | todos los mercados | -0.49 % | +0.16 % | +3.45 % | -1.43 % | 15 % | -26 % | en plan | 30-12 17:02 |
-| GRT/USD | ruptura corta | todos los mercados | -0.30 % | -0.14 % | +3.23 % | -1.61 % | 15 % | -16 % | en plan | 30-12 17:02 |
+| GRT/USD | ruptura corta | todos los mercados | +2.56 % | +2.62 % | +0.39 % | -4.38 % | 186 % | 87 % | pasó su tiempo | 30-12 09:32 |
+| ARB/USD | ruptura corta | todos los mercados | +1.05 % | +1.33 % | +1.73 % | -2.85 % | 109 % | 38 % | pasó su tiempo | 30-12 13:32 |
+| BTC/USD | ruptura corta | todos los mercados | +0.13 % | +0.62 % | +1.69 % | -1.32 % | 109 % | 7 % | pasó su tiempo | 30-12 13:32 |
+| ETH/USD | ruptura corta | todos los mercados | +0.24 % | +0.68 % | +1.78 % | -1.56 % | 109 % | 12 % | pasó su tiempo | 30-12 13:32 |
+| LINK/USD | ruptura corta | todos los mercados | +0.06 % | +0.41 % | +2.43 % | -1.68 % | 97 % | 2 % | estancada | 30-12 13:32 |
+| SOL/USD | ruptura corta | todos los mercados | +0.27 % | +1.12 % | +1.87 % | -1.67 % | 109 % | 13 % | pasó su tiempo | 30-12 13:32 |
+| UNI/USD | ruptura corta | todos los mercados | +0.47 % | +0.99 % | +3.13 % | -2.81 % | 97 % | 13 % | estancada | 30-12 13:32 |
+| ETH/USD | tendencia corta | todos los mercados | -0.22 % | +0.22 % | +2.26 % | -1.11 % | 75 % | -17 % | estancada | 30-12 14:32 |
+| FIL/USD | tendencia corta | todos los mercados | +0.26 % | +0.77 % | +2.71 % | -2.19 % | 67 % | 9 % | estancada | 30-12 14:32 |
+| SOL/USD | tendencia corta | todos los mercados | +0.35 % | +1.20 % | +1.78 % | -1.75 % | 75 % | 16 % | estancada | 30-12 14:32 |
+| SOL/USD | ruptura corta | todos los mercados | -0.77 % | -0.08 % | +2.94 % | -0.65 % | 22 % | -54 % | cerca del freno | 30-12 17:02 |
+| DOT/USD | ruptura corta | todos los mercados | +1.28 % | +1.81 % | +1.54 % | -3.10 % | 97 % | 45 % | en plan | 30-12 13:32 |
+| FIL/USD | ruptura corta | todos los mercados | +0.85 % | +1.35 % | +2.09 % | -2.74 % | 97 % | 29 % | en plan | 30-12 13:32 |
+| GRT/USD | ruptura corta | todos los mercados | +1.02 % | +1.08 % | +1.97 % | -2.95 % | 97 % | 34 % | en plan | 30-12 13:32 |
+| SUSHI/USD | ruptura corta | todos los mercados | +1.40 % | +2.24 % | +1.37 % | -3.18 % | 97 % | 50 % | en plan | 30-12 13:32 |
+| YFI/USD | ruptura corta | todos los mercados | +0.92 % | +1.38 % | +1.28 % | -2.34 % | 97 % | 42 % | en plan | 30-12 13:32 |
+| DOT/USD | tendencia corta | todos los mercados | +1.51 % | +2.03 % | +1.34 % | -3.32 % | 77 % | 53 % | en plan | 30-12 14:02 |
+| SUSHI/USD | tendencia corta | todos los mercados | +1.64 % | +2.49 % | +1.13 % | -3.41 % | 77 % | 59 % | en plan | 30-12 14:02 |
+| AAVE/USD | ruptura corta | todos los mercados | +0.73 % | +1.08 % | +2.74 % | -2.98 % | 41 % | 21 % | en plan | 30-12 16:02 |
+| BAT/USD | tendencia corta | todos los mercados | +0.89 % | +2.09 % | +2.44 % | -3.04 % | 37 % | 27 % | en plan | 30-12 16:02 |
+| BAT/USD | ruptura corta | todos los mercados | +0.89 % | +2.09 % | +2.44 % | -3.04 % | 41 % | 27 % | en plan | 30-12 16:02 |
+| YFI/USD | tendencia corta | todos los mercados | +0.79 % | +1.25 % | +1.40 % | -2.20 % | 37 % | 36 % | en plan | 30-12 16:02 |
+| BTC/USD | tendencia corta | todos los mercados | +0.03 % | +0.52 % | +1.78 % | -1.21 % | 30 % | 1 % | en plan | 30-12 16:32 |
+| CRV/USD | ruptura corta | todos los mercados | +0.74 % | +1.19 % | +2.31 % | -2.71 % | 30 % | 24 % | en plan | 30-12 16:32 |
+| GRT/USD | tendencia corta | todos los mercados | +0.18 % | +0.23 % | +2.74 % | -2.07 % | 27 % | 6 % | en plan | 30-12 16:32 |
+| SKY/USD | tendencia corta | todos los mercados | +0.38 % | +0.73 % | +1.89 % | -1.87 % | 30 % | 17 % | en plan | 30-12 16:32 |
+| SKY/USD | ruptura corta | todos los mercados | +0.38 % | +0.73 % | +1.89 % | -1.87 % | 34 % | 17 % | en plan | 30-12 16:32 |
+| ARB/USD | ruptura corta | todos los mercados | -0.50 % | -0.23 % | +3.29 % | -1.31 % | 22 % | -28 % | en plan | 30-12 17:02 |
+| DOT/USD | tendencia corta | todos los mercados | -0.35 % | +0.16 % | +3.31 % | -1.56 % | 17 % | -19 % | en plan | 30-12 17:02 |
+| DOT/USD | ruptura corta | todos los mercados | -0.35 % | +0.16 % | +3.31 % | -1.56 % | 19 % | -19 % | en plan | 30-12 17:02 |
 
 Y 69 con salida más adelante (en salidas/vigia.json).
 
