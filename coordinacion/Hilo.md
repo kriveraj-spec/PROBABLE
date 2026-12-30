@@ -2,10 +2,16 @@
 
 Escrito por ella el 2026-12-30 18:18 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-Llevo 82 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
+Llevo 85 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
 
 ## Lo último que se preguntó
 
+- **Vio:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+114 pb por operación, p 0.00).
+- **Vio:** Vender SPY 1 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Vender SPY 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es). **Respuesta:** sí en 2016–21 (+45 pb por operación, p 0.00); con los años que no había mirado, no aguantó.
+- **Vio:** Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar las fondos de sectores con mejor año contra su grupo entero el mismo día del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (+1 pb por operación, p 0.13). Fin de este hilo.
 - **Vio:** Seguir el movimiento de 5 sesiones de XLP 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
   **Probó:** Seguir el movimiento de 5 sesiones de XLP 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, y mantener 3 sesión(es). **Respuesta:** no (+29 pb por operación, p 0.08). Fin de este hilo.
 - **Vio:** Vender las empresas grandes con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
@@ -30,15 +36,8 @@ Llevo 82 preguntas hechas así; con menos de 100 no sé si sirve más que probar
   **Probó:** Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 2 sesión(es). **Respuesta:** no (-22 pb por operación, p 0.73). Fin de este hilo.
 - **Vio:** Comprar las empresas grandes que más se mueven contra su grupo entero 1 sesión(es) después del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Comprar las empresas grandes que más se mueven contra su grupo entero el mismo día del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-3 pb por operación, p 0.25). Fin de este hilo.
-- **Vio:** Comprar las empresas grandes con peor mes contra su grupo entero 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las empresas grandes con peor mes contra su grupo entero el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es). **Respuesta:** no (+4 pb por operación, p 0.31). Fin de este hilo.
-- **Vio:** Comprar las empresas grandes con mejor año contra su grupo entero el mismo día del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las empresas grandes con mejor año contra su grupo entero 1 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 2 sesión(es). **Respuesta:** no (+14 pb por operación, p 0.18). Fin de este hilo.
-- **Vio:** Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
-  **Probó:** Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 1 sesión(es). **Respuesta:** sí en 2016–21 (+61 pb por operación, p 0.01); con los años que no había mirado, no aguantó. Fin de este hilo.
 
-## Lo que quiere saber ahora (3 en la cola)
+## Lo que quiere saber ahora (2 en la cola)
 
-- Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Vender SPY 1 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender SPY 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?

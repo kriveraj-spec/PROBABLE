@@ -4,25 +4,24 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5570** en 45 tanda(s).
-- Pasaron el diseño: 129. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
+- Experimentos probados en total: **5573** en 46 tanda(s).
+- Pasaron el diseño: 130. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
-- Pruebas de verificación gastadas: 129 (nivel de la próxima: 0.0000).
+- Pruebas de verificación gastadas: 130 (nivel de la próxima: 0.0000).
 
 ## Esta noche
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-f7980bf7f6 | Vender SPY 1 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 44 vs 35 %, +28.0, 0.015 | — | descartada en el diseño |
-| X-ffe364722e | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 47 vs 36 %, +77.9, 0.011 | — | descartada en el diseño |
-| X-c15c12aba9 | Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 57 vs 38 %, +12.3, 0.018 | — | descartada en el diseño |
-| X-6a98959d02 | Seguir el movimiento de 5 sesiones de XLP 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, y mantener 3 sesión(es) | 45 vs 47 %, +28.6, 0.076 | — | descartada en el diseño |
+| X-d240c27a96 | Comprar las fondos de sectores con mejor año contra su grupo entero el mismo día del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 38 vs 42 %, +1.1, 0.126 | — | descartada en el diseño |
+| X-b93ef81e44 | Vender SPY 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 50 vs 35 %, +45.4, 0.005 | 29 vs 40 %, -117.5 pb, p 0.976 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-5b50f3e567 | Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 35 vs 36 %, +113.8, 0.002 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
 Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto (LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: `investigacion/LAB_ML1.md`.
 
-Juzgadas 127: no alcanza 51, regla vieja 26, sin sustituto 24, se cae 23, confirmada 2, eco 1.
+Juzgadas 128: no alcanza 51, regla vieja 26, se cae 24, sin sustituto 24, confirmada 2, eco 1.
 
 - **confirmada** · X-84fd881af1 Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00001 (nivel 0.00017)
 - **eco** · X-48c2487988 Comprar MCD contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00003 (nivel 0.00006)

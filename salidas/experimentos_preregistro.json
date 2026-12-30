@@ -1,78 +1,54 @@
 {
- "preregistrado": "2026-12-30T18:18:08+00:00",
- "semilla": 202612301820,
+ "preregistrado": "2026-12-30T18:18:12+00:00",
+ "semilla": 202612301821,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-d240c27a96",
-   "preregistrado": "2026-12-30T18:18:08+00:00",
+   "id": "X-9ee1912153",
+   "preregistrado": "2026-12-30T18:18:12+00:00",
    "version": 1,
-   "semilla": 202612301820,
-   "espec": {
-    "evento": "fin_mes",
-    "activo": "@sectores:mejor252",
-    "desfase": 0,
-    "dias": 1,
-    "modo": "largo",
-    "filtro": "spy_arriba"
-   },
-   "descripcion": "Comprar las fondos de sectores con mejor año contra su grupo entero el mismo día del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.982,
-   "porque": "«Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-c15c12aba9",
-    "de_que": "Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-3c9329739d",
-    "nivel": 2,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-b93ef81e44",
-   "preregistrado": "2026-12-30T18:18:08+00:00",
-   "version": 1,
-   "semilla": 202612301820,
+   "semilla": 202612301821,
    "espec": {
     "evento": "fomc",
-    "activo": "SPY",
+    "activo": "DIA",
     "desfase": -2,
     "dias": 5,
     "modo": "corto",
     "filtro": "tend_arriba"
    },
-   "descripcion": "Vender SPY 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-   "curiosidad": 0.885,
-   "porque": "«Vender SPY 1 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
+   "descripcion": "Vender DIA 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 1.1,
+   "porque": "«Vender SPY 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
    "flujo": {
-    "de": "X-f7980bf7f6",
-    "de_que": "Vender SPY 1 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+    "de": "X-b93ef81e44",
+    "de_que": "Vender SPY 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
     "raiz": "X-085d89c370",
-    "nivel": 3,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
+    "nivel": 4,
+    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
    }
   },
   {
-   "id": "X-5b50f3e567",
-   "preregistrado": "2026-12-30T18:18:08+00:00",
+   "id": "X-44749b0b75",
+   "preregistrado": "2026-12-30T18:18:12+00:00",
    "version": 1,
-   "semilla": 202612301820,
+   "semilla": 202612301821,
    "espec": {
     "evento": "credito_sufre",
-    "activo": "IEF",
+    "activo": "TLT",
     "desfase": 3,
     "dias": 2,
     "modo": "vs_SPY",
     "filtro": "tend_arriba"
    },
-   "descripcion": "Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.789,
-   "porque": "«Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
+   "descripcion": "Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.6,
+   "porque": "«Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
    "flujo": {
-    "de": "X-ffe364722e",
-    "de_que": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+    "de": "X-5b50f3e567",
+    "de_que": "Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "raiz": "X-cafba78064",
-    "nivel": 2,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
+    "nivel": 3,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
    }
   }
  ]
