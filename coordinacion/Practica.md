@@ -1,8 +1,8 @@
 # PROBABLE practica: predicciones en muchos activos y plazos
 
-Actualizado 30-12 10:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
+Actualizado 30-12 12:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
 
-Lleva 7,570 predicciones escritas y 3,393 ya calificadas en 4 sesiones.
+Lleva 8,500 predicciones escritas y 3,393 ya calificadas en 4 sesiones.
 
 ## Comparación fijada al emitir
 
@@ -230,19 +230,19 @@ Cada una predice sola cuando ve algo. La última columna usa como referencia ret
 | diario · velas_envolvente | 114 | 32 % | -21.9 |
 | diario · figura bandera | 12 | 17 % | -33.3 |
 
-## Pronósticos pendientes de la última tanda (2026-12-30, 10:30)
+## Pronósticos pendientes de la última tanda (2026-12-30, 12:30)
 
 | activo | plazo | dice | probabilidad |
 |---|---|---|---:|
-| MO | 5 días | sube | 59 % |
-| XLV | 5 días | sube | 58 % |
-| GILD | 5 días | sube | 58 % |
-| XLY | 5 días | sube | 58 % |
-| SBUX | 5 días | sube | 58 % |
-| BLK | 5 días | sube | 58 % |
-| ABBV | 5 días | sube | 58 % |
-| MSFT | 5 días | sube | 57 % |
-| KO | 5 días | sube | 57 % |
-| UNH | 5 días | sube | 57 % |
-| PFE | 5 días | sube | 57 % |
+| MO | 5 días | sube | 58 % |
+| MSFT | 5 días | sube | 58 % |
+| SBUX | 5 días | sube | 57 % |
 | UNP | 5 días | sube | 57 % |
+| ABBV | 5 días | sube | 57 % |
+| XLV | 5 días | sube | 57 % |
+| ACN | 5 días | sube | 57 % |
+| MO | 3 días | sube | 56 % |
+| GILD | 5 días | sube | 56 % |
+| KO | 5 días | sube | 56 % |
+| XLE | 5 días | sube | 56 % |
+| COP | 5 días | sube | 56 % |
