@@ -1,20 +1,20 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T02:45:04+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T02:52:42+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - Miré 51 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 41 y ya habría salido de 10.
-- En 48 operaciones ya cerradas, manejarlas con criterio habría dejado -112 pb cada una y el plan fijo dejó -127. El criterio fue mejor en 31 e igual en 4. Es muy poco para creerle.
+- En 50 operaciones ya cerradas, manejarlas con criterio habría dejado -114 pb cada una y el plan fijo dejó -130. El criterio fue mejor en 33 e igual en 4. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
 | FIL/USD | ruptura larga | -50 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| DOT/USD | tendencia corta | -30 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
-| GRT/USD | ruptura corta | -26 % | mantener | tengo 4 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
+| DOT/USD | tendencia corta | -29 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
 | EWZ | tendencia corta | -26 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
+| GRT/USD | ruptura corta | -22 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y el mercado en general acompaña |
 | HYG | retroceso corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWG | tendencia larga | -17 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
-| DOT/USD | retroceso corta | -14 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
+| DOT/USD | retroceso corta | -13 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
 | QQQ | tendencia larga | -11 % | mantener | tengo 4 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | NVDA | tendencia larga | -11 % | mantener | tengo 2 de 6 señales a favor: cada bajada se queda más arriba y el mercado en general acompaña |
 | EWW | tendencia larga | -10 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
