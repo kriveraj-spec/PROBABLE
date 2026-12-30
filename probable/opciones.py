@@ -77,10 +77,10 @@ def segun_plan(o: dict, precio: float, velas: int, rota: bool, spy: float | None
 
 def decidir(o: dict, precio: float, velas: int, rota: bool, fuerza: int | None, tabla: dict, spy: float | None, hora: str) -> str | None:
     """Por qué se vende ahora, o None si sigue. `fuerza` None: no se ve bien el gráfico, y entonces manda el plan."""
+    segun_plan(o, precio, velas, rota, spy, hora)
     if o.get("vender"):
         return o["vender"]  # ya lo decidió y la orden no se llenó
-    segun_plan(o, precio, velas, rota, spy, hora)
-    motivo, llego = mk.salida(o, precio, velas, rota), precio >= o["objetivo"]
+    motivo, llego = mk.salida(o, precio, velas, rota), precio >= o["objetivo"] and velas < o["vence"] and not rota
     if fuerza is not None and velas > 0 and (llego or not motivo):
         c = situacion(o, precio, velas, fuerza)
         if c not in o.setdefault("vistas", []):

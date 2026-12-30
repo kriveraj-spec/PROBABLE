@@ -36,6 +36,7 @@ def con_spy(datos: dict, vs: dict[str, pd.DataFrame], guia: str = "SPY") -> None
     g = vs[guia]
     spy = pd.Series(np.append(g.close.to_numpy(float)[1:], np.nan), index=g.timestamp)
     for (s, _), d in datos.items():
+        d["dia"] = vs[s].timestamp.dt.date.to_numpy()
         d["spy"] = spy.reindex(vs[s].timestamp).ffill().bfill().to_numpy(float)
 
 
@@ -52,6 +53,17 @@ def hasta_salir(o, d: dict, t: int, obj: float, fre: float) -> int:
     x = np.arange(t + 1, fin + 1)
     fuera = (d["c"][x] >= obj) | (d["c"][x] <= fre) | d["rota"][o.lectura][x]
     return int(x[np.argmax(fuera)]) if fuera.any() else max(fin, t)
+
+
+def puede_correr(o, d: dict, t: int, que: str, obj: float) -> bool:
+    """Cuando el plan ya la está sacando, solo se discute si llegó al objetivo, le queda plazo y el gráfico no se rompió."""
+    return que == "correr" and bool(d["c"][t] >= obj) and t - o.t0 < mk.VENCE * mk.PLAZOS[o.plazo] and not d["rota"][o.lectura][t]
+
+
+def antes_del_examen(ops: pd.DataFrame, datos: dict) -> np.ndarray:
+    """Operaciones cuyo plazo entero, con la venta en la vela siguiente, acaba antes del examen: así ninguna opción usa sus precios."""
+    dia = [datos[o.simbolo, o.plazo]["dia"] for o in ops.itertuples()]
+    return np.array([x[min(o.t0 + mk.VENCE * mk.PLAZOS[o.plazo] + 1, len(x) - 1)] < EXAMEN for x, o in zip(dia, ops.itertuples(), strict=True)], bool)
 
 
 def vale(d: dict, a: int, b: int) -> float:
@@ -71,7 +83,7 @@ def aprender(ops: pd.DataFrame, datos: dict) -> dict:
             for que in ("sacar", "cuidar", "correr"):
                 if que == "sacar":
                     sale = t
-                elif t == o.t1 and not (que == "correr" and d["c"][t] >= obj):
+                elif t == o.t1 and not puede_correr(o, d, t, que, obj):
                     continue  # el plan ya la está sacando: solo se discute si llegó al objetivo
                 else:
                     sale = hasta_salir(o, d, t, *op.cambiar(que, d["c"][t], o.normal, obj, fre))
@@ -98,7 +110,7 @@ def manejar(o, d: dict, S: np.ndarray, tabla: dict) -> tuple[int, list[str]]:
             continue
         vistas.add(c)
         que, _ = op.escoger(tabla, o.plazo, c)
-        if que == "dejar" or (t == sale and not (que == "correr" and d["c"][t] >= obj)):
+        if que == "dejar" or (t == sale and not puede_correr(o, d, t, que, obj)):
             continue
         hizo.append(que)
         if que == "sacar":
@@ -122,7 +134,7 @@ def examinar(ops: pd.DataFrame, datos: dict, tabla: dict, corre: int = 0) -> tup
 
 def estudio(ops: pd.DataFrame, datos: dict) -> dict:
     ops = ops.loc[(ops.t1 > ops.t0)].reset_index(drop=True)
-    antes = ops.loc[(ops.sale < EXAMEN)]
+    antes = ops.loc[antes_del_examen(ops, datos)]
     x = ops.loc[ops.fecha >= EXAMEN].reset_index(drop=True)
     tabla = aprender(antes, datos)
     mas, cuenta = examinar(x, datos, tabla)

@@ -1,5 +1,6 @@
 """LAB-CR2: en cada revisión se escoge la mejor opción, y sin diferencia clara se sigue con el plan."""
 
+from datetime import timedelta
 from types import SimpleNamespace
 
 import numpy as np
@@ -179,3 +180,31 @@ def test_un_tercio_de_las_nuevas_de_bolsa_y_ninguna_coin():
     ids = [f"{i:010x}" for i in range(3000)]
     assert 900 < sum(op.le_toca(i, "SPY", "tendencia") for i in ids) < 1100
     assert not any(op.le_toca(i, "BTC/USD", "tendencia") or op.le_toca(i, "SPY", "moneda") for i in ids)
+
+
+def test_mientras_la_venta_espera_se_sigue_anotando_el_plan():
+    o = _abierta()
+    op.decidir(o, 100.5, 5, False, 3, _tabla_para(o, 100.5, 5, 3, "sacar"), 600.0, "h1")
+    op.decidir(o, 97.0, 6, False, 3, {}, 600.0, "h2")
+    assert o["segun_plan"]["hora"] == "h2" and o["precio_vela"] == 100.5
+
+
+@pytest.mark.parametrize(("velas", "rota"), [(26, False), (5, True)])
+def test_correr_no_pasa_por_encima_del_plazo_ni_del_grafico(velas, rota):
+    o = _abierta()
+    assert op.decidir(o, 104.1, velas, rota, 6, _tabla_para(o, 104.1, velas, 6, "correr"), 600.0, "h1") == "llegó a su objetivo"
+
+
+def test_en_el_estudio_correr_tampoco_pasa_por_encima_del_grafico():
+    obj, _ = mk.niveles(100.0, 0.02)
+    o, d = _camino([100, obj + 0.1, obj + 0.2] + [obj + 0.2] * 40)
+    d["rota"]["x"][1], o.t1 = True, 1
+    c = int(lab.camino(o, d, d["S"])[0])
+    assert lab.manejar(o, d, d["S"], {"corta": {str(c): {"correr": _v(9)}}}) == (1, [])
+
+
+def test_lo_que_se_aprende_no_usa_precios_del_examen():
+    _, d = _camino([100.0] * 60)
+    d["dia"] = np.array([lab.EXAMEN - timedelta(days=40 - i) for i in range(60)])
+    ops = pd.DataFrame([{"simbolo": "A", "plazo": "corta", "t0": t, "t1": t + 2} for t in (5, 12, 13, 20)])
+    assert lab.antes_del_examen(ops, {("A", "corta"): d}).tolist() == [True, True, False, False]

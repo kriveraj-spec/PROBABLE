@@ -15,7 +15,7 @@ Las entradas y el plan de partida son los de la cuenta de todos los mercados. En
 - **Cuidar:** acercar el freno a medio movimiento normal del precio.
 - **Correr:** alejar el objetivo un movimiento normal y dejar el freno a un movimiento normal.
 
-El freno solo se acerca. Si el plan sale por freno, por plazo o porque el gráfico dejó de darle la razón, no se discute; si sale por llegar al objetivo, se puede dejar correr. «Cambiarse a otra» se mide contra SPY, que es adonde va el dinero libre de la cuenta; ninguna lectura ha demostrado saber cuál otra operación es mejor. Todas las opciones acaban en una venta, así que el costo de vender es el mismo. No se cuenta la comisión de pasar a SPY.
+El freno solo se acerca. Si el plan sale por freno, por plazo o porque el gráfico dejó de darle la razón, no se discute; si sale por llegar al objetivo, se puede dejar correr, salvo que ese día también se acabe el plazo o el gráfico se rompa. «Cambiarse a otra» se mide contra SPY, que es adonde va el dinero libre de la cuenta; ninguna lectura ha demostrado saber cuál otra operación es mejor. Todas las opciones acaban en una venta, así que el costo de vender es el mismo. No se cuenta la comisión de pasar a SPY.
 
 ## Las situaciones
 
@@ -25,12 +25,14 @@ Una opción gana solo si dejó más que el plan con al menos 3 errores estándar
 
 ## Examen
 
-48 activos de bolsa, velas SIP de 30 minutos. Aprende con las operaciones abiertas y cerradas entre 2016 y 2021. Se examina una sola vez con las abiertas de 2022 a 2024. De 2025 en adelante no se baja nada.
+48 activos de bolsa, velas SIP de 30 minutos. Aprende con las operaciones de 2016 a 2021 cuyo plazo entero acaba antes de 2022, para que ninguna opción use precios del examen. Se examina una sola vez con las abiertas de 2022 a 2024. De 2025 en adelante no se baja nada.
 
 - **Contra el plan fijo**, operación por operación.
 - **Contra escoger a ciegas:** la misma tabla con las señales de otra fecha (media de tres).
 
 Bootstrap por días en bloques de 20, semilla 81241. Pasa si el peor p de las dos comparaciones es menor de 0,05 y mejora antes y después de julio de 2023. Es una sola variante.
+
+Una primera corrida se detuvo sin ver resultados para corregir dos fallas que halló la revisión del código: operaciones de fines de 2021 que podían usar precios de 2022, y correr por encima del gráfico roto.
 
 ## Qué se hace con el resultado
 
