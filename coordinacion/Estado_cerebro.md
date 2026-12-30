@@ -1090,3 +1090,9 @@ Estimación interna de ventaja: 2.7 %. Decisión: **descartar**. Detalle en `inv
 Usa curvas de 3.500 bóvedas al azar (Hyperliquid, 2023–2024); Holm sobre 2, con frecuencia cada cuatro semanas.
 En diseño no la superó: p = 0.912 (umbral 0.05), exceso medio +0.870 %, 2 variante(s). Las más parejas, la mejor de dos (p sin ajustar 0.46); 11 fechas.
 Estimación interna de ventaja: 4.9 %. Decisión: **descartar**. Detalle en `investigacion/LAB_HL2.md`.
+
+### LAB-CR2: Escoger en cada revisión la mejor opción para una operación abierta (dejarla, sacarla, cuidarla o dejarla correr) según lo que dejó cada una en situaciones iguales, contra su plan fijo y contra escoger a ciegas
+
+Usa precio, volumen y mercado general en velas SIP de 30 minutos mientras la operación está abierta, y SPY como destino del dinero, 2016-2024, con frecuencia 30 minutos.
+Todavía no tiene resultados.
+Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CR2.md`.
