@@ -1,17 +1,16 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T20:04:53+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T20:07:17+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 1 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
+- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 9 y 2 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 7 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 42 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 15 y ya habría salido de 27.
-- En 168 operaciones ya cerradas, manejarlas con criterio habría dejado -86 pb cada una y el plan fijo dejó -106. El criterio fue mejor en 130 e igual en 7. Es muy poco para creerle.
+- Miré 41 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 15 y ya habría salido de 26.
+- En 169 operaciones ya cerradas, manejarlas con criterio habría dejado -87 pb cada una y el plan fijo dejó -106. El criterio fue mejor en 131 e igual en 7. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
-| PLTR | tendencia corta | -45 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FIL/USD | tendencia larga | -42 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | PLTR | ruptura larga | -34 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
 | CPER | ruptura corta | -31 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |

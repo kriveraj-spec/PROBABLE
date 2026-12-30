@@ -1,12 +1,12 @@
 {
- "cuando": "2026-12-30T20:04:53+00:00",
+ "cuando": "2026-12-30T20:07:17+00:00",
  "marcador": {
-  "casos": 168,
+  "casos": 169,
   "dias": 2,
-  "criterio_pb": -85.9,
-  "plan_pb": -105.6,
-  "diferencia_pb": 19.6,
-  "mejor": 130,
+  "criterio_pb": -86.7,
+  "plan_pb": -106.4,
+  "diferencia_pb": 19.7,
+  "mejor": 131,
   "igual": 7
  },
  "ops": [
@@ -2267,7 +2267,7 @@
      "por": "tengo 3 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.055821189108955546,
+   "avance": -0.05582118910895555,
    "neto_pb": null
   },
   {
@@ -2930,7 +2930,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.20241204222764198,
+   "avance": 0.20241204222764195,
    "neto_pb": null
   },
   {
@@ -4300,7 +4300,7 @@
      "por": "tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.12976036472019914,
+   "avance": -0.12976036472019917,
    "neto_pb": null
   },
   {
@@ -6290,7 +6290,7 @@
      "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.14094549663915884,
+   "avance": -0.14094549663915887,
    "neto_pb": null
   },
   {
@@ -6427,7 +6427,7 @@
    "plazo": "corta",
    "abierta": "2026-12-30T15:32:01+00:00",
    "lado": 0.000242,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T17:00:00+00:00",
@@ -6443,7 +6443,8 @@
    "avance": -0.45079525104491586,
    "neto_pb": -208.1,
    "visto": "2026-12-30T18:17:02+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -238.9
   },
   {
    "id": "0a4468e02d",
@@ -6701,10 +6702,70 @@
    "neto_pb": null,
    "visto": "2026-12-30T19:47:14+00:00",
    "a_tiempo": true
+  },
+  {
+   "id": "313b4eb9cb",
+   "simbolo": "ARB/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-30T20:02:00+00:00",
+   "lado": 0.004143,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "ad0317e07d",
+   "simbolo": "BAT/USD",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-30T20:02:00+00:00",
+   "lado": 0.005508,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "015b334a09",
+   "simbolo": "CPER",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-30T20:02:00+00:00",
+   "lado": 0.0005070000000000001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "56f2c5a917",
+   "simbolo": "DOT/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-30T20:02:00+00:00",
+   "lado": 0.003393,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "1a3929fe52",
+   "simbolo": "UNI/USD",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-30T20:02:00+00:00",
+   "lado": 0.0034000000000000002,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ],
  "opciones": [
-  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 1 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
+  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 9 y 2 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
   "Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.",
   "En 7 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
  ]
