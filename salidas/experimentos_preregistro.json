@@ -1,54 +1,54 @@
 {
- "preregistrado": "2026-12-30T14:07:42+00:00",
- "semilla": 202612301411,
+ "preregistrado": "2026-12-30T14:07:45+00:00",
+ "semilla": 202612301412,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-ceccec77bc",
-   "preregistrado": "2026-12-30T14:07:42+00:00",
+   "id": "X-e0de7e752f",
+   "preregistrado": "2026-12-30T14:07:45+00:00",
    "version": 1,
-   "semilla": 202612301411,
-   "espec": {
-    "evento": "credito_sufre",
-    "activo": "IEF",
-    "desfase": 3,
-    "dias": 2,
-    "modo": "vs_SPY",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)»: ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-4d48c7a51f",
-    "de_que": "Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
-    "raiz": "X-f6d972c8bb",
-    "nivel": 3,
-    "pregunta": "ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-6861c720ae",
-   "preregistrado": "2026-12-30T14:07:42+00:00",
-   "version": 1,
-   "semilla": 202612301411,
+   "semilla": 202612301412,
    "espec": {
     "evento": "credito_sufre",
     "activo": "IEF",
     "desfase": 2,
     "dias": 3,
     "modo": "vs_SPY",
+    "filtro": "vol_baja"
+   },
+   "descripcion": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 3 sesión(es)",
+   "curiosidad": 0.6,
+   "porque": "«Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
+   "flujo": {
+    "de": "X-6861c720ae",
+    "de_que": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 3 sesión(es)",
+    "raiz": "X-bee19e82db",
+    "nivel": 4,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
+   }
+  },
+  {
+   "id": "X-4121cf8843",
+   "preregistrado": "2026-12-30T14:07:45+00:00",
+   "version": 1,
+   "semilla": 202612301412,
+   "espec": {
+    "evento": "credito_sufre",
+    "activo": "IEF",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "vs_SPY",
     "filtro": "ninguno"
    },
-   "descripcion": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 3 sesión(es)",
+   "descripcion": "Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es)",
    "curiosidad": 0.5,
-   "porque": "«Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
+   "porque": "«Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)»: ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-17d03f3f94",
-    "de_que": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
-    "raiz": "X-bee19e82db",
-    "nivel": 3,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
+    "de": "X-ceccec77bc",
+    "de_que": "Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+    "raiz": "X-f6d972c8bb",
+    "nivel": 4,
+    "pregunta": "ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]

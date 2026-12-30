@@ -2,10 +2,14 @@
 
 Escrito por ella el 2026-12-30 14:07 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-Llevo 62 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
+Llevo 64 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
 
 ## Lo último que se preguntó
 
+- **Vio:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
+  **Probó:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 3 sesión(es). **Respuesta:** algo, no lo suficiente (+91 pb por operación, p 0.00).
+- **Vio:** Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es): ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?
+  **Probó:** Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es). **Respuesta:** no alcanzan los casos (14).
 - **Vio:** Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es): ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?
   **Probó:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es). **Respuesta:** no alcanzan los casos (13).
 - **Vio:** Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
@@ -32,12 +36,8 @@ Llevo 62 preguntas hechas así; con menos de 100 no sé si sirve más que probar
   **Probó:** Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 5 sesión(es). **Respuesta:** no (+22 pb por operación, p 0.08). Fin de este hilo.
 - **Vio:** Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
   **Probó:** Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+10 pb por operación, p 0.04).
-- **Vio:** Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
-  **Probó:** Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es). **Respuesta:** no (-17 pb por operación, p 0.60). Fin de este hilo.
-- **Vio:** Seguir el movimiento de 5 sesiones de DIA 1 cierre(s) después de que su MACD cruza hacia arriba, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Seguir el movimiento de 5 sesiones de DIA 2 cierre(s) después de que su MACD cruza hacia arriba, y mantener 5 sesión(es). **Respuesta:** no (+1 pb por operación, p 0.45). Fin de este hilo.
 
 ## Lo que quiere saber ahora (2 en la cola)
 
-- Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es): ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?
-- Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
+- Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 3 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
