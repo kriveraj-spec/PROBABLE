@@ -1,294 +1,198 @@
 {
- "preregistrado": "2026-12-30T14:07:31+00:00",
- "semilla": 202612301408,
+ "preregistrado": "2026-12-30T14:07:35+00:00",
+ "semilla": 202612301409,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-bffa3163c9",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
+   "id": "X-3af93c2e03",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
    "version": 1,
-   "semilla": 202612301408,
+   "semilla": 202612301409,
    "espec": {
-    "evento": "fin_mes",
-    "activo": "@sectores:mejor252",
-    "desfase": 1,
-    "dias": 1,
+    "evento": "fin_trimestre",
+    "activo": "@acciones:peor5",
+    "desfase": 0,
+    "dias": 5,
     "modo": "largo",
-    "filtro": "bonos_arriba"
+    "filtro": "ninguno"
    },
-   "descripcion": "Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 1.2,
-   "porque": "«Comprar las empresas grandes con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
+   "descripcion": "Comprar las empresas grandes con peor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), y mantener 5 sesión(es)",
+   "curiosidad": 0.969,
+   "porque": "«Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), y mantener 5 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-a1e128400c",
-    "de_que": "Comprar las empresas grandes con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-a1e128400c",
-    "nivel": 1,
-    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
+    "de": "X-3fdd517a16",
+    "de_que": "Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), y mantener 5 sesión(es)",
+    "raiz": "X-c8631cf498",
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-a8e6b3cb17",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
+   "id": "X-3d77414a20",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
    "version": 1,
-   "semilla": 202612301408,
+   "semilla": 202612301409,
+   "espec": {
+    "evento": "cupones",
+    "activo": "@sectores:cerca",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es)",
+   "curiosidad": 0.959,
+   "porque": "«Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
+   "flujo": {
+    "de": "X-4bd29e0410",
+    "de_que": "Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es)",
+    "raiz": "X-45c4f9ebb2",
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
+   }
+  },
+  {
+   "id": "X-5f9554004d",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
+   "version": 1,
+   "semilla": 202612301409,
+   "espec": {
+    "evento": "*salto_abajo",
+    "activo": "HYG",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "vol_alta"
+   },
+   "descripcion": "Comprar HYG contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+   "curiosidad": 0.6,
+   "porque": "«Comprar HYG contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, y mantener 2 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
+   "flujo": {
+    "de": "X-a7457ac665",
+    "de_que": "Comprar HYG contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, y mantener 2 sesión(es)",
+    "raiz": "X-a7457ac665",
+    "nivel": 1,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
+   }
+  },
+  {
+   "id": "X-60de3173ea",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
+   "version": 1,
+   "semilla": 202612301409,
+   "espec": {
+    "evento": "credito_sufre",
+    "activo": "TLT",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "vs_SPY",
+    "filtro": "vol_alta"
+   },
+   "descripcion": "Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
+   "curiosidad": 0.6,
+   "porque": "«Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
+   "flujo": {
+    "de": "X-bee19e82db",
+    "de_que": "Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 3 sesión(es)",
+    "raiz": "X-bee19e82db",
+    "nivel": 1,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
+   }
+  },
+  {
+   "id": "X-5fbcfde37d",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
+   "version": 1,
+   "semilla": 202612301409,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "CVX",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Vender CVX 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
+   "curiosidad": 0.6,
+   "porque": "«Vender CVX 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 8 veces. ¿Sigue ganando con más casos?",
+   "flujo": {
+    "de": "X-8dc68230b1",
+    "de_que": "Vender CVX 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+    "raiz": "X-8dc68230b1",
+    "nivel": 1,
+    "pregunta": "ganó, pero solo se dio 8 veces. ¿Sigue ganando con más casos?"
+   }
+  },
+  {
+   "id": "X-ed14a7d727",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
+   "version": 1,
+   "semilla": 202612301409,
    "espec": {
     "evento": "credito_sufre",
     "activo": "IEF",
     "desfase": 2,
-    "dias": 2,
-    "modo": "vs_SPY",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 1.0,
-   "porque": "«Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
-   "flujo": {
-    "de": "X-e731c81c1c",
-    "de_que": "Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-e731c81c1c",
-    "nivel": 1,
-    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
-   }
-  },
-  {
-   "id": "X-4c855d6e69",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "fin_mes",
-    "activo": "@acciones:peor252",
-    "desfase": -2,
-    "dias": 2,
-    "modo": "corto",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Vender las empresas grandes con peor año contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.957,
-   "porque": "«Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-b10c3e44d9",
-    "de_que": "Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-b10c3e44d9",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-4a5ff62224",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "fin_mes",
-    "activo": "@acciones:calmado",
-    "desfase": 0,
-    "dias": 2,
-    "modo": "largo",
-    "filtro": "bonos_arriba"
-   },
-   "descripcion": "Comprar las empresas grandes más tranquilas contra su grupo entero el mismo día del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.954,
-   "porque": "«Comprar las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-ffc1046168",
-    "de_que": "Comprar las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-ffc1046168",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-8dfec5d751",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "empleo",
-    "activo": "@sectores:peor5",
-    "desfase": 1,
-    "dias": 1,
-    "modo": "corto",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Vender las fondos de sectores con peor semana contra su grupo entero 1 sesión(es) después del evento (informe de empleo (8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.8,
-   "porque": "«Vender las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (informe de empleo (8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-9501af4905",
-    "de_que": "Vender las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (informe de empleo (8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-9501af4905",
-    "nivel": 1,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-094e67ce84",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "post_feriado",
-    "activo": "@sectores:mejor5",
-    "desfase": 0,
-    "dias": 2,
-    "modo": "largo",
-    "filtro": "spy_arriba"
-   },
-   "descripcion": "Comprar las fondos de sectores con mejor semana contra su grupo entero el mismo día del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.8,
-   "porque": "«Comprar las empresas grandes con mejor semana contra su grupo entero el mismo día del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-9b714b690a",
-    "de_que": "Comprar las empresas grandes con mejor semana contra su grupo entero el mismo día del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-9b714b690a",
-    "nivel": 1,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-4236cd99b6",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "bonos_saltan",
-    "activo": "HYG",
-    "desfase": 3,
-    "dias": 1,
-    "modo": "vs_SPY",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar HYG contra SPY 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)",
-   "curiosidad": 0.79,
-   "porque": "«Comprar HYG contra SPY 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-4380a8a12b",
-    "de_que": "Comprar HYG contra SPY 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, y mantener 1 sesión(es)",
-    "raiz": "X-4380a8a12b",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-0c5c630697",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "*macd_arriba",
-    "activo": "DIA",
-    "desfase": 3,
-    "dias": 5,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de DIA 2 cierre(s) después de que su MACD cruza hacia arriba, y mantener 5 sesión(es)",
-   "curiosidad": 0.754,
-   "porque": "«Seguir el movimiento de 5 sesiones de DIA 1 cierre(s) después de que su MACD cruza hacia arriba, y mantener 5 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-199db19d50",
-    "de_que": "Seguir el movimiento de 5 sesiones de DIA 1 cierre(s) después de que su MACD cruza hacia arriba, y mantener 5 sesión(es)",
-    "raiz": "X-199db19d50",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-e815a22978",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "silencio",
-    "activo": "@sectores:mejor5",
-    "desfase": -3,
     "dias": 3,
-    "modo": "largo",
-    "filtro": "ninguno"
+    "modo": "vs_SPY",
+    "filtro": "tend_arriba"
    },
-   "descripcion": "Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.6,
+   "porque": "«Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
    "flujo": {
-    "de": "X-a5df1070da",
-    "de_que": "Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-a5df1070da",
+    "de": "X-b7d8f69f71",
+    "de_que": "Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+    "raiz": "X-b7d8f69f71",
     "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
    }
   },
   {
-   "id": "X-4bd29e0410",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
+   "id": "X-d1fc336db6",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
    "version": 1,
-   "semilla": 202612301408,
+   "semilla": 202612301409,
    "espec": {
-    "evento": "cupones",
-    "activo": "@sectores:cerca",
-    "desfase": -2,
+    "evento": "credito_sufre",
+    "activo": "TLT",
+    "desfase": 3,
     "dias": 2,
-    "modo": "largo",
+    "modo": "vs_SPY",
     "filtro": "ninguno"
    },
-   "descripcion": "Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.5,
+   "porque": "«Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-45c4f9ebb2",
-    "de_que": "Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-45c4f9ebb2",
+    "de": "X-f6d972c8bb",
+    "de_que": "Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+    "raiz": "X-f6d972c8bb",
     "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
+    "pregunta": "ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?"
    }
   },
   {
-   "id": "X-6633ebaef6",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
+   "id": "X-f8f7ccd127",
+   "preregistrado": "2026-12-30T14:07:35+00:00",
    "version": 1,
-   "semilla": 202612301408,
+   "semilla": 202612301409,
    "espec": {
-    "evento": "ipc",
-    "activo": "@acciones:mejor252",
-    "desfase": -2,
-    "dias": 5,
-    "modo": "largo",
+    "evento": "*rsi2_alto",
+    "activo": "SMH",
+    "desfase": 2,
+    "dias": 2,
+    "modo": "vs_TLT",
     "filtro": "ninguno"
    },
-   "descripcion": "Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 5 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es)»: ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar SMH contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, y mantener 2 sesión(es)",
+   "curiosidad": 0.5,
+   "porque": "«Comprar SMH contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-8bff0eb885",
-    "de_que": "Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es)",
-    "raiz": "X-8bff0eb885",
+    "de": "X-92ea3c053a",
+    "de_que": "Comprar SMH contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+    "raiz": "X-92ea3c053a",
     "nivel": 1,
     "pregunta": "ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-3fdd517a16",
-   "preregistrado": "2026-12-30T14:07:31+00:00",
-   "version": 1,
-   "semilla": 202612301408,
-   "espec": {
-    "evento": "fin_trimestre",
-    "activo": "@acciones:peor5",
-    "desfase": 1,
-    "dias": 5,
-    "modo": "largo",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), y mantener 5 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es)»: ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-c8631cf498",
-    "de_que": "Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "raiz": "X-c8631cf498",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]
