@@ -26,6 +26,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 ESTADO, DIARIO, INFORME = RAIZ / "salidas" / "vigia.json", RAIZ / "salidas" / "vigia_avisos.jsonl", RAIZ / "coordinacion" / "Vigia.md"
 DATOS = "https://data.alpaca.markets"
 CADA, PUBLICA = 60, timedelta(minutes=10)  # segundos entre miradas; lo más que pasa sin publicar
+ROJO = timedelta(minutes=40)  # antes de esto un aviso grave no corta el turno: aún puede no haber otro en la cola
 FALLAS = 15  # miradas malas seguidas antes de rendirse
 MIO = ("probable/vigia.py", "herramientas/vigia.py", ".github/workflows/vigia.yml")
 
@@ -205,27 +206,13 @@ def cambio_en_main(antes: str | None, ahora: str | None) -> str | None:
     return "relevo" if _git("diff", "--quiet", "HEAD", "origin/main", "--", *MIO) is None else None
 
 
-def pedir_criterio() -> None:
-    """Con cada vela nueva de 30 minutos, que el criterio vuelva a preguntarse por cada operación abierta (criterio.yml)."""
-    if not (repo := os.environ.get("GITHUB_REPOSITORY")):
-        return  # fuera de la nube no hay a quién llamar
-    try:
-        r = subprocess.run(["gh", "workflow", "run", "criterio.yml", "--repo", repo, "--ref", "main"],
-                           check=False, capture_output=True, text=True, timeout=60)
-        mal = r.stderr.strip() if r.returncode else ""
-    except (OSError, subprocess.TimeoutExpired) as e:
-        mal = str(e)
-    if mal:
-        print(f"::warning::no pude llamar al criterio: {mal}", flush=True)
-
-
 def turno(minutos: float, clon: Path) -> int:
     """Mira cada minuto hasta acabar el turno. Publica cada diez minutos o apenas nace o se arregla un aviso. Una mirada que
-    falla no lo tumba; quince seguidas, sí. Deja en salidas/vigia_relevo que el siguiente turno debe entrar."""
+    falla no lo tumba; quince seguidas, sí. El turno siguiente ya espera en la cola de GitHub y entra cuando este acaba."""
     inicio = datetime.now(UTC)
     previo, r, main = _previo(), None, _git("rev-parse", "HEAD")
     avisos, huellas, main = previo.get("avisos", {}), previo.get("huellas", {}), (main or "").strip()
-    publicado, pendiente, malas, buenas, vela, motivo = None, False, 0, 0, None, None
+    publicado, pendiente, malas, buenas, motivo = None, False, 0, 0, None
     while motivo is None:
         ahora, t0 = datetime.now(UTC), time.monotonic()
         try:
@@ -250,23 +237,17 @@ def turno(minutos: float, clon: Path) -> int:
         grave = (ESTADO.parent / "vigia_grave").exists()
         if ahora - inicio >= timedelta(minutes=minutos):
             motivo = motivo or "relevo"
-        elif grave and ahora - inicio >= PUBLICA:
-            motivo = motivo or "relevo"  # termina en rojo para avisar ya, y otro turno sigue mirando
+        elif grave and ahora - inicio >= ROJO:
+            motivo = motivo or "relevo"  # termina en rojo para que llegue el aviso; el que espera en la cola sigue mirando
         if buenas and not malas and (pendiente or motivo or publicado is None or ahora - publicado >= PUBLICA):
             if publicar(clon):
                 publicado, pendiente = ahora, False
                 print(f"{vg.lima(ahora)} Lima: {buenas} miradas, {sum(a['dicho'] for a in avisos.values())} por atender", flush=True)
             else:
                 print("::warning::no pude publicar; lo intento en la próxima mirada", flush=True)
-        if (v := (ahora - timedelta(minutes=2)).replace(minute=(ahora - timedelta(minutes=2)).minute // 30 * 30, second=0, microsecond=0)) != vela:
-            if vela is not None:
-                pedir_criterio()
-            vela = v
         if motivo is None:
             time.sleep(max(CADA - (time.monotonic() - t0), 5))
     print(f"Fin del turno ({motivo}): {buenas} miradas", flush=True)
-    if motivo == "relevo" and publicado:
-        (ESTADO.parent / "vigia_relevo").write_text("si", encoding="utf-8")
     return 0
 
 
@@ -275,8 +256,7 @@ def main() -> int:
     a.add_argument("--minutos", type=float, default=0)
     a.add_argument("--publicar", type=Path)
     x = a.parse_args()
-    for f in ("vigia_grave", "vigia_relevo"):
-        (ESTADO.parent / f).unlink(missing_ok=True)
+    (ESTADO.parent / "vigia_grave").unlink(missing_ok=True)
     if x.publicar:
         return turno(x.minutos, x.publicar)
     previo = _previo()

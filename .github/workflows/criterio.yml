@@ -5,7 +5,7 @@ name: Criterio
 
 on:
   workflow_run:
-    workflows: ["Vigía", "Cuenta paper"]
+    workflows: ["Vigía", "Cuenta paper", "Novedades", "Footprint en vivo", "Cuentas cripto", "Experimentador"]  # el vigía ya no termina a cada rato
     types: [completed]
   schedule:
     - cron: "22,52 * * * *"

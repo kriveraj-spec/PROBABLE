@@ -1,4 +1,3 @@
-import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -171,10 +170,7 @@ def test_no_puede_mandar_ordenes():
     codigo = (raiz / "herramientas" / "vigia.py").read_text(encoding="utf-8") + (raiz / "probable" / "vigia.py").read_text(encoding="utf-8")
     assert "alpaca.trading" not in codigo and "paper-api" not in codigo and "/orders" not in codigo
     flujo = FLUJO.read_text(encoding="utf-8")
-    assert "MERCADOS_API_KEY" not in flujo and "RAMA: vigia" in flujo
-    # Con permiso de lanzar flujos, solo puede lanzarse a sí mismo y al criterio, que tampoco manda órdenes.
-    assert set(re.findall(r"[\w-]+\.yml", codigo + flujo.split("jobs:")[1])) == {"vigia.yml", "criterio.yml"}
-    assert "alpaca.trading" not in (raiz / "herramientas" / "criterio_vivo.py").read_text(encoding="utf-8")
+    assert "MERCADOS_API_KEY" not in flujo and "actions: write" not in flujo and "RAMA: vigia" in flujo
 
 
 def test_lee_si_la_cuenta_gana_o_pierde():
@@ -215,19 +211,19 @@ def _turno(monkeypatch, tmp_path, miradas, minutos=0.0, cambio=None):
         return "informe", {"avisos": {a["clave"]: a for a in x}, "huellas": {}, "cuando": "t"}, x, []
 
     for k, y in {"ESTADO": tmp_path / "vigia.json", "DIARIO": tmp_path / "d.jsonl", "INFORME": tmp_path / "V.md", "Ramas": Ramas, "mirar": mirar,
-                 "publicar": lambda c: subidas.append(c) or True, "cambio_en_main": lambda a, b: cambio, "pedir_criterio": lambda: None}.items():
+                 "publicar": lambda c: subidas.append(c) or True, "cambio_en_main": lambda a, b: cambio}.items():
         monkeypatch.setattr(hv, k, y)
     monkeypatch.setattr(hv.time, "sleep", lambda s: None)
     rc = hv.turno(minutos, tmp_path)
-    return rc, len(subidas), (tmp_path / "vigia_relevo").exists()
+    return rc, len(subidas)
 
 
-def test_el_turno_publica_se_releva_y_aguanta_fallas(monkeypatch, tmp_path):
+def test_el_turno_publica_y_aguanta_fallas(monkeypatch, tmp_path):
     grave = {"clave": "k", "texto": "algo", "grave": True, "dicho": True}
-    assert _turno(monkeypatch, tmp_path / "a", [[]]) == (0, 1, True)
-    monkeypatch.setattr(hv, "PUBLICA", hv.timedelta(0))
+    assert _turno(monkeypatch, tmp_path / "a", [[]]) == (0, 1)
+    monkeypatch.setattr(hv, "ROJO", hv.timedelta(0))
     assert _turno(monkeypatch, tmp_path / "b", [OSError("red"), [], [grave]], minutos=99)[0] == 0  # sigue tras una falla; lo grave corta el turno
     assert (tmp_path / "b" / "vigia_grave").read_text(encoding="utf-8") == "algo"
-    rc, _, relevo = _turno(monkeypatch, tmp_path / "c", [OSError("red")] * hv.FALLAS, minutos=99)
-    assert (rc, relevo) == (1, False)  # nunca pudo mirar: no se relanza en bucle
-    assert _turno(monkeypatch, tmp_path / "d", [], minutos=99, cambio="apagar") == (0, 0, False)
+    rc, _ = _turno(monkeypatch, tmp_path / "c", [OSError("red")] * hv.FALLAS, minutos=99)
+    assert rc == 1  # nunca pudo mirar: queda en rojo
+    assert _turno(monkeypatch, tmp_path / "d", [], minutos=99, cambio="apagar") == (0, 0)

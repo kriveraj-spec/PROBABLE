@@ -2,15 +2,15 @@
 # lee lo que publica cada parte de PROBABLE, pide precios y revisa todas las operaciones abiertas. Escribe un solo informe en
 # la rama `vigia`, cada diez minutos o apenas nace o se arregla un aviso. NO manda órdenes ni toca otras ramas; las claves
 # solo leen precios. No usa ninguna IA de pago ni instala nada.
-# Un turno dura 5 horas y media y al terminar lanza el siguiente: el reloj de GitHub se salta horas y queda de respaldo. Con
-# cada vela de 30 minutos llama a criterio.yml, que opina sobre cada operación. Si nace algo grave (una operación que no cerró
-# a su hora, una cuenta que dejó de publicar), publica, lanza el relevo y termina en rojo una vez, para que llegue el aviso.
+# Un turno dura 5 horas y media. Mientras corre, el reloj y los otros flujos dejan un turno esperando en la cola (GitHub guarda
+# uno y cancela los repetidos: es normal verlos cancelados) y ese entra apenas acaba el anterior. Si nace algo grave (una
+# operación que no cerró a su hora, una cuenta que dejó de publicar), publica y termina en rojo una vez, para que llegue el aviso.
 # Para detenerlo: crear coordinacion/APAGAR_PROBABLE en main o desactivar este workflow en la pestaña Actions.
 name: Vigía
 
 on:
   workflow_run:
-    workflows: ["Cuenta paper", "Todos los mercados"]  # respaldo: si ya hay un turno mirando, espera en la cola
+    workflows: ["Cuenta paper", "Novedades", "Footprint en vivo", "Todos los mercados"]
     types: [completed]
   schedule:
     - cron: "19,49 * * * *"
@@ -18,7 +18,6 @@ on:
 
 permissions:
   contents: write
-  actions: write  # solo para lanzar el turno siguiente y el criterio
 
 concurrency:
   group: vigia
@@ -39,9 +38,6 @@ jobs:
         with:
           ref: main
       - name: Mirar todo sin parar y publicar
-        id: turno
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f coordinacion/APAGAR_PROBABLE ]; then echo "Apagado por Rivera"; exit 0; fi
           E="$RUNNER_TEMP/vigia"; mkdir -p salidas
@@ -54,16 +50,10 @@ jobs:
           else
             echo "::error::no se pudo leer la rama $RAMA"; exit 1
           fi
-          rm -f salidas/vigia_grave salidas/vigia_relevo
+          rm -f salidas/vigia_grave
           rc=0; python3 -m herramientas.vigia --minutos 330 --publicar "$E" || rc=$?
           cat coordinacion/Vigia.md >> "$GITHUB_STEP_SUMMARY" || true
-          # Sin una sola mirada publicada no se lanza otro turno: queda en rojo y espera al respaldo.
-          if [ -f salidas/vigia_relevo ]; then echo "relevo=si" >> "$GITHUB_OUTPUT"; fi
           exit "$rc"
-      - name: Lanzar el turno siguiente
-        if: always() && steps.turno.outputs.relevo == 'si' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run vigia.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: ¿Nació algo grave?
+        if: always()
         run: if [ -f salidas/vigia_grave ]; then echo "::error::$(cat salidas/vigia_grave)"; exit 1; fi

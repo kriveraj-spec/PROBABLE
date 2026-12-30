@@ -6,7 +6,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 - **Pedido de Rivera (19:05 de Lima):** «que siempre mire para saber cómo va todo».
 - **Antes:** el vigía miraba y se iba. Entre una mirada y otra pasaban desde minutos hasta casi una hora.
-- **Ahora:** se queda en turnos de 5 h 30 que se relevan solos. Cada minuto lee lo que publicaron las demás partes, pide precios y revisa todas las operaciones abiertas. Publica cada diez minutos, o enseguida si nace o se arregla un aviso. Con cada vela de 30 minutos llama a `criterio.yml`, que opina sobre cada operación.
+- **Ahora:** se queda en turnos de 5 h 30; el siguiente espera en la cola y entra al acabar el anterior. Cada minuto lee lo que publicaron las demás partes, pide precios y revisa todas las operaciones abiertas. Publica cada diez minutos, o enseguida si nace o se arregla un aviso. `criterio.yml`, que dependía de que el vigía terminara, ahora se dispara también con los otros flujos.
 - **Lo mejor que llegó:** guarda, por operación, lo más que ganó y lo más que perdió desde que la mira, y marca las que llegaron a la mitad del camino y ya devolvieron esa ganancia. Está en `salidas/vigia.json`, rama `vigia` (`mejor_pct`, `peor_pct`, `mejor_camino_pct`, `devolvio`).
 - **Corregido:** la cuenta de todos los mercados salía con el primer valor del día porque su informe cambió de frase; si vuelve a cambiar, el vigía lo dice. Dos avisos de «sin nota» eran falsos: esas ideas se califican cuando pasa el 31 de diciembre.
 - **Límites:** no manda órdenes ni cierra nada. Los precios de bolsa son los de IEX. Entre turnos hay un hueco corto mientras arranca el siguiente.
