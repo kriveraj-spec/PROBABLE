@@ -9,33 +9,33 @@
  "n_elegidas": 20,
  "n_libres": 5,
  "cortos": true,
- "cuando": "2026-12-30T14:45:16+00:00",
- "frase": "0 cuentas operaron en 1 sesion. Va ganando el 0 % de los caminos con razones y el 0 % de las que tiran una moneda. Las 20 elegidas van US$ -0.13 por cada 1.000; las monedas elegidas igual, US$ +0.01; SPY, US$ +0.60.",
+ "cuando": "2026-12-30T14:50:15+00:00",
+ "frase": "451 cuentas operaron en 1 sesion. Va ganando el 35 % de los caminos con razones y el 39 % de las que tiran una moneda. Las 20 elegidas van US$ -0.15 por cada 1.000; las monedas elegidas igual, US$ +0.17; SPY, US$ +0.49.",
  "sesiones": 1,
  "ronda": 1,
- "elegidas_usd": -0.1318297972320579,
- "elegidas_propio_usd": -0.11489790407067821,
- "monedas_usd": 0.007961195707321168,
- "spy_usd": 0.5976149695925415,
- "ganan_pct": 0.0,
- "ganan_monedas_pct": 0.0,
+ "elegidas_usd": -0.14572588150622323,
+ "elegidas_propio_usd": -0.1318725149738818,
+ "monedas_usd": 0.16766692101955413,
+ "spy_usd": 0.4889576812274754,
+ "ganan_pct": 34.8,
+ "ganan_monedas_pct": 38.94736842105263,
  "libres": {
-  "operaciones": 0,
-  "rinde_pb": 5426050.368724391,
-  "rinde_gemelas_pb": 256481.85639176518,
-  "elegidas_usd": -10.524177378416061,
-  "monedas_usd": 0.6998915672302246,
-  "usado_medio": 1569.0,
-  "usado_max": 196800.0
+  "operaciones": 206,
+  "rinde_pb": 160.32008365275863,
+  "rinde_gemelas_pb": 14.135977412521065,
+  "elegidas_usd": -10.034253853559495,
+  "monedas_usd": 0.5689027309417725,
+  "usado_medio": 1598.8,
+  "usado_max": 198700.0
  },
- "operaciones_hoy": 0,
- "abiertas_ahora": 18870,
- "junto_max": 140,
+ "operaciones_hoy": 1066,
+ "abiertas_ahora": 19908,
+ "junto_max": 141,
  "mejor": {
-  "cuenta": "camino-0001",
-  "que": "va en contra de «tendencia, precio a más de 0.25 del VWAP»; mañana; materias primas; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 6 a la vez por mercado",
-  "usd": 0.2910219728946686,
-  "mejor_moneda_usd": 0.0
+  "cuenta": "camino-0303",
+  "que": "va en contra de «lejos de su apertura, 1.0»; mañana; todos; solo si el mercado va para ese lado; sale al cierre de mañana; hasta 1 a la vez por mercado",
+  "usd": 4.090667247772217,
+  "mejor_moneda_usd": 3.295233964920044
  },
  "elegidas": [
   {
@@ -49,8 +49,8 @@
   {
    "cuenta": "camino-0086",
    "que": "sigue «rompe el rango de la primera media hora con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 3 a la vez por mercado",
-   "usd": -0.03829216957092285,
-   "hoy": -0.03829216957092285,
+   "usd": -0.0702023133635521,
+   "hoy": -0.0702023133635521,
    "operaciones": 0,
    "junto": 1
   },
@@ -105,34 +105,34 @@
   {
    "cuenta": "camino-1239",
    "que": "sigue «rompe el extremo del día con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale stop 1, objetivo 2, o mañana; hasta 10 a la vez por mercado",
-   "usd": -0.0008107104804366827,
-   "hoy": -0.0008107104804366827,
+   "usd": -0.06128263473510742,
+   "hoy": -0.06128263473510742,
    "operaciones": 0,
    "junto": 1
   },
   {
    "cuenta": "camino-1589",
    "que": "sigue «rompe el extremo del día con volumen 1.5»; mañana; materias primas; solo si el mercado va para ese lado; sale stop 1, objetivo 2, o pasado mañana; hasta 1 a la vez por mercado",
-   "usd": 0.15363673865795135,
-   "hoy": 0.15363673865795135,
+   "usd": 0.07623402029275894,
+   "hoy": 0.07623402029275894,
    "operaciones": 0,
    "junto": 1
   },
   {
    "cuenta": "camino-0338",
    "que": "sigue «lejos de su apertura, 1.0»; tarde; sectores; sale stop 2, objetivo 1, o mañana; hasta 1 a la vez por mercado",
-   "usd": -0.7039740085601807,
-   "hoy": -0.7039740085601807,
+   "usd": -0.8824462294578552,
+   "hoy": -0.8824462294578552,
    "operaciones": 0,
    "junto": 1
   },
   {
    "cuenta": "camino-0295",
    "que": "sigue «de los más fuertes o débiles frente a SPY, 2.0»; mañana; países; sale al cierre de pasado mañana; hasta 3 a la vez por mercado",
-   "usd": -1.8824244737625122,
-   "hoy": -1.8824244737625122,
-   "operaciones": 0,
-   "junto": 4
+   "usd": -1.74082350730896,
+   "hoy": -1.74082350730896,
+   "operaciones": 1,
+   "junto": 5
   },
   {
    "cuenta": "camino-0826",
@@ -153,8 +153,8 @@
   {
    "cuenta": "camino-0898",
    "que": "va en contra de «impulso de 60 min mayor que 1.0»; todo el día; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 6 a la vez por mercado",
-   "usd": -0.15561255812644958,
-   "hoy": -0.15561255812644958,
+   "usd": -0.2329573780298233,
+   "hoy": -0.2329573780298233,
    "operaciones": 0,
    "junto": 2
   },
@@ -185,8 +185,8 @@
   {
    "cuenta": "camino-1704",
    "que": "va en contra de «impulso de 120 min mayor que 1.0»; tarde; todos; solo si 4 de 7 temporalidades a favor; sale al cierre de mañana; hasta 10 a la vez por mercado",
-   "usd": -0.00911876279860735,
-   "hoy": -0.00911876279860735,
+   "usd": -0.0030395875219255686,
+   "hoy": -0.0030395875219255686,
    "operaciones": 0,
    "junto": 1
   },
@@ -201,8 +201,8 @@
   {
    "cuenta": "camino-0086-libre",
    "que": "sigue «rompe el rango de la primera media hora con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; entra todas las veces que quiera",
-   "usd": -0.1378518044948578,
-   "hoy": -0.1378518044948578,
+   "usd": -0.25272831320762634,
+   "hoy": -0.25272831320762634,
    "operaciones": 0,
    "junto": 1
   },
@@ -217,16 +217,16 @@
   {
    "cuenta": "camino-0295-libre",
    "que": "sigue «de los más fuertes o débiles frente a SPY, 2.0»; mañana; países; sale al cierre de pasado mañana; entra todas las veces que quiera",
-   "usd": -44.044090270996094,
-   "hoy": -44.044090270996094,
-   "operaciones": 0,
-   "junto": 21
+   "usd": -39.340145111083984,
+   "hoy": -39.340145111083984,
+   "operaciones": 1,
+   "junto": 22
   },
   {
    "cuenta": "camino-0338-libre",
    "que": "sigue «lejos de su apertura, 1.0»; tarde; sectores; sale stop 2, objetivo 1, o mañana; entra todas las veces que quiera",
-   "usd": -8.438944816589355,
-   "hoy": -8.438944816589355,
+   "usd": -10.57839584350586,
+   "hoy": -10.57839584350586,
    "operaciones": 0,
    "junto": 15
   },
@@ -242,5 +242,5 @@
  "cumple_pct": null,
  "casos": 0,
  "porques": [],
- "hora_lima": "30-12 09:45"
+ "hora_lima": "30-12 09:50"
 }
