@@ -1,12 +1,12 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T22:58:39+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T23:06:27+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 9 y 2 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 7 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 46 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 23 y ya habría salido de 23.
-- En 179 operaciones ya cerradas, manejarlas con criterio habría dejado -90 pb cada una y el plan fijo dejó -108. El criterio fue mejor en 138 e igual en 7. Es muy poco para creerle.
+- Miré 45 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 23 y ya habría salido de 22.
+- En 180 operaciones ya cerradas, manejarlas con criterio habría dejado -90 pb cada una y el plan fijo dejó -107. El criterio fue mejor en 138 e igual en 7. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -21,7 +21,6 @@ Mirado 2026-12-30T22:58:39+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | QQQ | retroceso larga | -17 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SUSHI/USD | retroceso corta | -17 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UUP | ruptura corta | -16 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| DOT/USD | rebote corta | -15 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | AMZN | tendencia larga | -14 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | XLV | tendencia larga | -14 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | XLF | tendencia larga | -13 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
