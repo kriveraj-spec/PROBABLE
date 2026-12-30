@@ -1,14 +1,14 @@
 {
- "cuando": "2026-12-30T20:20:13+00:00",
- "hora_lima": "30-12 15:20",
- "frase": "55 cuentas, 470 movimientos hoy. 37 de 46 cuentas que ya operaron van sobre su break even. La mejor es «ruptura» (US$ +18.12 sobre 1.000). La que está más cerca de pasarlo es «noticias» (le faltan US$ 0.10).",
+ "cuando": "2026-12-30T20:25:13+00:00",
+ "hora_lima": "30-12 15:25",
+ "frase": "55 cuentas, 474 movimientos hoy. 38 de 46 cuentas que ya operaron van sobre su break even. La mejor es «ruptura» (US$ +17.71 sobre 1.000). La que está más cerca de pasarlo es «noticias» (le faltan US$ 0.10).",
  "limites": "Simulación con precios reales: no hay órdenes ni dinero. Pocas sesiones no prueban nada.",
  "avisos": [],
  "situacion": "SPY bajando, última hora y media",
  "sesiones": 5,
  "hoy": {
-  "vueltas": 70,
-  "movs": 470
+  "vueltas": 71,
+  "movs": 474
  },
  "cuentas": [
   {
@@ -16,10 +16,10 @@
    "estilo": "ruptura",
    "madre": null,
    "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": 18.12,
-   "bruto_usd": 19.4,
+   "usd": 17.71,
+   "bruto_usd": 18.99,
    "costo_usd": 1.28,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 19,
    "operaciones": 8,
    "acierto": 0.75,
@@ -31,7 +31,7 @@
      "entro": "2026-12-30T15:40:12+00:00",
      "precio": 733.88,
      "razon": "rompió el mínimo del día 734.45 con 1.9 veces el volumen normal",
-     "va_pb": 71.7,
+     "va_pb": 67.0,
      "a_favor": 3,
      "al_entrar": 2,
      "decision": "reducir",
@@ -43,7 +43,7 @@
      "entro": "2026-12-30T15:45:12+00:00",
      "precio": 263.74,
      "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
-     "va_pb": 71.7,
+     "va_pb": 66.0,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -73,10 +73,10 @@
    "estilo": "ruptura",
    "madre": "ruptura",
    "nacio": "2026-12-24T15:00:12+00:00",
-   "usd": 18.11,
-   "bruto_usd": 19.99,
+   "usd": 17.7,
+   "bruto_usd": 19.59,
    "costo_usd": 1.88,
-   "spy_usd": -13.71,
+   "spy_usd": -13.15,
    "movimientos": 25,
    "operaciones": 11,
    "acierto": 0.545,
@@ -88,7 +88,7 @@
      "entro": "2026-12-30T15:05:12+00:00",
      "precio": 265.07,
      "razon": "rompió el mínimo del día 265.35 con 1.3 veces el volumen normal",
-     "va_pb": 121.5,
+     "va_pb": 115.8,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -100,7 +100,7 @@
      "entro": "2026-12-30T15:40:12+00:00",
      "precio": 733.88,
      "razon": "rompió el mínimo del día 734.45 con 1.9 veces el volumen normal",
-     "va_pb": 71.7,
+     "va_pb": 67.0,
      "a_favor": 3,
      "al_entrar": 2,
      "decision": "reducir",
@@ -126,18 +126,75 @@
    ]
   },
   {
+   "cuenta": "giro-14",
+   "estilo": "giro",
+   "madre": "giro",
+   "nacio": "2026-12-28T18:00:12+00:00",
+   "usd": 14.26,
+   "bruto_usd": 17.0,
+   "costo_usd": 2.74,
+   "spy_usd": -10.95,
+   "movimientos": 45,
+   "operaciones": 21,
+   "acierto": 0.524,
+   "neto_pb_op": 17.3,
+   "abiertas": [
+    {
+     "activo": "QQQ",
+     "dir": 1,
+     "entro": "2026-12-30T19:45:13+00:00",
+     "precio": 666.91,
+     "razon": "el gráfico me desmintió: se devolvió 0.5 veces lo que se mueve en una hora",
+     "va_pb": 25.3,
+     "a_favor": 2,
+     "al_entrar": 1,
+     "decision": "reducir",
+     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 1)"
+    },
+    {
+     "activo": "SPY",
+     "dir": 1,
+     "entro": "2026-12-30T19:50:13+00:00",
+     "precio": 728.06,
+     "razon": "el gráfico me desmintió: se devolvió 0.5 veces lo que se mueve en una hora",
+     "va_pb": 12.4,
+     "a_favor": 3,
+     "al_entrar": 2,
+     "decision": "reducir",
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
+    },
+    {
+     "activo": "NVDA",
+     "dir": 1,
+     "entro": "2026-12-30T19:50:13+00:00",
+     "precio": 135.945,
+     "razon": "el gráfico me desmintió: se devolvió 0.6 veces lo que se mueve en una hora",
+     "va_pb": 26.5,
+     "a_favor": 2,
+     "al_entrar": 1,
+     "decision": "voltear",
+     "porque": "5 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1)"
+    }
+   ],
+   "tiene": [
+    "compra QQQ",
+    "compra SPY",
+    "compra NVDA"
+   ]
+  },
+  {
    "cuenta": "tendencia-7t",
    "estilo": "tendencia",
    "madre": null,
    "nacio": "2026-12-23T19:30:12+00:00",
-   "usd": 14.32,
-   "bruto_usd": 17.64,
-   "costo_usd": 3.32,
-   "spy_usd": -5.47,
-   "movimientos": 43,
-   "operaciones": 20,
-   "acierto": 0.55,
-   "neto_pb_op": 12.0,
+   "usd": 13.75,
+   "bruto_usd": 17.18,
+   "costo_usd": 3.42,
+   "spy_usd": -4.91,
+   "movimientos": 44,
+   "operaciones": 21,
+   "acierto": 0.524,
+   "neto_pb_op": 10.4,
    "abiertas": [
     {
      "activo": "IWM",
@@ -145,7 +202,7 @@
      "entro": "2026-12-30T14:55:12+00:00",
      "precio": 265.38,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 133.0,
+     "va_pb": 127.4,
      "a_favor": 4,
      "al_entrar": 4,
      "decision": "mantener",
@@ -162,81 +219,11 @@
      "al_entrar": 4,
      "decision": "reducir",
      "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
-    },
-    {
-     "activo": "AAPL",
-     "dir": -1,
-     "entro": "2026-12-30T18:45:12+00:00",
-     "precio": 338.7,
-     "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": -6.5,
-     "a_favor": 2,
-     "al_entrar": 4,
-     "decision": "reducir",
-     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 4)"
     }
    ],
    "tiene": [
     "corto IWM",
-    "corto DIA",
-    "corto AAPL"
-   ]
-  },
-  {
-   "cuenta": "giro-14",
-   "estilo": "giro",
-   "madre": "giro",
-   "nacio": "2026-12-28T18:00:12+00:00",
-   "usd": 13.38,
-   "bruto_usd": 16.12,
-   "costo_usd": 2.74,
-   "spy_usd": -11.5,
-   "movimientos": 45,
-   "operaciones": 21,
-   "acierto": 0.524,
-   "neto_pb_op": 17.3,
-   "abiertas": [
-    {
-     "activo": "QQQ",
-     "dir": 1,
-     "entro": "2026-12-30T19:45:13+00:00",
-     "precio": 666.91,
-     "razon": "el gráfico me desmintió: se devolvió 0.5 veces lo que se mueve en una hora",
-     "va_pb": 20.1,
-     "a_favor": 2,
-     "al_entrar": 1,
-     "decision": "reducir",
-     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 1)"
-    },
-    {
-     "activo": "SPY",
-     "dir": 1,
-     "entro": "2026-12-30T19:50:13+00:00",
-     "precio": 728.06,
-     "razon": "el gráfico me desmintió: se devolvió 0.5 veces lo que se mueve en una hora",
-     "va_pb": 7.7,
-     "a_favor": 3,
-     "al_entrar": 2,
-     "decision": "reducir",
-     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
-    },
-    {
-     "activo": "NVDA",
-     "dir": 1,
-     "entro": "2026-12-30T19:50:13+00:00",
-     "precio": 135.945,
-     "razon": "el gráfico me desmintió: se devolvió 0.6 veces lo que se mueve en una hora",
-     "va_pb": 12.1,
-     "a_favor": 2,
-     "al_entrar": 1,
-     "decision": "voltear",
-     "porque": "5 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1)"
-    }
-   ],
-   "tiene": [
-    "compra QQQ",
-    "compra SPY",
-    "compra NVDA"
+    "corto DIA"
    ]
   },
   {
@@ -244,10 +231,10 @@
    "estilo": "tendencia",
    "madre": "tendencia",
    "nacio": "2026-12-28T16:00:12+00:00",
-   "usd": 13.26,
-   "bruto_usd": 16.35,
+   "usd": 12.85,
+   "bruto_usd": 15.94,
    "costo_usd": 3.09,
-   "spy_usd": -9.99,
+   "spy_usd": -9.43,
    "movimientos": 39,
    "operaciones": 18,
    "acierto": 0.389,
@@ -259,7 +246,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 265.08,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 121.9,
+     "va_pb": 116.2,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -283,7 +270,7 @@
      "entro": "2026-12-30T18:45:12+00:00",
      "precio": 729.63,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 13.8,
+     "va_pb": 9.2,
      "a_favor": 3,
      "al_entrar": 4,
      "decision": "reducir",
@@ -301,10 +288,10 @@
    "estilo": "tendencia",
    "madre": null,
    "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": 12.78,
-   "bruto_usd": 17.5,
+   "usd": 12.37,
+   "bruto_usd": 17.1,
    "costo_usd": 4.73,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 61,
    "operaciones": 29,
    "acierto": 0.414,
@@ -316,7 +303,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 265.08,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 121.9,
+     "va_pb": 116.2,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -340,7 +327,7 @@
      "entro": "2026-12-30T18:45:12+00:00",
      "precio": 729.63,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 13.8,
+     "va_pb": 9.2,
      "a_favor": 3,
      "al_entrar": 4,
      "decision": "reducir",
@@ -358,14 +345,14 @@
    "estilo": "tendencia",
    "madre": null,
    "nacio": "2026-12-23T19:35:12+00:00",
-   "usd": 11.78,
-   "bruto_usd": 15.17,
-   "costo_usd": 3.39,
-   "spy_usd": -5.74,
-   "movimientos": 49,
-   "operaciones": 26,
-   "acierto": 0.538,
-   "neto_pb_op": 10.2,
+   "usd": 11.39,
+   "bruto_usd": 14.83,
+   "costo_usd": 3.44,
+   "spy_usd": -5.18,
+   "movimientos": 50,
+   "operaciones": 27,
+   "acierto": 0.519,
+   "neto_pb_op": 9.1,
    "abiertas": [
     {
      "activo": "IWM",
@@ -373,7 +360,7 @@
      "entro": "2026-12-30T14:55:12+00:00",
      "precio": 265.38,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 133.0,
+     "va_pb": 127.4,
      "a_favor": 4,
      "al_entrar": 4,
      "decision": "mantener",
@@ -390,24 +377,11 @@
      "al_entrar": 4,
      "decision": "reducir",
      "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
-    },
-    {
-     "activo": "AAPL",
-     "dir": -1,
-     "entro": "2026-12-30T18:45:12+00:00",
-     "precio": 338.7,
-     "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": -6.5,
-     "a_favor": 2,
-     "al_entrar": 4,
-     "decision": "reducir",
-     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 4)"
     }
    ],
    "tiene": [
     "corto IWM",
-    "corto DIA",
-    "corto AAPL"
+    "corto DIA"
    ]
   },
   {
@@ -415,10 +389,10 @@
    "estilo": "tendencia",
    "madre": "tendencia",
    "nacio": "2026-12-28T19:30:12+00:00",
-   "usd": 11.58,
-   "bruto_usd": 14.16,
+   "usd": 11.18,
+   "bruto_usd": 13.76,
    "costo_usd": 2.58,
-   "spy_usd": -13.58,
+   "spy_usd": -13.02,
    "movimientos": 33,
    "operaciones": 15,
    "acierto": 0.4,
@@ -430,7 +404,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 265.08,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 121.9,
+     "va_pb": 116.2,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -454,7 +428,7 @@
      "entro": "2026-12-30T18:45:12+00:00",
      "precio": 729.63,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 13.8,
+     "va_pb": 9.2,
      "a_favor": 3,
      "al_entrar": 4,
      "decision": "reducir",
@@ -468,66 +442,14 @@
    ]
   },
   {
-   "cuenta": "giro",
-   "estilo": "giro",
-   "madre": null,
-   "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": 10.58,
-   "bruto_usd": 13.22,
-   "costo_usd": 2.63,
-   "spy_usd": -5.6,
-   "movimientos": 45,
-   "operaciones": 21,
-   "acierto": 0.524,
-   "neto_pb_op": 6.4,
-   "abiertas": [
-    {
-     "activo": "SPY",
-     "dir": -1,
-     "entro": "2026-12-30T15:35:12+00:00",
-     "precio": 734.27,
-     "razon": "el gráfico me desmintió: se devolvió 1.3 veces lo que se mueve en una hora",
-     "va_pb": 76.9,
-     "a_favor": 3,
-     "al_entrar": 2,
-     "decision": "reducir",
-     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
-    },
-    {
-     "activo": "NVDA",
-     "dir": -1,
-     "entro": "2026-12-30T15:40:12+00:00",
-     "precio": 137.7,
-     "razon": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora",
-     "va_pb": 115.5,
-     "a_favor": 5,
-     "al_entrar": 5,
-     "decision": "mantener",
-     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 5)"
-    },
-    {
-     "activo": "QQQ",
-     "dir": 1,
-     "entro": "2026-12-30T20:20:13+00:00",
-     "precio": 668.23,
-     "razon": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora"
-    }
-   ],
-   "tiene": [
-    "corto SPY",
-    "corto NVDA",
-    "compra QQQ"
-   ]
-  },
-  {
    "cuenta": "fuerza-16-7t",
    "estilo": "fuerza",
    "madre": "fuerza-7t",
    "nacio": "2026-12-28T19:00:12+00:00",
-   "usd": 10.47,
-   "bruto_usd": 11.79,
+   "usd": 10.52,
+   "bruto_usd": 11.84,
    "costo_usd": 1.32,
-   "spy_usd": -12.74,
+   "spy_usd": -12.18,
    "movimientos": 16,
    "operaciones": 7,
    "acierto": 0.571,
@@ -539,7 +461,7 @@
      "entro": "2026-12-30T15:10:12+00:00",
      "precio": 265.1,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 122.6,
+     "va_pb": 116.9,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -551,7 +473,7 @@
      "entro": "2026-12-30T18:30:12+00:00",
      "precio": 50.11,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 13.0,
+     "va_pb": 20.0,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -564,14 +486,71 @@
    ]
   },
   {
+   "cuenta": "giro",
+   "estilo": "giro",
+   "madre": null,
+   "nacio": "2026-12-23T19:06:22+00:00",
+   "usd": 10.13,
+   "bruto_usd": 12.76,
+   "costo_usd": 2.63,
+   "spy_usd": -5.04,
+   "movimientos": 45,
+   "operaciones": 21,
+   "acierto": 0.524,
+   "neto_pb_op": 6.4,
+   "abiertas": [
+    {
+     "activo": "SPY",
+     "dir": -1,
+     "entro": "2026-12-30T15:35:12+00:00",
+     "precio": 734.27,
+     "razon": "el gráfico me desmintió: se devolvió 1.3 veces lo que se mueve en una hora",
+     "va_pb": 72.3,
+     "a_favor": 3,
+     "al_entrar": 2,
+     "decision": "reducir",
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
+    },
+    {
+     "activo": "NVDA",
+     "dir": -1,
+     "entro": "2026-12-30T15:40:12+00:00",
+     "precio": 137.7,
+     "razon": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora",
+     "va_pb": 101.3,
+     "a_favor": 5,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 5)"
+    },
+    {
+     "activo": "QQQ",
+     "dir": 1,
+     "entro": "2026-12-30T20:20:13+00:00",
+     "precio": 668.23,
+     "razon": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora",
+     "va_pb": 5.5,
+     "a_favor": 2,
+     "al_entrar": 2,
+     "decision": "reducir",
+     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 2)"
+    }
+   ],
+   "tiene": [
+    "corto SPY",
+    "corto NVDA",
+    "compra QQQ"
+   ]
+  },
+  {
    "cuenta": "fuerza-7t",
    "estilo": "fuerza",
    "madre": null,
    "nacio": "2026-12-23T19:30:12+00:00",
-   "usd": 8.91,
-   "bruto_usd": 11.24,
+   "usd": 8.97,
+   "bruto_usd": 11.3,
    "costo_usd": 2.33,
-   "spy_usd": -5.47,
+   "spy_usd": -4.91,
    "movimientos": 26,
    "operaciones": 12,
    "acierto": 0.417,
@@ -583,7 +562,7 @@
      "entro": "2026-12-30T15:00:12+00:00",
      "precio": 265.52,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 138.2,
+     "va_pb": 132.6,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -595,7 +574,7 @@
      "entro": "2026-12-30T18:30:12+00:00",
      "precio": 50.11,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 13.0,
+     "va_pb": 20.0,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -612,10 +591,10 @@
    "estilo": "cerebro",
    "madre": null,
    "nacio": "2026-12-23T19:30:12+00:00",
-   "usd": 8.9,
-   "bruto_usd": 11.8,
+   "usd": 8.48,
+   "bruto_usd": 11.38,
    "costo_usd": 2.9,
-   "spy_usd": -5.47,
+   "spy_usd": -4.91,
    "movimientos": 41,
    "operaciones": 19,
    "acierto": 0.474,
@@ -627,7 +606,7 @@
      "entro": "2026-12-30T15:00:12+00:00",
      "precio": 265.52,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 138.2,
+     "va_pb": 132.6,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -639,7 +618,7 @@
      "entro": "2026-12-30T15:35:12+00:00",
      "precio": 137.5,
      "razon": "siempre dentro: va bajo su apertura",
-     "va_pb": 101.1,
+     "va_pb": 86.9,
      "a_favor": 5,
      "al_entrar": 4,
      "decision": "mantener",
@@ -651,7 +630,7 @@
      "entro": "2026-12-30T19:00:12+00:00",
      "precio": 50.14,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 18.9,
+     "va_pb": 25.9,
      "a_favor": 5,
      "al_entrar": 4,
      "decision": "mantener",
@@ -669,10 +648,10 @@
    "estilo": "cerebro",
    "madre": null,
    "nacio": "2026-12-23T19:35:12+00:00",
-   "usd": 8.61,
-   "bruto_usd": 12.11,
+   "usd": 8.19,
+   "bruto_usd": 11.69,
    "costo_usd": 3.5,
-   "spy_usd": -5.74,
+   "spy_usd": -5.18,
    "movimientos": 58,
    "operaciones": 33,
    "acierto": 0.333,
@@ -684,7 +663,7 @@
      "entro": "2026-12-30T15:00:12+00:00",
      "precio": 265.52,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 138.2,
+     "va_pb": 132.6,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -696,7 +675,7 @@
      "entro": "2026-12-30T15:35:12+00:00",
      "precio": 137.5,
      "razon": "siempre dentro: va bajo su apertura",
-     "va_pb": 101.1,
+     "va_pb": 86.9,
      "a_favor": 5,
      "al_entrar": 4,
      "decision": "mantener",
@@ -708,7 +687,7 @@
      "entro": "2026-12-30T19:00:12+00:00",
      "precio": 50.14,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 18.9,
+     "va_pb": 25.9,
      "a_favor": 5,
      "al_entrar": 4,
      "decision": "mantener",
@@ -722,14 +701,58 @@
    ]
   },
   {
+   "cuenta": "fuerza-7s",
+   "estilo": "fuerza",
+   "madre": null,
+   "nacio": "2026-12-23T19:35:12+00:00",
+   "usd": 7.22,
+   "bruto_usd": 10.84,
+   "costo_usd": 3.61,
+   "spy_usd": -5.18,
+   "movimientos": 52,
+   "operaciones": 31,
+   "acierto": 0.194,
+   "neto_pb_op": -5.6,
+   "abiertas": [
+    {
+     "activo": "IWM",
+     "dir": -1,
+     "entro": "2026-12-30T15:00:12+00:00",
+     "precio": 265.52,
+     "razon": "de los más débiles del día frente a SPY",
+     "va_pb": 132.6,
+     "a_favor": 4,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
+    },
+    {
+     "activo": "FCX",
+     "dir": -1,
+     "entro": "2026-12-30T18:30:12+00:00",
+     "precio": 50.11,
+     "razon": "de los más débiles del día frente a SPY",
+     "va_pb": 20.0,
+     "a_favor": 5,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 5)"
+    }
+   ],
+   "tiene": [
+    "corto IWM",
+    "corto FCX"
+   ]
+  },
+  {
    "cuenta": "ruptura-20",
    "estilo": "ruptura",
    "madre": "ruptura",
    "nacio": "2026-12-29T15:30:12+00:00",
-   "usd": 7.66,
-   "bruto_usd": 8.78,
+   "usd": 7.17,
+   "bruto_usd": 8.29,
    "costo_usd": 1.12,
-   "spy_usd": -11.67,
+   "spy_usd": -11.11,
    "movimientos": 15,
    "operaciones": 6,
    "acierto": 0.5,
@@ -741,7 +764,7 @@
      "entro": "2026-12-30T15:05:12+00:00",
      "precio": 265.07,
      "razon": "rompió el mínimo del día 265.35 con 1.3 veces el volumen normal",
-     "va_pb": 121.5,
+     "va_pb": 115.8,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -765,7 +788,7 @@
      "entro": "2026-12-30T15:55:12+00:00",
      "precio": 323.65,
      "razon": "rompió el mínimo del día 323.95 con 1.0 veces el volumen normal",
-     "va_pb": 38.5,
+     "va_pb": 29.4,
      "a_favor": 5,
      "al_entrar": 7,
      "decision": "mantener",
@@ -783,14 +806,14 @@
    "estilo": "tendencia",
    "madre": "tendencia-7s",
    "nacio": "2026-12-24T16:30:12+00:00",
-   "usd": 7.5,
-   "bruto_usd": 10.1,
-   "costo_usd": 2.6,
-   "spy_usd": -15.75,
-   "movimientos": 37,
-   "operaciones": 19,
-   "acierto": 0.421,
-   "neto_pb_op": 6.4,
+   "usd": 7.11,
+   "bruto_usd": 9.76,
+   "costo_usd": 2.65,
+   "spy_usd": -15.2,
+   "movimientos": 38,
+   "operaciones": 20,
+   "acierto": 0.4,
+   "neto_pb_op": 5.1,
    "abiertas": [
     {
      "activo": "IWM",
@@ -798,7 +821,7 @@
      "entro": "2026-12-30T14:55:12+00:00",
      "precio": 265.38,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 133.0,
+     "va_pb": 127.4,
      "a_favor": 4,
      "al_entrar": 4,
      "decision": "mantener",
@@ -815,24 +838,11 @@
      "al_entrar": 4,
      "decision": "reducir",
      "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
-    },
-    {
-     "activo": "AAPL",
-     "dir": -1,
-     "entro": "2026-12-30T18:45:12+00:00",
-     "precio": 338.7,
-     "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": -6.5,
-     "a_favor": 2,
-     "al_entrar": 4,
-     "decision": "reducir",
-     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 4)"
     }
    ],
    "tiene": [
     "corto IWM",
-    "corto DIA",
-    "corto AAPL"
+    "corto DIA"
    ]
   },
   {
@@ -840,10 +850,10 @@
    "estilo": "ruptura",
    "madre": null,
    "nacio": "2026-12-23T19:30:12+00:00",
-   "usd": 7.2,
-   "bruto_usd": 8.37,
+   "usd": 6.98,
+   "bruto_usd": 8.16,
    "costo_usd": 1.18,
-   "spy_usd": -5.47,
+   "spy_usd": -4.91,
    "movimientos": 22,
    "operaciones": 10,
    "acierto": 0.4,
@@ -855,7 +865,51 @@
      "entro": "2026-12-30T15:45:12+00:00",
      "precio": 263.74,
      "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
-     "va_pb": 71.7,
+     "va_pb": 66.0,
+     "a_favor": 4,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
+    },
+    {
+     "activo": "DIA",
+     "dir": -1,
+     "entro": "2026-12-30T16:10:12+00:00",
+     "precio": 501.03,
+     "razon": "rompió el mínimo del día 501.39 con 6.1 veces el volumen normal",
+     "va_pb": 54.5,
+     "a_favor": 3,
+     "al_entrar": 4,
+     "decision": "reducir",
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
+    }
+   ],
+   "tiene": [
+    "corto IWM",
+    "corto DIA"
+   ]
+  },
+  {
+   "cuenta": "ruptura-7s",
+   "estilo": "ruptura",
+   "madre": null,
+   "nacio": "2026-12-23T19:35:12+00:00",
+   "usd": 6.81,
+   "bruto_usd": 8.01,
+   "costo_usd": 1.2,
+   "spy_usd": -5.18,
+   "movimientos": 26,
+   "operaciones": 14,
+   "acierto": 0.5,
+   "neto_pb_op": 10.7,
+   "abiertas": [
+    {
+     "activo": "IWM",
+     "dir": -1,
+     "entro": "2026-12-30T15:45:12+00:00",
+     "precio": 263.74,
+     "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
+     "va_pb": 66.0,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -884,10 +938,10 @@
    "estilo": "ruptura",
    "madre": "ruptura-3",
    "nacio": "2026-12-29T18:30:12+00:00",
-   "usd": 7.18,
-   "bruto_usd": 7.77,
+   "usd": 6.64,
+   "bruto_usd": 7.24,
    "costo_usd": 0.59,
-   "spy_usd": -9.25,
+   "spy_usd": -8.69,
    "movimientos": 11,
    "operaciones": 4,
    "acierto": 0.0,
@@ -899,7 +953,7 @@
      "entro": "2026-12-30T15:05:12+00:00",
      "precio": 265.07,
      "razon": "rompió el mínimo del día 265.35 con 1.3 veces el volumen normal",
-     "va_pb": 121.5,
+     "va_pb": 115.8,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -923,7 +977,7 @@
      "entro": "2026-12-30T16:15:12+00:00",
      "precio": 166.15,
      "razon": "rompió el mínimo del día 166.17 con 1.3 veces el volumen normal",
-     "va_pb": 84.3,
+     "va_pb": 73.4,
      "a_favor": 3,
      "al_entrar": 3,
      "decision": "reducir",
@@ -937,18 +991,62 @@
    ]
   },
   {
-   "cuenta": "fuerza-7s",
-   "estilo": "fuerza",
+   "cuenta": "azar-3",
+   "estilo": "azar",
    "madre": null,
-   "nacio": "2026-12-23T19:35:12+00:00",
-   "usd": 7.17,
-   "bruto_usd": 10.78,
-   "costo_usd": 3.61,
-   "spy_usd": -5.74,
-   "movimientos": 52,
-   "operaciones": 31,
-   "acierto": 0.194,
-   "neto_pb_op": -5.6,
+   "nacio": "2026-12-23T19:06:22+00:00",
+   "usd": 6.45,
+   "bruto_usd": 16.23,
+   "costo_usd": 9.77,
+   "spy_usd": -5.04,
+   "movimientos": 128,
+   "operaciones": 63,
+   "acierto": 0.508,
+   "neto_pb_op": 3.0,
+   "abiertas": [
+    {
+     "activo": "XLK",
+     "dir": 1,
+     "entro": "2026-12-30T19:55:13+00:00",
+     "precio": 164.67,
+     "razon": "moneda al aire",
+     "va_pb": 15.8,
+     "a_favor": 2,
+     "al_entrar": 1,
+     "decision": "reducir",
+     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 1)"
+    },
+    {
+     "activo": "SPY",
+     "dir": -1,
+     "entro": "2026-12-30T20:20:13+00:00",
+     "precio": 728.64,
+     "razon": "moneda al aire",
+     "va_pb": -4.4,
+     "a_favor": 3,
+     "al_entrar": 3,
+     "decision": "reducir",
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 3)"
+    }
+   ],
+   "tiene": [
+    "compra XLK",
+    "corto SPY"
+   ]
+  },
+  {
+   "cuenta": "fuerza-12-7t",
+   "estilo": "fuerza",
+   "madre": "fuerza-7t",
+   "nacio": "2026-12-28T17:00:12+00:00",
+   "usd": 6.21,
+   "bruto_usd": 7.75,
+   "costo_usd": 1.54,
+   "spy_usd": -11.47,
+   "movimientos": 16,
+   "operaciones": 7,
+   "acierto": 0.429,
+   "neto_pb_op": 5.6,
    "abiertas": [
     {
      "activo": "IWM",
@@ -956,7 +1054,7 @@
      "entro": "2026-12-30T15:00:12+00:00",
      "precio": 265.52,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 138.2,
+     "va_pb": 132.6,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -968,7 +1066,7 @@
      "entro": "2026-12-30T18:30:12+00:00",
      "precio": 50.11,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 13.0,
+     "va_pb": 20.0,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -981,58 +1079,14 @@
    ]
   },
   {
-   "cuenta": "ruptura-7s",
-   "estilo": "ruptura",
-   "madre": null,
-   "nacio": "2026-12-23T19:35:12+00:00",
-   "usd": 7.03,
-   "bruto_usd": 8.22,
-   "costo_usd": 1.2,
-   "spy_usd": -5.74,
-   "movimientos": 26,
-   "operaciones": 14,
-   "acierto": 0.5,
-   "neto_pb_op": 10.7,
-   "abiertas": [
-    {
-     "activo": "IWM",
-     "dir": -1,
-     "entro": "2026-12-30T15:45:12+00:00",
-     "precio": 263.74,
-     "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
-     "va_pb": 71.7,
-     "a_favor": 4,
-     "al_entrar": 5,
-     "decision": "mantener",
-     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
-    },
-    {
-     "activo": "DIA",
-     "dir": -1,
-     "entro": "2026-12-30T16:10:12+00:00",
-     "precio": 501.03,
-     "razon": "rompió el mínimo del día 501.39 con 6.1 veces el volumen normal",
-     "va_pb": 54.5,
-     "a_favor": 3,
-     "al_entrar": 4,
-     "decision": "reducir",
-     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
-    }
-   ],
-   "tiene": [
-    "corto IWM",
-    "corto DIA"
-   ]
-  },
-  {
    "cuenta": "ruptura-24",
    "estilo": "ruptura",
    "madre": "ruptura",
    "nacio": "2026-12-29T17:30:12+00:00",
-   "usd": 6.7,
-   "bruto_usd": 7.49,
+   "usd": 6.2,
+   "bruto_usd": 6.99,
    "costo_usd": 0.78,
-   "spy_usd": -9.68,
+   "spy_usd": -9.12,
    "movimientos": 13,
    "operaciones": 5,
    "acierto": 0.4,
@@ -1044,7 +1098,7 @@
      "entro": "2026-12-30T15:05:12+00:00",
      "precio": 265.07,
      "razon": "rompió el mínimo del día 265.35 con 1.3 veces el volumen normal",
-     "va_pb": 121.5,
+     "va_pb": 115.8,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1068,7 +1122,7 @@
      "entro": "2026-12-30T15:55:12+00:00",
      "precio": 323.65,
      "razon": "rompió el mínimo del día 323.95 con 1.0 veces el volumen normal",
-     "va_pb": 38.5,
+     "va_pb": 29.4,
      "a_favor": 5,
      "al_entrar": 7,
      "decision": "mantener",
@@ -1086,10 +1140,10 @@
    "estilo": "ruptura",
    "madre": "ruptura-3",
    "nacio": "2026-12-29T20:00:12+00:00",
-   "usd": 6.43,
-   "bruto_usd": 6.76,
+   "usd": 5.93,
+   "bruto_usd": 6.27,
    "costo_usd": 0.33,
-   "spy_usd": -9.41,
+   "spy_usd": -8.85,
    "movimientos": 5,
    "operaciones": 1,
    "acierto": 0.0,
@@ -1101,7 +1155,7 @@
      "entro": "2026-12-30T15:05:12+00:00",
      "precio": 265.07,
      "razon": "rompió el mínimo del día 265.35 con 1.3 veces el volumen normal",
-     "va_pb": 121.5,
+     "va_pb": 115.8,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1125,7 +1179,7 @@
      "entro": "2026-12-30T15:55:12+00:00",
      "precio": 323.65,
      "razon": "rompió el mínimo del día 323.95 con 1.0 veces el volumen normal",
-     "va_pb": 38.5,
+     "va_pb": 29.4,
      "a_favor": 5,
      "al_entrar": 7,
      "decision": "mantener",
@@ -1143,10 +1197,10 @@
    "estilo": "ruptura",
    "madre": "ruptura",
    "nacio": "2026-12-30T16:00:12+00:00",
-   "usd": 6.35,
-   "bruto_usd": 6.49,
+   "usd": 5.81,
+   "bruto_usd": 5.95,
    "costo_usd": 0.14,
-   "spy_usd": -6.57,
+   "spy_usd": -6.01,
    "movimientos": 3,
    "operaciones": 0,
    "acierto": null,
@@ -1170,7 +1224,7 @@
      "entro": "2026-12-30T16:15:12+00:00",
      "precio": 263.14,
      "razon": "rompió el mínimo del día 263.48 con 2.2 veces el volumen normal",
-     "va_pb": 49.0,
+     "va_pb": 43.3,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1182,7 +1236,7 @@
      "entro": "2026-12-30T16:15:12+00:00",
      "precio": 166.15,
      "razon": "rompió el mínimo del día 166.17 con 1.3 veces el volumen normal",
-     "va_pb": 84.3,
+     "va_pb": 73.4,
      "a_favor": 3,
      "al_entrar": 3,
      "decision": "reducir",
@@ -1196,110 +1250,14 @@
    ]
   },
   {
-   "cuenta": "fuerza-12-7t",
-   "estilo": "fuerza",
-   "madre": "fuerza-7t",
-   "nacio": "2026-12-28T17:00:12+00:00",
-   "usd": 6.16,
-   "bruto_usd": 7.7,
-   "costo_usd": 1.54,
-   "spy_usd": -12.03,
-   "movimientos": 16,
-   "operaciones": 7,
-   "acierto": 0.429,
-   "neto_pb_op": 5.6,
-   "abiertas": [
-    {
-     "activo": "IWM",
-     "dir": -1,
-     "entro": "2026-12-30T15:00:12+00:00",
-     "precio": 265.52,
-     "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 138.2,
-     "a_favor": 4,
-     "al_entrar": 5,
-     "decision": "mantener",
-     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
-    },
-    {
-     "activo": "FCX",
-     "dir": -1,
-     "entro": "2026-12-30T18:30:12+00:00",
-     "precio": 50.11,
-     "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 13.0,
-     "a_favor": 5,
-     "al_entrar": 5,
-     "decision": "mantener",
-     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 5)"
-    }
-   ],
-   "tiene": [
-    "corto IWM",
-    "corto FCX"
-   ]
-  },
-  {
-   "cuenta": "azar-3",
-   "estilo": "azar",
-   "madre": null,
-   "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": 6.14,
-   "bruto_usd": 15.87,
-   "costo_usd": 9.73,
-   "spy_usd": -5.6,
-   "movimientos": 127,
-   "operaciones": 62,
-   "acierto": 0.516,
-   "neto_pb_op": 3.3,
-   "abiertas": [
-    {
-     "activo": "IWM",
-     "dir": 1,
-     "entro": "2026-12-30T17:45:12+00:00",
-     "precio": 262.46,
-     "razon": "moneda al aire",
-     "va_pb": -23.2,
-     "a_favor": 1,
-     "al_entrar": 1,
-     "decision": "salir",
-     "porque": "4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 1)"
-    },
-    {
-     "activo": "XLK",
-     "dir": 1,
-     "entro": "2026-12-30T19:55:13+00:00",
-     "precio": 164.67,
-     "razon": "moneda al aire",
-     "va_pb": 4.9,
-     "a_favor": 2,
-     "al_entrar": 1,
-     "decision": "reducir",
-     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 1)"
-    },
-    {
-     "activo": "SPY",
-     "dir": -1,
-     "entro": "2026-12-30T20:20:13+00:00",
-     "precio": 728.64,
-     "razon": "moneda al aire"
-    }
-   ],
-   "tiene": [
-    "compra IWM",
-    "compra XLK",
-    "corto SPY"
-   ]
-  },
-  {
    "cuenta": "tendencia-19",
    "estilo": "tendencia",
    "madre": "tendencia",
    "nacio": "2026-12-29T15:00:12+00:00",
-   "usd": 5.94,
-   "bruto_usd": 8.03,
+   "usd": 5.54,
+   "bruto_usd": 7.63,
    "costo_usd": 2.09,
-   "spy_usd": -13.07,
+   "spy_usd": -12.52,
    "movimientos": 27,
    "operaciones": 12,
    "acierto": 0.333,
@@ -1311,7 +1269,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 265.08,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 121.9,
+     "va_pb": 116.2,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1335,7 +1293,7 @@
      "entro": "2026-12-30T18:45:12+00:00",
      "precio": 729.63,
      "razon": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
-     "va_pb": 13.8,
+     "va_pb": 9.2,
      "a_favor": 3,
      "al_entrar": 4,
      "decision": "reducir",
@@ -1349,14 +1307,71 @@
    ]
   },
   {
+   "cuenta": "fuerza-2",
+   "estilo": "fuerza",
+   "madre": "fuerza",
+   "nacio": "2026-12-23T20:00:12+00:00",
+   "usd": 5.34,
+   "bruto_usd": 8.37,
+   "costo_usd": 3.02,
+   "spy_usd": -5.14,
+   "movimientos": 33,
+   "operaciones": 15,
+   "acierto": 0.533,
+   "neto_pb_op": -6.1,
+   "abiertas": [
+    {
+     "activo": "IWM",
+     "dir": -1,
+     "entro": "2026-12-30T15:15:12+00:00",
+     "precio": 265.08,
+     "razon": "de los más débiles del día frente a SPY",
+     "va_pb": 116.2,
+     "a_favor": 4,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
+    },
+    {
+     "activo": "FCX",
+     "dir": -1,
+     "entro": "2026-12-30T15:15:12+00:00",
+     "precio": 50.6,
+     "razon": "de los más débiles del día frente a SPY",
+     "va_pb": 116.6,
+     "a_favor": 5,
+     "al_entrar": 6,
+     "decision": "mantener",
+     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 6)"
+    },
+    {
+     "activo": "AMD",
+     "dir": 1,
+     "entro": "2026-12-30T18:15:12+00:00",
+     "precio": 471.94,
+     "razon": "de los más fuertes del día frente a SPY",
+     "va_pb": 28.2,
+     "a_favor": 1,
+     "al_entrar": 0,
+     "decision": "reducir",
+     "porque": "solo 1 de 7 temporalidades siguen a favor (al entrar eran 0)"
+    }
+   ],
+   "tiene": [
+    "corto IWM",
+    "corto FCX",
+    "compra AMD"
+   ]
+  },
+  {
    "cuenta": "giro-7s",
    "estilo": "giro",
    "madre": null,
    "nacio": "2026-12-23T19:35:12+00:00",
-   "usd": 5.77,
-   "bruto_usd": 8.77,
+   "usd": 5.21,
+   "bruto_usd": 8.21,
    "costo_usd": 2.99,
-   "spy_usd": -5.74,
+   "spy_usd": -5.18,
    "movimientos": 56,
    "operaciones": 34,
    "acierto": 0.471,
@@ -1368,7 +1383,7 @@
      "entro": "2026-12-30T15:05:12+00:00",
      "precio": 138.61,
      "razon": "siempre dentro: va bajo su apertura",
-     "va_pb": 180.4,
+     "va_pb": 166.3,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1380,7 +1395,7 @@
      "entro": "2026-12-30T18:50:12+00:00",
      "precio": 729.3,
      "razon": "siempre dentro: va bajo su apertura",
-     "va_pb": 9.3,
+     "va_pb": 4.7,
      "a_favor": 3,
      "al_entrar": 4,
      "decision": "reducir",
@@ -1397,10 +1412,10 @@
    "estilo": "giro",
    "madre": null,
    "nacio": "2026-12-23T19:30:12+00:00",
-   "usd": 5.74,
-   "bruto_usd": 8.11,
+   "usd": 5.08,
+   "bruto_usd": 7.45,
    "costo_usd": 2.37,
-   "spy_usd": -5.47,
+   "spy_usd": -4.91,
    "movimientos": 36,
    "operaciones": 17,
    "acierto": 0.588,
@@ -1412,7 +1427,7 @@
      "entro": "2026-12-30T15:05:12+00:00",
      "precio": 138.61,
      "razon": "siempre dentro: va bajo su apertura",
-     "va_pb": 180.4,
+     "va_pb": 166.3,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1424,7 +1439,7 @@
      "entro": "2026-12-30T18:50:12+00:00",
      "precio": 729.3,
      "razon": "siempre dentro: va bajo su apertura",
-     "va_pb": 9.3,
+     "va_pb": 4.7,
      "a_favor": 3,
      "al_entrar": 4,
      "decision": "reducir",
@@ -1437,60 +1452,60 @@
    ]
   },
   {
-   "cuenta": "fuerza-2",
-   "estilo": "fuerza",
-   "madre": "fuerza",
-   "nacio": "2026-12-23T20:00:12+00:00",
-   "usd": 4.97,
-   "bruto_usd": 7.99,
-   "costo_usd": 3.02,
-   "spy_usd": -5.7,
-   "movimientos": 33,
-   "operaciones": 15,
-   "acierto": 0.533,
-   "neto_pb_op": -6.1,
+   "cuenta": "ruptura-25",
+   "estilo": "ruptura",
+   "madre": "ruptura-3",
+   "nacio": "2026-12-29T18:00:12+00:00",
+   "usd": 4.17,
+   "bruto_usd": 4.75,
+   "costo_usd": 0.58,
+   "spy_usd": -9.43,
+   "movimientos": 11,
+   "operaciones": 4,
+   "acierto": 0.25,
+   "neto_pb_op": -15.8,
    "abiertas": [
+    {
+     "activo": "SPY",
+     "dir": -1,
+     "entro": "2026-12-30T15:40:12+00:00",
+     "precio": 733.88,
+     "razon": "rompió el mínimo del día 734.45 con 1.9 veces el volumen normal",
+     "va_pb": 67.0,
+     "a_favor": 3,
+     "al_entrar": 2,
+     "decision": "reducir",
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
+    },
     {
      "activo": "IWM",
      "dir": -1,
-     "entro": "2026-12-30T15:15:12+00:00",
-     "precio": 265.08,
-     "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 121.9,
+     "entro": "2026-12-30T15:45:12+00:00",
+     "precio": 263.74,
+     "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
+     "va_pb": 66.0,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
      "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
     },
     {
-     "activo": "FCX",
+     "activo": "DIA",
      "dir": -1,
-     "entro": "2026-12-30T15:15:12+00:00",
-     "precio": 50.6,
-     "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 109.7,
-     "a_favor": 5,
-     "al_entrar": 6,
-     "decision": "mantener",
-     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 6)"
-    },
-    {
-     "activo": "AMD",
-     "dir": 1,
-     "entro": "2026-12-30T18:15:12+00:00",
-     "precio": 471.94,
-     "razon": "de los más fuertes del día frente a SPY",
-     "va_pb": 18.4,
-     "a_favor": 1,
-     "al_entrar": 0,
+     "entro": "2026-12-30T16:10:12+00:00",
+     "precio": 501.03,
+     "razon": "rompió el mínimo del día 501.39 con 6.1 veces el volumen normal",
+     "va_pb": 54.5,
+     "a_favor": 3,
+     "al_entrar": 4,
      "decision": "reducir",
-     "porque": "solo 1 de 7 temporalidades siguen a favor (al entrar eran 0)"
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
     }
    ],
    "tiene": [
+    "corto SPY",
     "corto IWM",
-    "corto FCX",
-    "compra AMD"
+    "corto DIA"
    ]
   },
   {
@@ -1498,10 +1513,10 @@
    "estilo": "ruptura",
    "madre": "ruptura-3",
    "nacio": "2026-12-30T15:30:12+00:00",
-   "usd": 4.82,
-   "bruto_usd": 5.15,
+   "usd": 4.14,
+   "bruto_usd": 4.46,
    "costo_usd": 0.33,
-   "spy_usd": -8.92,
+   "spy_usd": -8.37,
    "movimientos": 5,
    "operaciones": 1,
    "acierto": 0.0,
@@ -1513,7 +1528,7 @@
      "entro": "2026-12-30T15:35:12+00:00",
      "precio": 734.27,
      "razon": "rompió el mínimo del día 735.21 con 1.1 veces el volumen normal",
-     "va_pb": 76.9,
+     "va_pb": 72.3,
      "a_favor": 3,
      "al_entrar": 2,
      "decision": "reducir",
@@ -1525,7 +1540,7 @@
      "entro": "2026-12-30T15:35:12+00:00",
      "precio": 264.26,
      "razon": "rompió el mínimo del día 264.47 con 1.0 veces el volumen normal",
-     "va_pb": 91.2,
+     "va_pb": 85.5,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1537,7 +1552,7 @@
      "entro": "2026-12-30T15:55:12+00:00",
      "precio": 323.65,
      "razon": "rompió el mínimo del día 323.95 con 1.0 veces el volumen normal",
-     "va_pb": 38.5,
+     "va_pb": 29.4,
      "a_favor": 5,
      "al_entrar": 7,
      "decision": "mantener",
@@ -1551,128 +1566,14 @@
    ]
   },
   {
-   "cuenta": "ruptura-25",
-   "estilo": "ruptura",
-   "madre": "ruptura-3",
-   "nacio": "2026-12-29T18:00:12+00:00",
-   "usd": 4.57,
-   "bruto_usd": 5.15,
-   "costo_usd": 0.58,
-   "spy_usd": -9.99,
-   "movimientos": 11,
-   "operaciones": 4,
-   "acierto": 0.25,
-   "neto_pb_op": -15.8,
-   "abiertas": [
-    {
-     "activo": "SPY",
-     "dir": -1,
-     "entro": "2026-12-30T15:40:12+00:00",
-     "precio": 733.88,
-     "razon": "rompió el mínimo del día 734.45 con 1.9 veces el volumen normal",
-     "va_pb": 71.7,
-     "a_favor": 3,
-     "al_entrar": 2,
-     "decision": "reducir",
-     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
-    },
-    {
-     "activo": "IWM",
-     "dir": -1,
-     "entro": "2026-12-30T15:45:12+00:00",
-     "precio": 263.74,
-     "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
-     "va_pb": 71.7,
-     "a_favor": 4,
-     "al_entrar": 5,
-     "decision": "mantener",
-     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
-    },
-    {
-     "activo": "DIA",
-     "dir": -1,
-     "entro": "2026-12-30T16:10:12+00:00",
-     "precio": 501.03,
-     "razon": "rompió el mínimo del día 501.39 con 6.1 veces el volumen normal",
-     "va_pb": 54.5,
-     "a_favor": 3,
-     "al_entrar": 4,
-     "decision": "reducir",
-     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
-    }
-   ],
-   "tiene": [
-    "corto SPY",
-    "corto IWM",
-    "corto DIA"
-   ]
-  },
-  {
-   "cuenta": "ruptura-27",
-   "estilo": "ruptura",
-   "madre": "ruptura-3",
-   "nacio": "2026-12-29T19:00:12+00:00",
-   "usd": 4.49,
-   "bruto_usd": 4.91,
-   "costo_usd": 0.42,
-   "spy_usd": -8.99,
-   "movimientos": 7,
-   "operaciones": 2,
-   "acierto": 0.0,
-   "neto_pb_op": -32.9,
-   "abiertas": [
-    {
-     "activo": "SPY",
-     "dir": -1,
-     "entro": "2026-12-30T15:40:12+00:00",
-     "precio": 733.88,
-     "razon": "rompió el mínimo del día 734.45 con 1.9 veces el volumen normal",
-     "va_pb": 71.7,
-     "a_favor": 3,
-     "al_entrar": 2,
-     "decision": "reducir",
-     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
-    },
-    {
-     "activo": "IWM",
-     "dir": -1,
-     "entro": "2026-12-30T15:45:12+00:00",
-     "precio": 263.74,
-     "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
-     "va_pb": 71.7,
-     "a_favor": 4,
-     "al_entrar": 5,
-     "decision": "mantener",
-     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
-    },
-    {
-     "activo": "DIA",
-     "dir": -1,
-     "entro": "2026-12-30T16:10:12+00:00",
-     "precio": 501.03,
-     "razon": "rompió el mínimo del día 501.39 con 6.1 veces el volumen normal",
-     "va_pb": 54.5,
-     "a_favor": 3,
-     "al_entrar": 4,
-     "decision": "reducir",
-     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
-    }
-   ],
-   "tiene": [
-    "corto SPY",
-    "corto IWM",
-    "corto DIA"
-   ]
-  },
-  {
    "cuenta": "fuerza-21-7t",
    "estilo": "fuerza",
    "madre": "fuerza-7t",
    "nacio": "2026-12-29T16:00:12+00:00",
-   "usd": 4.05,
-   "bruto_usd": 5.19,
+   "usd": 4.1,
+   "bruto_usd": 5.24,
    "costo_usd": 1.14,
-   "spy_usd": -10.46,
+   "spy_usd": -9.9,
    "movimientos": 12,
    "operaciones": 5,
    "acierto": 0.2,
@@ -1684,7 +1585,7 @@
      "entro": "2026-12-30T15:00:12+00:00",
      "precio": 265.52,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 138.2,
+     "va_pb": 132.6,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1696,7 +1597,7 @@
      "entro": "2026-12-30T18:30:12+00:00",
      "precio": 50.11,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 13.0,
+     "va_pb": 20.0,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1709,14 +1610,115 @@
    ]
   },
   {
+   "cuenta": "ruptura-27",
+   "estilo": "ruptura",
+   "madre": "ruptura-3",
+   "nacio": "2026-12-29T19:00:12+00:00",
+   "usd": 4.09,
+   "bruto_usd": 4.51,
+   "costo_usd": 0.42,
+   "spy_usd": -8.43,
+   "movimientos": 7,
+   "operaciones": 2,
+   "acierto": 0.0,
+   "neto_pb_op": -32.9,
+   "abiertas": [
+    {
+     "activo": "SPY",
+     "dir": -1,
+     "entro": "2026-12-30T15:40:12+00:00",
+     "precio": 733.88,
+     "razon": "rompió el mínimo del día 734.45 con 1.9 veces el volumen normal",
+     "va_pb": 67.0,
+     "a_favor": 3,
+     "al_entrar": 2,
+     "decision": "reducir",
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 2)"
+    },
+    {
+     "activo": "IWM",
+     "dir": -1,
+     "entro": "2026-12-30T15:45:12+00:00",
+     "precio": 263.74,
+     "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
+     "va_pb": 66.0,
+     "a_favor": 4,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
+    },
+    {
+     "activo": "DIA",
+     "dir": -1,
+     "entro": "2026-12-30T16:10:12+00:00",
+     "precio": 501.03,
+     "razon": "rompió el mínimo del día 501.39 con 6.1 veces el volumen normal",
+     "va_pb": 54.5,
+     "a_favor": 3,
+     "al_entrar": 4,
+     "decision": "reducir",
+     "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 4)"
+    }
+   ],
+   "tiene": [
+    "corto SPY",
+    "corto IWM",
+    "corto DIA"
+   ]
+  },
+  {
+   "cuenta": "fuerza-15-7s",
+   "estilo": "fuerza",
+   "madre": "fuerza-7s",
+   "nacio": "2026-12-28T18:30:12+00:00",
+   "usd": 3.87,
+   "bruto_usd": 5.31,
+   "costo_usd": 1.43,
+   "spy_usd": -11.9,
+   "movimientos": 22,
+   "operaciones": 13,
+   "acierto": 0.308,
+   "neto_pb_op": -18.8,
+   "abiertas": [
+    {
+     "activo": "IWM",
+     "dir": -1,
+     "entro": "2026-12-30T15:05:12+00:00",
+     "precio": 265.07,
+     "razon": "de los más débiles del día frente a SPY",
+     "va_pb": 115.8,
+     "a_favor": 4,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
+    },
+    {
+     "activo": "FCX",
+     "dir": -1,
+     "entro": "2026-12-30T15:40:12+00:00",
+     "precio": 50.395,
+     "razon": "de los más débiles del día frente a SPY",
+     "va_pb": 76.4,
+     "a_favor": 5,
+     "al_entrar": 6,
+     "decision": "mantener",
+     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 6)"
+    }
+   ],
+   "tiene": [
+    "corto IWM",
+    "corto FCX"
+   ]
+  },
+  {
    "cuenta": "ruptura-30",
    "estilo": "ruptura",
    "madre": "ruptura-3",
    "nacio": "2026-12-30T15:00:12+00:00",
-   "usd": 4.0,
-   "bruto_usd": 4.17,
+   "usd": 3.78,
+   "bruto_usd": 3.96,
    "costo_usd": 0.18,
-   "spy_usd": -10.31,
+   "spy_usd": -9.75,
    "movimientos": 4,
    "operaciones": 1,
    "acierto": 0.0,
@@ -1728,7 +1730,7 @@
      "entro": "2026-12-30T15:45:12+00:00",
      "precio": 263.74,
      "razon": "rompió el mínimo del día 263.96 con 2.2 veces el volumen normal",
-     "va_pb": 71.7,
+     "va_pb": 66.0,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1753,58 +1755,14 @@
    ]
   },
   {
-   "cuenta": "fuerza-15-7s",
-   "estilo": "fuerza",
-   "madre": "fuerza-7s",
-   "nacio": "2026-12-28T18:30:12+00:00",
-   "usd": 3.82,
-   "bruto_usd": 5.26,
-   "costo_usd": 1.43,
-   "spy_usd": -12.46,
-   "movimientos": 22,
-   "operaciones": 13,
-   "acierto": 0.308,
-   "neto_pb_op": -18.8,
-   "abiertas": [
-    {
-     "activo": "IWM",
-     "dir": -1,
-     "entro": "2026-12-30T15:05:12+00:00",
-     "precio": 265.07,
-     "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 121.5,
-     "a_favor": 4,
-     "al_entrar": 5,
-     "decision": "mantener",
-     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 5)"
-    },
-    {
-     "activo": "FCX",
-     "dir": -1,
-     "entro": "2026-12-30T15:40:12+00:00",
-     "precio": 50.395,
-     "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 69.5,
-     "a_favor": 5,
-     "al_entrar": 6,
-     "decision": "mantener",
-     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 6)"
-    }
-   ],
-   "tiene": [
-    "corto IWM",
-    "corto FCX"
-   ]
-  },
-  {
    "cuenta": "fuerza",
    "estilo": "fuerza",
    "madre": null,
    "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": 1.96,
-   "bruto_usd": 5.69,
+   "usd": 2.22,
+   "bruto_usd": 5.96,
    "costo_usd": 3.73,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 39,
    "operaciones": 18,
    "acierto": 0.389,
@@ -1816,7 +1774,7 @@
      "entro": "2026-12-30T15:00:12+00:00",
      "precio": 265.52,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 138.2,
+     "va_pb": 132.6,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1828,7 +1786,7 @@
      "entro": "2026-12-30T18:00:12+00:00",
      "precio": 50.04,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": -1.0,
+     "va_pb": 6.0,
      "a_favor": 5,
      "al_entrar": 6,
      "decision": "mantener",
@@ -1840,7 +1798,7 @@
      "entro": "2026-12-30T18:30:12+00:00",
      "precio": 460.285,
      "razon": "de los más fuertes del día frente a SPY",
-     "va_pb": -8.4,
+     "va_pb": -0.8,
      "a_favor": 3,
      "al_entrar": 2,
      "decision": "reducir",
@@ -1858,10 +1816,10 @@
    "estilo": "giro",
    "madre": "giro",
    "nacio": "2026-12-29T16:30:12+00:00",
-   "usd": 1.78,
-   "bruto_usd": 2.49,
+   "usd": 0.92,
+   "bruto_usd": 1.63,
    "costo_usd": 0.71,
-   "spy_usd": -10.79,
+   "spy_usd": -10.23,
    "movimientos": 13,
    "operaciones": 5,
    "acierto": 0.4,
@@ -1873,7 +1831,7 @@
      "entro": "2026-12-30T14:45:12+00:00",
      "precio": 137.535,
      "razon": "siempre dentro: va bajo su apertura",
-     "va_pb": 103.6,
+     "va_pb": 89.4,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1885,7 +1843,7 @@
      "entro": "2026-12-30T16:15:12+00:00",
      "precio": 732.21,
      "razon": "el gráfico me desmintió: se devolvió 2.5 veces lo que se mueve en una hora",
-     "va_pb": 49.0,
+     "va_pb": 44.4,
      "a_favor": 3,
      "al_entrar": 3,
      "decision": "reducir",
@@ -1897,7 +1855,7 @@
      "entro": "2026-12-30T16:15:12+00:00",
      "precio": 671.31,
      "razon": "el gráfico me desmintió: se devolvió 2.3 veces lo que se mueve en una hora",
-     "va_pb": 45.6,
+     "va_pb": 40.4,
      "a_favor": 3,
      "al_entrar": 4,
      "decision": "reducir",
@@ -1915,10 +1873,10 @@
    "estilo": "fuerza",
    "madre": "fuerza-2",
    "nacio": "2026-12-28T20:00:12+00:00",
-   "usd": 0.39,
-   "bruto_usd": 2.2,
+   "usd": 0.76,
+   "bruto_usd": 2.57,
    "costo_usd": 1.81,
-   "spy_usd": -13.12,
+   "spy_usd": -12.57,
    "movimientos": 21,
    "operaciones": 9,
    "acierto": 0.444,
@@ -1930,7 +1888,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 265.08,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 121.9,
+     "va_pb": 116.2,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1942,7 +1900,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 50.6,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 109.7,
+     "va_pb": 116.6,
      "a_favor": 5,
      "al_entrar": 6,
      "decision": "mantener",
@@ -1954,7 +1912,7 @@
      "entro": "2026-12-30T18:15:12+00:00",
      "precio": 471.94,
      "razon": "de los más fuertes del día frente a SPY",
-     "va_pb": 18.4,
+     "va_pb": 28.2,
      "a_favor": 1,
      "al_entrar": 0,
      "decision": "reducir",
@@ -1968,14 +1926,45 @@
    ]
   },
   {
+   "cuenta": "noticias-7s",
+   "estilo": "noticias",
+   "madre": null,
+   "nacio": "2026-12-23T19:35:12+00:00",
+   "usd": 0.16,
+   "bruto_usd": 0.75,
+   "costo_usd": 0.59,
+   "spy_usd": -5.18,
+   "movimientos": 8,
+   "operaciones": 4,
+   "acierto": 0.25,
+   "neto_pb_op": -20.0,
+   "abiertas": [
+    {
+     "activo": "TSLA",
+     "dir": 1,
+     "entro": "2026-12-30T20:00:13+00:00",
+     "precio": 385.06,
+     "razon": "seguimiento: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 4)",
+     "va_pb": 32.3,
+     "a_favor": 4,
+     "al_entrar": 4,
+     "decision": "mantener",
+     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 4)"
+    }
+   ],
+   "tiene": [
+    "compra TSLA"
+   ]
+  },
+  {
    "cuenta": "fuerza-35-7t",
    "estilo": "fuerza",
    "madre": "fuerza-16-7t",
    "nacio": "2026-12-30T19:00:12+00:00",
-   "usd": 0.02,
-   "bruto_usd": 0.16,
+   "usd": 0.07,
+   "bruto_usd": 0.21,
    "costo_usd": 0.14,
-   "spy_usd": -0.11,
+   "spy_usd": 0.45,
    "movimientos": 2,
    "operaciones": 0,
    "acierto": null,
@@ -1987,7 +1976,7 @@
      "entro": "2026-12-30T19:30:12+00:00",
      "precio": 261.98,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 5.0,
+     "va_pb": -0.8,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -1999,7 +1988,7 @@
      "entro": "2026-12-30T19:55:13+00:00",
      "precio": 50.05,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 1.0,
+     "va_pb": 8.0,
      "a_favor": 5,
      "al_entrar": 6,
      "decision": "mantener",
@@ -2019,7 +2008,7 @@
    "usd": 0.0,
    "bruto_usd": 0.0,
    "costo_usd": 0.0,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 0,
    "operaciones": 0,
    "acierto": null,
@@ -2035,7 +2024,7 @@
    "usd": 0.0,
    "bruto_usd": 0.0,
    "costo_usd": 0.0,
-   "spy_usd": -5.47,
+   "spy_usd": -4.91,
    "movimientos": 0,
    "operaciones": 0,
    "acierto": null,
@@ -2051,7 +2040,7 @@
    "usd": 0.0,
    "bruto_usd": 0.0,
    "costo_usd": 0.0,
-   "spy_usd": -5.74,
+   "spy_usd": -5.18,
    "movimientos": 0,
    "operaciones": 0,
    "acierto": null,
@@ -2067,7 +2056,7 @@
    "usd": 0.0,
    "bruto_usd": 0.0,
    "costo_usd": 0.0,
-   "spy_usd": -8.54,
+   "spy_usd": -7.98,
    "movimientos": 0,
    "operaciones": 0,
    "acierto": null,
@@ -2083,7 +2072,7 @@
    "usd": 0.0,
    "bruto_usd": 0.0,
    "costo_usd": 0.0,
-   "spy_usd": -2.18,
+   "spy_usd": -1.62,
    "movimientos": 0,
    "operaciones": 0,
    "acierto": null,
@@ -2099,7 +2088,7 @@
    "usd": -0.1,
    "bruto_usd": 0.88,
    "costo_usd": 0.98,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 12,
    "operaciones": 6,
    "acierto": 0.5,
@@ -2108,45 +2097,14 @@
    "tiene": []
   },
   {
-   "cuenta": "noticias-7s",
-   "estilo": "noticias",
-   "madre": null,
-   "nacio": "2026-12-23T19:35:12+00:00",
-   "usd": -0.11,
-   "bruto_usd": 0.48,
-   "costo_usd": 0.59,
-   "spy_usd": -5.74,
-   "movimientos": 8,
-   "operaciones": 4,
-   "acierto": 0.25,
-   "neto_pb_op": -20.0,
-   "abiertas": [
-    {
-     "activo": "TSLA",
-     "dir": 1,
-     "entro": "2026-12-30T20:00:13+00:00",
-     "precio": 385.06,
-     "razon": "seguimiento: 4 de 7 temporalidades se pusieron en contra (al entrar a favor eran 4)",
-     "va_pb": 20.5,
-     "a_favor": 4,
-     "al_entrar": 4,
-     "decision": "mantener",
-     "porque": "4 de 7 temporalidades siguen a favor (al entrar eran 4)"
-    }
-   ],
-   "tiene": [
-    "compra TSLA"
-   ]
-  },
-  {
    "cuenta": "fuerza-13",
    "estilo": "fuerza",
    "madre": "fuerza",
    "nacio": "2026-12-28T17:30:12+00:00",
-   "usd": -0.68,
-   "bruto_usd": 2.65,
+   "usd": -0.42,
+   "bruto_usd": 2.91,
    "costo_usd": 3.33,
-   "spy_usd": -11.84,
+   "spy_usd": -11.28,
    "movimientos": 35,
    "operaciones": 16,
    "acierto": 0.312,
@@ -2158,7 +2116,7 @@
      "entro": "2026-12-30T14:45:12+00:00",
      "precio": 265.84,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 150.1,
+     "va_pb": 144.4,
      "a_favor": 4,
      "al_entrar": 4,
      "decision": "mantener",
@@ -2170,7 +2128,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 50.6,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 109.7,
+     "va_pb": 116.6,
      "a_favor": 5,
      "al_entrar": 6,
      "decision": "mantener",
@@ -2182,7 +2140,7 @@
      "entro": "2026-12-30T19:30:12+00:00",
      "precio": 458.585,
      "razon": "de los más fuertes del día frente a SPY",
-     "va_pb": 28.7,
+     "va_pb": 36.3,
      "a_favor": 3,
      "al_entrar": 2,
      "decision": "reducir",
@@ -2200,10 +2158,10 @@
    "estilo": "fuerza",
    "madre": "fuerza",
    "nacio": "2026-12-29T17:01:18+00:00",
-   "usd": -1.84,
-   "bruto_usd": -0.52,
+   "usd": -1.58,
+   "bruto_usd": -0.26,
    "costo_usd": 1.32,
-   "spy_usd": -10.49,
+   "spy_usd": -9.93,
    "movimientos": 15,
    "operaciones": 6,
    "acierto": 0.333,
@@ -2215,7 +2173,7 @@
      "entro": "2026-12-30T14:50:12+00:00",
      "precio": 265.72,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 145.6,
+     "va_pb": 140.0,
      "a_favor": 4,
      "al_entrar": 4,
      "decision": "mantener",
@@ -2227,7 +2185,7 @@
      "entro": "2026-12-30T18:30:12+00:00",
      "precio": 50.11,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 13.0,
+     "va_pb": 20.0,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -2239,7 +2197,7 @@
      "entro": "2026-12-30T19:30:12+00:00",
      "precio": 458.585,
      "razon": "de los más fuertes del día frente a SPY",
-     "va_pb": 28.7,
+     "va_pb": 36.3,
      "a_favor": 3,
      "al_entrar": 2,
      "decision": "reducir",
@@ -2253,30 +2211,14 @@
    ]
   },
   {
-   "cuenta": "noticias-7t",
-   "estilo": "noticias",
-   "madre": null,
-   "nacio": "2026-12-23T19:30:12+00:00",
-   "usd": -2.07,
-   "bruto_usd": -1.58,
-   "costo_usd": 0.49,
-   "spy_usd": -5.47,
-   "movimientos": 6,
-   "operaciones": 3,
-   "acierto": 0.333,
-   "neto_pb_op": -20.7,
-   "abiertas": [],
-   "tiene": []
-  },
-  {
    "cuenta": "fuerza-5",
    "estilo": "fuerza",
    "madre": "fuerza",
    "nacio": "2026-12-24T16:00:12+00:00",
-   "usd": -2.4,
-   "bruto_usd": 0.92,
+   "usd": -2.03,
+   "bruto_usd": 1.29,
    "costo_usd": 3.32,
-   "spy_usd": -15.3,
+   "spy_usd": -14.74,
    "movimientos": 35,
    "operaciones": 16,
    "acierto": 0.375,
@@ -2288,7 +2230,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 265.08,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 121.9,
+     "va_pb": 116.2,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -2300,7 +2242,7 @@
      "entro": "2026-12-30T15:15:12+00:00",
      "precio": 50.6,
      "razon": "de los más débiles del día frente a SPY",
-     "va_pb": 109.7,
+     "va_pb": 116.6,
      "a_favor": 5,
      "al_entrar": 6,
      "decision": "mantener",
@@ -2312,7 +2254,7 @@
      "entro": "2026-12-30T19:45:13+00:00",
      "precio": 471.48,
      "razon": "de los más fuertes del día frente a SPY",
-     "va_pb": 28.2,
+     "va_pb": 38.0,
      "a_favor": 1,
      "al_entrar": 0,
      "decision": "reducir",
@@ -2326,6 +2268,22 @@
    ]
   },
   {
+   "cuenta": "noticias-7t",
+   "estilo": "noticias",
+   "madre": null,
+   "nacio": "2026-12-23T19:30:12+00:00",
+   "usd": -2.07,
+   "bruto_usd": -1.58,
+   "costo_usd": 0.49,
+   "spy_usd": -4.91,
+   "movimientos": 6,
+   "operaciones": 3,
+   "acierto": 0.333,
+   "neto_pb_op": -20.7,
+   "abiertas": [],
+   "tiene": []
+  },
+  {
    "cuenta": "tendencia-1",
    "estilo": "tendencia",
    "madre": "tendencia",
@@ -2333,7 +2291,7 @@
    "usd": -3.15,
    "bruto_usd": -2.55,
    "costo_usd": 0.6,
-   "spy_usd": -5.47,
+   "spy_usd": -4.91,
    "movimientos": 6,
    "operaciones": 3,
    "acierto": 0.0,
@@ -2346,10 +2304,10 @@
    "estilo": "noticias",
    "madre": "noticias",
    "nacio": "2026-12-30T18:30:12+00:00",
-   "usd": -3.19,
-   "bruto_usd": -3.09,
+   "usd": -3.46,
+   "bruto_usd": -3.36,
    "costo_usd": 0.1,
-   "spy_usd": -1.66,
+   "spy_usd": -1.1,
    "movimientos": 1,
    "operaciones": 0,
    "acierto": null,
@@ -2361,7 +2319,7 @@
      "entro": "2026-12-30T19:30:12+00:00",
      "precio": 382.35,
      "razon": "el precio bajó con la noticia «Anthropic Revokes Claude Access for SpaceX and Tesla Engineers»",
-     "va_pb": -91.5,
+     "va_pb": -103.4,
      "a_favor": 2,
      "al_entrar": 4,
      "decision": "voltear",
@@ -2377,10 +2335,10 @@
    "estilo": "mantener",
    "madre": null,
    "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": -5.71,
-   "bruto_usd": -5.6,
+   "usd": -5.15,
+   "bruto_usd": -5.04,
    "costo_usd": 0.12,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 1,
    "operaciones": 0,
    "acierto": null,
@@ -2395,10 +2353,10 @@
    "estilo": "cerebro",
    "madre": null,
    "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": -5.81,
-   "bruto_usd": -2.61,
+   "usd": -6.25,
+   "bruto_usd": -3.06,
    "costo_usd": 3.2,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 51,
    "operaciones": 24,
    "acierto": 0.375,
@@ -2410,7 +2368,7 @@
      "entro": "2026-12-30T15:35:12+00:00",
      "precio": 734.27,
      "razon": "el gráfico me desmintió: se devolvió 1.3 veces lo que se mueve en una hora",
-     "va_pb": 76.9,
+     "va_pb": 72.3,
      "a_favor": 3,
      "al_entrar": 2,
      "decision": "reducir",
@@ -2422,7 +2380,7 @@
      "entro": "2026-12-30T15:40:12+00:00",
      "precio": 137.7,
      "razon": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora",
-     "va_pb": 115.5,
+     "va_pb": 101.3,
      "a_favor": 5,
      "al_entrar": 5,
      "decision": "mantener",
@@ -2433,7 +2391,12 @@
      "dir": 1,
      "entro": "2026-12-30T20:20:13+00:00",
      "precio": 668.23,
-     "razon": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora"
+     "razon": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora",
+     "va_pb": 5.5,
+     "a_favor": 2,
+     "al_entrar": 2,
+     "decision": "reducir",
+     "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 2)"
     }
    ],
    "tiene": [
@@ -2447,10 +2410,10 @@
    "estilo": "azar",
    "madre": null,
    "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": -8.54,
-   "bruto_usd": 2.56,
+   "usd": -8.84,
+   "bruto_usd": 2.27,
    "costo_usd": 11.1,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 139,
    "operaciones": 69,
    "acierto": 0.42,
@@ -2462,7 +2425,7 @@
      "entro": "2026-12-30T19:05:12+00:00",
      "precio": 436.47,
      "razon": "moneda al aire",
-     "va_pb": 2.3,
+     "va_pb": -9.0,
      "a_favor": 4,
      "al_entrar": 5,
      "decision": "mantener",
@@ -2478,10 +2441,10 @@
    "estilo": "azar",
    "madre": null,
    "nacio": "2026-12-23T19:06:22+00:00",
-   "usd": -16.84,
-   "bruto_usd": -7.16,
+   "usd": -17.6,
+   "bruto_usd": -7.93,
    "costo_usd": 9.68,
-   "spy_usd": -5.6,
+   "spy_usd": -5.04,
    "movimientos": 124,
    "operaciones": 61,
    "acierto": 0.328,
@@ -2493,7 +2456,7 @@
      "entro": "2026-12-30T20:15:13+00:00",
      "precio": 435.39,
      "razon": "moneda al aire",
-     "va_pb": -22.5,
+     "va_pb": -33.9,
      "a_favor": 4,
      "al_entrar": 4,
      "decision": "mantener",
@@ -2504,7 +2467,12 @@
      "dir": -1,
      "entro": "2026-12-30T20:20:13+00:00",
      "precio": 136.15,
-     "razon": "moneda al aire"
+     "razon": "moneda al aire",
+     "va_pb": -11.4,
+     "a_favor": 5,
+     "al_entrar": 5,
+     "decision": "mantener",
+     "porque": "5 de 7 temporalidades siguen a favor (al entrar eran 5)"
     }
    ],
    "tiene": [
@@ -2513,14 +2481,14 @@
    ]
   }
  ],
- "azar_usd": -6.41,
+ "azar_usd": -6.66,
  "total_activas": {
-  "usd": 263.15,
-  "bruto_usd": 346.8,
-  "costo_usd": 83.65
+  "usd": 253.97,
+  "bruto_usd": 337.9,
+  "costo_usd": 83.85
  },
  "veredictos_hoy": {
-  "falló": 110,
+  "falló": 114,
   "acertó por su razón": 27,
   "acertó el mercado": 23,
   "ganó porque se movió todo el mercado": 16,
@@ -2528,19 +2496,19 @@
  },
  "comparacion_7t": {
   "sin_revision": {
-   "usd": 37.53,
+   "usd": 36.08,
    "operaciones": 106,
    "costo_usd": 16.55
   },
   "con_revision": {
-   "usd": 43.0,
-   "operaciones": 81,
-   "costo_usd": 12.59
+   "usd": 41.19,
+   "operaciones": 82,
+   "costo_usd": 12.69
   },
   "con_seguimiento": {
-   "usd": 40.25,
-   "operaciones": 142,
-   "costo_usd": 15.28
+   "usd": 38.98,
+   "operaciones": 143,
+   "costo_usd": 15.33
   }
  },
  "razones": [
@@ -3702,6 +3670,152 @@
  ],
  "ultimos": [
   {
+   "hora": "2026-12-30T20:25:13+00:00",
+   "cuenta": "tendencia-6-7s",
+   "que": "sale",
+   "activo": "AAPL",
+   "precio": 339.19,
+   "entro": "2026-12-30T18:45:12+00:00",
+   "dir": -1,
+   "precio_entrada": 338.7,
+   "razon_entrada": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
+   "razon_salida": "la tendencia se rompió (cruzó el VWAP o las medias)",
+   "situacion": "SPY bajando, media sesión",
+   "estilo": "tendencia",
+   "bruto_pb": -14.47,
+   "neto_pb": -20.47,
+   "propio_pb": -20.65,
+   "usd": -0.343,
+   "veredicto": "falló",
+   "revision": {
+    "aprueba": true,
+    "a_favor": 4,
+    "en_contra": 2,
+    "pegado": [
+     "4 h"
+    ],
+    "texto": "4 de 7 temporalidades a favor (4 h, 1 h, 15 min, 5 min), en contra mes, día; está al 12 % entre el mínimo 338.12 y el máximo 343.14 de hoy"
+   }
+  },
+  {
+   "hora": "2026-12-30T20:25:13+00:00",
+   "cuenta": "tendencia-7s",
+   "que": "sale",
+   "activo": "AAPL",
+   "precio": 339.19,
+   "entro": "2026-12-30T18:45:12+00:00",
+   "dir": -1,
+   "precio_entrada": 338.7,
+   "razon_entrada": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
+   "razon_salida": "la tendencia se rompió (cruzó el VWAP o las medias)",
+   "situacion": "SPY bajando, media sesión",
+   "estilo": "tendencia",
+   "bruto_pb": -14.47,
+   "neto_pb": -20.47,
+   "propio_pb": -20.65,
+   "usd": -0.345,
+   "veredicto": "falló",
+   "revision": {
+    "aprueba": true,
+    "a_favor": 4,
+    "en_contra": 2,
+    "pegado": [
+     "4 h"
+    ],
+    "texto": "4 de 7 temporalidades a favor (4 h, 1 h, 15 min, 5 min), en contra mes, día; está al 12 % entre el mínimo 338.12 y el máximo 343.14 de hoy"
+   }
+  },
+  {
+   "hora": "2026-12-30T20:25:13+00:00",
+   "cuenta": "tendencia-7t",
+   "que": "sale",
+   "activo": "AAPL",
+   "precio": 339.19,
+   "entro": "2026-12-30T18:45:12+00:00",
+   "dir": -1,
+   "precio_entrada": 338.7,
+   "razon_entrada": "tendencia bajista: media rápida bajo la lenta y precio bajo el VWAP",
+   "razon_salida": "la tendencia se rompió (cruzó el VWAP o las medias)",
+   "situacion": "SPY bajando, media sesión",
+   "estilo": "tendencia",
+   "bruto_pb": -14.47,
+   "neto_pb": -20.47,
+   "propio_pb": -20.65,
+   "usd": -0.691,
+   "veredicto": "falló",
+   "revision": {
+    "aprueba": true,
+    "a_favor": 4,
+    "en_contra": 2,
+    "pegado": [
+     "4 h"
+    ],
+    "texto": "4 de 7 temporalidades a favor (4 h, 1 h, 15 min, 5 min), en contra mes, día; está al 12 % entre el mínimo 338.12 y el máximo 343.14 de hoy"
+   }
+  },
+  {
+   "hora": "2026-12-30T20:25:13+00:00",
+   "cuenta": "azar-3",
+   "que": "sale",
+   "activo": "IWM",
+   "precio": 262.05,
+   "entro": "2026-12-30T17:45:12+00:00",
+   "dir": 1,
+   "precio_entrada": 262.46,
+   "razon_entrada": "moneda al aire",
+   "razon_salida": "moneda al aire",
+   "situacion": "SPY bajando, media sesión",
+   "estilo": "azar",
+   "bruto_pb": -15.62,
+   "neto_pb": -18.26,
+   "propio_pb": 3.3,
+   "usd": -0.614,
+   "veredicto": "falló",
+   "revision": {
+    "aprueba": false,
+    "a_favor": 1,
+    "en_contra": 5,
+    "pegado": [],
+    "texto": "1 de 7 temporalidades a favor (día), en contra semana, 4 h, 1 h, 15 min, 5 min; está al 1 % entre el mínimo 262.42 y el máximo 266.82 de hoy"
+   }
+  },
+  {
+   "hora": "2026-12-30T20:25:12+00:00",
+   "cuenta": "azar-3",
+   "que": "seguimiento",
+   "activo": "SPY",
+   "razon": "reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3)",
+   "va_pb": -4.4,
+   "a_favor": 3,
+   "al_entrar": 3,
+   "decision": "reducir",
+   "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 3)"
+  },
+  {
+   "hora": "2026-12-30T20:25:12+00:00",
+   "cuenta": "cerebro",
+   "que": "seguimiento",
+   "activo": "QQQ",
+   "razon": "reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 2)",
+   "va_pb": 5.5,
+   "a_favor": 2,
+   "al_entrar": 2,
+   "decision": "reducir",
+   "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 2)"
+  },
+  {
+   "hora": "2026-12-30T20:25:12+00:00",
+   "cuenta": "giro",
+   "que": "seguimiento",
+   "activo": "QQQ",
+   "razon": "reducir: solo 2 de 7 temporalidades siguen a favor (al entrar eran 2)",
+   "va_pb": 5.5,
+   "a_favor": 2,
+   "al_entrar": 2,
+   "decision": "reducir",
+   "porque": "solo 2 de 7 temporalidades siguen a favor (al entrar eran 2)"
+  },
+  {
    "hora": "2026-12-30T20:20:13+00:00",
    "cuenta": "giro-7s",
    "que": "sale",
@@ -3887,156 +4001,17 @@
     "pegado": [],
     "texto": "4 de 7 temporalidades a favor (4 h, 1 h, 15 min, 5 min), en contra semana, día; está al 1 % entre el mínimo 382.35 y el máximo 390.50 de hoy"
    }
-  },
-  {
-   "hora": "2026-12-30T20:20:13+00:00",
-   "cuenta": "giro",
-   "que": "entra",
-   "activo": "QQQ",
-   "dir": 1,
-   "precio": 668.23,
-   "usd_puestos": 337.15,
-   "razon_entrada": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora",
-   "estilo": "giro",
-   "situacion": "SPY bajando, última hora y media",
-   "revision": {
-    "aprueba": false,
-    "a_favor": 2,
-    "en_contra": 3,
-    "pegado": [],
-    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra 4 h, 1 h, 15 min; está al 23 % entre el mínimo 665.44 y el máximo 677.81 de hoy"
-   }
-  },
-  {
-   "hora": "2026-12-30T20:20:13+00:00",
-   "cuenta": "giro",
-   "que": "voltea",
-   "activo": "QQQ",
-   "precio": 668.23,
-   "entro": "2026-12-30T15:35:12+00:00",
-   "dir": -1,
-   "precio_entrada": 673.2,
-   "razon_entrada": "el gráfico me desmintió: se devolvió 1.5 veces lo que se mueve en una hora",
-   "razon_salida": "el gráfico me desmintió: se devolvió 1.0 veces lo que se mueve en una hora",
-   "situacion": "SPY bajando, media sesión",
-   "estilo": "giro",
-   "bruto_pb": 73.83,
-   "neto_pb": 71.28,
-   "propio_pb": -31.84,
-   "usd": 2.382,
-   "veredicto": "acertó el mercado",
-   "revision": {
-    "aprueba": false,
-    "a_favor": 3,
-    "en_contra": 2,
-    "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 5 min), en contra día, 15 min; está al 0 % entre el mínimo 673.69 y el máximo 677.81 de hoy"
-   }
-  },
-  {
-   "hora": "2026-12-30T20:15:12+00:00",
-   "cuenta": "azar-3",
-   "que": "no pudo",
-   "activo": "DIA",
-   "razon": "sin precio fresco"
-  },
-  {
-   "hora": "2026-12-30T20:15:13+00:00",
-   "cuenta": "azar-3",
-   "que": "sale",
-   "activo": "SMH",
-   "precio": 435.39,
-   "entro": "2026-12-30T19:45:13+00:00",
-   "dir": -1,
-   "precio_entrada": 435.68,
-   "razon_entrada": "moneda al aire",
-   "razon_salida": "moneda al aire",
-   "situacion": "SPY bajando, última hora y media",
-   "estilo": "azar",
-   "bruto_pb": 6.66,
-   "neto_pb": 0.66,
-   "propio_pb": 6.07,
-   "usd": 0.022,
-   "veredicto": "acertó el mercado",
-   "revision": {
-    "aprueba": true,
-    "a_favor": 5,
-    "en_contra": 0,
-    "pegado": [
-     "4 h"
-    ],
-    "texto": "5 de 7 temporalidades a favor (semana, 4 h, 1 h, 15 min, 5 min); está al 11 % entre el mínimo 434.00 y el máximo 447.69 de hoy"
-   }
-  },
-  {
-   "hora": "2026-12-30T20:15:13+00:00",
-   "cuenta": "azar-2",
-   "que": "sale",
-   "activo": "XLK",
-   "precio": 164.43,
-   "entro": "2026-12-30T19:20:12+00:00",
-   "dir": -1,
-   "precio_entrada": 164.635,
-   "razon_entrada": "moneda al aire",
-   "razon_salida": "moneda al aire",
-   "situacion": "SPY bajando, media sesión",
-   "estilo": "azar",
-   "bruto_pb": 12.45,
-   "neto_pb": 9.35,
-   "propio_pb": 6.74,
-   "usd": 0.309,
-   "veredicto": "acertó el mercado",
-   "revision": {
-    "aprueba": true,
-    "a_favor": 4,
-    "en_contra": 1,
-    "pegado": [],
-    "texto": "4 de 7 temporalidades a favor (4 h, 1 h, 15 min, 5 min), en contra día; está al 0 % entre el mínimo 164.63 y el máximo 167.63 de hoy"
-   }
-  },
-  {
-   "hora": "2026-12-30T20:15:13+00:00",
-   "cuenta": "azar-1",
-   "que": "entra",
-   "activo": "SMH",
-   "dir": -1,
-   "precio": 435.39,
-   "usd_puestos": 328.03,
-   "razon_entrada": "moneda al aire",
-   "estilo": "azar",
-   "situacion": "SPY bajando, última hora y media",
-   "revision": {
-    "aprueba": true,
-    "a_favor": 4,
-    "en_contra": 0,
-    "pegado": [
-     "4 h"
-    ],
-    "texto": "4 de 7 temporalidades a favor (semana, 4 h, 1 h, 15 min); está al 10 % entre el mínimo 434.00 y el máximo 447.69 de hoy"
-   }
-  },
-  {
-   "hora": "2026-12-30T20:15:12+00:00",
-   "cuenta": "ruptura-32",
-   "que": "seguimiento",
-   "activo": "XLK",
-   "razon": "reducir: solo 3 de 7 temporalidades siguen a favor (al entrar eran 3)",
-   "va_pb": 103.5,
-   "a_favor": 3,
-   "al_entrar": 3,
-   "decision": "reducir",
-   "porque": "solo 3 de 7 temporalidades siguen a favor (al entrar eran 3)"
   }
  ],
  "temporalidades": {
   "SPY": {
-   "precio": 728.62,
+   "precio": 728.96,
    "temporalidades": {
     "mes": {
      "tendencia": "sube",
      "maximo": 779.08,
      "minimo": 624.07,
-     "posicion": 0.67
+     "posicion": 0.68
     },
     "semana": {
      "tendencia": "lateral",
@@ -4048,37 +4023,37 @@
      "tendencia": "sube",
      "maximo": 740.47,
      "minimo": 685.53,
-     "posicion": 0.78
+     "posicion": 0.79
     },
     "4 h": {
      "tendencia": "baja",
      "maximo": 740.46,
      "minimo": 724.58,
-     "posicion": 0.25
+     "posicion": 0.28
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 736.92,
      "minimo": 726.96,
-     "posicion": 0.17
+     "posicion": 0.2
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 736.92,
      "minimo": 726.96,
-     "posicion": 0.17
+     "posicion": 0.2
     },
     "5 min": {
      "tendencia": "sube",
      "maximo": 730.23,
      "minimo": 726.96,
-     "posicion": 0.51
+     "posicion": 0.61
     },
     "hoy": {
      "tendencia": null,
      "maximo": 736.92,
      "minimo": 726.96,
-     "posicion": 0.17
+     "posicion": 0.2
     }
    },
    "comprar": {
@@ -4086,18 +4061,18 @@
     "a_favor": 3,
     "en_contra": 3,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (mes, día, 5 min), en contra 4 h, 1 h, 15 min; está al 17 % entre el mínimo 726.96 y el máximo 736.92 de hoy"
+    "texto": "3 de 7 temporalidades a favor (mes, día, 5 min), en contra 4 h, 1 h, 15 min; está al 20 % entre el mínimo 726.96 y el máximo 736.92 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 3,
     "en_contra": 3,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra mes, día, 5 min; está al 17 % entre el mínimo 726.96 y el máximo 736.92 de hoy"
+    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra mes, día, 5 min; está al 20 % entre el mínimo 726.96 y el máximo 736.92 de hoy"
    }
   },
   "QQQ": {
-   "precio": 668.25,
+   "precio": 668.6,
    "temporalidades": {
     "mes": {
      "tendencia": "lateral",
@@ -4109,7 +4084,7 @@
      "tendencia": "lateral",
      "maximo": 761.53,
      "minimo": 605.17,
-     "posicion": 0.4
+     "posicion": 0.41
     },
     "día": {
      "tendencia": "sube",
@@ -4121,31 +4096,31 @@
      "tendencia": "baja",
      "maximo": 683.45,
      "minimo": 663.36,
-     "posicion": 0.24
+     "posicion": 0.26
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 677.81,
      "minimo": 665.44,
-     "posicion": 0.23
+     "posicion": 0.26
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 677.81,
      "minimo": 665.44,
-     "posicion": 0.23
+     "posicion": 0.26
     },
     "5 min": {
      "tendencia": "sube",
      "maximo": 669.67,
      "minimo": 665.44,
-     "posicion": 0.66
+     "posicion": 0.75
     },
     "hoy": {
      "tendencia": null,
      "maximo": 677.81,
      "minimo": 665.44,
-     "posicion": 0.23
+     "posicion": 0.26
     }
    },
    "comprar": {
@@ -4153,18 +4128,18 @@
     "a_favor": 2,
     "en_contra": 3,
     "pegado": [],
-    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra 4 h, 1 h, 15 min; está al 23 % entre el mínimo 665.44 y el máximo 677.81 de hoy"
+    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra 4 h, 1 h, 15 min; está al 26 % entre el mínimo 665.44 y el máximo 677.81 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 3,
     "en_contra": 2,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra día, 5 min; está al 23 % entre el mínimo 665.44 y el máximo 677.81 de hoy"
+    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra día, 5 min; está al 26 % entre el mínimo 665.44 y el máximo 677.81 de hoy"
    }
   },
   "IWM": {
-   "precio": 261.85,
+   "precio": 262.0,
    "temporalidades": {
     "mes": {
      "tendencia": "lateral",
@@ -4188,51 +4163,51 @@
      "tendencia": "baja",
      "maximo": 268.86,
      "minimo": 261.5,
-     "posicion": 0.05
+     "posicion": 0.07
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 266.82,
      "minimo": 261.5,
-     "posicion": 0.07
+     "posicion": 0.09
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 266.82,
      "minimo": 261.5,
-     "posicion": 0.07
+     "posicion": 0.09
     },
     "5 min": {
-     "tendencia": "lateral",
+     "tendencia": "sube",
      "maximo": 262.57,
      "minimo": 261.5,
-     "posicion": 0.33
+     "posicion": 0.47
     },
     "hoy": {
      "tendencia": null,
      "maximo": 266.82,
      "minimo": 261.5,
-     "posicion": 0.07
+     "posicion": 0.09
     }
    },
    "comprar": {
     "aprueba": false,
-    "a_favor": 1,
+    "a_favor": 2,
     "en_contra": 4,
     "pegado": [],
-    "texto": "1 de 7 temporalidades a favor (día), en contra semana, 4 h, 1 h, 15 min; está al 7 % entre el mínimo 261.50 y el máximo 266.82 de hoy"
+    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra semana, 4 h, 1 h, 15 min; está al 9 % entre el mínimo 261.50 y el máximo 266.82 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 4,
-    "en_contra": 1,
+    "en_contra": 2,
     "pegado": [
      "4 h",
      "1 h",
      "15 min",
      "hoy"
     ],
-    "texto": "4 de 7 temporalidades a favor (semana, 4 h, 1 h, 15 min), en contra día; está al 7 % entre el mínimo 261.50 y el máximo 266.82 de hoy; ojo: vende pegado al mínimo de 4 h, 1 h, 15 min, hoy sin romperlo"
+    "texto": "4 de 7 temporalidades a favor (semana, 4 h, 1 h, 15 min), en contra día, 5 min; está al 9 % entre el mínimo 261.50 y el máximo 266.82 de hoy; ojo: vende pegado al mínimo de 4 h, 1 h, 15 min, hoy sin romperlo"
    }
   },
   "DIA": {
@@ -4275,7 +4250,7 @@
      "posicion": 0.06
     },
     "5 min": {
-     "tendencia": "sube",
+     "tendencia": "lateral",
      "maximo": 499.66,
      "minimo": 497.89,
      "posicion": 0.23
@@ -4289,25 +4264,25 @@
    },
    "comprar": {
     "aprueba": false,
-    "a_favor": 3,
+    "a_favor": 2,
     "en_contra": 3,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (mes, día, 5 min), en contra semana, 1 h, 15 min; está al 7 % entre el mínimo 497.89 y el máximo 504.05 de hoy"
+    "texto": "2 de 7 temporalidades a favor (mes, día), en contra semana, 1 h, 15 min; está al 7 % entre el mínimo 497.89 y el máximo 504.05 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 3,
-    "en_contra": 3,
+    "en_contra": 2,
     "pegado": [
      "1 h",
      "15 min",
      "hoy"
     ],
-    "texto": "3 de 7 temporalidades a favor (semana, 1 h, 15 min), en contra mes, día, 5 min; está al 7 % entre el mínimo 497.89 y el máximo 504.05 de hoy; ojo: vende pegado al mínimo de 1 h, 15 min, hoy sin romperlo"
+    "texto": "3 de 7 temporalidades a favor (semana, 1 h, 15 min), en contra mes, día; está al 7 % entre el mínimo 497.89 y el máximo 504.05 de hoy; ojo: vende pegado al mínimo de 1 h, 15 min, hoy sin romperlo"
    }
   },
   "XLK": {
-   "precio": 164.75,
+   "precio": 164.93,
    "temporalidades": {
     "mes": {
      "tendencia": "lateral",
@@ -4325,37 +4300,37 @@
      "tendencia": "sube",
      "maximo": 169.67,
      "minimo": 151.71,
-     "posicion": 0.73
+     "posicion": 0.74
     },
     "4 h": {
      "tendencia": "baja",
      "maximo": 168.25,
      "minimo": 163.17,
-     "posicion": 0.31
+     "posicion": 0.35
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 167.63,
      "minimo": 164.05,
-     "posicion": 0.2
+     "posicion": 0.25
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 167.63,
      "minimo": 164.05,
-     "posicion": 0.2
+     "posicion": 0.25
     },
     "5 min": {
      "tendencia": "sube",
      "maximo": 165.32,
      "minimo": 164.05,
-     "posicion": 0.55
+     "posicion": 0.69
     },
     "hoy": {
      "tendencia": null,
      "maximo": 167.63,
      "minimo": 164.05,
-     "posicion": 0.2
+     "posicion": 0.25
     }
    },
    "comprar": {
@@ -4363,18 +4338,18 @@
     "a_favor": 2,
     "en_contra": 3,
     "pegado": [],
-    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra 4 h, 1 h, 15 min; está al 20 % entre el mínimo 164.05 y el máximo 167.63 de hoy"
+    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra 4 h, 1 h, 15 min; está al 25 % entre el mínimo 164.05 y el máximo 167.63 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 3,
     "en_contra": 2,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra día, 5 min; está al 20 % entre el mínimo 164.05 y el máximo 167.63 de hoy"
+    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra día, 5 min; está al 25 % entre el mínimo 164.05 y el máximo 167.63 de hoy"
    }
   },
   "SMH": {
-   "precio": 436.37,
+   "precio": 436.87,
    "temporalidades": {
     "mes": {
      "tendencia": "lateral",
@@ -4392,37 +4367,37 @@
      "tendencia": "lateral",
      "maximo": 472.5,
      "minimo": 408.18,
-     "posicion": 0.44
+     "posicion": 0.45
     },
     "4 h": {
      "tendencia": "baja",
      "maximo": 454.16,
      "minimo": 434.0,
-     "posicion": 0.12
+     "posicion": 0.14
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 447.69,
      "minimo": 434.0,
-     "posicion": 0.17
+     "posicion": 0.21
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 447.69,
      "minimo": 434.0,
-     "posicion": 0.17
+     "posicion": 0.21
     },
     "5 min": {
      "tendencia": "sube",
      "maximo": 437.85,
      "minimo": 434.0,
-     "posicion": 0.62
+     "posicion": 0.74
     },
     "hoy": {
      "tendencia": null,
      "maximo": 447.69,
      "minimo": 434.0,
-     "posicion": 0.17
+     "posicion": 0.21
     }
    },
    "comprar": {
@@ -4430,18 +4405,18 @@
     "a_favor": 1,
     "en_contra": 4,
     "pegado": [],
-    "texto": "1 de 7 temporalidades a favor (5 min), en contra semana, 4 h, 1 h, 15 min; está al 17 % entre el mínimo 434.00 y el máximo 447.69 de hoy"
+    "texto": "1 de 7 temporalidades a favor (5 min), en contra semana, 4 h, 1 h, 15 min; está al 21 % entre el mínimo 434.00 y el máximo 447.69 de hoy"
    },
    "vender": {
     "aprueba": true,
     "a_favor": 4,
     "en_contra": 1,
     "pegado": [],
-    "texto": "4 de 7 temporalidades a favor (semana, 4 h, 1 h, 15 min), en contra 5 min; está al 17 % entre el mínimo 434.00 y el máximo 447.69 de hoy"
+    "texto": "4 de 7 temporalidades a favor (semana, 4 h, 1 h, 15 min), en contra 5 min; está al 21 % entre el mínimo 434.00 y el máximo 447.69 de hoy"
    }
   },
   "NVDA": {
-   "precio": 136.11,
+   "precio": 136.31,
    "temporalidades": {
     "mes": {
      "tendencia": "baja",
@@ -4459,37 +4434,37 @@
      "tendencia": "sube",
      "maximo": 159.72,
      "minimo": 118.25,
-     "posicion": 0.43
+     "posicion": 0.44
     },
     "4 h": {
      "tendencia": "baja",
      "maximo": 143.56,
      "minimo": 133.7,
-     "posicion": 0.24
+     "posicion": 0.26
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 140.43,
      "minimo": 135.24,
-     "posicion": 0.17
+     "posicion": 0.21
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 140.43,
      "minimo": 135.24,
-     "posicion": 0.17
+     "posicion": 0.21
     },
     "5 min": {
      "tendencia": "sube",
      "maximo": 136.85,
      "minimo": 135.24,
-     "posicion": 0.54
+     "posicion": 0.66
     },
     "hoy": {
      "tendencia": null,
      "maximo": 140.43,
      "minimo": 135.24,
-     "posicion": 0.17
+     "posicion": 0.21
     }
    },
    "comprar": {
@@ -4497,24 +4472,24 @@
     "a_favor": 2,
     "en_contra": 5,
     "pegado": [],
-    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra mes, semana, 4 h, 1 h, 15 min; está al 17 % entre el mínimo 135.24 y el máximo 140.43 de hoy"
+    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra mes, semana, 4 h, 1 h, 15 min; está al 21 % entre el mínimo 135.24 y el máximo 140.43 de hoy"
    },
    "vender": {
     "aprueba": true,
     "a_favor": 5,
     "en_contra": 2,
     "pegado": [],
-    "texto": "5 de 7 temporalidades a favor (mes, semana, 4 h, 1 h, 15 min), en contra día, 5 min; está al 17 % entre el mínimo 135.24 y el máximo 140.43 de hoy"
+    "texto": "5 de 7 temporalidades a favor (mes, semana, 4 h, 1 h, 15 min), en contra día, 5 min; está al 21 % entre el mínimo 135.24 y el máximo 140.43 de hoy"
    }
   },
   "AAPL": {
-   "precio": 338.92,
+   "precio": 339.14,
    "temporalidades": {
     "mes": {
      "tendencia": "sube",
      "maximo": 360.83,
      "minimo": 242.57,
-     "posicion": 0.81
+     "posicion": 0.82
     },
     "semana": {
      "tendencia": "lateral",
@@ -4526,60 +4501,56 @@
      "tendencia": "sube",
      "maximo": 354.7,
      "minimo": 323.2,
-     "posicion": 0.5
+     "posicion": 0.51
     },
     "4 h": {
      "tendencia": "baja",
      "maximo": 347.99,
      "minimo": 338.12,
-     "posicion": 0.08
+     "posicion": 0.1
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 343.83,
      "minimo": 338.12,
-     "posicion": 0.14
+     "posicion": 0.18
     },
     "15 min": {
      "tendencia": "lateral",
      "maximo": 343.83,
      "minimo": 338.12,
-     "posicion": 0.14
+     "posicion": 0.18
     },
     "5 min": {
      "tendencia": "sube",
-     "maximo": 338.96,
+     "maximo": 339.27,
      "minimo": 338.12,
-     "posicion": 0.95
+     "posicion": 0.88
     },
     "hoy": {
      "tendencia": null,
      "maximo": 343.14,
      "minimo": 338.12,
-     "posicion": 0.16
+     "posicion": 0.2
     }
    },
    "comprar": {
     "aprueba": false,
     "a_favor": 3,
     "en_contra": 2,
-    "pegado": [
-     "5 min"
-    ],
-    "texto": "3 de 7 temporalidades a favor (mes, día, 5 min), en contra 4 h, 1 h; está al 16 % entre el mínimo 338.12 y el máximo 343.14 de hoy"
+    "pegado": [],
+    "texto": "3 de 7 temporalidades a favor (mes, día, 5 min), en contra 4 h, 1 h; está al 20 % entre el mínimo 338.12 y el máximo 343.14 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 2,
     "en_contra": 3,
-    "pegado": [
-     "4 h"
-    ],
-    "texto": "2 de 7 temporalidades a favor (4 h, 1 h), en contra mes, día, 5 min; está al 16 % entre el mínimo 338.12 y el máximo 343.14 de hoy"
+    "pegado": [],
+    "texto": "2 de 7 temporalidades a favor (4 h, 1 h), en contra mes, día, 5 min; está al 20 % entre el mínimo 338.12 y el máximo 343.14 de hoy"
    }
   },
   "MSFT": {
-   "precio": 459.9,
+   "precio": 460.25,
    "temporalidades": {
     "mes": {
      "tendencia": "sube",
@@ -4597,37 +4568,37 @@
      "tendencia": "sube",
      "maximo": 484.79,
      "minimo": 418.67,
-     "posicion": 0.62
+     "posicion": 0.63
     },
     "4 h": {
      "tendencia": "lateral",
      "maximo": 467.15,
      "minimo": 454.71,
-     "posicion": 0.42
+     "posicion": 0.45
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 467.15,
      "minimo": 457.82,
-     "posicion": 0.22
+     "posicion": 0.26
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 467.15,
      "minimo": 457.82,
-     "posicion": 0.22
+     "posicion": 0.26
     },
     "5 min": {
      "tendencia": "sube",
      "maximo": 460.97,
      "minimo": 457.82,
-     "posicion": 0.66
+     "posicion": 0.77
     },
     "hoy": {
      "tendencia": null,
      "maximo": 467.15,
      "minimo": 457.82,
-     "posicion": 0.22
+     "posicion": 0.26
     }
    },
    "comprar": {
@@ -4635,18 +4606,18 @@
     "a_favor": 3,
     "en_contra": 3,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (mes, día, 5 min), en contra semana, 1 h, 15 min; está al 22 % entre el mínimo 457.82 y el máximo 467.15 de hoy"
+    "texto": "3 de 7 temporalidades a favor (mes, día, 5 min), en contra semana, 1 h, 15 min; está al 26 % entre el mínimo 457.82 y el máximo 467.15 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 3,
     "en_contra": 3,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (semana, 1 h, 15 min), en contra mes, día, 5 min; está al 22 % entre el mínimo 457.82 y el máximo 467.15 de hoy"
+    "texto": "3 de 7 temporalidades a favor (semana, 1 h, 15 min), en contra mes, día, 5 min; está al 26 % entre el mínimo 457.82 y el máximo 467.15 de hoy"
    }
   },
   "AMD": {
-   "precio": 472.81,
+   "precio": 473.27,
    "temporalidades": {
     "mes": {
      "tendencia": "lateral",
@@ -4670,31 +4641,31 @@
      "tendencia": "baja",
      "maximo": 492.14,
      "minimo": 463.01,
-     "posicion": 0.34
+     "posicion": 0.35
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 487.89,
      "minimo": 469.17,
-     "posicion": 0.19
+     "posicion": 0.22
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 487.89,
      "minimo": 469.17,
-     "posicion": 0.19
+     "posicion": 0.22
     },
     "5 min": {
      "tendencia": "sube",
      "maximo": 474.06,
      "minimo": 469.17,
-     "posicion": 0.75
+     "posicion": 0.84
     },
     "hoy": {
      "tendencia": null,
      "maximo": 487.89,
      "minimo": 469.17,
-     "posicion": 0.19
+     "posicion": 0.22
     }
    },
    "comprar": {
@@ -4702,18 +4673,18 @@
     "a_favor": 1,
     "en_contra": 3,
     "pegado": [],
-    "texto": "1 de 7 temporalidades a favor (5 min), en contra 4 h, 1 h, 15 min; está al 19 % entre el mínimo 469.17 y el máximo 487.89 de hoy"
+    "texto": "1 de 7 temporalidades a favor (5 min), en contra 4 h, 1 h, 15 min; está al 22 % entre el mínimo 469.17 y el máximo 487.89 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 3,
     "en_contra": 1,
     "pegado": [],
-    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra 5 min; está al 19 % entre el mínimo 469.17 y el máximo 487.89 de hoy"
+    "texto": "3 de 7 temporalidades a favor (4 h, 1 h, 15 min), en contra 5 min; está al 22 % entre el mínimo 469.17 y el máximo 487.89 de hoy"
    }
   },
   "TSLA": {
-   "precio": 385.85,
+   "precio": 386.31,
    "temporalidades": {
     "mes": {
      "tendencia": "lateral",
@@ -4725,7 +4696,7 @@
      "tendencia": "sube",
      "maximo": 430.5,
      "minimo": 323.64,
-     "posicion": 0.58
+     "posicion": 0.59
     },
     "día": {
      "tendencia": "sube",
@@ -4737,31 +4708,31 @@
      "tendencia": "baja",
      "maximo": 399.26,
      "minimo": 379.85,
-     "posicion": 0.31
+     "posicion": 0.33
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 390.5,
      "minimo": 382.35,
-     "posicion": 0.43
+     "posicion": 0.49
     },
     "15 min": {
      "tendencia": "sube",
      "maximo": 390.5,
      "minimo": 382.35,
-     "posicion": 0.43
+     "posicion": 0.49
     },
     "5 min": {
      "tendencia": "sube",
-     "maximo": 385.92,
+     "maximo": 386.44,
      "minimo": 382.35,
-     "posicion": 0.98
+     "posicion": 0.97
     },
     "hoy": {
      "tendencia": null,
      "maximo": 390.5,
      "minimo": 382.35,
-     "posicion": 0.43
+     "posicion": 0.49
     }
    },
    "comprar": {
@@ -4771,18 +4742,18 @@
     "pegado": [
      "5 min"
     ],
-    "texto": "4 de 7 temporalidades a favor (semana, día, 15 min, 5 min), en contra 4 h, 1 h; está al 43 % entre el mínimo 382.35 y el máximo 390.50 de hoy"
+    "texto": "4 de 7 temporalidades a favor (semana, día, 15 min, 5 min), en contra 4 h, 1 h; está al 49 % entre el mínimo 382.35 y el máximo 390.50 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 2,
     "en_contra": 4,
     "pegado": [],
-    "texto": "2 de 7 temporalidades a favor (4 h, 1 h), en contra semana, día, 15 min, 5 min; está al 43 % entre el mínimo 382.35 y el máximo 390.50 de hoy"
+    "texto": "2 de 7 temporalidades a favor (4 h, 1 h), en contra semana, día, 15 min, 5 min; está al 49 % entre el mínimo 382.35 y el máximo 390.50 de hoy"
    }
   },
   "GLD": {
-   "precio": 322.4,
+   "precio": 322.7,
    "temporalidades": {
     "mes": {
      "tendencia": "baja",
@@ -4794,7 +4765,7 @@
      "tendencia": "baja",
      "maximo": 429.42,
      "minimo": 313.96,
-     "posicion": 0.07
+     "posicion": 0.08
     },
     "día": {
      "tendencia": "baja",
@@ -4806,55 +4777,55 @@
      "tendencia": "baja",
      "maximo": 334.1,
      "minimo": 321.62,
-     "posicion": 0.06
+     "posicion": 0.09
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 325.7,
      "minimo": 321.62,
-     "posicion": 0.19
+     "posicion": 0.27
     },
     "15 min": {
      "tendencia": "lateral",
      "maximo": 325.7,
      "minimo": 321.62,
-     "posicion": 0.19
+     "posicion": 0.27
     },
     "5 min": {
-     "tendencia": "lateral",
+     "tendencia": "sube",
      "maximo": 323.63,
      "minimo": 321.91,
-     "posicion": 0.29
+     "posicion": 0.46
     },
     "hoy": {
      "tendencia": null,
      "maximo": 325.7,
      "minimo": 321.62,
-     "posicion": 0.19
+     "posicion": 0.27
     }
    },
    "comprar": {
     "aprueba": false,
-    "a_favor": 0,
+    "a_favor": 1,
     "en_contra": 5,
     "pegado": [],
-    "texto": "0 de 7 temporalidades a favor (ninguna), en contra mes, semana, día, 4 h, 1 h; está al 19 % entre el mínimo 321.62 y el máximo 325.70 de hoy"
+    "texto": "1 de 7 temporalidades a favor (5 min), en contra mes, semana, día, 4 h, 1 h; está al 27 % entre el mínimo 321.62 y el máximo 325.70 de hoy"
    },
    "vender": {
     "aprueba": false,
     "a_favor": 5,
-    "en_contra": 0,
+    "en_contra": 1,
     "pegado": [
      "mes",
      "semana",
      "día",
      "4 h"
     ],
-    "texto": "5 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h); está al 19 % entre el mínimo 321.62 y el máximo 325.70 de hoy; ojo: vende pegado al mínimo de mes, semana, día, 4 h sin romperlo"
+    "texto": "5 de 7 temporalidades a favor (mes, semana, día, 4 h, 1 h), en contra 5 min; está al 27 % entre el mínimo 321.62 y el máximo 325.70 de hoy; ojo: vende pegado al mínimo de mes, semana, día, 4 h sin romperlo"
    }
   },
   "TLT": {
-   "precio": 79.22,
+   "precio": 79.23,
    "temporalidades": {
     "mes": {
      "tendencia": "baja",
@@ -4872,37 +4843,37 @@
      "tendencia": "baja",
      "maximo": 82.08,
      "minimo": 79.16,
-     "posicion": 0.02
+     "posicion": 0.03
     },
     "4 h": {
      "tendencia": "baja",
      "maximo": 80.09,
      "minimo": 79.16,
-     "posicion": 0.07
+     "posicion": 0.08
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 79.44,
      "minimo": 79.16,
-     "posicion": 0.24
+     "posicion": 0.26
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 79.44,
      "minimo": 79.16,
-     "posicion": 0.24
+     "posicion": 0.26
     },
     "5 min": {
      "tendencia": "baja",
      "maximo": 79.34,
      "minimo": 79.22,
-     "posicion": 0.08
+     "posicion": 0.12
     },
     "hoy": {
      "tendencia": null,
      "maximo": 79.42,
      "minimo": 79.16,
-     "posicion": 0.26
+     "posicion": 0.28
     }
    },
    "comprar": {
@@ -4910,22 +4881,21 @@
     "a_favor": 0,
     "en_contra": 6,
     "pegado": [],
-    "texto": "0 de 7 temporalidades a favor (ninguna), en contra mes, día, 4 h, 1 h, 15 min, 5 min; está al 26 % entre el mínimo 79.16 y el máximo 79.42 de hoy"
+    "texto": "0 de 7 temporalidades a favor (ninguna), en contra mes, día, 4 h, 1 h, 15 min, 5 min; está al 28 % entre el mínimo 79.16 y el máximo 79.42 de hoy"
    },
    "vender": {
-    "aprueba": false,
+    "aprueba": true,
     "a_favor": 6,
     "en_contra": 0,
     "pegado": [
      "día",
-     "4 h",
-     "5 min"
+     "4 h"
     ],
-    "texto": "6 de 7 temporalidades a favor (mes, día, 4 h, 1 h, 15 min, 5 min); está al 26 % entre el mínimo 79.16 y el máximo 79.42 de hoy; ojo: vende pegado al mínimo de día, 4 h, 5 min sin romperlo"
+    "texto": "6 de 7 temporalidades a favor (mes, día, 4 h, 1 h, 15 min, 5 min); está al 28 % entre el mínimo 79.16 y el máximo 79.42 de hoy"
    }
   },
   "FCX": {
-   "precio": 50.05,
+   "precio": 50.01,
    "temporalidades": {
     "mes": {
      "tendencia": "baja",
@@ -4949,48 +4919,51 @@
      "tendencia": "baja",
      "maximo": 51.75,
      "minimo": 49.9,
-     "posicion": 0.08
+     "posicion": 0.06
     },
     "1 h": {
      "tendencia": "baja",
      "maximo": 51.3,
      "minimo": 49.9,
-     "posicion": 0.11
+     "posicion": 0.08
     },
     "15 min": {
      "tendencia": "baja",
      "maximo": 51.3,
      "minimo": 49.9,
-     "posicion": 0.11
+     "posicion": 0.08
     },
     "5 min": {
-     "tendencia": "sube",
+     "tendencia": "lateral",
      "maximo": 50.23,
      "minimo": 49.9,
-     "posicion": 0.45
+     "posicion": 0.34
     },
     "hoy": {
      "tendencia": null,
      "maximo": 51.3,
      "minimo": 49.9,
-     "posicion": 0.11
+     "posicion": 0.08
     }
    },
    "comprar": {
     "aprueba": false,
-    "a_favor": 2,
+    "a_favor": 1,
     "en_contra": 5,
     "pegado": [],
-    "texto": "2 de 7 temporalidades a favor (día, 5 min), en contra mes, semana, 4 h, 1 h, 15 min; está al 11 % entre el mínimo 49.90 y el máximo 51.30 de hoy"
+    "texto": "1 de 7 temporalidades a favor (día), en contra mes, semana, 4 h, 1 h, 15 min; está al 8 % entre el mínimo 49.90 y el máximo 51.30 de hoy"
    },
    "vender": {
-    "aprueba": true,
+    "aprueba": false,
     "a_favor": 5,
-    "en_contra": 2,
+    "en_contra": 1,
     "pegado": [
-     "4 h"
+     "4 h",
+     "1 h",
+     "15 min",
+     "hoy"
     ],
-    "texto": "5 de 7 temporalidades a favor (mes, semana, 4 h, 1 h, 15 min), en contra día, 5 min; está al 11 % entre el mínimo 49.90 y el máximo 51.30 de hoy"
+    "texto": "5 de 7 temporalidades a favor (mes, semana, 4 h, 1 h, 15 min), en contra día; está al 8 % entre el mínimo 49.90 y el máximo 51.30 de hoy; ojo: vende pegado al mínimo de 4 h, 1 h, 15 min, hoy sin romperlo"
    }
   }
  },
