@@ -1,6 +1,6 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T00:30:03+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T00:52:19+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - Miré 52 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 42 y ya habría salido de 10.
 - En 47 operaciones ya cerradas, manejarlas con criterio habría dejado -112 pb cada una y el plan fijo dejó -126. El criterio fue mejor en 30 e igual en 4. Es muy poco para creerle.
@@ -9,21 +9,21 @@ Mirado 2026-12-30T00:30:03+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
 | FIL/USD | ruptura larga | -50 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| DOT/USD | tendencia corta | -30 % | mantener | tengo 3 de 6 señales a favor: hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
+| DOT/USD | tendencia corta | -28 % | mantener | tengo 3 de 6 señales a favor: hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | EWZ | tendencia corta | -26 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | HYG | retroceso corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWG | tendencia larga | -17 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
-| ONDO/USD | ruptura corta | -15 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
-| DOT/USD | retroceso corta | -14 % | mantener | tengo 3 de 6 señales a favor: hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
+| SUSHI/USD | ruptura corta | -14 % | mantener | tengo 4 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
+| DOT/USD | retroceso corta | -12 % | mantener | tengo 3 de 6 señales a favor: hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | QQQ | tendencia larga | -11 % | mantener | tengo 4 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | NVDA | tendencia larga | -11 % | mantener | tengo 2 de 6 señales a favor: cada bajada se queda más arriba y el mercado en general acompaña |
 | EWW | tendencia larga | -10 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | EWZ | ruptura corta | -9 % | salir | el gráfico dejó de darle la razón |
+| ONDO/USD | ruptura corta | -9 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | EFA | tendencia larga | -8 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | DIA | retroceso corta | -8 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLK | tendencia larga | -7 % | mantener | tengo 2 de 6 señales a favor: cada bajada se queda más arriba y el mercado en general acompaña |
 | XLV | ruptura corta | -7 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
-| SUSHI/USD | ruptura corta | -7 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | GOOGL | retroceso larga | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | UNG | ruptura corta | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | XLF | retroceso corta | -6 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
