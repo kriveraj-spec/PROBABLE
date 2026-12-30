@@ -2,6 +2,14 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 30 de diciembre de 2026 · Claude · Cuánto cuesta de verdad operar los fondos cerrados (para LAB-MM9 a LAB-MM13)
+
+- **Por qué:** en LAB-MM11 y LAB-MM13 el costo decidió, y era un supuesto de 15 pb por lado. Se midió la mitad de la distancia entre compra y venta cerca del cierre, en 45 fechas de 2016 a 2024 y 9 de 2025–2026, sin calcular rendimientos ([protocolo](../investigacion/COSTO_FONDOS.md)).
+- **Resultado 2016–2024:** 10,3 pb en los municipales, 11,6 en los más baratos y 11,6 en los demás ([resultados](../investigacion/COSTO_FONDOS_resultados.md)). El supuesto era prudente.
+- **Ojo:** en 2025–2026 la media sube a 15,5 y 16,2. El supuesto queda justo para lo que se sigue en vivo.
+- **Qué cambia:** nada en los veredictos ni en el seguimiento. Las pruebas nuevas con estos fondos usan 12 pb por lado y 24 como ataque.
+- **Lección:** L-MMC1.
+
 ## 29-dic-2026 · PROBABLE escoge la mejor opción en cada revisión (LAB-CR2)
 
 Rivera, 19:05 y 19:06 de Lima: «que siempre mire […] y si probable con su criterio decide sacarla o como ps», «osea que escoja la mejor opcion ps». En la cuenta simulada nueva, una de cada tres entradas nuevas de bolsa la maneja `probable/opciones.py`: en cada revisión compara dejarla, sacarla, cuidarla o dejarla correr con lo que dejó cada opción en operaciones iguales de 2016–2021, y se aparta del plan solo si otra fue claramente mejor. El freno solo se acerca. Cada una anota cuándo y a cuánto habría salido con su plan. No cambian entradas, montos, coins, la cuenta de siempre ni `paper.yml`. Protocolo: [LAB-CR2](../investigacion/LAB_CR2.md). Para apagarlo, borrar `calibraciones/labcr2.json`.
