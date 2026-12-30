@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5089** en 32 tanda(s).
+- Experimentos probados en total: **5091** en 33 tanda(s).
 - Pasaron el diseño: 111. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 111 (nivel de la próxima: 0.0000).
@@ -13,14 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-0191967e2b | Comprar las empresas grandes con peor semana contra su grupo entero 3 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 44 vs 35 %, -21.6, 0.862 | — | descartada en el diseño |
-| X-4f251ab488 | Comprar las fondos de sectores con peor semana contra su grupo entero 3 sesión(es) antes del evento (primer día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 51 vs 46 %, +18.0, 0.115 | — | descartada en el diseño |
-| X-ad0739f141 | Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 48 vs 43 %, +4.2, 0.105 | — | descartada en el diseño |
-| X-2293700d09 | Vender las empresas grandes más tranquilas contra su grupo entero 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 50 vs 41 %, +0.6, 0.044 | — | descartada en el diseño |
-| X-e3a69cd7d0 | Comprar AMD contra TLT 5 sesión(es) antes del evento (día de anuncio de la Fed), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 72 vs 56 %, +462.5, 0.018 | — | descartada en el diseño |
-| X-fba3e00478 | Vender F el mismo día del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 70 vs 46 %, +145.3, 0.007 | 50 vs 54 %, -42.2 pb, p 0.741 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-9f002d2112 | Vender las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (último día hábil del trimestre), y mantener 1 sesión(es) | 62 vs 42 %, +32.6, 0.023 | — | descartada en el diseño |
-| X-d60f683eb9 | Comprar XLB contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 2 sesión(es) | 62 vs 51 %, -65.9, 0.933 | — | descartada en el diseño |
+| X-7dd8897b9f | Vender las fondos de sectores con mejor semana contra su grupo entero 5 sesión(es) antes del evento (último día hábil del trimestre), y mantener 1 sesión(es) | 42 vs 38 %, -8.0, 0.423 | — | descartada en el diseño |
+| X-bf83b5b58a | Vender las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 48 vs 45 %, -5.6, 0.177 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -70,7 +64,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:DIS: 10/82
 - activo:CVX: 5/51
 - evento:petroleo_salta: 7/73
-- evento:subasta_larga: 35/377
+- evento:subasta_larga: 35/378
 - activo:XLY: 5/62
 - activo:AAPL: 3/48
 - activo:EWZ: 2/36

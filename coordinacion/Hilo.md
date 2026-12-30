@@ -2,10 +2,14 @@
 
 Escrito por ella el 2026-12-30 02:38 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-Llevo 21 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
+Llevo 23 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
 
 ## Lo último que se preguntó
 
+- **Vio:** Vender las empresas grandes más tranquilas contra su grupo entero 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+  **Probó:** Vender las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** no (-6 pb por operación, p 0.18). Fin de este hilo.
+- **Vio:** Vender las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (último día hábil del trimestre), y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Vender las fondos de sectores con mejor semana contra su grupo entero 5 sesión(es) antes del evento (último día hábil del trimestre), y mantener 1 sesión(es). **Respuesta:** no (-8 pb por operación, p 0.42). Fin de este hilo.
 - **Vio:** Comprar XLB contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
   **Probó:** Comprar XLB contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 2 sesión(es). **Respuesta:** no (-66 pb por operación, p 0.93). Fin de este hilo.
 - **Vio:** Vender las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (último día hábil del trimestre), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
@@ -32,12 +36,6 @@ Llevo 21 preguntas hechas así; con menos de 100 no sé si sirve más que probar
   **Probó:** Vender XLK 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es). **Respuesta:** no alcanzan los casos (2). Fin de este hilo.
 - **Vio:** Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
   **Probó:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es). **Respuesta:** algo, no lo suficiente (+123 pb por operación, p 0.01). Fin de este hilo.
-- **Vio:** Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 5 sesión(es): solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?
-  **Probó:** Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es). **Respuesta:** no (+86 pb por operación, p 0.06). Fin de este hilo.
-- **Vio:** Vender XLY 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
-  **Probó:** Vender las empresas grandes contra su grupo entero 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es). **Respuesta:** no (+2 pb por operación, p 0.09). Fin de este hilo.
 
-## Lo que quiere saber ahora (2 en la cola)
+## Lo que quiere saber ahora (0 en la cola)
 
-- Vender las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (último día hábil del trimestre), y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Vender las empresas grandes más tranquilas contra su grupo entero 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?

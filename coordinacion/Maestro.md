@@ -6,18 +6,18 @@ Generado por `herramientas/maestro.py`. Mira las apuestas a dos horas de la liga
 
 | alumno | sesiones | apuestas | acierto % | al azar % | elegir el día | elegir el activo | error | errores / aciertos con el mercado % | dice baja: acierta / baja de verdad % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| autoaprendiz-v1 | 8 | 880 | 52 | 54 | -2 | -0 | 5 | 68 / 77 | 34 / 38 |
-| chartista-v1 | 8 | 706 | 51 | 50 | -0 | +1 | 3 | 67 / 73 | 44 / 42 |
-| explorador-v1 | 7 | 688 | 51 | 52 | +3 | -4 | 5 | 68 / 75 | 41 / 43 |
-| explorador-v2 | 7 | 752 | 52 | 53 | +2 | -2 | 4 | 64 / 78 | 41 / 42 |
+| autoaprendiz-v1 | 8 | 895 | 51 | 54 | -1 | -2 | 5 | 69 / 76 | 33 / 38 |
+| chartista-v1 | 8 | 719 | 51 | 50 | +0 | +1 | 2 | 67 / 73 | 43 / 42 |
+| explorador-v1 | 7 | 703 | 50 | 52 | +3 | -5 | 5 | 69 / 75 | 40 / 43 |
+| explorador-v2 | 7 | 767 | 53 | 53 | +2 | -2 | 4 | 63 / 78 | 41 / 41 |
 | claude | 10 | 118 | 47 | 51 | -6 | +1 | 8 | 84 / 91 | 37 / 47 |
 
 ## Lecciones
 
-- autoaprendiz-v1: acertó 52 % en 8 sesiones; al azar, con los mismos «sube», saldría 54 %. Faltan 12 sesiones para concluir.
+- autoaprendiz-v1: acertó 51 % en 8 sesiones; al azar, con los mismos «sube», saldría 54 %. Faltan 12 sesiones para concluir.
 - chartista-v1: acertó 51 % en 8 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 12 sesiones para concluir.
-- explorador-v1: acertó 51 % en 7 sesiones; al azar, con los mismos «sube», saldría 52 %. Faltan 13 sesiones para concluir.
-- explorador-v2: acertó 52 % en 7 sesiones; al azar, con los mismos «sube», saldría 53 %. Faltan 13 sesiones para concluir.
+- explorador-v1: acertó 50 % en 7 sesiones; al azar, con los mismos «sube», saldría 52 %. Faltan 13 sesiones para concluir.
+- explorador-v2: acertó 53 % en 7 sesiones; al azar, con los mismos «sube», saldría 53 %. Faltan 13 sesiones para concluir.
 - claude: acertó 47 % en 10 sesiones; al azar, con los mismos «sube», saldría 51 %. Faltan 10 sesiones para concluir.
 
 ## Examen del maestro (solo sesiones desde el 2026-12-28)
