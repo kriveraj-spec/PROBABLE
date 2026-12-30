@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 20:33 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 20:43 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 129 | 51 de 129 | -0.51 % | 51 |
+| todos los mercados | 129 | 52 de 129 | -0.52 % | 51 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -39,12 +39,12 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| TRUMP/USD | ruptura corta | todos los mercados | -0.66 % | -0.60 % | +94.12 % | -35.02 % | 92 % | -2 % | estancada | 29-12 21:32 |
-| DOT/USD | retroceso corta | todos los mercados | +0.13 % | +0.28 % | +2.48 % | -1.83 % | 27 % | 5 % | en plan | 30-12 06:02 |
-| ONDO/USD | ruptura corta | todos los mercados | -0.06 % | -0.06 % | +3.08 % | -1.90 % | 23 % | -3 % | en plan | 30-12 06:32 |
-| SUSHI/USD | ruptura corta | todos los mercados | -0.30 % | +0.32 % | +2.98 % | -1.46 % | 23 % | -17 % | en plan | 30-12 06:32 |
-| DOT/USD | tendencia corta | todos los mercados | -0.28 % | -0.13 % | +2.91 % | -1.42 % | 19 % | -17 % | en plan | 30-12 07:02 |
-| GRT/USD | ruptura corta | todos los mercados | -0.10 % | -0.10 % | +3.06 % | -1.83 % | 0 % | -5 % | en plan | 30-12 09:32 |
+| TRUMP/USD | ruptura corta | todos los mercados | -0.70 % | -0.56 % | +94.19 % | -35.00 % | 94 % | -2 % | estancada | 29-12 21:32 |
+| DOT/USD | retroceso corta | todos los mercados | +0.07 % | +0.28 % | +2.54 % | -1.77 % | 28 % | 3 % | en plan | 30-12 06:02 |
+| ONDO/USD | ruptura corta | todos los mercados | -0.44 % | -0.02 % | +3.47 % | -1.53 % | 25 % | -22 % | en plan | 30-12 06:32 |
+| SUSHI/USD | ruptura corta | todos los mercados | -0.29 % | +0.32 % | +2.98 % | -1.46 % | 25 % | -17 % | en plan | 30-12 06:32 |
+| DOT/USD | tendencia corta | todos los mercados | -0.35 % | -0.13 % | +2.97 % | -1.36 % | 21 % | -20 % | en plan | 30-12 07:02 |
+| GRT/USD | ruptura corta | todos los mercados | -0.28 % | -0.10 % | +3.25 % | -1.65 % | 4 % | -14 % | en plan | 30-12 09:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
