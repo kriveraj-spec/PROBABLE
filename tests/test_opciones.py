@@ -112,3 +112,64 @@ def test_con_precios_al_azar_no_pasa_y_casi_no_se_aparta_del_plan():
 def test_con_precios_que_siguen_su_rumbo_aprende_a_escoger():
     r = _mundo(4, 0.6)
     assert r["contra_plan"] > 0 and r["situaciones"] and "LAB-CR2" in lab.informe(r)
+
+
+# ---------------------------------------------------------------- en vivo, en la cuenta simulada
+def _abierta(**k):
+    return {"id": "a", "simbolo": "SPY", "lectura": "tendencia", "plazo": "corta", "precio": 100.0, "objetivo": 104.0, "freno": 98.0, "vence": 26,
+            "maneja": "opciones", "cerrada": None} | k
+
+
+def _tabla_para(o, precio, velas, fuerza, que):
+    return {o["plazo"]: {str(op.situacion(o, precio, velas, fuerza)): {que: _v(8)}}}
+
+
+def test_sacar_devuelve_el_motivo_con_su_evidencia():
+    o = _abierta()
+    m = op.decidir(o, 100.5, 5, False, 3, _tabla_para(o, 100.5, 5, 3, "sacar"), 600.0, "h1")
+    assert "8 pb" in m and o["opciones"][-1]["que"] == "sacar"
+
+
+def test_si_la_venta_no_se_lleno_lo_vuelve_a_pedir():
+    o = _abierta()
+    m = op.decidir(o, 100.5, 5, False, 3, _tabla_para(o, 100.5, 5, 3, "sacar"), 600.0, "h1")
+    assert op.decidir(o, 100.5, 6, False, 3, {}, 600.0, "h2") == m
+
+
+def test_a_ciegas_solo_vale_el_plan():
+    o = _abierta()
+    t = _tabla_para(o, 100.5, 5, 3, "sacar")
+    assert op.decidir(o, 100.5, 5, False, None, t, 600.0, "h1") is None
+    assert op.decidir(o, 97.0, 5, False, None, t, 600.0, "h1") == "tocó su freno"
+
+
+def test_correr_pasa_de_largo_el_objetivo_y_anota_que_hizo_el_plan():
+    o = _abierta()
+    assert op.decidir(o, 104.1, 5, False, 6, _tabla_para(o, 104.1, 5, 6, "correr"), 600.0, "h1") is None
+    assert o["objetivo"] > 104.1 and o["freno"] > 98 and o["segun_plan"] == {"precio": 104.1, "hora": "h1", "motivo": "llegó a su objetivo", "spy": 600.0}
+
+
+def test_el_plan_se_sigue_anotando_despues_de_sacarla():
+    o = _abierta(cerrada="h1", plan={"objetivo": 104.0, "freno": 98.0})
+    op.segun_plan(o, 101.0, 6, False, 601.0, "h2")
+    assert "segun_plan" not in o
+    op.segun_plan(o, 97.5, 7, False, 602.0, "h3")
+    assert o["segun_plan"]["motivo"] == "tocó su freno"
+
+
+def test_el_marcador_descuenta_lo_que_hizo_spy():
+    o = _abierta(cerrada="h1", precio_salida=101.0, spy_sale=600.0, usd_entrada=10, segun_plan={"precio": 98.0, "hora": "h3", "motivo": "x", "spy": 606.0})
+    m = op.marcador([o, _abierta()])
+    assert m["casos"] == 1 and m["contra_plan"] == pytest.approx(1e4 * (np.log(101 / 98) + np.log(606 / 600)), abs=0.1)
+
+
+def test_cuenta_en_simple_lo_que_decidio():
+    o = _abierta(cerrada="h1", precio_salida=101.0, spy_sale=600.0, segun_plan={"precio": 98.0, "hora": "h3", "motivo": "x", "spy": 606.0})
+    assert "Todavía" in " ".join(op.contar([_abierta()])) and "1 operación" in " ".join(op.contar([o]))
+    assert op.contar([]) == []
+
+
+def test_un_tercio_de_las_nuevas_de_bolsa_y_ninguna_coin():
+    ids = [f"{i:010x}" for i in range(3000)]
+    assert 900 < sum(op.le_toca(i, "SPY", "tendencia") for i in ids) < 1100
+    assert not any(op.le_toca(i, "BTC/USD", "tendencia") or op.le_toca(i, "SPY", "moneda") for i in ids)

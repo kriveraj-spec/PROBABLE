@@ -34,7 +34,7 @@ Bootstrap por días en bloques de 20, semilla 81241. Pasa si el peor p de las do
 
 ## Qué se hace con el resultado
 
-Rivera pidió que el criterio decida, así que decidirá en un tercio de las operaciones nuevas de bolsa de la cuenta simulada, pase o no. El resto sigue con su plan y en cada una se anota qué habría pasado de la otra forma. Si no pasa, el informe lo dice y no se extiende a más operaciones.
+Rivera pidió que el criterio decida, así que decidirá en un tercio de las operaciones nuevas de bolsa de la cuenta simulada, pase o no. El resto sigue con su plan. En cada una de las que maneja se anota cuándo y a cuánto habría salido con el plan. Si no pasa, el informe lo dice y no se extiende a más operaciones.
 
 ## Adenda C7
 

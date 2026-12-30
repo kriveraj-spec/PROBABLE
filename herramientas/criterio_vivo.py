@@ -15,6 +15,7 @@ import pandas as pd
 from herramientas import mercados as hm
 from probable import criterio as cr
 from probable import mercados as mk
+from probable import opciones as op
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA, INFORME = RAIZ / "salidas" / "criterio.json", RAIZ / "coordinacion" / "Criterio.md"
@@ -26,7 +27,7 @@ def opinar(ops: list[dict], vs: dict[str, pd.DataFrame], antes: dict, medido: di
     """Una fila por operación con plazo. Las que ya terminaron en los dos lados quedan como estaban."""
     viejas, filas, listo = {f["id"]: f for f in antes.get("ops", [])}, [], {}
     for o in ops:
-        if not o.get("plazo") or o.get("control") or o.get("anulada"):
+        if not o.get("plazo") or o.get("control") or o.get("anulada") or o.get("maneja"):  # esas ya no siguen un plan fijo
             continue
         f = viejas.get(o["id"], {"id": o["id"], "simbolo": o["simbolo"], "lectura": o["lectura"], "plazo": o["plazo"], "abierta": o["abierta"]})
         s = o["simbolo"]
@@ -68,7 +69,7 @@ def main(ruta: str) -> None:
     pide = {o["simbolo"] for o in ops if o.get("plazo") and not o.get("control") and o["id"] not in hechas}
     vs = hm.velas(sorted(pide | {"SPY", "BTC/USD"}), ahora - HISTORIA, ahora - timedelta(minutes=16)) if pide else {}
     medido = json.loads(hm.MEDIDO.read_text(encoding="utf-8"))["activos"] if hm.MEDIDO.exists() else {}
-    d = opinar(ops, vs, antes, medido, ahora)
+    d = opinar(ops, vs, antes, medido, ahora) | {"opciones": op.contar(ops)}
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     INFORME.write_text(informe(d), encoding="utf-8")

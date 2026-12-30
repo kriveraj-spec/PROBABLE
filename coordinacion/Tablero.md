@@ -2,6 +2,10 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 29-dic-2026 · PROBABLE escoge la mejor opción en cada revisión (LAB-CR2)
+
+Rivera, 19:05 y 19:06 de Lima: «que siempre mire […] y si probable con su criterio decide sacarla o como ps», «osea que escoja la mejor opcion ps». En la cuenta simulada nueva, una de cada tres entradas nuevas de bolsa la maneja `probable/opciones.py`: en cada revisión compara dejarla, sacarla, cuidarla o dejarla correr con lo que dejó cada opción en operaciones iguales de 2016–2021, y se aparta del plan solo si otra fue claramente mejor. El freno solo se acerca. Cada una anota cuándo y a cuánto habría salido con su plan. No cambian entradas, montos, coins, la cuenta de siempre ni `paper.yml`. Protocolo: [LAB-CR2](../investigacion/LAB_CR2.md). Para apagarlo, borrar `calibraciones/labcr2.json`.
+
 ## 29 de diciembre de 2026 · Claude · Seguir a los traders de cripto que venían ganando: no pasa (LAB-HL2)
 
 - **Pedido de Rivera:** «integra lo mejor de estos datos», sobre la plataforma que muestra a los traders conocidos.
