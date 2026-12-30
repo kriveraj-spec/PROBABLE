@@ -1,11 +1,11 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T23:18:31+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T23:36:43+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 9 y 2 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 7 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 60 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 38 y ya habría salido de 22.
+- Miré 59 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 37 y ya habría salido de 22.
 - En 180 operaciones ya cerradas, manejarlas con criterio habría dejado -90 pb cada una y el plan fijo dejó -107. El criterio fue mejor en 138 e igual en 7. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
@@ -70,4 +70,3 @@ Mirado 2026-12-30T23:18:31+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | FIL/USD | retroceso corta | +49 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | BAT/USD | tendencia corta | +59 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | UNI/USD | retroceso corta | +69 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
-| BTC/USD | retroceso corta | +83 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
