@@ -1,19 +1,17 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T19:18:01+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T19:35:27+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 2 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
+- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 1 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
-- En 6 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 45 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 20 y ya habría salido de 25.
-- En 165 operaciones ya cerradas, manejarlas con criterio habría dejado -84 pb cada una y el plan fijo dejó -104. El criterio fue mejor en 129 e igual en 7. Es muy poco para creerle.
+- En 7 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
+- Miré 41 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 18 y ya habría salido de 23.
+- En 167 operaciones ya cerradas, manejarlas con criterio habría dejado -84 pb cada una y el plan fijo dejó -104. El criterio fue mejor en 129 e igual en 7. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
 | PLTR | tendencia corta | -45 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| YFI/USD | ruptura larga | -42 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
-| ETH/USD | ruptura larga | -39 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | FIL/USD | tendencia larga | -38 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | EWW | tendencia larga | -33 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | CPER | ruptura corta | -31 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
@@ -21,7 +19,6 @@ Mirado 2026-12-30T19:18:01+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | PLTR | ruptura larga | -25 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | HYG | tendencia larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | META | retroceso larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
-| EWZ | tendencia larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SPY | tendencia larga | -22 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UNI/USD | tendencia larga | -20 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
 | NVDA | tendencia larga | -19 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
@@ -45,7 +42,6 @@ Mirado 2026-12-30T19:18:01+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | XLE | tendencia larga | -6 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | XLE | ruptura larga | -6 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | AMD | retroceso larga | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y el mercado en general no acompaña |
-| EWJ | tendencia corta | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UUP | tendencia corta | -3 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | UNG | rebote larga | -0 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | EWJ | tendencia larga | -0 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba |
