@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5728** en 50 tanda(s).
+- Experimentos probados en total: **5738** en 51 tanda(s).
 - Pasaron el diseño: 131. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 131 (nivel de la próxima: 0.0000).
@@ -13,18 +13,16 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-ba0ed84909 | Ir contra el movimiento de 5 sesiones de SMH 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 53 vs 46 %, +48.5, 0.036 | — | descartada en el diseño |
-| X-39bfbc8c94 | Comprar las empresas grandes con mejor año contra su grupo entero 1 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 3 sesión(es) | 65 vs 46 %, +68.3, 0.016 | — | descartada en el diseño |
-| X-54b2e1f000 | Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 3 sesión(es) | 50 vs 43 %, +22.8, 0.091 | — | descartada en el diseño |
-| X-eacec1bc6b | Vender las empresas grandes más lejos de su máximo del año contra su grupo entero el mismo día del evento (día de anuncio de la Fed), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 42 vs 41 %, -14.6, 0.548 | — | descartada en el diseño |
-| X-b4841cfe39 | Vender WMT el mismo día del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 56 vs 45 %, +25.4, 0.123 | — | descartada en el diseño |
-| X-90b107fec2 | Ir contra el movimiento de 5 sesiones de XLF 1 sesión(es) antes del evento (día de anuncio de la Fed), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 41 vs 46 %, +36.5, 0.084 | — | descartada en el diseño |
-| X-8a9acbd341 | Comprar las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 50 vs 46 %, +47.9, 0.053 | — | descartada en el diseño |
-| X-ab6376ef96 | Comprar HYG contra TLT 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 55 vs 46 %, -43.7, 0.863 | — | descartada en el diseño |
-| X-c5c8d37bb3 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 37 vs 38 %, +5.2, 0.270 | — | descartada en el diseño |
-| X-0fbb821f5f | Comprar las fondos de sectores con mejor año contra su grupo entero el mismo día del evento (día de anuncio de la Fed), y mantener 1 sesión(es) | 54 vs 41 %, +5.0, 0.129 | — | descartada en el diseño |
-| X-6fa0034891 | Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 53 vs 45 %, +24.4, 0.022 | — | descartada en el diseño |
-| X-755ec8b6f4 | Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 50 vs 35 %, +2.4, 0.057 | — | descartada en el diseño |
+| X-7e8e2c4972 | Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 3 sesión(es) | 40 vs 40 %, -28.2, 0.663 | — | descartada en el diseño |
+| X-e4b95bbb93 | Comprar las empresas grandes con peor mes contra su grupo entero 3 sesión(es) antes del evento (día de anuncio de la Fed), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 58 vs 42 %, -2.0, 0.332 | — | descartada en el diseño |
+| X-121cd6cc73 | Ir contra el movimiento de 5 sesiones de SMH 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 53 vs 46 %, +8.2, 0.320 | — | descartada en el diseño |
+| X-d2e8003158 | Vender las empresas grandes más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 48 vs 46 %, -8.6, 0.409 | — | descartada en el diseño |
+| X-7bfcdc2486 | Vender XLY 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es) | 29 vs 40 %, +53.7, 0.005 | — | descartada en el diseño |
+| X-1928dd8509 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 42 vs 37 %, +111.5, 0.020 | — | descartada en el diseño |
+| X-490b35e364 | Vender las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 50 vs 45 %, +10.7, 0.066 | — | descartada en el diseño |
+| X-1d85cf51c9 | Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 41 vs 47 %, -27.0, 0.856 | — | descartada en el diseño |
+| X-7508d17414 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 62 vs 36 %, +158.3, 0.002 | — | descartada en el diseño |
+| X-b23c66057e | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es) | 44 vs 39 %, +13.8, 0.254 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -74,10 +72,10 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:DIS: 10/83
 - activo:XLP: 8/68
 - activo:CVX: 6/54
-- evento:petroleo_salta: 12/106
-- activo:@acciones:mejor252: 6/57
-- evento:subasta_larga: 35/396
-- activo:XLY: 5/66
+- evento:petroleo_salta: 12/107
+- activo:@acciones:mejor252: 6/58
+- evento:subasta_larga: 35/397
+- activo:XLY: 5/67
 - activo:AAPL: 3/49
 - activo:MSFT: 5/79
 
