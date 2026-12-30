@@ -1,6 +1,6 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2026-12-29 20:12 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
+Actualizado 2026-12-30 10:04 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
 **Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Todavía no hay compras vistas a tiempo que hayan cumplido 5 sesiones, así que no tengo marcador propio.
 
@@ -122,7 +122,7 @@ Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un ran
 - Lucia Kay Ms McBath, GA07, compra BMY, al menos US$2,002 (operó el 2026-10-05, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
 - Lucia Kay Ms McBath, GA07, vende CIEN, al menos US$2,002 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
 - Lucia Kay Ms McBath, GA07, vende COST, al menos US$2,002 (operó el 2026-09-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Y 329 más en `salidas/movimientos.jsonl`.
+- Y 326 más en `salidas/movimientos.jsonl`.
 
 ## Presidente Trump
 
@@ -174,4 +174,5 @@ Según la Casa Blanca, esas cuentas las manejan gestores externos con programas 
 
 Son las 20 cuentas que más habían ganado en Hyperliquid el día que fijé la lista. Haber ganado antes no prueba que sigan ganando: las comparo con 20 cuentas al azar. Solo apuestas nuevas de al menos una cuarta parte de su cuenta. Últimos 30 días.
 
-Nada en el periodo.
+- BobbyBigSize apuesta a que sube ZEC/USD, US$5.5 millones (lo vi en su cuenta el 2026-12-30). [documento](https://app.hyperliquid.xyz/explorer/address/0x7fdafde5cfb5465924316eced2d3715494c517d1)
+- 0x8af7…fa05 apuesta a que sube BTC/USD, US$729,630 (lo vi en su cuenta el 2026-12-30). [documento](https://app.hyperliquid.xyz/explorer/address/0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05)
