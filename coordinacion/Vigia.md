@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 22:23 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 22:33 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,094.30** (+1.40 %) | +2.91 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-29 |
-| todos los mercados | 100,000 | **-154.80** (-0.15 %) | -0.34 % | US$ 4,134 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-154.80** (-0.15 %) | -0.34 % | US$ 4,145 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 131 | 54 de 131 | -0.55 % | 57 |
+| todos los mercados | 131 | 51 de 131 | -0.59 % | 57 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -39,14 +39,14 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| DOT/USD | retroceso corta | todos los mercados | -0.13 % | +0.28 % | +2.74 % | -1.58 % | 41 % | -7 % | en plan | 30-12 06:02 |
-| DOT/USD | tendencia corta | todos los mercados | -0.54 % | -0.13 % | +3.17 % | -1.17 % | 34 % | -32 % | en plan | 30-12 07:02 |
-| GRT/USD | ruptura corta | todos los mercados | -0.53 % | -0.10 % | +3.51 % | -1.41 % | 41 % | -27 % | en plan | 30-12 09:32 |
-| BTC/USD | ruptura corta | todos los mercados | +0.02 % | +0.19 % | +1.63 % | -1.10 % | 21 % | 1 % | en plan | 30-12 10:32 |
-| ETH/USD | ruptura corta | todos los mercados | +0.16 % | +0.30 % | +1.59 % | -1.31 % | 21 % | 9 % | en plan | 30-12 10:32 |
-| DOT/USD | tendencia corta | todos los mercados | -0.08 % | +0.31 % | +2.65 % | -1.60 % | 7 % | -5 % | en plan | 30-12 11:02 |
-| DOT/USD | retroceso corta | todos los mercados | -0.08 % | +0.31 % | +2.65 % | -1.60 % | 6 % | -5 % | en plan | 30-12 11:02 |
-| FIL/USD | retroceso corta | todos los mercados | -0.33 % | +0.09 % | +3.15 % | -1.50 % | 6 % | -18 % | en plan | 30-12 11:02 |
+| DOT/USD | retroceso corta | todos los mercados | -0.32 % | +0.28 % | +2.93 % | -1.39 % | 42 % | -19 % | en plan | 30-12 06:02 |
+| DOT/USD | tendencia corta | todos los mercados | -0.73 % | -0.13 % | +3.37 % | -0.98 % | 35 % | -43 % | en plan | 30-12 07:02 |
+| GRT/USD | ruptura corta | todos los mercados | -0.59 % | -0.10 % | +3.57 % | -1.34 % | 45 % | -31 % | en plan | 30-12 09:32 |
+| BTC/USD | ruptura corta | todos los mercados | -0.18 % | +0.19 % | +1.82 % | -0.91 % | 26 % | -16 % | en plan | 30-12 10:32 |
+| ETH/USD | ruptura corta | todos los mercados | -0.02 % | +0.30 % | +1.78 % | -1.13 % | 26 % | -2 % | en plan | 30-12 10:32 |
+| DOT/USD | tendencia corta | todos los mercados | -0.27 % | +0.31 % | +2.84 % | -1.41 % | 10 % | -16 % | en plan | 30-12 11:02 |
+| DOT/USD | retroceso corta | todos los mercados | -0.27 % | +0.31 % | +2.84 % | -1.41 % | 9 % | -16 % | en plan | 30-12 11:02 |
+| FIL/USD | retroceso corta | todos los mercados | -0.43 % | +0.09 % | +3.24 % | -1.40 % | 9 % | -23 % | en plan | 30-12 11:02 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
@@ -91,7 +91,7 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Compradores y vendedores | Bitcoin: En la vela mandaron los compradores: delta 8.18 de 86.7 (+9 %). Ether: En la vela mandaron los vendedores: delta -209 de 1 532 (-14 %), y aun así el precio subió. SPY: En la vela mandaron los compradores: delta 871 mil de 4.0 M (+22 %). | 29-12 19:51 |
 | Noticias | 81 movimientos fuertes esperados; todas las fuentes responden | 29-12 21:38 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 29-12 21:36 |
-| Cuentas simuladas | 54 cuentas, 585 movimientos hoy. 25 de 45 cuentas que ya operaron van sobre su break even. La mejor es «ruptura-3» (US$ +11.58 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.04). | 29-12 18:15 |
+| Cuentas simuladas | 54 cuentas, 585 movimientos hoy. 25 de 45 cuentas que ya operaron van sobre su break even. La mejor es «ruptura-3» (US$ +11.58 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.04). | 29-12 22:32 |
 | Experimentador | 4.683 ideas probadas en 33 tandas | 29-12 21:38 |
 | Investigador | 102 hallazgos leídos | 29-12 21:52 |
 | Consejo (el que decide) | escucha 43 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 29-12 21:38 |
