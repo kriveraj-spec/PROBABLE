@@ -1,25 +1,25 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 29-12-2026 23:33 Lima (04:33 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 00:02 Lima (05:02 UTC).
 
-- **Va perdiendo US$ 169.60** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -324.92.
+- **Va perdiendo US$ 129.09** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -324.92.
 - 124 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 96 % (de eso, 65 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la de siempre** por 0.04 puntos, desde el 29-12-2026 12:34 Lima: nueva +0.02 %, de siempre +0.06 %, SPY -0.04 %.
+Va ganando **la de siempre** por 0.06 puntos, desde el 29-12-2026 12:34 Lima: nueva +0.06 %, de siempre +0.12 %, SPY -0.04 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 74 % | +76 | 81 % | +299 |
-| bonos | 2 % | -0 | 2 % | -9 |
+| EE. UU. | 74 % | +106 | 81 % | +317 |
+| bonos | 2 % | -0 | 2 % | -10 |
 | coins | 5 % | -79 | 0 % | +0 |
-| empresas | 5 % | -25 | 0 % | +0 |
-| materias primas | 3 % | -26 | 12 % | -161 |
+| empresas | 5 % | -20 | 0 % | +0 |
+| materias primas | 3 % | -20 | 12 % | -122 |
 | memecoins | 1 % | -13 | 0 % | +0 |
 | monedas | 1 % | +0 | 0 % | +0 |
 | países | 5 % | -4 | 0 % | +0 |
@@ -53,7 +53,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | ruptura larga | 3 | 3 | 0 % | -3.75 % |
 | tendencia corta | 7 | 45 | 7 % | -1.34 % |
 | tendencia larga | 17 | 2 | 0 % | -4.06 % |
-| moneda al aire (control, sin órdenes) | 56 | 25 | 8 % | -2.52 % |
+| moneda al aire (control, sin órdenes) | 58 | 25 | 8 % | -2.52 % |
 
 Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero subiendo.
 
