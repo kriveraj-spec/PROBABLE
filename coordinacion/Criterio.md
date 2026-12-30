@@ -1,35 +1,33 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T15:18:31+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T15:34:22+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- Miré 93 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 73 y ya habría salido de 20.
-- En 88 operaciones ya cerradas, manejarlas con criterio habría dejado -87 pb cada una y el plan fijo dejó -101. El criterio fue mejor en 65 e igual en 4. Es muy poco para creerle.
+- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 6 y 6 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
+- Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
+- Todavía no hay ninguna terminada de las dos formas para comparar.
+- Miré 81 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 70 y ya habría salido de 11.
+- En 93 operaciones ya cerradas, manejarlas con criterio habría dejado -82 pb cada una y el plan fijo dejó -99. El criterio fue mejor en 70 e igual en 4. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
 | FIL/USD | ruptura larga | -50 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SKY/USD | ruptura larga | -39 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
-| XLF | retroceso corta | -29 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | EWZ | tendencia corta | -28 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y el mercado en general acompaña |
-| JPM | retroceso corta | -24 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | META | retroceso larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | DIA | retroceso corta | -21 % | mantener | tengo 2 de 6 señales a favor: cada bajada se queda más arriba y el mercado en general acompaña |
 | XLE | tendencia corta | -20 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
-| XLE | ruptura corta | -20 % | salir | el gráfico dejó de darle la razón |
 | HYG | retroceso corta | -20 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | NVDA | tendencia larga | -19 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | SKY/USD | retroceso corta | -18 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba y el mercado en general acompaña |
 | ARB/USD | tendencia corta | -15 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLV | ruptura corta | -12 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | FIL/USD | tendencia corta | -12 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y el mercado en general acompaña |
-| EWW | tendencia larga | -11 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
+| EWW | tendencia larga | -11 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLV | tendencia corta | -10 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | SOL/USD | ruptura larga | -9 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
-| EWZ | ruptura corta | -9 % | salir | el gráfico dejó de darle la razón |
 | GOOGL | retroceso larga | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | XLF | tendencia larga | -6 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y el mercado en general acompaña |
-| UNG | ruptura corta | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | DIA | tendencia larga | -6 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLV | tendencia larga | -5 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y el mercado en general acompaña |
 | YFI/USD | tendencia corta | -5 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
@@ -40,14 +38,12 @@ Mirado 2026-12-30T15:18:31+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | EWJ | tendencia corta | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWG | tendencia larga | -2 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y el mercado en general acompaña |
 | EWZ | tendencia corta | -2 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y el mercado en general acompaña |
-| ONDO/USD | ruptura corta | -1 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y el mercado en general acompaña |
 | ETH/USD | tendencia corta | -1 % | salir | gastó la mitad de su tiempo, casi no avanzó y no veo que vaya a hacerlo: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir y el mercado en general no acompaña |
 | UNG | rebote larga | -0 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | DIA | retroceso corta | -0 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWZ | tendencia larga | +1 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | FIL/USD | tendencia larga | +1 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | ETH/USD | ruptura larga | +1 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
-| ARB/USD | ruptura corta | +2 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLE | tendencia larga | +2 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | XLE | ruptura larga | +2 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | ETH/USD | ruptura corta | +3 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
@@ -58,9 +54,7 @@ Mirado 2026-12-30T15:18:31+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | ADA/USD | ruptura larga | +3 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | ONDO/USD | tendencia corta | +4 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y el mercado en general acompaña |
 | XLK | tendencia larga | +4 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
-| EWZ | ruptura corta | +5 % | salir | el gráfico dejó de darle la razón |
 | XLE | tendencia corta | +5 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y el mercado en general acompaña |
-| XLE | ruptura corta | +5 % | salir | el gráfico dejó de darle la razón |
 | YFI/USD | ruptura larga | +8 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | SUSHI/USD | ruptura larga | +8 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña |
 | FIL/USD | tendencia corta | +9 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y el mercado en general acompaña |
@@ -90,10 +84,7 @@ Mirado 2026-12-30T15:18:31+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | BTC/USD | ruptura corta | +34 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | BTC/USD | retroceso corta | +35 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | FXI | retroceso larga | +38 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y el mercado en general acompaña |
-| YFI/USD | ruptura corta | +39 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña |
-| FIL/USD | ruptura corta | +39 % | salir | estuvo cerca del objetivo y se está dando la vuelta: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir y el mercado en general no acompaña |
 | AAVE/USD | ruptura corta | +43 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
-| ARB/USD | ruptura corta | +46 % | salir | estuvo cerca del objetivo y se está dando la vuelta: el precio cayó bajo su media, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SUSHI/USD | tendencia corta | +51 % | salir | estuvo cerca del objetivo y se está dando la vuelta: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir y el mercado en general no acompaña |
 | AAVE/USD | tendencia corta | +55 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
 | UNI/USD | ruptura corta | +65 % | mantener | tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña |
