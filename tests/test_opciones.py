@@ -172,6 +172,7 @@ def test_si_no_se_aparto_del_plan_la_diferencia_es_cero():
 
 def test_cuenta_en_simple_lo_que_decidio():
     o = _abierta(cerrada="h1", precio_salida=100.7, precio_vela=101.0, spy_sale=600.0, segun_plan={"precio": 98.0, "hora": "h3", "motivo": "x", "spy": 606.0})
+    assert "siempre seguí el plan" in " ".join(op.contar([_abierta()]))
     assert "Todavía" in " ".join(op.contar([_abierta()])) and "1 operación" in " ".join(op.contar([o]))
     assert op.contar([]) == []
 

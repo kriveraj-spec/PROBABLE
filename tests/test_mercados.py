@@ -520,3 +520,11 @@ def test_si_escoger_falla_el_freno_del_plan_igual_vende(monkeypatch, capsys):
     assert [m for _, m in cierran] == ["tocó su freno"] and "::warning::" in capsys.readouterr().out
     d = {"ops": [base], "inicio": {"valor": 1e5, "fecha": "2026-12-28T00:00:00+00:00", "spy": p}}
     assert "PROBABLE en todos los mercados" in hm.informe(d, {"SPY": "EE. UU."}, 1e5, p, [], AHORA)
+
+
+def test_la_memoria_solo_deja_fuera_las_que_se_apartaron_del_plan(monkeypatch):
+    vistas = []
+    monkeypatch.setattr(mk, "memoria", lambda ops: vistas.extend(o["id"] for o in ops) or {})
+    ops = [_op(1.0) | {"id": "igual", "maneja": "opciones"}, _op(1.0) | {"id": "aparte", "maneja": "opciones", "opciones": [{"que": "sacar"}]}, _op(1.0) | {"id": "normal"}]
+    hm.decidir(ops, {}, {}, {}, {}, 1e5, AHORA, True, True)
+    assert vistas == ["igual", "normal"]

@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 159 hipótesis (10318 variantes en diseño) y 136 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 160 hipótesis (10319 variantes en diseño) y 137 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1094,5 +1094,5 @@ Estimación interna de ventaja: 4.9 %. Decisión: **descartar**. Detalle en `inv
 ### LAB-CR2: Escoger en cada revisión la mejor opción para una operación abierta (dejarla, sacarla, cuidarla o dejarla correr) según lo que dejó cada una en situaciones iguales, contra su plan fijo y contra escoger a ciegas
 
 Usa precio, volumen y mercado general en velas SIP de 30 minutos mientras la operación está abierta, y SPY como destino del dinero, 2016-2024, con frecuencia 30 minutos.
-Todavía no tiene resultados.
-Estimación interna de ventaja: 5.0 %. Decisión: **seguir investigando**. Detalle en `investigacion/LAB_CR2.md`.
+En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.000 %, 1 variante(s). Aprendió con 126.506 operaciones de 2016–2021 y se examinó en 62.916 de 2022–2024. En ninguna de las 180 situaciones otra opción superó al plan con 3 errores estándar (el mayor, 2,9), así que nunca se apartó y la diferencia es 0. La potencia es la de por defecto.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CR2.md`.

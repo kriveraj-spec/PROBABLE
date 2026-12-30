@@ -166,7 +166,7 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
     venta de ahora; si la vela no se le parece, se cuida lo abierto con la cotización y no se entra. `pausa`: sin compras. `tabla`: lo que
     dejó cada opción (LAB-CR2); con ella, una de cada tres entradas de bolsa la maneja `probable/opciones.py`."""
     hora, ny = ahora.isoformat(timespec="seconds"), ahora.astimezone(NY)
-    cierran, nuevas, mem = [], [], mk.memoria([o for o in ops if not o.get("control") and not o.get("maneja")])
+    cierran, nuevas, mem = [], [], mk.memoria([o for o in ops if not o.get("control") and not o.get("opciones")])  # sin las que dejaron su plan
     spy = float(vs["SPY"].close.iloc[-1]) if "SPY" in vs else None
     quieto, puesto = _puesto(ops, vs, relleno=True), _puesto(ops, vs, relleno=False)
     for s, grupo in uni.items():

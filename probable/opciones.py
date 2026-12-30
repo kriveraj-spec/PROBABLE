@@ -117,6 +117,8 @@ def contar(ops: list[dict]) -> list[str]:
          "En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.")]
     ult = sorted((x | {"s": o["simbolo"]} for o in mias for x in o.get("opciones", [])), key=lambda x: x["hora"])[-3:]
     L += [f"{x['s']}: escogí {DICE[x['que']]}, porque {x['por']}." for x in reversed(ult)]
+    if not ult:
+        L.append("Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.")
     if not m["casos"]:
         return [*L, "Todavía no hay ninguna terminada de las dos formas para comparar."]
     return [*L, (f"En {m['casos']} {'operación terminada' if m['casos'] == 1 else 'operaciones terminadas'} de las dos formas, escoger dejó "
