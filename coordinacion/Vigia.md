@@ -1,8 +1,8 @@
-# El vigía de PROBABLE · 29-12 21:33 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 21:43 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
-**166 operaciones abiertas** y 56 de control al azar. **1 cosas por atender.**
+**167 operaciones abiertas** y 58 de control al azar. **1 cosas por atender.**
 
 ## Por atender
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,094.30** (+1.40 %) | +2.91 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-29 |
-| todos los mercados | 100,000 | **-95.01** (-0.10 %) | -0.34 % | US$ 4,205 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-97.67** (-0.10 %) | -0.34 % | US$ 4,240 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 127 | 50 de 127 | -0.59 % | 52 |
+| todos los mercados | 128 | 49 de 128 | -0.62 % | 54 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -33,17 +33,17 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-49 en plan, 2 cerca del freno, 1 pasó su tiempo.
+52 en plan, 1 cerca del freno.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| TRUMP/USD | ruptura corta | todos los mercados | -0.62 % | -0.46 % | +94.03 % | -35.05 % | 100 % | -2 % | pasó su tiempo | 29-12 21:32 |
-| DOT/USD | tendencia corta | todos los mercados | -0.87 % | -0.13 % | +3.52 % | -0.84 % | 27 % | -51 % | cerca del freno | 30-12 07:02 |
-| FIL/USD | ruptura larga | todos los mercados | -2.03 % | -1.14 % | +7.86 % | -1.61 % | 21 % | -56 % | cerca del freno | 01-01 01:02 |
-| DOT/USD | retroceso corta | todos los mercados | -0.46 % | +0.28 % | +3.09 % | -1.25 % | 35 % | -27 % | en plan | 30-12 06:02 |
-| GRT/USD | ruptura corta | todos los mercados | -0.57 % | -0.10 % | +3.56 % | -1.36 % | 23 % | -30 % | en plan | 30-12 09:32 |
+| DOT/USD | tendencia corta | todos los mercados | -0.90 % | -0.13 % | +3.54 % | -0.81 % | 28 % | -53 % | cerca del freno | 30-12 07:02 |
+| DOT/USD | retroceso corta | todos los mercados | -0.49 % | +0.28 % | +3.11 % | -1.22 % | 36 % | -29 % | en plan | 30-12 06:02 |
+| GRT/USD | ruptura corta | todos los mercados | -0.74 % | -0.10 % | +3.72 % | -1.20 % | 26 % | -38 % | en plan | 30-12 09:32 |
+| BTC/USD | ruptura corta | todos los mercados | -0.21 % | -0.21 % | +1.86 % | -0.87 % | 5 % | -20 % | en plan | 30-12 10:32 |
+| ETH/USD | ruptura corta | todos los mercados | -0.19 % | -0.19 % | +1.95 % | -0.97 % | 5 % | -16 % | en plan | 30-12 10:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
@@ -70,7 +70,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | QQQ (en contra) | par QQQ−TLT | paper, fin de mes | +0.25 % | +0.25 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.50 % | +0.50 % | – | – | – | – | – | 31-12 16:00 |
 
-Y 27 con salida más adelante (en salidas/vigia.json).
+Y 28 con salida más adelante (en salidas/vigia.json).
 
 ## Señales con fecha
 
@@ -89,9 +89,9 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Gráficos | de 79 gráficos: 18 suben, 29 bajan, 32 esperar; SPY: esperar | 29-12 16:42 |
 | Ojos (altos y bajos del día) | 34 de 79 activos suben | 29-12 16:16 |
 | Compradores y vendedores | Bitcoin: En la vela mandaron los compradores: delta 8.18 de 86.7 (+9 %). Ether: En la vela mandaron los vendedores: delta -209 de 1 532 (-14 %), y aun así el precio subió. SPY: En la vela mandaron los compradores: delta 871 mil de 4.0 M (+22 %). | 29-12 19:51 |
-| Noticias | 79 movimientos fuertes esperados; todas las fuentes responden | 29-12 19:53 |
-| Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 29-12 18:16 |
+| Noticias | 81 movimientos fuertes esperados; todas las fuentes responden | 29-12 21:38 |
+| Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 29-12 21:36 |
 | Cuentas simuladas | 54 cuentas, 585 movimientos hoy. 25 de 45 cuentas que ya operaron van sobre su break even. La mejor es «ruptura-3» (US$ +11.58 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.04). | 29-12 18:15 |
-| Experimentador | 4.533 ideas probadas en 30 tandas | 29-12 17:14 |
+| Experimentador | 4.683 ideas probadas en 33 tandas | 29-12 21:38 |
 | Investigador | 98 hallazgos leídos | 29-12 15:38 |
-| Consejo (el que decide) | escucha 43 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 29-12 17:14 |
+| Consejo (el que decide) | escucha 43 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 29-12 21:38 |
