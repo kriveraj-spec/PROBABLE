@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-30 02:25 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-30 02:26 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -60,11 +60,11 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 
 ## Los plazos antes y durante cada operación
 
+- 2026-12-30, rebote de enero: las 100 empresas grandes con peor año contra SPY: Antes de operar miré día, semana y mes: 82 de 303 lecturas a favor y 155 en contra; 11 pegadas a un máximo o mínimo. No está pegado al extremo: puedo entrar.
+- 2026-12-30, rebalanceo de fin de mes en 4 pares: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 4 de 24 lecturas a favor y 11 en contra; 1 pegadas a un máximo o mínimo; va -23 pb sin contar costos.
+- 2026-12-30, rebalanceo de fin de mes: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 0 de 6 lecturas a favor y 4 en contra; va -80 pb sin contar costos.
 - 2026-12-29, rebalanceo de fin de mes en 4 pares: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 4 de 24 lecturas a favor y 11 en contra; va -34 pb sin contar costos.
 - 2026-12-29, rebalanceo de fin de mes: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 0 de 6 lecturas a favor y 4 en contra; va -84 pb sin contar costos.
-- 2026-12-28, rebalanceo de fin de mes en 4 pares: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 4 de 24 lecturas a favor y 11 en contra; va -50 pb sin contar costos.
-- 2026-12-28, rebalanceo de fin de mes: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 0 de 6 lecturas a favor y 4 en contra; va -106 pb sin contar costos.
-- 2026-12-24, rebalanceo de fin de mes en 4 pares: Con la operación abierta (sale el 2026-12-31) miré día, semana y mes: 5 de 24 lecturas a favor y 10 en contra; va +0 pb sin contar costos.
 
 ## Qué me haría cambiar de idea
 

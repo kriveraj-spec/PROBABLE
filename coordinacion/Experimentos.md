@@ -4,33 +4,26 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5243** en 35 tanda(s).
-- Pasaron el diseño: 119. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
+- Experimentos probados en total: **5248** en 36 tanda(s).
+- Pasaron el diseño: 120. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
-- Pruebas de verificación gastadas: 119 (nivel de la próxima: 0.0000).
+- Pruebas de verificación gastadas: 120 (nivel de la próxima: 0.0000).
 
 ## Esta noche
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-9e03c91eca | Comprar las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 52 vs 42 %, +4.2, 0.120 | — | descartada en el diseño |
-| X-1497bb7902 | Ir contra el movimiento de 5 sesiones de XLK 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 68 vs 48 %, +128.7, 0.001 | 29 vs 52 %, -101.7 pb, p 0.956 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-525ca4a8dc | Ir contra el movimiento de 5 sesiones de SPY 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 2 sesión(es) | 59 vs 46 %, +41.7, 0.035 | — | descartada en el diseño |
-| X-e967d45e6a | Comprar las fondos de sectores con mejor año contra su grupo entero 5 sesión(es) antes del evento (último día hábil del trimestre), y mantener 5 sesión(es) | 60 vs 44 %, +1.2, 0.392 | — | descartada en el diseño |
-| X-8a2d6f31f6 | Comprar las fondos de sectores con peor semana contra su grupo entero 5 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es) | 42 vs 39 %, -3.4, 0.355 | — | descartada en el diseño |
-| X-7e242d4de5 | Vender las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), y mantener 3 sesión(es) | 57 vs 47 %, +2.0, 0.303 | — | descartada en el diseño |
-| X-f34d0787b6 | Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero 1 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es) | 35 vs 42 %, -1.9, 0.251 | — | descartada en el diseño |
-| X-217c7cee2f | Comprar las empresas grandes con mejor año contra su grupo entero el mismo día del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 5 sesión(es) | 80 vs 45 %, +86.5, 0.003 | 75 vs 49 %, +24.4 pb, p 0.198 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-65258ab46d | Comprar las fondos de sectores con peor semana contra su grupo entero 5 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es) | 50 vs 40 %, +11.1, 0.188 | — | descartada en el diseño |
-| X-7be5cef0ca | Seguir el movimiento de 5 sesiones de TLT el mismo día del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 1 sesión(es) | 29 vs 46 %, -17.9, 0.748 | — | descartada en el diseño |
-| X-67e59eb479 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 42 vs 37 %, +92.5, 0.029 | — | descartada en el diseño |
-| X-4864fc7b29 | Vender GS 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 54 vs 46 %, +74.0, 0.030 | — | descartada en el diseño |
+| X-f401f997b6 | Comprar las fondos de sectores con mejor año contra su grupo entero el mismo día del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 5 sesión(es) | 65 vs 42 %, +88.7, 0.003 | 58 vs 50 %, +13.5 pb, p 0.349 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-5ac21f1517 | Ir contra el movimiento de 5 sesiones de SMH 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 43 vs 46 %, +59.7, 0.053 | — | descartada en el diseño |
+| X-a4809211f7 | Vender GS 5 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 50 vs 46 %, -21.8, 0.503 | — | descartada en el diseño |
+| X-6336ed5199 | Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 2 sesión(es) | 53 vs 46 %, +6.0, 0.374 | — | descartada en el diseño |
+| X-62720c27f8 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 47 vs 35 %, +69.2, 0.013 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
 Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto (LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: `investigacion/LAB_ML1.md`.
 
-Juzgadas 117: no alcanza 51, regla vieja 26, sin sustituto 20, se cae 17, confirmada 2, eco 1.
+Juzgadas 118: no alcanza 51, regla vieja 26, sin sustituto 20, se cae 18, confirmada 2, eco 1.
 
 - **confirmada** · X-84fd881af1 Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00001 (nivel 0.00017)
 - **eco** · X-48c2487988 Comprar MCD contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00003 (nivel 0.00006)
@@ -70,8 +63,8 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 
 - activo:MCD: 16/91
 - activo:SBUX: 12/85
-- evento:petroleo_salta: 11/87
 - activo:XLP: 8/66
+- evento:petroleo_salta: 11/89
 - activo:XLB: 12/97
 - activo:DIS: 10/82
 - activo:CVX: 5/51
