@@ -1,6 +1,6 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2026-12-30 14:07 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2026-12-30 18:17 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
 Llevo 66 preguntas hechas así; con menos de 100 no sé si sirve más que probar ideas sueltas.
 
@@ -37,6 +37,15 @@ Llevo 66 preguntas hechas así; con menos de 100 no sé si sirve más que probar
 - **Vio:** Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es): ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?
   **Probó:** Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), y mantener 5 sesión(es). **Respuesta:** algo, no lo suficiente (+43 pb por operación, p 0.03).
 
-## Lo que quiere saber ahora (1 en la cola)
+## Lo que quiere saber ahora (15 en la cola)
 
-- Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar las empresas grandes con mejor año contra su grupo entero 1 sesión(es) después del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Comprar las empresas grandes con mejor año contra su grupo entero el mismo día del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las empresas grandes con peor mes contra su grupo entero 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las empresas grandes que más se mueven contra su grupo entero 1 sesión(es) después del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las fondos de sectores con mejor año contra su grupo entero el mismo día del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las fondos de sectores que más se mueven contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender SPY 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender las fondos de sectores con peor año contra su grupo entero 1 sesión(es) antes del evento (día de anuncio de la Fed), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Seguir el movimiento de 5 sesiones de XLK 2 cierre(s) después de que cierra en su mínimo de 20 sesiones, solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
