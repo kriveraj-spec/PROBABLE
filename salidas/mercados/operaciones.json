@@ -224,7 +224,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.518396,
 "usd_entrada": 203.61,
-"cantidad": 390.8341088026858,
+"cantidad": 390.8341088026857,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -889,13 +889,17 @@
 "cantidad": 0.03021914414743718,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T04:02:01+00:00",
 "plazo": "larga",
 "objetivo": 1495.5406530339612,
 "freno": 1389.5634073043232,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 1387.8455,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -371.9,
+"usd": -1.6081
 },
 {
 "id": "b1460b7960",
@@ -5670,15 +5674,19 @@
 "vela": "2026-12-29T21:30:00+00:00",
 "precio": 0.519539,
 "usd_entrada": 32.9,
-"cantidad": 63.27115740528261,
+"cantidad": 63.271157405282594,
 "porque": "viene subiendo, descansó y volvió a girar hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.5330989421678713,
 "freno": 0.5106912023360733,
 "vence": 26,
-"confianza": 0.76
+"confianza": 0.76,
+"precio_salida": 0.515071,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -135.4,
+"usd": -0.4452
 },
 {
 "id": "5f00da846c",
@@ -5838,15 +5846,19 @@
 "vela": "2026-12-29T22:30:00+00:00",
 "precio": 0.5217,
 "usd_entrada": 32.85,
-"cantidad": 62.92937785162355,
+"cantidad": 62.929377851623535,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.535330309501599,
 "freno": 0.5128064816077234,
 "vence": 26,
-"confianza": 0.76
+"confianza": 0.76,
+"precio_salida": 0.515071,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -176.3,
+"usd": -0.5788
 },
 {
 "id": "43f1f1135c",
@@ -6024,7 +6036,7 @@
 "cantidad": 0.00024797172047879776,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 49002.02849728587,
 "freno": 47688.11670664928,
@@ -6032,7 +6044,11 @@
 "confianza": 0.55,
 "p_objetivo": 0.1378,
 "p_freno": 0.0526,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 47837.842,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -126.6,
+"usd": -0.1513
 },
 {
 "id": "7293b6401c",
@@ -6046,7 +6062,7 @@
 "cantidad": 0.007754339489044258,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 1571.1416517672524,
 "freno": 1526.1665545715903,
@@ -6054,7 +6070,11 @@
 "confianza": 0.55,
 "p_objetivo": 0.1378,
 "p_freno": 0.0526,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 1537.063346173,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -94.6,
+"usd": -0.1132
 },
 {
 "id": "564a6586a0",
@@ -6125,10 +6145,10 @@
 "vela": "2026-12-30T02:30:00+00:00",
 "precio": 0.5193,
 "usd_entrada": 12.01,
-"cantidad": 23.113525904204025,
+"cantidad": 23.11352590420402,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.5326292694290964,
 "freno": 0.5105996569794042,
@@ -6136,7 +6156,11 @@
 "confianza": 0.76,
 "p_objetivo": 0.1142,
 "p_freno": 0.0795,
-"tarda": 10
+"tarda": 10,
+"precio_salida": 0.515071,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -130.9,
+"usd": -0.1571
 },
 {
 "id": "74b3443a99",
@@ -6147,10 +6171,10 @@
 "vela": "2026-12-30T02:30:00+00:00",
 "precio": 0.5193,
 "usd_entrada": 12.01,
-"cantidad": 23.113525904204025,
+"cantidad": 23.11352590420402,
 "porque": "viene subiendo, descansó y volvió a girar hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.5326292694290964,
 "freno": 0.5105996569794042,
@@ -6158,7 +6182,11 @@
 "confianza": 0.76,
 "p_objetivo": 0.143,
 "p_freno": 0.0778,
-"tarda": 12
+"tarda": 12,
+"precio_salida": 0.515071,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -130.9,
+"usd": -0.1571
 },
 {
 "id": "c391252fc6",
