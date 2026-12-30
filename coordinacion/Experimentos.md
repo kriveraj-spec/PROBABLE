@@ -4,33 +4,29 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5400** en 38 tanda(s).
-- Pasaron el diseño: 125. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
+- Experimentos probados en total: **5408** en 39 tanda(s).
+- Pasaron el diseño: 126. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
-- Pruebas de verificación gastadas: 125 (nivel de la próxima: 0.0000).
+- Pruebas de verificación gastadas: 126 (nivel de la próxima: 0.0000).
 
 ## Esta noche
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-bffa3163c9 | Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 51 vs 40 %, +14.0, 0.060 | — | descartada en el diseño |
-| X-a8e6b3cb17 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es) | 52 vs 38 %, +72.2, 0.003 | 38 vs 40 %, +4.3 pb, p 0.332 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-4c855d6e69 | Vender las empresas grandes con peor año contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 41 vs 42 %, -17.2, 0.638 | — | descartada en el diseño |
-| X-4a5ff62224 | Comprar las empresas grandes más tranquilas contra su grupo entero el mismo día del evento (último día hábil del mes), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 44 vs 42 %, -5.0, 0.302 | — | descartada en el diseño |
-| X-8dfec5d751 | Vender las fondos de sectores con peor semana contra su grupo entero 1 sesión(es) después del evento (informe de empleo (8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 45 vs 43 %, -0.8, 0.223 | — | descartada en el diseño |
-| X-094e67ce84 | Comprar las fondos de sectores con mejor semana contra su grupo entero el mismo día del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 43 vs 42 %, -3.2, 0.367 | — | descartada en el diseño |
-| X-4236cd99b6 | Comprar HYG contra SPY 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 23 vs 37 %, -39.6, 0.976 | — | descartada en el diseño |
-| X-0c5c630697 | Seguir el movimiento de 5 sesiones de DIA 2 cierre(s) después de que su MACD cruza hacia arriba, y mantener 5 sesión(es) | 52 vs 51 %, +1.5, 0.450 | — | descartada en el diseño |
-| X-e815a22978 | Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es) | 33 vs 41 %, -16.9, 0.603 | — | descartada en el diseño |
-| X-4bd29e0410 | Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 60 vs 44 %, +9.6, 0.041 | — | descartada en el diseño |
-| X-6633ebaef6 | Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 5 sesión(es) | 57 vs 43 %, +22.1, 0.076 | — | descartada en el diseño |
-| X-3fdd517a16 | Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) después del evento (último día hábil del trimestre), y mantener 5 sesión(es) | 70 vs 43 %, +42.8, 0.031 | — | descartada en el diseño |
+| X-3af93c2e03 | Comprar las empresas grandes con peor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), y mantener 5 sesión(es) | 57 vs 43 %, +19.6, 0.169 | — | descartada en el diseño |
+| X-3d77414a20 | Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 40 vs 42 %, -6.7, 0.418 | — | descartada en el diseño |
+| X-5f9554004d | Comprar HYG contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 59 vs 49 %, +105.6, 0.012 | — | descartada en el diseño |
+| X-60de3173ea | Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 47 vs 42 %, +335.9, 0.000 | — | descartada en el diseño |
+| X-5fbcfde37d | Vender CVX 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 58 vs 46 %, +139.4, 0.007 | 42 vs 46 %, +54.8 pb, p 0.145 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-ed14a7d727 | Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 37 vs 37 %, +136.8, 0.005 | — | descartada en el diseño |
+| X-d1fc336db6 | Comprar TLT contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, y mantener 2 sesión(es) | 44 vs 43 %, +164.2, 0.000 | — | descartada en el diseño |
+| X-f8f7ccd127 | Comprar SMH contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, y mantener 2 sesión(es) | 57 vs 55 %, +20.6, 0.405 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
 Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto (LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: `investigacion/LAB_ML1.md`.
 
-Juzgadas 123: no alcanza 51, regla vieja 26, sin sustituto 22, se cae 21, confirmada 2, eco 1.
+Juzgadas 124: no alcanza 51, regla vieja 26, se cae 22, sin sustituto 22, confirmada 2, eco 1.
 
 - **confirmada** · X-84fd881af1 Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00001 (nivel 0.00017)
 - **eco** · X-48c2487988 Comprar MCD contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00003 (nivel 0.00006)
@@ -74,8 +70,8 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLP: 8/66
 - activo:XLB: 12/97
 - activo:DIS: 10/82
+- activo:CVX: 6/53
 - evento:petroleo_salta: 11/97
-- activo:CVX: 5/52
 - activo:XLY: 5/62
 - evento:subasta_larga: 35/387
 - activo:AAPL: 3/48
