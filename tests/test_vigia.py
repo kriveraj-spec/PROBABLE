@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pandas_market_calendars as mcal
 
+from herramientas import vigia as hv
 from probable import mente
 from probable import vigia as v
 
@@ -128,6 +129,10 @@ def test_senales_abiertas_por_entrar_y_sin_nota():
     ab, vi, sin = v.de_senales(regs, [], date(2026, 12, 29))
     assert [x["clave"][-1] for x in (*ab, *vi, *sin)] == ["1", "2", "3"]
     assert "todavía no tiene nota" in v.revisar_operaciones([], sin, [], h("2026-12-29T15:00"))[0]["texto"]
+    # Salió antes de su evento: la nota se pone cuando el evento pasa, así que antes no falta.
+    idea = [{"tipo": "anotada", "clave": "5", "descripcion": "x", "entrada": "2026-12-22", "salida": "2026-12-24", "evento_fecha": "2026-12-31"}]
+    assert v.de_senales([], idea, date(2026, 12, 29)) == ([], [], [])
+    assert len(v.de_senales([], idea, date(2027, 1, 5))[2]) == 1
 
 
 def test_trabajos_callados():
@@ -166,3 +171,59 @@ def test_no_puede_mandar_ordenes():
     assert "alpaca.trading" not in codigo and "paper-api" not in codigo and "/orders" not in codigo
     flujo = FLUJO.read_text(encoding="utf-8")
     assert "MERCADOS_API_KEY" not in flujo and "actions: write" not in flujo and "RAMA: vigia" in flujo
+
+
+def test_lee_si_la_cuenta_gana_o_pierde():
+    assert v.va_mercados("- **Va perdiendo US$ 256.78** desde") == -256.78
+    assert v.va_mercados("- **Va ganando US$ 1,256.78** desde") == 1256.78
+    assert v.va_mercados("- **Va ganando US$ -47.71** desde") == -47.71
+    assert v.va_mercados("otra cosa") is None
+
+
+def test_recuerda_lo_mejor_que_llego_cada_operacion():
+    mem = {}
+    for hora, p in (("02:00", 10.8), ("03:00", 9.9), ("04:00", None)):
+        o, = v.de_mercados(_merc(), {"UNI/USD": p} if p else {})
+        mem = v.recordar([o], mem, h(f"2026-12-29T{hora}"))
+        if p == 9.9:
+            assert (o["mejor_pct"], o["peor_pct"], o["mejor_camino_pct"], o["devolvio"]) == (8.0, -1.0, 80, True)
+            assert o["mejor_hora"].startswith("2026-12-29T02:00")
+    assert o["mejor_pct"] == 8.0  # sin precio en esta mirada no olvida
+    assert v.recordar([], mem, h("2026-12-29T05:00"), todo=False) == mem  # no pude leer: no es que cerró
+    assert v.recordar([], mem, h("2026-12-29T05:00")) == {}
+
+
+def _turno(monkeypatch, tmp_path, miradas, minutos=0.0, cambio=None):
+    """Corre un turno sin red ni esperas. `miradas`: por cada una, los avisos que nacen o un error."""
+    tmp_path.mkdir()
+    subidas, cola = [], iter(miradas)
+
+    class Ramas:
+        main = "x"
+
+        def actualizar(self):
+            pass
+
+    def mirar(ahora, r, avisos, huellas):
+        x = next(cola)
+        if isinstance(x, Exception):
+            raise x
+        return "informe", {"avisos": {a["clave"]: a for a in x}, "huellas": {}, "cuando": "t"}, x, []
+
+    for k, y in {"ESTADO": tmp_path / "vigia.json", "DIARIO": tmp_path / "d.jsonl", "INFORME": tmp_path / "V.md", "Ramas": Ramas, "mirar": mirar,
+                 "publicar": lambda c: subidas.append(c) or True, "cambio_en_main": lambda a, b: cambio}.items():
+        monkeypatch.setattr(hv, k, y)
+    monkeypatch.setattr(hv.time, "sleep", lambda s: None)
+    rc = hv.turno(minutos, tmp_path)
+    return rc, len(subidas)
+
+
+def test_el_turno_publica_y_aguanta_fallas(monkeypatch, tmp_path):
+    grave = {"clave": "k", "texto": "algo", "grave": True, "dicho": True}
+    assert _turno(monkeypatch, tmp_path / "a", [[]]) == (0, 1)
+    monkeypatch.setattr(hv, "ROJO", hv.timedelta(0))
+    assert _turno(monkeypatch, tmp_path / "b", [OSError("red"), [], [grave]], minutos=99)[0] == 0  # sigue tras una falla; lo grave corta el turno
+    assert (tmp_path / "b" / "vigia_grave").read_text(encoding="utf-8") == "algo"
+    rc, _ = _turno(monkeypatch, tmp_path / "c", [OSError("red")] * hv.FALLAS, minutos=99)
+    assert rc == 1  # nunca pudo mirar: queda en rojo
+    assert _turno(monkeypatch, tmp_path / "d", [], minutos=99, cambio="apagar") == (0, 0)
