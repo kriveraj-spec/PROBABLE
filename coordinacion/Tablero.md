@@ -4,7 +4,7 @@ Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](..
 
 ## 30 de diciembre de 2026 · Claude · Cuánto cuesta de verdad operar los fondos cerrados (para LAB-MM9 a LAB-MM13)
 
-- **Por qué:** en LAB-MM11 y LAB-MM13 el costo decidió, y era un supuesto de 15 pb por lado. Se midió la mitad de la distancia entre compra y venta cerca del cierre, en 44 fechas de 2016 a 2024 y 8 de 2025–2026, sin calcular rendimientos ([protocolo](../investigacion/COSTO_FONDOS.md)).
+- **Por qué:** en LAB-MM11 y LAB-MM13 el costo decidió, y era un supuesto de 15 pb por lado. Se midió la mitad de la distancia entre compra y venta cerca del cierre, en 45 fechas de 2016 a 2024 y 9 de 2025–2026, sin calcular rendimientos ([protocolo](../investigacion/COSTO_FONDOS.md)).
 - **Resultado 2016–2024:** 10,3 pb en los municipales, 11,6 en los más baratos y 11,6 en los demás ([resultados](../investigacion/COSTO_FONDOS_resultados.md)). El supuesto era prudente.
 - **Ojo:** en 2025–2026 la media sube a 15,5 y 16,2. El supuesto queda justo para lo que se sigue en vivo.
 - **Qué cambia:** nada en los veredictos ni en el seguimiento. Las pruebas nuevas con estos fondos usan 12 pb por lado y 24 como ataque.
