@@ -289,7 +289,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.013369932,
 "usd_entrada": 203.41,
-"cantidad": 15152.428826935724,
+"cantidad": 15150.26980057334,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -387,7 +387,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.04442,
 "usd_entrada": 202.27,
-"cantidad": 4538.398520105034,
+"cantidad": 4537.73505142448,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -5704,12 +5704,16 @@
 "cantidad": 236.4724227498978,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T02:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.15161152625300933,
 "freno": 0.14428606908027314,
 "vence": 26,
-"confianza": 0.81
+"confianza": 0.81,
+"precio_salida": 0.144842,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -207.5,
+"usd": -0.722
 },
 {
 "id": "5e11435165",
@@ -5723,12 +5727,16 @@
 "cantidad": 271.57343319660106,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-30T02:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.13153230652233297,
 "freno": 0.12586169968268227,
 "vence": 26,
-"confianza": 0.81
+"confianza": 0.81,
+"precio_salida": 0.1271,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -127.5,
+"usd": -0.4437
 },
 {
 "id": "65f78424c0",
@@ -5901,7 +5909,7 @@
 "vela": "2026-12-30T01:00:00+00:00",
 "precio": 0.0131,
 "usd_entrada": 12.0,
-"cantidad": 915.806825813,
+"cantidad": 915.6763351106603,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
 "cerrada": null,
@@ -5923,7 +5931,7 @@
 "vela": "2026-12-30T01:00:00+00:00",
 "precio": 0.0425426,
 "usd_entrada": 11.99,
-"cantidad": 281.870114251,
+"cantidad": 281.82890764652024,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
 "cerrada": null,
@@ -5935,6 +5943,26 @@
 "p_objetivo": 0.0104,
 "p_freno": 0.3402,
 "tarda": 20
+},
+{
+"id": "7156831166",
+"simbolo": "FIL/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2026-12-30T02:02:01+00:00",
+"vela": "2026-12-30T01:30:00+00:00",
+"precio": 0.4295355,
+"usd_entrada": 12.0,
+"cantidad": 27.937155368997438,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.44154574953802794,
+"freno": 0.42171071184385145,
+"vence": 26,
+"confianza": 1.0,
+"control": true
 }
 ],
 "valor": [
