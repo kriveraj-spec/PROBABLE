@@ -1,12 +1,12 @@
 {
- "cuando": "2026-12-30T19:06:23+00:00",
+ "cuando": "2026-12-30T19:07:17+00:00",
  "marcador": {
-  "casos": 159,
+  "casos": 161,
   "dias": 2,
-  "criterio_pb": -78.1,
-  "plan_pb": -99.1,
-  "diferencia_pb": 21.0,
-  "mejor": 124,
+  "criterio_pb": -80.3,
+  "plan_pb": -100.3,
+  "diferencia_pb": 20.0,
+  "mejor": 125,
   "igual": 7
  },
  "ops": [
@@ -1374,7 +1374,7 @@
    "plazo": "larga",
    "abierta": "2026-12-29T13:02:01+00:00",
    "lado": 0.0042120000000000005,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-29T18:30:00+00:00",
@@ -1390,7 +1390,8 @@
    "avance": -0.5019553741934832,
    "neto_pb": -358.6,
    "visto": "2026-12-29T19:46:57+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -151.0
   },
   {
    "id": "55c9b1e7b8",
@@ -2301,7 +2302,7 @@
    "plazo": "larga",
    "abierta": "2026-12-29T15:32:01+00:00",
    "lado": 0.0001,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T17:30:00+00:00",
@@ -2317,7 +2318,8 @@
    "avance": -0.28837233041349064,
    "neto_pb": null,
    "visto": "2026-12-30T18:47:13+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -157.3
   },
   {
    "id": "2ce38f4d6a",
@@ -4843,7 +4845,7 @@
    "plazo": "larga",
    "abierta": "2026-12-30T09:02:01+00:00",
    "lado": 0.0033990000000000005,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T18:00:00+00:00",
@@ -4852,7 +4854,8 @@
     }
    ],
    "avance": -0.3548616695294214,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -407.0
   },
   {
    "id": "c7a7dfbcd6",
@@ -6481,7 +6484,7 @@
    "plazo": "corta",
    "abierta": "2026-12-30T15:32:01+00:00",
    "lado": 0.0034000000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T16:30:00+00:00",
@@ -6497,7 +6500,8 @@
    "avance": -0.2620713974056837,
    "neto_pb": -156.1,
    "visto": "2026-12-30T17:47:07+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -245.9
   },
   {
    "id": "8142e6683c",
@@ -6631,11 +6635,23 @@
    ],
    "avance": -0.03126863938833318,
    "neto_pb": null
+  },
+  {
+   "id": "6585d2ec75",
+   "simbolo": "SKY/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-30T19:02:00+00:00",
+   "lado": 0.0035299999999999997,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ],
  "opciones": [
-  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 3 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
+  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 8 y 2 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
   "Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.",
-  "En 5 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
+  "En 6 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
  ]
 }
