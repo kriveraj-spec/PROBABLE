@@ -2,10 +2,12 @@
 
 Escrito por ella el 2026-12-30 23:05 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 110 preguntas, 8.2 % pasó la primera parte del examen; de las ideas sueltas, 1.9 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 9, y por suerte aguanta 1 de cada 20.
+De 111 preguntas, 8.1 % pasó la primera parte del examen; de las ideas sueltas, 1.9 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 9, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
+- **Vio:** Vender XLY 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+  **Probó:** Vender XLY 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es). **Respuesta:** no alcanzan los casos (14). Fin de este hilo.
 - **Vio:** Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es): ganó, pero solo se dio 7 veces. ¿Sigue ganando con más casos?
   **Probó:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es). **Respuesta:** no alcanzan los casos (9). Fin de este hilo.
 - **Vio:** Comprar TLT contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es): ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?
@@ -34,9 +36,6 @@ De 110 preguntas, 8.2 % pasó la primera parte del examen; de las ideas sueltas,
   **Probó:** Comprar las fondos de sectores con mejor año contra su grupo entero el mismo día del evento (día de anuncio de la Fed), y mantener 1 sesión(es). **Respuesta:** no (+5 pb por operación, p 0.13). Fin de este hilo.
 - **Vio:** Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (+5 pb por operación, p 0.27). Fin de este hilo.
-- **Vio:** Comprar HYG contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar HYG contra TLT 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-44 pb por operación, p 0.86). Fin de este hilo.
 
-## Lo que quiere saber ahora (1 en la cola)
+## Lo que quiere saber ahora (0 en la cola)
 
-- Vender XLY 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
