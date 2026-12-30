@@ -1,8 +1,8 @@
 # PROBABLE practica: predicciones en muchos activos y plazos
 
-Actualizado 29-12 16:00 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
+Actualizado 30-12 10:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
 
-Lleva 6,610 predicciones escritas y 3,393 ya calificadas en 3 sesiones.
+Lleva 7,570 predicciones escritas y 3,393 ya calificadas en 4 sesiones.
 
 ## Comparación fijada al emitir
 
@@ -230,19 +230,19 @@ Cada una predice sola cuando ve algo. La última columna usa como referencia ret
 | diario · velas_envolvente | 114 | 32 % | -21.9 |
 | diario · figura bandera | 12 | 17 % | -33.3 |
 
-## Pronósticos pendientes de la última tanda (2026-12-29, 14:30)
+## Pronósticos pendientes de la última tanda (2026-12-30, 10:30)
 
 | activo | plazo | dice | probabilidad |
 |---|---|---|---:|
-| UPS | 5 días | sube | 58 % |
-| MO | 5 días | sube | 58 % |
+| MO | 5 días | sube | 59 % |
+| XLV | 5 días | sube | 58 % |
+| GILD | 5 días | sube | 58 % |
+| XLY | 5 días | sube | 58 % |
+| SBUX | 5 días | sube | 58 % |
+| BLK | 5 días | sube | 58 % |
 | ABBV | 5 días | sube | 58 % |
-| SBUX | 5 días | sube | 57 % |
-| XLV | 5 días | sube | 57 % |
-| HON | 5 días | sube | 57 % |
-| AAPL | 5 días | sube | 57 % |
+| MSFT | 5 días | sube | 57 % |
+| KO | 5 días | sube | 57 % |
 | UNH | 5 días | sube | 57 % |
-| SO | 5 días | sube | 57 % |
-| TMO | 5 días | sube | 57 % |
+| PFE | 5 días | sube | 57 % |
 | UNP | 5 días | sube | 57 % |
-| COST | 5 días | sube | 57 % |
