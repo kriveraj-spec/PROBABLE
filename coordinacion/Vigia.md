@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 22:53 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 23:03 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,094.30** (+1.40 %) | +2.91 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-29 |
-| todos los mercados | 100,000 | **-126.95** (-0.13 %) | -0.34 % | US$ 4,207 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-126.95** (-0.13 %) | -0.34 % | US$ 4,209 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 130 | 48 de 130 | -0.69 % | 56 |
+| todos los mercados | 130 | 48 de 130 | -0.70 % | 56 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -39,14 +39,14 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| DOT/USD | tendencia corta | todos los mercados | -1.14 % | -0.13 % | +3.80 % | -0.57 % | 37 % | -67 % | cerca del freno | 30-12 07:02 |
-| GRT/USD | ruptura corta | todos los mercados | -0.87 % | -0.10 % | +3.86 % | -1.07 % | 52 % | -45 % | estancada | 30-12 09:32 |
-| BTC/USD | ruptura corta | todos los mercados | -0.60 % | +0.19 % | +2.25 % | -0.49 % | 34 % | -55 % | cerca del freno | 30-12 10:32 |
-| FIL/USD | ruptura larga | todos los mercados | -2.07 % | -0.98 % | +7.90 % | -1.57 % | 23 % | -57 % | cerca del freno | 01-01 01:02 |
-| DOT/USD | retroceso corta | todos los mercados | -0.73 % | +0.28 % | +3.37 % | -0.98 % | 45 % | -43 % | en plan | 30-12 06:02 |
-| ETH/USD | ruptura corta | todos los mercados | -0.36 % | +0.30 % | +2.12 % | -0.80 % | 34 % | -31 % | en plan | 30-12 10:32 |
-| DOT/USD | tendencia corta | todos los mercados | -0.69 % | +0.31 % | +3.27 % | -1.00 % | 17 % | -41 % | en plan | 30-12 11:02 |
-| DOT/USD | retroceso corta | todos los mercados | -0.69 % | +0.31 % | +3.27 % | -1.00 % | 14 % | -41 % | en plan | 30-12 11:02 |
+| DOT/USD | tendencia corta | todos los mercados | -1.11 % | -0.13 % | +3.77 % | -0.60 % | 39 % | -65 % | cerca del freno | 30-12 07:02 |
+| GRT/USD | ruptura corta | todos los mercados | -0.53 % | -0.10 % | +3.51 % | -1.40 % | 56 % | -28 % | estancada | 30-12 09:32 |
+| BTC/USD | ruptura corta | todos los mercados | -0.76 % | +0.19 % | +2.42 % | -0.32 % | 38 % | -70 % | cerca del freno | 30-12 10:32 |
+| FIL/USD | ruptura larga | todos los mercados | -1.84 % | -0.98 % | +7.66 % | -1.80 % | 23 % | -51 % | cerca del freno | 01-01 01:02 |
+| DOT/USD | retroceso corta | todos los mercados | -0.70 % | +0.28 % | +3.33 % | -1.01 % | 46 % | -41 % | en plan | 30-12 06:02 |
+| ETH/USD | ruptura corta | todos los mercados | -0.41 % | +0.30 % | +2.17 % | -0.75 % | 38 % | -35 % | en plan | 30-12 10:32 |
+| DOT/USD | tendencia corta | todos los mercados | -0.65 % | +0.31 % | +3.24 % | -1.03 % | 20 % | -39 % | en plan | 30-12 11:02 |
+| DOT/USD | retroceso corta | todos los mercados | -0.65 % | +0.31 % | +3.24 % | -1.03 % | 17 % | -39 % | en plan | 30-12 11:02 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
