@@ -1,6 +1,6 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-30T20:48:53+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-30T21:18:16+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 9 y 2 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
@@ -12,7 +12,7 @@ Mirado 2026-12-30T20:48:53+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
 | EWW | tendencia larga | -43 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| FIL/USD | tendencia larga | -33 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
+| FIL/USD | tendencia larga | -37 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | SUSHI/USD | ruptura larga | -30 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | HYG | tendencia larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | META | retroceso larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
@@ -21,7 +21,6 @@ Mirado 2026-12-30T20:48:53+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | DIA | tendencia larga | -18 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FXY | ruptura corta | -18 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FXI | ruptura corta | -18 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| PLTR | ruptura larga | -18 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | QQQ | retroceso larga | -17 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SUSHI/USD | retroceso corta | -17 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UUP | ruptura corta | -16 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
@@ -30,25 +29,26 @@ Mirado 2026-12-30T20:48:53+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | XLV | tendencia larga | -14 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | XLF | tendencia larga | -13 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | ARB/USD | rebote corta | -11 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| UNI/USD | tendencia larga | -10 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
+| PLTR | ruptura larga | -11 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
+| UNI/USD | tendencia larga | -11 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
 | UUP | tendencia corta | -9 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWG | tendencia larga | -9 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EWJ | ruptura larga | -9 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
 | PEPE/USD | ruptura larga | -8 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
-| XTZ/USD | ruptura larga | -8 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba |
 | MSFT | tendencia larga | -7 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UUP | tendencia corta | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| XLE | tendencia larga | -6 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
-| XLE | ruptura larga | -6 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | AMD | retroceso larga | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y el mercado en general no acompaña |
-| UNI/USD | retroceso corta | -1 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
+| XTZ/USD | ruptura larga | -4 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba |
+| UNI/USD | retroceso corta | -4 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
+| XLE | tendencia larga | -3 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
+| XLE | ruptura larga | -3 % | mantener | tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | UNG | rebote larga | -0 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | EWJ | tendencia larga | +4 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
-| BAT/USD | retroceso corta | +5 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba y hay más volumen al subir que al bajar |
-| PLTR | tendencia larga | +11 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
+| BAT/USD | retroceso corta | +15 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
+| PLTR | tendencia larga | +18 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | UUP | tendencia corta | +22 % | salir | gastó la mitad de su tiempo, casi no avanzó y no veo que vaya a hacerlo: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
+| FXI | retroceso larga | +22 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y viene empujando hacia arriba |
 | UUP | ruptura corta | +24 % | salir | gastó la mitad de su tiempo, casi no avanzó y no veo que vaya a hacerlo: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UUP | retroceso corta | +24 % | salir | gastó la mitad de su tiempo, casi no avanzó y no veo que vaya a hacerlo: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| UUP | ruptura larga | +24 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
-| FXI | retroceso larga | +27 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y hay más volumen al subir que al bajar |
-| UUP | tendencia larga | +43 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
+| UUP | ruptura larga | +27 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
+| UUP | tendencia larga | +46 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
