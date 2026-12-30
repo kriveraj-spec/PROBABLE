@@ -1,25 +1,25 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 05:02 Lima (10:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 05:03 Lima (10:03 UTC).
 
-- **Va perdiendo US$ 72.61** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -324.92.
+- **Va perdiendo US$ 66.72** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -324.92.
 - 170 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 65 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.10 puntos, desde el 29-12-2026 12:34 Lima: nueva +0.12 %, de siempre +0.02 %, SPY -0.04 %.
+Va ganando **la nueva** por 0.08 puntos, desde el 29-12-2026 12:34 Lima: nueva +0.12 %, de siempre +0.04 %, SPY -0.04 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 73 % | +79 | 81 % | +202 |
+| EE. UU. | 73 % | +82 | 81 % | +212 |
 | bonos | 2 % | -2 | 2 % | -12 |
 | coins | 5 % | -26 | 0 % | +0 |
-| empresas | 6 % | -11 | 0 % | +0 |
-| materias primas | 3 % | -29 | 12 % | -159 |
+| empresas | 6 % | -8 | 0 % | +0 |
+| materias primas | 3 % | -29 | 12 % | -152 |
 | memecoins | 1 % | +18 | 0 % | +0 |
 | monedas | 1 % | +0 | 0 % | +0 |
 | países | 5 % | -6 | 0 % | +0 |
@@ -62,4 +62,3 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 - XLF: la cuenta tiene más que mi libro; vendo lo que sobra
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- CRV/USD: abrí 1 y cerré 0
