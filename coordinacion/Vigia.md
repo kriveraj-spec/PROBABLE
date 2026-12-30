@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 29-12 23:13 de Lima (simulación)
+# El vigía de PROBABLE · 29-12 23:23 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,094.30** (+1.40 %) | +2.91 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-29 |
-| todos los mercados | 100,000 | **-184.24** (-0.18 %) | -0.34 % | US$ 4,275 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-184.24** (-0.18 %) | -0.34 % | US$ 4,242 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 124 | 47 de 124 | -0.74 % | 55 |
+| todos los mercados | 124 | 51 de 124 | -0.61 % | 55 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
@@ -33,14 +33,13 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-47 en plan, 1 estancada, 1 cerca del freno.
+48 en plan, 1 estancada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| GRT/USD | ruptura corta | todos los mercados | -0.76 % | -0.10 % | +3.75 % | -1.18 % | 60 % | -39 % | estancada | 30-12 09:32 |
-| FIL/USD | ruptura larga | todos los mercados | -2.00 % | -0.98 % | +7.83 % | -1.64 % | 23 % | -55 % | cerca del freno | 01-01 01:02 |
+| GRT/USD | ruptura corta | todos los mercados | -0.49 % | -0.10 % | +3.47 % | -1.44 % | 63 % | -25 % | estancada | 30-12 09:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
@@ -68,7 +67,8 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.50 % | +0.50 % | – | – | – | – | – | 31-12 16:00 |
 | IWM | par IWM−TLT | paper, fin de mes | -0.06 % | -0.06 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par EFA−TLT | paper, fin de mes | +0.52 % | +0.52 % | – | – | – | – | – | 31-12 16:00 |
-| SKY/USD | rebote larga | todos los mercados | +1.01 % | +1.12 % | +3.44 % | -3.85 % | 27 % | 22 % | en plan | 01-01 13:32 |
+| FIL/USD | ruptura larga | todos los mercados | -1.35 % | -0.98 % | +7.11 % | -2.30 % | 24 % | -37 % | en plan | 01-01 01:02 |
+| SKY/USD | rebote larga | todos los mercados | +1.11 % | +1.23 % | +3.34 % | -3.95 % | 29 % | 25 % | en plan | 01-01 13:32 |
 
 Y 24 con salida más adelante (en salidas/vigia.json).
 
