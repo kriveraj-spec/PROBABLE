@@ -1,8 +1,8 @@
-# El vigía de PROBABLE · 29-12 23:53 de Lima (simulación)
+# El vigía de PROBABLE · 30-12 00:03 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
-**163 operaciones abiertas** y 60 de control al azar. **1 cosas por atender.**
+**169 operaciones abiertas** y 60 de control al azar. **1 cosas por atender.**
 
 ## Por atender
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+1,094.30** (+1.40 %) | +2.91 % | US$ 5,058 (5 %) | 2026-12-09 | 2026-12-29 |
-| todos los mercados | 100,000 | **-169.60** (-0.17 %) | -0.34 % | US$ 4,253 (4 %) | 2026-12-29 | 2026-12-29 |
+| todos los mercados | 100,000 | **-169.60** (-0.17 %) | -0.34 % | US$ 4,242 (4 %) | 2026-12-29 | 2026-12-29 |
 | cuentas simuladas (54, incluidas las retiradas) | 54,000 | **+57.82** (+0.11 %) | +0.46 % | US$ 53,053 (98 %) | 2026-12-23 | 2026-12-29 |
 
 ## Cómo van las abiertas, por libro
@@ -24,12 +24,12 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 124 | 53 de 124 | -0.59 % | 56 |
+| todos los mercados | 124 | 53 de 124 | -0.55 % | 56 |
 | paper, fin de mes | 5 | 3 de 5 | +0.14 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 1 de 1 | +0.47 % | 0 |
-| señales, consejo | 2 | – | – | 0 |
-| señales, ideas propias | 5 | – | – | 0 |
+| señales, consejo | 3 | – | – | 0 |
+| señales, ideas propias | 10 | – | – | 0 |
 
 ## Las que tienen hora de salida, contra su plan
 
@@ -39,7 +39,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| GRT/USD | ruptura corta | todos los mercados | +0.03 % | +0.19 % | +2.93 % | -1.96 % | 75 % | 1 % | estancada | 30-12 09:32 |
+| GRT/USD | ruptura corta | todos los mercados | +0.10 % | +0.19 % | +2.86 % | -2.02 % | 78 % | 3 % | estancada | 30-12 09:32 |
 | DIA | retroceso corta | todos los mercados | +0.01 % | +0.01 % | +1.11 % | -0.75 % | 42 % | 1 % | en plan | 31-12 16:00 |
 | EWZ | ruptura corta | todos los mercados | +0.07 % | +0.07 % | +1.65 % | -1.20 % | 42 % | 4 % | en plan | 31-12 16:00 |
 | XLE | tendencia corta | todos los mercados | +0.57 % | +0.57 % | +1.18 % | -1.72 % | 42 % | 33 % | en plan | 31-12 16:00 |
@@ -67,8 +67,8 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TLT (en contra) | par IWM−TLT | paper, fin de mes | +0.50 % | +0.50 % | – | – | – | – | – | 31-12 16:00 |
 | IWM | par IWM−TLT | paper, fin de mes | -0.06 % | -0.06 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par EFA−TLT | paper, fin de mes | +0.52 % | +0.52 % | – | – | – | – | – | 31-12 16:00 |
-| FIL/USD | ruptura larga | todos los mercados | -1.49 % | -0.98 % | +7.27 % | -2.15 % | 24 % | -41 % | en plan | 01-01 01:02 |
-| SKY/USD | rebote larga | todos los mercados | +1.04 % | +1.23 % | +3.41 % | -3.88 % | 34 % | 23 % | en plan | 01-01 13:32 |
+| FIL/USD | ruptura larga | todos los mercados | -1.55 % | -0.98 % | +7.33 % | -2.09 % | 25 % | -43 % | en plan | 01-01 01:02 |
+| SKY/USD | rebote larga | todos los mercados | +1.17 % | +1.23 % | +3.28 % | -4.01 % | 35 % | 26 % | en plan | 01-01 13:32 |
 
 Y 24 con salida más adelante (en salidas/vigia.json).
 
@@ -76,9 +76,10 @@ Y 24 con salida más adelante (en salidas/vigia.json).
 
 - En curso hasta el 2026-12-31: rebalanceo de fin de mes (solo se anota).
 - En curso hasta el 2026-12-31: rebalanceo de fin de mes en 4 pares.
+- En curso hasta el 2027-01-07: rebote de enero: las 100 empresas grandes con peor año contra SPY (solo se anota).
 - 2026-12-30 al cierre: rebote de enero: las 100 empresas grandes con peor año contra SPY, hasta el 2027-01-07. Solo la escucho.
 - 2027-01-07 al cierre: acciones contra bonos el día del informe de empleo, con el mercado al alza, hasta el 2027-01-08. Le hago caso.
-- Ideas propias que solo se anotan para calificarlas después: 5 en curso y 25 por entrar (5 el 2026-12-30, 20 el 2026-12-31).
+- Ideas propias que solo se anotan para calificarlas después: 10 en curso y 20 por entrar (20 el 2026-12-31).
 
 ## Los cerebros
 
