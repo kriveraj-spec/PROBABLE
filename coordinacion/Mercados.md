@@ -1,28 +1,28 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 10:32 Lima (15:32 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 10:34 Lima (15:34 UTC).
 
-- **Va perdiendo US$ 266.92** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -334.39.
+- **Va perdiendo US$ 369.18** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -334.39.
 - 183 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 95 % (de eso, 62 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.15 puntos, desde el 29-12-2026 12:34 Lima: nueva -0.08 %, de siempre -0.23 %, SPY -0.05 %.
+Va ganando **la nueva** por 0.14 puntos, desde el 29-12-2026 12:34 Lima: nueva -0.18 %, de siempre -0.32 %, SPY -0.05 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 71 % | -115 | 87 % | -28 |
+| EE. UU. | 71 % | -194 | 87 % | -116 |
 | bonos | 2 % | -2 | 2 % | -11 |
-| coins | 5 % | -6 | 0 % | +0 |
-| empresas | 6 % | -14 | 0 % | +0 |
-| materias primas | 3 % | -35 | 6 % | -94 |
+| coins | 5 % | -10 | 0 % | +0 |
+| empresas | 6 % | -28 | 0 % | +0 |
+| materias primas | 3 % | -37 | 6 % | -97 |
 | memecoins | 1 % | +22 | 0 % | +0 |
 | monedas | 1 % | +0 | 0 % | +0 |
-| países | 5 % | -16 | 0 % | +0 |
+| países | 5 % | -18 | 0 % | +0 |
 
 La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte el dinero entre sus libros, cada uno con su regla.
 
@@ -67,29 +67,3 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- ARB/USD: abrí 0 y cerré 2
-- EWZ: abrí 0 y cerré 2
-- FIL/USD: abrí 0 y cerré 1
-- JPM: abrí 0 y cerré 1
-- ONDO/USD: abrí 0 y cerré 1
-- SPY: abrí 0 y cerré 1
-- UNG: abrí 0 y cerré 1
-- XLE: abrí 0 y cerré 2
-- XLF: abrí 0 y cerré 1
-- YFI/USD: abrí 0 y cerré 1
-- AMD: abrí 2 y cerré 0
-- AMZN: abrí 1 y cerré 0
-- CPER: abrí 1 y cerré 0
-- EEM: abrí 1 y cerré 0
-- EFA: abrí 1 y cerré 0
-- EWG: abrí 1 y cerré 0
-- EWJ: abrí 3 y cerré 0
-- EWW: abrí 1 y cerré 0
-- FXI: abrí 3 y cerré 0
-- FXY: abrí 1 y cerré 0
-- MSFT: abrí 1 y cerré 0
-- PLTR: abrí 3 y cerré 0
-- QQQ: abrí 2 y cerré 0
-- UNI/USD: abrí 1 y cerré 0
-- UUP: abrí 1 y cerré 0
-- XLK: abrí 1 y cerré 0
