@@ -9,33 +9,33 @@
  "n_elegidas": 20,
  "n_libres": 5,
  "cortos": false,
- "cuando": "2026-12-30T10:04:22+00:00",
- "frase": "1.119 cuentas operaron en 1 sesion. Va ganando el 51 % de los caminos con razones y el 61 % de las que tiran una moneda. Las 20 elegidas van US$ +0.22 por cada 1.000; las monedas elegidas igual, US$ +2.21; BTC, US$ +15.14.",
+ "cuando": "2026-12-30T10:40:30+00:00",
+ "frase": "1.128 cuentas operaron en 1 sesion. Va ganando el 50 % de los caminos con razones y el 57 % de las que tiran una moneda. Las 20 elegidas van US$ +0.24 por cada 1.000; las monedas elegidas igual, US$ +2.18; BTC, US$ +13.37.",
  "sesiones": 1,
  "ronda": 1,
- "elegidas_usd": 0.22366855638101696,
- "elegidas_propio_usd": -1.1745539979513242,
- "monedas_usd": 2.2097445726394653,
- "spy_usd": 15.136831440031528,
- "ganan_pct": 50.58430717863105,
- "ganan_monedas_pct": 60.90534979423868,
+ "elegidas_usd": 0.23574923425912858,
+ "elegidas_propio_usd": -0.9993505427504852,
+ "monedas_usd": 2.1826236486434936,
+ "spy_usd": 13.37090227752924,
+ "ganan_pct": 50.413223140495866,
+ "ganan_monedas_pct": 56.79012345679012,
  "libres": {
-  "operaciones": 8326,
-  "rinde_pb": 283.0136588623614,
-  "rinde_gemelas_pb": 62.96032022616885,
-  "elegidas_usd": 8.652659821510316,
-  "monedas_usd": 23.560161113739014,
-  "usado_medio": 4020.8,
-  "usado_max": 287800.0
+  "operaciones": 9066,
+  "rinde_pb": 256.56793452729465,
+  "rinde_gemelas_pb": 58.33146376446145,
+  "elegidas_usd": 8.401756596565246,
+  "monedas_usd": 22.175116777420044,
+  "usado_medio": 4149.0,
+  "usado_max": 288100.0
  },
- "operaciones_hoy": 17450,
- "abiertas_ahora": 36681,
+ "operaciones_hoy": 18804,
+ "abiertas_ahora": 37576,
  "junto_max": 419,
  "mejor": {
   "cuenta": "camino-0259",
   "que": "va en contra de «impulso de 60 min mayor que 1.0»; de 0 a 8 h; otras; solo si el mercado va para ese lado; sale stop móvil 1,5, o al cierre; hasta 1 a la vez por mercado",
-  "usd": 25.189802169799805,
-  "mejor_moneda_usd": 26.72584342956543
+  "usd": 25.06598472595215,
+  "mejor_moneda_usd": 27.50659942626953
  },
  "elegidas": [
   {
@@ -161,16 +161,16 @@
   {
    "cuenta": "camino-1188",
    "que": "va en contra de «vela grande con volumen 2.0»; de 16 a 24 h; grandes; solo si el mercado va para ese lado; sale al cierre de pasado mañana; hasta 6 a la vez por mercado",
-   "usd": 1.2587809562683105,
-   "hoy": 1.2587809562683105,
+   "usd": 1.2738704681396484,
+   "hoy": 1.2738704681396484,
    "operaciones": 0,
    "junto": 2
   },
   {
    "cuenta": "camino-1486",
    "que": "sigue «de los más fuertes o débiles frente a BTC, 2.0»; de 0 a 8 h; todas; solo si el mercado va para ese lado; sale al cierre de pasado mañana; hasta 3 a la vez por mercado",
-   "usd": 0.030004622414708138,
-   "hoy": 0.030004622414708138,
+   "usd": 0.32915031909942627,
+   "hoy": 0.32915031909942627,
    "operaciones": 9,
    "junto": 3
   },
@@ -185,8 +185,8 @@
   {
    "cuenta": "camino-1395",
    "que": "sigue «BTC se movió 1.0 y este aún no»; de 0 a 8 h; memecoins; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 3 a la vez por mercado",
-   "usd": -0.11219444125890732,
-   "hoy": -0.11219444125890732,
+   "usd": -0.18481609225273132,
+   "hoy": -0.18481609225273132,
    "operaciones": 1,
    "junto": 1
   },
@@ -209,8 +209,8 @@
   {
    "cuenta": "camino-0372-libre",
    "que": "va en contra de «BTC se movió 1.5 y este aún no»; de 16 a 24 h; memecoins; solo si el mercado va para ese lado; sale al cierre de pasado mañana; entra todas las veces que quiera",
-   "usd": 1.045751690864563,
-   "hoy": 1.045751690864563,
+   "usd": 0.7843137979507446,
+   "hoy": 0.7843137979507446,
    "operaciones": 0,
    "junto": 1
   },
@@ -225,8 +225,8 @@
   {
    "cuenta": "camino-0094-libre",
    "que": "va en contra de «lejos de su apertura, 1.5»; de 0 a 8 h; memecoins; sale stop 1, objetivo 2, o mañana; entra todas las veces que quiera",
-   "usd": 31.778446197509766,
-   "hoy": 31.778446197509766,
+   "usd": 30.785367965698242,
+   "hoy": 30.785367965698242,
    "operaciones": 0,
    "junto": 23
   },
@@ -239,9 +239,18 @@
    "junto": 0
   }
  ],
- "cumple_pct": 37.410072326660156,
- "casos": 556,
+ "cumple_pct": 38.52889633178711,
+ "casos": 571,
  "porques": [
+  {
+   "porque": "impulso de 120 min mayor que 1.0",
+   "lado": "al alza",
+   "casos": 14,
+   "cumplio": 0.8571428656578064,
+   "movio_pb": 69.80677032470703,
+   "esperaba_pb": -0.4545639753341675,
+   "historia": 0.4492913782596588
+  },
   {
    "porque": "impulso de 60 min mayor que 1.0",
    "lado": "al alza",
@@ -250,15 +259,6 @@
    "movio_pb": 39.103668212890625,
    "esperaba_pb": 0.11058951169252396,
    "historia": 0.4575253129005432
-  },
-  {
-   "porque": "impulso de 120 min mayor que 1.0",
-   "lado": "al alza",
-   "casos": 9,
-   "cumplio": 0.8888888955116272,
-   "movio_pb": 110.4444351196289,
-   "esperaba_pb": -0.4545639753341675,
-   "historia": 0.4492913782596588
   },
   {
    "porque": "impulso de 60 min mayor que 2.0",
@@ -270,6 +270,24 @@
    "historia": 0.46080708503723145
   },
   {
+   "porque": "impulso de 120 min mayor que 2.0",
+   "lado": "al alza",
+   "casos": 2,
+   "cumplio": 1.0,
+   "movio_pb": 84.68524169921875,
+   "esperaba_pb": 2.6062734127044678,
+   "historia": 0.45809024572372437
+  },
+  {
+   "porque": "rompe el rango de la primera media hora con volumen 1.5",
+   "lado": "al alza",
+   "casos": 10,
+   "cumplio": 0.699999988079071,
+   "movio_pb": 48.17346954345703,
+   "esperaba_pb": 3.125854253768921,
+   "historia": 0.4588732123374939
+  },
+  {
    "porque": "BTC se movió 1.0 y este aún no",
    "lado": "al alza",
    "casos": 10,
@@ -279,13 +297,13 @@
    "historia": 0.49148502945899963
   },
   {
-   "porque": "rompe el rango de la primera media hora con volumen 1.5",
+   "porque": "rompe el rango de la primera media hora con volumen 0.0",
    "lado": "al alza",
-   "casos": 9,
+   "casos": 12,
    "cumplio": 0.6666666865348816,
-   "movio_pb": 47.736183166503906,
-   "esperaba_pb": 3.125854253768921,
-   "historia": 0.4588732123374939
+   "movio_pb": 52.035648345947266,
+   "esperaba_pb": 2.4490184783935547,
+   "historia": 0.4638194739818573
   },
   {
    "porque": "BTC se movió 1.0 y este aún no",
@@ -304,15 +322,6 @@
    "movio_pb": 6.430966854095459,
    "esperaba_pb": -0.9969397187232971,
    "historia": 0.5326542258262634
-  },
-  {
-   "porque": "rompe el rango de la primera media hora con volumen 0.0",
-   "lado": "al alza",
-   "casos": 11,
-   "cumplio": 0.6363636255264282,
-   "movio_pb": 54.41435623168945,
-   "esperaba_pb": 2.4490184783935547,
-   "historia": 0.4638194739818573
   },
   {
    "porque": "rompe el extremo del día con volumen 2.5",
@@ -362,18 +371,18 @@
   {
    "porque": "3 de 6 lecturas juntas",
    "lado": "al alza",
-   "casos": 14,
-   "cumplio": 0.5,
-   "movio_pb": 22.709945678710938,
+   "casos": 15,
+   "cumplio": 0.5333333611488342,
+   "movio_pb": 26.68094253540039,
    "esperaba_pb": 1.82130765914917,
    "historia": 0.44875454902648926
   },
   {
    "porque": "de los más fuertes o débiles frente a BTC, 0.5",
    "lado": "al alza",
-   "casos": 9,
-   "cumplio": 0.4444444477558136,
-   "movio_pb": 19.344867706298828,
+   "casos": 10,
+   "cumplio": 0.5,
+   "movio_pb": 19.56589126586914,
    "esperaba_pb": 2.3609936237335205,
    "historia": 0.44179826974868774
   },
@@ -421,6 +430,15 @@
    "movio_pb": -24.664220809936523,
    "esperaba_pb": -4.439853191375732,
    "historia": 0.4831969439983368
+  },
+  {
+   "porque": "de los más fuertes o débiles frente a BTC, 1.0",
+   "lado": "al alza",
+   "casos": 8,
+   "cumplio": 0.375,
+   "movio_pb": 6.445287227630615,
+   "esperaba_pb": 3.8904688358306885,
+   "historia": 0.4346461296081543
   },
   {
    "porque": "tendencia, precio a más de 0.25 del VWAP",
@@ -522,6 +540,15 @@
    "historia": 0.4664022922515869
   },
   {
+   "porque": "6 de 7 temporalidades de acuerdo",
+   "lado": "a la baja",
+   "casos": 1,
+   "cumplio": 0.0,
+   "movio_pb": -38.688655853271484,
+   "esperaba_pb": 0.800187349319458,
+   "historia": 0.4818533658981323
+  },
+  {
    "porque": "4 de 6 lecturas juntas",
    "lado": "a la baja",
    "casos": 1,
@@ -533,20 +560,20 @@
   {
    "porque": "vela grande con volumen 2.0",
    "lado": "a la baja",
-   "casos": 14,
-   "cumplio": 0.3571428656578064,
-   "movio_pb": -40.26361846923828,
+   "casos": 15,
+   "cumplio": 0.3333333432674408,
+   "movio_pb": -45.2994384765625,
    "esperaba_pb": -4.461366176605225,
    "historia": 0.4962022602558136
   },
   {
-   "porque": "de los más fuertes o débiles frente a BTC, 1.0",
+   "porque": "de los más fuertes o débiles frente a BTC, 2.0",
    "lado": "al alza",
-   "casos": 7,
-   "cumplio": 0.2857142984867096,
-   "movio_pb": 4.286740779876709,
-   "esperaba_pb": 3.8904688358306885,
-   "historia": 0.4346461296081543
+   "casos": 5,
+   "cumplio": 0.20000000298023224,
+   "movio_pb": -28.519439697265625,
+   "esperaba_pb": -9.51732349395752,
+   "historia": 0.42270317673683167
   },
   {
    "porque": "impulso de 30 min mayor que 1.0",
@@ -592,15 +619,6 @@
    "movio_pb": -41.85625457763672,
    "esperaba_pb": 4.087523937225342,
    "historia": 0.4485703706741333
-  },
-  {
-   "porque": "de los más fuertes o débiles frente a BTC, 2.0",
-   "lado": "al alza",
-   "casos": 4,
-   "cumplio": 0.0,
-   "movio_pb": -72.60314178466797,
-   "esperaba_pb": -9.51732349395752,
-   "historia": 0.42270317673683167
   },
   {
    "porque": "de los más fuertes o débiles frente a BTC, 0.5",
@@ -684,5 +702,5 @@
    "historia": 0.4981277287006378
   }
  ],
- "hora_lima": "30-12 05:00"
+ "hora_lima": "30-12 05:40"
 }
