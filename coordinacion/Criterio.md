@@ -1,12 +1,12 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-31T19:17:42+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-31T19:35:24+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 21 y 12 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
+- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 23 y 13 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
-- En 9 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 57 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 25 y ya habría salido de 32.
-- En 327 operaciones ya cerradas, manejarlas con criterio habría dejado -106 pb cada una y el plan fijo dejó -128. El criterio fue mejor en 244 e igual en 9. Es muy poco para creerle.
+- En 10 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
+- Miré 55 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 25 y ya habría salido de 30.
+- En 328 operaciones ya cerradas, manejarlas con criterio habría dejado -106 pb cada una y el plan fijo dejó -128. El criterio fue mejor en 245 e igual en 9. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -21,7 +21,6 @@ Mirado 2026-12-31T19:17:42+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | PEPE/USD | rebote corta | -32 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SCCO | ruptura corta | -28 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | ADA/USD | rebote corta | -26 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| MSTR | ruptura larga | -25 % | salir | el gráfico dejó de darle la razón |
 | FXI | tendencia corta | -24 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | META | retroceso larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | RENDER/USD | rebote corta | -21 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
@@ -49,7 +48,6 @@ Mirado 2026-12-31T19:17:42+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | XLE | ruptura larga | -7 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar |
 | GLD | ruptura corta | -6 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | FIL/USD | tendencia larga | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| MSTR | tendencia corta | -6 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | CPER | ruptura larga | -5 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | AMD | retroceso larga | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y el mercado en general no acompaña |
 | CPER | tendencia corta | -4 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y hay más volumen al subir que al bajar |
