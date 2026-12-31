@@ -1,28 +1,28 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 21:02 Lima (02:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 21:32 Lima (02:32 UTC).
 
-- **Va perdiendo US$ 713.01** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -1,226.56.
+- **Va perdiendo US$ 687.90** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -1,226.56.
 - 174 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 96 % (de eso, 66 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.23 puntos, desde el 29-12-2026 12:34 Lima: nueva -0.52 %, de siempre -0.76 %, SPY -0.94 %.
+Va ganando **la nueva** por 0.25 puntos, desde el 29-12-2026 12:34 Lima: nueva -0.50 %, de siempre -0.75 %, SPY -0.94 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 72 % | -583 | 87 % | -330 |
-| bonos | 2 % | -11 | 2 % | -22 |
-| coins | 5 % | +82 | 0 % | +0 |
-| empresas | 5 % | -29 | 0 % | +0 |
-| materias primas | 3 % | -37 | 6 % | -108 |
+| EE. UU. | 72 % | -581 | 87 % | -332 |
+| bonos | 2 % | -12 | 2 % | -23 |
+| coins | 5 % | +93 | 0 % | +0 |
+| empresas | 5 % | -21 | 0 % | +0 |
+| materias primas | 3 % | -35 | 6 % | -100 |
 | memecoins | 1 % | +26 | 0 % | +0 |
 | monedas | 1 % | +1 | 0 % | +0 |
-| países | 4 % | -34 | 0 % | +0 |
+| países | 4 % | -31 | 0 % | +0 |
 
 La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte el dinero entre sus libros, cada uno con su regla.
 
@@ -53,7 +53,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | ruptura larga | 27 | 14 | 7 % | -2.35 % |
 | tendencia corta | 21 | 95 | 16 % | -0.82 % |
 | tendencia larga | 17 | 8 | 0 % | -2.15 % |
-| moneda al aire (control, sin órdenes) | 61 | 77 | 47 % | -0.14 % |
+| moneda al aire (control, sin órdenes) | 62 | 77 | 47 % | -0.14 % |
 
 ## Escoger la mejor opción en cada revisión
 
@@ -67,8 +67,3 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- SUSHI/USD: abrí 0 y cerré 1
-- CRV/USD: abrí 1 y cerré 0
-- FIL/USD: abrí 1 y cerré 0
-- SKY/USD: abrí 1 y cerré 0
-- SOL/USD: abrí 1 y cerré 0
