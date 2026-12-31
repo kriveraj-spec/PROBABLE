@@ -1,78 +1,30 @@
 {
- "preregistrado": "2026-12-31T03:45:20+00:00",
- "semilla": 202612310346,
+ "preregistrado": "2026-12-31T03:45:25+00:00",
+ "semilla": 202612310347,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-4597eee4f1",
-   "preregistrado": "2026-12-31T03:45:20+00:00",
+   "id": "X-689689e7d7",
+   "preregistrado": "2026-12-31T03:45:25+00:00",
    "version": 1,
-   "semilla": 202612310346,
-   "espec": {
-    "evento": "bonos_saltan",
-    "activo": "@sectores:peor252",
-    "desfase": 2,
-    "dias": 2,
-    "modo": "corto",
-    "filtro": "bonos_arriba"
-   },
-   "descripcion": "Vender las fondos de sectores con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 1.1,
-   "porque": "«Vender las empresas grandes con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
-   "flujo": {
-    "de": "X-8bb582405c",
-    "de_que": "Vender las empresas grandes con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-d0881368c6",
-    "nivel": 2,
-    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
-   }
-  },
-  {
-   "id": "X-83d4bacb96",
-   "preregistrado": "2026-12-31T03:45:20+00:00",
-   "version": 1,
-   "semilla": 202612310346,
-   "espec": {
-    "evento": "*tres_subidas",
-    "activo": "IEF",
-    "desfase": 3,
-    "dias": 3,
-    "modo": "sigue5",
-    "filtro": "vol_alta"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de IEF 2 cierre(s) después de que sube tres sesiones seguidas, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de TLT 2 cierre(s) después de que sube tres sesiones seguidas, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-b9b002a366",
-    "de_que": "Seguir el movimiento de 5 sesiones de TLT 2 cierre(s) después de que sube tres sesiones seguidas, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
-    "raiz": "X-c649a642bc",
-    "nivel": 2,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-545c5cc0a0",
-   "preregistrado": "2026-12-31T03:45:20+00:00",
-   "version": 1,
-   "semilla": 202612310346,
+   "semilla": 202612310347,
    "espec": {
     "evento": "petroleo_salta",
-    "activo": "QQQ",
+    "activo": "SPY",
     "desfase": 3,
     "dias": 1,
     "modo": "revierte5",
     "filtro": "tend_abajo"
    },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "descripcion": "Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
    "curiosidad": 0.5,
-   "porque": "«Ir contra el movimiento de 5 sesiones de SMH 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
+   "porque": "«Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-10313312be",
-    "de_que": "Ir contra el movimiento de 5 sesiones de SMH 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+    "de": "X-545c5cc0a0",
+    "de_que": "Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
     "raiz": "X-ea3fe41f4d",
-    "nivel": 2,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
+    "nivel": 3,
+    "pregunta": "ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]

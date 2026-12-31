@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5889** en 54 tanda(s).
+- Experimentos probados en total: **5892** en 55 tanda(s).
 - Pasaron el diseño: 132. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 132 (nivel de la próxima: 0.0000).
@@ -13,16 +13,9 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-8bb582405c | Vender las empresas grandes con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 79 vs 39 %, +57.2, 0.001 | 80 vs 42 %, +7.3 pb, p 0.393 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-53d5e30f5a | Comprar TLT contra SPY 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 48 vs 42 %, +33.6, 0.027 | — | descartada en el diseño |
-| X-422485e453 | Vender las empresas grandes con peor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es) | 42 vs 41 %, -26.0, 0.757 | — | descartada en el diseño |
-| X-47ef80c0ff | Comprar las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) después del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 5 sesión(es) | 44 vs 47 %, -6.4, 0.418 | — | descartada en el diseño |
-| X-6244207084 | Vender WMT el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 58 vs 44 %, +32.5, 0.079 | — | descartada en el diseño |
-| X-1cdb54fed2 | Comprar las fondos de sectores que más se mueven contra su grupo entero 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 53 vs 46 %, -6.0, 0.419 | — | descartada en el diseño |
-| X-c62c47cd4f | Comprar HD contra TLT 5 sesión(es) antes del evento (último día hábil del mes), y mantener 3 sesión(es) | 54 vs 53 %, +46.3, 0.184 | — | descartada en el diseño |
-| X-b9b002a366 | Seguir el movimiento de 5 sesiones de TLT 2 cierre(s) después de que sube tres sesiones seguidas, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 51 vs 47 %, +44.7, 0.023 | — | descartada en el diseño |
-| X-1005f9ac43 | Comprar DIA contra TLT 2 cierre(s) después de que cierra en su mínimo de 20 sesiones, y mantener 2 sesión(es) | 61 vs 53 %, -6.9, 0.635 | — | descartada en el diseño |
-| X-10313312be | Ir contra el movimiento de 5 sesiones de SMH 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 46 vs 50 %, +155.3, 0.022 | — | descartada en el diseño |
+| X-4597eee4f1 | Vender las fondos de sectores con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 62 vs 51 %, +10.7, 0.187 | — | descartada en el diseño |
+| X-83d4bacb96 | Seguir el movimiento de 5 sesiones de IEF 2 cierre(s) después de que sube tres sesiones seguidas, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 44 vs 43 %, +11.3, 0.039 | — | descartada en el diseño |
+| X-545c5cc0a0 | Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 67 vs 55 %, +174.2, 0.004 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -72,7 +65,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLB: 12/100
 - activo:CVX: 6/54
 - activo:XLP: 8/70
-- evento:petroleo_salta: 12/113
+- evento:petroleo_salta: 12/114
 - activo:@acciones:mejor252: 6/61
 - evento:subasta_larga: 35/404
 - activo:XLY: 5/68
