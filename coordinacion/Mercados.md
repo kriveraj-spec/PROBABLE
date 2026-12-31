@@ -1,28 +1,28 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 16:32 Lima (21:32 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 17:02 Lima (22:02 UTC).
 
-- **Va perdiendo US$ 1,612.81** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
-- 157 operaciones abiertas en 72 de 76 activos.
+- **Va perdiendo US$ 1,612.43** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
+- 156 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 64 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.13 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.43 %, de siempre -1.55 %, SPY -1.82 %.
+Va ganando **la nueva** por 0.12 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.43 %, de siempre -1.54 %, SPY -1.82 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 70 % | -1,262 | 79 % | -691 |
-| bonos | 3 % | -32 | 15 % | -98 |
-| coins | 5 % | -74 | 0 % | +0 |
-| empresas | 5 % | -80 | 0 % | +0 |
-| materias primas | 4 % | +52 | 1 % | -3 |
+| EE. UU. | 70 % | -1,254 | 79 % | -677 |
+| bonos | 3 % | -32 | 15 % | -100 |
+| coins | 5 % | -73 | 0 % | +0 |
+| empresas | 5 % | -84 | 0 % | +0 |
+| materias primas | 4 % | +45 | 1 % | -3 |
 | memecoins | 1 % | -23 | 0 % | +0 |
-| monedas | 1 % | +2 | 0 % | +0 |
-| países | 5 % | -21 | 0 % | +0 |
+| monedas | 1 % | +3 | 0 % | +0 |
+| países | 5 % | -19 | 0 % | +0 |
 
 La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte el dinero entre sus libros, cada uno con su regla.
 
@@ -32,7 +32,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 |---|---:|---:|---:|---:|
 | EE. UU. | 22 | 31 | 6 % | -0.62 % |
 | bonos | 7 | 3 | 0 % | -0.51 % |
-| coins | 40 | 290 | 19 % | -1.19 % |
+| coins | 39 | 291 | 19 % | -1.18 % |
 | empresas | 20 | 27 | 0 % | -1.56 % |
 | materias primas | 29 | 11 | 9 % | -0.67 % |
 | memecoins | 6 | 21 | 5 % | -1.88 % |
@@ -44,7 +44,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | razón | abiertas | cerradas | ganadoras | ganancia media tras costos |
 |---|---:|---:|---:|---:|
 | presencia | 72 | 0 | – | – |
-| rebote corta | 5 | 14 | 64 % | +0.03 % |
+| rebote corta | 4 | 15 | 67 % | +0.07 % |
 | rebote larga | 9 | 1 | 100 % | +2.48 % |
 | relleno | 6 | 3 | 0 % | -1.14 % |
 | retroceso corta | 4 | 76 | 13 % | -0.95 % |
@@ -67,12 +67,4 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- CRV/USD: abrí 0 y cerré 1
-- DOT/USD: abrí 0 y cerré 1
-- LINK/USD: abrí 0 y cerré 1
-- ONDO/USD: abrí 0 y cerré 1
-- RENDER/USD: abrí 0 y cerré 1
-- SOL/USD: abrí 0 y cerré 1
-- UNI/USD: abrí 0 y cerré 1
-- BCH/USD: abrí 1 y cerré 0
-- FIL/USD: abrí 1 y cerré 0
+- AAVE/USD: abrí 0 y cerré 1
