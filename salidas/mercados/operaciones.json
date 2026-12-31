@@ -2798,12 +2798,16 @@
 "cantidad": 0.11446313574735631,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 1,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 516.4809807756435,
 "freno": 495.519461818562,
 "vence": 130,
-"confianza": 1.09
+"confianza": 1.09,
+"precio_salida": 494.24,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -190.7,
+"usd": -1.0999
 },
 {
 "id": "7b221c6999",
@@ -2868,12 +2872,16 @@
 "cantidad": 0.9445341437933327,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 1,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 102.5578197880063,
 "freno": 98.47786597687637,
 "vence": 130,
-"confianza": 1.09
+"confianza": 1.09,
+"precio_salida": 98.972,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -112.7,
+"usd": -1.0653
 },
 {
 "id": "99dc04e85e",
@@ -2938,12 +2946,16 @@
 "cantidad": 0.6815005827361067,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 42.29211291360748,
 "freno": 40.111633753680124,
 "vence": 130,
-"confianza": 0.87
+"confianza": 0.87,
+"precio_salida": 40.342,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -154.3,
+"usd": -0.4307
 },
 {
 "id": "3f26284157",
@@ -5605,13 +5617,17 @@
 "cantidad": 0.34717878602504787,
 "porque": "control: entró al azar",
 "cerebro": 1,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 688.0770584842584,
 "freno": 664.4160215086139,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 664.04,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -146.5,
+"usd": -3.428
 },
 {
 "id": "0e7b1402b4",
@@ -9561,7 +9577,8 @@
 15,
 18,
 16,
-52
+52,
+73
 ]
 },
 {
@@ -10085,13 +10102,17 @@
 "cantidad": 1.2436326326326324,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 100.956618612768,
 "freno": 99.20173844985253,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 99.195,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -72.6,
+"usd": -0.9014
 },
 {
 "id": "7be46b0be4",
@@ -11068,7 +11089,7 @@
 "cantidad": 2.4659651512247693,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 5.284594363079654,
 "freno": 4.607732851539801,
@@ -11076,7 +11097,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1433,
 "p_freno": 0.02,
-"tarda": 40
+"tarda": 40,
+"precio_salida": 4.8381,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -109.8,
+"usd": -0.1318
 },
 {
 "id": "f69adc042a",
@@ -11168,7 +11193,7 @@
 "cantidad": 178.92233211191387,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 0.07397826146196941,
 "freno": 0.06439884878228214,
@@ -11176,7 +11201,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1433,
 "p_freno": 0.02,
-"tarda": 40
+"tarda": 40,
+"precio_salida": 0.06534,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -449.2,
+"usd": -0.5471
 },
 {
 "id": "c1e702dd4d",
@@ -11242,7 +11271,7 @@
 "cantidad": 0.00024203808378314023,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 51726.46652650087,
 "freno": 48232.21130947729,
@@ -11250,7 +11279,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.169,
 "p_freno": 0.0308,
-"tarda": 36
+"tarda": 36,
+"precio_salida": 49658.73,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -38.2,
+"usd": -0.0459
 },
 {
 "id": "422fecf0a0",
@@ -11662,7 +11695,7 @@
 "cantidad": 0.12407228453876093,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 105.52080976314784,
 "freno": 91.87863053141974,
@@ -11670,7 +11703,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1433,
 "p_freno": 0.02,
-"tarda": 40
+"tarda": 40,
+"precio_salida": 94.1945,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -348.6,
+"usd": -0.42
 },
 {
 "id": "38b27158e1",
@@ -11910,7 +11947,7 @@
 "cantidad": 0.0641749233438861,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 196.9739893999219,
 "freno": 181.4385359301645,
@@ -11918,7 +11955,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.169,
 "p_freno": 0.0308,
-"tarda": 36
+"tarda": 36,
+"precio_salida": 183.82,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -245.2,
+"usd": -0.295
 },
 {
 "id": "ba2a8f072f",
@@ -11980,7 +12021,7 @@
 "cantidad": 252.926191944046,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 0.049891105766509,
 "freno": 0.04600220336640542,
@@ -11988,7 +12029,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1353,
 "p_freno": 0.0412,
-"tarda": 25
+"tarda": 25,
+"precio_salida": 0.04644,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -276.0,
+"usd": -0.3317
 },
 {
 "id": "321034bed1",
@@ -12054,7 +12099,7 @@
 "cantidad": 11.82285375224615,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 1.0753368261683278,
 "freno": 0.977309797229219,
@@ -12062,7 +12107,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1433,
 "p_freno": 0.02,
-"tarda": 40
+"tarda": 40,
+"precio_salida": 0.989429,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -304.4,
+"usd": -0.3654
 },
 {
 "id": "d0cee6ee1f",
@@ -12230,7 +12279,7 @@
 "cantidad": 0.2941563430723368,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 43.55420144849449,
 "freno": 39.87928673761174,
@@ -12238,7 +12287,11 @@
 "confianza": 0.32,
 "p_objetivo": 0.169,
 "p_freno": 0.0308,
-"tarda": 36
+"tarda": 36,
+"precio_salida": 40.33962,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -283.7,
+"usd": -0.3448
 },
 {
 "id": "fe836972a7",
@@ -12278,7 +12331,7 @@
 "cantidad": 0.19514971175015106,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 64.9540875662407,
 "freno": 59.90218499184446,
@@ -12286,7 +12339,11 @@
 "confianza": 0.32,
 "p_objetivo": 0.1433,
 "p_freno": 0.02,
-"tarda": 40
+"tarda": 40,
+"precio_salida": 59.8219,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -379.9,
+"usd": -0.4587
 },
 {
 "id": "40d7d3b080",
@@ -13042,13 +13099,17 @@
 "cantidad": 0.00811241645901134,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 1515.4054357907319,
 "freno": 1455.5678474878125,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 1438.5305,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -345.4,
+"usd": -0.4145
 },
 {
 "id": "89a655f5e5",
@@ -13494,7 +13555,7 @@
 "cantidad": 21.774022438732263,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 0.5923057929241586,
 "freno": 0.5276019665767748,
@@ -13502,7 +13563,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1517,
 "p_freno": 0.1032,
-"tarda": 45
+"tarda": 45,
+"precio_salida": 0.525297,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -541.3,
+"usd": -0.6513
 },
 {
 "id": "2170bccf3d",
@@ -13714,13 +13779,17 @@
 "cantidad": 89.65259618976467,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.13775465927775982,
 "freno": 0.13130857691287576,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.13095,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -284.3,
+"usd": -0.3411
 },
 {
 "id": "80530102fe",
@@ -13734,7 +13803,7 @@
 "cantidad": 0.0002335935992815542,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 53822.740382754935,
 "freno": 49771.423816423645,
@@ -13742,7 +13811,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1768,
 "p_freno": 0.1757,
-"tarda": 40
+"tarda": 40,
+"precio_salida": 49658.73,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -378.3,
+"usd": -0.4539
 },
 {
 "id": "2329933e9d",
@@ -13756,7 +13829,7 @@
 "cantidad": 0.008048136619137194,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 1575.2421529303465,
 "freno": 1440.24981274825,
@@ -13764,7 +13837,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1517,
 "p_freno": 0.1032,
-"tarda": 45
+"tarda": 45,
+"precio_salida": 1433.337,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -446.2,
+"usd": -0.5361
 },
 {
 "id": "9e393971c0",
@@ -14018,13 +14095,17 @@
 "cantidad": 0.06238059963351397,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 203.53817150530307,
 "freno": 185.26309814303625,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 183.55,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -563.8,
+"usd": -0.6765
 },
 {
 "id": "d61c218b4e",
@@ -14038,13 +14119,17 @@
 "cantidad": 6030150.7537688445,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 2.1496958978471483e-06,
 "freno": 1.8901826634158453e-06,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 1.89e-06,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -651.5,
+"usd": -0.7818
 },
 {
 "id": "cda2a7f1ca",
@@ -14058,13 +14143,17 @@
 "cantidad": 249.36101240571037,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 0.05064007176290991,
 "freno": 0.04651484887215033,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.046462,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -424.7,
+"usd": -0.5097
 },
 {
 "id": "8d700175eb",
@@ -14172,7 +14261,7 @@
 "cantidad": 0.06261427174244193,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 203.0493592666593,
 "freno": 184.80932279640822,
@@ -14180,7 +14269,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1517,
 "p_freno": 0.1032,
-"tarda": 45
+"tarda": 45,
+"precio_salida": 183.82,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -468.8,
+"usd": -0.5633
 },
 {
 "id": "23c4843165",
@@ -14308,13 +14401,17 @@
 "cantidad": 88.5984827509829,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.13958877427494948,
 "freno": 0.13274696680834439,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.13095,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -398.5,
+"usd": -0.4782
 },
 {
 "id": "b43d3dc2c3",
@@ -14376,7 +14473,7 @@
 "cantidad": 2.4134952631118938,
 "porque": "viene subiendo, descansó y volvió a girar hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 5.17050358787527,
 "freno": 4.860652363006644,
@@ -14384,7 +14481,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.143,
 "p_freno": 0.0778,
-"tarda": 12
+"tarda": 12,
+"precio_salida": 4.8381,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -337.9,
+"usd": -0.4063
 },
 {
 "id": "bfcd37bf08",
@@ -14398,13 +14499,17 @@
 "cantidad": 178.71703508438793,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.0697109687758849,
 "freno": 0.06548744999141096,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.0652983,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -381.6,
+"usd": -0.4579
 },
 {
 "id": "dacd2caedb",
@@ -14418,13 +14523,17 @@
 "cantidad": 1.5620708373090206,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 7.893649093603342,
 "freno": 7.5442428229645975,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 7.469215,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -345.1,
+"usd": -0.4141
 },
 {
 "id": "c43bcc1ea0",
@@ -14488,7 +14597,7 @@
 "cantidad": 0.007327013549260733,
 "porque": "viene subiendo, descansó y volvió a girar hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 1674.9628457048755,
 "freno": 1615.315144635504,
@@ -14496,7 +14605,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.1721,
 "p_freno": 0.0948,
-"tarda": 12
+"tarda": 12,
+"precio_salida": 1609.9,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -226.0,
+"usd": -0.2714
 },
 {
 "id": "4643779bbf",
@@ -14764,7 +14877,7 @@
 "cantidad": 11.688402139779269,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "larga",
 "objetivo": 1.097009085527645,
 "freno": 0.9908152427705466,
@@ -14772,7 +14885,11 @@
 "confianza": 0.25,
 "p_objetivo": 0.1517,
 "p_freno": 0.1032,
-"tarda": 45
+"tarda": 45,
+"precio_salida": 0.989429,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -460.3,
+"usd": -0.5553
 },
 {
 "id": "f59a13437c",
@@ -15044,7 +15161,7 @@
 "cantidad": 0.12376478654122935,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 100.86163534520568,
 "freno": 94.87371704581018,
@@ -15052,7 +15169,11 @@
 "confianza": 0.57,
 "p_objetivo": 0.1142,
 "p_freno": 0.0795,
-"tarda": 10
+"tarda": 10,
+"precio_salida": 94.1945,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -360.0,
+"usd": -0.4332
 },
 {
 "id": "77e16d0a18",
@@ -15066,7 +15187,7 @@
 "cantidad": 0.0073206859262534025,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T16:02:01+00:00",
 "plazo": "corta",
 "objetivo": 1676.6125506695996,
 "freno": 1616.6938731725882,
@@ -15074,7 +15195,11 @@
 "confianza": 0.57,
 "p_objetivo": 0.1142,
 "p_freno": 0.0795,
-"tarda": 10
+"tarda": 10,
+"precio_salida": 1609.9,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -234.9,
+"usd": -0.2821
 },
 {
 "id": "40cfd8a3f9",
@@ -15305,7 +15430,14 @@
 "p_objetivo": 0.0876,
 "p_freno": 0.0491,
 "tarda": 13,
-"maneja": "opciones"
+"maneja": "opciones",
+"plan": {
+"objetivo": 60.652609024601155,
+"freno": 54.59205548872038
+},
+"vistas": [
+27
+]
 },
 {
 "id": "6b1d5e02cd",
@@ -15350,7 +15482,14 @@
 "p_objetivo": 0.13,
 "p_freno": 0.0567,
 "tarda": 82,
-"maneja": "opciones"
+"maneja": "opciones",
+"plan": {
+"objetivo": 65.57787415825874,
+"freno": 51.82319867231653
+},
+"vistas": [
+21
+]
 },
 {
 "id": "6999cc3ad8",
@@ -15395,7 +15534,14 @@
 "p_objetivo": 0.1127,
 "p_freno": 0.0482,
 "tarda": 13,
-"maneja": "opciones"
+"maneja": "opciones",
+"plan": {
+"objetivo": 32.30524038725796,
+"freno": 31.533568009379835
+},
+"vistas": [
+42
+]
 },
 {
 "id": "55df3814f7",
@@ -15418,7 +15564,14 @@
 "p_objetivo": 0.1468,
 "p_freno": 0.1125,
 "tarda": 16,
-"maneja": "opciones"
+"maneja": "opciones",
+"plan": {
+"objetivo": 32.30524038725796,
+"freno": 31.533568009379835
+},
+"vistas": [
+42
+]
 },
 {
 "id": "f03b894865",
@@ -15595,7 +15748,14 @@
 "p_objetivo": 0.1121,
 "p_freno": 0.0471,
 "tarda": 13,
-"maneja": "opciones"
+"maneja": "opciones",
+"plan": {
+"objetivo": 40.118674457809576,
+"freno": 37.52221494969402
+},
+"vistas": [
+42
+]
 },
 {
 "id": "bda2619e7a",
@@ -15618,7 +15778,14 @@
 "p_objetivo": 0.1121,
 "p_freno": 0.0471,
 "tarda": 13,
-"maneja": "opciones"
+"maneja": "opciones",
+"plan": {
+"objetivo": 143.32187402820045,
+"freno": 133.6567176651494
+},
+"vistas": [
+27
+]
 },
 {
 "id": "5c7986602c",
@@ -15663,6 +15830,109 @@
 "p_objetivo": 0.1545,
 "p_freno": 0.1166,
 "tarda": 14
+},
+{
+"id": "bdcc20905d",
+"simbolo": "QQQ",
+"grupo": "EE. UU.",
+"lectura": "moneda",
+"abierta": "2026-12-31T16:02:01+00:00",
+"vela": "2026-12-31T15:00:00+00:00",
+"precio": 664.04,
+"usd_entrada": 230.98,
+"cantidad": 0.3478333736484248,
+"porque": "control: entró al azar",
+"cerebro": -1,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 694.6766243956345,
+"freno": 644.3699484474794,
+"vence": 130,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "e0bcf4dbad",
+"simbolo": "AAPL",
+"grupo": "empresas",
+"lectura": "moneda",
+"abierta": "2026-12-31T16:02:01+00:00",
+"vela": "2026-12-31T15:00:00+00:00",
+"precio": 338.65,
+"usd_entrada": 92.39,
+"cantidad": 0.27281886719326737,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 343.2688433383996,
+"freno": 335.6053500183272,
+"vence": 26,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "26f39f08f9",
+"simbolo": "EWJ",
+"grupo": "países",
+"lectura": "moneda",
+"abierta": "2026-12-31T16:02:01+00:00",
+"vela": "2026-12-31T15:00:00+00:00",
+"precio": 89.55,
+"usd_entrada": 123.19,
+"cantidad": 1.3756204634282523,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 90.85483129601099,
+"freno": 88.69054006069565,
+"vence": 26,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "864b93a508",
+"simbolo": "SUSHI/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2026-12-31T16:02:01+00:00",
+"vela": "2026-12-31T15:30:00+00:00",
+"precio": 0.13095,
+"usd_entrada": 12.0,
+"cantidad": 91.63802978235967,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.1350974304232953,
+"freno": 0.12825602586824245,
+"vence": 26,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "10d3c51b9c",
+"simbolo": "XLE",
+"grupo": "EE. UU.",
+"lectura": "tendencia",
+"abierta": "2026-12-31T16:02:01+00:00",
+"vela": "2026-12-31T15:00:00+00:00",
+"precio": 62.85,
+"usd_entrada": 208.7,
+"cantidad": 3.320651,
+"porque": "la media rápida va sobre la lenta y el precio sobre las dos",
+"cerebro": 1,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 63.87320917529879,
+"freno": 62.176983054343474,
+"vence": 26,
+"confianza": 0.91,
+"p_objetivo": 0.1304,
+"p_freno": 0.1116,
+"tarda": 13,
+"maneja": "opciones"
 }
 ],
 "valor": [
