@@ -18,161 +18,161 @@ Parecido: velas a medio movimiento normal o menos del dibujo más probable. Acie
 
 | activo | plazo | más probable | segundo | termina arriba | por qué |
 |---|---|---|---|---|---|
-| AAPL | sesión | sube temprano (20 %) | casi quieto (17 %) | 53 % | el recorrido de las últimas velas: más movimiento; lo agitado que está: más movimiento; el mercado entero: menos movimiento |
+| AAPL | sesión | casi quieto (26 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | AAPL | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 61 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba; el recorrido de las últimas velas: más movimiento |
-| AMD | sesión | casi quieto (18 %) | sube temprano (18 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el volumen: menos movimiento |
+| AMD | sesión | casi quieto (23 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | AMD | semana | sube poco tarde (15 %) | sube poco temprano (13 %) | 55 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| AMZN | sesión | sube temprano (19 %) | casi quieto (18 %) | 53 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| AMZN | sesión | casi quieto (25 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | AMZN | semana | sube poco temprano (15 %) | sube poco tarde (15 %) | 57 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| BA | sesión | sube temprano (19 %) | casi quieto (17 %) | 52 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| BA | sesión | casi quieto (24 %) | casi quieto (22 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | BA | semana | sube poco temprano (16 %) | sube poco tarde (14 %) | 57 % | la fecha: algo más hacia arriba; la tendencia de días y semanas: algo más hacia abajo; lo agitado que está: más movimiento |
-| BAC | sesión | casi quieto (19 %) | sube temprano (18 %) | 52 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el volumen: menos movimiento |
+| BAC | sesión | casi quieto (25 %) | casi quieto (24 %) | 50 % | el volumen: menos movimiento |
 | BAC | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 55 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba; la tendencia de días y semanas: algo más hacia abajo |
-| C | sesión | sube temprano (18 %) | casi quieto (18 %) | 52 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| C | sesión | casi quieto (23 %) | casi quieto (23 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | C | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 54 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo; la fecha: algo más hacia arriba |
-| CAT | sesión | casi quieto (18 %) | sube temprano (18 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el volumen: menos movimiento |
+| CAT | sesión | casi quieto (24 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | CAT | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 54 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| COST | sesión | sube temprano (18 %) | casi quieto (16 %) | 51 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento |
+| COST | sesión | casi quieto (23 %) | casi quieto (23 %) | 51 % | el volumen: menos movimiento |
 | COST | semana | sube poco temprano (15 %) | sube poco tarde (15 %) | 58 % | lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento; la fecha: algo más hacia arriba |
-| CPER | sesión | sube temprano (20 %) | baja temprano (17 %) | 51 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento |
+| CPER | sesión | casi quieto (23 %) | casi quieto (21 %) | 49 % | el volumen: más movimiento; el recorrido de las últimas velas: más movimiento; la tendencia de días y semanas: menos movimiento |
 | CPER | semana | sube poco tarde (14 %) | sube poco temprano (14 %) | 54 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
-| CSCO | sesión | casi quieto (20 %) | casi quieto (19 %) | 53 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| CSCO | sesión | casi quieto (25 %) | casi quieto (24 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | CSCO | semana | sube poco tarde (17 %) | sube poco temprano (17 %) | 57 % | la fecha: algo más hacia arriba |
-| CVX | sesión | sube temprano (18 %) | casi quieto (16 %) | 51 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento |
+| CVX | sesión | casi quieto (24 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | CVX | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 54 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| DE | sesión | sube temprano (19 %) | casi quieto (18 %) | 51 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el volumen: menos movimiento |
+| DE | sesión | casi quieto (25 %) | casi quieto (22 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | DE | semana | sube poco tarde (16 %) | sube poco temprano (15 %) | 58 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| DIA | sesión | sube temprano (19 %) | casi quieto (18 %) | 51 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| DIA | sesión | casi quieto (23 %) | casi quieto (23 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | DIA | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 57 % | la fecha: algo más hacia arriba |
-| DIS | sesión | sube temprano (18 %) | casi quieto (18 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| DIS | sesión | casi quieto (25 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | DIS | semana | sube poco temprano (14 %) | sube poco tarde (14 %) | 54 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba; la tendencia de días y semanas: más movimiento |
-| EEM | sesión | sube temprano (19 %) | casi quieto (18 %) | 51 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el volumen: menos movimiento |
+| EEM | sesión | casi quieto (24 %) | casi quieto (24 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | EEM | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 54 % | la tendencia de días y semanas: algo más hacia abajo; lo agitado que está: más movimiento; el recorrido de las últimas velas: algo más hacia abajo |
-| EFA | sesión | sube temprano (19 %) | casi quieto (18 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento |
+| EFA | sesión | casi quieto (24 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | EFA | semana | sube poco temprano (15 %) | sube poco tarde (15 %) | 53 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| EWZ | sesión | casi quieto (18 %) | sube temprano (18 %) | 50 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento |
+| EWZ | sesión | casi quieto (23 %) | casi quieto (22 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | EWZ | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 52 % | la fecha: algo más hacia arriba |
-| F | sesión | casi quieto (18 %) | casi quieto (17 %) | 49 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| F | sesión | casi quieto (25 %) | casi quieto (22 %) | 47 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | F | semana | sube poco tarde (14 %) | sube poco temprano (14 %) | 52 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| FCX | sesión | casi quieto (18 %) | sube temprano (17 %) | 49 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| FCX | sesión | casi quieto (25 %) | casi quieto (22 %) | 47 % | el volumen: más movimiento; lo agitado que está: menos movimiento |
 | FCX | semana | sube poco tarde (14 %) | casi quieto (13 %) | 52 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo; la fecha: algo más hacia arriba |
-| FXI | sesión | casi quieto (20 %) | casi quieto (19 %) | 50 % | el mercado entero: menos movimiento; lo que hizo desde ayer: menos movimiento |
+| FXI | sesión | casi quieto (25 %) | casi quieto (24 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | FXI | semana | sube poco temprano (15 %) | sube poco tarde (14 %) | 53 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
-| GDX | sesión | sube temprano (17 %) | casi quieto (17 %) | 49 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento |
+| GDX | sesión | casi quieto (22 %) | casi quieto (22 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | GDX | semana | sube poco tarde (14 %) | sube poco temprano (14 %) | 52 % | la fecha: algo más hacia arriba; lo agitado que está: más movimiento |
-| GE | sesión | casi quieto (18 %) | casi quieto (17 %) | 47 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento |
+| GE | sesión | casi quieto (25 %) | casi quieto (22 %) | 46 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | GE | semana | sube poco tarde (14 %) | casi quieto (14 %) | 49 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| GLD | sesión | sube temprano (19 %) | casi quieto (18 %) | 51 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento |
+| GLD | sesión | casi quieto (23 %) | casi quieto (22 %) | 50 % | lo agitado que está: más movimiento |
 | GLD | semana | sube poco temprano (15 %) | sube poco tarde (15 %) | 55 % | la fecha: algo más hacia arriba |
-| GM | sesión | sube temprano (19 %) | baja temprano (16 %) | 51 % | lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento; el mercado entero: menos movimiento |
+| GM | sesión | casi quieto (24 %) | casi quieto (24 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | GM | semana | sube poco tarde (13 %) | sube poco temprano (13 %) | 53 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba; la tendencia de días y semanas: algo más hacia abajo |
-| GOOGL | sesión | sube temprano (18 %) | casi quieto (18 %) | 52 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| GOOGL | sesión | casi quieto (23 %) | casi quieto (22 %) | 51 % | lo agitado que está: más movimiento |
 | GOOGL | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 58 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba; la tendencia de días y semanas: algo más hacia abajo |
-| GS | sesión | casi quieto (19 %) | casi quieto (17 %) | 51 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el volumen: menos movimiento |
+| GS | sesión | casi quieto (23 %) | casi quieto (22 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | GS | semana | sube poco tarde (14 %) | sube poco temprano (14 %) | 54 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba; la tendencia de días y semanas: algo más hacia abajo |
-| HD | sesión | sube temprano (19 %) | casi quieto (17 %) | 52 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; el recorrido de las últimas velas: más movimiento |
+| HD | sesión | casi quieto (24 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | HD | semana | sube poco temprano (14 %) | sube poco tarde (14 %) | 56 % | la fecha: algo más hacia arriba |
-| HYG | sesión | sube temprano (19 %) | casi quieto (18 %) | 52 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| HYG | sesión | casi quieto (24 %) | casi quieto (24 %) | 51 % | lo agitado que está: menos movimiento |
 | HYG | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 57 % | la fecha: algo más hacia arriba; lo agitado que está: más movimiento |
-| IBM | sesión | casi quieto (20 %) | casi quieto (19 %) | 51 % | el mercado entero: menos movimiento; el volumen: menos movimiento |
+| IBM | sesión | casi quieto (24 %) | casi quieto (24 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | IBM | semana | sube poco tarde (15 %) | casi quieto (14 %) | 54 % | la fecha: algo más hacia arriba |
-| IEF | sesión | sube temprano (18 %) | baja temprano (18 %) | 50 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; el recorrido de las últimas velas: más movimiento |
+| IEF | sesión | casi quieto (22 %) | casi quieto (22 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | IEF | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 54 % | la tendencia de días y semanas: más movimiento; la fecha: algo más hacia arriba |
-| INTC | sesión | casi quieto (18 %) | casi quieto (18 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| INTC | sesión | casi quieto (25 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | INTC | semana | sube poco tarde (17 %) | sube poco temprano (15 %) | 55 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| IWM | sesión | sube temprano (18 %) | casi quieto (17 %) | 50 % | el mercado entero: menos movimiento |
+| IWM | sesión | casi quieto (23 %) | casi quieto (22 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | IWM | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 54 % | la fecha: algo más hacia arriba |
-| JNJ | sesión | casi quieto (20 %) | casi quieto (19 %) | 49 % | el mercado entero: menos movimiento; el volumen: menos movimiento; la tendencia de días y semanas: más movimiento |
+| JNJ | sesión | casi quieto (24 %) | casi quieto (22 %) | 49 % | lo agitado que está: más movimiento; el volumen: menos movimiento |
 | JNJ | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 54 % | la fecha: algo más hacia arriba |
-| JPM | sesión | casi quieto (18 %) | casi quieto (18 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| JPM | sesión | casi quieto (24 %) | casi quieto (24 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | JPM | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 55 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo; la fecha: algo más hacia arriba |
-| KO | sesión | sube temprano (19 %) | casi quieto (17 %) | 51 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento |
+| KO | sesión | casi quieto (24 %) | casi quieto (22 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | KO | semana | sube poco temprano (16 %) | sube poco tarde (15 %) | 57 % | lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento; la fecha: algo más hacia arriba |
-| KRE | sesión | casi quieto (18 %) | casi quieto (17 %) | 49 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; la tendencia de días y semanas: más movimiento |
+| KRE | sesión | casi quieto (24 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | KRE | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 53 % | la fecha: algo más hacia arriba |
-| LQD | sesión | sube temprano (19 %) | casi quieto (17 %) | 50 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; el recorrido de las últimas velas: más movimiento |
+| LQD | sesión | casi quieto (23 %) | casi quieto (21 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | LQD | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 56 % | la fecha: algo más hacia arriba |
-| MA | sesión | sube temprano (19 %) | casi quieto (18 %) | 53 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; la tendencia de días y semanas: más movimiento |
+| MA | sesión | casi quieto (24 %) | casi quieto (23 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | MA | semana | sube poco temprano (17 %) | sube poco tarde (16 %) | 59 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
-| MCD | sesión | casi quieto (19 %) | sube temprano (19 %) | 53 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el volumen: menos movimiento |
+| MCD | sesión | casi quieto (25 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | MCD | semana | sube poco temprano (16 %) | sube poco tarde (16 %) | 58 % | lo agitado que está: más movimiento |
-| MMM | sesión | casi quieto (18 %) | sube temprano (18 %) | 52 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| MMM | sesión | casi quieto (24 %) | casi quieto (23 %) | 49 % | el volumen: menos movimiento |
 | MMM | semana | sube poco tarde (16 %) | sube poco temprano (14 %) | 55 % | lo agitado que está: más movimiento |
-| MRK | sesión | sube temprano (18 %) | casi quieto (18 %) | 51 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento |
+| MRK | sesión | casi quieto (24 %) | casi quieto (23 %) | 50 % | lo agitado que está: más movimiento |
 | MRK | semana | sube poco tarde (16 %) | sube poco temprano (14 %) | 54 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| MS | sesión | sube temprano (19 %) | casi quieto (18 %) | 51 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| MS | sesión | casi quieto (24 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | MS | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 56 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo; la fecha: algo más hacia arriba |
-| MSFT | sesión | sube temprano (19 %) | casi quieto (17 %) | 51 % | el recorrido de las últimas velas: más movimiento; el mercado entero: menos movimiento; lo agitado que está: más movimiento |
+| MSFT | sesión | casi quieto (24 %) | casi quieto (23 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | MSFT | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 59 % | la fecha: algo más hacia arriba; el recorrido de las últimas velas: más movimiento |
-| NEM | sesión | casi quieto (18 %) | casi quieto (17 %) | 49 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el volumen: menos movimiento |
+| NEM | sesión | casi quieto (24 %) | casi quieto (23 %) | 48 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | NEM | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 52 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| NFLX | sesión | casi quieto (19 %) | casi quieto (17 %) | 49 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento |
+| NFLX | sesión | casi quieto (24 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | NFLX | semana | sube poco temprano (16 %) | sube poco tarde (15 %) | 57 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| NKE | sesión | casi quieto (18 %) | sube temprano (18 %) | 51 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| NKE | sesión | casi quieto (25 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | NKE | semana | sube poco tarde (16 %) | sube poco temprano (14 %) | 55 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| NVDA | sesión | casi quieto (19 %) | sube temprano (18 %) | 51 % | el mercado entero: menos movimiento |
+| NVDA | sesión | casi quieto (24 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | NVDA | semana | sube poco tarde (16 %) | sube poco temprano (15 %) | 57 % | la fecha: algo más hacia arriba; la tendencia de días y semanas: algo más hacia abajo |
-| ORCL | sesión | casi quieto (20 %) | casi quieto (18 %) | 52 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| ORCL | sesión | casi quieto (25 %) | casi quieto (24 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | ORCL | semana | sube poco temprano (16 %) | sube poco tarde (16 %) | 55 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| PEP | sesión | casi quieto (18 %) | sube temprano (17 %) | 50 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; la tendencia de días y semanas: más movimiento |
+| PEP | sesión | casi quieto (25 %) | casi quieto (22 %) | 48 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | PEP | semana | sube poco tarde (16 %) | sube poco temprano (15 %) | 55 % | lo que hizo desde ayer: algo más hacia arriba |
-| PFE | sesión | sube temprano (19 %) | casi quieto (17 %) | 52 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; lo agitado que está: más movimiento |
+| PFE | sesión | casi quieto (24 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | PFE | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 55 % | la fecha: algo más hacia arriba; la tendencia de días y semanas: más movimiento |
-| PG | sesión | sube temprano (18 %) | casi quieto (18 %) | 51 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; lo agitado que está: más movimiento |
+| PG | sesión | casi quieto (23 %) | casi quieto (22 %) | 49 % | el recorrido de las últimas velas: más movimiento |
 | PG | semana | sube poco temprano (16 %) | sube poco tarde (16 %) | 56 % | la tendencia de días y semanas: más movimiento; la fecha: algo más hacia arriba |
-| QQQ | sesión | sube temprano (19 %) | casi quieto (19 %) | 53 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| QQQ | sesión | casi quieto (23 %) | casi quieto (22 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | QQQ | semana | sube poco temprano (16 %) | sube poco tarde (15 %) | 60 % | la fecha: algo más hacia arriba; lo agitado que está: más movimiento |
-| SBUX | sesión | sube temprano (19 %) | casi quieto (17 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| SBUX | sesión | casi quieto (25 %) | casi quieto (23 %) | 48 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | SBUX | semana | sube poco temprano (15 %) | sube poco tarde (14 %) | 53 % | lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento |
-| SCCO | sesión | casi quieto (18 %) | sube temprano (18 %) | 49 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el volumen: menos movimiento |
+| SCCO | sesión | casi quieto (24 %) | casi quieto (22 %) | 48 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | SCCO | semana | sube poco tarde (14 %) | sube poco temprano (13 %) | 52 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo; la fecha: algo más hacia arriba |
-| SLV | sesión | casi quieto (20 %) | casi quieto (18 %) | 50 % | el mercado entero: menos movimiento |
+| SLV | sesión | casi quieto (24 %) | casi quieto (24 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | SLV | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 53 % | la fecha: algo más hacia arriba |
-| SMH | sesión | sube temprano (19 %) | casi quieto (17 %) | 52 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| SMH | sesión | casi quieto (22 %) | casi quieto (22 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | SMH | semana | sube poco temprano (15 %) | sube poco tarde (15 %) | 58 % | la fecha: algo más hacia arriba; lo agitado que está: más movimiento |
-| SPY | sesión | sube temprano (18 %) | casi quieto (18 %) | 51 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| SPY | sesión | casi quieto (23 %) | casi quieto (23 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | SPY | semana | sube poco temprano (16 %) | sube poco tarde (16 %) | 59 % | la fecha: algo más hacia arriba; lo agitado que está: más movimiento |
-| T | sesión | sube temprano (18 %) | casi quieto (18 %) | 51 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| T | sesión | casi quieto (24 %) | casi quieto (23 %) | 49 % | lo agitado que está: más movimiento |
 | T | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 54 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| TLT | sesión | sube temprano (18 %) | baja temprano (17 %) | 50 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; lo agitado que está: más movimiento |
+| TLT | sesión | casi quieto (22 %) | casi quieto (21 %) | 49 % | la tendencia de días y semanas: más movimiento |
 | TLT | semana | sube poco tarde (14 %) | sube poco temprano (14 %) | 53 % | la fecha: algo más hacia arriba; la tendencia de días y semanas: más movimiento |
-| TSLA | sesión | casi quieto (18 %) | casi quieto (18 %) | 52 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| TSLA | sesión | casi quieto (23 %) | casi quieto (23 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | TSLA | semana | sube poco tarde (14 %) | sube poco temprano (13 %) | 57 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba; lo agitado que está: algo más hacia arriba |
-| UNG | sesión | sube temprano (19 %) | baja temprano (16 %) | 53 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento |
+| UNG | sesión | casi quieto (22 %) | casi quieto (20 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | UNG | semana | sube poco temprano (14 %) | sube poco tarde (13 %) | 53 % | la fecha: algo más hacia arriba; lo agitado que está: más movimiento |
-| UNH | sesión | sube temprano (18 %) | casi quieto (17 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el volumen: menos movimiento |
+| UNH | sesión | casi quieto (23 %) | casi quieto (22 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | UNH | semana | sube poco tarde (14 %) | sube poco temprano (14 %) | 54 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| USO | sesión | sube temprano (19 %) | casi quieto (17 %) | 52 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; el volumen: más movimiento |
+| USO | sesión | casi quieto (21 %) | casi quieto (21 %) | 50 % | el volumen: más movimiento |
 | USO | semana | sube poco temprano (15 %) | sube poco tarde (15 %) | 54 % | la fecha: algo más hacia arriba |
-| V | sesión | sube temprano (20 %) | casi quieto (18 %) | 53 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; la tendencia de días y semanas: más movimiento |
+| V | sesión | casi quieto (24 %) | casi quieto (23 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | V | semana | sube poco temprano (17 %) | sube poco tarde (16 %) | 59 % | la fecha: algo más hacia arriba |
-| VNQ | sesión | sube temprano (19 %) | baja temprano (16 %) | 49 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; la tendencia de días y semanas: más movimiento |
+| VNQ | sesión | casi quieto (22 %) | casi quieto (22 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | VNQ | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 54 % | la fecha: algo más hacia arriba |
-| VZ | sesión | casi quieto (18 %) | casi quieto (18 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| VZ | sesión | casi quieto (24 %) | casi quieto (24 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | VZ | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 52 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| WFC | sesión | sube temprano (18 %) | casi quieto (17 %) | 51 % | lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento; el mercado entero: menos movimiento |
+| WFC | sesión | casi quieto (25 %) | casi quieto (24 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | WFC | semana | sube poco tarde (15 %) | sube poco temprano (14 %) | 54 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo; la fecha: algo más hacia arriba |
-| WMT | sesión | casi quieto (19 %) | sube temprano (19 %) | 52 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; la tendencia de días y semanas: más movimiento |
+| WMT | sesión | casi quieto (24 %) | casi quieto (23 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | WMT | semana | sube poco tarde (16 %) | sube poco temprano (15 %) | 57 % | la fecha: algo más hacia arriba; la tendencia de días y semanas: más movimiento; lo agitado que está: más movimiento |
-| XBI | sesión | sube temprano (17 %) | baja temprano (17 %) | 49 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento |
+| XBI | sesión | casi quieto (22 %) | casi quieto (22 %) | 49 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XBI | semana | sube poco temprano (14 %) | sube poco tarde (14 %) | 52 % | la fecha: algo más hacia arriba |
-| XLB | sesión | sube temprano (18 %) | baja temprano (16 %) | 49 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; lo agitado que está: más movimiento |
+| XLB | sesión | casi quieto (22 %) | casi quieto (21 %) | 49 % | el volumen: más movimiento |
 | XLB | semana | sube poco temprano (14 %) | sube poco tarde (13 %) | 53 % | la tendencia de días y semanas: algo más hacia abajo; lo agitado que está: más movimiento |
-| XLE | sesión | sube temprano (19 %) | baja temprano (16 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| XLE | sesión | casi quieto (24 %) | casi quieto (22 %) | 48 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XLE | semana | sube poco temprano (14 %) | sube poco tarde (13 %) | 52 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo; la fecha: algo más hacia arriba |
-| XLF | sesión | casi quieto (19 %) | casi quieto (19 %) | 51 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; el volumen: menos movimiento |
+| XLF | sesión | casi quieto (25 %) | casi quieto (24 %) | 51 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XLF | semana | sube poco tarde (16 %) | sube poco temprano (15 %) | 56 % | la fecha: algo más hacia arriba |
-| XLI | sesión | sube temprano (18 %) | casi quieto (17 %) | 50 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; el recorrido de las últimas velas: más movimiento |
+| XLI | sesión | casi quieto (23 %) | casi quieto (23 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XLI | semana | sube poco tarde (14 %) | sube poco temprano (14 %) | 55 % | la fecha: algo más hacia arriba; lo agitado que está: más movimiento |
-| XLK | sesión | sube temprano (20 %) | casi quieto (17 %) | 52 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento |
+| XLK | sesión | casi quieto (24 %) | casi quieto (23 %) | 52 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XLK | semana | sube poco tarde (16 %) | sube poco temprano (16 %) | 59 % | lo agitado que está: más movimiento; la fecha: algo más hacia arriba |
-| XLP | sesión | sube temprano (18 %) | casi quieto (18 %) | 50 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; el recorrido de las últimas velas: más movimiento |
+| XLP | sesión | casi quieto (23 %) | casi quieto (22 %) | 49 % | lo agitado que está: más movimiento |
 | XLP | semana | sube poco tarde (16 %) | sube poco temprano (16 %) | 57 % | lo agitado que está: más movimiento |
-| XLU | sesión | sube temprano (18 %) | casi quieto (17 %) | 50 % | el mercado entero: menos movimiento; el recorrido de las últimas velas: más movimiento; el volumen: menos movimiento |
+| XLU | sesión | casi quieto (22 %) | casi quieto (22 %) | 50 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XLU | semana | sube poco tarde (15 %) | sube poco temprano (15 %) | 55 % | la fecha: algo más hacia arriba |
-| XLV | sesión | casi quieto (18 %) | casi quieto (17 %) | 50 % | el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento; el volumen: menos movimiento |
+| XLV | sesión | casi quieto (22 %) | casi quieto (21 %) | 50 % | lo agitado que está: más movimiento |
 | XLV | semana | sube poco temprano (15 %) | sube poco tarde (14 %) | 53 % | la fecha: algo más hacia arriba |
-| XLY | sesión | sube temprano (19 %) | casi quieto (18 %) | 53 % | el mercado entero: menos movimiento; lo agitado que está: más movimiento; la tendencia de días y semanas: más movimiento |
+| XLY | sesión | casi quieto (23 %) | casi quieto (23 %) | 52 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XLY | semana | sube poco temprano (15 %) | sube poco tarde (14 %) | 58 % | la fecha: algo más hacia arriba |
-| XOM | sesión | sube temprano (18 %) | baja temprano (17 %) | 50 % | lo agitado que está: más movimiento; el mercado entero: menos movimiento; la tendencia de días y semanas: más movimiento |
+| XOM | sesión | casi quieto (24 %) | casi quieto (22 %) | 48 % | nada fuera de lo normal: manda lo que suele ocurrir a esta hora |
 | XOM | semana | sube poco temprano (14 %) | sube poco tarde (14 %) | 51 % | lo agitado que está: más movimiento; la tendencia de días y semanas: algo más hacia abajo |
