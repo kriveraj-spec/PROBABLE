@@ -1,30 +1,30 @@
 {
- "preregistrado": "2026-12-31T03:45:25+00:00",
- "semilla": 202612310347,
+ "preregistrado": "2026-12-31T03:45:29+00:00",
+ "semilla": 202612310348,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-689689e7d7",
-   "preregistrado": "2026-12-31T03:45:25+00:00",
+   "id": "X-a7cfe609f9",
+   "preregistrado": "2026-12-31T03:45:29+00:00",
    "version": 1,
-   "semilla": 202612310347,
+   "semilla": 202612310348,
    "espec": {
     "evento": "petroleo_salta",
-    "activo": "SPY",
+    "activo": "IWM",
     "desfase": 3,
     "dias": 1,
     "modo": "revierte5",
     "filtro": "tend_abajo"
    },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "descripcion": "Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
    "curiosidad": 0.5,
-   "porque": "«Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?",
+   "porque": "«Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-545c5cc0a0",
-    "de_que": "Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+    "de": "X-689689e7d7",
+    "de_que": "Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
     "raiz": "X-ea3fe41f4d",
-    "nivel": 3,
-    "pregunta": "ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?"
+    "nivel": 4,
+    "pregunta": "ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]

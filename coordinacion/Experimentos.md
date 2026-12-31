@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5892** en 55 tanda(s).
+- Experimentos probados en total: **5893** en 56 tanda(s).
 - Pasaron el diseño: 132. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 132 (nivel de la próxima: 0.0000).
@@ -13,9 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-4597eee4f1 | Vender las fondos de sectores con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 62 vs 51 %, +10.7, 0.187 | — | descartada en el diseño |
-| X-83d4bacb96 | Seguir el movimiento de 5 sesiones de IEF 2 cierre(s) después de que sube tres sesiones seguidas, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 44 vs 43 %, +11.3, 0.039 | — | descartada en el diseño |
-| X-545c5cc0a0 | Ir contra el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 67 vs 55 %, +174.2, 0.004 | — | descartada en el diseño |
+| X-689689e7d7 | Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 55 vs 49 %, +136.3, 0.011 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -65,7 +63,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLB: 12/100
 - activo:CVX: 6/54
 - activo:XLP: 8/70
-- evento:petroleo_salta: 12/114
+- evento:petroleo_salta: 12/115
 - activo:@acciones:mejor252: 6/61
 - evento:subasta_larga: 35/404
 - activo:XLY: 5/68
