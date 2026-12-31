@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6200** en 66 tanda(s).
+- Experimentos probados en total: **6201** en 67 tanda(s).
 - Pasaron el diseño: 136. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 136 (nivel de la próxima: 0.0000).
@@ -13,8 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-181241a245 | Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es) | 57 vs 44 %, +35.6, 0.010 | — | descartada en el diseño |
-| X-b8ca3221fa | Vender las fondos de sectores con peor año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es) | 65 vs 43 %, +75.0, 0.011 | — | descartada en el diseño |
+| X-762fec223d | Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es) | 59 vs 44 %, +28.6, 0.045 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
