@@ -1,6 +1,6 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2026-12-31 11:21 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
+Actualizado 2026-12-31 15:46 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
 **Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Todavía no hay compras vistas a tiempo que hayan cumplido 5 sesiones, así que no tengo marcador propio.
 
