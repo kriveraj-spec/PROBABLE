@@ -11832,7 +11832,7 @@
 "cantidad": 2955436.212255773,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T03:32:01+00:00",
 "plazo": "corta",
 "objetivo": 4.1605016707216955e-06,
 "freno": 3.994351276078486e-06,
@@ -11840,7 +11840,11 @@
 "confianza": 0.98,
 "p_objetivo": 0.1315,
 "p_freno": 0.0935,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 3.98e-06,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -245.9,
+"usd": -0.2951
 },
 {
 "id": "9618412c81",
@@ -11854,7 +11858,7 @@
 "cantidad": 2955436.212255773,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T03:32:01+00:00",
 "plazo": "corta",
 "objetivo": 4.1605016707216955e-06,
 "freno": 3.994351276078486e-06,
@@ -11862,7 +11866,11 @@
 "confianza": 0.78,
 "p_objetivo": 0.131,
 "p_freno": 0.0759,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 3.98e-06,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -245.9,
+"usd": -0.2951
 },
 {
 "id": "21251bddc7",
@@ -12715,6 +12723,48 @@
 "vence": 26,
 "confianza": 1.0,
 "control": true
+},
+{
+"id": "75f351663b",
+"simbolo": "YFI/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2026-12-31T03:32:01+00:00",
+"vela": "2026-12-31T03:00:00+00:00",
+"precio": 1479.214,
+"usd_entrada": 12.0,
+"cantidad": 0.00811241645901134,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 1515.4054357907319,
+"freno": 1455.5678474878125,
+"vence": 26,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "89a655f5e5",
+"simbolo": "ETH/USD",
+"grupo": "coins",
+"lectura": "tendencia",
+"abierta": "2026-12-31T03:32:01+00:00",
+"vela": "2026-12-31T03:00:00+00:00",
+"precio": 1639.619,
+"usd_entrada": 12.01,
+"cantidad": 0.007322699,
+"porque": "la media rápida va sobre la lenta y el precio sobre las dos",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 1722.496706895142,
+"freno": 1586.5945944814218,
+"vence": 130,
+"confianza": 0.25,
+"p_objetivo": 0.1517,
+"p_freno": 0.1032,
+"tarda": 45
 }
 ],
 "valor": [
