@@ -1,6 +1,6 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-31T15:35:24+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-31T15:36:35+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 15 y 7 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
