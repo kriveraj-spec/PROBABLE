@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6355** en 71 tanda(s).
+- Experimentos probados en total: **6358** en 72 tanda(s).
 - Pasaron el diseño: 140. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 140 (nivel de la próxima: 0.0000).
@@ -13,18 +13,9 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-630266eff8 | Comprar KRE contra TLT 3 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 52 vs 48 %, +69.2, 0.010 | 70 vs 48 %, +77.5 pb, p 0.038 (nivel 0.0000) | prometedora (p < 0,05 en 2022–24, sin superar LORD++) |
-| X-476b097be5 | Vender DIS 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 52 vs 48 %, +102.4, 0.030 | — | descartada en el diseño |
-| X-c0720c8f22 | Comprar GS contra TLT 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es) | 54 vs 52 %, +2.4, 0.484 | — | descartada en el diseño |
-| X-579f734688 | Vender las fondos de sectores más lejos de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), y mantener 2 sesión(es) | 45 vs 44 %, +5.7, 0.271 | — | descartada en el diseño |
-| X-73acdb6cf5 | Vender las fondos de sectores con mejor mes contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), y mantener 3 sesión(es) | 71 vs 41 %, +37.3, 0.004 | 50 vs 41 %, +30.8 pb, p 0.109 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-0ef72e8d28 | Comprar las fondos de sectores con mejor año contra su grupo entero 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 2 sesión(es) | 46 vs 47 %, -25.4, 0.697 | — | descartada en el diseño |
-| X-3df27b08c7 | Vender las empresas grandes más lejos de su máximo del año contra su grupo entero 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 2 sesión(es) | 54 vs 43 %, -17.2, 0.565 | — | descartada en el diseño |
-| X-e40d1c8005 | Comprar DIS contra SPY 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es) | 46 vs 43 %, -1.6, 0.266 | — | descartada en el diseño |
-| X-3ba05c2f11 | Vender las fondos de sectores más lejos de su máximo del año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 3 sesión(es) | 61 vs 43 %, +77.1, 0.021 | — | descartada en el diseño |
-| X-ace8a93e2d | Ir contra el movimiento de 5 sesiones de DIS 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 58 vs 49 %, +130.7, 0.002 | 50 vs 45 %, -101.0 pb, p 0.879 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-a6dfdf280f | Comprar MRK contra TLT 1 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 71 vs 50 %, +30.5, 0.237 | — | descartada en el diseño |
-| X-d337b3be52 | Vender las empresas grandes con peor mes contra su grupo entero el mismo día del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 22 vs 47 %, -81.6, 0.992 | — | descartada en el diseño |
+| X-3efa43f4f1 | Vender las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), y mantener 3 sesión(es) | 54 vs 39 %, -4.7, 0.343 | — | descartada en el diseño |
+| X-9bb7b81bbc | Vender las fondos de sectores más lejos de su máximo del año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es) | 50 vs 47 %, +94.3, 0.072 | — | descartada en el diseño |
+| X-ea59aff360 | Comprar INTC contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 2 sesión(es) | 59 vs 52 %, -12.8, 0.603 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
