@@ -11966,7 +11966,7 @@
 "cantidad": 271.49948994379366,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T08:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.045435318472922044,
 "freno": 0.04346064287236713,
@@ -11974,7 +11974,11 @@
 "confianza": 0.73,
 "p_objetivo": 0.1378,
 "p_freno": 0.0526,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 0.04434,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -27.4,
+"usd": -0.0329
 },
 {
 "id": "b1b28f9d02",
@@ -13933,6 +13937,28 @@
 "p_objetivo": 0.1721,
 "p_freno": 0.0948,
 "tarda": 12
+},
+{
+"id": "d91f1b855a",
+"simbolo": "BCH/USD",
+"grupo": "coins",
+"lectura": "tendencia",
+"abierta": "2026-12-31T08:32:01+00:00",
+"vela": "2026-12-31T08:00:00+00:00",
+"precio": 191.9,
+"usd_entrada": 12.02,
+"cantidad": 0.062622309,
+"porque": "la media rápida va sobre la lenta y el precio sobre las dos",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 203.0493592666593,
+"freno": 184.80932279640822,
+"vence": 130,
+"confianza": 0.25,
+"p_objetivo": 0.1517,
+"p_freno": 0.1032,
+"tarda": 45
 }
 ],
 "valor": [
