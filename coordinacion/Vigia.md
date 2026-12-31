@@ -1,8 +1,8 @@
-# El vigía de PROBABLE · 31-12 10:01 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 10:11 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
-**269 operaciones abiertas** y 88 de control al azar. **1 cosas por atender.**
+**267 operaciones abiertas** y 86 de control al azar. **1 cosas por atender.**
 
 ## Por atender
 
@@ -14,9 +14,9 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
-| paper de siempre (13 libros) | 77,994 | **+595.32** (+0.76 %) | +1.98 % | US$ 5,089 (5 %) | 2026-12-09 | 2026-12-30 |
-| todos los mercados | 100,000 | **-775.00** (-0.78 %) | -1.59 % | US$ 4,921 (5 %) | 2026-12-29 | 2026-12-31 |
-| cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+148.80** (+0.27 %) | -0.81 % | US$ 41,446 (75 %) | 2026-12-23 | 2026-12-31 |
+| paper de siempre (13 libros) | 77,994 | **+595.32** (+0.76 %) | +1.98 % | US$ 970 (1 %) | 2026-12-09 | 2026-12-30 |
+| todos los mercados | 100,000 | **-863.95** (-0.86 %) | -1.61 % | US$ 5,048 (5 %) | 2026-12-29 | 2026-12-31 |
+| cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+155.51** (+0.28 %) | -0.81 % | US$ 36,441 (66 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
 
@@ -24,55 +24,56 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 169 | 54 de 169 | -0.27 % | 81 |
-| paper, fin de mes | 5 | 3 de 5 | +0.20 % | 0 |
+| todos los mercados | 153 | 53 de 153 | -0.18 % | 77 |
+| paper, horas | 1 | 0 de 1 | -0.07 % | 0 |
+| paper, fin de mes | 5 | 3 de 5 | +0.21 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
-| cuentas simuladas | 36 | 5 de 36 | -0.02 % | 3 |
+| cuentas simuladas | 49 | 17 de 49 | +0.03 % | 5 |
 | señales, consejo | 3 | – | – | 0 |
 | señales, ideas propias | 30 | – | – | 0 |
 
 ## Las que tienen hora de salida, contra su plan
 
-35 en plan, 21 cerca del freno, 16 estancada, 7 pasó su tiempo, 7 pasó su freno, 5 adelantada.
+31 en plan, 16 estancada, 13 cerca del freno, 7 pasó su tiempo, 4 pasó su freno, 4 adelantada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| BAT/USD | retroceso corta | todos los mercados | -3.12 % | +0.84 % | +7.13 % | +0.69 % | 175 % | -127 % | pasó su tiempo | 31-12 12:32 |
-| BTC/USD | retroceso corta | todos los mercados | -1.00 % | -0.04 % | +3.17 % | -0.40 % | 117 % | -72 % | pasó su tiempo | 31-12 16:02 |
-| DOT/USD | retroceso corta | todos los mercados | -2.22 % | +0.21 % | +5.48 % | +0.19 % | 100 % | -109 % | pasó su freno | 31-12 17:02 |
-| FIL/USD | retroceso corta | todos los mercados | -1.94 % | +0.25 % | +5.13 % | -0.07 % | 100 % | -97 % | cerca del freno | 31-12 17:02 |
-| UNI/USD | retroceso corta | todos los mercados | -0.73 % | +0.85 % | +4.54 % | -1.73 % | 75 % | -30 % | estancada | 31-12 18:32 |
-| AAVE/USD | retroceso corta | todos los mercados | -0.98 % | +0.47 % | +4.79 % | -1.47 % | 58 % | -40 % | estancada | 31-12 19:32 |
-| ETH/USD | retroceso corta | todos los mercados | -0.40 % | +0.51 % | +2.61 % | -1.05 % | 58 % | -28 % | estancada | 31-12 19:32 |
-| UNI/USD | tendencia corta | todos los mercados | -1.11 % | +0.37 % | +4.95 % | -1.35 % | 70 % | -45 % | estancada | 31-12 19:32 |
-| BAT/USD | retroceso corta | todos los mercados | -1.40 % | +1.29 % | +5.28 % | -1.07 % | 50 % | -57 % | cerca del freno | 31-12 20:02 |
-| DOT/USD | retroceso corta | todos los mercados | -1.95 % | +0.36 % | +5.23 % | -0.11 % | 50 % | -95 % | cerca del freno | 31-12 20:02 |
-| FIL/USD | retroceso corta | todos los mercados | -1.78 % | +0.01 % | +5.00 % | -0.26 % | 50 % | -88 % | cerca del freno | 31-12 20:02 |
-| LINK/USD | retroceso corta | todos los mercados | -0.94 % | +1.00 % | +3.73 % | -0.86 % | 50 % | -52 % | cerca del freno | 31-12 20:02 |
-| SKY/USD | rebote corta | todos los mercados | +0.68 % | +1.46 % | +2.07 % | -2.46 % | 299 % | 24 % | pasó su tiempo | 31-12 20:02 |
-| YFI/USD | retroceso corta | todos los mercados | -1.47 % | +0.59 % | +3.93 % | -0.11 % | 50 % | -93 % | cerca del freno | 31-12 20:02 |
-| SOL/USD | ruptura corta | todos los mercados | -0.71 % | +1.62 % | +3.03 % | -0.80 % | 55 % | -47 % | estancada | 31-12 20:32 |
-| ADA/USD | ruptura corta | todos los mercados | -1.52 % | +0.23 % | +4.17 % | -0.18 % | 44 % | -90 % | cerca del freno | 31-12 21:02 |
-| RENDER/USD | tendencia corta | todos los mercados | -2.33 % | -0.10 % | +5.24 % | +0.52 % | 40 % | -128 % | pasó su freno | 31-12 21:02 |
-| RENDER/USD | ruptura corta | todos los mercados | -2.33 % | -0.10 % | +5.24 % | +0.52 % | 44 % | -128 % | pasó su freno | 31-12 21:02 |
-| SUSHI/USD | retroceso corta | todos los mercados | -1.75 % | -0.02 % | +4.90 % | -0.25 % | 33 % | -88 % | cerca del freno | 31-12 21:02 |
-| LINK/USD | tendencia corta | todos los mercados | -1.52 % | +0.21 % | +4.35 % | -0.28 % | 30 % | -85 % | cerca del freno | 31-12 21:32 |
-| YFI/USD | tendencia corta | todos los mercados | -1.59 % | -0.11 % | +4.07 % | +0.02 % | 30 % | -101 % | pasó su freno | 31-12 21:32 |
-| SUSHI/USD | ruptura larga | todos los mercados | +0.49 % | +3.95 % | +5.93 % | -4.55 % | 150 % | 8 % | pasó su tiempo | 01-01 21:02 |
-| FIL/USD | tendencia larga | todos los mercados | +0.71 % | +3.97 % | +6.10 % | -5.00 % | 120 % | 10 % | pasó su tiempo | 02-01 00:02 |
-| UNI/USD | tendencia larga | todos los mercados | +3.24 % | +5.54 % | +4.97 % | -8.19 % | 107 % | 39 % | pasó su tiempo | 02-01 03:02 |
-| UNI/USD | ruptura larga | todos los mercados | +1.61 % | +3.88 % | +6.85 % | -6.84 % | 85 % | 19 % | estancada | 02-01 10:02 |
-| BAT/USD | ruptura larga | todos los mercados | -2.26 % | +3.20 % | +11.19 % | -3.21 % | 82 % | -42 % | estancada | 02-01 10:32 |
-| AAVE/USD | ruptura larga | todos los mercados | -1.04 % | +2.95 % | +9.81 % | -4.39 % | 75 % | -19 % | estancada | 02-01 12:02 |
-| LINK/USD | ruptura larga | todos los mercados | -0.04 % | +3.69 % | +5.83 % | -3.64 % | 75 % | -1 % | estancada | 02-01 12:02 |
-| ARB/USD | ruptura larga | todos los mercados | -2.51 % | +3.33 % | +9.39 % | -1.73 % | 81 % | -60 % | cerca del freno | 02-01 12:32 |
-| AVAX/USD | ruptura larga | todos los mercados | -2.20 % | +1.98 % | +6.94 % | -0.77 % | 81 % | -75 % | cerca del freno | 02-01 12:32 |
+| BTC/USD | retroceso corta | todos los mercados | -1.31 % | -0.04 % | +3.49 % | -0.09 % | 119 % | -94 % | pasó su tiempo | 31-12 16:02 |
+| UNI/USD | retroceso corta | todos los mercados | -0.71 % | +0.85 % | +4.52 % | -1.75 % | 78 % | -29 % | estancada | 31-12 18:32 |
+| AAVE/USD | retroceso corta | todos los mercados | -1.17 % | +0.47 % | +4.99 % | -1.28 % | 61 % | -48 % | estancada | 31-12 19:32 |
+| ETH/USD | retroceso corta | todos los mercados | -0.54 % | +0.51 % | +2.76 % | -0.90 % | 61 % | -38 % | estancada | 31-12 19:32 |
+| UNI/USD | tendencia corta | todos los mercados | -1.09 % | +0.37 % | +4.93 % | -1.37 % | 73 % | -45 % | estancada | 31-12 19:32 |
+| LINK/USD | retroceso corta | todos los mercados | -1.20 % | +1.00 % | +4.00 % | -0.60 % | 53 % | -67 % | cerca del freno | 31-12 20:02 |
+| SKY/USD | rebote corta | todos los mercados | +0.58 % | +1.46 % | +2.17 % | -2.37 % | 316 % | 21 % | pasó su tiempo | 31-12 20:02 |
+| SOL/USD | tendencia corta | todos los mercados | -1.52 % | +1.62 % | +3.87 % | +0.01 % | 53 % | -101 % | pasó su freno | 31-12 20:32 |
+| SOL/USD | ruptura corta | todos los mercados | -1.52 % | +1.62 % | +3.87 % | +0.01 % | 59 % | -101 % | pasó su freno | 31-12 20:32 |
+| LINK/USD | tendencia corta | todos los mercados | -1.78 % | +0.21 % | +4.63 % | -0.02 % | 33 % | -99 % | cerca del freno | 31-12 21:32 |
+| AAVE/USD | tendencia corta | todos los mercados | -1.35 % | +0.28 % | +5.16 % | -1.09 % | 23 % | -56 % | cerca del freno | 31-12 22:02 |
+| SUSHI/USD | ruptura larga | todos los mercados | +0.31 % | +3.95 % | +6.12 % | -4.38 % | 151 % | 5 % | pasó su tiempo | 01-01 21:02 |
+| FIL/USD | tendencia larga | todos los mercados | +0.46 % | +3.97 % | +6.37 % | -4.76 % | 121 % | 7 % | pasó su tiempo | 02-01 00:02 |
+| UNI/USD | tendencia larga | todos los mercados | +3.26 % | +5.54 % | +4.95 % | -8.21 % | 107 % | 39 % | pasó su tiempo | 02-01 03:02 |
+| UNI/USD | ruptura larga | todos los mercados | +1.64 % | +3.88 % | +6.82 % | -6.86 % | 86 % | 19 % | estancada | 02-01 10:02 |
+| BAT/USD | ruptura larga | todos los mercados | -2.36 % | +3.20 % | +11.30 % | -3.11 % | 83 % | -44 % | estancada | 02-01 10:32 |
+| AAVE/USD | ruptura larga | todos los mercados | -1.23 % | +2.95 % | +10.01 % | -4.21 % | 76 % | -23 % | estancada | 02-01 12:02 |
+| LINK/USD | ruptura larga | todos los mercados | -0.30 % | +3.69 % | +6.11 % | -3.39 % | 76 % | -8 % | estancada | 02-01 12:02 |
+| BCH/USD | ruptura larga | todos los mercados | -0.47 % | +3.12 % | +5.55 % | -2.77 % | 81 % | -15 % | estancada | 02-01 12:32 |
+| BONK/USD | tendencia larga | todos los mercados | -2.33 % | +2.23 % | +10.12 % | -2.47 % | 98 % | -49 % | estancada | 02-01 12:32 |
+| DOGE/USD | ruptura larga | todos los mercados | -0.50 % | +1.68 % | +5.52 % | -2.70 % | 117 % | -16 % | pasó su tiempo | 02-01 12:32 |
+| RENDER/USD | ruptura larga | todos los mercados | -0.33 % | +2.24 % | +6.25 % | -3.43 % | 73 % | -9 % | estancada | 02-01 12:32 |
+| LTC/USD | ruptura larga | todos los mercados | -0.91 % | +0.98 % | +6.40 % | -2.58 % | 79 % | -26 % | estancada | 02-01 13:02 |
+| SOL/USD | ruptura larga | todos los mercados | -1.54 % | +1.59 % | +6.62 % | -1.67 % | 71 % | -48 % | estancada | 02-01 13:02 |
+| SUSHI/USD | ruptura larga | todos los mercados | -1.74 % | +1.82 % | +8.20 % | -2.30 % | 71 % | -44 % | estancada | 02-01 13:02 |
+| YFI/USD | ruptura larga | todos los mercados | -1.79 % | +0.54 % | +7.30 % | -1.68 % | 68 % | -52 % | cerca del freno | 02-01 13:32 |
+| ETH/USD | tendencia larga | todos los mercados | -0.59 % | +0.80 % | +5.67 % | -2.66 % | 52 % | -18 % | estancada | 02-01 15:32 |
+| DOT/USD | tendencia larga | todos los mercados | -3.32 % | -0.15 % | +10.87 % | -1.24 % | 45 % | -73 % | cerca del freno | 02-01 17:02 |
+| XTZ/USD | ruptura larga | todos los mercados | -0.73 % | +2.84 % | +7.52 % | -3.55 % | 51 % | -17 % | estancada | 02-01 17:02 |
+| BTC/USD | tendencia larga | todos los mercados | -1.63 % | -0.07 % | +6.55 % | -1.47 % | 46 % | -53 % | cerca del freno | 02-01 18:02 |
 
-Llegaron a la mitad del camino o más y ya devolvieron esa ganancia: SOL/USD (llegó a +1.62 %, va -0.71 %), LINK/USD (llegó a +3.69 %, va -0.04 %), ARB/USD (llegó a +3.33 %, va -2.51 %), BCH/USD (llegó a +3.12 %, va -0.24 %), SOL/USD (llegó a +1.62 %, va -0.71 %).
+Llegaron a la mitad del camino o más y ya devolvieron esa ganancia: SOL/USD (llegó a +1.62 %, va -1.52 %), SOL/USD (llegó a +1.62 %, va -1.52 %), LINK/USD (llegó a +3.69 %, va -0.30 %), BCH/USD (llegó a +3.12 %, va -0.47 %), SOL/USD (llegó a +2.80 %, va -0.37 %).
 
-Y 66 con salida más adelante (en salidas/vigia.json).
+Y 51 con salida más adelante (en salidas/vigia.json).
 
 ## Señales con fecha
 
@@ -90,10 +91,10 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 |---|---|---|
 | Gráficos | de 79 gráficos: 13 suben, 31 bajan, 35 esperar; SPY: esperar | 30-12 18:20 |
 | Ojos (altos y bajos del día) | 7 de 79 activos suben | 30-12 16:16 |
-| Compradores y vendedores | Bitcoin: En la vela mandaron los compradores: delta 73.4 de 436 (+17 %). Ether: En la vela casi parejo: delta 244 de 7 065 (+3 %). SPY: En la vela mandaron los compradores: delta 842 mil de 6.2 M (+13 %), y aun así el precio bajó. | 31-12 09:47 |
+| Compradores y vendedores | Bitcoin: En la vela mandaron los vendedores: delta -88.8 de 530 (-17 %). Ether: En la vela mandaron los vendedores: delta -860 de 5 789 (-15 %). SPY: En la vela mandaron los vendedores: delta -232 mil de 2.1 M (-11 %). | 31-12 10:02 |
 | Noticias | 132 movimientos fuertes esperados; todas las fuentes responden | 31-12 09:37 |
-| Riesgo a 2 horas | 16 activos medidos; en ninguno la ganancia esperada paga el costo | 31-12 09:36 |
-| Cuentas simuladas | 55 cuentas, 94 movimientos hoy. 36 de 45 cuentas que ya operaron van sobre su break even. La mejor es «giro-14» (US$ +18.63 sobre 1.000). La que está más cerca de pasarlo es «noticias» (le faltan US$ 0.10). | 31-12 10:00 |
+| Riesgo a 2 horas | 16 activos medidos; en ninguno la ganancia esperada paga el costo | 31-12 10:06 |
+| Cuentas simuladas | 55 cuentas, 111 movimientos hoy. 36 de 45 cuentas que ya operaron van sobre su break even. La mejor es «giro-14» (US$ +18.10 sobre 1.000). La que está más cerca de pasarlo es «noticias» (le faltan US$ 0.10). | 31-12 10:10 |
 | Experimentador | 5.795 ideas probadas en 69 tandas | 31-12 06:46 |
 | Investigador | 136 hallazgos leídos | 31-12 08:46 |
 | Consejo (el que decide) | escucha 46 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 31-12 06:46 |
