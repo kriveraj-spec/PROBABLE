@@ -1,8 +1,8 @@
 # PROBABLE practica: predicciones en muchos activos y plazos
 
-Actualizado 31-12 10:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
+Actualizado 31-12 12:30 Lima. Son predicciones para aprender: no abren operaciones ni usan dinero.
 
-Lleva 10,400 predicciones escritas y 5,290 ya calificadas en 5 sesiones.
+Lleva 11,360 predicciones escritas y 5,290 ya calificadas en 5 sesiones.
 
 ## Comparación fijada al emitir
 
@@ -232,19 +232,19 @@ Cada una predice sola cuando ve algo. La última columna usa como referencia ret
 | diario · bollinger_ruptura | 166 | 30 % | -21.1 |
 | diario · figura bandera | 30 | 20 % | -30.0 |
 
-## Pronósticos pendientes de la última tanda (2026-12-31, 10:30)
+## Pronósticos pendientes de la última tanda (2026-12-31, 12:30)
 
 | activo | plazo | dice | probabilidad |
 |---|---|---|---:|
+| ACN | 5 días | sube | 58 % |
+| SCCO | 5 días | sube | 58 % |
 | XOM | 5 días | sube | 57 % |
-| SCCO | 5 días | sube | 57 % |
-| ACN | 5 días | sube | 57 % |
-| EOG | 5 días | sube | 56 % |
+| AAPL | 5 días | sube | 56 % |
+| TSLA | 5 días | sube | 56 % |
 | MMM | 5 días | sube | 56 % |
-| XLE | 5 días | sube | 56 % |
-| MDT | 5 días | sube | 56 % |
-| XLV | 5 días | sube | 56 % |
-| SBUX | 5 días | sube | 56 % |
-| XLY | 5 días | sube | 56 % |
-| UNP | 5 días | sube | 56 % |
 | MSFT | 5 días | sube | 56 % |
+| MDT | 5 días | sube | 56 % |
+| SLV | 5 días | sube | 56 % |
+| BLK | 5 días | sube | 55 % |
+| WMT | 5 días | sube | 55 % |
+| UNP | 5 días | sube | 55 % |
