@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6202** en 68 tanda(s).
+- Experimentos probados en total: **6203** en 69 tanda(s).
 - Pasaron el diseño: 136. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 136 (nivel de la próxima: 0.0000).
@@ -13,7 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-1e5196c9dc | Comprar las fondos de sectores que más se mueven contra su grupo entero 3 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es) | 55 vs 47 %, +35.7, 0.036 | — | descartada en el diseño |
+| X-c66109d2cb | Comprar las fondos de sectores que más se mueven contra su grupo entero 5 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es) | 52 vs 46 %, -3.2, 0.347 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
