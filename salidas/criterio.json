@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T23:11:23+00:00",
+ "cuando": "2026-12-31T23:17:17+00:00",
  "marcador": {
   "casos": 345,
   "dias": 3,
@@ -11936,12 +11936,12 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2026-12-31T22:00:00+00:00",
+     "vela": "2026-12-31T22:30:00+00:00",
      "que": "mantener",
      "por": "tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar"
     }
    ],
-   "avance": 0.1869692580895834,
+   "avance": 0.21645891039630846,
    "neto_pb": null
   },
   {
@@ -12038,11 +12038,18 @@
      "vela": "2026-12-31T22:00:00+00:00",
      "que": "mantener",
      "por": "tengo 2 de 6 señales a favor: la media viene subiendo y hay más volumen al subir que al bajar"
+    },
+    {
+     "vela": "2026-12-31T22:30:00+00:00",
+     "que": "salir",
+     "por": "el gráfico dejó de darle la razón"
     }
    ],
-   "avance": -0.07635238482044215,
+   "avance": -0.11948129067609854,
    "neto_pb": null,
-   "real_pb": -209.7
+   "real_pb": -209.7,
+   "visto": "2026-12-31T23:17:17+00:00",
+   "a_tiempo": true
   },
   {
    "id": "af5a8da134",
@@ -12072,8 +12079,14 @@
    "abierta": "2026-12-31T22:32:01+00:00",
    "lado": 0.005556,
    "sigue_abierta": true,
-   "pasos": [],
-   "avance": 0.0,
+   "pasos": [
+    {
+     "vela": "2026-12-31T22:30:00+00:00",
+     "que": "mantener",
+     "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
+    }
+   ],
+   "avance": 0.10158308826536722,
    "neto_pb": null
   },
   {
@@ -12232,11 +12245,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "estancada",
-   "camino": 0.15,
-   "fuerza": 1,
-   "velas": 69,
-   "al_objetivo_pct": 5.8,
-   "al_freno_pct": -5.27
+   "camino": 0.2,
+   "fuerza": 2,
+   "velas": 70,
+   "al_objetivo_pct": 5.44,
+   "al_freno_pct": -5.59
   },
   {
    "id": "e27917d7f2",
@@ -12245,11 +12258,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "estancada",
-   "camino": 0.13,
+   "camino": 0.08,
    "fuerza": 1,
-   "velas": 63,
-   "al_objetivo_pct": 7.26,
-   "al_freno_pct": -6.19
+   "velas": 64,
+   "al_objetivo_pct": 7.67,
+   "al_freno_pct": -5.82
   },
   {
    "id": "63ced48cfe",
@@ -12323,11 +12336,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.32,
-   "fuerza": 1,
-   "velas": 37,
-   "al_objetivo_pct": 8.73,
-   "al_freno_pct": -3.07
+   "camino": -0.25,
+   "fuerza": 2,
+   "velas": 38,
+   "al_objetivo_pct": 8.36,
+   "al_freno_pct": -3.4
   },
   {
    "id": "282a52b1d5",
@@ -12336,11 +12349,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.49,
+   "camino": -0.45,
    "fuerza": 0,
-   "velas": 37,
-   "al_objetivo_pct": 8.81,
-   "al_freno_pct": -2.13
+   "velas": 38,
+   "al_objetivo_pct": 8.63,
+   "al_freno_pct": -2.29
   },
   {
    "id": "c802cb1824",
@@ -12349,11 +12362,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.41,
+   "camino": -0.48,
    "fuerza": 1,
-   "velas": 31,
-   "al_objetivo_pct": 11.21,
-   "al_freno_pct": -3.21
+   "velas": 32,
+   "al_objetivo_pct": 11.64,
+   "al_freno_pct": -2.84
   },
   {
    "id": "b43d3dc2c3",
@@ -12362,11 +12375,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "por retirarse",
-   "camino": -0.73,
+   "camino": -0.71,
    "fuerza": 1,
-   "velas": 24,
-   "al_objetivo_pct": 13.19,
-   "al_freno_pct": -1.47
+   "velas": 25,
+   "al_objetivo_pct": 13.05,
+   "al_freno_pct": -1.6
   },
   {
    "id": "3b10dabab9",
@@ -12726,11 +12739,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.03,
-   "fuerza": 1,
-   "velas": 8,
-   "al_objetivo_pct": 6.81,
-   "al_freno_pct": -4.64
+   "camino": 0.08,
+   "fuerza": 2,
+   "velas": 9,
+   "al_objetivo_pct": 6.45,
+   "al_freno_pct": -4.96
   },
   {
    "id": "ff3e117f19",
@@ -12739,11 +12752,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.04,
+   "camino": 0.03,
    "fuerza": 0,
-   "velas": 8,
-   "al_objetivo_pct": 7.94,
-   "al_freno_pct": -5.46
+   "velas": 9,
+   "al_objetivo_pct": 8.04,
+   "al_freno_pct": -5.37
   },
   {
    "id": "de2a103c02",
@@ -12778,11 +12791,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.14,
+   "camino": 0.09,
    "fuerza": 1,
-   "velas": 7,
-   "al_objetivo_pct": 6.77,
-   "al_freno_pct": -5.93
+   "velas": 8,
+   "al_objetivo_pct": 7.18,
+   "al_freno_pct": -5.57
   },
   {
    "id": "fb767ad8ca",
@@ -12830,11 +12843,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.04,
+   "camino": 0.09,
    "fuerza": 0,
-   "velas": 6,
-   "al_objetivo_pct": 7.52,
-   "al_freno_pct": -5.18
+   "velas": 7,
+   "al_objetivo_pct": 7.1,
+   "al_freno_pct": -5.56
   },
   {
    "id": "a69c2ebdda",
@@ -12936,9 +12949,9 @@
    "momento": "en camino",
    "camino": 0.12,
    "fuerza": 1,
-   "velas": 5,
-   "al_objetivo_pct": 4.56,
-   "al_freno_pct": -3.88
+   "velas": 6,
+   "al_objetivo_pct": 4.52,
+   "al_freno_pct": -3.92
   },
   {
    "id": "2a46ab9a5a",
@@ -12947,11 +12960,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.19,
+   "camino": 0.22,
    "fuerza": 2,
-   "velas": 5,
-   "al_objetivo_pct": 4.38,
-   "al_freno_pct": -4.4
+   "velas": 6,
+   "al_objetivo_pct": 4.22,
+   "al_freno_pct": -4.55
   },
   {
    "id": "32938398af",
@@ -13051,11 +13064,11 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.18,
-   "fuerza": 1,
-   "velas": 2,
-   "al_objetivo_pct": 7.9,
-   "al_freno_pct": -3.67
+   "camino": -0.1,
+   "fuerza": 2,
+   "velas": 3,
+   "al_objetivo_pct": 7.53,
+   "al_freno_pct": -3.99
   },
   {
    "id": "291279158f",
@@ -13063,12 +13076,12 @@
    "lectura": "ruptura",
    "plazo": "corta",
    "vence": 26,
-   "momento": "en contra pero viva",
-   "camino": -0.1,
+   "momento": "en camino",
+   "camino": 0.1,
    "fuerza": 5,
-   "velas": 0,
-   "al_objetivo_pct": 3.68,
-   "al_freno_pct": -2.0
+   "velas": 1,
+   "al_objetivo_pct": 3.08,
+   "al_freno_pct": -2.56
   },
   {
    "id": "e5a490c72c",
@@ -13076,19 +13089,19 @@
    "lectura": "tendencia",
    "plazo": "larga",
    "vence": 130,
-   "momento": "fallando",
-   "camino": -0.15,
-   "fuerza": 1,
+   "momento": "en contra pero viva",
+   "camino": -0.04,
+   "fuerza": 3,
    "velas": 0,
-   "al_objetivo_pct": 8.66,
-   "al_freno_pct": -4.18
+   "al_objetivo_pct": 8.04,
+   "al_freno_pct": -4.73
   }
  ],
  "momentos": [
-  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 76 abiertas: 8 por retirarse, 18 fallando, 2 sin tiempo, 2 llegando justo, 2 llegando, 2 estancada, 1 demorada pero sana, 17 en contra pero viva, 24 en camino.",
+  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 76 abiertas: 8 por retirarse, 17 fallando, 2 sin tiempo, 2 llegando justo, 2 llegando, 2 estancada, 1 demorada pero sana, 17 en contra pero viva, 25 en camino.",
   "HYG (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a +0.1 % y su objetivo a +0.5 %.",
-  "BAT/USD (tendencia larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 12 horas y le quedan como mucho 2 días; su freno está a -1.5 % y su objetivo a +13.2 %.",
-  "SUSHI/USD (tendencia larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 18 horas y media y le quedan como mucho 2 días; su freno está a -2.1 % y su objetivo a +8.8 %.",
+  "BAT/USD (tendencia larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 12 horas y media y le quedan como mucho 2 días; su freno está a -1.6 % y su objetivo a +13.1 %.",
+  "UNI/USD (tendencia larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 16 horas y le quedan como mucho 2 días; su freno está a -2.8 % y su objetivo a +11.6 %.",
   "SCCO (tendencia corta), fallando: va perdiendo y el gráfico ya casi no la apoya. De cada 100 que estuvieron así, 6 llegaron a su objetivo, 8 tocaron su freno y 86 salieron por el gráfico o el plazo; la mitad terminó en 2 horas de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -1.6 % y su objetivo a +4.6 %."
  ]
 }
