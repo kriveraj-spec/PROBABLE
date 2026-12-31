@@ -1,12 +1,12 @@
 {
- "cuando": "2026-12-31T17:30:25+00:00",
+ "cuando": "2026-12-31T17:35:28+00:00",
  "marcador": {
-  "casos": 318,
+  "casos": 319,
   "dias": 3,
-  "criterio_pb": -105.5,
-  "plan_pb": -127.0,
-  "diferencia_pb": 21.5,
-  "mejor": 238,
+  "criterio_pb": -105.7,
+  "plan_pb": -127.5,
+  "diferencia_pb": 21.8,
+  "mejor": 239,
   "igual": 9
  },
  "ops": [
@@ -2287,7 +2287,7 @@
      "por": "tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.06085355585561038,
+   "avance": -0.060853555855610385,
    "neto_pb": null
   },
   {
@@ -10364,7 +10364,7 @@
    "plazo": "corta",
    "abierta": "2026-12-31T12:02:01+00:00",
    "lado": 0.0035299999999999997,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T15:00:00+00:00",
@@ -10380,7 +10380,8 @@
    "avance": -0.38637387115565547,
    "neto_pb": -170.0,
    "visto": "2026-12-31T16:16:59+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -296.3
   },
   {
    "id": "1cdc7f3cdc",
@@ -10807,7 +10808,7 @@
      "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.16859365954305755,
+   "avance": -0.16859365954305758,
    "neto_pb": null
   },
   {
@@ -10871,7 +10872,7 @@
    "plazo": "corta",
    "abierta": "2026-12-31T15:32:01+00:00",
    "lado": 0.000146,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T16:00:00+00:00",
@@ -10887,7 +10888,8 @@
    "avance": -0.3035754702534657,
    "neto_pb": null,
    "visto": "2026-12-31T17:16:58+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -47.7
   },
   {
    "id": "f8ce112662",
@@ -10994,7 +10996,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.21695413654739276,
+   "avance": 0.2169541365473928,
    "neto_pb": null
   },
   {
@@ -11055,7 +11057,7 @@
      "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.045704784878980706,
+   "avance": -0.04570478487898071,
    "neto_pb": null
   },
   {
@@ -11092,6 +11094,102 @@
     }
    ],
    "avance": 0.005239982039339602,
+   "neto_pb": null
+  },
+  {
+   "id": "b859c61f88",
+   "simbolo": "AAVE/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.003541,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "7c4d14391c",
+   "simbolo": "ARB/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.004143,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "0d52d701d0",
+   "simbolo": "HYG",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.00011499999999999999,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "fe30649224",
+   "simbolo": "HYG",
+   "lectura": "rebote",
+   "plazo": "larga",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.00011499999999999999,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "2eedf7a387",
+   "simbolo": "SCCO",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.0007490000000000001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "04032792b3",
+   "simbolo": "SOL/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.0029370000000000004,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "4fad99bca1",
+   "simbolo": "TLT",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.000113,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "ed6ce048a0",
+   "simbolo": "TLT",
+   "lectura": "rebote",
+   "plazo": "larga",
+   "abierta": "2026-12-31T17:32:01+00:00",
+   "lado": 0.000113,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
    "neto_pb": null
   }
  ],

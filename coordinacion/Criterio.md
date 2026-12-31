@@ -1,12 +1,12 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-31T17:30:25+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-31T17:35:28+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 16 y 8 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 8 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 47 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 27 y ya habría salido de 20.
-- En 318 operaciones ya cerradas, manejarlas con criterio habría dejado -106 pb cada una y el plan fijo dejó -127. El criterio fue mejor en 238 e igual en 9. Es muy poco para creerle.
+- Miré 45 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 27 y ya habría salido de 18.
+- En 319 operaciones ya cerradas, manejarlas con criterio habría dejado -106 pb cada una y el plan fijo dejó -128. El criterio fue mejor en 239 e igual en 9. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -17,11 +17,9 @@ Mirado 2026-12-31T17:30:25+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | AAVE/USD | tendencia larga | -46 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SUSHI/USD | tendencia larga | -45 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FIL/USD | tendencia larga | -42 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| SKY/USD | rebote corta | -39 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UNI/USD | tendencia larga | -37 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | MSTR | ruptura corta | -33 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
 | MSTR | retroceso corta | -33 % | mantener | tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba |
-| INDA | ruptura corta | -30 % | salir | el gráfico dejó de darle la razón |
 | XLE | retroceso corta | -30 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | META | retroceso larga | -23 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y las bajadas llegan cada vez más abajo |
 | FXI | tendencia corta | -20 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba |
