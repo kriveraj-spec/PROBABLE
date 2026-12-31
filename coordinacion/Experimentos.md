@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6198** en 65 tanda(s).
+- Experimentos probados en total: **6200** en 66 tanda(s).
 - Pasaron el diseño: 136. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 136 (nivel de la próxima: 0.0000).
@@ -13,10 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-424cbc20b4 | Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 46 vs 45 %, +2.3, 0.393 | — | descartada en el diseño |
-| X-d47185aba1 | Comprar las fondos de sectores que más se mueven contra su grupo entero el mismo día del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es) | 56 vs 46 %, +28.1, 0.024 | — | descartada en el diseño |
-| X-aa70aa06dd | Vender LQD 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es) | 33 vs 38 %, +5.4, 0.075 | — | descartada en el diseño |
-| X-2c61c76c04 | Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es) | 68 vs 50 %, +76.0, 0.011 | — | descartada en el diseño |
+| X-181241a245 | Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es) | 57 vs 44 %, +35.6, 0.010 | — | descartada en el diseño |
+| X-b8ca3221fa | Vender las fondos de sectores con peor año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es) | 65 vs 43 %, +75.0, 0.011 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 

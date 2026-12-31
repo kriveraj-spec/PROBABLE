@@ -1,53 +1,29 @@
 {
- "preregistrado": "2026-12-31T11:46:03+00:00",
- "semilla": 202612311147,
+ "preregistrado": "2026-12-31T11:46:07+00:00",
+ "semilla": 202612311148,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-181241a245",
-   "preregistrado": "2026-12-31T11:46:03+00:00",
+   "id": "X-762fec223d",
+   "preregistrado": "2026-12-31T11:46:07+00:00",
    "version": 1,
-   "semilla": 202612311147,
+   "semilla": 202612311148,
    "espec": {
     "evento": "empleo",
     "activo": "@sectores:movido",
-    "desfase": -1,
+    "desfase": -2,
     "dias": 5,
     "modo": "largo",
     "filtro": "ninguno"
    },
-   "descripcion": "Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es)",
-   "curiosidad": 0.976,
-   "porque": "«Comprar las fondos de sectores que más se mueven contra su grupo entero el mismo día del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
+   "descripcion": "Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es)",
+   "curiosidad": 0.99,
+   "porque": "«Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-d47185aba1",
-    "de_que": "Comprar las fondos de sectores que más se mueven contra su grupo entero el mismo día del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es)",
+    "de": "X-181241a245",
+    "de_que": "Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es)",
     "raiz": "X-76b78b587a",
-    "nivel": 2,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-b8ca3221fa",
-   "preregistrado": "2026-12-31T11:46:03+00:00",
-   "version": 1,
-   "semilla": 202612311147,
-   "espec": {
-    "evento": "bolsa_cae",
-    "activo": "@sectores:peor252",
-    "desfase": 2,
-    "dias": 5,
-    "modo": "corto",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Vender las fondos de sectores con peor año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es)",
-   "curiosidad": 0.889,
-   "porque": "«Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-2c61c76c04",
-    "de_que": "Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es)",
-    "raiz": "X-d48966c447",
-    "nivel": 2,
+    "nivel": 3,
     "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   }
