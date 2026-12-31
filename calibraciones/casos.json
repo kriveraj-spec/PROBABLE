@@ -1,0 +1,437 @@
+{
+ "hasta": "2024-12-31",
+ "casos": {
+  "demorada pero sana|corta": {
+   "n": 28362,
+   "p": {
+    "objetivo": 0.176,
+    "freno": 0.028,
+    "plazo": 0.21,
+    "grafico": 0.586
+   },
+   "quedan": 7,
+   "pb": 0.3,
+   "t": 0.19,
+   "despues": {
+    "n": 14255,
+    "p": {
+     "objetivo": 0.1816,
+     "freno": 0.0313,
+     "plazo": 0.2009,
+     "grafico": 0.5862
+    },
+    "quedan": 7,
+    "pb": -1.4
+   },
+   "confirma": true
+  },
+  "demorada pero sana|larga": {
+   "n": 6765,
+   "p": {
+    "objetivo": 0.2306,
+    "freno": 0.0112,
+    "plazo": 0.1447,
+    "grafico": 0.6135
+   },
+   "quedan": 32,
+   "pb": -5.6,
+   "t": -1.06,
+   "despues": {
+    "n": 3114,
+    "p": {
+     "objetivo": 0.2219,
+     "freno": 0.0106,
+     "plazo": 0.1243,
+     "grafico": 0.6432
+    },
+    "quedan": 30,
+    "pb": -3.7
+   },
+   "confirma": true
+  },
+  "en camino|corta": {
+   "n": 95465,
+   "p": {
+    "objetivo": 0.1226,
+    "freno": 0.0764,
+    "plazo": 0.069,
+    "grafico": 0.732
+   },
+   "quedan": 9,
+   "pb": 1.5,
+   "t": 1.12,
+   "despues": {
+    "n": 47756,
+    "p": {
+     "objetivo": 0.1264,
+     "freno": 0.083,
+     "plazo": 0.0656,
+     "grafico": 0.725
+    },
+    "quedan": 9,
+    "pb": 0.4
+   },
+   "confirma": true
+  },
+  "en camino|larga": {
+   "n": 25948,
+   "p": {
+    "objetivo": 0.1591,
+    "freno": 0.0965,
+    "plazo": 0.0394,
+    "grafico": 0.705
+   },
+   "quedan": 39,
+   "pb": -0.9,
+   "t": -0.22,
+   "despues": {
+    "n": 12631,
+    "p": {
+     "objetivo": 0.1477,
+     "freno": 0.0999,
+     "plazo": 0.0328,
+     "grafico": 0.7196
+    },
+    "quedan": 38,
+    "pb": 6.8
+   },
+   "confirma": true
+  },
+  "en contra pero viva|corta": {
+   "n": 51106,
+   "p": {
+    "objetivo": 0.0914,
+    "freno": 0.0804,
+    "plazo": 0.0773,
+    "grafico": 0.7509
+   },
+   "quedan": 8,
+   "pb": 0.6,
+   "t": 0.44,
+   "despues": {
+    "n": 25647,
+    "p": {
+     "objetivo": 0.0957,
+     "freno": 0.0865,
+     "plazo": 0.0724,
+     "grafico": 0.7454
+    },
+    "quedan": 8,
+    "pb": -0.1
+   },
+   "confirma": true
+  },
+  "en contra pero viva|larga": {
+   "n": 18152,
+   "p": {
+    "objetivo": 0.1393,
+    "freno": 0.0906,
+    "plazo": 0.041,
+    "grafico": 0.7291
+   },
+   "quedan": 36,
+   "pb": -3.9,
+   "t": -0.9,
+   "despues": {
+    "n": 8783,
+    "p": {
+     "objetivo": 0.1271,
+     "freno": 0.0918,
+     "plazo": 0.0337,
+     "grafico": 0.7475
+    },
+    "quedan": 34,
+    "pb": 5.9
+   },
+   "confirma": true
+  },
+  "estancada|corta": {
+   "n": 20952,
+   "p": {
+    "objetivo": 0.1147,
+    "freno": 0.0237,
+    "plazo": 0.1762,
+    "grafico": 0.6854
+   },
+   "quedan": 4,
+   "pb": -0.4,
+   "t": -0.27,
+   "despues": {
+    "n": 9993,
+    "p": {
+     "objetivo": 0.1183,
+     "freno": 0.0277,
+     "plazo": 0.1731,
+     "grafico": 0.6809
+    },
+    "quedan": 4,
+    "pb": -4.5
+   },
+   "confirma": true
+  },
+  "estancada|larga": {
+   "n": 5721,
+   "p": {
+    "objetivo": 0.1557,
+    "freno": 0.0131,
+    "plazo": 0.1288,
+    "grafico": 0.7023
+   },
+   "quedan": 21,
+   "pb": -12.0,
+   "t": -2.25,
+   "despues": {
+    "n": 2676,
+    "p": {
+     "objetivo": 0.1558,
+     "freno": 0.0101,
+     "plazo": 0.1181,
+     "grafico": 0.716
+    },
+    "quedan": 21,
+    "pb": -1.4
+   },
+   "confirma": true
+  },
+  "fallando|corta": {
+   "n": 41259,
+   "p": {
+    "objetivo": 0.0571,
+    "freno": 0.078,
+    "plazo": 0.0797,
+    "grafico": 0.7851
+   },
+   "quedan": 4,
+   "pb": 0.4,
+   "t": 0.44,
+   "despues": {
+    "n": 19855,
+    "p": {
+     "objetivo": 0.0633,
+     "freno": 0.0828,
+     "plazo": 0.0703,
+     "grafico": 0.7837
+    },
+    "quedan": 4,
+    "pb": -1.4
+   },
+   "confirma": true
+  },
+  "fallando|larga": {
+   "n": 13342,
+   "p": {
+    "objetivo": 0.0908,
+    "freno": 0.123,
+    "plazo": 0.0532,
+    "grafico": 0.733
+   },
+   "quedan": 20,
+   "pb": -2.7,
+   "t": -0.85,
+   "despues": {
+    "n": 6486,
+    "p": {
+     "objetivo": 0.0851,
+     "freno": 0.1286,
+     "plazo": 0.0407,
+     "grafico": 0.7456
+    },
+    "quedan": 20,
+    "pb": -0.3
+   },
+   "confirma": true
+  },
+  "llegando|corta": {
+   "n": 13962,
+   "p": {
+    "objetivo": 0.5213,
+    "freno": 0.0084,
+    "plazo": 0.1089,
+    "grafico": 0.3614
+   },
+   "quedan": 7,
+   "pb": -0.1,
+   "t": -0.03,
+   "despues": {
+    "n": 7253,
+    "p": {
+     "objetivo": 0.5158,
+     "freno": 0.0102,
+     "plazo": 0.1089,
+     "grafico": 0.3651
+    },
+    "quedan": 7,
+    "pb": -3.5
+   },
+   "confirma": true
+  },
+  "llegando|larga": {
+   "n": 5861,
+   "p": {
+    "objetivo": 0.6057,
+    "freno": 0.0094,
+    "plazo": 0.0526,
+    "grafico": 0.3324
+   },
+   "quedan": 26,
+   "pb": -8.4,
+   "t": -1.13,
+   "despues": {
+    "n": 2803,
+    "p": {
+     "objetivo": 0.5854,
+     "freno": 0.0064,
+     "plazo": 0.0503,
+     "grafico": 0.3578
+    },
+    "quedan": 26,
+    "pb": 14.2
+   },
+   "confirma": true
+  },
+  "llegando justo|corta": {
+   "n": 6443,
+   "p": {
+    "objetivo": 0.3498,
+    "freno": 0.0039,
+    "plazo": 0.4018,
+    "grafico": 0.2445
+   },
+   "quedan": 5,
+   "pb": 3.9,
+   "t": 1.72,
+   "despues": {
+    "n": 3187,
+    "p": {
+     "objetivo": 0.3404,
+     "freno": 0.0088,
+     "plazo": 0.4085,
+     "grafico": 0.2422
+    },
+    "quedan": 4,
+    "pb": -6.1
+   },
+   "confirma": true
+  },
+  "llegando justo|larga": {
+   "n": 1747,
+   "p": {
+    "objetivo": 0.4253,
+    "freno": 0.0011,
+    "plazo": 0.3188,
+    "grafico": 0.2547
+   },
+   "quedan": 18,
+   "pb": -12.0,
+   "t": -1.89,
+   "despues": {
+    "n": 758,
+    "p": {
+     "objetivo": 0.4288,
+     "freno": 0.0,
+     "plazo": 0.2929,
+     "grafico": 0.2784
+    },
+    "quedan": 18,
+    "pb": 8.2
+   },
+   "confirma": true
+  },
+  "por retirarse|corta": {
+   "n": 10577,
+   "p": {
+    "objetivo": 0.0232,
+    "freno": 0.2486,
+    "plazo": 0.0617,
+    "grafico": 0.6665
+   },
+   "quedan": 2,
+   "pb": -0.9,
+   "t": -0.69,
+   "despues": {
+    "n": 5819,
+    "p": {
+     "objetivo": 0.0253,
+     "freno": 0.259,
+     "plazo": 0.0576,
+     "grafico": 0.6582
+    },
+    "quedan": 2,
+    "pb": 1.1
+   },
+   "confirma": true
+  },
+  "por retirarse|larga": {
+   "n": 6078,
+   "p": {
+    "objetivo": 0.037,
+    "freno": 0.3057,
+    "plazo": 0.0273,
+    "grafico": 0.63
+   },
+   "quedan": 11,
+   "pb": -2.3,
+   "t": -0.66,
+   "despues": {
+    "n": 3130,
+    "p": {
+     "objetivo": 0.0361,
+     "freno": 0.322,
+     "plazo": 0.0214,
+     "grafico": 0.6204
+    },
+    "quedan": 11,
+    "pb": 6.6
+   },
+   "confirma": true
+  },
+  "sin tiempo|corta": {
+   "n": 13658,
+   "p": {
+    "objetivo": 0.0946,
+    "freno": 0.0208,
+    "plazo": 0.4466,
+    "grafico": 0.4381
+   },
+   "quedan": 7,
+   "pb": -2.6,
+   "t": -1.15,
+   "despues": {
+    "n": 6709,
+    "p": {
+     "objetivo": 0.0944,
+     "freno": 0.023,
+     "plazo": 0.4302,
+     "grafico": 0.4525
+    },
+    "quedan": 6,
+    "pb": -2.1
+   },
+   "confirma": true
+  },
+  "sin tiempo|larga": {
+   "n": 2988,
+   "p": {
+    "objetivo": 0.1379,
+    "freno": 0.0104,
+    "plazo": 0.336,
+    "grafico": 0.5157
+   },
+   "quedan": 25,
+   "pb": -5.5,
+   "t": -0.88,
+   "despues": {
+    "n": 1334,
+    "p": {
+     "objetivo": 0.1417,
+     "freno": 0.0052,
+     "plazo": 0.3051,
+     "grafico": 0.548
+    },
+    "quedan": 23,
+    "pb": -1.5
+   },
+   "confirma": true
+  }
+ }
+}
