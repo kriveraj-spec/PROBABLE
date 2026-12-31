@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6508** en 74 tanda(s).
+- Experimentos probados en total: **6509** en 75 tanda(s).
 - Pasaron el diseño: 140. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 140 (nivel de la próxima: 0.0000).
@@ -13,16 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-5797b9b47d | Comprar las fondos de sectores que más se mueven contra su grupo entero 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 52 vs 45 %, +12.2, 0.069 | — | descartada en el diseño |
-| X-a35ef5da65 | Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (sesión después de un feriado bursátil), y mantener 2 sesión(es) | 49 vs 41 %, -9.2, 0.425 | — | descartada en el diseño |
-| X-b46491b5e2 | Comprar las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 3 sesión(es) | 51 vs 42 %, -2.1, 0.204 | — | descartada en el diseño |
-| X-0a20876fe1 | Seguir el movimiento de 5 sesiones de XLK 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 53 vs 53 %, +38.5, 0.124 | — | descartada en el diseño |
-| X-e6ecb77bbf | Comprar BAC contra TLT 2 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 3 sesión(es) | 56 vs 52 %, +47.3, 0.291 | — | descartada en el diseño |
-| X-f70a97e517 | Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 48 vs 43 %, +4.7, 0.136 | — | descartada en el diseño |
-| X-44764a33de | Ir contra el movimiento de 5 sesiones de DIS 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es) | 0 vs 54 %, -87.3, 0.831 | — | descartada en el diseño |
-| X-15f97c9283 | Comprar las fondos de sectores con mejor mes contra su grupo entero 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 42 vs 41 %, -3.8, 0.283 | — | descartada en el diseño |
-| X-25d56b3f22 | Comprar DIS contra TLT 5 sesión(es) antes del evento (sesión después de un feriado bursátil), y mantener 1 sesión(es) | 38 vs 47 %, -18.8, 0.643 | — | descartada en el diseño |
-| X-4ce1246ab2 | Ir contra el movimiento de 5 sesiones de IEF 2 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, y mantener 5 sesión(es) | 62 vs 47 %, +26.9, 0.016 | — | descartada en el diseño |
+| X-810d5913a6 | Ir contra el movimiento de 5 sesiones de IEF 1 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, y mantener 5 sesión(es) | 58 vs 47 %, +14.2, 0.107 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
