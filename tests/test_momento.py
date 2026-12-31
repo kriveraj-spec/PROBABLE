@@ -87,8 +87,20 @@ def test_cuenta_los_momentos_en_simple():
     ops = [{"simbolo": "AMD", "lectura": "tendencia", "plazo": "corta", "momento": "por retirarse", "velas": 5, "vence": 26, "camino": -0.7, "al_freno_pct": -0.4, "al_objetivo_pct": 3.0},
            {"simbolo": "SPY", "lectura": "tendencia", "plazo": "corta", "momento": "en camino", "velas": 2, "vence": 26, "camino": 0.1, "al_freno_pct": -2.0, "al_objetivo_pct": 2.0}]
     x = " ".join(mo.contar(ops, _tabla("por retirarse")))
-    assert "AMD" in x and "1 por retirarse" in x and "1 en camino" in x and "freno" in x
+    assert "AMD" in x and "por retirarse 1" in x and "en camino 1" in x and "freno" in x
     assert mo.contar([], {}) == []
+
+
+def test_la_que_ya_paso_su_freno_se_dice_que_sale_en_la_proxima_revision():
+    o = {"simbolo": "HYG", "lectura": "rebote", "plazo": "corta", "momento": "por retirarse", "velas": 5, "vence": 26, "camino": -1.1, "al_freno_pct": 0.1, "al_objetivo_pct": 0.5}
+    x = " ".join(mo.contar([o], _tabla("por retirarse")))
+    assert "HYG ya pasó su freno" in x and "próxima revisión" in x and "me quedo" not in x
+
+
+def test_con_los_momentos_el_criterio_en_sombra_se_resume_en_una_linea():
+    from probable import criterio as cr
+    f = {"simbolo": "BAT/USD", "lectura": "tendencia", "plazo": "larga", "sigue_abierta": True, "avance": -0.5, "pasos": [{"que": "salir", "por": "hoy no entraría aquí"}]}
+    assert "BAT/USD" in " ".join(cr.contar({"ops": [f]})) and "BAT/USD" not in " ".join(cr.contar({"ops": [f], "momentos": ["x"]}))
 
 
 def test_la_pregunta_de_rivera_se_entiende():
