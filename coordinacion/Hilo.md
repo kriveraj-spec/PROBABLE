@@ -1,8 +1,8 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2026-12-31 15:48 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2026-12-31 20:02 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 170 preguntas, 9.4 % pasó la primera parte del examen; de las ideas sueltas, 1.3 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
+De 170 preguntas, 9.4 % pasó la primera parte del examen; de las ideas sueltas, 1.2 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
@@ -37,5 +37,15 @@ De 170 preguntas, 9.4 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Comprar XLF contra TLT 3 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
   **Probó:** Comprar KRE contra TLT 3 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** sí en 2016–21 (+69 pb por operación, p 0.01); con los años que no había mirado, aguantó. Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (10 en la cola)
 
+- Comprar las fondos de sectores que más se mueven contra su grupo entero 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?
+- Comprar las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
+- Seguir el movimiento de 5 sesiones de SMH 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar BAC contra TLT 2 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 3 sesión(es): ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?
+- Vender las empresas grandes más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
+- Ir contra el movimiento de 5 sesiones de DIS 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Vender las empresas grandes con mejor mes contra su grupo entero 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
+- Comprar DIS contra TLT 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 1 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
+- Ir contra el movimiento de 5 sesiones de IEF 2 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?
