@@ -1,11 +1,11 @@
 {
- "cuando": "2026-12-31T16:17:54+00:00",
+ "cuando": "2026-12-31T16:35:22+00:00",
  "marcador": {
-  "casos": 295,
+  "casos": 297,
   "dias": 3,
-  "criterio_pb": -88.1,
-  "plan_pb": -111.4,
-  "diferencia_pb": 23.2,
+  "criterio_pb": -87.4,
+  "plan_pb": -110.2,
+  "diferencia_pb": 22.9,
   "mejor": 231,
   "igual": 9
  },
@@ -2895,7 +2895,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T16:32:01+00:00",
    "lado": 0.000219,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T15:00:00+00:00",
@@ -2911,7 +2911,8 @@
    "avance": 0.24153168457559362,
    "neto_pb": 20.7,
    "visto": "2026-12-30T16:17:04+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": 55.9
   },
   {
    "id": "0f716656b4",
@@ -2920,7 +2921,7 @@
    "plazo": "corta",
    "abierta": "2026-12-29T16:32:01+00:00",
    "lado": 0.000219,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T15:00:00+00:00",
@@ -2936,7 +2937,8 @@
    "avance": 0.24153168457559362,
    "neto_pb": 20.7,
    "visto": "2026-12-30T16:17:04+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": 55.9
   },
   {
    "id": "83573cd5e3",
@@ -6377,7 +6379,7 @@
    "plazo": "larga",
    "abierta": "2026-12-30T15:32:01+00:00",
    "lado": 0.00010600000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T15:00:00+00:00",
@@ -6393,7 +6395,8 @@
    "avance": -0.23021558578904794,
    "neto_pb": null,
    "visto": "2026-12-31T16:16:59+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -88.5
   },
   {
    "id": "2d064b3f08",
@@ -8152,7 +8155,7 @@
    "plazo": "larga",
    "abierta": "2026-12-31T00:32:01+00:00",
    "lado": 0.007905,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T15:00:00+00:00",
@@ -8168,7 +8171,8 @@
    "avance": -0.6106942579015953,
    "neto_pb": null,
    "visto": "2026-12-31T16:16:59+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -684.9
   },
   {
    "id": "dec1cd3725",
@@ -9165,7 +9169,7 @@
    "plazo": "larga",
    "abierta": "2026-12-31T03:32:01+00:00",
    "lado": 0.0026579999999999998,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T15:30:00+00:00",
@@ -9174,7 +9178,8 @@
     }
    ],
    "avance": -0.39584278991496563,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -358.5
   },
   {
    "id": "0fdf6d4ad7",
@@ -9686,7 +9691,7 @@
    "plazo": "larga",
    "abierta": "2026-12-31T05:02:01+00:00",
    "lado": 0.005556,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T15:00:00+00:00",
@@ -9702,7 +9707,8 @@
    "avance": -0.41579331354952764,
    "neto_pb": null,
    "visto": "2026-12-31T16:16:59+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -420.4
   },
   {
    "id": "80530102fe",
@@ -9858,7 +9864,7 @@
    "plazo": "larga",
    "abierta": "2026-12-31T08:02:01+00:00",
    "lado": 0.004301999999999999,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T15:30:00+00:00",
@@ -9867,7 +9873,8 @@
     }
    ],
    "avance": -0.5482689968920995,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -485.1
   },
   {
    "id": "ba8c55f395",
@@ -10955,6 +10962,30 @@
     }
    ],
    "avance": -0.07414843709048372,
+   "neto_pb": null
+  },
+  {
+   "id": "83896a6850",
+   "simbolo": "CPER",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-31T16:32:01+00:00",
+   "lado": 0.0005070000000000001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "4987f4c2fa",
+   "simbolo": "FCX",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-31T16:32:01+00:00",
+   "lado": 0.000148,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
    "neto_pb": null
   }
  ],
