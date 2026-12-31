@@ -68,7 +68,7 @@ def momentos(ops: list[dict], vs: dict[str, pd.DataFrame], ahora: datetime) -> l
         velas, p = int((v.timestamp > pd.Timestamp(o["vela"])).sum()), float(v.close.iloc[-1])
         k = float(mo.camino(p, o["precio"], o["objetivo"], o["freno"]))
         out.append({x: o[x] for x in ("id", "simbolo", "lectura", "plazo", "vence")} | {
-            "momento": mo.momento(k, listo[s, n], velas / o["vence"]), "camino": round(k, 2), "fuerza": listo[s, n], "velas": velas,
+            "momento": mo.momento(k, listo[s, n], velas / o["vence"]), "camino": round(k, 2), "fuerza": listo[s, n], "velas": velas, "paso": mo.paso(o, p, velas),
             "al_objetivo_pct": round(100 * (o["objetivo"] / p - 1), 2), "al_freno_pct": round(100 * (o["freno"] / p - 1), 2)})
     return out
 

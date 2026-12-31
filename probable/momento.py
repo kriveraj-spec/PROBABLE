@@ -33,6 +33,11 @@ def camino(precio, entrada: float, objetivo: float, freno: float):
     return np.where(a >= 0, a / np.log(objetivo / entrada), -a / np.log(freno / entrada))
 
 
+def paso(o: dict, precio: float, velas: int) -> str | None:
+    """Qué límite de su plan ya cruzó, con el precio sin redondear."""
+    return "su objetivo" if precio >= o["objetivo"] else "su freno" if precio <= o["freno"] else "su plazo" if velas >= o["vence"] else None
+
+
 def momento(camino: float, fuerza: int, gastado: float) -> str:
     if camino >= CERCA:
         return "llegando justo" if gastado >= FINAL else "llegando"
@@ -77,12 +82,16 @@ def explicar(que: str, plazo: str, tabla: dict, cripto: bool) -> str:
     return f"{t} Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida."
 
 
-def contar(ops: list[dict], tabla: dict, k: int = 4) -> list[str]:
+def contar(ops: list[dict], tabla: dict, k: int = 3) -> list[str]:
     """En simple, para el chat y el informe: cuántas hay en cada momento y las que más atención piden."""
     if not ops:
         return []
     n = {q: sum(o["momento"] == q for o in ops) for q in ORDEN}
-    L = [f"Sé cuánto tiempo lleva cada operación y cuánto le queda. De {len(ops)} abiertas: " + ", ".join(f"{v} {q}" for q, v in n.items() if v) + "."]
+    L = [f"Sé cuánto tiempo lleva cada operación y cuánto le queda. De {len(ops)} abiertas: " + ", ".join(f"{q} {v}" for q, v in n.items() if v) + "."]
+    ya = [(o, o["paso"]) for o in ops if o.get("paso")]
+    if ya:
+        L.append("Les toca salir en la próxima revisión con su mercado abierto: " + "; ".join(f"{o['simbolo']} ya pasó {que}" for o, que in ya) + ".")
+    ops = [o for o in ops if not o.get("paso")]
     vistas = set()
     for o in sorted(ops, key=lambda o: (ORDEN.index(o["momento"]), o["camino"])):
         if len(vistas) == k:

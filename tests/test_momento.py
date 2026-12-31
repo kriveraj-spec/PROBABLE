@@ -79,7 +79,7 @@ def test_en_vivo_mira_tambien_las_que_maneja_probable_y_se_puede_guardar():
          "precio": p, "objetivo": p * 1.05, "freno": p * 0.97, "vence": 26, "tarda": 9, "cerrada": None, "maneja": "opciones"}
     otras = [o | {"id": "b", "control": True}, o | {"id": "c", "cerrada": "x"}]
     m = cv.momentos([o, *otras], {"SPY": v}, t[-1].to_pydatetime() + timedelta(minutes=30))
-    assert [x["id"] for x in m] == ["a"] and m[0]["momento"] in mo.MOMENTOS and m[0]["velas"] == 5
+    assert [x["id"] for x in m] == ["a"] and m[0]["momento"] in mo.MOMENTOS and m[0]["velas"] == 5 and m[0]["paso"] is None
     assert json.loads(json.dumps(m)) == m
 
 
@@ -87,8 +87,25 @@ def test_cuenta_los_momentos_en_simple():
     ops = [{"simbolo": "AMD", "lectura": "tendencia", "plazo": "corta", "momento": "por retirarse", "velas": 5, "vence": 26, "camino": -0.7, "al_freno_pct": -0.4, "al_objetivo_pct": 3.0},
            {"simbolo": "SPY", "lectura": "tendencia", "plazo": "corta", "momento": "en camino", "velas": 2, "vence": 26, "camino": 0.1, "al_freno_pct": -2.0, "al_objetivo_pct": 2.0}]
     x = " ".join(mo.contar(ops, _tabla("por retirarse")))
-    assert "AMD" in x and "1 por retirarse" in x and "1 en camino" in x and "freno" in x
+    assert "AMD" in x and "por retirarse 1" in x and "en camino 1" in x and "freno" in x
     assert mo.contar([], {}) == []
+
+
+def test_la_que_ya_paso_su_freno_se_dice_que_sale_en_la_proxima_revision():
+    o = {"simbolo": "HYG", "lectura": "rebote", "plazo": "corta", "momento": "por retirarse", "velas": 5, "vence": 26, "camino": -1.1, "al_freno_pct": 0.1, "al_objetivo_pct": 0.5, "paso": "su freno"}
+    x = " ".join(mo.contar([o], _tabla("por retirarse")))
+    assert "HYG ya pasó su freno" in x and "próxima revisión" in x and "me quedo" not in x
+
+
+def test_casi_tocar_el_freno_no_es_pasarlo():
+    o = {"objetivo": 110.0, "freno": 99.999, "vence": 26}
+    assert mo.paso(o, 100.0, 5) is None and mo.paso(o, 99.999, 5) == "su freno" and mo.paso(o, 110.0, 5) == "su objetivo" and mo.paso(o, 100.0, 26) == "su plazo"
+
+
+def test_con_los_momentos_el_criterio_en_sombra_se_resume_en_una_linea():
+    from probable import criterio as cr
+    f = {"simbolo": "BAT/USD", "lectura": "tendencia", "plazo": "larga", "sigue_abierta": True, "avance": -0.5, "pasos": [{"que": "salir", "por": "hoy no entraría aquí"}]}
+    assert "BAT/USD" in " ".join(cr.contar({"ops": [f]})) and "BAT/USD" not in " ".join(cr.contar({"ops": [f], "momentos": ["x"]}))
 
 
 def test_la_pregunta_de_rivera_se_entiende():
