@@ -1,28 +1,28 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 14:02 Lima (19:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 14:07 Lima (19:07 UTC).
 
-- **Va perdiendo US$ 1,740.24** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,526.23.
+- **Va perdiendo US$ 1,714.54** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,526.23.
 - 149 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 66 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.10 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.55 %, de siempre -1.65 %, SPY -2.24 %.
+Va ganando **la nueva** por 0.10 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.53 %, de siempre -1.63 %, SPY -2.24 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 71 % | -1,377 | 81 % | -954 |
-| bonos | 3 % | -29 | 14 % | -86 |
-| coins | 5 % | -85 | 0 % | +0 |
-| empresas | 5 % | -116 | 0 % | +0 |
-| materias primas | 4 % | +49 | 1 % | -2 |
+| EE. UU. | 71 % | -1,357 | 81 % | -935 |
+| bonos | 3 % | -28 | 14 % | -86 |
+| coins | 5 % | -84 | 0 % | +0 |
+| empresas | 5 % | -115 | 0 % | +0 |
+| materias primas | 4 % | +51 | 1 % | -2 |
 | memecoins | 1 % | -17 | 0 % | +0 |
 | monedas | 1 % | +2 | 0 % | +0 |
-| países | 4 % | -20 | 0 % | +0 |
+| países | 4 % | -19 | 0 % | +0 |
 
 La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte el dinero entre sus libros, cada uno con su regla.
 
@@ -65,14 +65,5 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 ## Última pasada
 
+- Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- SOL/USD: abrí 0 y cerré 1
-- XLE: abrí 1 y cerré 1
-- HYPE/USD: la orden no se llenó; queda para la próxima pasada
-- LDO/USD: la orden no se llenó; queda para la próxima pasada
-- POL/USD: la orden no se llenó; queda para la próxima pasada
-- SLV: abrí 1 y cerré 0
-- UNI/USD: abrí 2 y cerré 0
-- USO: abrí 1 y cerré 0
-- UUP: abrí 1 y cerré 0
-- WIF/USD: la orden no se llenó; queda para la próxima pasada
