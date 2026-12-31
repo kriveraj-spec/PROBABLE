@@ -2,10 +2,12 @@
 
 Escrito por ella el 2026-12-31 07:25 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 143 preguntas, 9.1 % pasó la primera parte del examen; de las ideas sueltas, 1.5 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 13, y por suerte aguanta 1 de cada 20.
+De 144 preguntas, 9.0 % pasó la primera parte del examen; de las ideas sueltas, 1.5 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 13, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
+- **Vio:** Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?
+  **Probó:** Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no alcanzan los casos (17).
 - **Vio:** Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?
   **Probó:** Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es). **Respuesta:** no (+9 pb por operación, p 0.34). Fin de este hilo.
 - **Vio:** Seguir el movimiento de 5 sesiones de GM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?
@@ -34,9 +36,7 @@ De 143 preguntas, 9.1 % pasó la primera parte del examen; de las ideas sueltas,
   **Probó:** Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** sí en 2016–21 (+23 pb por operación, p 0.01); con los años que no había mirado, no aguantó.
 - **Vio:** Vender WFC 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Vender WFC el mismo día del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es). **Respuesta:** sí en 2016–21 (+151 pb por operación, p 0.01); con los años que no había mirado, no aguantó. Fin de este hilo.
-- **Vio:** Comprar las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las fondos de sectores con mejor semana contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** no (-11 pb por operación, p 0.50). Fin de este hilo.
 
 ## Lo que quiere saber ahora (1 en la cola)
 
-- Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?
+- Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?

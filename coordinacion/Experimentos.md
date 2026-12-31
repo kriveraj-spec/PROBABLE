@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6051** en 60 tanda(s).
+- Experimentos probados en total: **6052** en 61 tanda(s).
 - Pasaron el diseño: 136. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 136 (nivel de la próxima: 0.0000).
@@ -13,11 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-e490ba7a02 | Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 75 vs 42 %, -0.6, 0.342 | — | descartada en el diseño |
-| X-148d32e6b4 | Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 76 vs 33 %, +24.6, 0.008 | — | descartada en el diseño |
-| X-f98029f161 | Seguir el movimiento de 5 sesiones de VZ 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 3 sesión(es) | 58 vs 47 %, +21.4, 0.111 | — | descartada en el diseño |
-| X-ae2331fb25 | Seguir el movimiento de 5 sesiones de GM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es) | 65 vs 48 %, +166.7, 0.006 | 39 vs 49 %, -32.1 pb, p 0.624 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-5366d60617 | Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es) | 57 vs 47 %, +9.2, 0.342 | — | descartada en el diseño |
+| X-3b9567a563 | Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 76 vs 38 %, +32.2, 0.007 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
