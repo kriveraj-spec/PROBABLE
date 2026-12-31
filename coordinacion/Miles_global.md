@@ -1,28 +1,28 @@
-# Miles de cuentas en materias primas, monedas, bonos, países y sectores · 31-12 12:15 de Lima (simulación)
+# Miles de cuentas en materias primas, monedas, bonos, países y sectores · 31-12 12:20 de Lima (simulación)
 
 Generado por `herramientas/miles.py`. 2.000 caminos distintos y 500 cuentas que tiran una moneda, US$ 1.000 simulados cada una, y otras 750 sin límite de dinero ni de operaciones, costos incluidos. Ninguna manda órdenes. Los caminos se fijaron antes y no cambian ([protocolo](../investigacion/LAB_MC2.md)).
 
-2.534 cuentas operaron en 2 sesiones. Va ganando el 41 % de los caminos con razones y el 33 % de las que tiran una moneda. Las 20 elegidas van US$ -0.47 por cada 1.000; las monedas elegidas igual, US$ +1.59; SPY, US$ -21.55.
+2.537 cuentas operaron en 2 sesiones. Va ganando el 43 % de los caminos con razones y el 34 % de las que tiran una moneda. Las 20 elegidas van US$ -0.46 por cada 1.000; las monedas elegidas igual, US$ +1.50; SPY, US$ -21.89.
 
-Hoy: 20.714 operaciones nuevas. Con las que venían de sesiones anteriores, 30.707 siguen abiertas, hasta 170 a la vez en un mismo mercado.
+Hoy: 21.309 operaciones nuevas. Con las que venían de sesiones anteriores, 31.001 siguen abiertas, hasta 171 a la vez en un mismo mercado.
 
 ## ¿Suerte o acierto?
 
-- La mejor de todas es camino-1673, US$ +14.37: sigue «lejos de su apertura, 1.5»; todo el día; todos; sale al cierre de mañana; hasta 1 a la vez por mercado. La mejor moneda, sin saber nada, va US$ +20.66.
+- La mejor de todas es camino-1673, US$ +14.46: sigue «lejos de su apertura, 1.5»; todo el día; todos; sale al cierre de mañana; hasta 1 a la vez por mercado. La mejor moneda, sin saber nada, va US$ +20.27.
 - Por eso no se sigue a la mejor de hoy. Cada 20 sesiones se eligen 20 con todo lo anterior y solo cuenta lo que hacen después.
-- Ronda 1: las elegidas llevan US$ -0.47; quitando lo que les dio SPY, US$ -1.08.
+- Ronda 1: las elegidas llevan US$ -0.46; quitando lo que les dio SPY, US$ -1.08.
 
 ## ¿Conviene entrar todas las veces que quiera?
 
-Las 500 cuentas libres ponen US$ 100 en cada entrada, sin tope. Llevan 23.708 operaciones y dejan -28.78 pb por dólar operado, costos incluidos. Las mismas cuentas con tope dejan -8.67. Hoy cada libre llegó a tener abiertos US$ 3.094 en promedio y la que más, US$ 224.400.
-Las 5 libres elegidas llevan US$ -6.64 cada una; las monedas libres elegidas igual, US$ +0.94.
+Las 500 cuentas libres ponen US$ 100 en cada entrada, sin tope. Llevan 23.975 operaciones y dejan -27.36 pb por dólar operado, costos incluidos. Las mismas cuentas con tope dejan -8.01. Hoy cada libre llegó a tener abiertos US$ 3.124 en promedio y la que más, US$ 225.500.
+Las 5 libres elegidas llevan US$ -6.40 cada una; las monedas libres elegidas igual, US$ +0.28.
 
 ## Las elegidas
 
 | cuenta | qué hace | US$ desde que empezó | hoy | operaciones | máximo a la vez en un mercado hoy |
 |---|---|---:|---:|---:|---:|
 | camino-0650 | va en contra de «impulso de 120 min mayor que 2.0»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 1 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
-| camino-0086 | sigue «rompe el rango de la primera media hora con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | -0.65 | -0.28 | 0 | 1 |
+| camino-0086 | sigue «rompe el rango de la primera media hora con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | -0.66 | -0.29 | 0 | 1 |
 | camino-1864 | sigue «rebote desde 2.0 del VWAP»; mediodía; todos; solo si 4 de 7 temporalidades a favor; sale stop 1, objetivo 2, o mañana; hasta 3 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
 | camino-0739 | va en contra de «rebote desde 2.0 del VWAP»; mediodía; materias primas; solo si el mercado va para ese lado; sale stop móvil 1,5, o pasado mañana; hasta 10 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
 | camino-0194 | va en contra de «impulso de 60 min mayor que 2.0»; mañana; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre; hasta 10 a la vez por mercado | -0.19 | +0.00 | 2 | 0 |
@@ -30,28 +30,28 @@ Las 5 libres elegidas llevan US$ -6.64 cada una; las monedas libres elegidas igu
 | camino-0554 | va en contra de «SPY se movió 1.5 y este aún no»; mediodía; países; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
 | camino-0770 | sigue «4 de 6 lecturas juntas»; tarde; sectores; solo si el mercado va para ese lado; sale stop 2, objetivo 1, o mañana; hasta 6 a la vez por mercado | +0.23 | +0.25 | 2 | 2 |
 | camino-1239 | sigue «rompe el extremo del día con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale stop 1, objetivo 2, o mañana; hasta 10 a la vez por mercado | -0.17 | +0.00 | 0 | 0 |
-| camino-1589 | sigue «rompe el extremo del día con volumen 1.5»; mañana; materias primas; solo si el mercado va para ese lado; sale stop 1, objetivo 2, o pasado mañana; hasta 1 a la vez por mercado | -5.50 | -9.71 | 4 | 2 |
-| camino-0338 | sigue «lejos de su apertura, 1.0»; tarde; sectores; sale stop 2, objetivo 1, o mañana; hasta 1 a la vez por mercado | +2.73 | +3.78 | 4 | 1 |
-| camino-0295 | sigue «de los más fuertes o débiles frente a SPY, 2.0»; mañana; países; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | -2.90 | -1.40 | 11 | 6 |
+| camino-1589 | sigue «rompe el extremo del día con volumen 1.5»; mañana; materias primas; solo si el mercado va para ese lado; sale stop 1, objetivo 2, o pasado mañana; hasta 1 a la vez por mercado | -5.08 | -9.29 | 4 | 2 |
+| camino-0338 | sigue «lejos de su apertura, 1.0»; tarde; sectores; sale stop 2, objetivo 1, o mañana; hasta 1 a la vez por mercado | +2.73 | +3.79 | 4 | 1 |
+| camino-0295 | sigue «de los más fuertes o débiles frente a SPY, 2.0»; mañana; países; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | -2.89 | -1.39 | 11 | 6 |
 | camino-0826 | va en contra de «impulso de 120 min mayor que 2.0»; tarde; países; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 3 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
 | camino-0808 | sigue «tendencia, precio a más de 1.5 del VWAP»; tarde; todos; solo si el mercado va para ese lado; sale stop 1, objetivo 2, o pasado mañana; hasta 10 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
-| camino-0898 | va en contra de «impulso de 60 min mayor que 1.0»; todo el día; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 6 a la vez por mercado | -2.09 | -1.30 | 8 | 8 |
+| camino-0898 | va en contra de «impulso de 60 min mayor que 1.0»; todo el día; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 6 a la vez por mercado | -2.20 | -1.42 | 8 | 8 |
 | camino-1178 | va en contra de «impulso de 60 min mayor que 2.0»; mediodía; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; hasta 6 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
 | camino-1826 | va en contra de «4 de 6 lecturas juntas»; mediodía; materias primas; solo si 4 de 7 temporalidades a favor; sale al cierre de mañana; hasta 3 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
 | camino-1269 | va en contra de «rebote desde 2.0 del VWAP»; mañana; materias primas; sale stop 2, objetivo 1, o al cierre; hasta 6 a la vez por mercado | +0.00 | +0.00 | 0 | 0 |
-| camino-1704 | va en contra de «impulso de 120 min mayor que 1.0»; tarde; todos; solo si 4 de 7 temporalidades a favor; sale al cierre de mañana; hasta 10 a la vez por mercado | +0.85 | +0.88 | 2 | 2 |
+| camino-1704 | va en contra de «impulso de 120 min mayor que 1.0»; tarde; todos; solo si 4 de 7 temporalidades a favor; sale al cierre de mañana; hasta 10 a la vez por mercado | +0.82 | +0.85 | 2 | 2 |
 | camino-0884 | va en contra de «rebote desde 1.5 del VWAP»; todo el día; materias primas; sale stop 1, objetivo 2, o pasado mañana; hasta 10 a la vez por mercado | -1.75 | -1.75 | 4 | 3 |
-| camino-0086-libre | sigue «rompe el rango de la primera media hora con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; entra todas las veces que quiera | -2.35 | -1.00 | 0 | 1 |
+| camino-0086-libre | sigue «rompe el rango de la primera media hora con volumen 1.5»; tarde; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre de pasado mañana; entra todas las veces que quiera | -2.39 | -1.03 | 0 | 1 |
 | camino-0194-libre | va en contra de «impulso de 60 min mayor que 2.0»; mañana; sectores; solo si 4 de 7 temporalidades a favor; sale al cierre; entra todas las veces que quiera | -1.03 | +0.00 | 3 | 0 |
-| camino-0295-libre | sigue «de los más fuertes o débiles frente a SPY, 2.0»; mañana; países; sale al cierre de pasado mañana; entra todas las veces que quiera | -55.60 | -24.59 | 34 | 31 |
-| camino-0338-libre | sigue «lejos de su apertura, 1.0»; tarde; sectores; sale stop 2, objetivo 1, o mañana; entra todas las veces que quiera | +25.77 | +45.34 | 58 | 18 |
+| camino-0295-libre | sigue «de los más fuertes o débiles frente a SPY, 2.0»; mañana; países; sale al cierre de pasado mañana; entra todas las veces que quiera | -54.49 | -23.47 | 34 | 31 |
+| camino-0338-libre | sigue «lejos de su apertura, 1.0»; tarde; sectores; sale stop 2, objetivo 1, o mañana; entra todas las veces que quiera | +25.89 | +45.46 | 58 | 18 |
 | camino-0196-libre | va en contra de «impulso de 120 min mayor que 2.0»; tarde; sectores; solo si el mercado va para ese lado; sale al cierre de pasado mañana; entra todas las veces que quiera | +0.00 | +0.00 | 0 | 0 |
 
 ## ¿Se cumplió el porqué?
 
 Cada caso es la primera vez del día que una lectura habla de un activo. Se cumple si a las 2 horas el precio fue hacia donde decía, aparte de lo que se movió SPY y sin contar costos. Adivinar da cerca de 50 %.
 
-En total se cumplió el 58 % de 872 casos.
+En total se cumplió el 58 % de 880 casos.
 
 | porqué | hacia dónde | casos | se cumplió | en la historia | esperaba (pb) | se movió (pb) |
 |---|---|---:|---:|---:|---:|---:|
@@ -61,12 +61,12 @@ En total se cumplió el 58 % de 872 casos.
 | lejos de su apertura, 1.0 | a la baja | 29 | 83 % | 48.9 % | +0.2 | +23.7 |
 | SPY se movió 1.0 y este aún no | a la baja | 20 | 85 % | 50.2 % | +0.0 | +19.7 |
 | de los más fuertes o débiles frente a SPY, 2.0 | a la baja | 9 | 100 % | 48.7 % | -0.5 | +20.4 |
-| tendencia, precio a más de 0.25 del VWAP | a la baja | 31 | 74 % | 48.8 % | +0.1 | +22.9 |
+| tendencia, precio a más de 0.25 del VWAP | a la baja | 32 | 75 % | 48.8 % | +0.1 | +23.6 |
 | SPY se movió 1.5 y este aún no | a la baja | 7 | 100 % | 50.0 % | -0.4 | +20.4 |
+| 4 de 6 lecturas juntas | a la baja | 13 | 85 % | 48.0 % | -0.1 | +25.4 |
 | 3 de 6 lecturas juntas | a la baja | 24 | 75 % | 48.7 % | +0.2 | +19.8 |
 | 5 de 7 temporalidades de acuerdo | a la baja | 21 | 76 % | 49.4 % | -0.1 | +30.5 |
 | 6 de 7 temporalidades de acuerdo | a la baja | 9 | 89 % | 50.2 % | +0.5 | +26.9 |
-| 4 de 6 lecturas juntas | a la baja | 12 | 83 % | 48.0 % | -0.1 | +25.9 |
 | de los más fuertes o débiles frente a SPY, 1.0 | al alza | 9 | 22 % | 50.0 % | +0.7 | -16.5 |
 | 4 de 7 temporalidades de acuerdo | al alza | 22 | 32 % | 50.2 % | -0.3 | -11.5 |
 | tendencia, precio a más de 1.0 del VWAP | al alza | 3 | 0 % | 49.4 % | +0.2 | -46.8 |
@@ -75,8 +75,8 @@ En total se cumplió el 58 % de 872 casos.
 | de los más fuertes o débiles frente a SPY, 2.0 | al alza | 8 | 12 % | 50.1 % | +0.5 | -23.6 |
 | impulso de 30 min mayor que 2.0 | al alza | 5 | 0 % | 49.7 % | +0.6 | -44.6 |
 | tendencia, precio a más de 0.25 del VWAP | al alza | 23 | 26 % | 49.5 % | -0.2 | -29.9 |
-| impulso de 30 min mayor que 1.0 | al alza | 24 | 25 % | 49.5 % | -0.1 | -23.2 |
 | lejos de su apertura, 2.0 | al alza | 10 | 10 % | 49.2 % | -0.1 | -25.1 |
+| impulso de 30 min mayor que 1.0 | al alza | 25 | 24 % | 49.5 % | -0.1 | -23.6 |
 | lejos de su apertura, 1.5 | al alza | 11 | 9 % | 49.6 % | +0.2 | -34.1 |
 | lejos de su apertura, 1.0 | al alza | 17 | 12 % | 49.7 % | -0.1 | -37.6 |
 
