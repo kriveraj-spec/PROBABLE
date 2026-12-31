@@ -1,31 +1,2387 @@
 {
- "preregistrado": "2026-12-31T07:25:29+00:00",
- "semilla": 202612310728,
+ "preregistrado": "2026-12-31T11:45:35+00:00",
+ "semilla": 202612311145,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-a36def2880",
-   "preregistrado": "2026-12-31T07:25:29+00:00",
+   "id": "X-7d170e882b",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
    "version": 1,
-   "semilla": 202612310728,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "@acciones:movido",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Vender las empresas grandes que más se mueven contra su grupo entero 2 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.205,
+   "porque": "curiosidad 0.20; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-43d8b7428f",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@sectores:mejor252",
+    "desfase": 3,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Vender las fondos de sectores con mejor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.207,
+   "porque": "curiosidad 0.21; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-1d99abd151",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "@sectores:lejos",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores más lejos de su máximo del año contra su grupo entero el mismo día del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.239,
+   "porque": "curiosidad 0.24; mi memoria dice que X-f401f997b6 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-ba3ebf1226",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "@sectores:calmado",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.202,
+   "porque": "curiosidad 0.20; vecino de LAB-74; mi memoria dice que X-a1e128400c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-0ef8626a47",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "MCD",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender MCD 1 sesión(es) después del evento (sesión después de un feriado bursátil), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.258,
+   "porque": "curiosidad 0.26; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-29e68f1268",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
    "espec": {
     "evento": "cupones",
-    "activo": "@sectores:mejor252",
+    "activo": "GDX",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "castigado"
+   },
+   "descripcion": "Comprar GDX el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.267,
+   "porque": "curiosidad 0.27"
+  },
+  {
+   "id": "X-f8bc150a01",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*min20",
+    "activo": "XLF",
+    "desfase": 3,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar XLF 2 cierre(s) después de que cierra en su mínimo de 20 sesiones, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.286,
+   "porque": "curiosidad 0.29"
+  },
+  {
+   "id": "X-33dcab5bbb",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*macd_arriba",
+    "activo": "SMH",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "vs_SPY",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Comprar SMH contra SPY 1 cierre(s) después de que su MACD cruza hacia arriba, solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.263,
+   "porque": "curiosidad 0.26"
+  },
+  {
+   "id": "X-f1f922e9c9",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "@acciones:lejos",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las empresas grandes más lejos de su máximo del año contra su grupo entero el mismo día del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.193,
+   "porque": "curiosidad 0.19; vecino de LAB-74; mi memoria dice que X-a1e128400c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-31d41835a7",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max20",
+    "activo": "IEF",
+    "desfase": 2,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar IEF 1 cierre(s) después de que cierra en su máximo de 20 sesiones, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.327,
+   "porque": "curiosidad 0.33; mi memoria dice que X-a8e6b3cb17 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-2643038111",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "SPY",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "sigue5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de SPY 1 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.3,
+   "porque": "curiosidad 0.30; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-3b7f0c9f66",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "@acciones:mejor252",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las empresas grandes con mejor año contra su grupo entero el mismo día del evento (primer día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.192,
+   "porque": "curiosidad 0.19; mi memoria dice que X-a1e128400c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-74d0f7b575",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*min20",
+    "activo": "SMH",
+    "desfase": 3,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender SMH 2 cierre(s) después de que cierra en su mínimo de 20 sesiones, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.327,
+   "porque": "curiosidad 0.33; mi memoria dice que X-a8e6b3cb17 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-90f95f320e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "MMM",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "vs_TLT",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Comprar MMM contra TLT 5 sesión(es) antes del evento (último día hábil del trimestre), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.264,
+   "porque": "curiosidad 0.26; mi memoria dice que X-c7f103827c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-bc4586746f",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@acciones:mejor20",
+    "desfase": 3,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Comprar las empresas grandes con mejor mes contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es)",
+   "curiosidad": 0.192,
+   "porque": "curiosidad 0.19; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-44b7e80a34",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "@acciones:calmado",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las empresas grandes más tranquilas contra su grupo entero el mismo día del evento (último día hábil del trimestre), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.18,
+   "porque": "curiosidad 0.18; mi memoria dice que X-217c7cee2f se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-6bcde7a8a0",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fomc",
+    "activo": "@sectores:peor20",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores con peor mes contra su grupo entero 5 sesión(es) antes del evento (día de anuncio de la Fed), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.223,
+   "porque": "curiosidad 0.22; vecino de LAB-44"
+  },
+  {
+   "id": "X-648a0a3319",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*tres_caidas",
+    "activo": "DIA",
+    "desfase": 2,
+    "dias": 2,
+    "modo": "revierte5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de DIA 1 cierre(s) después de que cae tres sesiones seguidas, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.303,
+   "porque": "curiosidad 0.30"
+  },
+  {
+   "id": "X-1fc1867181",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "TSLA",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "sigue5",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de TSLA 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.282,
+   "porque": "curiosidad 0.28"
+  },
+  {
+   "id": "X-19617e5171",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "quincena",
+    "activo": "@acciones:mejor20",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Comprar las empresas grandes con mejor mes contra su grupo entero el mismo día del evento (aportes quincenales a planes de jubilación (día 15)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.185,
+   "porque": "curiosidad 0.18"
+  },
+  {
+   "id": "X-193a572c12",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@acciones:peor20",
     "desfase": -2,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.232,
+   "porque": "curiosidad 0.23; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-e42ad49f91",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*macd_abajo",
+    "activo": "DIA",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "vs_TLT",
+    "filtro": "bonos_arriba"
+   },
+   "descripcion": "Comprar DIA contra TLT 1 cierre(s) después de que su MACD cruza hacia abajo, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.311,
+   "porque": "curiosidad 0.31"
+  },
+  {
+   "id": "X-a0047cd7a1",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "TSLA",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "revierte5",
+    "filtro": "castigado"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de TSLA 1 sesión(es) después del evento (sesión antes de un feriado bursátil), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.292,
+   "porque": "curiosidad 0.29; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-365bf3d7c7",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "WMT",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "castigado"
+   },
+   "descripcion": "Comprar WMT contra TLT 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.274,
+   "porque": "curiosidad 0.27"
+  },
+  {
+   "id": "X-72745d2b2e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "GLD",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "sigue5",
+    "filtro": "castigado"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de GLD 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.271,
+   "porque": "curiosidad 0.27"
+  },
+  {
+   "id": "X-e7e0f65bba",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "UNG",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "castigado"
+   },
+   "descripcion": "Comprar UNG 5 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.267,
+   "porque": "curiosidad 0.27; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-94ac9d44d0",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "@acciones:lejos",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "bonos_arriba"
+   },
+   "descripcion": "Vender las empresas grandes más lejos de su máximo del año contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.19,
+   "porque": "curiosidad 0.19; mi memoria dice que X-538a738564 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-4d8c429ed4",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bonos_saltan",
+    "activo": "@acciones:peor252",
+    "desfase": 3,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "bonos_arriba"
+   },
+   "descripcion": "Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 1.0,
+   "porque": "sigo la pista de X-1ca1e6eeaf (p 0.000 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
+  },
+  {
+   "id": "X-5b3ba34260",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "XOM",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "revierte5",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de XOM 5 sesión(es) antes del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.259,
+   "porque": "curiosidad 0.26; mi memoria dice que X-8dcd13d1f4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-134f39cab8",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@sectores:mejor252",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las fondos de sectores con mejor año contra su grupo entero 3 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.199,
+   "porque": "curiosidad 0.20; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-badf2b1fe9",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*tres_caidas",
+    "activo": "XLB",
+    "desfase": 3,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar XLB contra TLT 2 cierre(s) después de que cae tres sesiones seguidas, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.305,
+   "porque": "curiosidad 0.31"
+  },
+  {
+   "id": "X-11aab3ded2",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "LQD",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "vol_alta"
+   },
+   "descripcion": "Vender LQD 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.267,
+   "porque": "curiosidad 0.27; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-2b000ce0f5",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "AMZN",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "castigado"
+   },
+   "descripcion": "Vender AMZN 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.262,
+   "porque": "curiosidad 0.26"
+  },
+  {
+   "id": "X-f42eb61a7d",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "NVDA",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "vs_TLT",
+    "filtro": "castigado"
+   },
+   "descripcion": "Comprar NVDA contra TLT 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.321,
+   "porque": "curiosidad 0.32; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-66b7fe3ba5",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "XLV",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "revierte5",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de XLV 5 sesión(es) antes del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.269,
+   "porque": "curiosidad 0.27; mi memoria dice que X-8dcd13d1f4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-8a743439c9",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "@sectores:peor20",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores con peor mes contra su grupo entero 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.178,
+   "porque": "curiosidad 0.18"
+  },
+  {
+   "id": "X-613a7399e6",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*salto_abajo",
+    "activo": "USO",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "vs_TLT",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar USO contra TLT 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.288,
+   "porque": "curiosidad 0.29"
+  },
+  {
+   "id": "X-eb7a573306",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*min20",
+    "activo": "QQQ",
+    "desfase": 3,
+    "dias": 3,
+    "modo": "sigue5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de QQQ 2 cierre(s) después de que cierra en su mínimo de 20 sesiones, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.274,
+   "porque": "curiosidad 0.27"
+  },
+  {
+   "id": "X-c654f99416",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "XLB",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "sigue5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de XLB 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.262,
+   "porque": "curiosidad 0.26; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-72fa368938",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "IBM",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "sigue5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de IBM 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 1 sesión(es)",
+   "curiosidad": 0.262,
+   "porque": "curiosidad 0.26"
+  },
+  {
+   "id": "X-c573b81a26",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*min20",
+    "activo": "QQQ",
+    "desfase": 2,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar QQQ contra TLT 1 cierre(s) después de que cierra en su mínimo de 20 sesiones, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.302,
+   "porque": "curiosidad 0.30; mi memoria dice que X-536227fdd4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-ad96b9644e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "IWM",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "castigado"
+   },
+   "descripcion": "Comprar IWM contra TLT 1 sesión(es) antes del evento (último día hábil del trimestre), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.264,
+   "porque": "curiosidad 0.26; mi memoria dice que X-8193676e51 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-853ebaec2e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "reembolso",
+    "activo": "@acciones:lejos",
+    "desfase": -1,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes más lejos de su máximo del año contra su grupo entero 1 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.195,
+   "porque": "curiosidad 0.19"
+  },
+  {
+   "id": "X-a7164d822a",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max252",
+    "activo": "XLE",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar XLE contra TLT 2 cierre(s) después de que cierra en su máximo de un año, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.326,
+   "porque": "curiosidad 0.33; mi memoria dice que X-e731c81c1c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-38b1fff3fd",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@acciones:mejor5",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las empresas grandes con mejor semana contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.21,
+   "porque": "curiosidad 0.21; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-08a7ec928c",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "FXI",
+    "desfase": 1,
+    "dias": 3,
+    "modo": "vs_TLT",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar FXI contra TLT 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.258,
+   "porque": "curiosidad 0.26; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-9125dd9395",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fomc",
+    "activo": "@sectores:peor5",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores con peor semana contra su grupo entero 5 sesión(es) antes del evento (día de anuncio de la Fed), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.2,
+   "porque": "curiosidad 0.20; vecino de LAB-44"
+  },
+  {
+   "id": "X-15caa3ff39",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max252",
+    "activo": "MA",
+    "desfase": 2,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar MA contra TLT 1 cierre(s) después de que cierra en su máximo de un año, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.28,
+   "porque": "curiosidad 0.28; mi memoria dice que X-536227fdd4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-d8f62e4484",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "@acciones:cerca",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las empresas grandes más cerca de su máximo del año contra su grupo entero el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.212,
+   "porque": "curiosidad 0.21; mi memoria dice que X-538a738564 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-3ef8a668d6",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "DIA",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Comprar DIA contra TLT 5 sesión(es) antes del evento (último día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.281,
+   "porque": "curiosidad 0.28; vecino de LAB-74; mi memoria dice que X-8193676e51 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-e85b530cfd",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fomc",
+    "activo": "@sectores:peor20",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las fondos de sectores con peor mes contra su grupo entero 2 sesión(es) antes del evento (día de anuncio de la Fed), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.187,
+   "porque": "curiosidad 0.19; vecino de LAB-44; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-7861eb9198",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@acciones:calmado",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las empresas grandes más tranquilas contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.216,
+   "porque": "curiosidad 0.22; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-33c84ba17f",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*salto_abajo",
+    "activo": "BAC",
+    "desfase": 3,
+    "dias": 1,
+    "modo": "vs_TLT",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Comprar BAC contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, y mantener 1 sesión(es)",
+   "curiosidad": 0.363,
+   "porque": "curiosidad 0.36; mi memoria dice que X-ae2331fb25 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-9826d75a62",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "@sectores:calmado",
+    "desfase": -2,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.198,
+   "porque": "curiosidad 0.20"
+  },
+  {
+   "id": "X-d862c203d4",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*macd_abajo",
+    "activo": "XLU",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender XLU 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.277,
+   "porque": "curiosidad 0.28"
+  },
+  {
+   "id": "X-106eba5337",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@sectores:peor252",
+    "desfase": 3,
     "dias": 1,
     "modo": "largo",
     "filtro": "spy_abajo"
    },
-   "descripcion": "Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.8,
-   "porque": "«Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-1894af9d06",
-    "de_que": "Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)",
-    "raiz": "X-4fa19def5e",
-    "nivel": 5,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
+   "descripcion": "Comprar las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.226,
+   "porque": "curiosidad 0.23; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-82d2d8dea2",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "ipc",
+    "activo": "@acciones:cerca",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las empresas grandes más cerca de su máximo del año contra su grupo entero 5 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.183,
+   "porque": "curiosidad 0.18"
+  },
+  {
+   "id": "X-7e059d923e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fomc",
+    "activo": "SMH",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar SMH 1 sesión(es) después del evento (día de anuncio de la Fed), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.274,
+   "porque": "curiosidad 0.27; vecino de LAB-44"
+  },
+  {
+   "id": "X-ff712601bd",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "ipc",
+    "activo": "@sectores:lejos",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores más lejos de su máximo del año contra su grupo entero 1 sesión(es) después del evento (publicación del IPC (inflación, 8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.215,
+   "porque": "curiosidad 0.21"
+  },
+  {
+   "id": "X-6db4366b20",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "inicio_mes",
+    "activo": "IWM",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Comprar IWM 1 sesión(es) antes del evento (primer día hábil del mes), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.259,
+   "porque": "curiosidad 0.26; mi memoria dice que X-8193676e51 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-02d752d4c7",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "@acciones:peor20",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.215,
+   "porque": "curiosidad 0.21; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-8997110775",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@acciones:peor20",
+    "desfase": 2,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Comprar las empresas grandes con peor mes contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.184,
+   "porque": "curiosidad 0.18; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-16560782d5",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "@acciones:peor252",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "bonos_arriba"
+   },
+   "descripcion": "Comprar las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.182,
+   "porque": "curiosidad 0.18"
+  },
+  {
+   "id": "X-93599b55c6",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*macd_arriba",
+    "activo": "@sectores",
+    "desfase": 3,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores contra su grupo entero 2 cierre(s) después de que su MACD cruza hacia arriba, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.21,
+   "porque": "curiosidad 0.21"
+  },
+  {
+   "id": "X-3c592a1de6",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "@sectores:mejor252",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Vender las fondos de sectores con mejor año contra su grupo entero 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 3 sesión(es)",
+   "curiosidad": 0.189,
+   "porque": "curiosidad 0.19; mi memoria dice que X-5fbcfde37d se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-fd7e5ba93a",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "BAC",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "vs_SPY",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar BAC contra SPY 2 sesión(es) antes del evento (último día hábil del trimestre), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.288,
+   "porque": "curiosidad 0.29; mi memoria dice que X-cea1a677b6 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-3f58e98408",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "TSLA",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "vs_TLT",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar TSLA contra TLT 5 sesión(es) antes del evento (último día hábil del trimestre), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.289,
+   "porque": "curiosidad 0.29; mi memoria dice que X-8193676e51 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-283075e638",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "GE",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "vs_TLT",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar GE contra TLT 5 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.261,
+   "porque": "curiosidad 0.26; mi memoria dice que X-d14d7e97df se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-11af86c445",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fomc",
+    "activo": "@sectores:peor5",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las fondos de sectores con peor semana contra su grupo entero 1 sesión(es) después del evento (día de anuncio de la Fed), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.186,
+   "porque": "curiosidad 0.19; vecino de LAB-44; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-5146becbe1",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "@sectores:mejor252",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Vender las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.197,
+   "porque": "curiosidad 0.20; vecino de LAB-50; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-fa43b18188",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "@sectores:cerca",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores más cerca de su máximo del año contra su grupo entero el mismo día del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.247,
+   "porque": "curiosidad 0.25"
+  },
+  {
+   "id": "X-9510a6b82f",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@sectores:peor5",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores con peor semana contra su grupo entero 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.185,
+   "porque": "curiosidad 0.18"
+  },
+  {
+   "id": "X-8d5ab4af7b",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@sectores:peor5",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores con peor semana contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.204,
+   "porque": "curiosidad 0.20"
+  },
+  {
+   "id": "X-52786da473",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "DE",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "sigue5",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de DE el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.281,
+   "porque": "curiosidad 0.28"
+  },
+  {
+   "id": "X-938655ab92",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max20",
+    "activo": "DIA",
+    "desfase": 3,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "vol_alta"
+   },
+   "descripcion": "Comprar DIA 2 cierre(s) después de que cierra en su máximo de 20 sesiones, solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
+   "curiosidad": 0.262,
+   "porque": "curiosidad 0.26; mi memoria dice que X-58a2ce25dc se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-d48966c447",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@sectores:peor252",
+    "desfase": 3,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.208,
+   "porque": "curiosidad 0.21; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-a180eb9700",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bonos_saltan",
+    "activo": "@acciones:peor252",
+    "desfase": 2,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "bonos_arriba"
+   },
+   "descripcion": "Vender las empresas grandes con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 1.0,
+   "porque": "sigo la pista de X-1ca1e6eeaf (p 0.000 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
+  },
+  {
+   "id": "X-99c68c6769",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "@acciones:peor252",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "bonos_arriba"
+   },
+   "descripcion": "Vender las empresas grandes con peor año contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.196,
+   "porque": "curiosidad 0.20; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-e8d3be188e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "@sectores:mejor5",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.195,
+   "porque": "curiosidad 0.19; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-cbd306cb6e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "@acciones:movido",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes que más se mueven contra su grupo entero 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.219,
+   "porque": "curiosidad 0.22; vecino de LAB-50; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-9b0bd21c98",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bonos_saltan",
+    "activo": "@acciones:peor252",
+    "desfase": 2,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Vender las empresas grandes con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, y mantener 2 sesión(es)",
+   "curiosidad": 0.999,
+   "porque": "sigo la pista de X-8bb582405c (p 0.001 en 2016–21): cambio una sola cosa para ver si el efecto es real o casualidad"
+  },
+  {
+   "id": "X-5c3402347d",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "@sectores:mejor20",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las fondos de sectores con mejor mes contra su grupo entero el mismo día del evento (vencimiento mensual de opciones (tercer viernes)), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.191,
+   "porque": "curiosidad 0.19; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-fb731be4e4",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "cupones",
+    "activo": "SBUX",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender SBUX 5 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.26,
+   "porque": "curiosidad 0.26"
+  },
+  {
+   "id": "X-1edd55cd3e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "FCX",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar FCX contra TLT 5 sesión(es) antes del evento (último día hábil del mes), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.264,
+   "porque": "curiosidad 0.26; vecino de LAB-74; mi memoria dice que X-c7f103827c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-f7e4c9909d",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*salto_abajo",
+    "activo": "COST",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "sigue5",
+    "filtro": "castigado"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de COST 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.268,
+   "porque": "curiosidad 0.27; mi memoria dice que X-ae2331fb25 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-76d4d18d09",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@sectores:mejor5",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores con mejor semana contra su grupo entero 3 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.181,
+   "porque": "curiosidad 0.18; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-0a7507d934",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "dividendo_spy",
+    "activo": "@acciones:mejor5",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes con mejor semana contra su grupo entero 2 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.214,
+   "porque": "curiosidad 0.21; mi memoria dice que X-cea1a677b6 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-c3643fa417",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "@sectores:peor20",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores con peor mes contra su grupo entero 3 sesión(es) antes del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.251,
+   "porque": "curiosidad 0.25; mi memoria dice que X-f401f997b6 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-85809d4c9b",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*salto_abajo",
+    "activo": "XLF",
+    "desfase": 2,
+    "dias": 2,
+    "modo": "sigue5",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de XLF 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.258,
+   "porque": "curiosidad 0.26; mi memoria dice que X-ae2331fb25 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-76b78b587a",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@sectores:movido",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las fondos de sectores que más se mueven contra su grupo entero el mismo día del evento (informe de empleo (8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.213,
+   "porque": "curiosidad 0.21; mi memoria dice que X-6b268c8237 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-253cfb934a",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "@sectores:peor20",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Vender las fondos de sectores con peor mes contra su grupo entero 1 sesión(es) después del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.182,
+   "porque": "curiosidad 0.18; vecino de LAB-50; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-1fd6de2e75",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "SBUX",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "revierte5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de SBUX el mismo día del evento (sesión antes de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.265,
+   "porque": "curiosidad 0.26"
+  },
+  {
+   "id": "X-7129e6d91d",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "VZ",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "tend_arriba"
+   },
+   "descripcion": "Comprar VZ contra TLT 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.263,
+   "porque": "curiosidad 0.26; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-dd96b297b5",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "F",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "vs_SPY",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar F contra SPY 2 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 1 sesión(es)",
+   "curiosidad": 0.27,
+   "porque": "curiosidad 0.27; vecino de LAB-50; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-63c1895dda",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "@acciones:peor5",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "bonos_arriba"
+   },
+   "descripcion": "Comprar las empresas grandes con peor semana contra su grupo entero 3 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.184,
+   "porque": "curiosidad 0.18; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-7a04ae3069",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "FXI",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar FXI 5 sesión(es) antes del evento (último día hábil del trimestre), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.277,
+   "porque": "curiosidad 0.28; mi memoria dice que X-cea1a677b6 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-6caf45a976",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@sectores:movido",
+    "desfase": -3,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las fondos de sectores que más se mueven contra su grupo entero 3 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.212,
+   "porque": "curiosidad 0.21; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-85f1a6d27b",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "SBUX",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "vs_SPY",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar SBUX contra SPY el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.275,
+   "porque": "curiosidad 0.28; mi memoria dice que X-d14d7e97df se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-749b5337bc",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "EWZ",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "vs_SPY",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar EWZ contra SPY 1 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.296,
+   "porque": "curiosidad 0.30; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-06dd68155e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "@sectores:lejos",
+    "desfase": -1,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero 1 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.213,
+   "porque": "curiosidad 0.21; vecino de LAB-50; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-9a670d587e",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "@acciones:calmado",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) después del evento (sesión antes de un feriado bursátil), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.219,
+   "porque": "curiosidad 0.22; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-785656f818",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*min20",
+    "activo": "@acciones",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las empresas grandes contra su grupo entero 2 cierre(s) después de que cierra en su mínimo de 20 sesiones, solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.189,
+   "porque": "curiosidad 0.19; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-4be5c29768",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max252",
+    "activo": "CVX",
+    "desfase": 2,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Comprar CVX contra TLT 1 cierre(s) después de que cierra en su máximo de un año, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.327,
+   "porque": "curiosidad 0.33; mi memoria dice que X-5d0e9e3e96 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-430e110d70",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "SMH",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "revierte5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de SMH el mismo día del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.262,
+   "porque": "curiosidad 0.26; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-fb93d6a40b",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "ipc",
+    "activo": "@sectores:peor20",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Comprar las fondos de sectores con peor mes contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.188,
+   "porque": "curiosidad 0.19"
+  },
+  {
+   "id": "X-a4a750315f",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "MCD",
+    "desfase": -5,
+    "dias": 5,
+    "modo": "revierte5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de MCD 5 sesión(es) antes del evento (último día hábil del trimestre), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.272,
+   "porque": "curiosidad 0.27; mi memoria dice que X-8dcd13d1f4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-75a526c183",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "@sectores:peor252",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las fondos de sectores con peor año contra su grupo entero el mismo día del evento (sesión antes de un feriado bursátil), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.223,
+   "porque": "curiosidad 0.22; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-28d51ba623",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "bolsa_cae",
+    "activo": "@acciones:lejos",
+    "desfase": 3,
+    "dias": 5,
+    "modo": "largo",
+    "filtro": "spy_arriba"
+   },
+   "descripcion": "Comprar las empresas grandes más lejos de su máximo del año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.201,
+   "porque": "curiosidad 0.20; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-34550e37a0",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*salto_abajo",
+    "activo": "@acciones",
+    "desfase": 2,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes contra su grupo entero 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.189,
+   "porque": "curiosidad 0.19; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-f35646653f",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fomc",
+    "activo": "@acciones:mejor252",
+    "desfase": 1,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Vender las empresas grandes con mejor año contra su grupo entero 1 sesión(es) después del evento (día de anuncio de la Fed), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.191,
+   "porque": "curiosidad 0.19; vecino de LAB-44; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-d6ca762571",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "@acciones:peor252",
+    "desfase": 0,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes con peor año contra su grupo entero el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.204,
+   "porque": "curiosidad 0.20; mi memoria dice que X-538a738564 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-1790bba903",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "@acciones:mejor5",
+    "desfase": 0,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes con mejor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.18,
+   "porque": "curiosidad 0.18; mi memoria dice que X-217c7cee2f se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-806c9a63c7",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex_trimestral",
+    "activo": "@acciones:peor252",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las empresas grandes con peor año contra su grupo entero 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.181,
+   "porque": "curiosidad 0.18; mi memoria dice que X-d14d7e97df se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-60dbc3b786",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "@sectores:peor20",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Comprar las fondos de sectores con peor mes contra su grupo entero 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 3 sesión(es)",
+   "curiosidad": 0.179,
+   "porque": "curiosidad 0.18; mi memoria dice que X-538a738564 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-fc9261a404",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*calma",
+    "activo": "SMH",
+    "desfase": 2,
+    "dias": 5,
+    "modo": "vs_TLT",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Comprar SMH contra TLT 1 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, y mantener 5 sesión(es)",
+   "curiosidad": 0.29,
+   "porque": "curiosidad 0.29"
+  },
+  {
+   "id": "X-b8a1b156d2",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "dividendo_spy",
+    "activo": "@acciones:mejor5",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las empresas grandes con mejor semana contra su grupo entero 1 sesión(es) después del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.198,
+   "porque": "curiosidad 0.20; mi memoria dice que X-c55a0119a6 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-f718f9d840",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*macd_abajo",
+    "activo": "@sectores",
+    "desfase": 3,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las fondos de sectores contra su grupo entero 2 cierre(s) después de que su MACD cruza hacia abajo, solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.187,
+   "porque": "curiosidad 0.19"
+  },
+  {
+   "id": "X-84c589481b",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "@acciones:calmado",
+    "desfase": -1,
+    "dias": 3,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) antes del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.188,
+   "porque": "curiosidad 0.19; vecino de LAB-74; mi memoria dice que X-a1e128400c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-3bb7c9e976",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*salto_abajo",
+    "activo": "IEF",
+    "desfase": 3,
+    "dias": 2,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender IEF 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.288,
+   "porque": "curiosidad 0.29; mi memoria dice que X-ae2331fb25 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-b9e27fe5bc",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max252",
+    "activo": "AMD",
+    "desfase": 2,
+    "dias": 2,
+    "modo": "revierte5",
+    "filtro": "castigado"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de AMD 1 cierre(s) después de que cierra en su máximo de un año, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
+   "curiosidad": 0.274,
+   "porque": "curiosidad 0.27; mi memoria dice que X-2c878d39c7 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-eb54f93784",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "silencio",
+    "activo": "XLK",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "sigue5",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de XLK 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.299,
+   "porque": "curiosidad 0.30; mi memoria dice que M-29b3e594f1 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-20d563984a",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "MMM",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "vs_TLT",
+    "filtro": "castigado"
+   },
+   "descripcion": "Comprar MMM contra TLT 1 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 1 sesión(es)",
+   "curiosidad": 0.325,
+   "porque": "curiosidad 0.33"
+  },
+  {
+   "id": "X-9f28322a45",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "quincena",
+    "activo": "@sectores:movido",
+    "desfase": -2,
+    "dias": 5,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
+   "curiosidad": 0.205,
+   "porque": "curiosidad 0.21"
+  },
+  {
+   "id": "X-d4606d3b94",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "quincena",
+    "activo": "@sectores:mejor252",
+    "desfase": -2,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.186,
+   "porque": "curiosidad 0.19"
+  },
+  {
+   "id": "X-945fc89e1a",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "@acciones:mejor252",
+    "desfase": -5,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes con mejor año contra su grupo entero 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.21,
+   "porque": "curiosidad 0.21; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-a216b68503",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "PG",
+    "desfase": -1,
+    "dias": 1,
+    "modo": "revierte5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de PG 1 sesión(es) antes del evento (último día hábil del trimestre), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 1 sesión(es)",
+   "curiosidad": 0.278,
+   "porque": "curiosidad 0.28; mi memoria dice que X-8dcd13d1f4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-d226c207c4",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "empleo",
+    "activo": "@acciones:cerca",
+    "desfase": 1,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar las empresas grandes más cerca de su máximo del año contra su grupo entero 1 sesión(es) después del evento (informe de empleo (8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.209,
+   "porque": "curiosidad 0.21; mi memoria dice que X-58104542c9 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-c75ef0f135",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_mes",
+    "activo": "@sectores:calmado",
+    "desfase": 0,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores más tranquilas contra su grupo entero el mismo día del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.238,
+   "porque": "curiosidad 0.24; vecino de LAB-74; mi memoria dice que X-f401f997b6 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-5e303e6d43",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "post_feriado",
+    "activo": "GLD",
+    "desfase": -3,
+    "dias": 5,
+    "modo": "sigue5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de GLD 3 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 5 sesión(es)",
+   "curiosidad": 0.265,
+   "porque": "curiosidad 0.27"
+  },
+  {
+   "id": "X-bd7389fcc2",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "AAPL",
+    "desfase": 0,
+    "dias": 2,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar AAPL el mismo día del evento (sesión antes de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.288,
+   "porque": "curiosidad 0.29; mi memoria dice que X-36645b671a se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-2851588c1d",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "vispera_feriado",
+    "activo": "CAT",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "revierte5",
+    "filtro": "castigado"
+   },
+   "descripcion": "Ir contra el movimiento de 5 sesiones de CAT 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 1 sesión(es)",
+   "curiosidad": 0.259,
+   "porque": "curiosidad 0.26"
+  },
+  {
+   "id": "X-bfc184a3fc",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fomc",
+    "activo": "JNJ",
+    "desfase": -5,
+    "dias": 1,
+    "modo": "sigue5",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Seguir el movimiento de 5 sesiones de JNJ 5 sesión(es) antes del evento (día de anuncio de la Fed), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 1 sesión(es)",
+   "curiosidad": 0.274,
+   "porque": "curiosidad 0.27; vecino de LAB-44"
+  },
+  {
+   "id": "X-e78a83404b",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "quincena",
+    "activo": "@sectores:peor252",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las fondos de sectores con peor año contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.203,
+   "porque": "curiosidad 0.20"
+  },
+  {
+   "id": "X-04eac7b063",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "fin_trimestre",
+    "activo": "@acciones:calmado",
+    "desfase": -2,
+    "dias": 1,
+    "modo": "largo",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar las empresas grandes más tranquilas contra su grupo entero 2 sesión(es) antes del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.181,
+   "porque": "curiosidad 0.18; mi memoria dice que X-a1e128400c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-9093b0fa80",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max20",
+    "activo": "TLT",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "cerca_max"
+   },
+   "descripcion": "Vender TLT 1 cierre(s) después de que cierra en su máximo de 20 sesiones, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
+   "curiosidad": 0.29,
+   "porque": "curiosidad 0.29; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-ec379e1e62",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "subasta_larga",
+    "activo": "SLV",
+    "desfase": -3,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "ninguno"
+   },
+   "descripcion": "Comprar SLV contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es)",
+   "curiosidad": 0.316,
+   "porque": "curiosidad 0.32; vecino de LAB-50; mi memoria dice que X-4063afa502 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-7e3cd1c998",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*rsi2_alto",
+    "activo": "LQD",
+    "desfase": 2,
+    "dias": 3,
+    "modo": "vs_SPY",
+    "filtro": "spy_abajo"
+   },
+   "descripcion": "Comprar LQD contra SPY 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.258,
+   "porque": "curiosidad 0.26; mi memoria dice que X-536227fdd4 se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-a73aaef6ea",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "@sectores:cerca",
+    "desfase": 1,
+    "dias": 1,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las fondos de sectores más cerca de su máximo del año contra su grupo entero 1 sesión(es) después del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.179,
+   "porque": "curiosidad 0.18"
+  },
+  {
+   "id": "X-cff7944833",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "*max252",
+    "activo": "@acciones",
+    "desfase": 3,
+    "dias": 3,
+    "modo": "corto",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Vender las empresas grandes contra su grupo entero 2 cierre(s) después de que cierra en su máximo de un año, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
+   "curiosidad": 0.179,
+   "porque": "curiosidad 0.18; mi memoria dice que X-8bb582405c se parece y falló: lo pruebo igual con el protocolo nuevo"
+  },
+  {
+   "id": "X-4543a3160d",
+   "preregistrado": "2026-12-31T11:45:35+00:00",
+   "version": 1,
+   "semilla": 202612311145,
+   "espec": {
+    "evento": "opex",
+    "activo": "NVDA",
+    "desfase": -3,
+    "dias": 1,
+    "modo": "vs_TLT",
+    "filtro": "credito_sano"
+   },
+   "descripcion": "Comprar NVDA contra TLT 3 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.294,
+   "porque": "curiosidad 0.29; mi memoria dice que X-af3bbb540a se parece y falló: lo pruebo igual con el protocolo nuevo"
   }
  ]
 }
