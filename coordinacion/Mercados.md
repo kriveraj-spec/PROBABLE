@@ -1,8 +1,8 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 03:02 Lima (08:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 03:03 Lima (08:03 UTC).
 
-- **Va perdiendo US$ 751.33** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -1,226.56.
+- **Va perdiendo US$ 745.85** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -1,226.56.
 - 163 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 96 % (de eso, 66 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
@@ -15,11 +15,11 @@ Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 72 % | -763 | 87 % | -490 |
+| EE. UU. | 72 % | -759 | 87 % | -489 |
 | bonos | 2 % | -13 | 2 % | -26 |
-| coins | 5 % | +109 | 0 % | +0 |
-| empresas | 5 % | -29 | 0 % | +0 |
-| materias primas | 3 % | +70 | 7 % | -58 |
+| coins | 5 % | +114 | 0 % | +0 |
+| empresas | 5 % | -30 | 0 % | +0 |
+| materias primas | 3 % | +67 | 7 % | -58 |
 | memecoins | 1 % | +23 | 0 % | +0 |
 | monedas | 1 % | +1 | 0 % | +0 |
 | países | 4 % | -31 | 0 % | +0 |
@@ -67,7 +67,3 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- CRV/USD: abrí 0 y cerré 2
-- FIL/USD: abrí 0 y cerré 1
-- ADA/USD: abrí 1 y cerré 0
-- BTC/USD: abrí 2 y cerré 0
