@@ -1,28 +1,28 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 21:33 Lima (02:33 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 30-12-2026 22:02 Lima (03:02 UTC).
 
-- **Va perdiendo US$ 678.74** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -1,226.56.
+- **Va perdiendo US$ 498.24** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -1,226.56.
 - 174 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 96 % (de eso, 66 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.25 puntos, desde el 29-12-2026 12:34 Lima: nueva -0.49 %, de siempre -0.74 %, SPY -0.94 %.
+Va ganando **la nueva** por 0.32 puntos, desde el 29-12-2026 12:34 Lima: nueva -0.31 %, de siempre -0.63 %, SPY -0.94 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
 | mercado | nueva | gana | de siempre | gana |
 |---|---:|---:|---:|---:|
-| EE. UU. | 72 % | -569 | 87 % | -318 |
+| EE. UU. | 72 % | -498 | 87 % | -261 |
 | bonos | 2 % | -11 | 2 % | -22 |
-| coins | 5 % | +91 | 0 % | +0 |
-| empresas | 5 % | -21 | 0 % | +0 |
-| materias primas | 3 % | -36 | 6 % | -103 |
+| coins | 5 % | +92 | 0 % | +0 |
+| empresas | 5 % | -9 | 0 % | +0 |
+| materias primas | 3 % | +58 | 7 % | -52 |
 | memecoins | 1 % | +26 | 0 % | +0 |
 | monedas | 1 % | +1 | 0 % | +0 |
-| países | 4 % | -31 | 0 % | +0 |
+| países | 4 % | -29 | 0 % | +0 |
 
 La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte el dinero entre sus libros, cada uno con su regla.
 
@@ -53,7 +53,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | ruptura larga | 27 | 14 | 7 % | -2.35 % |
 | tendencia corta | 21 | 95 | 16 % | -0.82 % |
 | tendencia larga | 17 | 8 | 0 % | -2.15 % |
-| moneda al aire (control, sin órdenes) | 62 | 77 | 47 % | -0.14 % |
+| moneda al aire (control, sin órdenes) | 63 | 77 | 47 % | -0.14 % |
 
 ## Escoger la mejor opción en cada revisión
 
