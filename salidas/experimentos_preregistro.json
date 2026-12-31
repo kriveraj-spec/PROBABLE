@@ -1,126 +1,30 @@
 {
- "preregistrado": "2026-12-31T07:25:16+00:00",
- "semilla": 202612310725,
+ "preregistrado": "2026-12-31T07:25:21+00:00",
+ "semilla": 202612310726,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-e490ba7a02",
-   "preregistrado": "2026-12-31T07:25:16+00:00",
+   "id": "X-3b9567a563",
+   "preregistrado": "2026-12-31T07:25:21+00:00",
    "version": 1,
-   "semilla": 202612310725,
-   "espec": {
-    "evento": "bonos_saltan",
-    "activo": "@sectores:peor252",
-    "desfase": 3,
-    "dias": 1,
-    "modo": "corto",
-    "filtro": "bonos_arriba"
-   },
-   "descripcion": "Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 1.1,
-   "porque": "«Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido",
-   "flujo": {
-    "de": "X-c1475062eb",
-    "de_que": "Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-afb37d0f41",
-    "nivel": 2,
-    "pregunta": "funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido"
-   }
-  },
-  {
-   "id": "X-148d32e6b4",
-   "preregistrado": "2026-12-31T07:25:16+00:00",
-   "version": 1,
-   "semilla": 202612310725,
+   "semilla": 202612310726,
    "espec": {
     "evento": "cupones",
-    "activo": "@acciones:mejor252",
+    "activo": "@sectores:mejor252",
     "desfase": -2,
     "dias": 1,
     "modo": "largo",
     "filtro": "spy_arriba"
    },
-   "descripcion": "Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.8,
-   "porque": "«Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
+   "descripcion": "Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.7,
+   "porque": "«Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-bebbce4607",
-    "de_que": "Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)",
+    "de": "X-148d32e6b4",
+    "de_que": "Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
     "raiz": "X-4fa19def5e",
-    "nivel": 2,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-f98029f161",
-   "preregistrado": "2026-12-31T07:25:16+00:00",
-   "version": 1,
-   "semilla": 202612310725,
-   "espec": {
-    "evento": "vispera_feriado",
-    "activo": "VZ",
-    "desfase": -5,
-    "dias": 3,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de VZ 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 3 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de VZ 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)»: ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-e873f715ce",
-    "de_que": "Seguir el movimiento de 5 sesiones de VZ 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
-    "raiz": "X-e873f715ce",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-ae2331fb25",
-   "preregistrado": "2026-12-31T07:25:16+00:00",
-   "version": 1,
-   "semilla": 202612310725,
-   "espec": {
-    "evento": "*salto_arriba",
-    "activo": "GM",
-    "desfase": 2,
-    "dias": 3,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de GM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Seguir el movimiento de 5 sesiones de GM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)»: ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-067fa55729",
-    "de_que": "Seguir el movimiento de 5 sesiones de GM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-067fa55729",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-5366d60617",
-   "preregistrado": "2026-12-31T07:25:16+00:00",
-   "version": 1,
-   "semilla": 202612310725,
-   "espec": {
-    "evento": "*salto_arriba",
-    "activo": "SPY",
-    "desfase": 3,
-    "dias": 3,
-    "modo": "revierte5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-c19d247a60",
-    "de_que": "Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-c19d247a60",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?"
+    "nivel": 3,
+    "pregunta": "ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]

@@ -4,33 +4,26 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6046** en 59 tanda(s).
-- Pasaron el diseño: 135. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
+- Experimentos probados en total: **6051** en 60 tanda(s).
+- Pasaron el diseño: 136. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
-- Pruebas de verificación gastadas: 135 (nivel de la próxima: 0.0000).
+- Pruebas de verificación gastadas: 136 (nivel de la próxima: 0.0000).
 
 ## Esta noche
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-78596f914a | Vender las fondos de sectores con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 71 vs 42 %, +34.2, 0.061 | — | descartada en el diseño |
-| X-e98f5c147b | Comprar las empresas grandes con peor semana contra su grupo entero 5 sesión(es) antes del evento (último día hábil del trimestre), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 39 vs 34 %, -6.2, 0.291 | — | descartada en el diseño |
-| X-18c0877ca4 | Comprar las fondos de sectores con mejor semana contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 36 vs 45 %, -10.7, 0.500 | — | descartada en el diseño |
-| X-4a86c1fa37 | Vender WFC el mismo día del evento (día de anuncio de la Fed), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 69 vs 47 %, +151.1, 0.008 | 40 vs 46 %, +63.3 pb, p 0.130 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-c1475062eb | Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 62 vs 35 %, +23.0, 0.005 | 40 vs 40 %, -29.8 pb, p 0.647 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-cd920debc7 | Vender las fondos de sectores contra su grupo entero 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 48 vs 45 %, +0.1, 0.080 | — | descartada en el diseño |
-| X-8a69fae497 | Vender FXI 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 58 vs 48 %, +3.4, 0.412 | — | descartada en el diseño |
-| X-2f3459ba9b | Vender las fondos de sectores con peor año contra su grupo entero el mismo día del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 50 vs 40 %, -30.4, 0.746 | — | descartada en el diseño |
-| X-02f4ccca3a | Vender las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 2 sesión(es) | 55 vs 40 %, -8.2, 0.347 | — | descartada en el diseño |
-| X-bebbce4607 | Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es) | 70 vs 39 %, +18.6, 0.011 | — | descartada en el diseño |
-| X-b1bd1d3dad | Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 49 vs 45 %, -15.2, 0.587 | — | descartada en el diseño |
-| X-5ebf6c3af8 | Comprar GM contra TLT 1 sesión(es) después del evento (último día hábil del trimestre), y mantener 3 sesión(es) | 57 vs 51 %, +45.2, 0.339 | — | descartada en el diseño |
+| X-e490ba7a02 | Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 75 vs 42 %, -0.6, 0.342 | — | descartada en el diseño |
+| X-148d32e6b4 | Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 76 vs 33 %, +24.6, 0.008 | — | descartada en el diseño |
+| X-f98029f161 | Seguir el movimiento de 5 sesiones de VZ 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 3 sesión(es) | 58 vs 47 %, +21.4, 0.111 | — | descartada en el diseño |
+| X-ae2331fb25 | Seguir el movimiento de 5 sesiones de GM 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es) | 65 vs 48 %, +166.7, 0.006 | 39 vs 49 %, -32.1 pb, p 0.624 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-5366d60617 | Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 3 sesión(es) | 57 vs 47 %, +9.2, 0.342 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
 Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto (LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: `investigacion/LAB_ML1.md`.
 
-Juzgadas 133: no alcanza 52, se cae 27, regla vieja 26, sin sustituto 25, confirmada 2, eco 1.
+Juzgadas 134: no alcanza 52, se cae 27, regla vieja 26, sin sustituto 26, confirmada 2, eco 1.
 
 - **confirmada** · X-84fd881af1 Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00001 (nivel 0.00017)
 - **eco** · X-48c2487988 Comprar MCD contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00003 (nivel 0.00006)
@@ -75,7 +68,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:CVX: 6/54
 - activo:XLP: 8/70
 - evento:petroleo_salta: 12/118
-- activo:@acciones:mejor252: 6/67
+- activo:@acciones:mejor252: 6/68
 - evento:subasta_larga: 35/411
 - activo:XLY: 5/68
 - activo:@acciones:peor252: 3/49
