@@ -1,11 +1,11 @@
 {
- "cuando": "2026-12-31T20:32:19+00:00",
+ "cuando": "2026-12-31T20:35:41+00:00",
  "marcador": {
-  "casos": 331,
+  "casos": 332,
   "dias": 3,
-  "criterio_pb": -108.8,
-  "plan_pb": -130.3,
-  "diferencia_pb": 21.5,
+  "criterio_pb": -108.9,
+  "plan_pb": -130.0,
+  "diferencia_pb": 21.1,
   "mejor": 246,
   "igual": 9
  },
@@ -11218,7 +11218,7 @@
    "plazo": "corta",
    "abierta": "2026-12-31T17:32:01+00:00",
    "lado": 0.004143,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T19:30:00+00:00",
@@ -11227,7 +11227,8 @@
     }
    ],
    "avance": 0.327588687942297,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": 37.1
   },
   {
    "id": "0d52d701d0",
@@ -11569,7 +11570,7 @@
    "plazo": "corta",
    "abierta": "2026-12-31T18:32:01+00:00",
    "lado": 0.005556,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T18:30:00+00:00",
@@ -11580,7 +11581,8 @@
    "avance": -0.10612002092044828,
    "neto_pb": -140.1,
    "visto": "2026-12-31T19:16:44+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -24.9
   },
   {
    "id": "603f283439",
@@ -11832,10 +11834,46 @@
    "neto_pb": null,
    "visto": "2026-12-31T20:16:29+00:00",
    "a_tiempo": true
+  },
+  {
+   "id": "cada62e581",
+   "simbolo": "SPY",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-31T20:32:01+00:00",
+   "lado": 0.0001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "16a5a97e18",
+   "simbolo": "PLTR",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2026-12-31T20:32:01+00:00",
+   "lado": 0.000242,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "3bf9c0ca24",
+   "simbolo": "XLK",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-31T20:32:01+00:00",
+   "lado": 0.0001,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ],
  "opciones": [
-  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 25 y 15 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
+  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 27 y 17 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
   "Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.",
   "En 10 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
  ]

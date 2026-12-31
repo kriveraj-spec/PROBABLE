@@ -1,12 +1,12 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-31T20:32:19+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-31T20:35:41+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 25 y 15 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
+- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 27 y 17 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 10 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 65 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 31 y ya habría salido de 34.
-- En 331 operaciones ya cerradas, manejarlas con criterio habría dejado -109 pb cada una y el plan fijo dejó -130. El criterio fue mejor en 246 e igual en 9. Es muy poco para creerle.
+- Miré 63 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 30 y ya habría salido de 33.
+- En 332 operaciones ya cerradas, manejarlas con criterio habría dejado -109 pb cada una y el plan fijo dejó -130. El criterio fue mejor en 246 e igual en 9. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -31,7 +31,6 @@ Mirado 2026-12-31T20:32:19+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | FIL/USD | retroceso corta | -15 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba y cada bajada se queda más arriba |
 | SCCO | ruptura larga | -14 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y hay más volumen al subir que al bajar |
 | SCCO | tendencia corta | -13 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| XTZ/USD | rebote corta | -11 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | CPER | ruptura corta | -10 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | CPER | retroceso corta | -10 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | EWJ | tendencia larga | -9 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
@@ -71,7 +70,6 @@ Mirado 2026-12-31T20:32:19+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | META | retroceso larga | +5 % | mantener | tengo 0 de 6 señales a favor |
 | ONDO/USD | rebote corta | +9 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba y cada bajada se queda más arriba |
 | LINK/USD | rebote corta | +20 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba y cada bajada se queda más arriba |
-| ARB/USD | rebote corta | +33 % | mantener | tengo 3 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba y cada bajada se queda más arriba |
 | UUP | ruptura corta | +40 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | FXI | retroceso larga | +56 % | mantener | tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba |
 | UUP | ruptura larga | +61 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
