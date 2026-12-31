@@ -1,22 +1,21 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-31T23:19:11+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-31T23:42:41+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- Sé cuánto tiempo lleva cada operación y cuánto le queda. De 76 abiertas: 8 por retirarse, 17 fallando, 2 sin tiempo, 2 llegando justo, 2 llegando, 2 estancada, 1 demorada pero sana, 17 en contra pero viva, 25 en camino.
-- HYG (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a +0.1 % y su objetivo a +0.5 %.
-- BAT/USD (tendencia larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 12 horas y media y le quedan como mucho 2 días; su freno está a -1.6 % y su objetivo a +13.1 %.
+- Sé cuánto tiempo lleva cada operación y cuánto le queda. De 75 abiertas: por retirarse 7, fallando 17, sin tiempo 2, llegando justo 2, llegando 2, estancada 2, demorada pero sana 1, en contra pero viva 17, en camino 25.
+- Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.
+- TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.
+- META (retroceso larga), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 4 llegaron a su objetivo, 31 tocaron su freno y 65 salieron por el gráfico o el plazo; la mitad terminó en 5 horas y media de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 3 días de mercado y le quedan como mucho 7 días de mercado; su freno está a -2.1 % y su objetivo a +11.6 %.
 - UNI/USD (tendencia larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 16 horas y le quedan como mucho 2 días; su freno está a -2.8 % y su objetivo a +11.6 %.
-- SCCO (tendencia corta), fallando: va perdiendo y el gráfico ya casi no la apoya. De cada 100 que estuvieron así, 6 llegaron a su objetivo, 8 tocaron su freno y 86 salieron por el gráfico o el plazo; la mitad terminó en 2 horas de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -1.6 % y su objetivo a +4.6 %.
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 27 y 17 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 10 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 58 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 21 y ya habría salido de 37.
-- En 345 operaciones ya cerradas, manejarlas con criterio habría dejado -109 pb cada una y el plan fijo dejó -127. El criterio fue mejor en 252 e igual en 9. Es muy poco para creerle.
+- Miré 57 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 21 y ya habría salido de 36.
+- En 346 operaciones ya cerradas, manejarlas con criterio habría dejado -110 pb cada una y el plan fijo dejó -128. El criterio fue mejor en 253 e igual en 9. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
 |---|---|---:|---|---|
-| BAT/USD | tendencia larga | -59 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SUSHI/USD | tendencia larga | -45 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FIL/USD | tendencia larga | -42 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UNI/USD | tendencia larga | -37 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
