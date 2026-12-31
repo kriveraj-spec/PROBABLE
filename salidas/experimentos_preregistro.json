@@ -1,30 +1,30 @@
 {
- "preregistrado": "2026-12-31T07:25:25+00:00",
- "semilla": 202612310727,
+ "preregistrado": "2026-12-31T07:25:29+00:00",
+ "semilla": 202612310728,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-1894af9d06",
-   "preregistrado": "2026-12-31T07:25:25+00:00",
+   "id": "X-a36def2880",
+   "preregistrado": "2026-12-31T07:25:29+00:00",
    "version": 1,
-   "semilla": 202612310727,
+   "semilla": 202612310728,
    "espec": {
     "evento": "cupones",
     "activo": "@sectores:mejor252",
     "desfase": -2,
     "dias": 1,
     "modo": "largo",
-    "filtro": "ninguno"
+    "filtro": "spy_abajo"
    },
-   "descripcion": "Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.8,
+   "porque": "«Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
    "flujo": {
-    "de": "X-3b9567a563",
-    "de_que": "Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+    "de": "X-1894af9d06",
+    "de_que": "Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)",
     "raiz": "X-4fa19def5e",
-    "nivel": 4,
-    "pregunta": "ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?"
+    "nivel": 5,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
    }
   }
  ]
