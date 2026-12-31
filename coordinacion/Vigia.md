@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+595.32** (+0.76 %) | +1.98 % | US$ 13,740 (14 %) | 2026-12-09 | 2026-12-30 |
-| todos los mercados | 100,000 | **-670.41** (-0.67 %) | -1.22 % | US$ 4,712 (5 %) | 2026-12-29 | 2026-12-30 |
+| todos los mercados | 100,000 | **-670.41** (-0.67 %) | -1.22 % | US$ 4,710 (5 %) | 2026-12-29 | 2026-12-30 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+184.30** (+0.34 %) | -0.44 % | US$ 54,189 (98 %) | 2026-12-23 | 2026-12-30 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 171 | 75 de 171 | +0.41 % | 59 |
+| todos los mercados | 171 | 75 de 171 | +0.42 % | 59 |
 | paper, fin de mes | 5 | 3 de 5 | +0.04 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -0.43 % | 0 |
@@ -33,7 +33,7 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-73 en plan, 9 cerca del freno, 6 adelantada, 4 estancada, 1 pasó su tiempo.
+72 en plan, 9 cerca del freno, 7 adelantada, 4 estancada, 1 pasó su tiempo.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
@@ -41,7 +41,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
 | SUSHI/USD | retroceso corta | todos los mercados | +1.33 % | +2.91 % | +1.39 % | -3.07 % | 128 % | 49 % | pasó su tiempo | 31-12 02:02 |
 | ONDO/USD | ruptura corta | todos los mercados | +0.14 % | +2.67 % | +3.35 % | -2.39 % | 70 % | 4 % | estancada | 31-12 06:32 |
-| SUSHI/USD | ruptura corta | todos los mercados | -1.69 % | -0.16 % | +4.55 % | -0.12 % | 14 % | -94 % | cerca del freno | 31-12 09:02 |
+| SUSHI/USD | ruptura corta | todos los mercados | -1.69 % | -0.16 % | +4.55 % | -0.12 % | 15 % | -94 % | cerca del freno | 31-12 09:02 |
 | SUSHI/USD | ruptura larga | todos los mercados | +0.36 % | +1.92 % | +6.07 % | -4.42 % | 83 % | 6 % | estancada | 01-01 21:02 |
 | ONDO/USD | ruptura larga | todos los mercados | -2.81 % | -0.63 % | +11.22 % | -2.31 % | 3 % | -56 % | cerca del freno | 02-01 13:02 |
 | SHIB/USD | ruptura larga | todos los mercados | -2.44 % | -2.28 % | +7.37 % | -0.63 % | 1 % | -80 % | cerca del freno | 02-01 13:32 |
@@ -54,21 +54,21 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | HYG | tendencia larga | todos los mercados | -0.26 % | -0.01 % | +0.77 % | -0.07 % | 18 % | -78 % | cerca del freno | 13-01 16:00 |
 | META | retroceso larga | todos los mercados | -2.84 % | -0.44 % | +11.33 % | -2.32 % | 18 % | -56 % | cerca del freno | 13-01 16:00 |
 | SUSHI/USD | retroceso corta | todos los mercados | +1.35 % | +2.93 % | +1.32 % | -3.06 % | 69 % | 50 % | en plan | 31-12 05:32 |
-| UNI/USD | tendencia corta | todos los mercados | +2.82 % | +3.88 % | +0.90 % | -5.10 % | 73 % | 75 % | adelantada | 31-12 06:02 |
-| UNI/USD | ruptura corta | todos los mercados | +2.82 % | +3.88 % | +0.90 % | -5.10 % | 81 % | 75 % | en plan | 31-12 06:02 |
-| BAT/USD | ruptura corta | todos los mercados | +1.69 % | +3.20 % | +2.06 % | -4.08 % | 70 % | 45 % | en plan | 31-12 06:32 |
-| FIL/USD | tendencia corta | todos los mercados | +2.91 % | +3.47 % | +0.09 % | -4.72 % | 63 % | 97 % | adelantada | 31-12 06:32 |
-| FIL/USD | ruptura corta | todos los mercados | +2.91 % | +3.47 % | +0.09 % | -4.72 % | 70 % | 97 % | adelantada | 31-12 06:32 |
+| UNI/USD | tendencia corta | todos los mercados | +2.80 % | +3.88 % | +0.92 % | -5.08 % | 73 % | 75 % | adelantada | 31-12 06:02 |
+| UNI/USD | ruptura corta | todos los mercados | +2.80 % | +3.88 % | +0.92 % | -5.08 % | 81 % | 75 % | en plan | 31-12 06:02 |
+| BAT/USD | ruptura corta | todos los mercados | +1.66 % | +3.20 % | +2.10 % | -4.04 % | 70 % | 44 % | en plan | 31-12 06:32 |
+| FIL/USD | tendencia corta | todos los mercados | +2.94 % | +3.47 % | +0.06 % | -4.75 % | 63 % | 98 % | adelantada | 31-12 06:32 |
+| FIL/USD | ruptura corta | todos los mercados | +2.94 % | +3.47 % | +0.06 % | -4.75 % | 70 % | 98 % | adelantada | 31-12 06:32 |
 | AAVE/USD | ruptura corta | todos los mercados | +1.30 % | +2.95 % | +2.46 % | -3.69 % | 37 % | 34 % | en plan | 31-12 08:02 |
 | DOT/USD | ruptura corta | todos los mercados | +1.34 % | +2.53 % | +1.77 % | -3.32 % | 37 % | 43 % | en plan | 31-12 08:02 |
-| SOL/USD | ruptura corta | todos los mercados | +1.04 % | +2.48 % | +1.14 % | -2.45 % | 37 % | 47 % | en plan | 31-12 08:02 |
+| SOL/USD | ruptura corta | todos los mercados | +1.14 % | +2.48 % | +1.04 % | -2.55 % | 37 % | 52 % | adelantada | 31-12 08:02 |
 | SUSHI/USD | tendencia corta | todos los mercados | +1.04 % | +2.62 % | +1.67 % | -2.79 % | 33 % | 38 % | en plan | 31-12 08:02 |
-| CRV/USD | ruptura corta | todos los mercados | +0.50 % | +1.53 % | +2.65 % | -2.55 % | 26 % | 16 % | en plan | 31-12 08:32 |
+| CRV/USD | ruptura corta | todos los mercados | +0.48 % | +1.53 % | +2.67 % | -2.53 % | 26 % | 15 % | en plan | 31-12 08:32 |
 | PEPE/USD | tendencia corta | todos los mercados | -0.25 % | +0.62 % | +2.73 % | -1.37 % | 29 % | -15 % | en plan | 31-12 08:32 |
 | PEPE/USD | ruptura corta | todos los mercados | -0.25 % | +0.62 % | +2.73 % | -1.37 % | 29 % | -15 % | en plan | 31-12 08:32 |
-| SKY/USD | ruptura corta | todos los mercados | -0.23 % | +0.94 % | +2.94 % | -1.53 % | 29 % | -13 % | en plan | 31-12 08:32 |
-| BAT/USD | tendencia corta | todos los mercados | -0.47 % | +1.00 % | +4.35 % | -2.04 % | 13 % | -19 % | en plan | 31-12 09:02 |
-| UNI/USD | tendencia corta | todos los mercados | -0.58 % | +0.45 % | +4.33 % | -1.84 % | 13 % | -24 % | en plan | 31-12 09:02 |
+| SKY/USD | ruptura corta | todos los mercados | -0.24 % | +0.94 % | +2.95 % | -1.52 % | 29 % | -14 % | en plan | 31-12 08:32 |
+| BAT/USD | tendencia corta | todos los mercados | -0.50 % | +1.00 % | +4.39 % | -2.00 % | 13 % | -20 % | en plan | 31-12 09:02 |
+| UNI/USD | tendencia corta | todos los mercados | -0.60 % | +0.45 % | +4.35 % | -1.82 % | 13 % | -25 % | en plan | 31-12 09:02 |
 
 Y 68 con salida más adelante (en salidas/vigia.json).
 
