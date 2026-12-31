@@ -1,8 +1,8 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2026-12-31 07:25 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2026-12-31 11:45 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 146 preguntas, 8.9 % pasó la primera parte del examen; de las ideas sueltas, 1.5 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 13, y por suerte aguanta 1 de cada 20.
+De 146 preguntas, 8.9 % pasó la primera parte del examen; de las ideas sueltas, 1.3 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 13, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
@@ -37,5 +37,9 @@ De 146 preguntas, 8.9 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Vender las fondos de sectores contra su grupo entero 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): acierta más que en un día cualquiera, pero el costo se lo lleva. ¿Y si espero más días por el mismo costo?
   **Probó:** Vender las fondos de sectores contra su grupo entero 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** no (+0 pb por operación, p 0.08). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (4 en la cola)
 
+- Vender las empresas grandes con peor año contra su grupo entero 1 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las fondos de sectores que más se mueven contra su grupo entero el mismo día del evento (informe de empleo (8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es): ganó, pero solo se dio 16 veces. ¿Sigue ganando con más casos?
+- Vender LQD 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
+- Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es): ganó, pero solo se dio 10 veces. ¿Sigue ganando con más casos?
