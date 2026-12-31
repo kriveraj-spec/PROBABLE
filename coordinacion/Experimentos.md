@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **5893** en 56 tanda(s).
+- Experimentos probados en total: **5894** en 57 tanda(s).
 - Pasaron el diseño: 132. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 132 (nivel de la próxima: 0.0000).
@@ -13,7 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-689689e7d7 | Ir contra el movimiento de 5 sesiones de SPY 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 55 vs 49 %, +136.3, 0.011 | — | descartada en el diseño |
+| X-a7cfe609f9 | Ir contra el movimiento de 5 sesiones de IWM 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 67 vs 49 %, +126.2, 0.009 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -63,8 +63,8 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLB: 12/100
 - activo:CVX: 6/54
 - activo:XLP: 8/70
-- evento:petroleo_salta: 12/115
 - activo:@acciones:mejor252: 6/61
+- evento:petroleo_salta: 12/116
 - evento:subasta_larga: 35/404
 - activo:XLY: 5/68
 - activo:AAPL: 3/49

@@ -6,10 +6,10 @@ Generado por `herramientas/maestro.py`. Mira las apuestas a dos horas de la liga
 
 | alumno | sesiones | apuestas | acierto % | al azar % | elegir el día | elegir el activo | error | errores / aciertos con el mercado % | dice baja: acierta / baja de verdad % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| autoaprendiz-v1 | 9 | 1000 | 53 | 51 | +3 | -2 | 5 | 70 / 79 | 46 / 44 |
-| chartista-v1 | 9 | 818 | 50 | 50 | -0 | +1 | 2 | 70 / 75 | 48 / 48 |
-| explorador-v1 | 8 | 808 | 54 | 50 | +8 | -4 | 6 | 69 / 79 | 54 / 49 |
-| explorador-v2 | 8 | 872 | 54 | 50 | +5 | -2 | 4 | 65 / 81 | 52 / 47 |
+| autoaprendiz-v1 | 9 | 1015 | 53 | 51 | +4 | -2 | 5 | 68 / 79 | 46 / 44 |
+| chartista-v1 | 9 | 832 | 50 | 50 | -0 | +1 | 2 | 70 / 74 | 48 / 48 |
+| explorador-v1 | 8 | 823 | 54 | 50 | +8 | -4 | 6 | 68 / 79 | 54 / 49 |
+| explorador-v2 | 8 | 887 | 54 | 50 | +5 | -1 | 4 | 65 / 80 | 52 / 47 |
 | claude | 11 | 120 | 48 | 51 | -4 | +1 | 8 | 84 / 91 | 41 / 48 |
 
 ## Lecciones
