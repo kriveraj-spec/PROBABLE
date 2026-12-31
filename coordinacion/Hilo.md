@@ -2,10 +2,12 @@
 
 Escrito por ella el 2026-12-31 11:46 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 153 preguntas, 8.5 % pasó la primera parte del examen; de las ideas sueltas, 1.3 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 13, y por suerte aguanta 1 de cada 20.
+De 154 preguntas, 8.4 % pasó la primera parte del examen; de las ideas sueltas, 1.3 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 13, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
+- **Vio:** Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar las fondos de sectores que más se mueven contra su grupo entero 3 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es). **Respuesta:** algo, no lo suficiente (+36 pb por operación, p 0.04).
 - **Vio:** Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es). **Respuesta:** algo, no lo suficiente (+29 pb por operación, p 0.05).
 - **Vio:** Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
@@ -34,9 +36,7 @@ De 153 preguntas, 8.5 % pasó la primera parte del examen; de las ideas sueltas,
   **Probó:** Seguir el movimiento de 5 sesiones de VZ 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 3 sesión(es). **Respuesta:** no (+21 pb por operación, p 0.11). Fin de este hilo.
 - **Vio:** Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
   **Probó:** Comprar las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no alcanzan los casos (17).
-- **Vio:** Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
-  **Probó:** Vender las fondos de sectores con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-1 pb por operación, p 0.34). Fin de este hilo.
 
 ## Lo que quiere saber ahora (1 en la cola)
 
-- Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las fondos de sectores que más se mueven contra su grupo entero 3 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
