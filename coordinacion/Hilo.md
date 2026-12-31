@@ -1,8 +1,8 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2026-12-30 23:05 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2026-12-31 03:45 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 111 preguntas, 8.1 % pasó la primera parte del examen; de las ideas sueltas, 1.9 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 9, y por suerte aguanta 1 de cada 20.
+De 111 preguntas, 8.1 % pasó la primera parte del examen; de las ideas sueltas, 1.6 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 0 de 9, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
@@ -37,5 +37,15 @@ De 111 preguntas, 8.1 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Comprar IEF contra SPY 2 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Comprar IEF contra SPY 1 cierre(s) después de que los bonos riesgosos (HYG) pierden contra los del Tesoro (IEF) más de lo normal en 5 sesiones, solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (+5 pb por operación, p 0.27). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (10 en la cola)
 
+- Vender las empresas grandes con peor año contra su grupo entero 2 cierre(s) después de que TLT sube más de 2 veces lo normal en un día, solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar TLT contra SPY 2 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender las empresas grandes con peor semana contra su grupo entero 3 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si TLT está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
+- Comprar las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) después del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
+- Vender WMT el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es): ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?
+- Vender las empresas grandes que más se mueven contra su grupo entero 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
+- Comprar HD contra TLT 5 sesión(es) antes del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
+- Seguir el movimiento de 5 sesiones de TLT 2 cierre(s) después de que sube tres sesiones seguidas, y mantener 3 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar DIA contra TLT 2 cierre(s) después de que cierra en su mínimo de 20 sesiones, solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
+- Ir contra el movimiento de 5 sesiones de XLK 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
