@@ -1,119 +1,119 @@
-# Lo que PROBABLE ve en los gráficos · 30-12 16:00 de Lima (simulación)
+# Lo que PROBABLE ve en los gráficos · 31-12 10:00 de Lima (simulación)
 
 Generado por `herramientas/observador.py`. Es lectura de gráficos y estimación de máximos, mínimos y rango. **No es una señal de compra o venta**: la dirección con gráficos no ha mostrado ventaja (L48 a L73). Los precios llegan con 15 minutos de retraso.
 
 ## Todos juntos
 
-Miro 79 gráficos y la mayoría baja: 7 suben desde la apertura y 6 están sobre su VWAP. Se mueven algo juntos (correlación media con SPY hoy 0.45). Más fuerte: bonos (+0.05 %); más débil: cobre (-1.57 %). Ninguno se sale de lo normal frente a SPY. Doy por hecho el máximo del día en 0 y el mínimo en 0; espero un nuevo máximo en 0 y un nuevo mínimo en 0.
+Miro 79 gráficos y la mayoría baja: 24 suben desde la apertura y 38 están sobre su VWAP. Más fuerte: cobre (+0.31 %); más débil: industria (-0.44 %). Se salen de lo normal frente a SPY: HD (más débil, 3.5 desvíos), SBUX (más débil, 3.3 desvíos), FCX (más fuerte, 3.2 desvíos), GE (más débil, 3.1 desvíos), XOM (más débil, 2.8 desvíos). Doy por hecho el máximo del día en 2 y el mínimo en 0; espero un nuevo máximo en 16 y un nuevo mínimo en 6.
 
 ## Lo que más me llama la atención
 
-- PEP 138.79: -2.16 % frente a ayer; cerca del mínimo (máximo 141.51 a las 09:30, mínimo 138.78 a las 15:45); hoy baja, última hora baja, semana lateral, mes lateral; volumen 0.9 veces lo normal. En la última vela hizo nuevo mínimo del día, vela grande roja.
-- KRE 60.09: -1.78 % frente a ayer; cerca del mínimo (máximo 61.31 a las 09:30, mínimo 60.01 a las 15:45); hoy baja, última hora baja, semana lateral, mes baja; volumen 0.7 veces lo normal. En la última vela hizo nuevo mínimo del día. Va más débil de lo que explica SPY (1.6 desvíos).
-- VNQ 96.12: -1.35 % frente a ayer; cerca del mínimo (máximo 97.54 a las 09:30, mínimo 96.01 a las 15:45); hoy baja, última hora baja, semana lateral, mes sube; volumen 1.0 veces lo normal. En la última vela hizo nuevo mínimo del día.
-- XLB 49.15: -1.66 % frente a ayer; cerca del mínimo (máximo 49.99 a las 09:30, mínimo 49.09 a las 15:45); hoy baja, última hora baja, semana lateral, mes baja; volumen 0.7 veces lo normal. En la última vela hizo nuevo mínimo del día.
-- HD 324.35: -1.82 % frente a ayer; cerca del mínimo (máximo 330.49 a las 09:30, mínimo 323.89 a las 15:45); hoy baja, última hora baja, semana baja, mes baja; volumen 0.8 veces lo normal. En la última vela hizo nuevo mínimo del día.
-- IWM 262.43: -1.56 % frente a ayer; en la mitad baja del día (máximo 266.84 a las 09:30, mínimo 261.50 a las 15:00); hoy baja, última hora sube, semana lateral, mes baja; volumen 0.7 veces lo normal. Va más débil de lo que explica SPY (1.8 desvíos).
-- NKE 32.46: -2.87 % frente a ayer; cerca del mínimo (máximo 33.42 a las 09:30, mínimo 32.42 a las 15:45); hoy baja, última hora baja, semana lateral, mes baja; volumen 0.8 veces lo normal. En la última vela hizo nuevo mínimo del día.
-- XBI 152.71: -1.30 % frente a ayer; en la mitad baja del día (máximo 155.70 a las 09:30, mínimo 151.09 a las 12:00); hoy baja, última hora sube, semana baja, mes baja; volumen 1.1 veces lo normal. En la última vela cruzó el VWAP hacia arriba.
+- CPER 35.94: +10.41 % frente a ayer; pegado al máximo (máximo 35.95 a las 09:45, mínimo 35.73 a las 09:45); hoy sube, última hora sube, semana sube, mes sube; volumen 15.3 veces lo normal. En la última vela hizo nuevo máximo del día, hizo nuevo mínimo del día, cruzó el VWAP hacia arriba, vela con 9.2 veces el volumen normal, vela grande verde. Creo que todavía hará un nuevo máximo (94 %) y no está claro si el mínimo ya se hizo (56 %). Terminaría el día con máximo de hasta 36.32 y mínimo de hasta 35.53 (9 de cada 10 veces no pasa de ahí).
+- FCX 56.51: +12.95 % frente a ayer; en la mitad alta del día (máximo 57.50 a las 09:30, mínimo 55.50 a las 09:30); hoy sube, última hora sube, semana sube, mes sube; volumen 10.8 veces lo normal. En la última vela cruzó el VWAP hacia abajo, vela con 7.7 veces el volumen normal. No está claro si el máximo ya se hizo (54 %) y no está claro si el mínimo ya se hizo (59 %). Terminaría el día con máximo de hasta 58.53 y mínimo de hasta 54.40 (9 de cada 10 veces no pasa de ahí). Va más fuerte de lo que explica SPY (3.2 desvíos).
+- SCCO 147.36: +5.56 % frente a ayer; cerca del mínimo (máximo 151.41 a las 09:30, mínimo 146.77 a las 09:45); hoy baja, última hora baja, semana sube, mes lateral; volumen 6.4 veces lo normal. En la última vela hizo nuevo mínimo del día, vela con 2.2 veces el volumen normal, vela grande roja. Creo que el máximo del día ya se hizo (91 %) y creo que todavía hará un nuevo mínimo (83 %). Terminaría el día con máximo de hasta 151.41 y mínimo de hasta 143.81 (9 de cada 10 veces no pasa de ahí).
+- USO 136.88: +5.04 % frente a ayer; pegado al máximo (máximo 136.91 a las 09:45, mínimo 136.10 a las 09:30); hoy sube, última hora sube, semana lateral, mes baja; volumen 2.5 veces lo normal. En la última vela hizo nuevo máximo del día, vela con 2.3 veces el volumen normal. Creo que todavía hará un nuevo máximo (91 %) y no está claro si el mínimo ya se hizo (56 %). Terminaría el día con máximo de hasta 138.86 y mínimo de hasta 134.77 (9 de cada 10 veces no pasa de ahí). Va más fuerte de lo que explica SPY (1.7 desvíos).
+- XBI 151.29: -0.87 % frente a ayer; en la mitad baja del día (máximo 152.97 a las 09:30, mínimo 150.93 a las 09:45); hoy baja, última hora baja, semana baja, mes baja; volumen 1.3 veces lo normal. En la última vela hizo nuevo mínimo del día, perdió el mínimo de ayer, vela con 2.3 veces el volumen normal. No está claro si el máximo ya se hizo (71 %) y no está claro si el mínimo ya se hizo (22 %). Terminaría el día con máximo de hasta 153.79 y mínimo de hasta 148.64 (9 de cada 10 veces no pasa de ahí). Va más débil de lo que explica SPY (1.8 desvíos).
+- HD 318.54: -1.83 % frente a ayer; en la mitad baja del día (máximo 322.97 a las 09:30, mínimo 317.10 a las 09:30); hoy baja, última hora baja, semana baja, mes baja; volumen 1.2 veces lo normal. No está claro si el máximo ya se hizo (79 %) y no está claro si el mínimo ya se hizo (37 %). Terminaría el día con máximo de hasta 325.20 y mínimo de hasta 311.49 (9 de cada 10 veces no pasa de ahí). Va más débil de lo que explica SPY (3.5 desvíos).
+- SBUX 105.72: -1.53 % frente a ayer; en la mitad baja del día (máximo 107.05 a las 09:30, mínimo 105.39 a las 09:45); hoy baja, última hora baja, semana lateral, mes baja; volumen 0.7 veces lo normal. En la última vela hizo nuevo mínimo del día. Creo que el máximo del día ya se hizo (82 %) y no está claro si el mínimo ya se hizo (30 %). Terminaría el día con máximo de hasta 107.75 y mínimo de hasta 103.58 (9 de cada 10 veces no pasa de ahí). Va más débil de lo que explica SPY (3.3 desvíos).
+- GE 343.79: -2.17 % frente a ayer; en la mitad baja del día (máximo 348.21 a las 09:30, mínimo 342.00 a las 09:45); hoy baja, última hora baja, semana baja, mes lateral; volumen 1.0 veces lo normal. En la última vela hizo nuevo mínimo del día. No está claro si el máximo ya se hizo (68 %) y no está claro si el mínimo ya se hizo (37 %). Terminaría el día con máximo de hasta 353.16 y mínimo de hasta 333.94 (9 de cada 10 veces no pasa de ahí). Va más débil de lo que explica SPY (3.1 desvíos).
 
 ## Los principales
 
-- SPY 729.59: -0.91 % frente a ayer; en la mitad baja del día (máximo 736.98 a las 09:45, mínimo 726.93 a las 14:30); hoy baja, última hora sube, semana lateral, mes lateral; volumen 0.9 veces lo normal.
-- QQQ 669.50: -0.77 % frente a ayer; en la mitad baja del día (máximo 677.92 a las 09:45, mínimo 665.42 a las 14:30); hoy baja, última hora sube, semana lateral, mes lateral; volumen 0.7 veces lo normal.
-- IWM 262.43: -1.56 % frente a ayer; en la mitad baja del día (máximo 266.84 a las 09:30, mínimo 261.50 a las 15:00); hoy baja, última hora sube, semana lateral, mes baja; volumen 0.7 veces lo normal.
-- DIA 498.85: -0.98 % frente a ayer; en la mitad baja del día (máximo 504.18 a las 09:30, mínimo 497.86 a las 15:00); hoy baja, última hora lateral, semana lateral, mes lateral; volumen 0.7 veces lo normal.
-- TLT 79.17: -0.35 % frente a ayer; cerca del mínimo (máximo 79.44 a las 09:30, mínimo 79.14 a las 15:45); hoy lateral, última hora baja, semana baja, mes lateral; volumen 0.8 veces lo normal. En la última vela hizo nuevo mínimo del día.
-- GLD 322.24: -0.62 % frente a ayer; en la mitad baja del día (máximo 325.73 a las 10:00, mínimo 321.58 a las 12:45); hoy baja, última hora lateral, semana baja, mes lateral; volumen 0.9 veces lo normal.
-- NVDA 136.57: -2.52 % frente a ayer; en la mitad baja del día (máximo 140.48 a las 09:30, mínimo 135.24 a las 14:30); hoy baja, última hora lateral, semana lateral, mes baja; volumen 0.7 veces lo normal.
-- AAPL 339.81: -1.05 % frente a ayer; en la mitad baja del día (máximo 343.18 a las 09:30, mínimo 338.12 a las 13:30); hoy baja, última hora sube, semana lateral, mes baja; volumen 0.8 veces lo normal.
-- MSFT 461.76: -0.02 % frente a ayer; en la mitad baja del día (máximo 467.22 a las 10:15, mínimo 457.77 a las 14:30); hoy lateral, última hora sube, semana lateral, mes lateral; volumen 0.6 veces lo normal.
-- FCX 50.02: -1.48 % frente a ayer; cerca del mínimo (máximo 51.31 a las 09:30, mínimo 49.90 a las 14:30); hoy baja, última hora lateral, semana lateral, mes lateral; volumen 0.7 veces lo normal.
-- SCCO 139.55: -0.97 % frente a ayer; cerca del mínimo (máximo 142.79 a las 09:30, mínimo 139.04 a las 15:00); hoy baja, última hora lateral, semana lateral, mes baja; volumen 0.8 veces lo normal.
+- SPY 727.32: -0.31 % frente a ayer; en la mitad alta del día (máximo 729.18 a las 09:30, mínimo 724.81 a las 09:45); hoy baja, última hora baja, semana lateral, mes lateral; volumen 0.9 veces lo normal. En la última vela hizo nuevo mínimo del día, cruzó el VWAP hacia arriba. No está claro si el máximo ya se hizo (35 %) y no está claro si el mínimo ya se hizo (48 %). Terminaría el día con máximo de hasta 735.32 y mínimo de hasta 718.77 (9 de cada 10 veces no pasa de ahí).
+- QQQ 667.27: -0.35 % frente a ayer; en la mitad alta del día (máximo 669.53 a las 09:30, mínimo 664.06 a las 09:45); hoy lateral, última hora lateral, semana lateral, mes lateral; volumen 1.0 veces lo normal. En la última vela hizo nuevo mínimo del día, cruzó el VWAP hacia arriba. No está claro si el máximo ya se hizo (32 %) y no está claro si el mínimo ya se hizo (46 %). Terminaría el día con máximo de hasta 677.78 y mínimo de hasta 656.09 (9 de cada 10 veces no pasa de ahí).
+- IWM 260.60: -0.70 % frente a ayer; en la mitad baja del día (máximo 262.24 a las 09:30, mínimo 259.83 a las 09:45); hoy baja, última hora baja, semana baja, mes baja; volumen 1.0 veces lo normal. En la última vela hizo nuevo mínimo del día. No está claro si el máximo ya se hizo (63 %) y no está claro si el mínimo ya se hizo (37 %). Terminaría el día con máximo de hasta 263.86 y mínimo de hasta 257.12 (9 de cada 10 veces no pasa de ahí).
+- DIA 496.54: -0.45 % frente a ayer; en la mitad alta del día (máximo 497.64 a las 09:30, mínimo 495.29 a las 09:30); hoy baja, última hora baja, semana lateral, mes baja; volumen 0.8 veces lo normal. En la última vela cruzó el VWAP hacia arriba. No está claro si el máximo ya se hizo (36 %) y no está claro si el mínimo ya se hizo (46 %). Terminaría el día con máximo de hasta 500.91 y mínimo de hasta 491.86 (9 de cada 10 veces no pasa de ahí).
+- TLT 78.31: -1.09 % frente a ayer; pegado al máximo (máximo 78.32 a las 09:45, mínimo 78.16 a las 09:30); hoy sube, última hora sube, semana baja, mes baja; volumen 1.9 veces lo normal. En la última vela hizo nuevo máximo del día. Creo que todavía hará un nuevo máximo (96 %) y no está claro si el mínimo ya se hizo (50 %). Terminaría el día con máximo de hasta 78.66 y mínimo de hasta 77.93 (9 de cada 10 veces no pasa de ahí).
+- GLD 327.74: +1.71 % frente a ayer; en la mitad baja del día (máximo 328.54 a las 09:30, mínimo 327.10 a las 09:45); hoy lateral, última hora lateral, semana lateral, mes lateral; volumen 1.1 veces lo normal. En la última vela hizo nuevo mínimo del día, cruzó el VWAP hacia abajo. No está claro si el máximo ya se hizo (31 %) y no está claro si el mínimo ya se hizo (28 %). Terminaría el día con máximo de hasta 331.18 y mínimo de hasta 324.06 (9 de cada 10 veces no pasa de ahí).
+- NVDA 136.58: -0.07 % frente a ayer; pegado al máximo (máximo 136.64 a las 09:45, mínimo 135.18 a las 09:30); hoy sube, última hora sube, semana lateral, mes baja; volumen 0.4 veces lo normal. En la última vela hizo nuevo máximo del día, cruzó el VWAP hacia arriba. Creo que todavía hará un nuevo máximo (94 %) y no está claro si el mínimo ya se hizo (52 %). Terminaría el día con máximo de hasta 140.61 y mínimo de hasta 132.35 (9 de cada 10 veces no pasa de ahí).
+- AAPL 338.60: -0.41 % frente a ayer; en la mitad baja del día (máximo 340.23 a las 09:30, mínimo 337.05 a las 09:30); hoy baja, última hora baja, semana lateral, mes baja; volumen 0.7 veces lo normal. En la última vela cruzó el VWAP hacia arriba. No está claro si el máximo ya se hizo (48 %) y no está claro si el mínimo ya se hizo (48 %). Terminaría el día con máximo de hasta 344.50 y mínimo de hasta 332.32 (9 de cada 10 veces no pasa de ahí).
+- MSFT 460.23: -0.42 % frente a ayer; en la mitad baja del día (máximo 462.60 a las 09:30, mínimo 458.46 a las 09:45); hoy baja, última hora baja, semana lateral, mes lateral; volumen 0.4 veces lo normal. En la última vela hizo nuevo mínimo del día, cruzó el VWAP hacia arriba. No está claro si el máximo ya se hizo (49 %) y no está claro si el mínimo ya se hizo (45 %). Terminaría el día con máximo de hasta 467.88 y mínimo de hasta 452.10 (9 de cada 10 veces no pasa de ahí).
+- FCX 56.51: +12.95 % frente a ayer; en la mitad alta del día (máximo 57.50 a las 09:30, mínimo 55.50 a las 09:30); hoy sube, última hora sube, semana sube, mes sube; volumen 10.8 veces lo normal. En la última vela cruzó el VWAP hacia abajo, vela con 7.7 veces el volumen normal. No está claro si el máximo ya se hizo (54 %) y no está claro si el mínimo ya se hizo (59 %). Terminaría el día con máximo de hasta 58.53 y mínimo de hasta 54.40 (9 de cada 10 veces no pasa de ahí).
+- SCCO 147.36: +5.56 % frente a ayer; cerca del mínimo (máximo 151.41 a las 09:30, mínimo 146.77 a las 09:45); hoy baja, última hora baja, semana sube, mes lateral; volumen 6.4 veces lo normal. En la última vela hizo nuevo mínimo del día, vela con 2.2 veces el volumen normal, vela grande roja. Creo que el máximo del día ya se hizo (91 %) y creo que todavía hará un nuevo mínimo (83 %). Terminaría el día con máximo de hasta 151.41 y mínimo de hasta 143.81 (9 de cada 10 veces no pasa de ahí).
 
 ## Los demás, en una línea
 
 | activo | precio | hoy | mínimo (hora) | máximo (hora) | dónde está | ¿mínimo hecho? | ¿máximo hecho? | mínimo final (mitad / 9 de 10) | máximo final (mitad / 9 de 10) | soporte | resistencia |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| AAPL | 339.81 | -0.76 % | 338.12 (13:30) | 343.18 (09:30) | 33 % | – | – | – | – | 339.53 (piso reciente) | 339.97 (VWAP del día) |
-| AMD | 472.25 | -1.56 % | 469.06 (14:30) | 487.99 (09:30) | 17 % | – | – | – | – | 472.21 (techo reciente) | 474.33 (techo reciente) |
-| AMZN | 271.71 | -1.07 % | 269.94 (14:30) | 275.43 (10:15) | 32 % | – | – | – | – | 269.94 (piso reciente) | 272.37 (mínimo de ayer) |
-| BA | 160.57 | -0.08 % | 159.61 (11:30) | 161.65 (10:00) | 47 % | – | – | – | – | 160.51 (mínimo de ayer) | 160.62 (VWAP del día) |
-| BAC | 46.64 | -1.08 % | 46.62 (15:45) | 47.17 (09:30) | 4 % | – | – | – | – | 43.55 (mínimo de 20 sesiones) | 46.70 (piso reciente) |
-| C | 110.64 | -0.79 % | 110.41 (14:30) | 111.69 (09:30) | 18 % | – | – | – | – | 110.41 (piso reciente) | 110.78 (piso reciente) |
-| CAT | 574.44 | -1.55 % | 571.29 (14:30) | 585.09 (09:30) | 23 % | – | – | – | – | 573.66 (piso reciente) | 574.75 (piso reciente) |
-| COST | 1053.47 | -0.08 % | 1049.20 (10:30) | 1056.58 (09:30) | 58 % | – | – | – | – | 1053.41 (piso reciente) | 1054.50 (piso reciente) |
-| CPER | 32.55 | -0.87 % | 32.51 (12:00) | 32.88 (10:00) | 12 % | – | – | – | – | 32.53 (piso reciente) | 32.59 (techo reciente) |
-| CSCO | 137.33 | +0.56 % | 136.22 (09:30) | 140.02 (10:15) | 29 % | – | – | – | – | 136.58 (piso reciente) | 137.66 (piso reciente) |
-| CVX | 213.10 | -0.55 % | 212.78 (09:45) | 214.45 (09:30) | 19 % | – | – | – | – | 213.08 (piso reciente) | 213.45 (piso reciente) |
-| DE | 627.64 | -0.94 % | 625.86 (14:30) | 638.03 (09:30) | 15 % | – | – | – | – | 627.54 (piso reciente) | 628.25 (techo reciente) |
-| DIA | 498.85 | -0.96 % | 497.86 (15:00) | 504.18 (09:30) | 16 % | – | – | – | – | 497.86 (piso reciente) | 499.28 (piso reciente) |
-| DIS | 134.83 | -0.46 % | 134.55 (13:45) | 136.12 (09:30) | 18 % | – | – | – | – | 134.72 (piso reciente) | 134.84 (piso reciente) |
-| EEM | 56.37 | -1.11 % | 56.26 (15:00) | 57.04 (09:30) | 14 % | – | – | – | – | 56.35 (piso reciente) | 56.38 (piso reciente) |
-| EFA | 99.49 | -0.48 % | 99.41 (15:00) | 100.08 (09:30) | 12 % | – | – | – | – | 99.41 (piso reciente) | 99.63 (piso reciente) |
-| EWZ | 29.98 | -0.96 % | 29.86 (13:15) | 30.36 (09:30) | 24 % | – | – | – | – | 29.97 (piso reciente) | 29.99 (techo reciente) |
-| F | 12.44 | -0.76 % | 12.38 (13:45) | 12.55 (09:30) | 31 % | – | – | – | – | 12.42 (piso reciente) | 12.44 (techo reciente) |
-| FCX | 50.02 | -2.16 % | 49.90 (14:30) | 51.31 (09:30) | 9 % | – | – | – | – | 49.97 (piso reciente) | 50.23 (VWAP del día) |
-| FXI | 31.45 | -0.85 % | 31.45 (15:00) | 31.73 (09:30) | 2 % | – | – | – | – | 31.45 (piso reciente) | 31.48 (máximo de ayer) |
-| GDX | 74.11 | -1.73 % | 74.01 (15:45) | 75.89 (10:00) | 5 % | – | – | – | – | 73.43 (mínimo de 20 sesiones) | 74.16 (piso reciente) |
-| GE | 351.33 | -0.62 % | 349.42 (12:45) | 355.50 (09:30) | 31 % | – | – | – | – | 350.59 (techo reciente) | 351.40 (VWAP del día) |
-| GLD | 322.24 | -0.65 % | 321.58 (12:45) | 325.73 (10:00) | 16 % | – | – | – | – | 321.91 (piso reciente) | 323.26 (VWAP del día) |
-| GM | 90.62 | -0.13 % | 89.94 (11:45) | 91.15 (09:30) | 56 % | – | – | – | – | 90.43 (piso reciente) | 90.64 (piso reciente) |
-| GOOGL | 281.82 | -1.11 % | 279.84 (14:30) | 285.19 (09:30) | 37 % | – | – | – | – | 281.08 (piso reciente) | 281.99 (VWAP del día) |
-| GS | 803.03 | -1.57 % | 798.75 (14:30) | 815.98 (09:30) | 25 % | – | – | – | – | 802.27 (piso reciente) | 803.70 (techo reciente) |
-| HD | 324.35 | -1.69 % | 323.89 (15:45) | 330.49 (09:30) | 7 % | – | – | – | – | 323.23 (mínimo de 20 sesiones) | 324.66 (piso reciente) |
-| HYG | 76.09 | -0.21 % | 76.05 (14:30) | 76.28 (09:30) | 17 % | – | – | – | – | 76.08 (piso reciente) | 76.10 (piso reciente) |
-| IBM | 285.54 | +0.27 % | 282.81 (14:30) | 288.58 (09:45) | 47 % | – | – | – | – | 285.20 (máximo de ayer) | 285.57 (piso reciente) |
-| IEF | 90.56 | +0.11 % | 90.46 (09:30) | 90.66 (14:15) | 48 % | – | – | – | – | 90.55 (piso reciente) | 90.56 (techo reciente) |
-| INTC | 56.53 | -2.18 % | 56.20 (14:30) | 58.18 (09:30) | 17 % | – | – | – | – | 56.28 (piso reciente) | 56.56 (piso reciente) |
-| IWM | 262.43 | -1.60 % | 261.50 (15:00) | 266.84 (09:30) | 17 % | – | – | – | – | 262.12 (piso reciente) | 263.17 (VWAP del día) |
-| JNJ | 257.90 | -0.62 % | 257.84 (15:45) | 261.46 (09:30) | 2 % | – | – | – | – | 257.77 (mínimo de ayer) | 257.91 (piso reciente) |
-| JPM | 308.19 | -0.97 % | 307.69 (15:00) | 311.50 (09:30) | 13 % | – | – | – | – | 307.69 (piso reciente) | 308.21 (piso reciente) |
-| KO | 94.07 | -0.51 % | 94.01 (15:45) | 94.88 (09:30) | 7 % | – | – | – | – | 93.97 (mínimo de ayer) | 94.08 (piso reciente) |
-| KRE | 60.09 | -1.89 % | 60.01 (15:45) | 61.31 (09:30) | 6 % | – | – | – | – | 60.08 (piso reciente) | 60.15 (piso reciente) |
-| LQD | 102.70 | +0.03 % | 102.66 (09:30) | 102.92 (09:30) | 15 % | – | – | – | – | 102.69 (piso reciente) | 102.70 (piso reciente) |
-| MA | 676.11 | -1.01 % | 675.29 (15:45) | 685.03 (09:30) | 8 % | – | – | – | – | 675.85 (piso reciente) | 679.14 (VWAP del día) |
-| MCD | 288.70 | -0.50 % | 288.40 (15:15) | 290.68 (09:30) | 13 % | – | – | – | – | 288.50 (piso reciente) | 288.80 (piso reciente) |
-| MMM | 188.37 | -1.16 % | 188.36 (15:45) | 191.07 (09:30) | 0 % | – | – | – | – | 188.25 (piso reciente) | 188.49 (piso reciente) |
-| MRK | 137.19 | -0.63 % | 137.19 (15:45) | 139.20 (09:30) | 0 % | – | – | – | – | 137.10 (piso reciente) | 137.26 (piso reciente) |
-| MS | 164.36 | -1.57 % | 163.95 (14:30) | 167.19 (09:30) | 13 % | – | – | – | – | 163.95 (piso reciente) | 164.38 (piso reciente) |
-| MSFT | 461.76 | +0.17 % | 457.77 (14:30) | 467.22 (10:15) | 42 % | – | – | – | – | 461.20 (techo reciente) | 461.84 (cierre de ayer) |
-| NEM | 104.75 | -1.64 % | 104.58 (15:45) | 107.08 (09:30) | 7 % | – | – | – | – | 104.60 (piso reciente) | 104.80 (piso reciente) |
-| NFLX | 62.20 | -0.96 % | 62.20 (15:45) | 62.98 (09:30) | 0 % | – | – | – | – | 57.93 (mínimo de 20 sesiones) | 62.27 (piso reciente) |
-| NKE | 32.46 | -2.58 % | 32.42 (15:45) | 33.42 (09:30) | 4 % | – | – | – | – | 31.33 (mínimo de 20 sesiones) | 32.55 (piso reciente) |
-| NVDA | 136.57 | -2.75 % | 135.24 (14:30) | 140.48 (09:30) | 25 % | – | – | – | – | 135.24 (piso reciente) | 136.70 (piso reciente) |
-| ORCL | 113.39 | -2.23 % | 111.98 (14:30) | 117.10 (09:45) | 28 % | – | – | – | – | 113.15 (piso reciente) | 113.93 (VWAP del día) |
-| PEP | 138.79 | -1.85 % | 138.78 (15:45) | 141.51 (09:30) | 1 % | – | – | – | – | 132.44 (mínimo de 20 sesiones) | 139.67 (piso reciente) |
-| PFE | 26.54 | -0.49 % | 26.51 (15:15) | 26.83 (09:30) | 9 % | – | – | – | – | 26.51 (piso reciente) | 26.57 (mínimo de ayer) |
-| PG | 173.82 | -0.69 % | 173.76 (15:45) | 175.99 (09:30) | 3 % | – | – | – | – | 173.80 (piso reciente) | 173.91 (piso reciente) |
-| QQQ | 669.50 | -1.02 % | 665.42 (14:30) | 677.92 (09:45) | 33 % | – | – | – | – | 665.42 (piso reciente) | 670.50 (piso reciente) |
-| SBUX | 107.36 | -0.40 % | 107.12 (15:45) | 108.52 (10:15) | 17 % | – | – | – | – | 107.32 (piso reciente) | 107.58 (mínimo de ayer) |
-| SCCO | 139.55 | -1.69 % | 139.04 (15:00) | 142.79 (09:30) | 14 % | – | – | – | – | 139.37 (piso reciente) | 139.77 (techo reciente) |
-| SLV | 36.41 | -1.83 % | 36.29 (12:45) | 37.29 (09:45) | 12 % | – | – | – | – | 36.33 (piso reciente) | 36.65 (VWAP del día) |
-| SMH | 437.10 | -2.20 % | 433.95 (14:30) | 447.84 (09:30) | 23 % | – | – | – | – | 436.27 (piso reciente) | 437.92 (piso reciente) |
-| SPY | 729.59 | -0.93 % | 726.93 (14:30) | 736.98 (09:45) | 26 % | – | – | – | – | 726.93 (piso reciente) | 730.87 (VWAP del día) |
-| T | 24.19 | -0.86 % | 24.14 (15:15) | 24.41 (09:30) | 18 % | – | – | – | – | 24.18 (piso reciente) | 24.20 (techo reciente) |
-| TLT | 79.17 | +0.03 % | 79.14 (15:45) | 79.44 (09:30) | 10 % | – | – | – | – | 79.15 (piso reciente) | 79.19 (piso reciente) |
-| TSLA | 387.41 | -0.18 % | 382.33 (14:15) | 390.50 (09:30) | 62 % | – | – | – | – | 385.94 (techo reciente) | 389.60 (máximo de ayer) |
-| UNG | 8.98 | +0.22 % | 8.84 (12:00) | 9.00 (09:30) | 87 % | – | – | – | – | 8.96 (techo reciente) | 8.99 (techo reciente) |
-| UNH | 349.50 | -1.20 % | 349.18 (14:15) | 354.87 (09:30) | 6 % | – | – | – | – | 349.18 (piso reciente) | 350.19 (techo reciente) |
-| USO | 130.31 | -0.30 % | 128.76 (14:15) | 130.70 (09:30) | 80 % | – | – | – | – | 130.23 (techo reciente) | 132.94 (mínimo de ayer) |
-| V | 442.84 | -0.92 % | 442.17 (15:45) | 448.63 (09:30) | 10 % | – | – | – | – | 442.73 (piso reciente) | 444.69 (VWAP del día) |
-| VNQ | 96.12 | -1.35 % | 96.01 (15:45) | 97.54 (09:30) | 7 % | – | – | – | – | 93.02 (mínimo de 20 sesiones) | 96.19 (piso reciente) |
-| VZ | 51.20 | -0.36 % | 51.10 (15:15) | 51.58 (10:15) | 22 % | – | – | – | – | 51.20 (piso reciente) | 51.26 (piso reciente) |
-| WFC | 78.47 | -1.11 % | 78.33 (15:45) | 79.35 (09:30) | 14 % | – | – | – | – | 72.52 (mínimo de 20 sesiones) | 78.48 (piso reciente) |
-| WMT | 123.25 | -0.77 % | 122.95 (13:45) | 124.48 (09:30) | 20 % | – | – | – | – | 122.95 (piso reciente) | 123.56 (VWAP del día) |
-| XBI | 152.71 | -1.55 % | 151.09 (12:00) | 155.70 (09:30) | 35 % | – | – | – | – | 152.58 (techo reciente) | 153.60 (mínimo de 20 sesiones) |
-| XLB | 49.15 | -1.62 % | 49.09 (15:45) | 49.99 (09:30) | 7 % | – | – | – | – | 46.95 (mínimo de 20 sesiones) | 49.24 (piso reciente) |
-| XLE | 62.66 | -0.22 % | 62.49 (15:00) | 62.95 (09:30) | 37 % | – | – | – | – | 62.66 (piso reciente) | 62.71 (VWAP del día) |
-| XLF | 55.43 | -0.84 % | 55.38 (14:30) | 55.98 (09:30) | 8 % | – | – | – | – | 55.38 (piso reciente) | 55.48 (piso reciente) |
-| XLI | 167.91 | -0.65 % | 167.28 (14:30) | 169.45 (09:45) | 29 % | – | – | – | – | 167.75 (piso reciente) | 167.98 (techo reciente) |
-| XLK | 165.20 | -1.04 % | 164.03 (14:30) | 167.63 (09:45) | 32 % | – | – | – | – | 164.03 (piso reciente) | 165.49 (VWAP del día) |
-| XLP | 88.09 | -1.03 % | 88.05 (15:45) | 89.22 (09:30) | 3 % | – | – | – | – | 86.06 (mínimo de 20 sesiones) | 88.17 (piso reciente) |
-| XLU | 43.01 | -1.15 % | 42.94 (15:15) | 43.65 (09:30) | 10 % | – | – | – | – | 42.94 (piso reciente) | 43.04 (piso reciente) |
-| XLV | 180.64 | -0.57 % | 180.44 (15:00) | 182.99 (09:30) | 8 % | – | – | – | – | 180.44 (piso reciente) | 180.74 (mínimo de ayer) |
-| XLY | 117.70 | -0.78 % | 117.15 (14:15) | 118.77 (09:30) | 34 % | – | – | – | – | 117.15 (piso reciente) | 117.76 (piso reciente) |
-| XOM | 161.77 | -0.39 % | 161.32 (09:45) | 162.55 (10:15) | 37 % | – | – | – | – | 161.50 (techo reciente) | 161.84 (piso reciente) |
+| AAPL | 338.60 | -0.41 % | 337.05 (09:30) | 340.23 (09:30) | 49 % | 48 % | 48 % | 336.40 / 332.32 | 340.82 / 344.50 | 338.25 (piso reciente) | 339.53 (piso reciente) |
+| AMD | 468.51 | -0.21 % | 463.56 (09:45) | 473.77 (09:30) | 49 % | 42 % | 39 % | 462.10 / 450.31 | 475.07 / 486.00 | 467.87 (VWAP del día) | 469.06 (mínimo de ayer) |
+| AMZN | 270.08 | -0.58 % | 268.65 (09:30) | 271.97 (09:30) | 43 % | 48 % | 56 % | 268.02 / 264.20 | 272.17 / 275.63 | 269.94 (mínimo de ayer) | 271.84 (cierre de ayer) |
+| BA | 159.35 | -0.05 % | 158.77 (09:45) | 160.00 (09:30) | 47 % | 33 % | 34 % | 158.29 / 156.33 | 160.42 / 162.20 | 147.97 (mínimo de 20 sesiones) | 159.35 (VWAP del día) |
+| BAC | 46.53 | -0.04 % | 46.38 (09:30) | 46.67 (09:30) | 52 % | 47 % | 40 % | 46.30 / 45.86 | 46.77 / 47.16 | 46.50 (VWAP del día) | 46.62 (mínimo de ayer) |
+| C | 110.22 | -0.30 % | 109.86 (09:30) | 110.55 (09:30) | 52 % | 40 % | 34 % | 109.56 / 108.32 | 110.89 / 112.01 | 110.10 (VWAP del día) | 110.41 (mínimo de ayer) |
+| CAT | 571.52 | -0.34 % | 569.03 (09:45) | 575.82 (09:30) | 37 % | 38 % | 53 % | 567.22 / 559.24 | 575.90 / 583.13 | 571.29 (mínimo de ayer) | 571.53 (VWAP del día) |
+| COST | 1053.66 | -0.15 % | 1051.56 (09:30) | 1055.42 (09:30) | 55 % | 37 % | 34 % | 1049.44 / 1041.55 | 1057.95 / 1064.99 | 1053.41 (piso reciente) | 1053.83 (cierre de ayer) |
+| CPER | 35.94 | +0.25 % | 35.73 (09:45) | 35.95 (09:45) | 95 % | 56 % | 6 % | 35.73 / 35.53 | 36.08 / 36.32 | 35.85 (VWAP del día) | 41.52 (máximo de 52 semanas) |
+| CSCO | 137.15 | -0.12 % | 136.45 (09:45) | 137.32 (09:30) | 80 % | 35 % | 9 % | 135.84 / 133.41 | 138.49 / 140.70 | 136.95 (VWAP del día) | 137.38 (cierre de ayer) |
+| CVX | 213.85 | -0.56 % | 213.26 (09:45) | 215.39 (09:30) | 28 % | 37 % | 72 % | 212.75 / 210.71 | 215.39 / 216.79 | 213.53 (techo reciente) | 213.87 (techo reciente) |
+| DE | 620.54 | -0.71 % | 619.22 (09:45) | 625.78 (09:30) | 20 % | 24 % | 61 % | 616.12 / 607.91 | 625.78 / 632.47 | 599.74 (mínimo de 20 sesiones) | 621.31 (VWAP del día) |
+| DIA | 496.54 | -0.10 % | 495.29 (09:30) | 497.64 (09:30) | 53 % | 46 % | 36 % | 494.91 / 491.86 | 498.19 / 500.91 | 496.31 (VWAP del día) | 497.86 (mínimo de ayer) |
+| DIS | 134.12 | -0.05 % | 133.85 (09:30) | 134.67 (09:30) | 34 % | 24 % | 38 % | 133.48 / 132.29 | 134.78 / 135.85 | 123.59 (mínimo de 20 sesiones) | 134.16 (VWAP del día) |
+| EEM | 56.86 | +0.04 % | 56.66 (09:45) | 57.02 (09:30) | 56 % | 53 % | 39 % | 56.64 / 56.23 | 57.08 / 57.45 | 56.79 (piso reciente) | 56.87 (VWAP del día) |
+| EFA | 99.34 | -0.02 % | 99.12 (09:45) | 99.47 (09:30) | 61 % | 48 % | 28 % | 99.09 / 98.61 | 99.60 / 100.02 | 99.29 (VWAP del día) | 99.41 (mínimo de ayer) |
+| EWZ | 30.21 | +0.43 % | 30.05 (09:30) | 30.38 (09:30) | 49 % | 61 % | 56 % | 30.05 / 29.81 | 30.38 / 30.58 | 30.19 (piso reciente) | 30.22 (VWAP del día) |
+| F | 12.38 | +0.08 % | 12.29 (09:30) | 12.39 (09:30) | 90 % | 56 % | 9 % | 12.28 / 12.11 | 12.48 / 12.64 | 12.34 (VWAP del día) | 12.40 (piso reciente) |
+| FCX | 56.51 | +1.27 % | 55.50 (09:30) | 57.50 (09:30) | 50 % | 59 % | 54 % | 55.50 / 54.40 | 57.50 / 58.53 | 54.75 (máximo de 20 sesiones) | 56.69 (VWAP del día) |
+| FXI | 31.85 | -0.02 % | 31.80 (09:30) | 31.98 (09:30) | 28 % | 35 % | 69 % | 31.77 / 31.62 | 31.98 / 32.07 | 31.73 (máximo de ayer) | 31.87 (máximo de 20 sesiones) |
+| GDX | 75.80 | -0.20 % | 75.45 (09:45) | 76.48 (09:30) | 33 % | 30 % | 49 % | 75.25 / 74.25 | 76.48 / 77.25 | 75.78 (techo reciente) | 75.89 (máximo de ayer) |
+| GE | 343.79 | -1.18 % | 342.00 (09:45) | 348.21 (09:30) | 29 % | 37 % | 68 % | 340.33 / 333.94 | 348.22 / 353.16 | 319.66 (mínimo de 20 sesiones) | 344.22 (VWAP del día) |
+| GLD | 327.74 | -0.08 % | 327.10 (09:45) | 328.54 (09:30) | 45 % | 28 % | 31 % | 326.46 / 324.06 | 329.04 / 331.18 | 326.64 (techo reciente) | 327.91 (VWAP del día) |
+| GM | 89.68 | -0.79 % | 89.54 (09:30) | 90.39 (09:30) | 16 % | 18 % | 58 % | 88.87 / 87.38 | 90.50 / 91.86 | 79.91 (mínimo de 20 sesiones) | 89.80 (VWAP del día) |
+| GOOGL | 280.96 | +0.16 % | 280.23 (09:45) | 281.88 (09:30) | 44 % | 24 % | 27 % | 279.28 / 276.16 | 282.66 / 285.48 | 279.84 (mínimo de ayer) | 280.99 (piso reciente) |
+| GS | 800.52 | +0.34 % | 795.67 (09:30) | 802.40 (09:30) | 72 % | 55 % | 21 % | 795.67 / 786.71 | 805.42 / 813.50 | 798.92 (VWAP del día) | 801.78 (piso reciente) |
+| HD | 318.54 | -1.07 % | 317.10 (09:30) | 322.97 (09:30) | 25 % | 37 % | 79 % | 316.07 / 311.49 | 322.97 / 325.20 | 275.34 (mínimo de 52 semanas) | 318.95 (VWAP del día) |
+| HYG | 75.92 | -0.12 % | 75.83 (09:30) | 76.01 (09:30) | 50 % | 55 % | 54 % | 75.82 / 75.64 | 76.02 / 76.18 | 75.89 (VWAP del día) | 76.05 (mínimo de ayer) |
+| IBM | 284.41 | -0.09 % | 282.25 (09:45) | 285.25 (09:30) | 72 % | 56 % | 25 % | 282.00 / 277.54 | 286.86 / 290.92 | 284.04 (techo reciente) | 284.46 (techo reciente) |
+| IEF | 89.97 | +0.04 % | 89.88 (09:30) | 89.97 (09:45) | 100 % | 46 % | 4 % | 89.88 / 89.73 | 90.05 / 90.18 | 89.91 (VWAP del día) | 89.98 (mínimo de 20 sesiones) |
+| INTC | 56.22 | -0.19 % | 55.70 (09:45) | 56.77 (09:30) | 48 % | 44 % | 41 % | 55.44 / 54.01 | 57.01 / 58.34 | 56.20 (mínimo de ayer) | 56.28 (piso reciente) |
+| IWM | 260.60 | -0.42 % | 259.83 (09:45) | 262.24 (09:30) | 32 % | 37 % | 63 % | 259.38 / 257.12 | 262.24 / 263.86 | 255.45 (mínimo de 20 sesiones) | 260.94 (VWAP del día) |
+| JNJ | 257.77 | +0.09 % | 256.90 (09:30) | 257.93 (09:45) | 84 % | 43 % | 8 % | 256.62 / 254.49 | 258.93 / 260.84 | 257.55 (VWAP del día) | 257.84 (mínimo de ayer) |
+| JPM | 306.41 | -0.38 % | 306.05 (09:30) | 307.77 (09:30) | 21 % | 21 % | 53 % | 304.90 / 302.10 | 307.94 / 310.45 | 288.09 (mínimo de 20 sesiones) | 306.69 (VWAP del día) |
+| KO | 93.75 | -0.31 % | 93.68 (09:45) | 94.10 (09:30) | 18 % | 15 % | 53 % | 93.40 / 92.73 | 94.12 / 94.71 | 91.69 (mínimo de 20 sesiones) | 93.88 (VWAP del día) |
+| KRE | 59.65 | -0.50 % | 59.42 (09:30) | 60.12 (09:30) | 32 % | 42 % | 67 % | 59.31 / 58.70 | 60.12 / 60.53 | 59.42 (mínimo de 20 sesiones) | 59.70 (VWAP del día) |
+| LQD | 102.03 | +0.02 % | 101.87 (09:30) | 102.03 (09:30) | 100 % | 65 % | 4 % | 101.87 / 101.72 | 102.14 / 102.32 | 101.93 (VWAP del día) | 102.20 (mínimo de 20 sesiones) |
+| MA | 672.11 | -0.58 % | 670.96 (09:45) | 676.01 (09:30) | 23 % | 29 % | 68 % | 669.28 / 664.01 | 676.01 / 679.68 | 631.25 (mínimo de 20 sesiones) | 672.19 (VWAP del día) |
+| MCD | 287.10 | -0.13 % | 286.40 (09:30) | 287.82 (09:30) | 49 % | 44 % | 43 % | 285.89 / 283.62 | 288.33 / 290.35 | 272.27 (mínimo de 20 sesiones) | 287.17 (VWAP del día) |
+| MMM | 187.19 | -0.14 % | 186.69 (09:30) | 187.69 (09:30) | 50 % | 37 % | 31 % | 186.20 / 184.35 | 188.20 / 189.86 | 187.07 (VWAP del día) | 188.36 (mínimo de ayer) |
+| MRK | 137.07 | +0.05 % | 136.86 (09:30) | 137.66 (09:30) | 27 % | 19 % | 36 % | 136.35 / 135.01 | 137.81 / 139.02 | 133.81 (mínimo de 20 sesiones) | 137.11 (VWAP del día) |
+| MS | 164.21 | +0.30 % | 163.49 (09:30) | 164.31 (09:45) | 87 % | 51 % | 8 % | 163.34 / 161.71 | 165.09 / 166.55 | 163.95 (mínimo de ayer) | 164.37 (cierre de ayer) |
+| MSFT | 460.23 | -0.25 % | 458.46 (09:45) | 462.60 (09:30) | 43 % | 45 % | 49 % | 457.39 / 452.10 | 463.12 / 467.88 | 459.64 (piso reciente) | 460.49 (piso reciente) |
+| NEM | 106.98 | -0.01 % | 106.58 (09:45) | 107.72 (09:30) | 35 % | 35 % | 50 % | 106.26 / 104.92 | 107.72 / 108.92 | 106.84 (piso reciente) | 107.00 (techo reciente) |
+| NFLX | 61.70 | -0.60 % | 61.61 (09:45) | 62.20 (09:30) | 16 % | 15 % | 55 % | 61.22 / 60.32 | 62.20 / 63.02 | 57.93 (mínimo de 20 sesiones) | 61.89 (VWAP del día) |
+| NKE | 32.19 | +0.27 % | 32.04 (09:45) | 32.38 (09:30) | 43 % | 29 % | 27 % | 31.90 / 31.38 | 32.47 / 32.95 | 32.17 (VWAP del día) | 32.42 (mínimo de ayer) |
+| NVDA | 136.58 | +0.84 % | 135.18 (09:30) | 136.64 (09:45) | 96 % | 52 % | 6 % | 135.09 / 132.35 | 138.10 / 140.61 | 135.91 (VWAP del día) | 136.67 (cierre de ayer) |
+| ORCL | 112.35 | -0.46 % | 111.63 (09:45) | 113.76 (09:30) | 34 % | 33 % | 51 % | 110.84 / 108.05 | 113.90 / 116.48 | 111.98 (mínimo de ayer) | 112.41 (VWAP del día) |
+| PEP | 139.32 | +0.43 % | 138.52 (09:30) | 139.32 (09:45) | 100 % | 63 % | 5 % | 138.52 / 137.41 | 140.00 / 141.11 | 138.86 (VWAP del día) | 139.60 (techo reciente) |
+| PFE | 26.45 | -0.13 % | 26.39 (09:45) | 26.52 (09:30) | 44 % | 30 % | 31 % | 26.32 / 26.07 | 26.58 / 26.80 | 25.41 (mínimo de 20 sesiones) | 26.46 (VWAP del día) |
+| PG | 173.02 | -0.22 % | 172.67 (09:30) | 173.43 (09:30) | 46 % | 41 % | 41 % | 172.42 / 171.31 | 173.62 / 174.62 | 169.69 (mínimo de 20 sesiones) | 173.11 (VWAP del día) |
+| QQQ | 667.27 | -0.16 % | 664.06 (09:45) | 669.53 (09:30) | 59 % | 46 % | 32 % | 663.36 / 656.09 | 671.24 / 677.78 | 666.16 (VWAP del día) | 669.63 (cierre de ayer) |
+| SBUX | 105.72 | -1.12 % | 105.39 (09:45) | 107.05 (09:30) | 20 % | 30 % | 82 % | 104.97 / 103.58 | 107.05 / 107.75 | 100.11 (mínimo de 20 sesiones) | 106.12 (VWAP del día) |
+| SCCO | 147.36 | -0.59 % | 146.77 (09:45) | 151.41 (09:30) | 13 % | 17 % | 91 % | 146.11 / 143.81 | 151.41 / 151.41 | 142.79 (máximo de ayer) | 149.61 (VWAP del día) |
+| SLV | 38.63 | -0.30 % | 38.50 (09:45) | 38.98 (09:30) | 28 % | 26 % | 53 % | 38.35 / 37.83 | 38.98 / 39.39 | 37.29 (máximo de ayer) | 38.79 (VWAP del día) |
+| SMH | 435.35 | +0.07 % | 432.19 (09:45) | 437.60 (09:30) | 58 % | 45 % | 29 % | 431.33 / 423.87 | 439.46 / 446.25 | 434.41 (VWAP del día) | 436.27 (piso reciente) |
+| SPY | 727.32 | -0.14 % | 724.81 (09:45) | 729.18 (09:30) | 57 % | 48 % | 35 % | 724.34 / 718.77 | 730.34 / 735.32 | 726.93 (mínimo de ayer) | 729.61 (cierre de ayer) |
+| T | 24.14 | +0.04 % | 24.05 (09:30) | 24.17 (09:30) | 79 % | 47 % | 13 % | 24.02 / 23.79 | 24.27 / 24.48 | 24.14 (mínimo de ayer) | 24.18 (piso reciente) |
+| TLT | 78.31 | +0.06 % | 78.16 (09:30) | 78.32 (09:45) | 94 % | 50 % | 4 % | 78.15 / 77.93 | 78.44 / 78.66 | 78.22 (VWAP del día) | 79.14 (mínimo de ayer) |
+| TSLA | 387.55 | +0.03 % | 384.56 (09:30) | 391.66 (09:30) | 42 % | 47 % | 57 % | 383.53 / 376.09 | 391.66 / 398.44 | 387.54 (cierre de ayer) | 387.79 (VWAP del día) |
+| UNG | 8.62 | +0.35 % | 8.58 (09:30) | 8.68 (09:30) | 40 % | 27 % | 43 % | 8.55 / 8.41 | 8.70 / 8.82 | – | 8.63 (VWAP del día) |
+| UNH | 350.54 | +0.59 % | 348.12 (09:30) | 351.00 (09:30) | 84 % | 54 % | 12 % | 348.12 / 343.61 | 353.01 / 357.08 | 350.19 (techo reciente) | 350.63 (piso reciente) |
+| USO | 136.88 | +0.52 % | 136.10 (09:30) | 136.91 (09:45) | 96 % | 56 % | 9 % | 136.10 / 134.77 | 137.63 / 138.86 | 136.54 (VWAP del día) | 146.56 (máximo de 20 sesiones) |
+| V | 440.35 | -0.31 % | 439.06 (09:30) | 442.87 (09:30) | 34 % | 42 % | 66 % | 438.57 / 435.25 | 442.87 / 445.12 | 440.27 (VWAP del día) | 442.17 (mínimo de ayer) |
+| VNQ | 95.69 | -0.05 % | 95.41 (09:30) | 95.77 (09:30) | 76 % | 48 % | 13 % | 95.37 / 94.78 | 96.00 / 96.53 | 95.58 (VWAP del día) | 96.01 (mínimo de ayer) |
+| VZ | 50.91 | -0.38 % | 50.77 (09:45) | 51.13 (09:30) | 37 % | 36 % | 51 % | 50.64 / 50.14 | 51.18 / 51.63 | 47.05 (mínimo de 20 sesiones) | 50.91 (VWAP del día) |
+| WFC | 78.14 | -0.15 % | 77.94 (09:30) | 78.41 (09:30) | 43 % | 36 % | 42 % | 77.73 / 76.96 | 78.56 / 79.25 | 72.52 (mínimo de 20 sesiones) | 78.14 (VWAP del día) |
+| WMT | 123.21 | -0.23 % | 123.02 (09:30) | 123.61 (09:30) | 32 % | 24 % | 42 % | 122.63 / 121.55 | 123.80 / 124.76 | 122.95 (mínimo de ayer) | 123.30 (cierre de ayer) |
+| XBI | 151.29 | -0.66 % | 150.93 (09:45) | 152.97 (09:30) | 18 % | 22 % | 71 % | 150.37 / 148.64 | 152.97 / 153.79 | 151.09 (mínimo de ayer) | 151.65 (piso reciente) |
+| XLB | 49.24 | -0.41 % | 49.17 (09:45) | 49.53 (09:30) | 20 % | 23 % | 63 % | 49.04 / 48.66 | 49.53 / 49.79 | 49.24 (piso reciente) | 49.29 (piso reciente) |
+| XLE | 62.95 | -0.58 % | 62.79 (09:45) | 63.40 (09:30) | 26 % | 34 % | 75 % | 62.65 / 62.10 | 63.40 / 63.74 | 62.92 (techo reciente) | 62.95 (máximo de ayer) |
+| XLF | 55.21 | -0.23 % | 55.10 (09:30) | 55.41 (09:30) | 35 % | 42 % | 59 % | 55.02 / 54.67 | 55.41 / 55.71 | 52.29 (mínimo de 20 sesiones) | 55.23 (VWAP del día) |
+| XLI | 166.47 | -0.41 % | 165.98 (09:45) | 167.37 (09:30) | 35 % | 41 % | 61 % | 165.66 / 164.15 | 167.37 / 168.64 | 166.38 (VWAP del día) | 167.28 (mínimo de ayer) |
+| XLK | 164.89 | +0.10 % | 163.80 (09:45) | 165.29 (09:30) | 73 % | 57 % | 23 % | 163.75 / 161.63 | 166.05 / 167.96 | 164.36 (VWAP del día) | 165.25 (cierre de ayer) |
+| XLP | 87.93 | -0.08 % | 87.78 (09:30) | 88.10 (09:30) | 47 % | 34 % | 32 % | 87.66 / 87.15 | 88.20 / 88.66 | 87.92 (VWAP del día) | 88.05 (mínimo de ayer) |
+| XLU | 42.94 | +0.00 % | 42.83 (09:30) | 42.98 (09:30) | 73 % | 41 % | 11 % | 42.81 / 42.56 | 43.07 / 43.29 | 42.90 (VWAP del día) | 43.00 (cierre de ayer) |
+| XLV | 180.34 | +0.05 % | 180.13 (09:30) | 180.59 (09:30) | 45 % | 19 % | 15 % | 179.68 / 178.46 | 181.00 / 182.09 | 180.31 (VWAP del día) | 180.44 (mínimo de ayer) |
+| XLY | 116.78 | -0.43 % | 116.36 (09:30) | 117.51 (09:30) | 37 % | 48 % | 69 % | 116.17 / 115.02 | 117.51 / 118.43 | 116.74 (VWAP del día) | 117.15 (mínimo de ayer) |
+| XOM | 162.39 | -0.73 % | 162.01 (09:45) | 163.59 (09:30) | 24 % | 32 % | 76 % | 161.56 / 160.01 | 163.59 / 164.62 | 162.24 (techo reciente) | 162.42 (piso reciente) |
 
 «Dónde está»: 0 % es el mínimo del día y 100 % el máximo. «Hoy»: desde la apertura.
 
