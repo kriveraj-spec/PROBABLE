@@ -1,6 +1,6 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2026-12-30 15:35 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
+Actualizado 2026-12-31 11:21 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
 **Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Todavía no hay compras vistas a tiempo que hayan cumplido 5 sesiones, así que no tengo marcador propio.
 
@@ -38,6 +38,16 @@ Quien pasa del 5 % de una empresa y quiere influir debe avisar en pocos días. �
 
 Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.
 
+- Baker Bros. Advisors Lp, consejero, compra KYMR (Kymera Therapeutics, Inc.), US$20.0 millones (operó el 2026-12-28, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/1815442/0001193125-26-515534.txt)
+- Troim Tor Olav, consejero, compra BORR (Borr Drilling Ltd), US$18.2 millones (operó el 2026-12-30, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/1709630/0001628280-26-081463.txt)
+- George W Whitney, consejero, compra FUND (Sprott Focus Trust Inc.), US$4.8 millones (operó el 2026-12-29, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/825202/0001193125-26-515397.txt)
+- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-29, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000065.txt)
+- Archos George Peter, CEO, President, compra VRNO (Verano Holdings Corp.), US$1.3 millones (operó el 2026-12-28, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/1848416/0001493152-26-058850.txt)
+- Ng Chen Lok, Chief Executive Officer, compra SAGT (Sagtec Global Ltd), US$5.8 millones (operó el 2026-12-24, publicado el 2026-12-29). [documento](https://www.sec.gov/Archives/edgar/data/2029138/0001213900-26-133349.txt)
+- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-28, publicado el 2026-12-29). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000064.txt)
+- Ra Capital Management, L.P., consejero, compra BBTX (Bambusa Therapeutics, Inc.), US$1.3 millones (operó el 2026-12-24, publicado el 2026-12-29). [documento](https://www.sec.gov/Archives/edgar/data/1619841/0001231919-26-001797.txt)
+- Capper Joseph H, Chief Executive Officer, compra MDXG (Mimedx Group, Inc.), US$958,371 (operó el 2026-12-24, publicado el 2026-12-29). [documento](https://www.sec.gov/Archives/edgar/data/1376339/0001376339-26-000101.txt)
+- Kamfar Ramin, consejero, compra BPRE (Bluerock Private Real Estate Fund), US$872,828 (operó el 2026-12-28, publicado el 2026-12-29). [documento](https://www.sec.gov/Archives/edgar/data/1111908/0001398344-26-022410.txt)
 - Coliseum Capital Management, Llc, consejero, compra UTI (Universal Technical Institute Inc), US$25.2 millones (operó el 2026-12-23, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1261654/0001193125-26-510972.txt)
 - Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-24, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000063.txt)
 - Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-23, publicado el 2026-12-28). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000062.txt)
@@ -68,15 +78,7 @@ Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.
 - Seglem Trygve, consejero, compra KNOP (Knot Offshore Partners Lp), US$50.5 millones (operó el 2026-12-21, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1681573/0001104659-26-139650.txt)
 - Dunlap Michael S, Executive Chairman of Board, compra NNI (Nelnet Inc), US$43.9 millones (operó el 2026-12-17, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1258602/0001008886-26-000271.txt)
 - Buckley Peter J., See Remarks, compra CRH (Crh Public Ltd Co), US$5.3 millones (operó el 2026-12-17, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/849395/0001193125-26-505334.txt)
-- Kamfar Ramin, consejero, compra BPRE (Bluerock Private Real Estate Fund), US$2.7 millones (operó el 2026-12-17, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1111908/0001398344-26-022121.txt)
-- Sanghi Steve, President, CEO and Chair of Bd, compra MCHP (Microchip Technology Inc), US$2.0 millones (operó el 2026-12-18, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1181928/0001181928-26-000044.txt)
-- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-18, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000059.txt)
-- Coliseum Capital Management, Llc, consejero, compra UTI (Universal Technical Institute Inc), US$1.7 millones (operó el 2026-12-17, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1261654/0001193125-26-505619.txt)
-- Sarowitz Steven I, consejero, compra ANGX (Angel Studios, Inc.), US$840,318 (operó el 2026-12-18, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1597870/0001865200-26-000123.txt)
-- Sarowitz Steven I, consejero, compra ANGX (Angel Studios, Inc.), US$2.7 millones (operó el 2026-12-16, publicado el 2026-12-18). [documento](https://www.sec.gov/Archives/edgar/data/1597870/0001865200-26-000116.txt)
-- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-17, publicado el 2026-12-18). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000058.txt)
-- Forman Michael C., See Remarks, compra FSCO (Fs Credit Opportunities Corp.), US$729,119 (operó el 2026-12-16, publicado el 2026-12-18). [documento](https://www.sec.gov/Archives/edgar/data/1438253/0001104659-26-139213.txt)
-- Loo See Yuen, Chief Executive Officer, compra BBCI (Bradbury Capital Inc.), US$665,180 (operó el 2026-12-15, publicado el 2026-12-18). [documento](https://www.sec.gov/Archives/edgar/data/2159016/0001493152-26-057312.txt)
+- Y 9 más en `salidas/movimientos.jsonl`.
 
 ## Congresistas
 
@@ -174,5 +176,12 @@ Según la Casa Blanca, esas cuentas las manejan gestores externos con programas 
 
 Son las 20 cuentas que más habían ganado en Hyperliquid el día que fijé la lista. Haber ganado antes no prueba que sigan ganando: las comparo con 20 cuentas al azar. Solo apuestas nuevas de al menos una cuarta parte de su cuenta. Últimos 30 días.
 
+- 0x8af7…fa05 apuesta a que baja BTC/USD, US$10.3 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05)
+- 0xecb6…2b00 apuesta a que baja ZEC/USD, US$9.2 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00)
+- 0xfc66…ca06 apuesta a que sube HYPE/USD, US$6.1 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0xfc667adba8d4837586078f4fdcdc29804337ca06)
+- 0xe867…c78e apuesta a que sube BTC/USD, US$3.8 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0xe867fbdad3291530e41530301ecb77693850c78e)
+- 0x45d2…4029 apuesta a que baja NEAR/USD, US$2.4 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0x45d26f28196d226497130c4bac709d808fed4029)
+- 0x45d2…4029 apuesta a que baja XRP/USD, US$1.8 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0x45d26f28196d226497130c4bac709d808fed4029)
+- x.com/SilkBtc apuesta a que baja kPEPE/USD, US$219 (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0x880ac484a1743862989a441d6d867238c7aa311c)
 - BobbyBigSize apuesta a que sube ZEC/USD, US$5.5 millones (lo vi en su cuenta el 2026-12-30). [documento](https://app.hyperliquid.xyz/explorer/address/0x7fdafde5cfb5465924316eced2d3715494c517d1)
 - 0x8af7…fa05 apuesta a que sube BTC/USD, US$729,630 (lo vi en su cuenta el 2026-12-30). [documento](https://app.hyperliquid.xyz/explorer/address/0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05)
