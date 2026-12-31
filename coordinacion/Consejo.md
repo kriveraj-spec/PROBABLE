@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2026-12-30 02:26 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2026-12-31 02:24 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -55,7 +55,6 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 
 ## Lo que viene
 
-- 2026-12-30 al cierre: rebote de enero: las 100 empresas grandes con peor año contra SPY, hasta el 2027-01-07. Solo la escucho: espero +0.1 pb tras encoger (52 % de que la ventaja sea real); pesa un cuarto por: se fue debilitando: desde 2010 su p es 0,09; medido con carteras ponderadas por tamaño; aquí van por partes iguales; no alcanza para votar.
 - 2027-01-07 al cierre: acciones contra bonos el día del informe de empleo, con el mercado al alza, hasta el 2027-01-08. Le hago caso: espero +2.7 pb tras encoger (88 % de que la ventaja sea real); pesa un cuarto por: medido con índices y curva del Tesoro, no con ETF que se puedan comprar; en 2022–24 el filtro de tendencia no mejoró el acierto (PR 246).
 
 ## Los plazos antes y durante cada operación
