@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-31T19:06:13+00:00",
+ "cuando": "2026-12-31T19:07:54+00:00",
  "marcador": {
   "casos": 327,
   "dias": 3,
@@ -9425,7 +9425,7 @@
    "plazo": "larga",
    "abierta": "2026-12-31T04:32:01+00:00",
    "lado": 0.0029370000000000004,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T18:00:00+00:00",
@@ -9434,7 +9434,8 @@
     }
    ],
    "avance": -0.6295853294675514,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -384.6
   },
   {
    "id": "7e82cea92b",
@@ -11483,11 +11484,47 @@
    "pasos": [],
    "avance": 0.0,
    "neto_pb": null
+  },
+  {
+   "id": "603f283439",
+   "simbolo": "SLV",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2026-12-31T19:02:01+00:00",
+   "lado": 0.00018,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "32947e97fc",
+   "simbolo": "UNI/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T19:02:01+00:00",
+   "lado": 0.0034000000000000002,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "1c4b3595e4",
+   "simbolo": "UNI/USD",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-31T19:02:01+00:00",
+   "lado": 0.0034000000000000002,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ],
  "opciones": [
-  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 18 y 10 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
+  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 21 y 12 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
   "Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.",
-  "En 8 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
+  "En 9 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
  ]
 }
