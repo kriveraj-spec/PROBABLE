@@ -133,10 +133,10 @@ def contar(d: dict, k: int = 6) -> list[str]:
     """En simple, para el chat: qué haría con lo abierto y por qué. `d` es salidas/criterio.json."""
     x = [f for f in d.get("ops", []) if f.get("sigue_abierta") and f.get("pasos")]
     if not x:
-        return [*d.get("opciones", []), "No tengo operaciones abiertas que revisar con criterio."]
+        return [*d.get("momentos", []), *d.get("opciones", []), "No tengo operaciones abiertas que revisar con criterio."]
     ya = sorted((f for f in x if f["pasos"][-1]["que"] == "salir"), key=lambda f: f["avance"])
     otras = [f for f in x if f["pasos"][-1]["que"] in ("asegurar", "subir objetivo", "dar tiempo")]
     L = [f"Miré {len(x)} operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en {len(x) - len(ya)} y ya habría salido de {len(ya)}."]
     L += [f"{f['simbolo']} ({f['lectura']} {f['plazo']}): {f['pasos'][-1]['que']}. {f['pasos'][-1]['por'][0].upper()}{f['pasos'][-1]['por'][1:]}." for f in (ya + otras)[:k]]
-    return [*d.get("opciones", []), *L, frase_marcador(d.get("marcador", {})), ("En la historia de 2018 a 2021, hacerme caso dejaba menos que "
+    return [*d.get("momentos", []), *d.get("opciones", []), *L, frase_marcador(d.get("marcador", {})), ("En la historia de 2018 a 2021, hacerme caso dejaba menos que "
             "el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.")]
