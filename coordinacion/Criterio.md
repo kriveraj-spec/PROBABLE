@@ -1,12 +1,12 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2026-12-31T20:03:25+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2026-12-31T20:05:50+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 23 y 13 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
+- En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 25 y 15 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 10 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 62 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 32 y ya habría salido de 30.
-- En 330 operaciones ya cerradas, manejarlas con criterio habría dejado -108 pb cada una y el plan fijo dejó -130. El criterio fue mejor en 245 e igual en 9. Es muy poco para creerle.
+- Miré 61 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 32 y ya habría salido de 29.
+- En 331 operaciones ya cerradas, manejarlas con criterio habría dejado -109 pb cada una y el plan fijo dejó -130. El criterio fue mejor en 246 e igual en 9. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
 | activo | lectura | avance al objetivo | qué haría | por qué |
@@ -15,7 +15,6 @@ Mirado 2026-12-31T20:03:25+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | AAVE/USD | tendencia larga | -46 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | SUSHI/USD | tendencia larga | -45 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | FIL/USD | tendencia larga | -42 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
-| MSTR | retroceso corta | -39 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | UNI/USD | tendencia larga | -37 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | EPU | ruptura corta | -33 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | PEPE/USD | rebote corta | -32 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
