@@ -1,11 +1,11 @@
 {
- "cuando": "2026-12-31T18:18:05+00:00",
+ "cuando": "2026-12-31T18:35:23+00:00",
  "marcador": {
-  "casos": 325,
+  "casos": 327,
   "dias": 3,
-  "criterio_pb": -105.6,
-  "plan_pb": -127.6,
-  "diferencia_pb": 22.0,
+  "criterio_pb": -106.0,
+  "plan_pb": -127.7,
+  "diferencia_pb": 21.6,
   "mejor": 244,
   "igual": 9
  },
@@ -6668,7 +6668,7 @@
    "plazo": "corta",
    "abierta": "2026-12-30T15:32:01+00:00",
    "lado": 0.000219,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-30T15:00:00+00:00",
@@ -6684,7 +6684,8 @@
    "avance": -0.06300194475498104,
    "neto_pb": 4.0,
    "visto": "2026-12-30T16:17:04+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": 52.4
   },
   {
    "id": "585f338651",
@@ -10937,7 +10938,7 @@
    "plazo": "corta",
    "abierta": "2026-12-31T15:32:01+00:00",
    "lado": 0.000127,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T16:30:00+00:00",
@@ -10953,7 +10954,8 @@
    "avance": -0.3927413442731064,
    "neto_pb": -375.4,
    "visto": "2026-12-31T17:46:59+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -346.1
   },
   {
    "id": "886f7d8e31",
@@ -11355,10 +11357,130 @@
    ],
    "avance": 0.017234701677049328,
    "neto_pb": null
+  },
+  {
+   "id": "c14a36e7db",
+   "simbolo": "UUP",
+   "lectura": "tendencia",
+   "plazo": "larga",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.000219,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "eab87831b6",
+   "simbolo": "ADA/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.004301999999999999,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "6d3e20a10d",
+   "simbolo": "DOT/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.003393,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "b29a794fff",
+   "simbolo": "FIL/USD",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.0042120000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "e2773f3985",
+   "simbolo": "LINK/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.003507,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "94cb1af8de",
+   "simbolo": "ONDO/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.00493,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "ff3e117f19",
+   "simbolo": "ONDO/USD",
+   "lectura": "rebote",
+   "plazo": "larga",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.00493,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "7b6ae4637e",
+   "simbolo": "PEPE/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.003851,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "119b3906e9",
+   "simbolo": "RENDER/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.0046370000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "5f3f87ac01",
+   "simbolo": "XTZ/USD",
+   "lectura": "rebote",
+   "plazo": "corta",
+   "abierta": "2026-12-31T18:32:01+00:00",
+   "lado": 0.005556,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ],
  "opciones": [
-  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 17 y 9 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
+  "En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 18 y 10 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.",
   "Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.",
   "En 8 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0."
  ]
