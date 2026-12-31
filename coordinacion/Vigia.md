@@ -1,13 +1,16 @@
-# El vigía de PROBABLE · 31-12 14:06 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 14:07 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
-**326 operaciones abiertas** y 72 de control al azar. **2 cosas por atender.**
+**330 operaciones abiertas** y 71 de control al azar. **1 cosas por atender.**
 
 ## Por atender
 
-- 🔴 FXE (moneda larga, todos los mercados) ya pasó su freno y sigue abierta. Visto desde el 31-12 12:48.
 - 🟡 al par EFA−TLT le cerraron una mitad antes de tiempo; queda abierto TLT hasta el 2026-12-31: ya no mide la señal. Visto desde el 29-12 10:58.
+
+Se arregló desde la última mirada:
+
+- FXE (moneda larga, todos los mercados) ya pasó su freno y sigue abierta (duró 79 min).
 
 ## Cuánto se ha ganado o perdido
 
@@ -15,8 +18,8 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
-| paper de siempre (13 libros) | 77,994 | **+595.32** (+0.76 %) | +1.98 % | US$ 9,580 (10 %) | 2026-12-09 | 2026-12-30 |
-| todos los mercados | 100,000 | **-1,738.20** (-1.74 %) | -2.36 % | US$ 5,148 (5 %) | 2026-12-29 | 2026-12-31 |
+| paper de siempre (13 libros) | 77,994 | **+595.32** (+0.76 %) | +1.98 % | US$ 9,579 (10 %) | 2026-12-09 | 2026-12-30 |
+| todos los mercados | 100,000 | **-1,740.24** (-1.74 %) | -2.34 % | US$ 4,954 (5 %) | 2026-12-29 | 2026-12-31 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+178.98** (+0.33 %) | -1.62 % | US$ 15,117 (27 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,8 +28,8 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 145 | 40 de 145 | -0.87 % | 61 |
-| paper, horas | 1 | 0 de 1 | -0.76 % | 0 |
+| todos los mercados | 149 | 44 de 149 | -0.79 % | 60 |
+| paper, horas | 1 | 0 de 1 | -0.73 % | 0 |
 | paper, fin de mes | 5 | 3 de 5 | +0.39 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 116 | 71 de 116 | +0.16 % | 7 |
@@ -35,46 +38,44 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-30 en plan, 16 estancada, 9 pasó su tiempo, 9 cerca del freno, 3 adelantada.
+35 en plan, 16 estancada, 9 pasó su tiempo, 8 cerca del freno, 3 adelantada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| AAVE/USD | rebote corta | todos los mercados | +0.03 % | +0.03 % | +3.48 % | -2.30 % | 158 % | 1 % | pasó su tiempo | 01-01 01:32 |
-| ARB/USD | rebote corta | todos los mercados | +0.66 % | +1.17 % | +2.68 % | -2.82 % | 158 % | 20 % | pasó su tiempo | 01-01 01:32 |
-| SOL/USD | rebote corta | todos los mercados | -0.36 % | +0.08 % | +3.06 % | -1.39 % | 158 % | -21 % | pasó su tiempo | 01-01 01:32 |
-| ADA/USD | rebote corta | todos los mercados | -0.62 % | -0.13 % | +3.41 % | -1.20 % | 58 % | -34 % | estancada | 01-01 02:32 |
-| DOT/USD | rebote corta | todos los mercados | -0.38 % | -0.07 % | +3.59 % | -1.70 % | 58 % | -18 % | estancada | 01-01 02:32 |
-| LINK/USD | rebote corta | todos los mercados | -0.07 % | +0.02 % | +3.03 % | -1.86 % | 58 % | -4 % | estancada | 01-01 02:32 |
-| ONDO/USD | rebote corta | todos los mercados | +0.35 % | +0.35 % | +3.26 % | -2.68 % | 58 % | 10 % | estancada | 01-01 02:32 |
-| RENDER/USD | rebote corta | todos los mercados | -0.64 % | -0.17 % | +3.57 % | -1.25 % | 58 % | -34 % | estancada | 01-01 02:32 |
-| XTZ/USD | rebote corta | todos los mercados | +0.02 % | +0.09 % | +3.36 % | -2.21 % | 58 % | 1 % | estancada | 01-01 02:32 |
-| FIL/USD | tendencia larga | todos los mercados | +0.57 % | +3.97 % | +6.25 % | -4.87 % | 138 % | 8 % | pasó su tiempo | 02-01 00:02 |
+| AAVE/USD | rebote corta | todos los mercados | -0.04 % | +0.03 % | +3.54 % | -2.23 % | 159 % | -2 % | pasó su tiempo | 01-01 01:32 |
+| ARB/USD | rebote corta | todos los mercados | +0.81 % | +1.17 % | +2.52 % | -2.97 % | 159 % | 24 % | pasó su tiempo | 01-01 01:32 |
+| SOL/USD | rebote corta | todos los mercados | -0.34 % | +0.08 % | +3.04 % | -1.41 % | 159 % | -20 % | pasó su tiempo | 01-01 01:32 |
+| ADA/USD | rebote corta | todos los mercados | -0.51 % | -0.13 % | +3.30 % | -1.30 % | 59 % | -28 % | estancada | 01-01 02:32 |
+| DOT/USD | rebote corta | todos los mercados | -0.32 % | -0.07 % | +3.53 % | -1.76 % | 59 % | -15 % | estancada | 01-01 02:32 |
+| LINK/USD | rebote corta | todos los mercados | +0.05 % | +0.05 % | +2.91 % | -1.97 % | 59 % | 2 % | estancada | 01-01 02:32 |
+| ONDO/USD | rebote corta | todos los mercados | +0.57 % | +0.57 % | +3.04 % | -2.89 % | 59 % | 16 % | estancada | 01-01 02:32 |
+| RENDER/USD | rebote corta | todos los mercados | -0.60 % | -0.17 % | +3.53 % | -1.29 % | 59 % | -32 % | estancada | 01-01 02:32 |
+| XTZ/USD | rebote corta | todos los mercados | +0.06 % | +0.09 % | +3.32 % | -2.25 % | 59 % | 2 % | estancada | 01-01 02:32 |
+| FIL/USD | tendencia larga | todos los mercados | +0.72 % | +3.97 % | +6.09 % | -5.01 % | 138 % | 11 % | pasó su tiempo | 02-01 00:02 |
 | UNI/USD | tendencia larga | todos los mercados | +0.18 % | +5.54 % | +8.17 % | -5.38 % | 125 % | 2 % | pasó su tiempo | 02-01 03:02 |
-| FIL/USD | tendencia larga | todos los mercados | -1.88 % | +0.67 % | +9.18 % | -2.66 % | 67 % | -42 % | estancada | 02-01 16:02 |
-| SUSHI/USD | tendencia larga | todos los mercados | -3.22 % | +2.92 % | +10.11 % | -0.96 % | 67 % | -78 % | cerca del freno | 02-01 16:02 |
-| SOL/USD | tendencia larga | todos los mercados | -3.26 % | +2.80 % | +8.76 % | -0.07 % | 65 % | -98 % | cerca del freno | 02-01 16:32 |
+| FIL/USD | tendencia larga | todos los mercados | -1.74 % | +0.67 % | +9.02 % | -2.80 % | 67 % | -39 % | estancada | 02-01 16:02 |
+| SUSHI/USD | tendencia larga | todos los mercados | -3.17 % | +2.92 % | +10.04 % | -1.01 % | 67 % | -76 % | cerca del freno | 02-01 16:02 |
 | UNI/USD | tendencia larga | todos los mercados | -3.09 % | +1.45 % | +12.16 % | -2.38 % | 54 % | -57 % | cerca del freno | 02-01 19:02 |
-| AAVE/USD | tendencia larga | todos los mercados | -3.53 % | +0.78 % | +12.54 % | -1.87 % | 45 % | -66 % | cerca del freno | 02-01 21:02 |
-| BAT/USD | tendencia larga | todos los mercados | -4.30 % | +0.83 % | +13.56 % | -1.15 % | 38 % | -80 % | cerca del freno | 02-01 22:32 |
+| AAVE/USD | tendencia larga | todos los mercados | -3.59 % | +0.78 % | +12.61 % | -1.81 % | 45 % | -67 % | cerca del freno | 02-01 21:02 |
+| BAT/USD | tendencia larga | todos los mercados | -4.21 % | +0.83 % | +13.45 % | -1.24 % | 38 % | -78 % | cerca del freno | 02-01 22:32 |
 | FXI | ruptura corta | todos los mercados | +0.51 % | +1.30 % | +0.84 % | -1.39 % | 155 % | 38 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.51 % | +1.30 % | +0.84 % | -1.39 % | 126 % | 38 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.40 % | +0.43 % | +0.13 % | -0.75 % | 132 % | 75 % | pasó su tiempo | 04-01 16:00 |
 | UUP | tendencia corta | todos los mercados | +0.43 % | +0.47 % | +0.10 % | -0.79 % | 109 % | 81 % | pasó su tiempo | 04-01 16:00 |
 | CPER | ruptura corta | todos los mercados | -0.19 % | +0.06 % | +5.37 % | -3.11 % | 55 % | -6 % | estancada | 05-01 16:00 |
 | EPU | ruptura corta | todos los mercados | -0.85 % | -0.30 % | +3.14 % | -0.64 % | 55 % | -57 % | cerca del freno | 05-01 16:00 |
-| FCX | ruptura corta | todos los mercados | -0.83 % | -0.43 % | +7.42 % | -3.32 % | 55 % | -20 % | estancada | 05-01 16:00 |
+| FCX | ruptura corta | todos los mercados | -0.71 % | -0.43 % | +7.28 % | -3.44 % | 55 % | -17 % | estancada | 05-01 16:00 |
 | FXI | tendencia corta | todos los mercados | -0.35 % | -0.20 % | +1.81 % | -0.62 % | 51 % | -36 % | estancada | 05-01 16:00 |
 | FXI | ruptura corta | todos los mercados | -0.35 % | -0.20 % | +1.81 % | -0.62 % | 55 % | -36 % | estancada | 05-01 16:00 |
 | GLD | ruptura corta | todos los mercados | -0.06 % | +0.16 % | +1.79 % | -1.07 % | 55 % | -5 % | estancada | 05-01 16:00 |
-| MSTR | retroceso corta | todos los mercados | -3.97 % | -0.41 % | +12.50 % | -1.09 % | 48 % | -79 % | cerca del freno | 05-01 16:00 |
-| SCCO | ruptura corta | todos los mercados | -0.80 % | -0.35 % | +4.61 % | -1.64 % | 55 % | -33 % | estancada | 05-01 16:00 |
-| SLV | ruptura corta | todos los mercados | -0.82 % | -0.35 % | +4.95 % | -1.84 % | 55 % | -31 % | estancada | 05-01 16:00 |
+| MSTR | retroceso corta | todos los mercados | -4.08 % | -0.41 % | +12.62 % | -0.98 % | 48 % | -81 % | cerca del freno | 05-01 16:00 |
+| SCCO | ruptura corta | todos los mercados | -0.78 % | -0.35 % | +4.58 % | -1.66 % | 55 % | -32 % | estancada | 05-01 16:00 |
+| SLV | ruptura corta | todos los mercados | -0.74 % | -0.35 % | +4.87 % | -1.92 % | 55 % | -28 % | estancada | 05-01 16:00 |
+| USO | ruptura corta | todos los mercados | -0.56 % | -0.07 % | +4.87 % | -2.20 % | 55 % | -20 % | estancada | 05-01 16:00 |
 
-Llegaron a la mitad del camino o más y ya devolvieron esa ganancia: SOL/USD (llegó a +2.80 %, va -3.26 %).
-
-Y 43 con salida más adelante (en salidas/vigia.json).
+Y 47 con salida más adelante (en salidas/vigia.json).
 
 ## Señales con fecha
 
