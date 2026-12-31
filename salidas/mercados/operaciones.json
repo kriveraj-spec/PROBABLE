@@ -145,7 +145,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 1.89e-06,
 "usd_entrada": 297.17,
-"cantidad": 156810159.8332167,
+"cantidad": 156810159.83321667,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -3062,12 +3062,16 @@
 "cantidad": 1.5183387281979346,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T17:02:01+00:00",
 "plazo": "larga",
 "objetivo": 73.82688588107443,
 "freno": 69.79396525555575,
 "vence": 130,
-"confianza": 0.87
+"confianza": 0.87,
+"precio_salida": 70.46,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -129.9,
+"usd": -1.4076
 },
 {
 "id": "0ae797d297",
@@ -9765,7 +9769,7 @@
 "cantidad": 0.30305269689970493,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2026-12-31T17:02:01+00:00",
 "plazo": "larga",
 "objetivo": 235.37462421970903,
 "freno": 202.2652522780907,
@@ -9773,7 +9777,11 @@
 "confianza": 0.7,
 "p_objetivo": 0.1767,
 "p_freno": 0.0287,
-"tarda": 51
+"tarda": 51,
+"precio_salida": 208.452,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -301.5,
+"usd": -1.9634
 },
 {
 "id": "7c623b85b8",
@@ -15505,7 +15513,8 @@
 "freno": 54.59205548872038
 },
 "vistas": [
-27
+27,
+24
 ]
 },
 {
@@ -15611,7 +15620,8 @@
 },
 "vistas": [
 42,
-27
+27,
+21
 ]
 },
 {
@@ -15642,7 +15652,8 @@
 },
 "vistas": [
 42,
-27
+27,
+21
 ]
 },
 {
@@ -15827,7 +15838,8 @@
 },
 "vistas": [
 42,
-24
+24,
+21
 ]
 },
 {
@@ -15857,7 +15869,8 @@
 "freno": 133.6567176651494
 },
 "vistas": [
-27
+27,
+24
 ]
 },
 {
@@ -16011,7 +16024,8 @@
 "freno": 62.176983054343474
 },
 "vistas": [
-42
+42,
+21
 ]
 },
 {
@@ -16157,6 +16171,70 @@
 "p_objetivo": 0.0969,
 "p_freno": 0.0716,
 "tarda": 13
+},
+{
+"id": "4c450ec3cb",
+"simbolo": "GOOGL",
+"grupo": "empresas",
+"lectura": "moneda",
+"abierta": "2026-12-31T17:02:01+00:00",
+"vela": "2026-12-31T16:00:00+00:00",
+"precio": 278.92,
+"usd_entrada": 92.15,
+"cantidad": 0.33037369586261295,
+"porque": "control: entró al azar",
+"cerebro": 1,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 299.0164819580588,
+"freno": 266.2784432085229,
+"vence": 130,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "f53865be5f",
+"simbolo": "CPER",
+"grupo": "materias primas",
+"lectura": "tendencia",
+"abierta": "2026-12-31T17:02:01+00:00",
+"vela": "2026-12-31T16:00:00+00:00",
+"precio": 35.946,
+"usd_entrada": 17.58,
+"cantidad": 0.488989,
+"porque": "la media rápida va sobre la lenta y el precio sobre las dos",
+"cerebro": -1,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 40.24062313838108,
+"freno": 33.340682446173965,
+"vence": 130,
+"confianza": 0.16,
+"p_objetivo": 0.1501,
+"p_freno": 0.0716,
+"tarda": 50
+},
+{
+"id": "b3e695afbf",
+"simbolo": "MSTR",
+"grupo": "empresas",
+"lectura": "tendencia",
+"abierta": "2026-12-31T17:02:01+00:00",
+"vela": "2026-12-31T16:00:00+00:00",
+"precio": 64.394,
+"usd_entrada": 54.57,
+"cantidad": 0.847424,
+"porque": "la media rápida va sobre la lenta y el precio sobre las dos",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 69.55094002503373,
+"freno": 61.17026134709524,
+"vence": 26,
+"confianza": 0.6,
+"p_objetivo": 0.1325,
+"p_freno": 0.0636,
+"tarda": 12
 }
 ],
 "valor": [
