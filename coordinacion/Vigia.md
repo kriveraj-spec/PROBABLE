@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 31-12 18:17 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 18:27 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
-| todos los mercados | 100,000 | **-1,534.41** (-1.53 %) | -2.22 % | US$ 4,939 (5 %) | 2026-12-29 | 2026-12-31 |
+| todos los mercados | 100,000 | **-1,534.41** (-1.53 %) | -2.22 % | US$ 4,954 (5 %) | 2026-12-29 | 2026-12-31 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 154 | 55 de 154 | -0.53 % | 70 |
+| todos los mercados | 154 | 51 de 154 | -0.61 % | 70 |
 | paper, fin de mes | 3 | 2 de 3 | +0.69 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
@@ -39,12 +39,12 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| FIL/USD | tendencia larga | todos los mercados | +1.42 % | +3.97 % | +5.36 % | -5.66 % | 157 % | 21 % | pasó su tiempo | 02-01 00:02 |
-| UNI/USD | tendencia larga | todos los mercados | +0.33 % | +5.54 % | +8.01 % | -5.53 % | 143 % | 4 % | pasó su tiempo | 02-01 03:02 |
-| FIL/USD | tendencia larga | todos los mercados | -1.06 % | +0.67 % | +8.28 % | -3.47 % | 86 % | -24 % | estancada | 02-01 16:02 |
-| SUSHI/USD | tendencia larga | todos los mercados | -2.22 % | +2.92 % | +8.98 % | -1.97 % | 86 % | -54 % | cerca del freno | 02-01 16:02 |
-| UNI/USD | tendencia larga | todos los mercados | -2.94 % | +1.45 % | +11.98 % | -2.53 % | 72 % | -54 % | cerca del freno | 02-01 19:02 |
-| BAT/USD | tendencia larga | todos los mercados | -4.32 % | +0.83 % | +13.59 % | -1.12 % | 57 % | -80 % | cerca del freno | 02-01 22:32 |
+| FIL/USD | tendencia larga | todos los mercados | +0.96 % | +3.97 % | +5.84 % | -5.23 % | 157 % | 14 % | pasó su tiempo | 02-01 00:02 |
+| UNI/USD | tendencia larga | todos los mercados | +0.17 % | +5.54 % | +8.19 % | -5.37 % | 144 % | 2 % | pasó su tiempo | 02-01 03:02 |
+| FIL/USD | tendencia larga | todos los mercados | -1.51 % | +0.67 % | +8.77 % | -3.03 % | 86 % | -34 % | estancada | 02-01 16:02 |
+| SUSHI/USD | tendencia larga | todos los mercados | -2.51 % | +2.92 % | +9.31 % | -1.68 % | 86 % | -61 % | cerca del freno | 02-01 16:02 |
+| UNI/USD | tendencia larga | todos los mercados | -3.10 % | +1.45 % | +12.17 % | -2.37 % | 73 % | -57 % | cerca del freno | 02-01 19:02 |
+| BAT/USD | tendencia larga | todos los mercados | -4.64 % | +0.83 % | +13.97 % | -0.80 % | 57 % | -86 % | cerca del freno | 02-01 22:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -86,10 +86,10 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 
 | cerebro | qué dice ahora | última vez (Lima) |
 |---|---|---|
-| Gráficos | de 79 gráficos: 13 suben, 31 bajan, 35 esperar; SPY: esperar | 31-12 15:11 |
+| Gráficos | de 79 gráficos: 18 suben, 19 bajan, 42 esperar; SPY: esperar | 31-12 18:22 |
 | Ojos (altos y bajos del día) | 15 de 79 activos suben | 31-12 16:16 |
 | Compradores y vendedores | Bitcoin: Hay 3 niveles seguidos donde las ventas triplican a las compras, hasta US$ 49,360. Ether: En la vela casi parejo: delta -78.3 de 3 288 (-2 %). SPY: En la vela casi parejo: delta 40 mil de 7.7 M (+1 %). | 31-12 18:16 |
-| Noticias | 149 movimientos fuertes esperados; todas las fuentes responden | 31-12 17:51 |
+| Noticias | 149 movimientos fuertes esperados; todas las fuentes responden | 31-12 18:18 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 31-12 18:16 |
 | Cuentas simuladas | 55 cuentas, 813 movimientos hoy. 35 de 47 cuentas que ya operaron van sobre su break even. La mejor es «giro-14» (US$ +21.31 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.14). | 31-12 18:15 |
 | Experimentador | 6.101 ideas probadas en 75 tandas | 31-12 15:03 |
