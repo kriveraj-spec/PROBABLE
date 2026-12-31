@@ -1,6 +1,6 @@
 # Footprint: quién compra y quién vende con apuro
 
-Mirada de las 16:01 de Lima del 31-12-2026. Es simulación y no manda órdenes.
+Mirada de las 16:16 de Lima del 31-12-2026. Es simulación y no manda órdenes.
 
 **¿Sirve para anticipar?** No anticipa la dirección, ni en acciones ni en cripto. En SPY, QQQ y NVDA (300 sesiones de 2022–2024) añadir el footprint no mejoró de forma demostrable la predicción a 15 minutos ni a 1 hora, y operar con él acertó 50,3 % y perdió 3,7 pb al día con costes. Con Bitcoin y Ether pasó lo mismo. En los dos mercados mejora 0,4 % la estimación de cuánto se moverá el precio en la próxima hora. Describe quién empujó; no vota.
 
@@ -8,49 +8,50 @@ Una hora después de ver cada patrón: absorción: 24 veces, 54 % a favor, +13.5
 
 ## Bitcoin
 
-Vela cerrada a las 16:00 de Lima del 31-12, precio US$ 49,284. Datos al momento, solo de Binance.
+Vela cerrada a las 16:15 de Lima del 31-12, precio US$ 49,272. Datos al momento, solo de Binance.
 
-- En la vela mandaron los vendedores: delta -12.1 de 185 (-7 %), y aun así el precio subió.
-- El precio con más volumen fue US$ 49,250.
+- En la vela casi parejo: delta -2.19 de 87.0 (-3 %).
+- El precio con más volumen fue US$ 49,270.
 - En las últimas 16 velas dominan los compradores (+15 % del volumen).
-- En todo lo que veo, el precio con más volumen es US$ 49,230 y el 70 % del volumen está entre US$ 48,860 y US$ 50,420.
+- En todo lo que veo, el precio con más volumen es US$ 49,230 y el 70 % del volumen está entre US$ 48,860 y US$ 50,360.
 
 ![Footprint de Bitcoin](https://raw.githubusercontent.com/kriveraj-spec/PROBABLE/footprint-dibujos/BTCUSDT.png)
 
 ## Ether
 
-Vela cerrada a las 16:00 de Lima del 31-12, precio US$ 1,587.36. Datos al momento, solo de Binance.
+Vela cerrada a las 16:15 de Lima del 31-12, precio US$ 1,588.80. Datos al momento, solo de Binance.
 
-- En la vela casi parejo: delta 75.2 de 2 183 (+3 %).
-- El precio con más volumen fue US$ 1,586.25.
-- En todo lo que veo, el precio con más volumen es US$ 1,584.25 y el 70 % del volumen está entre US$ 1,577.00 y US$ 1,621.50.
+- En la vela mandaron los compradores: delta 192 de 1 383 (+14 %).
+- El precio con más volumen fue US$ 1,588.25.
+- En las últimas 16 velas dominan los vendedores (-5 % del volumen).
+- En todo lo que veo, el precio con más volumen es US$ 1,584.25 y el 70 % del volumen está entre US$ 1,577.00 y US$ 1,619.50.
 
 ![Footprint de Ether](https://raw.githubusercontent.com/kriveraj-spec/PROBABLE/footprint-dibujos/ETHUSDT.png)
 
 ## SPY
 
-Vela cerrada a las 15:00 de Lima del 31-12, precio US$ 721.89. Datos completos con 16 minutos de retraso; el lado es estimado.
+Vela cerrada a las 16:00 de Lima del 31-12, precio US$ 723.11. Datos completos con 16 minutos de retraso; el lado es estimado.
 
-- En la vela mandaron los vendedores: delta -66 mil de 885 mil (-7 %), y aun así el precio subió.
-- El precio con más volumen fue US$ 721.90.
-- En las últimas 16 velas dominan los vendedores (-8 % del volumen).
-- En todo lo que veo, el precio con más volumen es US$ 721.30 y el 70 % del volumen está entre US$ 718.80 y US$ 723.40.
+- En la vela casi parejo: delta 40 mil de 7.7 M (+1 %).
+- El precio con más volumen fue US$ 722.50.
+- En las últimas 16 velas dominan los vendedores (-4 % del volumen).
+- En todo lo que veo, el precio con más volumen es US$ 723.10 y el 70 % del volumen está entre US$ 720.20 y US$ 723.60.
 
 ## QQQ
 
-Vela cerrada a las 15:00 de Lima del 31-12, precio US$ 661.12. Datos completos con 16 minutos de retraso; el lado es estimado.
+Vela cerrada a las 16:00 de Lima del 31-12, precio US$ 662.47. Datos completos con 16 minutos de retraso; el lado es estimado.
 
-- En la vela casi parejo: delta 22 mil de 613 mil (+4 %).
-- El precio con más volumen fue US$ 661.10.
-- En todo lo que veo, el precio con más volumen es US$ 659.70 y el 70 % del volumen está entre US$ 657.00 y US$ 662.80.
+- En la vela casi parejo: delta -148 mil de 3.0 M (-5 %).
+- El precio con más volumen fue US$ 662.70.
+- En todo lo que veo, el precio con más volumen es US$ 662.10 y el 70 % del volumen está entre US$ 658.20 y US$ 663.20.
 
 ## NVDA
 
-Vela cerrada a las 15:00 de Lima del 31-12, precio US$ 134.54. Datos completos con 16 minutos de retraso; el lado es estimado.
+Vela cerrada a las 16:00 de Lima del 31-12, precio US$ 134.79. Datos completos con 16 minutos de retraso; el lado es estimado.
 
-- En la vela mandaron los compradores: delta 237 mil de 3.4 M (+7 %).
-- El precio con más volumen fue US$ 134.23.
-- En las últimas 16 velas dominan los vendedores (-8 % del volumen).
-- En todo lo que veo, el precio con más volumen es US$ 135.03 y el 70 % del volumen está entre US$ 133.95 y US$ 135.35.
+- En la vela mandaron los vendedores: delta -944 mil de 14.4 M (-7 %), y aun así el precio subió.
+- El precio con más volumen fue US$ 134.93.
+- En las últimas 16 velas dominan los vendedores (-7 % del volumen).
+- En todo lo que veo, el precio con más volumen es US$ 135.03 y el 70 % del volumen está entre US$ 134.05 y US$ 135.20.
 
 Cripto: datos de Binance Vision, CC BY-NC-SA 4.0. Los dibujos de acciones no se publican por licencia; se hacen en la laptop con `uv run python -m herramientas.footprint dibujar SPY`.
