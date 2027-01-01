@@ -18453,7 +18453,7 @@
 "cantidad": 90.97500077809943,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-01T04:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.13574356825311665,
 "freno": 0.12939827449418642,
@@ -18461,7 +18461,11 @@
 "confianza": 0.35,
 "p_objetivo": 0.1168,
 "p_freno": 0.0421,
-"tarda": 9
+"tarda": 9,
+"precio_salida": 0.13096,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -120.8,
+"usd": -0.1449
 },
 {
 "id": "944ec8a586",
@@ -18580,6 +18584,26 @@
 "objetivo": 41.90234804645584,
 "freno": 38.37374092972281,
 "vence": 130,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "5a0d8b29ef",
+"simbolo": "ONDO/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-01T04:32:01+00:00",
+"vela": "2027-01-01T04:00:00+00:00",
+"precio": 0.1371,
+"usd_entrada": 12.0,
+"cantidad": 87.527352297593,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.14227031299162743,
+"freno": 0.13375793848644407,
+"vence": 26,
 "confianza": 1.0,
 "control": true
 }
