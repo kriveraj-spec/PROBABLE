@@ -1,15 +1,15 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 17:02 Lima (22:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 17:32 Lima (22:32 UTC).
 
-- **Va perdiendo US$ 1,551.27** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
+- **Va perdiendo US$ 1,556.77** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 146 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 64 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.10 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.36 %, de siempre -1.46 %, SPY -1.82 %.
+Va ganando **la nueva** por 0.09 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.37 %, de siempre -1.46 %, SPY -1.82 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
@@ -17,7 +17,7 @@ Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US
 |---|---:|---:|---:|---:|
 | EE. UU. | 70 % | -1,146 | 79 % | -382 |
 | bonos | 3 % | -34 | 15 % | -117 |
-| coins | 5 % | -91 | 0 % | +0 |
+| coins | 5 % | -97 | 0 % | +0 |
 | empresas | 5 % | -86 | 0 % | +0 |
 | materias primas | 4 % | +40 | 1 % | -4 |
 | memecoins | 1 % | -42 | 0 % | +0 |
@@ -53,7 +53,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | ruptura larga | 5 | 42 | 5 % | -2.60 % |
 | tendencia corta | 12 | 172 | 12 % | -1.08 % |
 | tendencia larga | 13 | 38 | 3 % | -2.73 % |
-| moneda al aire (control, sin órdenes) | 77 | 169 | 33 % | -1.17 % |
+| moneda al aire (control, sin órdenes) | 77 | 170 | 33 % | -1.18 % |
 
 ## Escoger la mejor opción en cada revisión
 

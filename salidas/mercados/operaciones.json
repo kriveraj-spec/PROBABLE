@@ -6638,13 +6638,17 @@
 "cantidad": 1.597550422685216,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-01T22:32:01+00:00",
 "plazo": "larga",
 "objetivo": 7.935340434180977,
 "freno": 7.241592411766998,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 7.319085,
+"por_que_cerro": "se le acabó el plazo",
+"neto_pb": -324.3,
+"usd": -0.3891
 },
 {
 "id": "3640574f4e",
@@ -21396,6 +21400,26 @@
 "objetivo": 1445.3938311508384,
 "freno": 1384.696639687386,
 "vence": 26,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "7f6259cf74",
+"simbolo": "UNI/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-01T22:32:01+00:00",
+"vela": "2027-01-01T22:00:00+00:00",
+"precio": 4.68275,
+"usd_entrada": 12.0,
+"cantidad": 2.5625967647215844,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 5.03502566083579,
+"freno": 4.461701335078963,
+"vence": 130,
 "confianza": 1.0,
 "control": true
 }
