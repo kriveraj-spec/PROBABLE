@@ -1,8 +1,10 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2027-01-01 08:37 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
+Actualizado 2027-01-01 16:10 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
 **Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Traders de cripto a 1 días: +1.08 % por apuesta en 2; cuentas al azar: -3.97 % en 2.
+
+No se pudo leer esta vez: Presidente Trump (OGE).
 
 ## Grandes fondos
 
@@ -176,6 +178,7 @@ Según la Casa Blanca, esas cuentas las manejan gestores externos con programas 
 
 Son las 20 cuentas que más habían ganado en Hyperliquid el día que fijé la lista. Haber ganado antes no prueba que sigan ganando: las comparo con 20 cuentas al azar. Solo apuestas nuevas de al menos una cuarta parte de su cuenta. Últimos 30 días.
 
+- 0x45d2…4029 apuesta a que baja NEAR/USD, US$2.4 millones (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0x45d26f28196d226497130c4bac709d808fed4029)
 - 0xe867…c78e apuesta a que sube BTC/USD, US$740,835 (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0xe867fbdad3291530e41530301ecb77693850c78e)
 - 0x856c…910d apuesta a que sube SOL/USD, US$49,862 (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0x856c35038594767646266bc7fd68dc26480e910d)
 - 0x8af7…fa05 apuesta a que baja BTC/USD, US$10.3 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05)
