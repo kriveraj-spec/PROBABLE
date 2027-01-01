@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 31-12 19:46 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 19:56 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -39,9 +39,9 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| FIL/USD | tendencia larga | todos los mercados | +1.28 % | +3.97 % | +5.50 % | -5.54 % | 163 % | 19 % | pasó su tiempo | 02-01 00:02 |
-| FIL/USD | tendencia larga | todos los mercados | -1.19 % | +0.67 % | +8.42 % | -3.34 % | 92 % | -26 % | estancada | 02-01 16:02 |
-| ONDO/USD | rebote larga | todos los mercados | +1.45 % | +1.48 % | +6.73 % | -6.52 % | 57 % | 18 % | estancada | 03-01 06:32 |
+| FIL/USD | tendencia larga | todos los mercados | +1.23 % | +3.97 % | +5.56 % | -5.49 % | 164 % | 18 % | pasó su tiempo | 02-01 00:02 |
+| FIL/USD | tendencia larga | todos los mercados | -1.24 % | +0.67 % | +8.48 % | -3.29 % | 93 % | -28 % | estancada | 02-01 16:02 |
+| ONDO/USD | rebote larga | todos los mercados | +1.55 % | +1.61 % | +6.63 % | -6.61 % | 58 % | 19 % | estancada | 03-01 06:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -68,7 +68,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TLT | par QQQ−TLT | paper, fin de mes | -2.50 % | -0.52 % | – | – | – | – | – | 31-12 16:00 |
 | QQQ (en contra) | par QQQ−TLT | paper, fin de mes | +2.06 % | +2.79 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par EFA−TLT | paper, fin de mes | +2.50 % | +2.52 % | – | – | – | – | – | 31-12 16:00 |
-| FIL/USD | retroceso larga | todos los mercados | +0.50 % | +1.28 % | +6.51 % | -4.91 % | 22 % | 7 % | en plan | 03-01 06:32 |
+| FIL/USD | retroceso larga | todos los mercados | +0.45 % | +1.28 % | +6.57 % | -4.86 % | 23 % | 6 % | en plan | 03-01 06:32 |
 
 Y 44 con salida más adelante (en salidas/vigia.json).
 
@@ -88,8 +88,8 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 |---|---|---|
 | Gráficos | de 79 gráficos: 18 suben, 19 bajan, 42 esperar; SPY: esperar | 31-12 18:22 |
 | Ojos (altos y bajos del día) | 15 de 79 activos suben | 31-12 16:16 |
-| Compradores y vendedores | Bitcoin: Hay 3 niveles seguidos donde las ventas triplican a las compras, hasta US$ 49,360. Ether: En la vela casi parejo: delta -78.3 de 3 288 (-2 %). SPY: En la vela casi parejo: delta 40 mil de 7.7 M (+1 %). | 31-12 18:16 |
-| Noticias | 150 movimientos fuertes esperados; todas las fuentes responden | 31-12 19:36 |
+| Compradores y vendedores | Bitcoin: En la vela mandaron los vendedores: delta -27.0 de 181 (-15 %). Ether: En la vela mandaron los vendedores: delta -435 de 1 991 (-22 %). SPY: En la vela casi parejo: delta 40 mil de 7.7 M (+1 %). | 31-12 19:50 |
+| Noticias | 150 movimientos fuertes esperados; todas las fuentes responden | 31-12 19:51 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 31-12 18:16 |
 | Cuentas simuladas | 55 cuentas, 813 movimientos hoy. 35 de 47 cuentas que ya operaron van sobre su break even. La mejor es «giro-14» (US$ +21.31 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.14). | 31-12 18:15 |
 | Experimentador | 6.246 ideas probadas en 78 tandas | 31-12 19:35 |
