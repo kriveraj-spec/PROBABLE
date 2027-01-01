@@ -1,8 +1,8 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2026-12-31 15:46 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
+Actualizado 2027-01-01 08:37 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
-**Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Todavía no hay compras vistas a tiempo que hayan cumplido 5 sesiones, así que no tengo marcador propio.
+**Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Traders de cripto a 1 días: +1.08 % por apuesta en 2; cuentas al azar: -3.97 % en 2.
 
 ## Grandes fondos
 
@@ -38,6 +38,11 @@ Quien pasa del 5 % de una empresa y quiere influir debe avisar en pocos días. �
 
 Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.
 
+- Al-Nowais Yousif Mohammed Ali Nasser, consejero, compra NESR (National Energy Services Reunited Corp.), US$10.1 millones (operó el 2026-12-29, publicado el 2026-12-31). [documento](https://www.sec.gov/Archives/edgar/data/1698514/0000947871-26-001151.txt)
+- Kamfar Ramin, consejero, compra BPRE (Bluerock Private Real Estate Fund), US$2.3 millones (operó el 2026-12-29, publicado el 2026-12-31). [documento](https://www.sec.gov/Archives/edgar/data/1111908/0001398344-26-022728.txt)
+- Ra Capital Management, L.P., consejero, compra BBTX (Bambusa Therapeutics, Inc.), US$1.9 millones (operó el 2026-12-30, publicado el 2026-12-31). [documento](https://www.sec.gov/Archives/edgar/data/1619841/0001231919-26-001805.txt)
+- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-30, publicado el 2026-12-31). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000066.txt)
+- Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-31, publicado el 2026-12-31). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000067.txt)
 - Baker Bros. Advisors Lp, consejero, compra KYMR (Kymera Therapeutics, Inc.), US$20.0 millones (operó el 2026-12-28, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/1815442/0001193125-26-515534.txt)
 - Troim Tor Olav, consejero, compra BORR (Borr Drilling Ltd), US$18.2 millones (operó el 2026-12-30, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/1709630/0001628280-26-081463.txt)
 - George W Whitney, consejero, compra FUND (Sprott Focus Trust Inc.), US$4.8 millones (operó el 2026-12-29, publicado el 2026-12-30). [documento](https://www.sec.gov/Archives/edgar/data/825202/0001193125-26-515397.txt)
@@ -73,12 +78,7 @@ Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.
 - Kuba Shaul, consejero, compra CMCT (Creative Media & Community Trust Corp), US$2.6 millones (operó el 2026-12-18, publicado el 2026-12-22). [documento](https://www.sec.gov/Archives/edgar/data/1601806/0001601806-26-000009.txt)
 - Troim Tor Olav, consejero, compra BORR (Borr Drilling Ltd), US$2.5 millones (operó el 2026-12-21, publicado el 2026-12-22). [documento](https://www.sec.gov/Archives/edgar/data/1709630/0001628280-26-080780.txt)
 - Cannon-Brookes Michael, CEO, Co-Founder, compra TEAM (Atlassian Corp), US$1.7 millones (operó el 2026-12-21, publicado el 2026-12-22). [documento](https://www.sec.gov/Archives/edgar/data/1666120/0001666120-26-000060.txt)
-- Bakst Evan, consejero, compra PSUS (Pershing Square Usa, Ltd.), US$500,016 (operó el 2026-12-22, publicado el 2026-12-22). [documento](https://www.sec.gov/Archives/edgar/data/2002660/0001193125-26-507099.txt)
-- Dunlap Michael S, Executive Chairman of Board, compra NNI (Nelnet Inc), US$127.3 millones (operó el 2026-12-17, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1258602/0001008886-26-000272.txt)
-- Seglem Trygve, consejero, compra KNOP (Knot Offshore Partners Lp), US$50.5 millones (operó el 2026-12-21, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1681573/0001104659-26-139650.txt)
-- Dunlap Michael S, Executive Chairman of Board, compra NNI (Nelnet Inc), US$43.9 millones (operó el 2026-12-17, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/1258602/0001008886-26-000271.txt)
-- Buckley Peter J., See Remarks, compra CRH (Crh Public Ltd Co), US$5.3 millones (operó el 2026-12-17, publicado el 2026-12-21). [documento](https://www.sec.gov/Archives/edgar/data/849395/0001193125-26-505334.txt)
-- Y 9 más en `salidas/movimientos.jsonl`.
+- Y 14 más en `salidas/movimientos.jsonl`.
 
 ## Congresistas
 
@@ -124,7 +124,7 @@ Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un ran
 - Lucia Kay Ms McBath, GA07, compra BMY, al menos US$2,002 (operó el 2026-10-05, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
 - Lucia Kay Ms McBath, GA07, vende CIEN, al menos US$2,002 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
 - Lucia Kay Ms McBath, GA07, vende COST, al menos US$2,002 (operó el 2026-09-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Y 326 más en `salidas/movimientos.jsonl`.
+- Y 288 más en `salidas/movimientos.jsonl`.
 
 ## Presidente Trump
 
@@ -176,6 +176,8 @@ Según la Casa Blanca, esas cuentas las manejan gestores externos con programas 
 
 Son las 20 cuentas que más habían ganado en Hyperliquid el día que fijé la lista. Haber ganado antes no prueba que sigan ganando: las comparo con 20 cuentas al azar. Solo apuestas nuevas de al menos una cuarta parte de su cuenta. Últimos 30 días.
 
+- 0xe867…c78e apuesta a que sube BTC/USD, US$740,835 (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0xe867fbdad3291530e41530301ecb77693850c78e)
+- 0x856c…910d apuesta a que sube SOL/USD, US$49,862 (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0x856c35038594767646266bc7fd68dc26480e910d)
 - 0x8af7…fa05 apuesta a que baja BTC/USD, US$10.3 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05)
 - 0xecb6…2b00 apuesta a que baja ZEC/USD, US$9.2 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00)
 - 0xfc66…ca06 apuesta a que sube HYPE/USD, US$6.1 millones (lo vi en su cuenta el 2026-12-31). [documento](https://app.hyperliquid.xyz/explorer/address/0xfc667adba8d4837586078f4fdcdc29804337ca06)
