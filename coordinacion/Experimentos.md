@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7276** en 91 tanda(s).
+- Experimentos probados en total: **7277** en 92 tanda(s).
 - Pasaron el diseño: 146. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 146 (nivel de la próxima: 0.0000).
@@ -13,10 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-0165ba491d | Comprar las empresas grandes con peor mes contra su grupo entero 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 52 vs 35 %, +0.2, 0.125 | — | descartada en el diseño |
-| X-34ffe6012b | Seguir el movimiento de 5 sesiones de GLD el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es) | 54 vs 48 %, -10.9, 0.557 | — | descartada en el diseño |
-| X-89c9487f29 | Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 62 vs 46 %, +112.1, 0.031 | — | descartada en el diseño |
-| X-e56f1b07d7 | Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 61 vs 49 %, +39.4, 0.014 | — | descartada en el diseño |
+| X-a053f6bb17 | Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 69 vs 43 %, +87.2, 0.038 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 

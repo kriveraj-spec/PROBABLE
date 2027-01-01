@@ -1,29 +1,29 @@
 {
- "preregistrado": "2027-01-01T22:54:50+00:00",
- "semilla": 202701012257,
+ "preregistrado": "2027-01-01T22:54:53+00:00",
+ "semilla": 202701012258,
  "presupuesto": 143,
  "tanda": [
   {
-   "id": "X-a053f6bb17",
-   "preregistrado": "2027-01-01T22:54:50+00:00",
+   "id": "X-6d5fdee95e",
+   "preregistrado": "2027-01-01T22:54:53+00:00",
    "version": 1,
-   "semilla": 202701012257,
+   "semilla": 202701012258,
    "espec": {
     "evento": "opex_trimestral",
     "activo": "XLF",
     "desfase": 1,
     "dias": 1,
     "modo": "corto",
-    "filtro": "vol_alta"
+    "filtro": "ninguno"
    },
-   "descripcion": "Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "descripcion": "Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es)",
    "curiosidad": 0.6,
-   "porque": "«Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
+   "porque": "«Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-89c9487f29",
-    "de_que": "Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+    "de": "X-a053f6bb17",
+    "de_que": "Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
     "raiz": "X-012a878aeb",
-    "nivel": 3,
+    "nivel": 4,
     "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
    }
   }
