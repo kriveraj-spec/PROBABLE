@@ -1,174 +1,102 @@
 {
- "preregistrado": "2027-01-01T22:54:43+00:00",
- "semilla": 202701012255,
+ "preregistrado": "2027-01-01T22:54:46+00:00",
+ "semilla": 202701012256,
  "presupuesto": 143,
  "tanda": [
   {
-   "id": "X-8dfaf2428a",
-   "preregistrado": "2027-01-01T22:54:43+00:00",
+   "id": "X-0165ba491d",
+   "preregistrado": "2027-01-01T22:54:46+00:00",
    "version": 1,
-   "semilla": 202701012255,
+   "semilla": 202701012256,
    "espec": {
-    "evento": "dividendo_spy",
-    "activo": "@acciones:peor252",
-    "desfase": -5,
+    "evento": "quincena",
+    "activo": "@acciones:peor20",
+    "desfase": -3,
     "dias": 1,
-    "modo": "corto",
-    "filtro": "ninguno"
+    "modo": "largo",
+    "filtro": "credito_sano"
    },
-   "descripcion": "Vender las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 1 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Vender las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar las empresas grandes con peor mes contra su grupo entero 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+   "curiosidad": 0.973,
+   "porque": "«Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-75026eae6f",
-    "de_que": "Vender las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-75026eae6f",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?"
+    "de": "X-026ea88903",
+    "de_que": "Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
+    "raiz": "X-70242a84a2",
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-799301751c",
-   "preregistrado": "2027-01-01T22:54:43+00:00",
+   "id": "X-34ffe6012b",
+   "preregistrado": "2027-01-01T22:54:46+00:00",
    "version": 1,
-   "semilla": 202701012255,
+   "semilla": 202701012256,
    "espec": {
     "evento": "silencio",
     "activo": "GLD",
-    "desfase": 1,
+    "desfase": 0,
     "dias": 2,
     "modo": "sigue5",
     "filtro": "ninguno"
    },
-   "descripcion": "Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 10 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Seguir el movimiento de 5 sesiones de GLD el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es)",
+   "curiosidad": 0.878,
+   "porque": "«Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-3b10ad8811",
-    "de_que": "Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+    "de": "X-799301751c",
+    "de_que": "Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es)",
     "raiz": "X-3b10ad8811",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 10 veces. ¿Sigue ganando con más casos?"
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-cbe0430fb9",
-   "preregistrado": "2027-01-01T22:54:43+00:00",
+   "id": "X-89c9487f29",
+   "preregistrado": "2027-01-01T22:54:46+00:00",
    "version": 1,
-   "semilla": 202701012255,
+   "semilla": 202701012256,
    "espec": {
     "evento": "opex_trimestral",
     "activo": "KRE",
     "desfase": 1,
     "dias": 1,
     "modo": "corto",
-    "filtro": "ninguno"
+    "filtro": "vol_alta"
    },
-   "descripcion": "Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 1 sesión(es)»: ganó, pero solo se dio 5 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.7,
+   "porque": "«Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
    "flujo": {
-    "de": "X-012a878aeb",
-    "de_que": "Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 1 sesión(es)",
+    "de": "X-cbe0430fb9",
+    "de_que": "Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es)",
     "raiz": "X-012a878aeb",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 5 veces. ¿Sigue ganando con más casos?"
+    "nivel": 2,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
    }
   },
   {
-   "id": "X-4a80fae9b2",
-   "preregistrado": "2027-01-01T22:54:43+00:00",
+   "id": "X-e56f1b07d7",
+   "preregistrado": "2027-01-01T22:54:46+00:00",
    "version": 1,
-   "semilla": 202701012255,
+   "semilla": 202701012256,
    "espec": {
     "evento": "quincena",
     "activo": "HYG",
     "desfase": -3,
     "dias": 1,
     "modo": "largo",
-    "filtro": "ninguno"
+    "filtro": "vol_alta"
    },
-   "descripcion": "Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es)",
+   "curiosidad": 0.7,
+   "porque": "«Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
    "flujo": {
-    "de": "X-0e6c1cb39f",
-    "de_que": "Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
+    "de": "X-4a80fae9b2",
+    "de_que": "Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es)",
     "raiz": "X-0e6c1cb39f",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-026ea88903",
-   "preregistrado": "2027-01-01T22:54:43+00:00",
-   "version": 1,
-   "semilla": 202701012255,
-   "espec": {
-    "evento": "quincena",
-    "activo": "@acciones:peor20",
-    "desfase": -2,
-    "dias": 1,
-    "modo": "largo",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Vender las fondos de sectores con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré",
-   "flujo": {
-    "de": "X-70242a84a2",
-    "de_que": "Vender las fondos de sectores con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-70242a84a2",
-    "nivel": 1,
-    "pregunta": "salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré"
-   }
-  },
-  {
-   "id": "X-f9272d7d2b",
-   "preregistrado": "2027-01-01T22:54:43+00:00",
-   "version": 1,
-   "semilla": 202701012255,
-   "espec": {
-    "evento": "*max20",
-    "activo": "CPER",
-    "desfase": 3,
-    "dias": 2,
-    "modo": "revierte5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de CPER 2 cierre(s) después de que cierra en su máximo de 20 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Ir contra el movimiento de 5 sesiones de CPER 2 cierre(s) después de que cierra en su máximo de 20 sesiones, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)»: ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-fc20512038",
-    "de_que": "Ir contra el movimiento de 5 sesiones de CPER 2 cierre(s) después de que cierra en su máximo de 20 sesiones, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
-    "raiz": "X-fc20512038",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-768b5cf80a",
-   "preregistrado": "2027-01-01T22:54:43+00:00",
-   "version": 1,
-   "semilla": 202701012255,
-   "espec": {
-    "evento": "*tres_subidas",
-    "activo": "@sectores",
-    "desfase": 3,
-    "dias": 5,
-    "modo": "corto",
-    "filtro": "spy_arriba"
-   },
-   "descripcion": "Vender las fondos de sectores contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Comprar las empresas grandes contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)»: salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré",
-   "flujo": {
-    "de": "X-8533833429",
-    "de_que": "Comprar las empresas grandes contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "raiz": "X-8533833429",
-    "nivel": 1,
-    "pregunta": "salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré"
+    "nivel": 2,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
    }
   }
  ]
