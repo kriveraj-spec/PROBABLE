@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 01-01 13:46 de Lima (simulación)
+# El vigía de PROBABLE · 01-01 13:56 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,453.12** (-1.45 %) | -2.22 % | US$ 4,849 (5 %) | 2026-12-29 | 2027-01-01 |
+| todos los mercados | 100,000 | **-1,453.12** (-1.45 %) | -2.22 % | US$ 4,848 (5 %) | 2026-12-29 | 2027-01-01 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 164 | 55 de 164 | -0.36 % | 98 |
+| todos los mercados | 164 | 55 de 164 | -0.35 % | 98 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -39,13 +39,13 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| ONDO/USD | tendencia corta | todos los mercados | +0.49 % | +1.71 % | +3.29 % | -2.93 % | 165 % | 13 % | pasó su tiempo | 01-01 18:32 |
-| AAVE/USD | tendencia corta | todos los mercados | +0.49 % | +2.62 % | +2.67 % | -2.55 % | 135 % | 16 % | pasó su tiempo | 01-01 20:02 |
-| ONDO/USD | tendencia corta | todos los mercados | +0.65 % | +1.87 % | +3.09 % | -3.06 % | 65 % | 17 % | estancada | 01-01 23:32 |
-| AAVE/USD | tendencia corta | todos los mercados | -0.14 % | +1.97 % | +3.32 % | -1.93 % | 55 % | -7 % | estancada | 02-01 00:02 |
-| AAVE/USD | ruptura corta | todos los mercados | -1.40 % | +0.39 % | +4.76 % | -0.75 % | 50 % | -65 % | cerca del freno | 02-01 00:32 |
-| FIL/USD | retroceso larga | todos los mercados | -0.80 % | +1.77 % | +7.90 % | -3.67 % | 85 % | -18 % | estancada | 03-01 06:32 |
-| UNI/USD | retroceso larga | todos los mercados | +1.05 % | +3.16 % | +6.77 % | -5.93 % | 83 % | 13 % | estancada | 03-01 07:02 |
+| ONDO/USD | tendencia corta | todos los mercados | +0.66 % | +1.71 % | +3.12 % | -3.09 % | 168 % | 17 % | pasó su tiempo | 01-01 18:32 |
+| AAVE/USD | tendencia corta | todos los mercados | +0.60 % | +2.62 % | +2.56 % | -2.65 % | 138 % | 19 % | pasó su tiempo | 01-01 20:02 |
+| ONDO/USD | tendencia corta | todos los mercados | +0.82 % | +1.87 % | +2.92 % | -3.22 % | 68 % | 22 % | estancada | 01-01 23:32 |
+| AAVE/USD | tendencia corta | todos los mercados | -0.03 % | +1.97 % | +3.21 % | -2.04 % | 58 % | -1 % | estancada | 02-01 00:02 |
+| AAVE/USD | ruptura corta | todos los mercados | -1.29 % | +0.39 % | +4.64 % | -0.86 % | 54 % | -60 % | cerca del freno | 02-01 00:32 |
+| FIL/USD | retroceso larga | todos los mercados | -0.70 % | +1.77 % | +7.80 % | -3.76 % | 86 % | -16 % | estancada | 03-01 06:32 |
+| UNI/USD | retroceso larga | todos los mercados | +0.95 % | +3.16 % | +6.88 % | -5.83 % | 84 % | 12 % | estancada | 03-01 07:02 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -70,7 +70,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | QQQ | retroceso larga | todos los mercados | -1.82 % | -0.08 % | +6.68 % | -1.23 % | 35 % | -60 % | cerca del freno | 14-01 16:00 |
 | HYG | rebote larga | todos los mercados | -0.22 % | -0.01 % | +0.79 % | -0.15 % | 35 % | -60 % | cerca del freno | 15-01 16:00 |
 
-Llegaron a la mitad del camino o más y ya devolvieron esa ganancia: AAVE/USD (llegó a +1.97 %, va -0.14 %).
+Llegaron a la mitad del camino o más y ya devolvieron esa ganancia: AAVE/USD (llegó a +1.97 %, va -0.03 %).
 
 Y 56 con salida más adelante (en salidas/vigia.json).
 
