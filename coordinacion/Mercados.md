@@ -1,15 +1,15 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 20:02 Lima (01:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 31-12-2026 20:32 Lima (01:32 UTC).
 
-- **Va perdiendo US$ 1,527.57** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
+- **Va perdiendo US$ 1,532.17** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 150 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 64 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
 
 ## Las dos cuentas, desde la misma hora
 
-Va ganando **la nueva** por 0.11 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.34 %, de siempre -1.45 %, SPY -1.82 %.
+Va ganando **la nueva** por 0.10 puntos, desde el 29-12-2026 12:34 Lima: nueva -1.35 %, de siempre -1.45 %, SPY -1.82 %.
 
 Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US$):
 
@@ -17,7 +17,7 @@ Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US
 |---|---:|---:|---:|---:|
 | EE. UU. | 70 % | -1,148 | 79 % | -578 |
 | bonos | 3 % | -32 | 15 % | -102 |
-| coins | 5 % | -76 | 0 % | +0 |
+| coins | 5 % | -81 | 0 % | +0 |
 | empresas | 5 % | -96 | 0 % | +0 |
 | materias primas | 4 % | +39 | 1 % | -4 |
 | memecoins | 1 % | -22 | 0 % | +0 |
@@ -53,7 +53,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | ruptura larga | 5 | 41 | 5 % | -2.52 % |
 | tendencia corta | 12 | 142 | 15 % | -0.98 % |
 | tendencia larga | 11 | 33 | 0 % | -2.86 % |
-| moneda al aire (control, sin órdenes) | 75 | 133 | 36 % | -0.76 % |
+| moneda al aire (control, sin órdenes) | 74 | 134 | 36 % | -0.79 % |
 
 ## Escoger la mejor opción en cada revisión
 
@@ -65,9 +65,5 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 ## Última pasada
 
+- Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- HYPE/USD: la orden no se llenó; queda para la próxima pasada
-- LDO/USD: la orden no se llenó; queda para la próxima pasada
-- ONDO/USD: abrí 1 y cerré 0
-- POL/USD: la orden no se llenó; queda para la próxima pasada
-- WIF/USD: la orden no se llenó; queda para la próxima pasada
