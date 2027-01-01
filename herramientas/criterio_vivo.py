@@ -17,6 +17,7 @@ from probable import criterio as cr
 from probable import mercados as mk
 from probable import momento as mo
 from probable import opciones as op
+from probable import volver as vo
 
 RAIZ = Path(__file__).resolve().parents[1]
 CASOS = RAIZ / "calibraciones" / "casos.json"  # qué suele pasar desde cada momento
@@ -90,7 +91,7 @@ def main(ruta: str) -> None:
     pide = {o["simbolo"] for o in ops if o.get("plazo") and not o.get("control") and (o["id"] not in hechas or not o.get("cerrada"))}
     vs = hm.velas(sorted(pide | {"SPY", "BTC/USD"}), ahora - HISTORIA, ahora - timedelta(minutes=16)) if pide else {}
     medido = json.loads(hm.MEDIDO.read_text(encoding="utf-8"))["activos"] if hm.MEDIDO.exists() else {}
-    d = opinar(ops, vs, antes, medido, ahora) | {"opciones": op.contar(ops)}
+    d = opinar(ops, vs, antes, medido, ahora) | {"opciones": op.contar(ops) + vo.contar(ops)}
     tabla = json.loads(CASOS.read_text(encoding="utf-8"))["casos"] if CASOS.exists() else {}
     d["abiertas"] = momentos(ops, vs, ahora)
     d["momentos"] = mo.contar(d["abiertas"], tabla)

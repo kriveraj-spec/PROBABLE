@@ -1,0 +1,121 @@
+{
+ "aprende": 126504,
+ "casos": 62920,
+ "regla": {
+  "sale": 1,
+  "vuelve": 4,
+  "perdiendo": true,
+  "siempre": false
+ },
+ "contra_plan": -1.6987123322818738,
+ "p_plan": 0.9985,
+ "ic90": [
+  -2.710760118518057,
+  -0.6800694755533672
+ ],
+ "contra_ciego": 0.26161293044504536,
+ "p_ciego": 0.34575,
+ "volver_suma": -1.953898305962461,
+ "p_volver": 0.99725,
+ "p": 0.9985,
+ "mitades": [
+  -0.7393726939755744,
+  -1.3216033231404256
+ ],
+ "n_dias": 753,
+ "sigma": 18.66187168997181,
+ "vuelve_en": 21.781627463445645,
+ "vueltas": 0.2493006993006993,
+ "costo_pb": 1.5426732358550541,
+ "pasa": false,
+ "reglas": [
+  {
+   "regla": {
+    "sale": 1,
+    "vuelve": 4,
+    "perdiendo": true,
+    "siempre": true
+   },
+   "vueltas": 0.8998213495225448,
+   "mas": -6.080639382465763,
+   "sin_volver": -0.6679267313458901
+  },
+  {
+   "regla": {
+    "sale": 1,
+    "vuelve": 4,
+    "perdiendo": true,
+    "siempre": false
+   },
+   "vueltas": 0.25674286979067856,
+   "mas": -2.0156181621129816,
+   "sin_volver": -0.6679267313458901
+  },
+  {
+   "regla": {
+    "sale": 1,
+    "vuelve": 4,
+    "perdiendo": false,
+    "siempre": true
+   },
+   "vueltas": 0.9701274268007336,
+   "mas": -6.38005419072843,
+   "sin_volver": -0.5195501567281819
+  },
+  {
+   "regla": {
+    "sale": 1,
+    "vuelve": 4,
+    "perdiendo": false,
+    "siempre": false
+   },
+   "vueltas": 0.35085056599000825,
+   "mas": -2.492233009741687,
+   "sin_volver": -0.5195501567281819
+  },
+  {
+   "regla": {
+    "sale": 2,
+    "vuelve": 4,
+    "perdiendo": true,
+    "siempre": true
+   },
+   "vueltas": 1.0638398785809144,
+   "mas": -6.191976839520536,
+   "sin_volver": -0.18047224742829593
+  },
+  {
+   "regla": {
+    "sale": 2,
+    "vuelve": 4,
+    "perdiendo": true,
+    "siempre": false
+   },
+   "vueltas": 0.49745462594068174,
+   "mas": -2.8971927547577074,
+   "sin_volver": -0.18047224742829593
+  },
+  {
+   "regla": {
+    "sale": 2,
+    "vuelve": 4,
+    "perdiendo": false,
+    "siempre": true
+   },
+   "vueltas": 1.2708214760007588,
+   "mas": -6.628287537510668,
+   "sin_volver": 0.36494207072976687
+  },
+  {
+   "regla": {
+    "sale": 2,
+    "vuelve": 4,
+    "perdiendo": false,
+    "siempre": false
+   },
+   "vueltas": 0.7652959590210586,
+   "mas": -3.700703796736423,
+   "sin_volver": 0.36494207072976687
+  }
+ ]
+}
