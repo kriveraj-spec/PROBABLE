@@ -1,8 +1,8 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 01:02 Lima (06:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 01:03 Lima (06:03 UTC).
 
-- **Va perdiendo US$ 1,516.88** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
+- **Va perdiendo US$ 1,517.87** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 148 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 96 % (de eso, 64 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
@@ -17,7 +17,7 @@ Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US
 |---|---:|---:|---:|---:|
 | EE. UU. | 70 % | -1,146 | 79 % | -575 |
 | bonos | 3 % | -34 | 15 % | -117 |
-| coins | 5 % | -80 | 0 % | +0 |
+| coins | 5 % | -81 | 0 % | +0 |
 | empresas | 5 % | -82 | 0 % | +0 |
 | materias primas | 4 % | +40 | 1 % | -4 |
 | memecoins | 1 % | -22 | 0 % | +0 |
@@ -67,4 +67,3 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- SKY/USD: abrí 1 y cerré 0
