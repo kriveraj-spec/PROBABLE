@@ -2,10 +2,12 @@
 
 Escrito por ella el 2027-01-01 22:54 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 240 preguntas, 6.7 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
+De 241 preguntas, 7.1 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 17, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
+- **Vio:** Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
+  **Probó:** Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es). **Respuesta:** sí en 2016–21 (+117 pb por operación, p 0.00); con los años que no había mirado, no aguantó. Fin de este hilo.
 - **Vio:** Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
   **Probó:** Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es). **Respuesta:** no alcanzan los casos (13).
 - **Vio:** Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
@@ -34,9 +36,6 @@ De 240 preguntas, 6.7 % pasó la primera parte del examen; de las ideas sueltas,
   **Probó:** Vender COST 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es). **Respuesta:** no (+4 pb por operación, p 0.20). Fin de este hilo.
 - **Vio:** Seguir el movimiento de 5 sesiones de XBI 2 cierre(s) después de que su MACD cruza hacia abajo, solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?
   **Probó:** Seguir el movimiento de 5 sesiones de XBI 2 cierre(s) después de que su MACD cruza hacia abajo, y mantener 2 sesión(es). **Respuesta:** no (+23 pb por operación, p 0.21). Fin de este hilo.
-- **Vio:** Vender COST el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Vender COST 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+64 pb por operación, p 0.01).
 
-## Lo que quiere saber ahora (1 en la cola)
+## Lo que quiere saber ahora (0 en la cola)
 
-- Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?

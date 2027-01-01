@@ -4,22 +4,22 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7277** en 92 tanda(s).
-- Pasaron el diseño: 146. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
+- Experimentos probados en total: **7278** en 93 tanda(s).
+- Pasaron el diseño: 147. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
-- Pruebas de verificación gastadas: 146 (nivel de la próxima: 0.0000).
+- Pruebas de verificación gastadas: 147 (nivel de la próxima: 0.0000).
 
 ## Esta noche
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-a053f6bb17 | Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 69 vs 43 %, +87.2, 0.038 | — | descartada en el diseño |
+| X-6d5fdee95e | Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es) | 62 vs 44 %, +117.2, 0.001 | 33 vs 45 %, -50.7 pb, p 0.892 (nivel 0.0000) | pasó el diseño, no la verificación |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
 Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto (LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: `investigacion/LAB_ML1.md`.
 
-Juzgadas 144: no alcanza 52, sin sustituto 33, se cae 30, regla vieja 26, confirmada 2, eco 1.
+Juzgadas 145: no alcanza 53, sin sustituto 33, se cae 30, regla vieja 26, confirmada 2, eco 1.
 
 - **confirmada** · X-84fd881af1 Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00001 (nivel 0.00017)
 - **eco** · X-48c2487988 Comprar MCD contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00003 (nivel 0.00006)
