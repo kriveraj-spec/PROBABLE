@@ -1,6 +1,6 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2027-01-01T20:34:04+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2027-01-01T20:34:58+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - Sé cuánto tiempo lleva cada operación y cuánto le queda. De 81 abiertas: por retirarse 7, fallando 22, sin tiempo 3, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 22, en camino 22.
 - Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.
