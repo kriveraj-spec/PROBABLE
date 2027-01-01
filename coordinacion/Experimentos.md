@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7121** en 87 tanda(s).
+- Experimentos probados en total: **7122** en 88 tanda(s).
 - Pasaron el diseño: 145. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 145 (nivel de la próxima: 0.0000).
@@ -13,8 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-2422538160 | Vender COST 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 50 vs 40 %, +64.1, 0.010 | — | descartada en el diseño |
-| X-415561d34f | Seguir el movimiento de 5 sesiones de XBI 2 cierre(s) después de que su MACD cruza hacia abajo, y mantener 2 sesión(es) | 55 vs 48 %, +23.0, 0.208 | — | descartada en el diseño |
+| X-54faad59ae | Vender COST 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 54 vs 40 %, +4.3, 0.204 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
