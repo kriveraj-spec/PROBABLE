@@ -67,6 +67,22 @@ def test_dinero_quieto():
     assert [round(d["quieto"]) for d in v.dinero(m, lib, c, {"UNI/USD": 11.0})] == [5, 56, 670]
 
 
+def test_la_base_en_spy_cuenta_con_su_resultado():
+    f = {"simbolo": "SPY", "fecha": "2026-12-21", "hora": "2026-12-21T15:35:45-05:00", "orden_id": "a"}
+    base = [f | {"cantidad": 16.0, "precio": 700.0}, f | {"cantidad": -8.0, "precio": 710.0}, f | {"cantidad": 9.0, "precio": None},
+            {"simbolo": "SPY", "fecha": "x", "hora": "x", "cantidad": 5.0, "error": "rechazada"}]
+    o, = v.de_paper({}, [], [], {"SPY": 721.0}, None, base)
+    assert (o["que"], o["entrada"], o["va_pct"], o["limite"]) == ("base", 700.0, 3.0, None)
+    d, = v.dinero({}, {}, {}, {"SPY": 721.0}, "", None, base)
+    assert (d["va"], d["vale"], round(d["spy_pct"], 2)) == (16 * 21 - 8 * 11, 8 * 721.0, 3.0)
+    assert v.de_paper({}, [], [], {}, None, base[:1] + [f | {"cantidad": -16.0, "precio": 710.0}]) == []  # todo vendido
+
+
+def test_una_orden_rechazada_nunca_se_abrio():
+    a = {"simbolo": "TLT", "error": "insufficient qty"}
+    assert v.entraron([a, a | {"entrada_id": "1"}, {"simbolo": "EFA"}]) == [a | {"entrada_id": "1"}, {"simbolo": "EFA"}]
+
+
 def test_el_relleno_no_es_dinero_quieto_ni_una_operacion_trabada():
     f = {"simbolo": "VOO", "precio": None, "patrimonio": 1000.0, "usado_por_otros": 600.0}
     filas = [f | {"llenada": 4.0}, f | {"llenada": -1.0}, f | {"llenada": None}]
