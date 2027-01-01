@@ -528,3 +528,51 @@ def test_la_memoria_solo_deja_fuera_las_que_se_apartaron_del_plan(monkeypatch):
     ops = [_op(1.0) | {"id": "igual", "maneja": "opciones"}, _op(1.0) | {"id": "aparte", "maneja": "opciones", "opciones": [{"que": "sacar"}]}, _op(1.0) | {"id": "normal"}]
     hm.decidir(ops, {}, {}, {}, {}, 1e5, AHORA, True, True)
     assert vistas == ["igual", "normal"]
+
+
+def _para_volver():
+    vs, _ = _spy_y_btc()
+    v = vs["SPY"] = vs["SPY"].assign(volume=1.0, low=vs["SPY"].close)
+    p = float(v.close.iloc[-1])
+    o = _op(1.0) | {"id": "raiz", "simbolo": "SPY", "grupo": "EE. UU.", "lectura": "ruptura", "plazo": "larga", "precio": p * 1.01, "objetivo": p * 1.5, "freno": p * 0.5,
+                    "vence": 130, "vela": v.timestamp.iloc[-6].isoformat(), "maneja": "volver", "usd_entrada": 500.0}
+    return vs, p, o
+
+
+def test_probable_se_sale_sin_miedo_y_vuelve_a_entrar(monkeypatch):
+    from probable import volver as vo
+    vs, p, o = _para_volver()
+    monkeypatch.setattr(mk, "leer", lambda h, c, n: {"normal": np.full(len(c), 0.02), "entra": {k: [False] for k in mk.LECTURAS},
+                                                     "sale": {k: [False] for k in (*mk.LECTURAS, "moneda")}})
+    monkeypatch.setattr(mk, "moneda", lambda *a: False)
+    r, uni = vo.Regla(2, 4, True, False), {"SPY": "EE. UU."}
+    monkeypatch.setattr(hm, "_fuerza", lambda *a: 1)
+    cierran, _ = hm.decidir([o], uni, vs, {}, {}, 1e5, AHORA, True, True, regla=r)
+    assert [z["id"] for z, _ in cierran] == ["raiz"] and cierran[0][1].startswith(vo.DUDA)
+    o |= {"cerrada": "x", "por_que_cerro": cierran[0][1], "salio_en": 3}
+    assert not [x for x in hm.decidir([o], uni, vs, {}, {}, 1e5, AHORA, True, True, regla=r)[1] if x.get("idea")]  # el gráfico sigue en contra
+    monkeypatch.setattr(hm, "_fuerza", lambda *a: 5)
+    (x,) = [x for x in hm.decidir([o], uni, vs, {}, {}, 1e5, AHORA, True, True, regla=r)[1] if x.get("idea")]
+    assert x["idea"] == "raiz" and x["usd_entrada"] == 500.0 and x["objetivo"] == o["objetivo"] and x["vence"] == 125 and x["entra_vela"] == p and "volví" in x["porque"]
+    assert not [x for x in hm.decidir([o], uni, vs, {}, {}, 1e5, AHORA, True, True)[1] if x.get("idea")]  # sin regla, apagado
+
+
+def test_si_volver_falla_manda_el_plan(monkeypatch, capsys):
+    from probable import volver as vo
+    vs, p, o = _para_volver()
+    def falla(*a):
+        raise ValueError("roto")
+    for f in ("decidir", "volver", "contar"):
+        monkeypatch.setattr(vo, f, falla)
+    vendida = o | {"id": "v", "cerrada": "x", "por_que_cerro": "x"}
+    cierran, _ = hm.decidir([o | {"freno": p * 1.005}, vendida], {"SPY": "EE. UU."}, vs, {}, {}, 1e5, AHORA, True, True, regla=vo.Regla(2, 4, True, False))
+    assert [m for _, m in cierran] == ["tocó su freno"] and "::warning::" in capsys.readouterr().out
+
+
+def test_el_sorteo_de_volver_solo_con_regla(monkeypatch):
+    from probable import volver as vo
+    monkeypatch.setattr(vo, "le_toca", lambda *a: True)
+    vs = {"SPY": _velas(deriva=0.001)}
+    for r, hay in ((None, False), (vo.REGLAS[0], True)):
+        n = [o for o in hm.decidir([], _uno("SPY"), vs, {}, {}, 1e5, AHORA, True, True, regla=r)[1] if o["lectura"] in mk.LECTURAS]
+        assert n and all((o.get("maneja") == "volver" and o["entra_vela"] == o["precio"] and o["costo_vuelta"] > 0) is hay for o in n)

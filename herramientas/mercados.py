@@ -31,11 +31,13 @@ from probable import criterio as cr
 from probable import mercados as mk
 from probable import opciones as op
 from probable import tiempos as tt
+from probable import volver as vo
 
 RAIZ = Path(__file__).resolve().parents[1]
 NY, LIMA = ZoneInfo("America/New_York"), ZoneInfo("America/Lima")
 LIBRO = RAIZ / "salidas" / "mercados" / "operaciones.json"
 MEDIDO = RAIZ / "calibraciones" / "mercados.json"
+VOLVER = RAIZ / "calibraciones" / "labsv1.json"  # con qué regla se sale y vuelve a entrar
 OPCIONES = RAIZ / "calibraciones" / "labcr2.json"  # lo que dejó cada opción en la historia
 TIEMPOS = RAIZ / "calibraciones" / "tiempos.json"  # cuánto tardan las operaciones iguales (LAB-TT1)
 INFORME = RAIZ / "coordinacion" / "Mercados.md"
@@ -161,12 +163,15 @@ def _ya_toca_salir(sale_el: str, ny: datetime) -> bool:
 
 def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], cerebro: dict, medido: dict, capital: float,
             ahora: datetime, bolsa: bool, abrir: bool, cotiza: dict[str, tuple[float, float]] | None = None,
-            pausa: frozenset[str] = frozenset(), clases: dict | None = None, tabla: dict | None = None) -> tuple[list[tuple[dict, str]], list[dict]]:
+            pausa: frozenset[str] = frozenset(), clases: dict | None = None, tabla: dict | None = None,
+            regla: vo.Regla | None = None) -> tuple[list[tuple[dict, str]], list[dict]]:
     """(operaciones por cerrar con su motivo, operaciones nuevas). Primero lo abierto, después lo nuevo. `cotiza`: compra y
     venta de ahora; si la vela no se le parece, se cuida lo abierto con la cotización y no se entra. `pausa`: sin compras. `tabla`: lo que
-    dejó cada opción (LAB-CR2); con ella, una de cada tres entradas de bolsa la maneja `probable/opciones.py`."""
+    dejó cada opción (LAB-CR2); con ella, una de cada tres entradas de bolsa la maneja `probable/opciones.py`.
+    `regla`: cuándo salirse y volver (LAB-SV1); con ella, otra de cada tres la maneja `probable/volver.py`."""
     hora, ny = ahora.isoformat(timespec="seconds"), ahora.astimezone(NY)
-    cierran, nuevas, mem = [], [], mk.memoria([o for o in ops if not o.get("control") and not o.get("opciones")])  # sin las que dejaron su plan
+    cierran, nuevas, mem = [], [], mk.memoria([o for o in ops if not o.get("control") and not o.get("opciones") and not o.get("idea")
+                                   and not (o.get("por_que_cerro") or "").startswith(vo.DUDA)])  # sin las que dejaron su plan
     spy = float(vs["SPY"].close.iloc[-1]) if "SPY" in vs else None
     quieto, puesto = _puesto(ops, vs, relleno=True), _puesto(ops, vs, relleno=False)
     for s, grupo in uni.items():
@@ -199,12 +204,20 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                 suyas = [o for o in mias if o["lectura"] == lectura and o.get("plazo") == plazo]
                 rota = not ciego and bool(x["sale"][lectura][-1])
                 for o in ops:  # las que ya vendió y su plan todavía tendría abiertas
-                    if (o.get("maneja") and o.get("cerrada") and not o.get("anulada") and "segun_plan" not in o
+                    if (o.get("maneja") and not o.get("idea") and o.get("cerrada") and not o.get("anulada") and "segun_plan" not in o
                             and (o["simbolo"], o["lectura"], o["plazo"]) == (s, lectura, plazo)):
                         _intentar(op.segun_plan, o, precio, int((v.timestamp > pd.Timestamp(o["vela"])).sum()), rota, spy, hora)
                 for o in suyas:
                     velas_pasadas = int((v.timestamp > pd.Timestamp(o["vela"])).sum())
-                    if o.get("maneja"):
+                    if o.get("maneja") == "volver":
+                        raiz = next((z for z in ops if z["id"] == o.get("idea")), o)
+                        de_idea = int((v.timestamp > pd.Timestamp(raiz["vela"])).sum())
+                        if raiz is o:
+                            _intentar(op.segun_plan, o, precio, velas_pasadas, rota, spy, hora)
+                        duda = None if ciego or regla is None else _intentar(_fuerza, v, vs.get("SPY"), n)
+                        motivo = _intentar(vo.decidir, o, precio, velas_pasadas, de_idea, rota, duda, regla, spy, hora,
+                                           si_falla=lambda o=o, k=velas_pasadas, r=rota, p=precio: mk.salida(o, p, k, r))
+                    elif o.get("maneja"):
                         fuerza = None if ciego else _intentar(_fuerza, v, vs.get("SPY"), n)
                         motivo = _intentar(op.decidir, o, precio, velas_pasadas, rota, fuerza, tabla or {}, spy, hora,
                                            si_falla=lambda o=o, k=velas_pasadas, r=rota, p=precio: mk.salida(o | (o.get("plan") or {}), p, k, r))
@@ -212,6 +225,14 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                         motivo = mk.salida(o, precio, velas_pasadas, rota)
                     if motivo:
                         cierran.append((o, motivo))
+                for o in ops if regla is not None and not ciego and lectura != "moneda" else ():  # ideas que están fuera: ¿ya toca volver?
+                    if (o.get("maneja") == "volver" and not o.get("idea") and o.get("cerrada") and not o.get("anulada")
+                            and (o["simbolo"], o["lectura"], o["plazo"]) == (s, lectura, plazo)
+                            and (de_idea := int((v.timestamp > pd.Timestamp(o["vela"])).sum())) < o["vence"]):
+                        otra = _intentar(vo.volver, ops, o, precio, de_idea, rota, _intentar(_fuerza, v, vs.get("SPY"), n), regla, lado)
+                        if otra:
+                            candidatas.append(nueva(lectura, o["usd_entrada"], "volví: el gráfico apoya otra vez la idea", plazo=plazo, confianza=o.get("confianza"),
+                                                    entra_vela=precio, spy_entra=spy, **otra))
                 quedan = len(suyas) - sum(o is z for o in suyas for z, _ in cierran)
                 ultima = max((o["vela"] for o in ops if (o["simbolo"], o["lectura"], o.get("plazo")) == (s, lectura, plazo)), default=None)
                 lejos = ultima is None or int((v.timestamp > pd.Timestamp(ultima)).sum()) >= n // 2
@@ -230,6 +251,9 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                                         **({"control": True} if control else {})))
                 if tabla is not None and op.le_toca(candidatas[-1]["id"], s, lectura):
                     candidatas[-1]["maneja"] = "opciones"
+                elif regla is not None and vo.le_toca(candidatas[-1]["id"], s, lectura):
+                    candidatas[-1] |= {"maneja": "volver", "entra_vela": precio, "spy_entra": spy,
+                                       "costo_vuelta": 2 * (lado + mk.costo("SPY", "EE. UU.", medido))}
         for o in candidatas:
             if o.get("control"):
                 nuevas.append(o)
@@ -471,6 +495,7 @@ def informe(d: dict, uni: dict[str, str], valor: float, spy: float | None, hecho
         "## Por razón", "", cab.format("razón"), *_tabla(reales, lambda o: mk.razon(o["lectura"], o.get("plazo", "")).strip()),
         *_tabla(monedas, lambda o: "moneda al aire (control, sin órdenes)"), "",
         *(["## Escoger la mejor opción en cada revisión", "", *(f"- {x}" for x in escoge), ""] if (escoge := _intentar(op.contar, ops)) else []),
+        *(["## Salirse sin miedo y volver a entrar", "", *(f"- {x}" for x in vuelve), ""] if (vuelve := _intentar(vo.contar, ops)) else []),
         "Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero subiendo.", "",
         "## Última pasada", "", *([f"- {x}" for x in hecho] or ["- Nada que cambiar."]), ""])
 
@@ -539,7 +564,8 @@ def pasada(cli, enviar: bool, cuenta_es_aparte: bool = True) -> None:
     cotiza, fallas = cotizar([s for s in uni if mk.es_cripto(s)]), d.setdefault("fallas", {})
     pausa = en_pausa(fallas, ahora)
     cierran, nuevas = decidir(d["ops"], uni, vs, pensar_cerebro(list(uni), ahora), medido, valor, ahora, bolsa, not frenado, cotiza, pausa,
-                              clases, json.loads(OPCIONES.read_text(encoding="utf-8"))["tabla"] if OPCIONES.exists() else None)
+                              clases, json.loads(OPCIONES.read_text(encoding="utf-8"))["tabla"] if OPCIONES.exists() else None,
+                              vo.Regla(**json.loads(VOLVER.read_text(encoding="utf-8"))["regla"]) if VOLVER.exists() else None)
     if bolsa:
         fuera, dentro = rellenar(d["ops"], uni, vs, cierran, nuevas, valor, ahora, not frenado)
         cierran, nuevas = cierran + fuera, nuevas + dentro

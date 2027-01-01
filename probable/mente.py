@@ -972,7 +972,7 @@ INTENCIONES = (
     ("criterio", (r"(entrarias|comprarias) hoy|(las|la|lo) (cerrarias|mantendrias|venderias)|(cerrarias|mantendrias|aguantarias|venderias) (alguna|tus|las|la)|"
                   r"con criterio|tu criterio|que (haces|harias) con (tus|las|lo|la) (operacion|abiert)|manejas? (tus|las) operaciones|"
                   r"factor tiempo|cuando (te retiras|retirarte|sales|salirte|debes salir)|cuanto tiempo (le das|llevan?|le queda|les queda|aguantas)|"
-                  r"(estancad|demorad)[ao]s?")),
+                  r"(estancad|demorad)[ao]s?|miedo a (salir|volver|entrar)|(vuelves?|volver|volviste|vuelvas) a (entrar|meter)|te saliste")),
     ("vigia", (r"todas (las|tus|mis|nuestras) operaciones|operaciones (abiertas|pendientes|por hacer)|que tienes abierto|vigia|"
                r"(algo|que) .*(trabad|atascad)|cerebros|(cuanto|se) (gano|perdio|hemos ganado|hemos perdido)")),
     ("libro", (r"tu libro|tu dinero|tus operaciones|tus ordenes|compromis|cuanto ganaste|cuanto llevas|cuanto vas|"
