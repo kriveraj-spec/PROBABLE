@@ -1,12 +1,13 @@
-# El vigía de PROBABLE · 31-12 21:49 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 21:50 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
-**211 operaciones abiertas** y 80 de control al azar. **1 cosas por atender.**
+**209 operaciones abiertas** y 80 de control al azar. **1 cosas por atender.**
 
 ## Por atender
 
 - 🟡 al par EFA−TLT le cerraron una mitad antes de tiempo; queda abierto TLT hasta el 2026-12-31: ya no mide la señal. Visto desde el 29-12 10:58.
+- ⚪ No pude leer: los precios de cripto (HTTP Error 429: Too Many Requests), los precios de bolsa (HTTP Error 429: Too Many Requests).
 
 ## Cuánto se ha ganado o perdido
 
@@ -14,8 +15,8 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
-| paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
-| todos los mercados | 100,000 | **-1,531.78** (-1.53 %) | -2.22 % | US$ 4,994 (5 %) | 2026-12-29 | 2026-12-31 |
+| paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 27,958 (28 %) | 2026-12-09 | 2026-12-31 |
+| todos los mercados | 100,000 | **-1,531.78** (-1.53 %) | – | US$ 3,638 (4 %) | 2026-12-29 | 2026-12-31 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -24,53 +25,52 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 148 | 55 de 148 | -0.39 % | 76 |
-| paper, fin de mes | 3 | 2 de 3 | +0.69 % | 0 |
-| paper, largo plazo | 26 | – | – | 4 |
+| todos los mercados | 148 | – | – | 76 |
+| paper, largo plazo | 27 | – | – | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 3 | – | – | 0 |
 | señales, ideas propias | 30 | – | – | 0 |
 
 ## Las que tienen hora de salida, contra su plan
 
-43 en plan, 13 estancada, 6 cerca del freno, 5 pasó su tiempo, 3 adelantada.
+Sin precios para comparar con el plan.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| CRV/USD | rebote larga | todos los mercados | +0.11 % | +1.13 % | +7.72 % | -5.01 % | 66 % | 1 % | estancada | 03-01 07:32 |
-| FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
-| FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
-| UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
-| UUP | tendencia corta | todos los mercados | +0.52 % | +0.52 % | +0.02 % | -0.87 % | 138 % | 97 % | pasó su tiempo | 04-01 16:00 |
-| CPER | ruptura corta | todos los mercados | -0.86 % | +0.06 % | +6.07 % | -2.46 % | 84 % | -26 % | estancada | 05-01 16:00 |
-| CPER | retroceso corta | todos los mercados | -0.86 % | +0.06 % | +6.07 % | -2.46 % | 73 % | -26 % | estancada | 05-01 16:00 |
-| EPU | ruptura corta | todos los mercados | -0.63 % | -0.30 % | +2.91 % | -0.85 % | 84 % | -43 % | estancada | 05-01 16:00 |
-| FCX | ruptura corta | todos los mercados | -1.18 % | -0.29 % | +7.79 % | -2.98 % | 84 % | -29 % | estancada | 05-01 16:00 |
-| FXI | tendencia corta | todos los mercados | -0.13 % | -0.13 % | +1.59 % | -0.84 % | 78 % | -13 % | estancada | 05-01 16:00 |
-| FXI | ruptura corta | todos los mercados | -0.13 % | -0.13 % | +1.59 % | -0.84 % | 84 % | -13 % | estancada | 05-01 16:00 |
-| FXI | retroceso corta | todos los mercados | -0.13 % | -0.13 % | +1.59 % | -0.84 % | 68 % | -13 % | estancada | 05-01 16:00 |
-| GLD | ruptura corta | todos los mercados | -0.31 % | +0.16 % | +2.04 % | -0.82 % | 84 % | -28 % | estancada | 05-01 16:00 |
-| SCCO | ruptura corta | todos los mercados | -1.55 % | -0.35 % | +5.40 % | -0.90 % | 84 % | -64 % | cerca del freno | 05-01 16:00 |
-| SLV | ruptura corta | todos los mercados | -1.32 % | -0.35 % | +5.49 % | -1.34 % | 84 % | -50 % | cerca del freno | 05-01 16:00 |
-| USO | ruptura corta | todos los mercados | -0.89 % | -0.07 % | +5.21 % | -1.89 % | 84 % | -32 % | estancada | 05-01 16:00 |
-| CPER | tendencia corta | todos los mercados | -0.47 % | +0.19 % | +5.66 % | -2.84 % | 69 % | -14 % | estancada | 05-01 16:00 |
-| FCX | tendencia corta | todos los mercados | -0.47 % | +0.42 % | +7.03 % | -3.67 % | 69 % | -11 % | estancada | 05-01 16:00 |
-| HYG | rebote corta | todos los mercados | -0.22 % | -0.01 % | +0.48 % | +0.06 % | 116 % | -133 % | pasó su tiempo | 05-01 16:00 |
-| SCCO | tendencia corta | todos los mercados | -0.88 % | +0.15 % | +4.69 % | -1.57 % | 63 % | -36 % | estancada | 05-01 16:00 |
-| TLT | rebote corta | todos los mercados | -0.40 % | +0.07 % | +1.27 % | -0.18 % | 27 % | -69 % | cerca del freno | 05-01 16:00 |
-| META | retroceso larga | todos los mercados | -2.96 % | -0.44 % | +11.46 % | -2.20 % | 28 % | -58 % | cerca del freno | 13-01 16:00 |
-| QQQ | retroceso larga | todos los mercados | -1.82 % | -0.08 % | +6.68 % | -1.23 % | 35 % | -60 % | cerca del freno | 14-01 16:00 |
-| HYG | rebote larga | todos los mercados | -0.22 % | -0.01 % | +0.79 % | -0.15 % | 35 % | -60 % | cerca del freno | 15-01 16:00 |
-| TLT | par QQQ−TLT | paper, fin de mes | -2.50 % | -0.52 % | – | – | – | – | – | 31-12 16:00 |
-| QQQ (en contra) | par QQQ−TLT | paper, fin de mes | +2.06 % | +2.79 % | – | – | – | – | – | 31-12 16:00 |
-| TLT (en contra) | par EFA−TLT | paper, fin de mes | +2.50 % | +2.52 % | – | – | – | – | – | 31-12 16:00 |
-| ONDO/USD | ruptura corta | todos los mercados | +0.82 % | +1.25 % | +2.89 % | -3.20 % | 40 % | 22 % | en plan | 01-01 09:02 |
-| SKY/USD | ruptura corta | todos los mercados | +0.22 % | +0.33 % | +2.61 % | -2.07 % | 7 % | 8 % | en plan | 01-01 10:32 |
-| FIL/USD | retroceso larga | todos los mercados | +1.01 % | +1.28 % | +5.97 % | -5.39 % | 29 % | 14 % | en plan | 03-01 06:32 |
+| ONDO/USD | ruptura corta | todos los mercados | – | +1.25 % | – | – | – | – | – | 01-01 09:02 |
+| SKY/USD | ruptura corta | todos los mercados | – | +0.33 % | – | – | – | – | – | 01-01 10:32 |
+| FIL/USD | retroceso larga | todos los mercados | – | +1.28 % | – | – | – | – | – | 03-01 06:32 |
+| ONDO/USD | rebote larga | todos los mercados | – | +3.31 % | – | – | – | – | – | 03-01 06:32 |
+| UNI/USD | retroceso larga | todos los mercados | – | +1.48 % | – | – | – | – | – | 03-01 07:02 |
+| CRV/USD | rebote larga | todos los mercados | – | +1.13 % | – | – | – | – | – | 03-01 07:32 |
+| BTC/USD | retroceso larga | todos los mercados | – | +0.84 % | – | – | – | – | – | 03-01 08:02 |
+| ETH/USD | retroceso larga | todos los mercados | – | +1.31 % | – | – | – | – | – | 03-01 08:02 |
+| XTZ/USD | tendencia larga | todos los mercados | – | +1.86 % | – | – | – | – | – | 03-01 11:02 |
+| FXI | ruptura corta | todos los mercados | – | +1.30 % | – | – | – | – | – | 04-01 16:00 |
+| FXI | retroceso corta | todos los mercados | – | +1.30 % | – | – | – | – | – | 04-01 16:00 |
+| UUP | ruptura corta | todos los mercados | – | +0.48 % | – | – | – | – | – | 04-01 16:00 |
+| UUP | tendencia corta | todos los mercados | – | +0.52 % | – | – | – | – | – | 04-01 16:00 |
+| CPER | ruptura corta | todos los mercados | – | +0.06 % | – | – | – | – | – | 05-01 16:00 |
+| CPER | retroceso corta | todos los mercados | – | +0.06 % | – | – | – | – | – | 05-01 16:00 |
+| EPU | ruptura corta | todos los mercados | – | -0.30 % | – | – | – | – | – | 05-01 16:00 |
+| FCX | ruptura corta | todos los mercados | – | -0.29 % | – | – | – | – | – | 05-01 16:00 |
+| FXI | tendencia corta | todos los mercados | – | -0.13 % | – | – | – | – | – | 05-01 16:00 |
+| FXI | ruptura corta | todos los mercados | – | -0.13 % | – | – | – | – | – | 05-01 16:00 |
+| FXI | retroceso corta | todos los mercados | – | -0.13 % | – | – | – | – | – | 05-01 16:00 |
+| GLD | ruptura corta | todos los mercados | – | +0.16 % | – | – | – | – | – | 05-01 16:00 |
+| SCCO | ruptura corta | todos los mercados | – | -0.35 % | – | – | – | – | – | 05-01 16:00 |
+| SLV | ruptura corta | todos los mercados | – | -0.35 % | – | – | – | – | – | 05-01 16:00 |
+| USO | ruptura corta | todos los mercados | – | -0.07 % | – | – | – | – | – | 05-01 16:00 |
+| UUP | ruptura corta | todos los mercados | – | +0.28 % | – | – | – | – | – | 05-01 16:00 |
+| CPER | tendencia corta | todos los mercados | – | +0.19 % | – | – | – | – | – | 05-01 16:00 |
+| FCX | tendencia corta | todos los mercados | – | +0.42 % | – | – | – | – | – | 05-01 16:00 |
+| HYG | rebote corta | todos los mercados | – | -0.01 % | – | – | – | – | – | 05-01 16:00 |
+| SCCO | tendencia corta | todos los mercados | – | +0.15 % | – | – | – | – | – | 05-01 16:00 |
+| TLT | rebote corta | todos los mercados | – | +0.07 % | – | – | – | – | – | 05-01 16:00 |
 
-Y 43 con salida más adelante (en salidas/vigia.json).
+Y 40 con salida más adelante (en salidas/vigia.json).
 
 ## Señales con fecha
 
