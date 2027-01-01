@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 01-01 16:40 de Lima (simulación)
+# El vigía de PROBABLE · 01-01 16:50 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,524.40** (-1.52 %) | -2.22 % | US$ 5,189 (5 %) | 2026-12-29 | 2027-01-01 |
+| todos los mercados | 100,000 | **-1,524.40** (-1.52 %) | -2.22 % | US$ 5,179 (5 %) | 2026-12-29 | 2027-01-01 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 146 | 38 de 146 | -1.12 % | 80 |
+| todos los mercados | 146 | 39 de 146 | -1.08 % | 80 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -39,13 +39,13 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| XTZ/USD | tendencia larga | todos los mercados | -3.92 % | +0.46 % | +13.47 % | -1.74 % | 22 % | -70 % | cerca del freno | 04-01 04:32 |
-| XTZ/USD | retroceso larga | todos los mercados | -3.92 % | +0.46 % | +13.47 % | -1.74 % | 17 % | -70 % | cerca del freno | 04-01 04:32 |
-| DOT/USD | tendencia larga | todos los mercados | -4.07 % | +1.04 % | +11.71 % | -0.46 % | 21 % | -90 % | cerca del freno | 04-01 05:02 |
-| ADA/USD | tendencia larga | todos los mercados | -4.74 % | +0.62 % | +12.08 % | +0.49 % | 21 % | -111 % | pasó su freno | 04-01 05:02 |
-| SUSHI/USD | tendencia larga | todos los mercados | -4.08 % | +0.65 % | +11.24 % | -0.15 % | 21 % | -97 % | cerca del freno | 04-01 05:02 |
-| SOL/USD | tendencia larga | todos los mercados | -3.68 % | -0.09 % | +10.27 % | -0.27 % | 18 % | -93 % | cerca del freno | 04-01 05:32 |
-| ETH/USD | tendencia larga | todos los mercados | -3.39 % | +0.03 % | +9.23 % | -0.13 % | 14 % | -96 % | cerca del freno | 04-01 06:32 |
+| XTZ/USD | tendencia larga | todos los mercados | -3.80 % | +0.46 % | +13.33 % | -1.86 % | 23 % | -68 % | cerca del freno | 04-01 04:32 |
+| XTZ/USD | retroceso larga | todos los mercados | -3.80 % | +0.46 % | +13.33 % | -1.86 % | 18 % | -68 % | cerca del freno | 04-01 04:32 |
+| DOT/USD | tendencia larga | todos los mercados | -3.80 % | +1.04 % | +11.40 % | -0.73 % | 21 % | -84 % | cerca del freno | 04-01 05:02 |
+| ADA/USD | tendencia larga | todos los mercados | -4.52 % | +0.62 % | +11.82 % | +0.25 % | 21 % | -106 % | pasó su freno | 04-01 05:02 |
+| SUSHI/USD | tendencia larga | todos los mercados | -3.87 % | +0.65 % | +11.00 % | -0.37 % | 21 % | -92 % | cerca del freno | 04-01 05:02 |
+| SOL/USD | tendencia larga | todos los mercados | -3.52 % | -0.09 % | +10.09 % | -0.43 % | 19 % | -89 % | cerca del freno | 04-01 05:32 |
+| ETH/USD | tendencia larga | todos los mercados | -3.20 % | +0.03 % | +9.01 % | -0.33 % | 15 % | -91 % | cerca del freno | 04-01 06:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
