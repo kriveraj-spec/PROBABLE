@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,452.88** (-1.45 %) | -2.22 % | US$ 4,474 (5 %) | 2026-12-29 | 2027-01-01 |
+| todos los mercados | 100,000 | **-1,452.88** (-1.45 %) | -2.22 % | US$ 4,475 (5 %) | 2026-12-29 | 2027-01-01 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -42,19 +42,19 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | SKY/USD | ruptura corta | todos los mercados | +1.22 % | +1.85 % | +1.59 % | -3.03 % | 195 % | 43 % | pasó su tiempo | 01-01 14:02 |
 | DOT/USD | ruptura corta | todos los mercados | +2.61 % | +2.64 % | +0.54 % | -4.54 % | 162 % | 83 % | pasó su tiempo | 01-01 14:32 |
 | ADA/USD | ruptura corta | todos los mercados | +3.24 % | +3.36 % | -0.41 % | -4.92 % | 151 % | 115 % | pasó su tiempo | 01-01 15:02 |
-| CRV/USD | ruptura corta | todos los mercados | +0.49 % | +0.81 % | +2.73 % | -2.58 % | 151 % | 15 % | pasó su tiempo | 01-01 15:02 |
+| CRV/USD | ruptura corta | todos los mercados | +0.47 % | +0.81 % | +2.76 % | -2.56 % | 151 % | 14 % | pasó su tiempo | 01-01 15:02 |
 | LINK/USD | ruptura corta | todos los mercados | +1.94 % | +2.05 % | +0.94 % | -3.76 % | 151 % | 67 % | pasó su tiempo | 01-01 15:02 |
-| SUSHI/USD | ruptura corta | todos los mercados | +1.00 % | +1.29 % | +1.92 % | -2.88 % | 151 % | 34 % | pasó su tiempo | 01-01 15:02 |
+| SUSHI/USD | ruptura corta | todos los mercados | +0.98 % | +1.29 % | +1.93 % | -2.86 % | 151 % | 33 % | pasó su tiempo | 01-01 15:02 |
 | SKY/USD | tendencia corta | todos los mercados | +0.96 % | +1.59 % | +1.87 % | -2.79 % | 129 % | 34 % | pasó su tiempo | 01-01 16:02 |
 | SKY/USD | ruptura corta | todos los mercados | +0.26 % | +0.88 % | +2.56 % | -2.10 % | 95 % | 9 % | estancada | 01-01 18:02 |
-| ONDO/USD | tendencia corta | todos los mercados | -0.01 % | +0.23 % | +3.81 % | -2.44 % | 66 % | 0 % | estancada | 01-01 18:32 |
-| CRV/USD | ruptura corta | todos los mercados | -0.42 % | -0.11 % | +3.67 % | -1.69 % | 62 % | -20 % | estancada | 01-01 19:02 |
+| ONDO/USD | tendencia corta | todos los mercados | -0.05 % | +0.23 % | +3.85 % | -2.40 % | 66 % | -2 % | estancada | 01-01 18:32 |
+| CRV/USD | ruptura corta | todos los mercados | -0.45 % | -0.11 % | +3.70 % | -1.66 % | 62 % | -21 % | estancada | 01-01 19:02 |
 | DOT/USD | tendencia corta | todos los mercados | +0.56 % | +0.59 % | +2.54 % | -2.57 % | 56 % | 18 % | estancada | 01-01 19:02 |
 | RENDER/USD | ruptura corta | todos los mercados | +0.42 % | +0.51 % | +2.52 % | -2.32 % | 62 % | 14 % | estancada | 01-01 19:02 |
 | SKY/USD | tendencia corta | todos los mercados | +0.25 % | +0.87 % | +2.57 % | -2.08 % | 62 % | 9 % | estancada | 01-01 19:02 |
-| SUSHI/USD | ruptura corta | todos los mercados | +0.12 % | +0.41 % | +2.78 % | -2.02 % | 62 % | 4 % | estancada | 01-01 19:02 |
-| FIL/USD | retroceso larga | todos los mercados | +0.80 % | +1.77 % | +6.20 % | -5.19 % | 68 % | 11 % | estancada | 03-01 06:32 |
-| ONDO/USD | rebote larga | todos los mercados | +3.64 % | +3.89 % | +4.48 % | -8.49 % | 175 % | 44 % | pasó su tiempo | 03-01 06:32 |
+| SUSHI/USD | ruptura corta | todos los mercados | +0.11 % | +0.41 % | +2.80 % | -2.00 % | 62 % | 4 % | estancada | 01-01 19:02 |
+| FIL/USD | retroceso larga | todos los mercados | +0.76 % | +1.77 % | +6.23 % | -5.16 % | 68 % | 11 % | estancada | 03-01 06:32 |
+| ONDO/USD | rebote larga | todos los mercados | +3.59 % | +3.89 % | +4.52 % | -8.45 % | 176 % | 43 % | pasó su tiempo | 03-01 06:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
