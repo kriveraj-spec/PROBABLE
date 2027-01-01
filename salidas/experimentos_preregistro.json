@@ -1,294 +1,102 @@
 {
- "preregistrado": "2027-01-01T14:07:13+00:00",
- "semilla": 202701011407,
+ "preregistrado": "2027-01-01T14:07:18+00:00",
+ "semilla": 202701011408,
  "presupuesto": 143,
  "tanda": [
   {
-   "id": "X-67eb172096",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
+   "id": "X-56ce6a66ce",
+   "preregistrado": "2027-01-01T14:07:18+00:00",
    "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "quincena",
-    "activo": "INTC",
-    "desfase": -1,
-    "dias": 2,
-    "modo": "vs_TLT",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Comprar INTC contra TLT 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.879,
-   "porque": "«Comprar INTC contra TLT el mismo día del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-31f347e417",
-    "de_que": "Comprar INTC contra TLT el mismo día del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-31f347e417",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-5496dbb641",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "empleo",
-    "activo": "ORCL",
-    "desfase": -1,
-    "dias": 3,
-    "modo": "vs_TLT",
-    "filtro": "tend_arriba"
-   },
-   "descripcion": "Comprar ORCL contra TLT 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.852,
-   "porque": "«Comprar ORCL contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-801728fd96",
-    "de_que": "Comprar ORCL contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-801728fd96",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-298431bb97",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "inicio_mes",
-    "activo": "@sectores:peor252",
-    "desfase": -1,
-    "dias": 1,
-    "modo": "corto",
-    "filtro": "spy_arriba"
-   },
-   "descripcion": "Vender las fondos de sectores con peor año contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-   "curiosidad": 0.8,
-   "porque": "«Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-6c08273164",
-    "de_que": "Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-6c08273164",
-    "nivel": 1,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-1c67ac2415",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "petroleo_salta",
-    "activo": "DIS",
-    "desfase": 2,
-    "dias": 2,
-    "modo": "revierte5",
-    "filtro": "tend_abajo"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de DIS 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.786,
-   "porque": "«Ir contra el movimiento de 5 sesiones de DIS 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-e2ab8a9cfb",
-    "de_que": "Ir contra el movimiento de 5 sesiones de DIS 2 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-e2ab8a9cfb",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-38378a2ba1",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "*calma",
-    "activo": "MCD",
-    "desfase": 2,
-    "dias": 5,
-    "modo": "vs_TLT",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Comprar MCD contra TLT 1 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-   "curiosidad": 0.777,
-   "porque": "«Comprar MCD contra TLT 2 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-57e1c6f8d9",
-    "de_que": "Comprar MCD contra TLT 2 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "raiz": "X-57e1c6f8d9",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-e835bf6073",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "post_feriado",
-    "activo": "NVDA",
-    "desfase": -1,
-    "dias": 5,
-    "modo": "revierte5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de NVDA 1 sesión(es) antes del evento (sesión después de un feriado bursátil), y mantener 5 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Ir contra el movimiento de 5 sesiones de NVDA 1 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-4b227c36ea",
-    "de_que": "Ir contra el movimiento de 5 sesiones de NVDA 1 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 5 sesión(es)",
-    "raiz": "X-4b227c36ea",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-bf6ea142a8",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
+   "semilla": 202701011408,
    "espec": {
     "evento": "silencio",
     "activo": "T",
-    "desfase": 1,
+    "desfase": 0,
     "dias": 1,
     "modo": "sigue5",
     "filtro": "ninguno"
    },
-   "descripcion": "Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 1 sesión(es)»: ganó, pero solo se dio 7 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Seguir el movimiento de 5 sesiones de T el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es)",
+   "curiosidad": 0.874,
+   "porque": "«Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-eaa3f5b25a",
-    "de_que": "Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 1 sesión(es)",
+    "de": "X-bf6ea142a8",
+    "de_que": "Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es)",
     "raiz": "X-eaa3f5b25a",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 7 veces. ¿Sigue ganando con más casos?"
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-ec62b97e23",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
+   "id": "X-a546d54225",
+   "preregistrado": "2027-01-01T14:07:18+00:00",
    "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "subasta_larga",
-    "activo": "JNJ",
-    "desfase": -3,
-    "dias": 2,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)»: ganó, pero solo se dio 8 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-2e2f58ace6",
-    "de_que": "Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es)",
-    "raiz": "X-2e2f58ace6",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 8 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-e925cf3288",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
-   "espec": {
-    "evento": "*tres_caidas",
-    "activo": "XLF",
-    "desfase": 2,
-    "dias": 3,
-    "modo": "vs_SPY",
-    "filtro": "castigado"
-   },
-   "descripcion": "Comprar XLF contra SPY 1 cierre(s) después de que cae tres sesiones seguidas, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 3 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Comprar KRE contra SPY 1 cierre(s) después de que cae tres sesiones seguidas, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-1a0939439b",
-    "de_que": "Comprar KRE contra SPY 1 cierre(s) después de que cae tres sesiones seguidas, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 3 sesión(es)",
-    "raiz": "X-1a0939439b",
-    "nivel": 1,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-6990b8e9e6",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
-   "version": 1,
-   "semilla": 202701011407,
+   "semilla": 202701011408,
    "espec": {
     "evento": "opex_trimestral",
     "activo": "BAC",
-    "desfase": 0,
+    "desfase": -1,
     "dias": 2,
     "modo": "sigue5",
     "filtro": "ninguno"
    },
-   "descripcion": "Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)»: ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Seguir el movimiento de 5 sesiones de BAC 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
+   "curiosidad": 0.871,
+   "porque": "«Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-a658fe2f2d",
-    "de_que": "Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es)",
+    "de": "X-6990b8e9e6",
+    "de_que": "Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
     "raiz": "X-a658fe2f2d",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?"
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-8afb5595d9",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
+   "id": "X-6a041626a1",
+   "preregistrado": "2027-01-01T14:07:18+00:00",
    "version": 1,
-   "semilla": 202701011407,
+   "semilla": 202701011408,
    "espec": {
-    "evento": "vispera_feriado",
-    "activo": "FXI",
-    "desfase": -1,
-    "dias": 3,
-    "modo": "largo",
-    "filtro": "ninguno"
+    "evento": "quincena",
+    "activo": "INTC",
+    "desfase": -2,
+    "dias": 2,
+    "modo": "vs_TLT",
+    "filtro": "credito_sano"
    },
-   "descripcion": "Comprar FXI 1 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 3 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Comprar FXI 1 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)»: ganó, pero solo se dio 10 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar INTC contra TLT 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.87,
+   "porque": "«Comprar INTC contra TLT 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-93fa79e178",
-    "de_que": "Comprar FXI 1 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
-    "raiz": "X-93fa79e178",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 10 veces. ¿Sigue ganando con más casos?"
+    "de": "X-67eb172096",
+    "de_que": "Comprar INTC contra TLT 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+    "raiz": "X-31f347e417",
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-f4ac6bf612",
-   "preregistrado": "2027-01-01T14:07:13+00:00",
+   "id": "X-e63a0bb5a5",
+   "preregistrado": "2027-01-01T14:07:18+00:00",
    "version": 1,
-   "semilla": 202701011407,
+   "semilla": 202701011408,
    "espec": {
-    "evento": "bolsa_cae",
-    "activo": "MS",
-    "desfase": 3,
-    "dias": 3,
-    "modo": "revierte5",
+    "evento": "subasta_larga",
+    "activo": "JNJ",
+    "desfase": -5,
+    "dias": 2,
+    "modo": "sigue5",
     "filtro": "ninguno"
    },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de MS 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 3 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Ir contra el movimiento de 5 sesiones de MS 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Seguir el movimiento de 5 sesiones de JNJ 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es)",
+   "curiosidad": 0.85,
+   "porque": "«Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-00d5bd7418",
-    "de_que": "Ir contra el movimiento de 5 sesiones de MS 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-00d5bd7418",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?"
+    "de": "X-ec62b97e23",
+    "de_que": "Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es)",
+    "raiz": "X-2e2f58ace6",
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   }
  ]
