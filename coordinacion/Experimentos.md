@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7272** en 90 tanda(s).
+- Experimentos probados en total: **7276** en 91 tanda(s).
 - Pasaron el diseño: 146. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 146 (nivel de la próxima: 0.0000).
@@ -13,13 +13,10 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-8dfaf2428a | Vender las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), y mantener 1 sesión(es) | 70 vs 38 %, +15.2, 0.054 | — | descartada en el diseño |
-| X-799301751c | Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es) | 58 vs 48 %, +46.2, 0.022 | — | descartada en el diseño |
-| X-cbe0430fb9 | Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es) | 54 vs 46 %, +60.8, 0.035 | — | descartada en el diseño |
-| X-4a80fae9b2 | Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es) | 51 vs 45 %, +8.8, 0.044 | — | descartada en el diseño |
-| X-026ea88903 | Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 49 vs 33 %, +8.3, 0.027 | — | descartada en el diseño |
-| X-f9272d7d2b | Ir contra el movimiento de 5 sesiones de CPER 2 cierre(s) después de que cierra en su máximo de 20 sesiones, y mantener 2 sesión(es) | 60 vs 48 %, -2.5, 0.398 | — | descartada en el diseño |
-| X-768b5cf80a | Vender las fondos de sectores contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 48 vs 47 %, -2.6, 0.171 | — | descartada en el diseño |
+| X-0165ba491d | Comprar las empresas grandes con peor mes contra su grupo entero 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 52 vs 35 %, +0.2, 0.125 | — | descartada en el diseño |
+| X-34ffe6012b | Seguir el movimiento de 5 sesiones de GLD el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es) | 54 vs 48 %, -10.9, 0.557 | — | descartada en el diseño |
+| X-89c9487f29 | Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 62 vs 46 %, +112.1, 0.031 | — | descartada en el diseño |
+| X-e56f1b07d7 | Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 61 vs 49 %, +39.4, 0.014 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 

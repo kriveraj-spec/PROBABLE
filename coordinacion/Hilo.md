@@ -2,10 +2,18 @@
 
 Escrito por ella el 2027-01-01 22:54 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 235 preguntas, 6.8 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
+De 239 preguntas, 6.7 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
+- **Vio:** Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+  **Probó:** Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es). **Respuesta:** algo, no lo suficiente (+39 pb por operación, p 0.01). Fin de este hilo.
+- **Vio:** Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+  **Probó:** Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es). **Respuesta:** no alcanzan los casos (13).
+- **Vio:** Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Seguir el movimiento de 5 sesiones de GLD el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es). **Respuesta:** no (-11 pb por operación, p 0.56). Fin de este hilo.
+- **Vio:** Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar las empresas grandes con peor mes contra su grupo entero 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (+0 pb por operación, p 0.12). Fin de este hilo.
 - **Vio:** Comprar las empresas grandes contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
   **Probó:** Vender las fondos de sectores contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es). **Respuesta:** no (-3 pb por operación, p 0.17). Fin de este hilo.
 - **Vio:** Ir contra el movimiento de 5 sesiones de CPER 2 cierre(s) después de que cierra en su máximo de 20 sesiones, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es): ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?
@@ -28,18 +36,7 @@ De 235 preguntas, 6.8 % pasó la primera parte del examen; de las ideas sueltas,
   **Probó:** Vender COST 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+64 pb por operación, p 0.01).
 - **Vio:** Ir contra el movimiento de 5 sesiones de AMD 1 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es): ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?
   **Probó:** Ir contra el movimiento de 5 sesiones de AMD 1 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 2 sesión(es). **Respuesta:** no (+40 pb por operación, p 0.22). Fin de este hilo.
-- **Vio:** Comprar XOM contra TLT 5 sesión(es) antes del evento (último día hábil del trimestre), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?
-  **Probó:** Comprar XOM contra TLT 5 sesión(es) antes del evento (último día hábil del trimestre), y mantener 2 sesión(es). **Respuesta:** no (+24 pb por operación, p 0.30). Fin de este hilo.
-- **Vio:** Vender COST el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es): ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?
-  **Probó:** Vender COST el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+55 pb por operación, p 0.02).
-- **Vio:** Vender las empresas grandes que más se mueven contra su grupo entero 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
-  **Probó:** Comprar las fondos de sectores que más se mueven contra su grupo entero 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es). **Respuesta:** no (+21 pb por operación, p 0.08). Fin de este hilo.
-- **Vio:** Comprar las empresas grandes con mejor mes contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
-  **Probó:** Comprar las empresas grandes con mejor mes contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 1 sesión(es). **Respuesta:** no (+13 pb por operación, p 0.08). Fin de este hilo.
 
-## Lo que quiere saber ahora (4 en la cola)
+## Lo que quiere saber ahora (1 en la cola)
 
-- Comprar las empresas grandes con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
-- Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
