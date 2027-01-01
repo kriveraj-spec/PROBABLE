@@ -1,6 +1,6 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2027-01-01 00:35 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2027-01-01 07:45 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
 De 186 preguntas, 8.6 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
 
@@ -37,5 +37,14 @@ De 186 preguntas, 8.6 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?
   **Probó:** Vender las empresas grandes con peor año contra su grupo entero 1 sesión(es) antes del evento (sesión después de un feriado bursátil), y mantener 2 sesión(es). **Respuesta:** no (-9 pb por operación, p 0.42). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (9 en la cola)
 
+- Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Ir contra el movimiento de 5 sesiones de XLF 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?
+- Vender las empresas grandes contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?
+- Vender las fondos de sectores con mejor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?
+- Comprar las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
+- Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero el mismo día del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
+- Comprar XLF contra SPY 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es): ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?
+- Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
