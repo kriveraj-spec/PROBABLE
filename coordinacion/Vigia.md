@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 164 | 57 de 164 | -0.38 % | 97 |
+| todos los mercados | 164 | 57 de 164 | -0.37 % | 97 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -39,10 +39,10 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| ONDO/USD | tendencia corta | todos los mercados | +0.97 % | +1.71 % | +2.80 % | -3.39 % | 176 % | 26 % | pasó su tiempo | 01-01 18:32 |
+| ONDO/USD | tendencia corta | todos los mercados | +1.01 % | +1.71 % | +2.76 % | -3.43 % | 176 % | 27 % | pasó su tiempo | 01-01 18:32 |
 | AAVE/USD | tendencia corta | todos los mercados | +0.32 % | +2.62 % | +2.85 % | -2.38 % | 146 % | 10 % | pasó su tiempo | 01-01 20:02 |
 | AAVE/USD | tendencia corta | todos los mercados | -0.31 % | +1.97 % | +3.50 % | -1.76 % | 66 % | -15 % | estancada | 02-01 00:02 |
-| FIL/USD | retroceso larga | todos los mercados | -0.76 % | +1.77 % | +7.86 % | -3.70 % | 87 % | -17 % | estancada | 03-01 06:32 |
+| FIL/USD | retroceso larga | todos los mercados | -0.78 % | +1.77 % | +7.88 % | -3.69 % | 87 % | -17 % | estancada | 03-01 06:32 |
 | UNI/USD | retroceso larga | todos los mercados | +0.58 % | +3.16 % | +7.28 % | -5.49 % | 85 % | 7 % | estancada | 03-01 07:02 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
@@ -67,8 +67,8 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | META | retroceso larga | todos los mercados | -2.96 % | -0.44 % | +11.46 % | -2.20 % | 28 % | -58 % | cerca del freno | 13-01 16:00 |
 | QQQ | retroceso larga | todos los mercados | -1.82 % | -0.08 % | +6.68 % | -1.23 % | 35 % | -60 % | cerca del freno | 14-01 16:00 |
 | HYG | rebote larga | todos los mercados | -0.22 % | -0.01 % | +0.79 % | -0.15 % | 35 % | -60 % | cerca del freno | 15-01 16:00 |
-| ONDO/USD | tendencia corta | todos los mercados | +1.13 % | +1.87 % | +2.60 % | -3.52 % | 76 % | 30 % | en plan | 01-01 23:32 |
-| ONDO/USD | ruptura corta | todos los mercados | -0.66 % | -0.11 % | +4.50 % | -1.81 % | 40 % | -27 % | en plan | 02-01 01:32 |
+| ONDO/USD | tendencia corta | todos los mercados | +1.17 % | +1.87 % | +2.56 % | -3.56 % | 76 % | 31 % | en plan | 01-01 23:32 |
+| ONDO/USD | ruptura corta | todos los mercados | -0.63 % | -0.11 % | +4.46 % | -1.84 % | 40 % | -25 % | en plan | 02-01 01:32 |
 
 Llegaron a la mitad del camino o más y ya devolvieron esa ganancia: AAVE/USD (llegó a +1.97 %, va -0.31 %).
 
