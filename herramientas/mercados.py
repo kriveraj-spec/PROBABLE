@@ -225,15 +225,16 @@ def decidir(ops: list[dict], uni: dict[str, str], vs: dict[str, pd.DataFrame], c
                         motivo = mk.salida(o, precio, velas_pasadas, rota)
                     if motivo:
                         cierran.append((o, motivo))
+                quedan = len(suyas) - sum(o is z for o in suyas for z, _ in cierran)
                 for o in ops if regla is not None and not ciego and lectura != "moneda" else ():  # ideas que están fuera: ¿ya toca volver?
-                    if (o.get("maneja") == "volver" and not o.get("idea") and o.get("cerrada") and not o.get("anulada")
+                    if (quedan < mk.POR_LECTURA and o.get("maneja") == "volver" and not o.get("idea") and o.get("cerrada") and not o.get("anulada")
                             and (o["simbolo"], o["lectura"], o["plazo"]) == (s, lectura, plazo)
                             and (de_idea := int((v.timestamp > pd.Timestamp(o["vela"])).sum())) < o["vence"]):
                         otra = _intentar(vo.volver, ops, o, precio, de_idea, rota, _intentar(_fuerza, v, vs.get("SPY"), n), regla, lado)
                         if otra:
+                            quedan += 1
                             candidatas.append(nueva(lectura, o["usd_entrada"], "volví: el gráfico apoya otra vez la idea", plazo=plazo, confianza=o.get("confianza"),
                                                     entra_vela=precio, spy_entra=spy, **otra))
-                quedan = len(suyas) - sum(o is z for o in suyas for z, _ in cierran)
                 ultima = max((o["vela"] for o in ops if (o["simbolo"], o["lectura"], o.get("plazo")) == (s, lectura, plazo)), default=None)
                 lejos = ultima is None or int((v.timestamp > pd.Timestamp(ultima)).sum()) >= n // 2
                 quiere = mk.moneda(s, plazo, vela) if lectura == "moneda" else bool(x["entra"][lectura][-1])
@@ -443,7 +444,7 @@ def ejecutar(cli, ops: list[dict], cierran: list[tuple[dict, str]], nuevas: list
             hecho.append(f"{s}: se vendió solo una parte; el resto sigue abierto")
         for o in dentro:
             o |= {"precio": precio, "usd_entrada": round(o["cantidad"] * precio, 2)} | (
-                {"objetivo": o["objetivo"] * precio / o["precio"], "freno": o["freno"] * precio / o["precio"]} if "objetivo" in o else {})
+                {"objetivo": o["objetivo"] * (1 if o.get("idea") else precio / o["precio"]), "freno": o["freno"] * precio / o["precio"]} if "objetivo" in o else {})
             ops.append(o)
         for o, m in fuera:
             mk.cerrar(o, precio, hora, m, lado[s])

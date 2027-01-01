@@ -557,6 +557,26 @@ def test_probable_se_sale_sin_miedo_y_vuelve_a_entrar(monkeypatch):
     assert not [x for x in hm.decidir([o], uni, vs, {}, {}, 1e5, AHORA, True, True)[1] if x.get("idea")]  # sin regla, apagado
 
 
+def test_volver_respeta_el_tope_de_operaciones_por_lectura(monkeypatch):
+    from probable import volver as vo
+    vs, p, o = _para_volver()
+    monkeypatch.setattr(hm, "_fuerza", lambda *a: 5)
+    monkeypatch.setattr(mk, "leer", lambda h, c, n: {"normal": np.full(len(c), 0.02), "entra": dict.fromkeys(mk.LECTURAS, [True]),
+                                                     "sale": dict.fromkeys((*mk.LECTURAS, "moneda"), [False])})
+    fuera = [o | {"id": i, "cerrada": "x", "por_que_cerro": vo.DUDA, "salio_en": 3, "vela": vs["SPY"].timestamp.iloc[-60].isoformat()} for i in "ab"]
+    dentro = [o | {"id": i, "maneja": None, "objetivo": p * 2} for i in "cd"]
+    n = hm.decidir([*fuera, *dentro], {"SPY": "EE. UU."}, vs, {}, {}, 1e6, AHORA, True, True, regla=vo.Regla(1, 4, True, False))[1]
+    assert sum(x["lectura"] == "ruptura" and x.get("plazo") == "larga" for x in n) == mk.POR_LECTURA - 2
+
+
+def test_la_vuelta_conserva_el_objetivo_aunque_se_llene_a_otro_precio():
+    cli = Alpaca({"SPY": 101.0}, {})
+    o = _op(1.0) | {"simbolo": "SPY", "precio": 100.0, "objetivo": 110.0, "freno": 98.0, "idea": "raiz", "vuelta": 1}
+    ops = []
+    hm.ejecutar(cli, ops, [], [o], {}, {"SPY": "EE. UU."}, {}, {}, {"SPY": 100.0}, AHORA)
+    assert ops[0]["precio"] == 101.0 and ops[0]["objetivo"] == 110.0 and ops[0]["freno"] == pytest.approx(98.98)
+
+
 def test_si_volver_falla_manda_el_plan(monkeypatch, capsys):
     from probable import volver as vo
     vs, p, o = _para_volver()
