@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 31-12 20:06 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 20:16 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -15,7 +15,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 | cuenta | empezó con US$ | va US$ | SPY en ese tiempo | dinero quieto | desde | dato del |
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
-| todos los mercados | 100,000 | **-1,527.57** (-1.53 %) | -2.22 % | US$ 4,988 (5 %) | 2026-12-29 | 2026-12-31 |
+| todos los mercados | 100,000 | **-1,527.57** (-1.53 %) | -2.22 % | US$ 5,001 (5 %) | 2026-12-29 | 2026-12-31 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 150 | 54 de 150 | -0.45 % | 75 |
+| todos los mercados | 150 | 50 de 150 | -0.50 % | 75 |
 | paper, fin de mes | 3 | 2 de 3 | +0.69 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
@@ -39,10 +39,10 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| FIL/USD | tendencia larga | todos los mercados | +1.54 % | +3.97 % | +5.24 % | -5.77 % | 165 % | 22 % | pasó su tiempo | 02-01 00:02 |
-| FIL/USD | tendencia larga | todos los mercados | -0.94 % | +0.67 % | +8.15 % | -3.58 % | 94 % | -21 % | estancada | 02-01 16:02 |
-| ONDO/USD | rebote larga | todos los mercados | +1.81 % | +1.90 % | +6.35 % | -6.85 % | 60 % | 22 % | estancada | 03-01 06:32 |
-| CRV/USD | rebote larga | todos los mercados | +0.07 % | +1.13 % | +7.76 % | -4.97 % | 51 % | 1 % | estancada | 03-01 07:32 |
+| FIL/USD | tendencia larga | todos los mercados | +1.45 % | +3.97 % | +5.33 % | -5.69 % | 166 % | 21 % | pasó su tiempo | 02-01 00:02 |
+| FIL/USD | tendencia larga | todos los mercados | -1.03 % | +0.67 % | +8.24 % | -3.50 % | 94 % | -23 % | estancada | 02-01 16:02 |
+| ONDO/USD | rebote larga | todos los mercados | +1.82 % | +2.34 % | +6.34 % | -6.86 % | 61 % | 22 % | estancada | 03-01 06:32 |
+| CRV/USD | rebote larga | todos los mercados | -0.31 % | +1.13 % | +8.17 % | -4.61 % | 52 % | -6 % | estancada | 03-01 07:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
