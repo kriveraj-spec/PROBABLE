@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 01-01 17:50 de Lima (simulación)
+# El vigía de PROBABLE · 01-01 18:00 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,556.77** (-1.56 %) | -2.22 % | US$ 5,186 (5 %) | 2026-12-29 | 2027-01-01 |
+| todos los mercados | 100,000 | **-1,556.77** (-1.56 %) | -2.22 % | US$ 5,187 (5 %) | 2026-12-29 | 2027-01-01 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 146 | 37 de 146 | -1.23 % | 77 |
+| todos los mercados | 146 | 37 de 146 | -1.24 % | 77 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -33,19 +33,19 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-35 en plan, 12 estancada, 11 cerca del freno, 5 pasó su tiempo, 3 adelantada, 2 pasó su freno.
+35 en plan, 12 estancada, 10 cerca del freno, 5 pasó su tiempo, 3 pasó su freno, 3 adelantada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| XTZ/USD | tendencia larga | todos los mercados | -4.59 % | +0.46 % | +14.27 % | -1.05 % | 27 % | -82 % | cerca del freno | 04-01 04:32 |
-| XTZ/USD | retroceso larga | todos los mercados | -4.59 % | +0.46 % | +14.27 % | -1.05 % | 21 % | -82 % | cerca del freno | 04-01 04:32 |
-| DOT/USD | tendencia larga | todos los mercados | -4.44 % | +1.04 % | +12.14 % | -0.07 % | 26 % | -98 % | cerca del freno | 04-01 05:02 |
-| ADA/USD | tendencia larga | todos los mercados | -5.05 % | +0.62 % | +12.45 % | +0.82 % | 26 % | -118 % | pasó su freno | 04-01 05:02 |
-| SUSHI/USD | tendencia larga | todos los mercados | -5.19 % | +0.65 % | +12.54 % | +1.02 % | 26 % | -123 % | pasó su freno | 04-01 05:02 |
-| SOL/USD | tendencia larga | todos los mercados | -3.76 % | -0.09 % | +10.36 % | -0.18 % | 24 % | -96 % | cerca del freno | 04-01 05:32 |
-| ETH/USD | tendencia larga | todos los mercados | -3.20 % | +0.03 % | +9.02 % | -0.33 % | 19 % | -91 % | cerca del freno | 04-01 06:32 |
+| XTZ/USD | tendencia larga | todos los mercados | -4.52 % | +0.46 % | +14.19 % | -1.12 % | 28 % | -81 % | cerca del freno | 04-01 04:32 |
+| XTZ/USD | retroceso larga | todos los mercados | -4.52 % | +0.46 % | +14.19 % | -1.12 % | 22 % | -81 % | cerca del freno | 04-01 04:32 |
+| DOT/USD | tendencia larga | todos los mercados | -4.72 % | +1.04 % | +12.47 % | +0.22 % | 27 % | -105 % | pasó su freno | 04-01 05:02 |
+| ADA/USD | tendencia larga | todos los mercados | -5.18 % | +0.62 % | +12.60 % | +0.95 % | 27 % | -121 % | pasó su freno | 04-01 05:02 |
+| SUSHI/USD | tendencia larga | todos los mercados | -4.95 % | +0.65 % | +12.25 % | +0.75 % | 27 % | -117 % | pasó su freno | 04-01 05:02 |
+| SOL/USD | tendencia larga | todos los mercados | -3.92 % | -0.09 % | +10.55 % | -0.01 % | 24 % | -100 % | cerca del freno | 04-01 05:32 |
+| ETH/USD | tendencia larga | todos los mercados | -3.44 % | +0.03 % | +9.29 % | -0.08 % | 20 % | -98 % | cerca del freno | 04-01 06:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -87,9 +87,9 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Gráficos | de 79 gráficos: 18 suben, 19 bajan, 42 esperar; SPY: esperar | 31-12 18:22 |
 | Ojos (altos y bajos del día) | 15 de 79 activos suben | 31-12 16:16 |
 | Compradores y vendedores | Bitcoin: En la vela mandaron los vendedores: delta -29.4 de 102 (-29 %), y aun así el precio subió. Ether: En la vela mandaron los vendedores: delta -166 de 1 117 (-15 %), y aun así el precio subió. SPY: En la vela casi parejo: delta 40 mil de 7.7 M (+1 %). | 01-01 15:49 |
-| Noticias | 157 movimientos fuertes esperados; todas las fuentes responden | 01-01 17:24 |
+| Noticias | 157 movimientos fuertes esperados; todas las fuentes responden | 01-01 17:55 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 01-01 15:50 |
 | Cuentas simuladas | 55 cuentas, 813 movimientos hoy. 35 de 47 cuentas que ya operaron van sobre su break even. La mejor es «giro-14» (US$ +21.31 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.14). | 01-01 15:56 |
-| Experimentador | 6.714 ideas probadas en 88 tandas | 01-01 13:37 |
+| Experimentador | 6.870 ideas probadas en 93 tandas | 01-01 17:54 |
 | Investigador | 186 hallazgos leídos | 01-01 15:33 |
-| Consejo (el que decide) | escucha 46 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 01-01 13:37 |
+| Consejo (el que decide) | escucha 46 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 01-01 17:54 |
