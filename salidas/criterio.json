@@ -1,12 +1,12 @@
 {
- "cuando": "2027-01-01T03:51:54+00:00",
+ "cuando": "2027-01-01T07:44:48+00:00",
  "marcador": {
-  "casos": 354,
-  "dias": 3,
-  "criterio_pb": -113.2,
-  "plan_pb": -130.4,
-  "diferencia_pb": 17.1,
-  "mejor": 257,
+  "casos": 357,
+  "dias": 4,
+  "criterio_pb": -113.5,
+  "plan_pb": -130.5,
+  "diferencia_pb": 17.0,
+  "mejor": 259,
   "igual": 9
  },
  "ops": [
@@ -2287,7 +2287,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.05554196897892626,
+   "avance": 0.05554196897892624,
    "neto_pb": null
   },
   {
@@ -2956,7 +2956,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.672742126477457,
+   "avance": 0.6727421264774571,
    "neto_pb": null
   },
   {
@@ -11096,7 +11096,7 @@
      "por": "tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.5573723017322187,
+   "avance": 0.5573723017322186,
    "neto_pb": null
   },
   {
@@ -11914,7 +11914,7 @@
    "plazo": "larga",
    "abierta": "2026-12-31T20:02:01+00:00",
    "lado": 0.002614,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T20:00:00+00:00",
@@ -11930,7 +11930,8 @@
    "avance": -0.00466059736418303,
    "neto_pb": -53.2,
    "visto": "2026-12-31T21:17:50+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -86.1
   },
   {
    "id": "2a46ab9a5a",
@@ -11942,12 +11943,12 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-01T03:00:00+00:00",
+     "vela": "2027-01-01T06:30:00+00:00",
      "que": "mantener",
-     "por": "tengo 4 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
+     "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.06286745520355023,
+   "avance": 0.16157211608950683,
    "neto_pb": null
   },
   {
@@ -12111,7 +12112,7 @@
    "plazo": "larga",
    "abierta": "2026-12-31T23:02:01+00:00",
    "lado": 0.005556,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2026-12-31T23:00:00+00:00",
@@ -12122,7 +12123,8 @@
    "avance": -0.18497042178932405,
    "neto_pb": -241.3,
    "visto": "2027-01-01T00:35:39+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -187.0
   },
   {
    "id": "f0f664dcac",
@@ -12134,13 +12136,20 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-01T03:00:00+00:00",
+     "vela": "2027-01-01T03:30:00+00:00",
      "que": "mantener",
-     "por": "tengo 3 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba"
+     "por": "tengo 2 de 6 señales a favor: la media viene subiendo y cada bajada se queda más arriba"
+    },
+    {
+     "vela": "2027-01-01T04:00:00+00:00",
+     "que": "salir",
+     "por": "hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
     }
    ],
-   "avance": 0.032539872641555986,
-   "neto_pb": null
+   "avance": -0.02590036113720461,
+   "neto_pb": -101.8,
+   "visto": "2027-01-01T07:44:48+00:00",
+   "a_tiempo": false
   },
   {
    "id": "55b02b70c3",
@@ -12152,12 +12161,12 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-01T03:00:00+00:00",
+     "vela": "2027-01-01T06:30:00+00:00",
      "que": "mantener",
-     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba"
+     "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.28206589938038196,
+   "avance": 0.5922017798332481,
    "neto_pb": null
   },
   {
@@ -12177,7 +12186,7 @@
     }
    ],
    "avance": -0.07828786516024243,
-   "neto_pb": null,
+   "neto_pb": -125.5,
    "visto": "2027-01-01T03:50:32+00:00",
    "a_tiempo": true
   },
@@ -12188,16 +12197,24 @@
    "plazo": "corta",
    "abierta": "2027-01-01T03:02:01+00:00",
    "lado": 0.0042120000000000005,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
-     "vela": "2027-01-01T03:00:00+00:00",
+     "vela": "2027-01-01T04:00:00+00:00",
      "que": "mantener",
-     "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y viene empujando hacia arriba"
+     "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba"
+    },
+    {
+     "vela": "2027-01-01T04:30:00+00:00",
+     "que": "salir",
+     "por": "el gráfico dejó de darle la razón"
     }
    ],
-   "avance": -0.02826309247393619,
-   "neto_pb": null
+   "avance": -0.2880251271389274,
+   "neto_pb": -171.9,
+   "real_pb": -196.4,
+   "visto": "2027-01-01T07:44:48+00:00",
+   "a_tiempo": false
   },
   {
    "id": "63e139e290",
@@ -12206,16 +12223,24 @@
    "plazo": "corta",
    "abierta": "2027-01-01T03:02:01+00:00",
    "lado": 0.0042120000000000005,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
-     "vela": "2027-01-01T03:00:00+00:00",
+     "vela": "2027-01-01T04:00:00+00:00",
      "que": "mantener",
-     "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y viene empujando hacia arriba"
+     "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y cada bajada se queda más arriba"
+    },
+    {
+     "vela": "2027-01-01T04:30:00+00:00",
+     "que": "salir",
+     "por": "el gráfico dejó de darle la razón"
     }
    ],
-   "avance": -0.02826309247393619,
-   "neto_pb": null
+   "avance": -0.2880251271389274,
+   "neto_pb": -171.9,
+   "real_pb": -196.4,
+   "visto": "2027-01-01T07:44:48+00:00",
+   "a_tiempo": false
   },
   {
    "id": "af4d379fa8",
@@ -12224,15 +12249,149 @@
    "plazo": "corta",
    "abierta": "2027-01-01T03:02:01+00:00",
    "lado": 0.003468,
+   "sigue_abierta": false,
+   "pasos": [
+    {
+     "vela": "2027-01-01T03:30:00+00:00",
+     "que": "mantener",
+     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba"
+    },
+    {
+     "vela": "2027-01-01T04:00:00+00:00",
+     "que": "salir",
+     "por": "el gráfico dejó de darle la razón"
+    }
+   ],
+   "avance": -0.2317235267616421,
+   "neto_pb": -134.0,
+   "real_pb": -139.9,
+   "visto": "2027-01-01T07:44:48+00:00",
+   "a_tiempo": false
+  },
+  {
+   "id": "0135a72bb2",
+   "simbolo": "XTZ/USD",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2027-01-01T05:32:01+00:00",
+   "lado": 0.005556,
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-01T03:00:00+00:00",
+     "vela": "2027-01-01T06:30:00+00:00",
      "que": "mantener",
-     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba"
+     "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": -0.18525527057286004,
+   "avance": 0.15076168971413714,
+   "neto_pb": null
+  },
+  {
+   "id": "6df39c7fec",
+   "simbolo": "SKY/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T06:02:01+00:00",
+   "lado": 0.0035299999999999997,
+   "sigue_abierta": true,
+   "pasos": [
+    {
+     "vela": "2027-01-01T06:30:00+00:00",
+     "que": "mantener",
+     "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
+    }
+   ],
+   "avance": -0.15412695375113786,
+   "neto_pb": null
+  },
+  {
+   "id": "17a51ff8dc",
+   "simbolo": "DOT/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T06:32:01+00:00",
+   "lado": 0.003393,
+   "sigue_abierta": true,
+   "pasos": [
+    {
+     "vela": "2027-01-01T06:30:00+00:00",
+     "que": "mantener",
+     "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
+    }
+   ],
+   "avance": -0.027888756050688322,
+   "neto_pb": null
+  },
+  {
+   "id": "053382ac83",
+   "simbolo": "ADA/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T07:02:01+00:00",
+   "lado": 0.004301999999999999,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "e194129999",
+   "simbolo": "CRV/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T07:02:01+00:00",
+   "lado": 0.0033990000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "f4a6c67882",
+   "simbolo": "FIL/USD",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2027-01-01T07:02:01+00:00",
+   "lado": 0.0042120000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "6266038da3",
+   "simbolo": "LINK/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T07:02:01+00:00",
+   "lado": 0.003507,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "da286d1524",
+   "simbolo": "PEPE/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T07:02:01+00:00",
+   "lado": 0.003851,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "366a502091",
+   "simbolo": "SUSHI/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T07:02:01+00:00",
+   "lado": 0.003468,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
    "neto_pb": null
   }
  ],
@@ -12837,12 +12996,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.2,
+   "camino": 0.16,
    "fuerza": 4,
-   "velas": 18,
+   "velas": 25,
    "paso": null,
-   "al_objetivo_pct": 5.59,
-   "al_freno_pct": -5.73
+   "al_objetivo_pct": 5.91,
+   "al_freno_pct": -5.45
   },
   {
    "id": "ff3e117f19",
@@ -12851,12 +13010,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.27,
+   "camino": 0.37,
    "fuerza": 3,
-   "velas": 18,
+   "velas": 25,
    "paso": null,
-   "al_objetivo_pct": 6.0,
-   "al_freno_pct": -7.16
+   "al_objetivo_pct": 5.1,
+   "al_freno_pct": -7.94
   },
   {
    "id": "de2a103c02",
@@ -12893,12 +13052,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.08,
-   "fuerza": 3,
-   "velas": 17,
+   "camino": 0.11,
+   "fuerza": 4,
+   "velas": 24,
    "paso": null,
-   "al_objetivo_pct": 7.28,
-   "al_freno_pct": -5.48
+   "al_objetivo_pct": 7.0,
+   "al_freno_pct": -5.73
   },
   {
    "id": "fb767ad8ca",
@@ -12949,12 +13108,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.0,
-   "fuerza": 2,
-   "velas": 16,
+   "camino": 0.22,
+   "fuerza": 3,
+   "velas": 23,
    "paso": null,
-   "al_objetivo_pct": 7.8,
-   "al_freno_pct": -4.94
+   "al_objetivo_pct": 6.06,
+   "al_freno_pct": -6.47
   },
   {
    "id": "a69c2ebdda",
@@ -13055,32 +13214,18 @@
    "al_freno_pct": -3.05
   },
   {
-   "id": "1f6decb88c",
-   "simbolo": "BTC/USD",
-   "lectura": "retroceso",
-   "plazo": "larga",
-   "vence": 130,
-   "momento": "en camino",
-   "camino": 0.01,
-   "fuerza": 3,
-   "velas": 15,
-   "paso": null,
-   "al_objetivo_pct": 5.1,
-   "al_freno_pct": -3.38
-  },
-  {
    "id": "2a46ab9a5a",
    "simbolo": "ETH/USD",
    "lectura": "retroceso",
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.06,
-   "fuerza": 4,
-   "velas": 15,
+   "camino": 0.16,
+   "fuerza": 3,
+   "velas": 22,
    "paso": null,
-   "al_objetivo_pct": 5.07,
-   "al_freno_pct": -3.78
+   "al_objetivo_pct": 4.52,
+   "al_freno_pct": -4.28
   },
   {
    "id": "32938398af",
@@ -13181,32 +13326,18 @@
    "al_freno_pct": -3.72
   },
   {
-   "id": "e5a490c72c",
-   "simbolo": "XTZ/USD",
-   "lectura": "tendencia",
-   "plazo": "larga",
-   "vence": 130,
-   "momento": "en contra pero viva",
-   "camino": -0.05,
-   "fuerza": 4,
-   "velas": 9,
-   "paso": null,
-   "al_objetivo_pct": 8.1,
-   "al_freno_pct": -4.68
-  },
-  {
    "id": "f0f664dcac",
    "simbolo": "ONDO/USD",
    "lectura": "ruptura",
    "plazo": "corta",
    "vence": 26,
-   "momento": "en camino",
-   "camino": 0.03,
-   "fuerza": 3,
-   "velas": 5,
+   "momento": "demorada pero sana",
+   "camino": 0.26,
+   "fuerza": 5,
+   "velas": 12,
    "paso": null,
-   "al_objetivo_pct": 3.6,
-   "al_freno_pct": -2.53
+   "al_objetivo_pct": 2.73,
+   "al_freno_pct": -3.35
   },
   {
    "id": "55b02b70c3",
@@ -13215,58 +13346,142 @@
    "plazo": "corta",
    "vence": 26,
    "momento": "en camino",
-   "camino": 0.28,
-   "fuerza": 4,
-   "velas": 2,
+   "camino": 0.59,
+   "fuerza": 5,
+   "velas": 9,
    "paso": null,
-   "al_objetivo_pct": 2.03,
-   "al_freno_pct": -2.62
+   "al_objetivo_pct": 1.15,
+   "al_freno_pct": -3.47
   },
   {
-   "id": "088bf17682",
-   "simbolo": "FIL/USD",
+   "id": "0135a72bb2",
+   "simbolo": "XTZ/USD",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en camino",
+   "camino": 0.15,
+   "fuerza": 5,
+   "velas": 3,
+   "paso": null,
+   "al_objetivo_pct": 3.27,
+   "al_freno_pct": -3.05
+  },
+  {
+   "id": "6df39c7fec",
+   "simbolo": "SKY/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.23,
+   "fuerza": 5,
+   "velas": 2,
+   "paso": null,
+   "al_objetivo_pct": 3.28,
+   "al_freno_pct": -1.42
+  },
+  {
+   "id": "17a51ff8dc",
+   "simbolo": "DOT/USD",
    "lectura": "ruptura",
    "plazo": "corta",
    "vence": 26,
    "momento": "en contra pero viva",
    "camino": -0.04,
-   "fuerza": 3,
+   "fuerza": 5,
    "velas": 1,
    "paso": null,
-   "al_objetivo_pct": 3.23,
-   "al_freno_pct": -1.96
+   "al_objetivo_pct": 3.25,
+   "al_freno_pct": -1.97
   },
   {
-   "id": "63e139e290",
-   "simbolo": "FIL/USD",
-   "lectura": "retroceso",
+   "id": "053382ac83",
+   "simbolo": "ADA/USD",
+   "lectura": "ruptura",
    "plazo": "corta",
    "vence": 26,
    "momento": "en contra pero viva",
-   "camino": -0.04,
-   "fuerza": 3,
-   "velas": 1,
+   "camino": -0.14,
+   "fuerza": 6,
+   "velas": 0,
    "paso": null,
-   "al_objetivo_pct": 3.23,
-   "al_freno_pct": -1.96
+   "al_objetivo_pct": 3.09,
+   "al_freno_pct": -1.58
   },
   {
-   "id": "af4d379fa8",
+   "id": "e194129999",
+   "simbolo": "CRV/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.24,
+   "fuerza": 5,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 3.77,
+   "al_freno_pct": -1.6
+  },
+  {
+   "id": "f4a6c67882",
+   "simbolo": "FIL/USD",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.31,
+   "fuerza": 5,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 3.76,
+   "al_freno_pct": -1.39
+  },
+  {
+   "id": "6266038da3",
+   "simbolo": "LINK/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.09,
+   "fuerza": 6,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 3.07,
+   "al_freno_pct": -1.72
+  },
+  {
+   "id": "da286d1524",
+   "simbolo": "PEPE/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.21,
+   "fuerza": 4,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 3.34,
+   "al_freno_pct": -1.51
+  },
+  {
+   "id": "366a502091",
    "simbolo": "SUSHI/USD",
    "lectura": "ruptura",
    "plazo": "corta",
    "vence": 26,
    "momento": "en contra pero viva",
-   "camino": -0.28,
-   "fuerza": 4,
-   "velas": 1,
+   "camino": -0.08,
+   "fuerza": 5,
+   "velas": 0,
    "paso": null,
-   "al_objetivo_pct": 3.46,
-   "al_freno_pct": -1.37
+   "al_objetivo_pct": 3.09,
+   "al_freno_pct": -1.76
   }
  ],
  "momentos": [
-  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 73 abiertas: por retirarse 7, fallando 13, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 20, en camino 26.",
+  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 77 abiertas: por retirarse 7, fallando 13, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 2, en contra pero viva 24, en camino 25.",
   "Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.",
   "TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.",
   "META (retroceso larga), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 4 llegaron a su objetivo, 31 tocaron su freno y 65 salieron por el gráfico o el plazo; la mitad terminó en 5 horas y media de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 3 días de mercado y le quedan como mucho 7 días de mercado; su freno está a -2.1 % y su objetivo a +11.6 %.",
