@@ -41,7 +41,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
 | ONDO/USD | ruptura corta | todos los mercados | +0.76 % | +1.32 % | +2.94 % | -3.15 % | 162 % | 20 % | pasó su tiempo | 01-01 09:02 |
 | SKY/USD | ruptura corta | todos los mercados | +2.26 % | +2.67 % | +0.57 % | -4.02 % | 145 % | 79 % | pasó su tiempo | 01-01 10:32 |
-| XTZ/USD | tendencia corta | todos los mercados | +0.69 % | +0.69 % | +3.15 % | -3.16 % | 56 % | 18 % | estancada | 01-01 13:32 |
+| XTZ/USD | tendencia corta | todos los mercados | +0.74 % | +0.74 % | +3.10 % | -3.21 % | 56 % | 19 % | estancada | 01-01 13:32 |
 | SKY/USD | ruptura corta | todos los mercados | +0.14 % | +0.55 % | +2.69 % | -1.98 % | 58 % | 5 % | estancada | 01-01 14:02 |
 | ONDO/USD | rebote larga | todos los mercados | +2.81 % | +3.37 % | +5.32 % | -7.75 % | 125 % | 34 % | pasó su tiempo | 03-01 06:32 |
 | CRV/USD | rebote larga | todos los mercados | +1.69 % | +1.97 % | +6.04 % | -6.49 % | 116 % | 22 % | pasó su tiempo | 03-01 07:32 |
