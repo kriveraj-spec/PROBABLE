@@ -1,222 +1,54 @@
 {
- "preregistrado": "2027-01-01T07:45:42+00:00",
- "semilla": 202701010745,
+ "preregistrado": "2027-01-01T07:45:45+00:00",
+ "semilla": 202701010746,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-7cb9fc6ddf",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
+   "id": "X-0ce5734d73",
+   "preregistrado": "2027-01-01T07:45:45+00:00",
    "version": 1,
-   "semilla": 202701010745,
+   "semilla": 202701010746,
    "espec": {
     "evento": "opex_trimestral",
     "activo": "@sectores:calmado",
-    "desfase": -2,
+    "desfase": -3,
     "dias": 2,
     "modo": "largo",
     "filtro": "ninguno"
    },
-   "descripcion": "Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
-   "curiosidad": 0.981,
-   "porque": "«Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
+   "descripcion": "Comprar las fondos de sectores más tranquilas contra su grupo entero 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
+   "curiosidad": 0.975,
+   "porque": "«Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-533646531d",
-    "de_que": "Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
+    "de": "X-7cb9fc6ddf",
+    "de_que": "Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
     "raiz": "X-533646531d",
-    "nivel": 1,
+    "nivel": 2,
     "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   },
   {
-   "id": "X-0fe31f69fd",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
+   "id": "X-ac0e58bdae",
+   "preregistrado": "2027-01-01T07:45:45+00:00",
    "version": 1,
-   "semilla": 202701010745,
-   "espec": {
-    "evento": "fin_mes",
-    "activo": "XLF",
-    "desfase": -2,
-    "dias": 2,
-    "modo": "revierte5",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Ir contra el movimiento de 5 sesiones de XLF 2 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.884,
-   "porque": "«Ir contra el movimiento de 5 sesiones de XLF 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-0dac460fa9",
-    "de_que": "Ir contra el movimiento de 5 sesiones de XLF 1 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-0dac460fa9",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-418f756dbf",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
-   "version": 1,
-   "semilla": 202701010745,
+   "semilla": 202701010746,
    "espec": {
     "evento": "inicio_mes",
     "activo": "@sectores:movido",
-    "desfase": -1,
-    "dias": 3,
-    "modo": "largo",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)»: ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-ec58d8370e",
-    "de_que": "Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-ec58d8370e",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-8c673a7c68",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
-   "version": 1,
-   "semilla": 202701010745,
-   "espec": {
-    "evento": "*tres_subidas",
-    "activo": "@sectores",
-    "desfase": 3,
-    "dias": 3,
-    "modo": "corto",
-    "filtro": "credito_sano"
-   },
-   "descripcion": "Vender las fondos de sectores contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Vender las empresas grandes contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)»: solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-f324f9051c",
-    "de_que": "Vender las empresas grandes contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-f324f9051c",
-    "nivel": 1,
-    "pregunta": "solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-23a8dfc9db",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
-   "version": 1,
-   "semilla": 202701010745,
-   "espec": {
-    "evento": "fin_trimestre",
-    "activo": "@sectores:mejor5",
-    "desfase": 0,
-    "dias": 1,
-    "modo": "corto",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Vender las fondos de sectores con mejor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), y mantener 1 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Vender las fondos de sectores con mejor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-e172610e56",
-    "de_que": "Vender las fondos de sectores con mejor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-e172610e56",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 15 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-97d1ffc2ea",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
-   "version": 1,
-   "semilla": 202701010745,
-   "espec": {
-    "evento": "opex",
-    "activo": "@acciones:mejor20",
     "desfase": -2,
     "dias": 3,
     "modo": "largo",
     "filtro": "ninguno"
    },
-   "descripcion": "Comprar las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 3 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
+   "descripcion": "Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es)",
+   "curiosidad": 0.967,
+   "porque": "«Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-550d2664f8",
-    "de_que": "Comprar las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-550d2664f8",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-1c52a09f95",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
-   "version": 1,
-   "semilla": 202701010745,
-   "espec": {
-    "evento": "fin_mes",
-    "activo": "@sectores:lejos",
-    "desfase": 0,
-    "dias": 3,
-    "modo": "largo",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero el mismo día del evento (último día hábil del mes), y mantener 3 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero el mismo día del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)»: ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-549cfd5473",
-    "de_que": "Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero el mismo día del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es)",
-    "raiz": "X-549cfd5473",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-49ba6f69a5",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
-   "version": 1,
-   "semilla": 202701010745,
-   "espec": {
-    "evento": "*salto_arriba",
-    "activo": "XLF",
-    "desfase": 2,
-    "dias": 2,
-    "modo": "vs_SPY",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar XLF contra SPY 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 2 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Comprar XLF contra SPY 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es)»: ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-287200bf1b",
-    "de_que": "Comprar XLF contra SPY 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es)",
-    "raiz": "X-287200bf1b",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-2cbf7b6f0a",
-   "preregistrado": "2027-01-01T07:45:42+00:00",
-   "version": 1,
-   "semilla": 202701010745,
-   "espec": {
-    "evento": "bolsa_cae",
-    "activo": "MCD",
-    "desfase": 2,
-    "dias": 2,
-    "modo": "vs_TLT",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 2 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-0c3256fa6d",
-    "de_que": "Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-0c3256fa6d",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?"
+    "de": "X-418f756dbf",
+    "de_que": "Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es)",
+    "raiz": "X-ec58d8370e",
+    "nivel": 2,
+    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
    }
   }
  ]
