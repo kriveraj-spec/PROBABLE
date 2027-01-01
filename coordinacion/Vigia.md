@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 01-01 06:50 de Lima (simulación)
+# El vigía de PROBABLE · 01-01 07:00 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,489.62** (-1.49 %) | -2.22 % | US$ 4,626 (5 %) | 2026-12-29 | 2027-01-01 |
+| todos los mercados | 100,000 | **-1,489.62** (-1.49 %) | -2.22 % | US$ 4,632 (5 %) | 2026-12-29 | 2027-01-01 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 176 | 72 de 176 | -0.05 % | 92 |
+| todos los mercados | 176 | 71 de 176 | -0.08 % | 92 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -33,26 +33,26 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-58 en plan, 18 estancada, 13 pasó su tiempo, 6 cerca del freno, 3 adelantada.
+57 en plan, 18 estancada, 13 pasó su tiempo, 6 cerca del freno, 4 adelantada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| SKY/USD | ruptura corta | todos los mercados | +1.27 % | +1.40 % | +1.54 % | -3.08 % | 145 % | 45 % | pasó su tiempo | 01-01 14:02 |
-| DOT/USD | ruptura corta | todos los mercados | +1.69 % | +2.12 % | +1.44 % | -3.68 % | 118 % | 54 % | pasó su tiempo | 01-01 14:32 |
-| ADA/USD | ruptura corta | todos los mercados | +1.89 % | +2.69 % | +0.91 % | -3.66 % | 107 % | 67 % | pasó su tiempo | 01-01 15:02 |
-| CRV/USD | ruptura corta | todos los mercados | +0.42 % | +0.81 % | +2.81 % | -2.51 % | 107 % | 13 % | pasó su tiempo | 01-01 15:02 |
-| LINK/USD | ruptura corta | todos los mercados | +1.31 % | +1.82 % | +1.57 % | -3.15 % | 107 % | 45 % | pasó su tiempo | 01-01 15:02 |
-| SUSHI/USD | ruptura corta | todos los mercados | +0.40 % | +0.75 % | +2.53 % | -2.29 % | 107 % | 13 % | pasó su tiempo | 01-01 15:02 |
-| AAVE/USD | ruptura corta | todos los mercados | +0.77 % | +0.93 % | +2.58 % | -2.94 % | 51 % | 23 % | estancada | 01-01 17:32 |
-| BTC/USD | ruptura corta | todos los mercados | -0.07 % | +0.24 % | +2.33 % | -1.41 % | 51 % | -4 % | estancada | 01-01 17:32 |
-| ETH/USD | ruptura corta | todos los mercados | +0.40 % | +0.73 % | +1.99 % | -1.96 % | 51 % | 17 % | estancada | 01-01 17:32 |
-| SOL/USD | ruptura corta | todos los mercados | +0.52 % | +1.04 % | +2.22 % | -2.31 % | 51 % | 19 % | estancada | 01-01 17:32 |
-| FIL/USD | retroceso larga | todos los mercados | +0.88 % | +1.77 % | +6.11 % | -5.26 % | 61 % | 12 % | estancada | 03-01 06:32 |
-| ONDO/USD | rebote larga | todos los mercados | +3.10 % | +3.70 % | +5.02 % | -8.02 % | 157 % | 38 % | pasó su tiempo | 03-01 06:32 |
-| UNI/USD | retroceso larga | todos los mercados | +1.26 % | +1.94 % | +6.56 % | -6.12 % | 59 % | 16 % | estancada | 03-01 07:02 |
-| CRV/USD | rebote larga | todos los mercados | +2.62 % | +3.03 % | +5.08 % | -7.34 % | 148 % | 33 % | pasó su tiempo | 03-01 07:32 |
+| SKY/USD | ruptura corta | todos los mercados | +1.03 % | +1.40 % | +1.79 % | -2.84 % | 149 % | 36 % | pasó su tiempo | 01-01 14:02 |
+| DOT/USD | ruptura corta | todos los mercados | +1.71 % | +2.12 % | +1.42 % | -3.70 % | 122 % | 54 % | pasó su tiempo | 01-01 14:32 |
+| ADA/USD | ruptura corta | todos los mercados | +1.97 % | +2.69 % | +0.84 % | -3.73 % | 110 % | 70 % | pasó su tiempo | 01-01 15:02 |
+| CRV/USD | ruptura corta | todos los mercados | +0.33 % | +0.81 % | +2.90 % | -2.43 % | 110 % | 10 % | pasó su tiempo | 01-01 15:02 |
+| LINK/USD | ruptura corta | todos los mercados | +1.02 % | +1.82 % | +1.86 % | -2.88 % | 110 % | 35 % | pasó su tiempo | 01-01 15:02 |
+| SUSHI/USD | ruptura corta | todos los mercados | +0.35 % | +0.75 % | +2.57 % | -2.25 % | 110 % | 12 % | pasó su tiempo | 01-01 15:02 |
+| AAVE/USD | ruptura corta | todos los mercados | +0.53 % | +0.93 % | +2.83 % | -2.70 % | 55 % | 16 % | estancada | 01-01 17:32 |
+| BTC/USD | ruptura corta | todos los mercados | -0.14 % | +0.24 % | +2.40 % | -1.35 % | 55 % | -9 % | estancada | 01-01 17:32 |
+| ETH/USD | ruptura corta | todos los mercados | +0.30 % | +0.73 % | +2.10 % | -1.86 % | 55 % | 12 % | estancada | 01-01 17:32 |
+| SOL/USD | ruptura corta | todos los mercados | +0.43 % | +1.04 % | +2.32 % | -2.21 % | 55 % | 15 % | estancada | 01-01 17:32 |
+| FIL/USD | retroceso larga | todos los mercados | +1.02 % | +1.77 % | +5.96 % | -5.40 % | 61 % | 14 % | estancada | 03-01 06:32 |
+| ONDO/USD | rebote larga | todos los mercados | +3.12 % | +3.70 % | +5.00 % | -8.03 % | 159 % | 38 % | pasó su tiempo | 03-01 06:32 |
+| UNI/USD | retroceso larga | todos los mercados | +0.98 % | +1.94 % | +6.85 % | -5.87 % | 60 % | 12 % | estancada | 03-01 07:02 |
+| CRV/USD | rebote larga | todos los mercados | +2.54 % | +3.03 % | +5.17 % | -7.26 % | 150 % | 32 % | pasó su tiempo | 03-01 07:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
