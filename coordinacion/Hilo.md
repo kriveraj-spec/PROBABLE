@@ -1,8 +1,8 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2026-12-31 20:03 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2027-01-01 00:34 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 181 preguntas, 8.8 % pasó la primera parte del examen; de las ideas sueltas, 1.2 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
+De 181 preguntas, 8.8 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
@@ -37,5 +37,9 @@ De 181 preguntas, 8.8 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Comprar las fondos de sectores con peor mes contra su grupo entero el mismo día del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
   **Probó:** Vender las empresas grandes con peor mes contra su grupo entero el mismo día del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es). **Respuesta:** no (-82 pb por operación, p 0.99). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (4 en la cola)
 
+- Comprar las fondos de sectores más tranquilas contra su grupo entero el mismo día del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar IWM contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Seguir el movimiento de 5 sesiones de JPM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
+- Seguir el movimiento de 5 sesiones de FXI 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 16 veces. ¿Sigue ganando con más casos?
