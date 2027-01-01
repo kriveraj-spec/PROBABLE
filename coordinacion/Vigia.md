@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 31-12 21:46 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 21:49 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -24,7 +24,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 148 | 54 de 148 | -0.39 % | 76 |
+| todos los mercados | 148 | 55 de 148 | -0.39 % | 76 |
 | paper, fin de mes | 3 | 2 de 3 | +0.69 % | 0 |
 | paper, largo plazo | 26 | – | – | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
@@ -39,7 +39,7 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| CRV/USD | rebote larga | todos los mercados | +0.21 % | +1.13 % | +7.61 % | -5.10 % | 66 % | 3 % | estancada | 03-01 07:32 |
+| CRV/USD | rebote larga | todos los mercados | +0.11 % | +1.13 % | +7.72 % | -5.01 % | 66 % | 1 % | estancada | 03-01 07:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -66,9 +66,9 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | TLT | par QQQ−TLT | paper, fin de mes | -2.50 % | -0.52 % | – | – | – | – | – | 31-12 16:00 |
 | QQQ (en contra) | par QQQ−TLT | paper, fin de mes | +2.06 % | +2.79 % | – | – | – | – | – | 31-12 16:00 |
 | TLT (en contra) | par EFA−TLT | paper, fin de mes | +2.50 % | +2.52 % | – | – | – | – | – | 31-12 16:00 |
-| ONDO/USD | ruptura corta | todos los mercados | +0.84 % | +1.25 % | +2.86 % | -3.22 % | 39 % | 23 % | en plan | 01-01 09:02 |
-| SKY/USD | ruptura corta | todos los mercados | +0.23 % | +0.33 % | +2.61 % | -2.07 % | 6 % | 8 % | en plan | 01-01 10:32 |
-| FIL/USD | retroceso larga | todos los mercados | +1.06 % | +1.28 % | +5.92 % | -5.44 % | 29 % | 15 % | en plan | 03-01 06:32 |
+| ONDO/USD | ruptura corta | todos los mercados | +0.82 % | +1.25 % | +2.89 % | -3.20 % | 40 % | 22 % | en plan | 01-01 09:02 |
+| SKY/USD | ruptura corta | todos los mercados | +0.22 % | +0.33 % | +2.61 % | -2.07 % | 7 % | 8 % | en plan | 01-01 10:32 |
+| FIL/USD | retroceso larga | todos los mercados | +1.01 % | +1.28 % | +5.97 % | -5.39 % | 29 % | 14 % | en plan | 03-01 06:32 |
 
 Y 43 con salida más adelante (en salidas/vigia.json).
 
