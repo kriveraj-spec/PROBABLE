@@ -1,6 +1,6 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2027-01-01 18:37 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2027-01-01 22:54 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
 De 228 preguntas, 7.0 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
 
@@ -37,5 +37,12 @@ De 228 preguntas, 7.0 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Comprar las empresas grandes con mejor mes contra su grupo entero 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
   **Probó:** Comprar las fondos de sectores con mejor mes contra su grupo entero 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-4 pb por operación, p 0.29). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (7 en la cola)
 
+- Vender las empresas grandes con peor año contra su grupo entero 5 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?
+- Seguir el movimiento de 5 sesiones de GLD 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si el activo está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 10 veces. ¿Sigue ganando con más casos?
+- Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 1 sesión(es): ganó, pero solo se dio 5 veces. ¿Sigue ganando con más casos?
+- Comprar HYG 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
+- Vender las fondos de sectores con peor mes contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
+- Ir contra el movimiento de 5 sesiones de CPER 2 cierre(s) después de que cierra en su máximo de 20 sesiones, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es): ganó, pero solo se dio 9 veces. ¿Sigue ganando con más casos?
+- Comprar las empresas grandes contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
