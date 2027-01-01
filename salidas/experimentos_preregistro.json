@@ -1,54 +1,30 @@
 {
- "preregistrado": "2027-01-01T18:37:36+00:00",
- "semilla": 202701011839,
+ "preregistrado": "2027-01-01T18:37:41+00:00",
+ "semilla": 202701011840,
  "presupuesto": 143,
  "tanda": [
   {
-   "id": "X-2422538160",
-   "preregistrado": "2027-01-01T18:37:36+00:00",
+   "id": "X-54faad59ae",
+   "preregistrado": "2027-01-01T18:37:41+00:00",
    "version": 1,
-   "semilla": 202701011839,
+   "semilla": 202701011840,
    "espec": {
     "evento": "opex_trimestral",
     "activo": "COST",
-    "desfase": -1,
+    "desfase": -2,
     "dias": 2,
     "modo": "corto",
     "filtro": "ninguno"
    },
-   "descripcion": "Vender COST 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
-   "curiosidad": 0.879,
-   "porque": "«Vender COST el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
+   "descripcion": "Vender COST 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
+   "curiosidad": 0.89,
+   "porque": "«Vender COST 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
    "flujo": {
-    "de": "X-d6d52858c5",
-    "de_que": "Vender COST el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
+    "de": "X-2422538160",
+    "de_que": "Vender COST 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es)",
     "raiz": "X-3d5427f1c8",
-    "nivel": 2,
+    "nivel": 3,
     "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-415561d34f",
-   "preregistrado": "2027-01-01T18:37:36+00:00",
-   "version": 1,
-   "semilla": 202701011839,
-   "espec": {
-    "evento": "*macd_abajo",
-    "activo": "XBI",
-    "desfase": 3,
-    "dias": 2,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de XBI 2 cierre(s) después de que su MACD cruza hacia abajo, y mantener 2 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Seguir el movimiento de 5 sesiones de XBI 2 cierre(s) después de que su MACD cruza hacia abajo, solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)»: ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-afa6b9c734",
-    "de_que": "Seguir el movimiento de 5 sesiones de XBI 2 cierre(s) después de que su MACD cruza hacia abajo, solo si SPY está bajo su media de 50 sesiones, y mantener 2 sesión(es)",
-    "raiz": "X-afa6b9c734",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 11 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]

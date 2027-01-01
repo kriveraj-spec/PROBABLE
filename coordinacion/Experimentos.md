@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7119** en 86 tanda(s).
+- Experimentos probados en total: **7121** en 87 tanda(s).
 - Pasaron el diseño: 145. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 145 (nivel de la próxima: 0.0000).
@@ -13,18 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-994e8a6550 | Comprar las fondos de sectores con mejor mes contra su grupo entero 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 38 vs 40 %, -3.7, 0.291 | — | descartada en el diseño |
-| X-cd8412f94f | Comprar las empresas grandes más cerca de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si TLT está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 40 vs 38 %, -4.7, 0.268 | — | descartada en el diseño |
-| X-5b140fefb1 | Vender las empresas grandes con mejor mes contra su grupo entero el mismo día del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 32 vs 38 %, -35.8, 0.975 | — | descartada en el diseño |
-| X-37216d4966 | Vender las fondos de sectores más tranquilas contra su grupo entero 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 56 vs 48 %, -6.9, 0.397 | — | descartada en el diseño |
-| X-79fb23e505 | Comprar las empresas grandes más cerca de su máximo del año contra su grupo entero 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 5 sesión(es) | 50 vs 48 %, -54.3, 0.708 | — | descartada en el diseño |
-| X-3c4121b7a6 | Vender las empresas grandes contra su grupo entero 2 cierre(s) después de que su RSI de 2 sesiones pasa de 90, y mantener 3 sesión(es) | 46 vs 46 %, -13.7, 0.622 | — | descartada en el diseño |
-| X-0031da8a81 | Comprar GE 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es) | 38 vs 45 %, +67.0, 0.067 | — | descartada en el diseño |
-| X-291aa42a29 | Comprar las empresas grandes con mejor mes contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 50 vs 35 %, +12.7, 0.084 | — | descartada en el diseño |
-| X-702539ba1a | Comprar las fondos de sectores que más se mueven contra su grupo entero 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 59 vs 44 %, +21.3, 0.078 | — | descartada en el diseño |
-| X-d6d52858c5 | Vender COST el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 54 vs 40 %, +55.0, 0.021 | — | descartada en el diseño |
-| X-7cff96f517 | Comprar XOM contra TLT 5 sesión(es) antes del evento (último día hábil del trimestre), y mantener 2 sesión(es) | 46 vs 49 %, +23.9, 0.298 | — | descartada en el diseño |
-| X-a45397fbaf | Ir contra el movimiento de 5 sesiones de AMD 1 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 2 sesión(es) | 51 vs 49 %, +39.5, 0.223 | — | descartada en el diseño |
+| X-2422538160 | Vender COST 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 50 vs 40 %, +64.1, 0.010 | — | descartada en el diseño |
+| X-415561d34f | Seguir el movimiento de 5 sesiones de XBI 2 cierre(s) después de que su MACD cruza hacia abajo, y mantener 2 sesión(es) | 55 vs 48 %, +23.0, 0.208 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
