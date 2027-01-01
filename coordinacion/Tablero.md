@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 31-dic-2026 · PROBABLE se sale sin miedo y vuelve a entrar (LAB-SV1)
+
+Rivera, 21:33 de Lima: «Q no tenga miedo a salirse de las operaciones y volver a meterse». En la cuenta simulada nueva, otra de cada tres entradas nuevas de bolsa la maneja `probable/volver.py`: se sale si va perdiendo y le queda una señal a favor o ninguna de seis, y vuelve cuando tiene cuatro o más, con el mismo objetivo, el plazo que queda, freno nuevo y tres vueltas como máximo. Anota al lado qué habría hecho el plan. No cambian coins, la cuenta de siempre, `paper.yml` ni las operaciones ya abiertas. Protocolo: [LAB-SV1](../investigacion/LAB_SV1.md). Para apagarlo, borrar `calibraciones/labsv1.json`: las que estén abiertas siguen con su plan.
+
+**Resultado: no pasa.** En 2022–2024 dejó 1,7 pb menos por operación que seguir el plan ([resultados](../investigacion/LAB_SV1_resultados.md)). Corre igual porque Rivera lo pidió y es dinero simulado; no se extiende a más operaciones si el marcador en vivo no lo apoya.
+
 ## 31-dic-2026 · PROBABLE junta el tiempo con el criterio
 
 Rivera, 17:22 de Lima: «necesito saber si probable concoce el factor tiempo y cuando retirarse respesto a las perdidas o objetivos a corto plazo» y «que sepa diferencias y saber lo del criterio con el factor tiempo y todo ello». `probable/momento.py` distingue nueve momentos de una operación abierta según tiempo gastado, camino recorrido y fuerza del gráfico, y los cuenta en el chat y en `coordinacion/Criterio.md` (rama `criterio`). `herramientas/casos.py` midió en bolsa qué suele pasar desde cada uno: lo aprendido en 2016–2021 se repitió en 2022–2024 en los 18 casos, con menos de 5 puntos de diferencia. En ninguno salir ahí dejó más con claridad, así que describe y no decide. En coins no está medido. No cambia órdenes ni reglas de salida.

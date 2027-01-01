@@ -2,7 +2,7 @@
 
 Generado automáticamente por `probable/explicador.py` a partir de `coordinacion/registro_hipotesis.json`. No editar a mano.
 
-**Conclusión: sin ventaja demostrada.** Se han probado 160 hipótesis (10319 variantes en diseño) y 137 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
+**Conclusión: sin ventaja demostrada.** Se han probado 161 hipótesis (10320 variantes en diseño) y 138 quedaron descartadas. El informe es descriptivo. La vigilancia simulada requiere una decisión independiente.
 
 El modelo parte de una previa del 5 %. Sus estimaciones no son tasas de acierto calibradas. Superar el diseño no la sube, porque con esos datos se eligió. Solo los periodos que no se usaron para diseñarla la suben. La próxima hipótesis que llegue a la prueba final necesitará p < 0.0304.
 
@@ -1096,3 +1096,9 @@ Estimación interna de ventaja: 4.9 %. Decisión: **descartar**. Detalle en `inv
 Usa precio, volumen y mercado general en velas SIP de 30 minutos mientras la operación está abierta, y SPY como destino del dinero, 2016-2024, con frecuencia 30 minutos.
 En diseño no la superó: p = 1 (umbral 0.05), exceso medio +0.000 %, 1 variante(s). Aprendió con 126.506 operaciones de 2016–2021 y se examinó en 62.916 de 2022–2024. En ninguna de las 180 situaciones otra opción superó al plan con 3 errores estándar (el mayor, 2,9), así que nunca se apartó y la diferencia es 0. La potencia es la de por defecto.
 Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_CR2.md`.
+
+### LAB-SV1: Salirse de una operación cuando el gráfico se pone en contra y volver a entrar cuando vuelve a apoyarla, con el mismo objetivo y plazo y pagando cada vuelta, contra seguir el plan y contra hacerlo a ciegas
+
+Usa precio, volumen y mercado general en velas SIP de 30 minutos durante el plazo de la operación, y SPY como destino del dinero, 2016-2024, con frecuencia 30 minutos.
+En diseño no la superó: p = 0.999 (umbral 0.05), exceso medio -0.017 %, 1 variante(s). Regla escogida entre 8 con 126.504 operaciones de 2016–2021 y examinada en 62.920 de 2022–2024: −1,70 pb por operación frente al plan (p 0,9985) y +0,26 frente a hacerlo a ciegas (p 0,35). Las vueltas cuestan 1,54 pb por operación. Las 8 reglas pierden también en 2016–2021. La potencia es la de por defecto.
+Estimación interna de ventaja: 1.1 %. Decisión: **descartar**. Detalle en `investigacion/LAB_SV1.md`.

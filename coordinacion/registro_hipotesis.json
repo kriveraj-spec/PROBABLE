@@ -3903,6 +3903,15 @@
     "frecuencia": "30 minutos",
     "etiqueta": "LAB-SV1",
     "documento": "investigacion/LAB_SV1.md",
-    "fases": {}
+    "fases": {
+      "diseno": {
+        "p": 0.9985,
+        "exceso": -0.00017,
+        "variantes": 1,
+        "potencia": 0.8,
+        "nota": "Regla escogida entre 8 con 126.504 operaciones de 2016–2021 y examinada en 62.920 de 2022–2024: −1,70 pb por operación frente al plan (p 0,9985) y +0,26 frente a hacerlo a ciegas (p 0,35). Las vueltas cuestan 1,54 pb por operación. Las 8 reglas pierden también en 2016–2021. La potencia es la de por defecto",
+        "umbral": 0.05
+      }
+    }
   }
 ]
