@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 01-01 07:40 de Lima (simulación)
+# El vigía de PROBABLE · 01-01 07:50 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,485.21** (-1.49 %) | -2.22 % | US$ 4,626 (5 %) | 2026-12-29 | 2027-01-01 |
+| todos los mercados | 100,000 | **-1,485.21** (-1.49 %) | -2.22 % | US$ 4,640 (5 %) | 2026-12-29 | 2027-01-01 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 176 | 81 de 176 | +0.01 % | 91 |
+| todos los mercados | 176 | 75 de 176 | -0.07 % | 91 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -33,27 +33,29 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-55 en plan, 18 estancada, 14 pasó su tiempo, 6 cerca del freno, 5 adelantada.
+55 en plan, 20 estancada, 14 pasó su tiempo, 6 cerca del freno, 3 adelantada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| SKY/USD | ruptura corta | todos los mercados | +1.52 % | +1.55 % | +1.29 % | -3.32 % | 166 % | 54 % | pasó su tiempo | 01-01 14:02 |
-| DOT/USD | ruptura corta | todos los mercados | +2.22 % | +2.30 % | +0.91 % | -4.18 % | 136 % | 70 % | pasó su tiempo | 01-01 14:32 |
-| ADA/USD | ruptura corta | todos los mercados | +2.70 % | +2.75 % | +0.12 % | -4.41 % | 125 % | 96 % | pasó su tiempo | 01-01 15:02 |
-| CRV/USD | ruptura corta | todos los mercados | +0.31 % | +0.81 % | +2.92 % | -2.40 % | 125 % | 9 % | pasó su tiempo | 01-01 15:02 |
-| LINK/USD | ruptura corta | todos los mercados | +1.13 % | +1.82 % | +1.75 % | -2.98 % | 125 % | 39 % | pasó su tiempo | 01-01 15:02 |
-| SUSHI/USD | ruptura corta | todos los mercados | +0.68 % | +0.78 % | +2.24 % | -2.57 % | 125 % | 23 % | pasó su tiempo | 01-01 15:02 |
-| SKY/USD | tendencia corta | todos los mercados | +1.26 % | +1.29 % | +1.56 % | -3.08 % | 103 % | 44 % | pasó su tiempo | 01-01 16:02 |
-| ETH/USD | ruptura corta | todos los mercados | +0.44 % | +0.73 % | +1.95 % | -2.01 % | 70 % | 18 % | estancada | 01-01 17:32 |
-| SOL/USD | ruptura corta | todos los mercados | +0.61 % | +1.04 % | +2.13 % | -2.39 % | 70 % | 22 % | estancada | 01-01 17:32 |
-| LINK/USD | ruptura corta | todos los mercados | +0.25 % | +0.93 % | +2.64 % | -2.14 % | 59 % | 9 % | estancada | 01-01 18:02 |
-| SKY/USD | ruptura corta | todos los mercados | +0.56 % | +0.58 % | +2.26 % | -2.39 % | 66 % | 20 % | estancada | 01-01 18:02 |
-| FIL/USD | retroceso larga | todos los mercados | +0.93 % | +1.77 % | +6.05 % | -5.32 % | 64 % | 13 % | estancada | 03-01 06:32 |
-| ONDO/USD | rebote larga | todos los mercados | +2.97 % | +3.70 % | +5.15 % | -7.90 % | 165 % | 36 % | pasó su tiempo | 03-01 06:32 |
-| UNI/USD | retroceso larga | todos los mercados | +1.83 % | +1.94 % | +5.96 % | -6.65 % | 62 % | 23 % | estancada | 03-01 07:02 |
-| CRV/USD | rebote larga | todos los mercados | +2.51 % | +3.03 % | +5.20 % | -7.23 % | 156 % | 32 % | pasó su tiempo | 03-01 07:32 |
+| SKY/USD | ruptura corta | todos los mercados | +1.28 % | +1.55 % | +1.54 % | -3.08 % | 170 % | 45 % | pasó su tiempo | 01-01 14:02 |
+| DOT/USD | ruptura corta | todos los mercados | +1.87 % | +2.37 % | +1.26 % | -3.85 % | 140 % | 59 % | pasó su tiempo | 01-01 14:32 |
+| ADA/USD | ruptura corta | todos los mercados | +2.05 % | +2.75 % | +0.76 % | -3.80 % | 129 % | 73 % | pasó su tiempo | 01-01 15:02 |
+| CRV/USD | ruptura corta | todos los mercados | +0.23 % | +0.81 % | +3.01 % | -2.32 % | 129 % | 7 % | pasó su tiempo | 01-01 15:02 |
+| LINK/USD | ruptura corta | todos los mercados | +0.84 % | +1.82 % | +2.04 % | -2.71 % | 129 % | 29 % | pasó su tiempo | 01-01 15:02 |
+| SUSHI/USD | ruptura corta | todos los mercados | +0.61 % | +0.78 % | +2.31 % | -2.50 % | 129 % | 21 % | pasó su tiempo | 01-01 15:02 |
+| SKY/USD | tendencia corta | todos los mercados | +1.02 % | +1.29 % | +1.81 % | -2.84 % | 107 % | 36 % | pasó su tiempo | 01-01 16:02 |
+| AAVE/USD | ruptura corta | todos los mercados | +0.79 % | +1.29 % | +2.57 % | -2.95 % | 73 % | 23 % | estancada | 01-01 17:32 |
+| ETH/USD | ruptura corta | todos los mercados | +0.22 % | +0.73 % | +2.18 % | -1.78 % | 73 % | 9 % | estancada | 01-01 17:32 |
+| SOL/USD | ruptura corta | todos los mercados | +0.27 % | +1.04 % | +2.47 % | -2.06 % | 73 % | 10 % | estancada | 01-01 17:32 |
+| LINK/USD | ruptura corta | todos los mercados | -0.03 % | +0.93 % | +2.93 % | -1.86 % | 62 % | -2 % | estancada | 01-01 18:02 |
+| SKY/USD | ruptura corta | todos los mercados | +0.31 % | +0.58 % | +2.51 % | -2.15 % | 70 % | 11 % | estancada | 01-01 18:02 |
+| YFI/USD | ruptura corta | todos los mercados | +0.04 % | +0.45 % | +2.42 % | -1.64 % | 51 % | 2 % | estancada | 01-01 18:32 |
+| FIL/USD | retroceso larga | todos los mercados | +0.58 % | +1.77 % | +6.42 % | -4.99 % | 64 % | 8 % | estancada | 03-01 06:32 |
+| ONDO/USD | rebote larga | todos los mercados | +2.88 % | +3.70 % | +5.24 % | -7.82 % | 166 % | 35 % | pasó su tiempo | 03-01 06:32 |
+| UNI/USD | retroceso larga | todos los mercados | +1.87 % | +1.97 % | +5.92 % | -6.69 % | 62 % | 24 % | estancada | 03-01 07:02 |
+| CRV/USD | rebote larga | todos los mercados | +2.43 % | +3.03 % | +5.28 % | -7.16 % | 157 % | 31 % | pasó su tiempo | 03-01 07:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -67,8 +69,6 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | FXI | retroceso corta | todos los mercados | -0.13 % | -0.13 % | +1.59 % | -0.84 % | 68 % | -13 % | estancada | 05-01 16:00 |
 | GLD | ruptura corta | todos los mercados | -0.31 % | +0.16 % | +2.04 % | -0.82 % | 84 % | -28 % | estancada | 05-01 16:00 |
 | SCCO | ruptura corta | todos los mercados | -1.55 % | -0.35 % | +5.40 % | -0.90 % | 84 % | -64 % | cerca del freno | 05-01 16:00 |
-| SLV | ruptura corta | todos los mercados | -1.32 % | -0.35 % | +5.49 % | -1.34 % | 84 % | -50 % | cerca del freno | 05-01 16:00 |
-| USO | ruptura corta | todos los mercados | -0.89 % | -0.07 % | +5.21 % | -1.89 % | 84 % | -32 % | estancada | 05-01 16:00 |
 
 Y 68 con salida más adelante (en salidas/vigia.json).
 
@@ -87,7 +87,7 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Gráficos | de 79 gráficos: 18 suben, 19 bajan, 42 esperar; SPY: esperar | 31-12 18:22 |
 | Ojos (altos y bajos del día) | 15 de 79 activos suben | 31-12 16:16 |
 | Compradores y vendedores | Bitcoin: En la vela mandaron los vendedores: delta -9.43 de 79.9 (-12 %), y aun así el precio subió. Ether: En la vela mandaron los compradores: delta 434 de 1 413 (+31 %). SPY: En la vela casi parejo: delta 40 mil de 7.7 M (+1 %). | 01-01 03:35 |
-| Noticias | 151 movimientos fuertes esperados; todas las fuentes responden | 01-01 06:34 |
+| Noticias | 153 movimientos fuertes esperados; todas las fuentes responden | 01-01 07:41 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 31-12 22:50 |
 | Cuentas simuladas | 55 cuentas, 813 movimientos hoy. 35 de 47 cuentas que ya operaron van sobre su break even. La mejor es «giro-14» (US$ +21.31 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.14). | 31-12 22:49 |
 | Experimentador | 6.397 ideas probadas en 81 tandas | 01-01 02:45 |
