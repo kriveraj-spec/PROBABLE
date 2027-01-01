@@ -2,10 +2,18 @@
 
 Escrito por ella el 2027-01-01 14:07 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 209 preguntas, 7.7 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
+De 213 preguntas, 7.5 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
+- **Vio:** Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Seguir el movimiento de 5 sesiones de JNJ 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es). **Respuesta:** no (-14 pb por operación, p 0.63). Fin de este hilo.
+- **Vio:** Comprar INTC contra TLT 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar INTC contra TLT 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** no (+6 pb por operación, p 0.36). Fin de este hilo.
+- **Vio:** Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Seguir el movimiento de 5 sesiones de BAC 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es). **Respuesta:** no (+39 pb por operación, p 0.26). Fin de este hilo.
+- **Vio:** Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Seguir el movimiento de 5 sesiones de T el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es). **Respuesta:** no (-86 pb por operación, p 1.00). Fin de este hilo.
 - **Vio:** Ir contra el movimiento de 5 sesiones de MS 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
   **Probó:** Ir contra el movimiento de 5 sesiones de MS 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 3 sesión(es). **Respuesta:** no (+48 pb por operación, p 0.13). Fin de este hilo.
 - **Vio:** Comprar FXI 1 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es): ganó, pero solo se dio 10 veces. ¿Sigue ganando con más casos?
@@ -28,18 +36,6 @@ De 209 preguntas, 7.7 % pasó la primera parte del examen; de las ideas sueltas,
   **Probó:** Vender las fondos de sectores con peor año contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-4 pb por operación, p 0.26). Fin de este hilo.
 - **Vio:** Comprar ORCL contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Comprar ORCL contra TLT 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es). **Respuesta:** algo, no lo suficiente (+58 pb por operación, p 0.05). Fin de este hilo.
-- **Vio:** Comprar INTC contra TLT el mismo día del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar INTC contra TLT 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+61 pb por operación, p 0.03).
-- **Vio:** Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es). **Respuesta:** no (-8 pb por operación, p 0.44). Fin de este hilo.
-- **Vio:** Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las fondos de sectores más tranquilas contra su grupo entero 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es). **Respuesta:** no (+1 pb por operación, p 0.17). Fin de este hilo.
-- **Vio:** Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
-  **Probó:** Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 2 sesión(es). **Respuesta:** no (-95 pb por operación, p 0.99). Fin de este hilo.
 
-## Lo que quiere saber ahora (4 en la cola)
+## Lo que quiere saber ahora (0 en la cola)
 
-- Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Comprar INTC contra TLT 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?

@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6960** en 83 tanda(s).
+- Experimentos probados en total: **6964** en 84 tanda(s).
 - Pasaron el diseño: 143. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 143 (nivel de la próxima: 0.0000).
@@ -13,18 +13,10 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-67eb172096 | Comprar INTC contra TLT 1 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 66 vs 51 %, +61.4, 0.030 | — | descartada en el diseño |
-| X-5496dbb641 | Comprar ORCL contra TLT 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 63 vs 51 %, +58.5, 0.045 | — | descartada en el diseño |
-| X-298431bb97 | Vender las fondos de sectores con peor año contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 40 vs 37 %, -3.9, 0.259 | — | descartada en el diseño |
-| X-1c67ac2415 | Ir contra el movimiento de 5 sesiones de DIS 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es) | 50 vs 52 %, -57.4, 0.859 | — | descartada en el diseño |
-| X-38378a2ba1 | Comprar MCD contra TLT 1 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 64 vs 54 %, +40.6, 0.310 | — | descartada en el diseño |
-| X-e835bf6073 | Ir contra el movimiento de 5 sesiones de NVDA 1 sesión(es) antes del evento (sesión después de un feriado bursátil), y mantener 5 sesión(es) | 56 vs 46 %, +85.8, 0.115 | — | descartada en el diseño |
-| X-bf6ea142a8 | Seguir el movimiento de 5 sesiones de T 1 sesión(es) después del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es) | 62 vs 46 %, +47.8, 0.026 | — | descartada en el diseño |
-| X-ec62b97e23 | Seguir el movimiento de 5 sesiones de JNJ 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es) | 53 vs 46 %, +7.8, 0.050 | — | descartada en el diseño |
-| X-e925cf3288 | Comprar XLF contra SPY 1 cierre(s) después de que cae tres sesiones seguidas, solo si el activo está 15 % o más bajo su máximo de un año, y mantener 3 sesión(es) | 62 vs 45 %, +17.2, 0.343 | — | descartada en el diseño |
-| X-6990b8e9e6 | Seguir el movimiento de 5 sesiones de BAC el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 67 vs 51 %, +107.5, 0.029 | — | descartada en el diseño |
-| X-8afb5595d9 | Comprar FXI 1 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 3 sesión(es) | 48 vs 52 %, +32.8, 0.183 | — | descartada en el diseño |
-| X-f4ac6bf612 | Ir contra el movimiento de 5 sesiones de MS 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 3 sesión(es) | 53 vs 48 %, +48.5, 0.129 | — | descartada en el diseño |
+| X-56ce6a66ce | Seguir el movimiento de 5 sesiones de T el mismo día del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es) | 33 vs 46 %, -86.1, 0.995 | — | descartada en el diseño |
+| X-a546d54225 | Seguir el movimiento de 5 sesiones de BAC 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 50 vs 51 %, +38.7, 0.256 | — | descartada en el diseño |
+| X-6a041626a1 | Comprar INTC contra TLT 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 49 vs 51 %, +6.3, 0.360 | — | descartada en el diseño |
+| X-e63a0bb5a5 | Seguir el movimiento de 5 sesiones de JNJ 5 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), y mantener 2 sesión(es) | 44 vs 47 %, -14.1, 0.626 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -80,7 +72,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - evento:petroleo_salta: 14/150
 - activo:ORCL: 3/42
 - activo:XLY: 5/71
-- evento:subasta_larga: 35/458
+- evento:subasta_larga: 35/459
 - activo:@acciones:mejor252: 6/89
 - activo:AAPL: 3/54
 
