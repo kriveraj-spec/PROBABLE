@@ -561,8 +561,8 @@ def test_volver_respeta_el_tope_de_operaciones_por_lectura(monkeypatch):
     from probable import volver as vo
     vs, p, o = _para_volver()
     monkeypatch.setattr(hm, "_fuerza", lambda *a: 5)
-    monkeypatch.setattr(mk, "leer", lambda h, c, n: {"normal": np.full(len(c), 0.02), "entra": dict.fromkeys(mk.LECTURAS, [True]),
-                                                     "sale": dict.fromkeys((*mk.LECTURAS, "moneda"), [False])})
+    monkeypatch.setattr(mk, "leer", lambda h, c, n: {"normal": np.full(len(c), 0.02), "entra": {key: [True] for key in mk.LECTURAS},
+                                                     "sale": {key: [False] for key in (*mk.LECTURAS, "moneda")}})
     fuera = [o | {"id": i, "cerrada": "x", "por_que_cerro": vo.DUDA, "salio_en": 3, "vela": vs["SPY"].timestamp.iloc[-60].isoformat()} for i in "ab"]
     dentro = [o | {"id": i, "maneja": None, "objetivo": p * 2} for i in "cd"]
     n = hm.decidir([*fuera, *dentro], {"SPY": "EE. UU."}, vs, {}, {}, 1e6, AHORA, True, True, regla=vo.Regla(1, 4, True, False))[1]
