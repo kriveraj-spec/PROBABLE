@@ -2,6 +2,12 @@
 
 Lo más nuevo va arriba. Lo anterior al 13 de diciembre está en el [archivo](../archivo/Tablero_hasta_2026-12-13.md) y el resultado de cada prueba en la [memoria compartida](Memoria_compartida.md).
 
+## 31 de diciembre de 2026 · Claude · Al vigía se le escapaba una operación
+
+- **Pregunta de Rivera:** «¿Probable está pendiente de todo?». Al revisarlo, casi: faltaba la base en SPY de la cuenta de siempre (`salidas/paper_base.jsonl`, abierta el 21 de diciembre), que no es uno de los 13 libros.
+- **Hecho:** el vigía la sigue y muestra su resultado en renglón propio. También descarta las órdenes que Alpaca rechazó: contaba como abiertas tres que nunca entraron y por eso avisaba, sin razón, del par EFA−TLT.
+- **Límite:** el resultado de los libros y el de la base van por separado y no suman el relleno ni las operaciones de horas. No cambia ninguna orden.
+
 ## 31-dic-2026 · PROBABLE junta el tiempo con el criterio
 
 Rivera, 17:22 de Lima: «necesito saber si probable concoce el factor tiempo y cuando retirarse respesto a las perdidas o objetivos a corto plazo» y «que sepa diferencias y saber lo del criterio con el factor tiempo y todo ello». `probable/momento.py` distingue nueve momentos de una operación abierta según tiempo gastado, camino recorrido y fuerza del gráfico, y los cuenta en el chat y en `coordinacion/Criterio.md` (rama `criterio`). `herramientas/casos.py` midió en bolsa qué suele pasar desde cada uno: lo aprendido en 2016–2021 se repitió en 2022–2024 en los 18 casos, con menos de 5 puntos de diferencia. En ninguno salir ahí dejó más con claridad, así que describe y no decide. En coins no está medido. No cambia órdenes ni reglas de salida.

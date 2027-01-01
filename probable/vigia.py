@@ -106,7 +106,8 @@ def _op(libro: str, clave: str, activo: str, que: str, abierta: str, lado: int =
             "sale": sale, **mas}
 
 
-SIN_PLAZO = {"presencia": "no tiene: está siempre en ese mercado", "relleno": "cuando otra operación pide ese dinero"}
+SIN_PLAZO = {"presencia": "no tiene: está siempre en ese mercado", "relleno": "cuando otra operación pide ese dinero",
+             "base": "no tiene: baja a la mitad si la tendencia larga se daña"}
 
 
 def de_mercados(d: dict, precios: dict[str, float]) -> list[dict]:
@@ -136,8 +137,8 @@ def de_mercados(d: dict, precios: dict[str, float]) -> list[dict]:
 
 
 def de_paper(libros: dict, horas: list[dict], pares: list[dict], precios: dict[str, float],
-             relleno: list[dict] | None = None) -> list[dict]:
-    """La cuenta paper de siempre: operaciones de horas, pares de fin de mes y libros de largo plazo."""
+             relleno: list[dict] | None = None, base: list[dict] | None = None) -> list[dict]:
+    """La cuenta paper de siempre: operaciones de horas, pares de fin de mes, libros de largo plazo, la base en SPY y el relleno."""
     out = []
     for o in horas:
         if not o.get("salida_hora") and not o.get("anulada"):
@@ -153,9 +154,27 @@ def de_paper(libros: dict, horas: list[dict], pares: list[dict], precios: dict[s
             if abs(q) > 1e-6:
                 out.append(_op("paper, largo plazo", f"{nombre}|{s}", s, nombre, "", 1 if q > 0 else -1, None, precios.get(s), None,
                                "lo decide cada noche con su regla", control=nombre.startswith(("azar", "aleatorio"))))
+    if b := en_base(base or []):
+        out.append(_op("paper, largo plazo", f"base|{b['simbolo']}", b["simbolo"], "base", b["desde"], 1, b["entrada"], precios.get(b["simbolo"]), None,
+                       SIN_PLAZO["base"], usd=round(b["cantidad"] * b["entrada"], 2)))
     for s, q in en_relleno(relleno or []).items():
         out.append(_op("paper, largo plazo", f"relleno|{s}", s, "relleno", "", 1, None, precios.get(s), None, SIN_PLAZO["relleno"]))
     return out
+
+
+def entraron(filas: list[dict]) -> list[dict]:
+    """Sin las órdenes que Alpaca rechazó: quedan anotadas con su error, pero nunca se abrieron."""
+    return [o for o in filas if not (o.get("error") and not o.get("entrada_id"))]
+
+
+def en_base(filas: list[dict]) -> dict | None:
+    """La base de la cuenta de siempre (herramientas/paper_base.py), que no es uno de los libros: cuánto tiene y a qué precio medio compró."""
+    f = [o for o in filas if o.get("orden_id") and o.get("precio")]
+    compras = [o for o in f if o["cantidad"] > 0]
+    if not compras or (q := sum(o["cantidad"] for o in f)) <= 1e-6:
+        return None
+    return {"simbolo": f[0]["simbolo"], "cantidad": q, "desde": f[0]["hora"],
+            "entrada": sum(o["cantidad"] * o["precio"] for o in compras) / sum(o["cantidad"] for o in compras)}
 
 
 def en_relleno(filas: list[dict]) -> dict[str, float]:
@@ -389,7 +408,7 @@ def va_mercados(md: str) -> float | None:
 
 
 def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float], mercados_md: str = "",
-           relleno: list[dict] | None = None) -> list[dict]:
+           relleno: list[dict] | None = None, base: list[dict] | None = None) -> list[dict]:
     """Cuánto lleva cada cuenta desde que empezó, con el último valor que publicó, cuánto habría dado quedarse con SPY y
     cuánto está quieto: lo que no está puesto en ninguna operación."""
     out, spy = [], precios.get("SPY")
@@ -403,6 +422,11 @@ def dinero(mercados: dict, libros: dict, cuentas: dict, precios: dict[str, float
             u = relleno[-1]
             puesto = sum(q * precios.get(s, u.get("precio") or 0.0) for s, q in en_relleno(relleno).items())
             out[-1] |= {"vale": u["patrimonio"], "quieto": max(u["patrimonio"] - u["usado_por_otros"] - puesto, 0.0)}
+    if (b := en_base(base or [])) and (p := precios.get(b["simbolo"])):
+        f = [o for o in base if o.get("orden_id") and o.get("precio")]
+        out.append({"cuenta": f"paper de siempre, la base en {b['simbolo']}", "inicio": sum(o["cantidad"] * o["precio"] for o in f if o["cantidad"] > 0),
+                    "va": sum(o["cantidad"] * (p - o["precio"]) for o in f), "desde": f[0]["fecha"], "dato": "ahora",
+                    "spy_pct": 100 * (spy / f[0]["precio"] - 1) if spy and b["simbolo"] == "SPY" else None, "vale": b["cantidad"] * p, "quieto": 0.0})
     if mercados.get("inicio") and mercados.get("valor"):
         i, (dia, v) = mercados["inicio"], mercados["valor"][-1]  # el libro solo guarda el primer valor de cada día
         if (va := va_mercados(mercados_md)) is not None:  # el de la última pasada está en su informe
