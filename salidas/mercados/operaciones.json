@@ -21059,7 +21059,7 @@
 "cantidad": 0.19706072090666657,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-01T21:02:00+00:00",
 "plazo": "corta",
 "objetivo": 62.58994395903974,
 "freno": 59.837423918200095,
@@ -21067,7 +21067,11 @@
 "confianza": 0.35,
 "p_objetivo": 0.1142,
 "p_freno": 0.0795,
-"tarda": 10
+"tarda": 10,
+"precio_salida": 60.339,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -145.4,
+"usd": -0.1745
 },
 {
 "id": "3689844935",
@@ -21198,6 +21202,26 @@
 "por_que_cerro": "el gráfico dejó de darle la razón",
 "neto_pb": -149.2,
 "usd": -0.1793
+},
+{
+"id": "d300f1a891",
+"simbolo": "ARB/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-01T21:02:00+00:00",
+"vela": "2027-01-01T20:30:00+00:00",
+"precio": 0.093902,
+"usd_entrada": 12.0,
+"cantidad": 127.79280526506358,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.09715428413107843,
+"freno": 0.09179452237830586,
+"vence": 26,
+"confianza": 1.0,
+"control": true
 }
 ],
 "valor": [
