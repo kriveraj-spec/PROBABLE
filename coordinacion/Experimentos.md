@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6653** en 77 tanda(s).
+- Experimentos probados en total: **6654** en 78 tanda(s).
 - Pasaron el diseño: 141. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 141 (nivel de la próxima: 0.0000).
@@ -13,10 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-f3beb496a2 | Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 60 vs 43 %, +7.8, 0.025 | — | descartada en el diseño |
-| X-aface91265 | Comprar IWM contra TLT 2 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es) | 62 vs 53 %, -10.8, 0.559 | — | descartada en el diseño |
-| X-9f8a0bd61f | Seguir el movimiento de 5 sesiones de JPM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 1 sesión(es) | 54 vs 48 %, +26.5, 0.108 | — | descartada en el diseño |
-| X-ed0ab9a562 | Seguir el movimiento de 5 sesiones de FXI 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es) | 42 vs 47 %, -3.4, 0.453 | — | descartada en el diseño |
+| X-b4cfc4d913 | Comprar las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 44 vs 37 %, -5.1, 0.267 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 

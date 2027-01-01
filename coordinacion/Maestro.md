@@ -6,18 +6,18 @@ Generado por `herramientas/maestro.py`. Mira las apuestas a dos horas de la liga
 
 | alumno | sesiones | apuestas | acierto % | al azar % | elegir el día | elegir el activo | error | errores / aciertos con el mercado % | dice baja: acierta / baja de verdad % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| autoaprendiz-v1 | 10 | 1090 | 54 | 50 | +6 | -2 | 5 | 66 / 80 | 51 / 46 |
-| chartista-v1 | 10 | 895 | 50 | 50 | +0 | +1 | 2 | 69 / 74 | 51 / 50 |
-| explorador-v1 | 9 | 898 | 55 | 49 | +10 | -4 | 6 | 65 / 80 | 58 / 51 |
-| explorador-v2 | 9 | 962 | 56 | 50 | +7 | -1 | 4 | 63 / 81 | 57 / 49 |
+| autoaprendiz-v1 | 10 | 1135 | 53 | 51 | +4 | -2 | 4 | 67 / 80 | 47 / 45 |
+| chartista-v1 | 10 | 934 | 50 | 50 | -0 | +1 | 2 | 70 / 74 | 49 / 49 |
+| explorador-v1 | 9 | 943 | 53 | 50 | +7 | -4 | 5 | 67 / 80 | 53 / 50 |
+| explorador-v2 | 9 | 1007 | 54 | 50 | +5 | -0 | 4 | 65 / 80 | 53 / 48 |
 | claude | 12 | 122 | 48 | 50 | -3 | +1 | 8 | 84 / 92 | 44 / 48 |
 
 ## Lecciones
 
-- autoaprendiz-v1: acertó 54 % en 10 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 10 sesiones para concluir.
+- autoaprendiz-v1: acertó 53 % en 10 sesiones; al azar, con los mismos «sube», saldría 51 %. Faltan 10 sesiones para concluir.
 - chartista-v1: acertó 50 % en 10 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 10 sesiones para concluir.
-- explorador-v1: acertó 55 % en 9 sesiones; al azar, con los mismos «sube», saldría 49 %. Faltan 11 sesiones para concluir.
-- explorador-v2: acertó 56 % en 9 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 11 sesiones para concluir.
+- explorador-v1: acertó 53 % en 9 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 11 sesiones para concluir.
+- explorador-v2: acertó 54 % en 9 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 11 sesiones para concluir.
 - claude: acertó 48 % en 12 sesiones; al azar, con los mismos «sube», saldría 50 %. Faltan 8 sesiones para concluir.
 
 ## Examen del maestro (solo sesiones desde el 2026-12-28)
