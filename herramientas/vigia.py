@@ -127,15 +127,16 @@ def _proximas(consejo_md: str) -> list[str]:
 
 def mirar(ahora: datetime, r: Ramas, previos: dict[str, dict], huellas: dict[str, dict] | None = None) -> tuple[str, dict, list[dict], list[dict]]:
     merc = r.json("mercados", "salidas/mercados/operaciones.json")
-    libros, horas = r.json("estado-paper", "salidas/paper_libros.json"), r.jsonl("estado-paper", "salidas/paper_intradia.jsonl")
-    pares = r.jsonl("estado-paper", "salidas/paper_rebalanceo.jsonl")
+    libros, horas = r.json("estado-paper", "salidas/paper_libros.json"), vg.entraron(r.jsonl("estado-paper", "salidas/paper_intradia.jsonl"))
+    pares = vg.entraron(r.jsonl("estado-paper", "salidas/paper_rebalanceo.jsonl"))
+    base = r.jsonl("estado-paper", "salidas/paper_base.jsonl", opcional=True)
     relleno = r.jsonl("estado-paper", "salidas/paper_relleno.jsonl", opcional=True)
     cuentas = r.json("cuentas", "salidas/cuentas/estado.json")
     abiertas, vienen, sin_nota = vg.de_senales(r.jsonl("experimentador", "salidas/consejo.jsonl"), r.jsonl("experimentador", "salidas/sombra_mente.jsonl"),
                                                ahora.astimezone(vg.NY).date())
-    sin = vg.de_mercados(merc, {}) + vg.de_paper(libros, horas, pares, {}, relleno)
+    sin = vg.de_mercados(merc, {}) + vg.de_paper(libros, horas, pares, {}, relleno, base)
     p = precios({o["activo"] for o in sin} | {"SPY"}, r.faltan)
-    ops = vg.de_mercados(merc, p) + vg.de_paper(libros, horas, pares, p, relleno) + vg.de_cuentas(cuentas) + abiertas
+    ops = vg.de_mercados(merc, p) + vg.de_paper(libros, horas, pares, p, relleno, base) + vg.de_cuentas(cuentas) + abiertas
     for o in ops:
         o |= vg.plan(o, ahora)
     huellas = vg.recordar(ops, huellas or {}, ahora, todo=not r.faltan)
@@ -154,7 +155,7 @@ def mirar(ahora: datetime, r: Ramas, previos: dict[str, dict], huellas: dict[str
     merc_md = r.texto("mercados", "coordinacion/Mercados.md")
     if merc_md and vg.va_mercados(merc_md) is None:
         r.faltan.append("cuánto gana la cuenta de todos los mercados en su última pasada (sale el primer valor del día)")
-    plata = vg.dinero(merc, libros, cuentas, p, merc_md, relleno)
+    plata = vg.dinero(merc, libros, cuentas, p, merc_md, relleno, base)
     texto = vg.redactar(ahora, ops, vienen, vivos, fin, cer, _proximas(md), r.faltan, plata)
     estado = {"cuando": ahora.isoformat(timespec="seconds"), "hora_lima": vg.lima(ahora), "limites": "Simulación. El vigía mira y avisa; no manda órdenes ni vota.",
               "dinero": plata, "resumen": vg.resumen(ops), "avisos": vivos, "cerebros": cer, "faltan": r.faltan, "huellas": huellas,
