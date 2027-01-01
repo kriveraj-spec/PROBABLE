@@ -1,11 +1,11 @@
 {
- "cuando": "2027-01-01T17:30:12+00:00",
+ "cuando": "2027-01-01T17:36:31+00:00",
  "marcador": {
-  "casos": 405,
+  "casos": 406,
   "dias": 4,
-  "criterio_pb": -113.6,
-  "plan_pb": -128.0,
-  "diferencia_pb": 14.4,
+  "criterio_pb": -113.9,
+  "plan_pb": -128.1,
+  "diferencia_pb": 14.2,
   "mejor": 288,
   "igual": 10
  },
@@ -13571,7 +13571,7 @@
    "plazo": "corta",
    "abierta": "2027-01-01T13:32:00+00:00",
    "lado": 0.0034000000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2027-01-01T14:00:00+00:00",
@@ -13587,7 +13587,8 @@
    "avance": -0.5353813529790371,
    "neto_pb": -228.1,
    "visto": "2027-01-01T15:36:35+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -171.5
   },
   {
    "id": "2b4a59b5e5",
@@ -13838,7 +13839,7 @@
    "plazo": "corta",
    "abierta": "2027-01-01T16:32:00+00:00",
    "lado": 0.0034000000000000002,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2027-01-01T16:30:00+00:00",
@@ -13847,7 +13848,8 @@
     }
    ],
    "avance": -0.19441755970013166,
-   "neto_pb": null
+   "neto_pb": null,
+   "real_pb": -134.3
   },
   {
    "id": "ac8eaa3cad",
@@ -13928,6 +13930,78 @@
    "plazo": "larga",
    "abierta": "2027-01-01T17:02:00+00:00",
    "lado": 0.003468,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "c61b707180",
+   "simbolo": "ADA/USD",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "abierta": "2027-01-01T17:32:00+00:00",
+   "lado": 0.004301999999999999,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "8091991719",
+   "simbolo": "LINK/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T17:32:00+00:00",
+   "lado": 0.003507,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "9f9cf5f6dc",
+   "simbolo": "ONDO/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T17:32:00+00:00",
+   "lado": 0.00493,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "8d09400ed7",
+   "simbolo": "RENDER/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-01T17:32:00+00:00",
+   "lado": 0.0046370000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "3081381090",
+   "simbolo": "SKY/USD",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "abierta": "2027-01-01T17:32:00+00:00",
+   "lado": 0.0035299999999999997,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "18ec4a4e43",
+   "simbolo": "SOL/USD",
+   "lectura": "tendencia",
+   "plazo": "larga",
+   "abierta": "2027-01-01T17:32:00+00:00",
+   "lado": 0.0029370000000000004,
    "sigue_abierta": true,
    "pasos": [],
    "avance": 0.0,
@@ -14921,20 +14995,6 @@
    "al_freno_pct": -3.61
   },
   {
-   "id": "8bb81451a9",
-   "simbolo": "UNI/USD",
-   "lectura": "tendencia",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "en contra pero viva",
-   "camino": -0.48,
-   "fuerza": 4,
-   "velas": 7,
-   "paso": null,
-   "al_objetivo_pct": 4.23,
-   "al_freno_pct": -1.09
-  },
-  {
    "id": "aae62cbcbf",
    "simbolo": "ADA/USD",
    "lectura": "ruptura",
@@ -15019,20 +15079,6 @@
    "al_freno_pct": -4.42
   },
   {
-   "id": "78001ee7ac",
-   "simbolo": "UNI/USD",
-   "lectura": "tendencia",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "en contra pero viva",
-   "camino": -0.29,
-   "fuerza": 4,
-   "velas": 1,
-   "paso": null,
-   "al_objetivo_pct": 3.91,
-   "al_freno_pct": -1.5
-  },
-  {
    "id": "ac8eaa3cad",
    "simbolo": "XTZ/USD",
    "lectura": "tendencia",
@@ -15115,13 +15161,97 @@
    "paso": null,
    "al_objetivo_pct": 6.92,
    "al_freno_pct": -4.03
+  },
+  {
+   "id": "c61b707180",
+   "simbolo": "ADA/USD",
+   "lectura": "tendencia",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "fallando",
+   "camino": -0.42,
+   "fuerza": 2,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 3.84,
+   "al_freno_pct": -1.12
+  },
+  {
+   "id": "8091991719",
+   "simbolo": "LINK/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "por retirarse",
+   "camino": -0.56,
+   "fuerza": 4,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 4.02,
+   "al_freno_pct": -0.84
+  },
+  {
+   "id": "9f9cf5f6dc",
+   "simbolo": "ONDO/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "por retirarse",
+   "camino": -0.57,
+   "fuerza": 5,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 5.3,
+   "al_freno_pct": -1.05
+  },
+  {
+   "id": "8d09400ed7",
+   "simbolo": "RENDER/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "por retirarse",
+   "camino": -0.72,
+   "fuerza": 3,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 4.51,
+   "al_freno_pct": -0.55
+  },
+  {
+   "id": "3081381090",
+   "simbolo": "SKY/USD",
+   "lectura": "retroceso",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "fallando",
+   "camino": -0.34,
+   "fuerza": 1,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 3.47,
+   "al_freno_pct": -1.21
+  },
+  {
+   "id": "18ec4a4e43",
+   "simbolo": "SOL/USD",
+   "lectura": "tendencia",
+   "plazo": "larga",
+   "vence": 130,
+   "momento": "en contra pero viva",
+   "camino": -0.23,
+   "fuerza": 4,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 7.21,
+   "al_freno_pct": -3.03
   }
  ],
  "momentos": [
-  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 84 abiertas: por retirarse 8, fallando 18, sin tiempo 2, llegando justo 2, llegando 2, estancada 1, demorada pero sana 2, en contra pero viva 23, en camino 26.",
+  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 88 abiertas: por retirarse 11, fallando 20, sin tiempo 2, llegando justo 2, llegando 2, estancada 1, demorada pero sana 2, en contra pero viva 22, en camino 26.",
   "Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.",
   "TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.",
   "META (retroceso larga), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 4 llegaron a su objetivo, 31 tocaron su freno y 65 salieron por el gráfico o el plazo; la mitad terminó en 5 horas y media de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 3 días de mercado y le quedan como mucho 7 días de mercado; su freno está a -2.1 % y su objetivo a +11.6 %.",
-  "SCCO (tendencia corta), fallando: va perdiendo y el gráfico ya casi no la apoya. De cada 100 que estuvieron así, 6 llegaron a su objetivo, 8 tocaron su freno y 86 salieron por el gráfico o el plazo; la mitad terminó en 2 horas de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -1.6 % y su objetivo a +4.6 %."
+  "ADA/USD (tendencia corta), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva media hora y le quedan como mucho 13 horas; su freno está a -1.1 % y su objetivo a +3.8 %."
  ]
 }
