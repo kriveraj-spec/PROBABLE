@@ -1,6 +1,6 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 17:32 Lima (22:32 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 17:33 Lima (22:33 UTC).
 
 - **Va perdiendo US$ 1,556.77** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 146 operaciones abiertas en 72 de 76 activos.
