@@ -1,102 +1,30 @@
 {
- "preregistrado": "2027-01-01T00:35:04+00:00",
- "semilla": 202701010035,
+ "preregistrado": "2027-01-01T00:35:09+00:00",
+ "semilla": 202701010036,
  "presupuesto": 140,
  "tanda": [
   {
-   "id": "X-f3beb496a2",
-   "preregistrado": "2027-01-01T00:35:04+00:00",
+   "id": "X-b4cfc4d913",
+   "preregistrado": "2027-01-01T00:35:09+00:00",
    "version": 1,
-   "semilla": 202701010035,
+   "semilla": 202701010036,
    "espec": {
     "evento": "ipc",
-    "activo": "@sectores:calmado",
+    "activo": "@acciones:calmado",
     "desfase": -1,
     "dias": 2,
     "modo": "largo",
     "filtro": "spy_arriba"
    },
-   "descripcion": "Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
-   "curiosidad": 0.951,
-   "porque": "«Comprar las fondos de sectores más tranquilas contra su grupo entero el mismo día del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
+   "descripcion": "Comprar las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+   "curiosidad": 0.8,
+   "porque": "«Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
    "flujo": {
-    "de": "X-f30e1837ab",
-    "de_que": "Comprar las fondos de sectores más tranquilas contra su grupo entero el mismo día del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
+    "de": "X-f3beb496a2",
+    "de_que": "Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es)",
     "raiz": "X-f30e1837ab",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-aface91265",
-   "preregistrado": "2027-01-01T00:35:04+00:00",
-   "version": 1,
-   "semilla": 202701010035,
-   "espec": {
-    "evento": "*rsi2_alto",
-    "activo": "IWM",
-    "desfase": 3,
-    "dias": 2,
-    "modo": "vs_TLT",
-    "filtro": "vol_baja"
-   },
-   "descripcion": "Comprar IWM contra TLT 2 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es)",
-   "curiosidad": 0.761,
-   "porque": "«Comprar IWM contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-8e3ec0bc4f",
-    "de_que": "Comprar IWM contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es)",
-    "raiz": "X-8e3ec0bc4f",
-    "nivel": 1,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-9f8a0bd61f",
-   "preregistrado": "2027-01-01T00:35:04+00:00",
-   "version": 1,
-   "semilla": 202701010035,
-   "espec": {
-    "evento": "opex",
-    "activo": "JPM",
-    "desfase": -2,
-    "dias": 1,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de JPM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 1 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de JPM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-18cde486e5",
-    "de_que": "Seguir el movimiento de 5 sesiones de JPM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-18cde486e5",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-ed0ab9a562",
-   "preregistrado": "2027-01-01T00:35:04+00:00",
-   "version": 1,
-   "semilla": 202701010035,
-   "espec": {
-    "evento": "cupones",
-    "activo": "FXI",
-    "desfase": 1,
-    "dias": 1,
-    "modo": "sigue5",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Seguir el movimiento de 5 sesiones de FXI 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es)",
-   "curiosidad": 0.6,
-   "porque": "«Seguir el movimiento de 5 sesiones de FXI 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)»: ganó, pero solo se dio 16 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-fac90435e0",
-    "de_que": "Seguir el movimiento de 5 sesiones de FXI 1 sesión(es) después del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es)",
-    "raiz": "X-fac90435e0",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 16 veces. ¿Sigue ganando con más casos?"
+    "nivel": 2,
+    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
    }
   }
  ]
