@@ -24,7 +24,7 @@ class Regla(NamedTuple):
     siempre: bool  # también vuelve cuando la sacó su freno o su gráfico
 
 
-REGLAS = tuple(Regla(*x) for x in product((1, 2), (4, 5), (True, False), (True, False)))
+REGLAS = tuple(Regla(*x) for x in product((1, 2), (4,), (True, False), (True, False)))
 
 
 def se_sale(r: Regla, fuerza: int, precio: float, entrada: float) -> bool:

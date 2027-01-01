@@ -98,7 +98,7 @@ def informe(r: dict) -> str:
          f"| salir y volver a ciegas | {r['contra_ciego']:+.2f} | {r['p_ciego']:.4f} |", f"| salir igual y no volver | {r['volver_suma']:+.2f} | {r['p_volver']:.4f} |", "",
          (f"Mitades frente al plan: {r['mitades'][0]:+.2f} y {r['mitades'][1]:+.2f} pb. Volvió a entrar en {r['vuelve_en']:.0f} % de las operaciones "
          f"({r['vueltas']:.2f} vueltas por operación) y eso costó {r['costo_pb']:.2f} pb por operación. **{'Pasa' if r['pasa'] else 'No pasa'}.**"), "",
-         "## Las 16 reglas en 2016–2021", "", "| regla | con vueltas | sin volver | vueltas |", "|---|---:|---:|---:|"]
+         "## Las 8 reglas en 2016–2021", "", "| regla | con vueltas | sin volver | vueltas |", "|---|---:|---:|---:|"]
     L += [f"| {_dice(p['regla'])} | {p['mas']:+.2f} | {p['sin_volver']:+.2f} | {p['vueltas']:.2f} |" for p in sorted(r["reglas"], key=lambda p: -p["mas"])]
     return "\n".join([*L, "", "En pb por operación frente al plan, con costos. Los activos son los de hoy, los que sobrevivieron. Es simulación.", ""])
 
