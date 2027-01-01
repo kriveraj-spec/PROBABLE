@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **6803** en 80 tanda(s).
+- Experimentos probados en total: **6805** en 81 tanda(s).
 - Pasaron el diseño: 142. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 142 (nivel de la próxima: 0.0000).
@@ -13,15 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-7cb9fc6ddf | Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 62 vs 39 %, +17.4, 0.025 | — | descartada en el diseño |
-| X-0fe31f69fd | Ir contra el movimiento de 5 sesiones de XLF 2 sesión(es) antes del evento (último día hábil del mes), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 46 vs 47 %, -12.7, 0.556 | — | descartada en el diseño |
-| X-418f756dbf | Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es) | 66 vs 44 %, +18.5, 0.033 | — | descartada en el diseño |
-| X-8c673a7c68 | Vender las fondos de sectores contra su grupo entero 2 cierre(s) después de que sube tres sesiones seguidas, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 47 vs 45 %, -8.9, 0.419 | — | descartada en el diseño |
-| X-23a8dfc9db | Vender las fondos de sectores con mejor semana contra su grupo entero el mismo día del evento (último día hábil del trimestre), y mantener 1 sesión(es) | 46 vs 35 %, +5.8, 0.058 | — | descartada en el diseño |
-| X-97d1ffc2ea | Comprar las empresas grandes con mejor mes contra su grupo entero 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 3 sesión(es) | 42 vs 44 %, -6.0, 0.327 | — | descartada en el diseño |
-| X-1c52a09f95 | Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero el mismo día del evento (último día hábil del mes), y mantener 3 sesión(es) | 49 vs 46 %, -9.1, 0.460 | — | descartada en el diseño |
-| X-49ba6f69a5 | Comprar XLF contra SPY 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, y mantener 2 sesión(es) | 50 vs 45 %, -5.2, 0.434 | — | descartada en el diseño |
-| X-2cbf7b6f0a | Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 2 sesión(es) | 68 vs 51 %, -95.4, 0.991 | — | descartada en el diseño |
+| X-0ce5734d73 | Comprar las fondos de sectores más tranquilas contra su grupo entero 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 50 vs 42 %, +0.9, 0.171 | — | descartada en el diseño |
+| X-ac0e58bdae | Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es) | 46 vs 43 %, -8.4, 0.445 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 

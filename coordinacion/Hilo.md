@@ -2,10 +2,14 @@
 
 Escrito por ella el 2027-01-01 07:45 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 195 preguntas, 8.2 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
+De 197 preguntas, 8.1 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 16, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
+- **Vio:** Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar las fondos de sectores que más se mueven contra su grupo entero 2 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es). **Respuesta:** no (-8 pb por operación, p 0.44). Fin de este hilo.
+- **Vio:** Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+  **Probó:** Comprar las fondos de sectores más tranquilas contra su grupo entero 3 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es). **Respuesta:** no (+1 pb por operación, p 0.17). Fin de este hilo.
 - **Vio:** Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
   **Probó:** Comprar MCD contra TLT 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 2 sesión(es). **Respuesta:** no (-95 pb por operación, p 0.99). Fin de este hilo.
 - **Vio:** Comprar XLF contra SPY 1 cierre(s) después de que salta más de 2 veces lo normal hacia arriba, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es): ganó, pero solo se dio 6 veces. ¿Sigue ganando con más casos?
@@ -32,12 +36,6 @@ De 195 preguntas, 8.2 % pasó la primera parte del examen; de las ideas sueltas,
   **Probó:** Seguir el movimiento de 5 sesiones de JPM 2 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 1 sesión(es). **Respuesta:** no (+27 pb por operación, p 0.11). Fin de este hilo.
 - **Vio:** Comprar IWM contra TLT 1 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Comprar IWM contra TLT 2 cierre(s) después de que su RSI de 2 sesiones pasa de 90, solo si su volatilidad de 20 sesiones está bajo su mediana histórica, y mantener 2 sesión(es). **Respuesta:** no (-11 pb por operación, p 0.56). Fin de este hilo.
-- **Vio:** Comprar las fondos de sectores más tranquilas contra su grupo entero el mismo día del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Comprar las fondos de sectores más tranquilas contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es). **Respuesta:** algo, no lo suficiente (+8 pb por operación, p 0.02).
-- **Vio:** Ir contra el movimiento de 5 sesiones de IEF 2 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-  **Probó:** Ir contra el movimiento de 5 sesiones de IEF 1 cierre(s) después de que se queda quieto: su volatilidad de 10 sesiones baja a la mitad de la de 100, y mantener 5 sesión(es). **Respuesta:** no (+14 pb por operación, p 0.11). Fin de este hilo.
 
-## Lo que quiere saber ahora (2 en la cola)
+## Lo que quiere saber ahora (0 en la cola)
 
-- Comprar las fondos de sectores más tranquilas contra su grupo entero 2 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
-- Comprar las fondos de sectores que más se mueven contra su grupo entero 1 sesión(es) antes del evento (primer día hábil del mes), y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?

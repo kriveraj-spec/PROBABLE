@@ -1,6 +1,6 @@
 # El consejo de PROBABLE
 
-Actualizado 2027-01-01 02:44 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
+Actualizado 2027-01-01 02:45 (Lima). Simulación: no manda órdenes ni cambia ningún libro.
 
 Cada pieza pesa por lo que demostró con datos que no había visto.
 
@@ -23,8 +23,8 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 | mis ojos: máximos, mínimos y rango del día en 79 gráficos | no | 0.0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
 | mi práctica: qué acción le ganará a su grupo en las próximas horas | no | 0.0 | no pasó su prueba (LAB-PR2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | hasta dónde se puede mover en 2 horas | no | 0.0 | no vota dirección: me sirve para saber hasta dónde puede llegar el precio |
-| rebalanceo de fin de mes | no | 0.0 | espero +1.1 pb tras encoger (68 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); no alcanza para votar |
-| rebalanceo de fin de mes en 4 pares | no | 0.0 | espero +0.6 pb tras encoger (60 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); no alcanza para votar |
+| rebalanceo de fin de mes | no | 0.0 | espero +1.1 pb tras encoger (68 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); en vivo lleva 0 de 1; no alcanza para votar |
+| rebalanceo de fin de mes en 4 pares | no | 0.0 | espero +0.6 pb tras encoger (60 % de que la ventaja sea real); pesa la mitad por: no se repite en Europa ni en Japón (auditoría MENTE-03); en vivo lleva 0 de 1; no alcanza para votar |
 | bala de plata de ICT, de redes | no | 0.0 | no pasó su prueba (LAB-R2); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | barrido de liquidez (CRT / Turtle Soup), de YouTube | no | 0.0 | no pasó su prueba (LAB-R1); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
 | calendario de energía, de Lay Quant | no | 0.0 | no pasó su prueba (LAB-R8); la escucho sin hacerle caso hasta que lo demuestre en vivo (0 de 20 casos) |
@@ -68,11 +68,11 @@ Cada pieza pesa por lo que demostró con datos que no había visto.
 ## Qué me haría cambiar de idea
 
 - víspera de la Fed: le haría caso tras 9 casos nuevos ganando +19 pb en promedio, como en su historia, alrededor de un año.
-- rebalanceo de fin de mes en 4 pares: le haría caso tras 83 casos nuevos ganando +68 pb en promedio, como en su historia, unos 7 años.
+- rebalanceo de fin de mes en 4 pares: le haría caso tras 84 casos nuevos ganando +68 pb en promedio, como en su historia, unos 7 años.
 - acciones contra bonos el día del informe de empleo, con el mercado al alza: dejaría de hacerle caso tras 66 casos nuevos sin ganar nada en promedio, unos 8 años.
-- rebalanceo de fin de mes: le haría caso tras 99 casos nuevos ganando +83 pb en promedio, como en su historia, unos 8 años.
+- rebalanceo de fin de mes: le haría caso tras 100 casos nuevos ganando +83 pb en promedio, como en su historia, unos 8 años.
 - rebote de enero: las 100 empresas grandes con peor año contra SPY: le haría caso tras 269 casos nuevos ganando +104 pb en promedio, como en su historia, unos 269 años.
 
 ## ¿Sirve pesar así?
 
-Todavía no hay decisiones calificadas: aún no sé si pesar así sirve.
+Acerté 0 de 1 apuestas simuladas (-59 pb por señal); haciéndoles caso a todas por igual serían -89 pb.
