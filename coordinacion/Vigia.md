@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 31-12 22:11 de Lima (simulación)
+# El vigía de PROBABLE · 31-12 22:21 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,515.70** (-1.52 %) | -2.22 % | US$ 4,958 (5 %) | 2026-12-29 | 2026-12-31 |
+| todos los mercados | 100,000 | **-1,515.70** (-1.52 %) | -2.22 % | US$ 4,968 (5 %) | 2026-12-29 | 2026-12-31 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 152 | 57 de 152 | -0.37 % | 77 |
+| todos los mercados | 152 | 54 de 152 | -0.41 % | 77 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 3 | – | – | 0 |
@@ -33,13 +33,14 @@ Antes de costos y desde que se abrió cada una.
 
 ## Las que tienen hora de salida, contra su plan
 
-47 en plan, 13 estancada, 6 cerca del freno, 5 pasó su tiempo, 3 adelantada.
+46 en plan, 14 estancada, 6 cerca del freno, 5 pasó su tiempo, 3 adelantada.
 
 Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -100 % el freno. Estancada: gastó la mitad del tiempo y recorrió menos de un cuarto del camino. Es un aviso para mirar, no una orden de cerrar. Lo mejor: lo más que se le vio ganar desde que el vigía la mira.
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| CRV/USD | rebote larga | todos los mercados | +0.59 % | +1.13 % | +7.20 % | -5.47 % | 70 % | 8 % | estancada | 03-01 07:32 |
+| ONDO/USD | ruptura corta | todos los mercados | +0.47 % | +1.25 % | +3.25 % | -2.86 % | 52 % | 13 % | estancada | 01-01 09:02 |
+| CRV/USD | rebote larga | todos los mercados | +0.05 % | +1.13 % | +7.78 % | -4.96 % | 71 % | 1 % | estancada | 03-01 07:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -63,12 +64,11 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | META | retroceso larga | todos los mercados | -2.96 % | -0.44 % | +11.46 % | -2.20 % | 28 % | -58 % | cerca del freno | 13-01 16:00 |
 | QQQ | retroceso larga | todos los mercados | -1.82 % | -0.08 % | +6.68 % | -1.23 % | 35 % | -60 % | cerca del freno | 14-01 16:00 |
 | HYG | rebote larga | todos los mercados | -0.22 % | -0.01 % | +0.79 % | -0.15 % | 35 % | -60 % | cerca del freno | 15-01 16:00 |
-| ONDO/USD | ruptura corta | todos los mercados | +0.73 % | +1.25 % | +2.97 % | -3.12 % | 48 % | 20 % | en plan | 01-01 09:02 |
-| SKY/USD | ruptura corta | todos los mercados | +0.67 % | +0.76 % | +2.16 % | -2.51 % | 16 % | 24 % | en plan | 01-01 10:32 |
-| FIL/USD | ruptura corta | todos los mercados | -0.29 % | -0.19 % | +3.44 % | -1.76 % | 3 % | -14 % | en plan | 01-01 11:02 |
-| FIL/USD | retroceso corta | todos los mercados | -0.29 % | -0.19 % | +3.44 % | -1.76 % | 3 % | -14 % | en plan | 01-01 11:02 |
-| SUSHI/USD | ruptura corta | todos los mercados | -0.29 % | -0.15 % | +3.21 % | -1.61 % | 3 % | -15 % | en plan | 01-01 11:02 |
-| FIL/USD | retroceso larga | todos los mercados | +1.17 % | +1.52 % | +5.80 % | -5.54 % | 30 % | 17 % | en plan | 03-01 06:32 |
+| SKY/USD | ruptura corta | todos los mercados | +0.64 % | +0.76 % | +2.19 % | -2.47 % | 20 % | 22 % | en plan | 01-01 10:32 |
+| FIL/USD | ruptura corta | todos los mercados | -0.14 % | -0.14 % | +3.29 % | -1.91 % | 7 % | -7 % | en plan | 01-01 11:02 |
+| FIL/USD | retroceso corta | todos los mercados | -0.14 % | -0.14 % | +3.29 % | -1.91 % | 5 % | -7 % | en plan | 01-01 11:02 |
+| SUSHI/USD | ruptura corta | todos los mercados | -0.43 % | -0.15 % | +3.36 % | -1.48 % | 7 % | -23 % | en plan | 01-01 11:02 |
+| FIL/USD | retroceso larga | todos los mercados | +1.33 % | +1.52 % | +5.64 % | -5.68 % | 31 % | 19 % | en plan | 03-01 06:32 |
 
 Y 44 con salida más adelante (en salidas/vigia.json).
 
