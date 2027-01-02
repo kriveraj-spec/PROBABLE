@@ -1,12 +1,12 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2027-01-02T17:26:55+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2027-01-02T18:06:29+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
-- Sé cuánto tiempo lleva cada operación y cuánto le queda. De 74 abiertas: por retirarse 10, fallando 22, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 17, en camino 18.
+- Sé cuánto tiempo lleva cada operación y cuánto le queda. De 86 abiertas: por retirarse 11, fallando 25, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 23, en camino 20.
 - Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.
-- BAT/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 15 horas y le quedan como mucho 2 días; su freno está a -0.9 % y su objetivo a +14.2 %.
-- TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.
-- ADA/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 10 horas y media y le quedan como mucho 2 días; su freno está a -2.5 % y su objetivo a +10.1 %.
+- XTZ/USD (ruptura corta), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva media hora y le quedan como mucho 13 horas; su freno está a -0.3 % y su objetivo a +6.7 %.
+- BAT/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 15 horas y media y le quedan como mucho 2 días; su freno está a -1.8 % y su objetivo a +13.2 %.
+- FIL/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 15 horas y media y le quedan como mucho 2 días; su freno está a -2.9 % y su objetivo a +9.8 %.
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 27 y 17 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 10 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
