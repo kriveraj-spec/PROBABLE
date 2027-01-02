@@ -1,12 +1,12 @@
 {
- "cuando": "2027-01-02T14:45:15+00:00",
+ "cuando": "2027-01-02T15:03:58+00:00",
  "marcador": {
-  "casos": 463,
+  "casos": 466,
   "dias": 5,
-  "criterio_pb": -121.4,
-  "plan_pb": -149.8,
-  "diferencia_pb": 28.4,
-  "mejor": 341,
+  "criterio_pb": -121.6,
+  "plan_pb": -150.3,
+  "diferencia_pb": 28.7,
+  "mejor": 344,
   "igual": 10
  },
  "ops": [
@@ -15227,7 +15227,7 @@
     }
    ],
    "avance": -0.17186432157111833,
-   "neto_pb": null,
+   "neto_pb": -139.7,
    "real_pb": -249.3,
    "visto": "2027-01-02T14:42:39+00:00",
    "a_tiempo": true
@@ -15254,7 +15254,7 @@
     }
    ],
    "avance": -0.17623211684525067,
-   "neto_pb": null,
+   "neto_pb": -147.0,
    "visto": "2027-01-02T14:42:39+00:00",
    "a_tiempo": true
   },
@@ -15280,7 +15280,7 @@
     }
    ],
    "avance": -0.30657146606740865,
-   "neto_pb": null,
+   "neto_pb": -162.8,
    "visto": "2027-01-02T14:42:39+00:00",
    "a_tiempo": true
   },
@@ -15298,10 +15298,17 @@
      "vela": "2027-01-02T13:30:00+00:00",
      "que": "mantener",
      "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
+    },
+    {
+     "vela": "2027-01-02T14:00:00+00:00",
+     "que": "salir",
+     "por": "el gráfico dejó de darle la razón"
     }
    ],
-   "avance": -0.14151275855970982,
-   "neto_pb": null
+   "avance": -0.2644196110769303,
+   "neto_pb": null,
+   "visto": "2027-01-02T15:03:58+00:00",
+   "a_tiempo": true
   },
   {
    "id": "28d075faa5",
@@ -15313,12 +15320,12 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-02T13:30:00+00:00",
+     "vela": "2027-01-02T14:00:00+00:00",
      "que": "mantener",
      "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, la media viene subiendo y viene empujando hacia arriba"
     }
    ],
-   "avance": -0.09011862334378051,
+   "avance": -0.053286691483473245,
    "neto_pb": null
   },
   {
@@ -15328,10 +15335,17 @@
    "plazo": "corta",
    "abierta": "2027-01-02T14:02:01+00:00",
    "lado": 0.005556,
-   "sigue_abierta": true,
-   "pasos": [],
-   "avance": 0.0,
-   "neto_pb": null
+   "sigue_abierta": false,
+   "pasos": [
+    {
+     "vela": "2027-01-02T14:00:00+00:00",
+     "que": "mantener",
+     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba"
+    }
+   ],
+   "avance": -0.1927468716808571,
+   "neto_pb": null,
+   "real_pb": -331.2
   }
  ],
  "opciones": [
@@ -16201,12 +16215,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.12,
-   "fuerza": 2,
-   "velas": 28,
+   "camino": -0.31,
+   "fuerza": 1,
+   "velas": 29,
    "paso": null,
-   "al_objetivo_pct": 6.86,
-   "al_freno_pct": -3.52
+   "al_objetivo_pct": 7.66,
+   "al_freno_pct": -2.79
   },
   {
    "id": "ddbb12e007",
@@ -16215,12 +16229,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.27,
-   "fuerza": 2,
-   "velas": 25,
+   "camino": -0.31,
+   "fuerza": 1,
+   "velas": 26,
    "paso": null,
-   "al_objetivo_pct": 10.8,
-   "al_freno_pct": -4.16
+   "al_objetivo_pct": 11.08,
+   "al_freno_pct": -3.91
   },
   {
    "id": "b57a911bd5",
@@ -16228,13 +16242,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "en contra pero viva",
-   "camino": -0.14,
-   "fuerza": 3,
-   "velas": 25,
+   "momento": "fallando",
+   "camino": -0.19,
+   "fuerza": 2,
+   "velas": 26,
    "paso": null,
-   "al_objetivo_pct": 6.23,
-   "al_freno_pct": -3.1
+   "al_objetivo_pct": 6.42,
+   "al_freno_pct": -2.93
   },
   {
    "id": "08ef3332ba",
@@ -16242,13 +16256,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "fallando",
-   "camino": -0.41,
-   "fuerza": 2,
-   "velas": 25,
+   "momento": "por retirarse",
+   "camino": -0.59,
+   "fuerza": 1,
+   "velas": 26,
    "paso": null,
-   "al_objetivo_pct": 7.51,
-   "al_freno_pct": -2.2
+   "al_objetivo_pct": 8.24,
+   "al_freno_pct": -1.54
   },
   {
    "id": "90dc4bcc21",
@@ -16257,12 +16271,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.22,
+   "camino": -0.2,
    "fuerza": 2,
-   "velas": 25,
+   "velas": 26,
    "paso": null,
-   "al_objetivo_pct": 7.0,
-   "al_freno_pct": -3.0
+   "al_objetivo_pct": 6.9,
+   "al_freno_pct": -3.09
   },
   {
    "id": "f05d0ad391",
@@ -16271,12 +16285,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "por retirarse",
-   "camino": -0.55,
+   "camino": -0.59,
    "fuerza": 0,
-   "velas": 24,
+   "velas": 25,
    "paso": null,
-   "al_objetivo_pct": 12.34,
-   "al_freno_pct": -2.54
+   "al_objetivo_pct": 12.63,
+   "al_freno_pct": -2.28
   },
   {
    "id": "7625ddaeb2",
@@ -16285,12 +16299,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.35,
+   "camino": -0.38,
    "fuerza": 1,
-   "velas": 24,
+   "velas": 25,
    "paso": null,
-   "al_objetivo_pct": 9.47,
-   "al_freno_pct": -3.11
+   "al_objetivo_pct": 9.63,
+   "al_freno_pct": -2.96
   },
   {
    "id": "16f96f14ab",
@@ -16299,12 +16313,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.34,
-   "fuerza": 2,
-   "velas": 24,
+   "camino": -0.49,
+   "fuerza": 1,
+   "velas": 25,
    "paso": null,
-   "al_objetivo_pct": 8.05,
-   "al_freno_pct": -2.72
+   "al_objetivo_pct": 8.71,
+   "al_freno_pct": -2.12
   },
   {
    "id": "0cfb375685",
@@ -16313,12 +16327,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.27,
-   "fuerza": 2,
-   "velas": 21,
+   "camino": -0.33,
+   "fuerza": 1,
+   "velas": 22,
    "paso": null,
-   "al_objetivo_pct": 8.93,
-   "al_freno_pct": -3.46
+   "al_objetivo_pct": 9.25,
+   "al_freno_pct": -3.18
   },
   {
    "id": "a551735900",
@@ -16327,12 +16341,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.21,
+   "camino": -0.27,
    "fuerza": 1,
-   "velas": 15,
+   "velas": 16,
    "paso": null,
-   "al_objetivo_pct": 8.73,
-   "al_freno_pct": -3.77
+   "al_objetivo_pct": 9.03,
+   "al_freno_pct": -3.5
   },
   {
    "id": "229e63bf77",
@@ -16340,13 +16354,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "en contra pero viva",
-   "camino": -0.07,
-   "fuerza": 3,
-   "velas": 15,
+   "momento": "fallando",
+   "camino": -0.13,
+   "fuerza": 1,
+   "velas": 16,
    "paso": null,
-   "al_objetivo_pct": 8.19,
-   "al_freno_pct": -4.58
+   "al_objetivo_pct": 8.53,
+   "al_freno_pct": -4.29
   },
   {
    "id": "6a4134b1db",
@@ -16355,12 +16369,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.09,
-   "fuerza": 1,
-   "velas": 15,
+   "camino": -0.11,
+   "fuerza": 0,
+   "velas": 16,
    "paso": null,
-   "al_objetivo_pct": 7.84,
-   "al_freno_pct": -4.24
+   "al_objetivo_pct": 7.98,
+   "al_freno_pct": -4.12
   },
   {
    "id": "36ca732a28",
@@ -16369,12 +16383,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.24,
+   "camino": -0.19,
    "fuerza": 1,
-   "velas": 9,
+   "velas": 10,
    "paso": null,
-   "al_objetivo_pct": 10.51,
-   "al_freno_pct": -4.24
+   "al_objetivo_pct": 10.16,
+   "al_freno_pct": -4.54
   },
   {
    "id": "28d075faa5",
@@ -16383,33 +16397,19 @@
    "plazo": "corta",
    "vence": 26,
    "momento": "en contra pero viva",
-   "camino": -0.14,
+   "camino": -0.08,
    "fuerza": 3,
-   "velas": 1,
+   "velas": 2,
    "paso": null,
-   "al_objetivo_pct": 2.85,
-   "al_freno_pct": -1.48
-  },
-  {
-   "id": "06c41873b8",
-   "simbolo": "XTZ/USD",
-   "lectura": "ruptura",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "en contra pero viva",
-   "camino": -0.14,
-   "fuerza": 3,
-   "velas": 0,
-   "paso": null,
-   "al_objetivo_pct": 4.54,
-   "al_freno_pct": -2.29
+   "al_objetivo_pct": 2.75,
+   "al_freno_pct": -1.57
   }
  ],
  "momentos": [
-  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 76 abiertas: por retirarse 8, fallando 23, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 20, en camino 18.",
+  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 75 abiertas: por retirarse 9, fallando 24, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 17, en camino 18.",
   "Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.",
   "TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.",
   "META (retroceso larga), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 4 llegaron a su objetivo, 31 tocaron su freno y 65 salieron por el gráfico o el plazo; la mitad terminó en 5 horas y media de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 3 días de mercado y le quedan como mucho 7 días de mercado; su freno está a -2.1 % y su objetivo a +11.6 %.",
-  "ETH/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 12 horas y media y le quedan como mucho 2 días; su freno está a -2.2 % y su objetivo a +7.5 %."
+  "GRT/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 12 horas y media y le quedan como mucho 2 días; su freno está a -2.1 % y su objetivo a +8.7 %."
  ]
 }
