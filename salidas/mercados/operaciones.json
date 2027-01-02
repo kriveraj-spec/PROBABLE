@@ -18631,13 +18631,17 @@
 "cantidad": 22.875334194335498,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:02:01+00:00",
 "plazo": "larga",
 "objetivo": 0.5619986479267604,
 "freno": 0.501032791397252,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.5000145,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -532.8,
+"usd": -0.6394
 },
 {
 "id": "1218f2bd98",
@@ -22013,7 +22017,7 @@
 "cantidad": 2.600936162468166,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:02:01+00:00",
 "plazo": "corta",
 "objetivo": 4.783137789668448,
 "freno": 4.525587097458647,
@@ -22021,7 +22025,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 4.5064,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -309.0,
+"usd": -0.3719
 },
 {
 "id": "075ed81717",
@@ -22510,6 +22518,46 @@
 "vence": 26,
 "confianza": 1.0,
 "control": true
+},
+{
+"id": "ad7c07474d",
+"simbolo": "BAT/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-02T05:02:01+00:00",
+"vela": "2027-01-02T04:30:00+00:00",
+"precio": 0.060266,
+"usd_entrada": 12.0,
+"cantidad": 199.1172468721999,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 0.06563028171226837,
+"freno": 0.05693566966973014,
+"vence": 130,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "c15ff5ea1c",
+"simbolo": "UNI/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-02T05:02:01+00:00",
+"vela": "2027-01-02T04:30:00+00:00",
+"precio": 4.51279,
+"usd_entrada": 12.0,
+"cantidad": 2.659108888293052,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 4.665110042356896,
+"freno": 4.414016432182731,
+"vence": 26,
+"confianza": 1.0,
+"control": true
 }
 ],
 "valor": [
@@ -22532,6 +22580,10 @@
 [
 "2027-01-01",
 98480.42
+],
+[
+"2027-01-02",
+98258.29
 ]
 ],
 "fallas": {
