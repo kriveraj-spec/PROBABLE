@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 02-01 01:20 de Lima (simulación)
+# El vigía de PROBABLE · 02-01 01:21 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,763.66** (-1.76 %) | -2.22 % | US$ 4,958 (5 %) | 2026-12-29 | 2027-01-02 |
+| todos los mercados | 100,000 | **-1,763.66** (-1.76 %) | -2.22 % | US$ 4,959 (5 %) | 2026-12-29 | 2027-01-02 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -40,13 +40,13 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
 | AAVE/USD | rebote corta | todos los mercados | -0.88 % | +0.04 % | +4.48 % | -1.43 % | 482 % | -38 % | pasó su tiempo | 02-01 09:32 |
-| ARB/USD | rebote corta | todos los mercados | -1.89 % | +0.21 % | +5.97 % | -0.69 % | 482 % | -74 % | pasó su tiempo | 02-01 09:32 |
-| LINK/USD | rebote corta | todos los mercados | -1.40 % | +0.14 % | +4.58 % | -0.63 % | 482 % | -69 % | pasó su tiempo | 02-01 09:32 |
-| SOL/USD | rebote corta | todos los mercados | -1.07 % | +0.29 % | +4.07 % | -0.87 % | 482 % | -56 % | pasó su tiempo | 02-01 09:32 |
+| ARB/USD | rebote corta | todos los mercados | -1.93 % | +0.21 % | +6.01 % | -0.65 % | 482 % | -75 % | pasó su tiempo | 02-01 09:32 |
+| LINK/USD | rebote corta | todos los mercados | -1.43 % | +0.14 % | +4.61 % | -0.61 % | 482 % | -70 % | pasó su tiempo | 02-01 09:32 |
+| SOL/USD | rebote corta | todos los mercados | -1.09 % | +0.29 % | +4.09 % | -0.85 % | 482 % | -56 % | pasó su tiempo | 02-01 09:32 |
 | YFI/USD | rebote corta | todos los mercados | -1.43 % | +0.13 % | +4.16 % | -0.31 % | 482 % | -82 % | pasó su tiempo | 02-01 09:32 |
-| BAT/USD | rebote corta | todos los mercados | -1.25 % | +0.02 % | +5.20 % | -1.28 % | 432 % | -50 % | pasó su tiempo | 02-01 10:02 |
-| GRT/USD | rebote corta | todos los mercados | -1.51 % | -0.06 % | +4.44 % | -0.35 % | 432 % | -81 % | pasó su tiempo | 02-01 10:02 |
-| DOGE/USD | rebote larga | todos los mercados | -0.44 % | +0.07 % | +6.78 % | -3.58 % | 57 % | -11 % | estancada | 04-01 12:02 |
+| BAT/USD | rebote corta | todos los mercados | -1.38 % | +0.02 % | +5.34 % | -1.14 % | 432 % | -55 % | pasó su tiempo | 02-01 10:02 |
+| GRT/USD | rebote corta | todos los mercados | -1.50 % | -0.06 % | +4.42 % | -0.37 % | 432 % | -81 % | pasó su tiempo | 02-01 10:02 |
+| DOGE/USD | rebote larga | todos los mercados | -0.47 % | +0.07 % | +6.82 % | -3.55 % | 57 % | -12 % | estancada | 04-01 12:02 |
 | UNI/USD | rebote larga | todos los mercados | -2.46 % | -0.07 % | +10.42 % | -2.43 % | 44 % | -51 % | cerca del freno | 04-01 13:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
