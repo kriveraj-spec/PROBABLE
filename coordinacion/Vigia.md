@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 02-01 01:51 de Lima (simulación)
+# El vigía de PROBABLE · 02-01 02:01 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,760.07** (-1.76 %) | -2.22 % | US$ 4,946 (5 %) | 2026-12-29 | 2027-01-02 |
+| todos los mercados | 100,000 | **-1,760.07** (-1.76 %) | -2.22 % | US$ 4,947 (5 %) | 2026-12-29 | 2027-01-02 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 160 | 36 de 160 | -1.51 % | 79 |
+| todos los mercados | 160 | 37 de 160 | -1.51 % | 79 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -39,15 +39,15 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| ARB/USD | rebote corta | todos los mercados | -2.26 % | +0.21 % | +6.38 % | -0.30 % | 532 % | -88 % | pasó su tiempo | 02-01 09:32 |
-| LINK/USD | rebote corta | todos los mercados | -1.59 % | +0.14 % | +4.78 % | -0.45 % | 532 % | -78 % | pasó su tiempo | 02-01 09:32 |
-| SOL/USD | rebote corta | todos los mercados | -1.22 % | +0.29 % | +4.23 % | -0.71 % | 532 % | -63 % | pasó su tiempo | 02-01 09:32 |
-| YFI/USD | rebote corta | todos los mercados | -1.77 % | +0.13 % | +4.52 % | +0.03 % | 532 % | -102 % | pasó su tiempo | 02-01 09:32 |
-| BAT/USD | rebote corta | todos los mercados | -1.96 % | +0.02 % | +5.97 % | -0.56 % | 482 % | -78 % | pasó su tiempo | 02-01 10:02 |
-| GRT/USD | rebote corta | todos los mercados | -2.02 % | -0.06 % | +4.97 % | +0.16 % | 482 % | -108 % | pasó su tiempo | 02-01 10:02 |
-| CRV/USD | ruptura corta | todos los mercados | -1.18 % | -0.11 % | +4.59 % | -1.01 % | 18 % | -54 % | cerca del freno | 02-01 14:02 |
-| DOGE/USD | rebote larga | todos los mercados | -0.59 % | +0.07 % | +6.94 % | -3.44 % | 62 % | -15 % | estancada | 04-01 12:02 |
-| UNI/USD | rebote larga | todos los mercados | -3.05 % | -0.07 % | +11.09 % | -1.84 % | 48 % | -63 % | cerca del freno | 04-01 13:32 |
+| ARB/USD | rebote corta | todos los mercados | -2.29 % | +0.21 % | +6.40 % | -0.28 % | 549 % | -89 % | pasó su tiempo | 02-01 09:32 |
+| LINK/USD | rebote corta | todos los mercados | -1.59 % | +0.14 % | +4.79 % | -0.44 % | 549 % | -79 % | pasó su tiempo | 02-01 09:32 |
+| SOL/USD | rebote corta | todos los mercados | -1.21 % | +0.29 % | +4.22 % | -0.73 % | 549 % | -63 % | pasó su tiempo | 02-01 09:32 |
+| YFI/USD | rebote corta | todos los mercados | -1.74 % | +0.13 % | +4.49 % | +0.00 % | 549 % | -100 % | pasó su tiempo | 02-01 09:32 |
+| BAT/USD | rebote corta | todos los mercados | -2.00 % | +0.02 % | +6.00 % | -0.52 % | 499 % | -80 % | pasó su tiempo | 02-01 10:02 |
+| GRT/USD | rebote corta | todos los mercados | -2.00 % | -0.06 % | +4.95 % | +0.14 % | 499 % | -107 % | pasó su tiempo | 02-01 10:02 |
+| CRV/USD | ruptura corta | todos los mercados | -1.28 % | -0.11 % | +4.70 % | -0.90 % | 22 % | -59 % | cerca del freno | 02-01 14:02 |
+| DOGE/USD | rebote larga | todos los mercados | -0.63 % | +0.07 % | +6.99 % | -3.39 % | 64 % | -16 % | estancada | 04-01 12:02 |
+| UNI/USD | rebote larga | todos los mercados | -2.97 % | -0.07 % | +11.00 % | -1.92 % | 50 % | -61 % | cerca del freno | 04-01 13:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
@@ -76,7 +76,7 @@ Y 52 con salida más adelante (en salidas/vigia.json).
 
 - En curso hasta el 2027-01-07: rebote de enero: las 100 empresas grandes con peor año contra SPY (solo se anota).
 - 2027-01-07 al cierre: acciones contra bonos el día del informe de empleo, con el mercado al alza, hasta el 2027-01-08. Le hago caso.
-- Ideas propias que solo se anotan para calificarlas después: 28 en curso y 8 por entrar (1 el 2027-01-05, 7 el 2027-01-07).
+- Ideas propias que solo se anotan para calificarlas después: 28 en curso y 12 por entrar (1 el 2027-01-05, 10 el 2027-01-07, 1 el 2027-01-08).
 
 ## Los cerebros
 
@@ -87,9 +87,9 @@ Cada especialista mira lo suyo. Solo el consejo junta y decide, según lo que ca
 | Gráficos | de 79 gráficos: 18 suben, 19 bajan, 42 esperar; SPY: esperar | 31-12 18:22 |
 | Ojos (altos y bajos del día) | 15 de 79 activos suben | 31-12 16:16 |
 | Compradores y vendedores | Bitcoin: En la vela mandaron los vendedores: delta -102 de 231 (-44 %). Ether: En la vela casi parejo: delta 39.4 de 1 184 (+3 %). SPY: En la vela casi parejo: delta 40 mil de 7.7 M (+1 %). | 02-01 01:51 |
-| Noticias | 159 movimientos fuertes esperados; sin respuesta: Noticias | 01-01 23:05 |
+| Noticias | 159 movimientos fuertes esperados; todas las fuentes responden | 02-01 01:52 |
 | Riesgo a 2 horas | 15 activos medidos; en ninguno la ganancia esperada paga el costo | 01-01 22:31 |
 | Cuentas simuladas | 55 cuentas, 813 movimientos hoy. 35 de 47 cuentas que ya operaron van sobre su break even. La mejor es «giro-14» (US$ +21.31 sobre 1.000). La que está más cerca de pasarlo es «fuerza-2» (le faltan US$ 0.14). | 01-01 22:31 |
-| Experimentador | 7.029 ideas probadas en 96 tandas | 01-01 22:24 |
+| Experimentador | 7.189 ideas probadas en 100 tandas | 02-01 01:54 |
 | Investigador | 192 hallazgos leídos | 01-01 21:52 |
-| Consejo (el que decide) | escucha 46 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 01-01 22:24 |
+| Consejo (el que decide) | escucha 46 piezas y le hace caso a 1: acciones contra bonos el día del informe de empleo, con el mercado al alza | 02-01 01:54 |
