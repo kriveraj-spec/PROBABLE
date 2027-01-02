@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7751** en 102 tanda(s).
+- Experimentos probados en total: **7753** en 103 tanda(s).
 - Pasaron el diseño: 158. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 158 (nivel de la próxima: 0.0000).
@@ -13,17 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-5f7e85040a | Comprar las empresas grandes con peor semana contra su grupo entero 1 sesión(es) antes del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 53 vs 49 %, +17.3, 0.188 | — | descartada en el diseño |
-| X-8e9c510606 | Seguir el movimiento de 5 sesiones de LQD 2 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es) | 50 vs 43 %, +6.0, 0.115 | — | descartada en el diseño |
-| X-6f7d924273 | Comprar las fondos de sectores con peor semana contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 32 vs 41 %, -47.2, 0.990 | — | descartada en el diseño |
-| X-f3e1fb0431 | Vender las empresas grandes más lejos de su máximo del año contra su grupo entero el mismo día del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 3 sesión(es) | 33 vs 44 %, -29.8, 0.834 | — | descartada en el diseño |
-| X-dcb4c722c0 | Comprar las fondos de sectores con mejor año contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 50 vs 42 %, +18.6, 0.020 | — | descartada en el diseño |
-| X-e1293837d4 | Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 67 vs 44 %, +138.3, 0.028 | — | descartada en el diseño |
-| X-7bd0150c24 | Vender KRE 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 47 vs 47 %, +14.3, 0.275 | — | descartada en el diseño |
-| X-e6079d34af | Vender SPY 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 42 vs 42 %, -2.0, 0.299 | — | descartada en el diseño |
-| X-23606481ef | Seguir el movimiento de 5 sesiones de SMH 5 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 5 sesión(es) | 46 vs 51 %, +1.3, 0.423 | — | descartada en el diseño |
-| X-6720925a25 | Vender las empresas grandes más cerca de su máximo del año contra su grupo entero 3 sesión(es) antes del evento (día de anuncio de la Fed), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 41 vs 45 %, +3.0, 0.208 | — | descartada en el diseño |
-| X-dbd05a3638 | Ir contra el movimiento de 5 sesiones de CVX 1 cierre(s) después de que su MACD cruza hacia abajo, y mantener 3 sesión(es) | 45 vs 48 %, -0.1, 0.358 | — | descartada en el diseño |
+| X-9a5d348531 | Comprar las fondos de sectores con mejor año contra su grupo entero 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 38 vs 44 %, -18.7, 0.666 | — | descartada en el diseño |
+| X-53811ecf7f | Vender las empresas grandes con peor semana contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 47 vs 41 %, +0.8, 0.231 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
