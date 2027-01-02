@@ -1,6 +1,6 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2027-01-02 06:54 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2027-01-02 14:43 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
 De 274 preguntas, 7.3 % pasó la primera parte del examen; de las ideas sueltas, 1.2 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 20, y por suerte aguanta 1 de cada 20.
 
@@ -37,5 +37,15 @@ De 274 preguntas, 7.3 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Vender las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Vender las fondos de sectores con mejor semana contra su grupo entero 2 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-13 pb por operación, p 0.57). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (11 en la cola)
 
+- Comprar las empresas grandes con peor semana contra su grupo entero el mismo día del evento (pago del dividendo trimestral del SPY (último día hábil de ene, abr, jul y oct)), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Seguir el movimiento de 5 sesiones de LQD 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las fondos de sectores con peor semana contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender las empresas grandes más lejos de su máximo del año contra su grupo entero el mismo día del evento (aportes quincenales a planes de jubilación (día 15)), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?
+- Vender las empresas grandes con mejor año contra su grupo entero 2 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
+- Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 8 veces. ¿Sigue ganando con más casos?
+- Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 16 veces. ¿Sigue ganando con más casos?
+- Vender DIA 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?
+- Seguir el movimiento de 5 sesiones de SMH 5 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 5 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?
+- Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 3 sesión(es) antes del evento (día de anuncio de la Fed), solo si SPY está sobre su media de 50 sesiones, y mantener 2 sesión(es): salió justo al revés. ¿Será al revés de verdad? Lo pruebo donde todavía no miré
