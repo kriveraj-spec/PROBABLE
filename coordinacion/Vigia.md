@@ -1,4 +1,4 @@
-# El vigía de PROBABLE · 02-01 10:12 de Lima (simulación)
+# El vigía de PROBABLE · 02-01 10:22 de Lima (simulación)
 
 Mira todas las operaciones abiertas cada minuto, de día y de noche, y publica cada diez o apenas algo cambia. No manda órdenes.
 
@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,830.21** (-1.83 %) | -2.22 % | US$ 4,993 (5 %) | 2026-12-29 | 2027-01-02 |
+| todos los mercados | 100,000 | **-1,830.21** (-1.83 %) | -2.22 % | US$ 5,005 (5 %) | 2026-12-29 | 2027-01-02 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -25,7 +25,7 @@ Antes de costos y desde que se abrió cada una.
 
 | libro | abiertas | van ganando | media | controles al azar |
 |---|---:|---:|---:|---:|
-| todos los mercados | 153 | 36 de 153 | -1.64 % | 88 |
+| todos los mercados | 153 | 36 de 153 | -1.70 % | 88 |
 | paper, largo plazo | 27 | 0 de 1 | -1.19 % | 4 |
 | cuentas simuladas | 1 | 0 de 1 | -1.32 % | 0 |
 | señales, consejo | 1 | – | – | 0 |
@@ -39,23 +39,23 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| DOGE/USD | rebote larga | todos los mercados | -1.71 % | +0.07 % | +8.17 % | -2.33 % | 138 % | -43 % | pasó su tiempo | 04-01 12:02 |
-| ARB/USD | rebote larga | todos los mercados | -2.43 % | +0.21 % | +11.80 % | -3.29 % | 124 % | -43 % | pasó su tiempo | 04-01 13:32 |
-| BTC/USD | rebote larga | todos los mercados | -0.96 % | +0.47 % | +6.69 % | -2.67 % | 124 % | -27 % | pasó su tiempo | 04-01 13:32 |
-| ETH/USD | rebote larga | todos los mercados | -3.03 % | +0.24 % | +9.15 % | -0.71 % | 124 % | -81 % | pasó su tiempo | 04-01 13:32 |
-| YFI/USD | rebote larga | todos los mercados | -1.24 % | +0.13 % | +7.40 % | -2.64 % | 124 % | -32 % | pasó su tiempo | 04-01 13:32 |
-| BAT/USD | rebote larga | todos los mercados | -3.75 % | +0.02 % | +13.14 % | -1.84 % | 120 % | -68 % | pasó su tiempo | 04-01 14:02 |
-| FIL/USD | rebote larga | todos los mercados | -2.33 % | +0.40 % | +10.16 % | -2.49 % | 120 % | -49 % | pasó su tiempo | 04-01 14:02 |
-| GRT/USD | rebote larga | todos los mercados | -1.74 % | -0.06 % | +8.39 % | -2.42 % | 120 % | -42 % | pasó su tiempo | 04-01 14:02 |
-| PEPE/USD | rebote larga | todos los mercados | -2.02 % | -0.14 % | +9.73 % | -2.75 % | 106 % | -43 % | pasó su tiempo | 04-01 15:32 |
+| DOGE/USD | rebote larga | todos los mercados | -1.87 % | +0.07 % | +8.34 % | -2.17 % | 139 % | -47 % | pasó su tiempo | 04-01 12:02 |
+| ARB/USD | rebote larga | todos los mercados | -2.56 % | +0.21 % | +11.96 % | -3.15 % | 126 % | -45 % | pasó su tiempo | 04-01 13:32 |
+| BTC/USD | rebote larga | todos los mercados | -1.10 % | +0.47 % | +6.85 % | -2.53 % | 126 % | -31 % | pasó su tiempo | 04-01 13:32 |
+| ETH/USD | rebote larga | todos los mercados | -3.36 % | +0.24 % | +9.52 % | -0.37 % | 126 % | -90 % | pasó su tiempo | 04-01 13:32 |
+| YFI/USD | rebote larga | todos los mercados | -1.25 % | +0.13 % | +7.41 % | -2.63 % | 126 % | -33 % | pasó su tiempo | 04-01 13:32 |
+| BAT/USD | rebote larga | todos los mercados | -4.01 % | +0.02 % | +13.44 % | -1.58 % | 121 % | -73 % | pasó su tiempo | 04-01 14:02 |
+| FIL/USD | rebote larga | todos los mercados | -2.69 % | +0.40 % | +10.57 % | -2.13 % | 121 % | -56 % | pasó su tiempo | 04-01 14:02 |
+| GRT/USD | rebote larga | todos los mercados | -2.05 % | -0.06 % | +8.73 % | -2.10 % | 121 % | -50 % | pasó su tiempo | 04-01 14:02 |
+| PEPE/USD | rebote larga | todos los mercados | -2.16 % | -0.14 % | +9.89 % | -2.61 % | 108 % | -46 % | pasó su tiempo | 04-01 15:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
 | UUP | tendencia corta | todos los mercados | +0.52 % | +0.52 % | +0.02 % | -0.87 % | 138 % | 97 % | pasó su tiempo | 04-01 16:00 |
-| ADA/USD | rebote larga | todos los mercados | -2.12 % | -0.04 % | +9.93 % | -2.70 % | 87 % | -45 % | estancada | 04-01 18:32 |
-| DOT/USD | rebote larga | todos los mercados | -0.73 % | +0.10 % | +8.62 % | -4.21 % | 79 % | -15 % | estancada | 04-01 18:32 |
-| SUSHI/USD | rebote larga | todos los mercados | -0.78 % | +0.06 % | +8.23 % | -3.89 % | 79 % | -17 % | estancada | 04-01 18:32 |
-| ONDO/USD | rebote larga | todos los mercados | -2.09 % | -0.14 % | +11.30 % | -3.55 % | 52 % | -38 % | estancada | 04-01 21:32 |
+| ADA/USD | rebote larga | todos los mercados | -2.13 % | -0.04 % | +9.95 % | -2.69 % | 88 % | -45 % | estancada | 04-01 18:32 |
+| DOT/USD | rebote larga | todos los mercados | -0.98 % | +0.10 % | +8.90 % | -3.96 % | 80 % | -20 % | estancada | 04-01 18:32 |
+| SUSHI/USD | rebote larga | todos los mercados | -1.10 % | +0.06 % | +8.58 % | -3.58 % | 80 % | -24 % | estancada | 04-01 18:32 |
+| ONDO/USD | rebote larga | todos los mercados | -2.54 % | -0.14 % | +11.82 % | -3.10 % | 53 % | -46 % | estancada | 04-01 21:32 |
 | CPER | ruptura corta | todos los mercados | -0.86 % | +0.06 % | +6.07 % | -2.46 % | 84 % | -26 % | estancada | 05-01 16:00 |
 | CPER | retroceso corta | todos los mercados | -0.86 % | +0.06 % | +6.07 % | -2.46 % | 73 % | -26 % | estancada | 05-01 16:00 |
 | EPU | ruptura corta | todos los mercados | -0.63 % | -0.30 % | +2.91 % | -0.85 % | 84 % | -43 % | estancada | 05-01 16:00 |
