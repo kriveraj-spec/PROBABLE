@@ -345,7 +345,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 3.75e-06,
 "usd_entrada": 292.84,
-"cantidad": 77725478.56808287,
+"cantidad": 77717166.91322769,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -21839,7 +21839,7 @@
 "cantidad": 0.00025485010401683495,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 48267.91765588272,
 "freno": 46324.58774428932,
@@ -21847,7 +21847,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 47156.177616,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -36.4,
+"usd": -0.0437
 },
 {
 "id": "b57a911bd5",
@@ -21883,7 +21887,7 @@
 "cantidad": 98.80754104427552,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T04:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.12616400467106775,
 "freno": 0.11933322853993664,
@@ -21891,7 +21895,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 0.12112,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -123.3,
+"usd": -0.1486
 },
 {
 "id": "8913ea4522",
@@ -22434,7 +22442,7 @@
 "vela": "2027-01-02T03:00:00+00:00",
 "precio": 3.47e-06,
 "usd_entrada": 12.05,
-"cantidad": 3473227.206946454,
+"cantidad": 3472855.7937842635,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
 "cerrada": null,
@@ -22446,6 +22454,26 @@
 "p_objetivo": 0.0062,
 "p_freno": 0.2785,
 "tarda": 22
+},
+{
+"id": "bf09e86884",
+"simbolo": "ADA/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-02T04:02:01+00:00",
+"vela": "2027-01-02T03:30:00+00:00",
+"precio": 0.120995,
+"usd_entrada": 12.0,
+"cantidad": 99.17765196908962,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.12493184981570166,
+"freno": 0.11843959841569683,
+"vence": 26,
+"confianza": 1.0,
+"control": true
 }
 ],
 "valor": [
