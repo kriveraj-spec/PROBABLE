@@ -22453,13 +22453,17 @@
 "cantidad": 57.142857142857146,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T06:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.21751411855895555,
 "freno": 0.20513535788996354,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.2046345,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -352.0,
+"usd": -0.4224
 },
 {
 "id": "96195ec553",
@@ -22626,6 +22630,28 @@
 "vence": 130,
 "confianza": 1.0,
 "control": true
+},
+{
+"id": "a8fd9d8090",
+"simbolo": "CRV/USD",
+"grupo": "coins",
+"lectura": "ruptura",
+"abierta": "2027-01-02T06:02:01+00:00",
+"vela": "2027-01-02T05:30:00+00:00",
+"precio": 0.12288,
+"usd_entrada": 12.02,
+"cantidad": 97.825422381,
+"porque": "rompió su máximo reciente",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.1270038269292845,
+"freno": 0.12020544286262207,
+"vence": 26,
+"confianza": 0.55,
+"p_objetivo": 0.1168,
+"p_freno": 0.0421,
+"tarda": 9
 }
 ],
 "valor": [
