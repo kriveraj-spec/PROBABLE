@@ -16,7 +16,7 @@ Dinero simulado. Incluye lo ya cerrado y los controles al azar.
 |---|---:|---:|---:|---:|---|---|
 | paper de siempre (13 libros) | 77,994 | **+280.37** (+0.36 %) | +1.11 % | US$ 13,605 (14 %) | 2026-12-09 | 2026-12-31 |
 | paper de siempre, la base en SPY | 12,000 | **-142.66** (-1.19 %) | -1.19 % | US$ 0 (0 %) | 2026-12-21 | ahora |
-| todos los mercados | 100,000 | **-1,858.74** (-1.86 %) | -2.22 % | US$ 4,954 (5 %) | 2026-12-29 | 2027-01-02 |
+| todos los mercados | 100,000 | **-1,858.74** (-1.86 %) | -2.22 % | US$ 4,952 (5 %) | 2026-12-29 | 2027-01-02 |
 | cuentas simuladas (55, incluidas las retiradas) | 55,000 | **+94.38** (+0.17 %) | -1.33 % | US$ 54,108 (98 %) | 2026-12-23 | 2026-12-31 |
 
 ## Cómo van las abiertas, por libro
@@ -39,22 +39,22 @@ Tiempo gastado: parte del plazo que ya pasó. Camino: 100 % es el objetivo y -10
 
 | activo | por qué | libro | va | lo mejor | le falta al objetivo | al freno | tiempo gastado | camino | plan | sale a más tardar (Lima) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
-| DOGE/USD | rebote larga | todos los mercados | -1.23 % | +0.07 % | +7.65 % | -2.80 % | 158 % | -31 % | pasó su tiempo | 04-01 12:02 |
-| ARB/USD | rebote larga | todos los mercados | -1.58 % | +0.21 % | +10.84 % | -4.12 % | 144 % | -28 % | pasó su tiempo | 04-01 13:32 |
-| BTC/USD | rebote larga | todos los mercados | -0.31 % | +0.47 % | +6.00 % | -3.31 % | 144 % | -9 % | pasó su tiempo | 04-01 13:32 |
+| DOGE/USD | rebote larga | todos los mercados | -1.20 % | +0.07 % | +7.60 % | -2.84 % | 158 % | -30 % | pasó su tiempo | 04-01 12:02 |
+| ARB/USD | rebote larga | todos los mercados | -1.52 % | +0.21 % | +10.77 % | -4.18 % | 144 % | -27 % | pasó su tiempo | 04-01 13:32 |
+| BTC/USD | rebote larga | todos los mercados | -0.29 % | +0.47 % | +5.97 % | -3.33 % | 144 % | -8 % | pasó su tiempo | 04-01 13:32 |
 | YFI/USD | rebote larga | todos los mercados | -0.67 % | +0.13 % | +6.78 % | -3.20 % | 144 % | -17 % | pasó su tiempo | 04-01 13:32 |
-| BAT/USD | rebote larga | todos los mercados | -3.84 % | +0.02 % | +13.24 % | -1.75 % | 139 % | -69 % | pasó su tiempo | 04-01 14:02 |
-| FIL/USD | rebote larga | todos los mercados | -2.00 % | +0.40 % | +9.79 % | -2.82 % | 139 % | -42 % | pasó su tiempo | 04-01 14:02 |
-| GRT/USD | rebote larga | todos los mercados | -0.95 % | -0.06 % | +7.52 % | -3.19 % | 139 % | -23 % | pasó su tiempo | 04-01 14:02 |
+| BAT/USD | rebote larga | todos los mercados | -3.77 % | +0.02 % | +13.17 % | -1.82 % | 140 % | -68 % | pasó su tiempo | 04-01 14:02 |
+| FIL/USD | rebote larga | todos los mercados | -2.00 % | +0.40 % | +9.79 % | -2.82 % | 140 % | -42 % | pasó su tiempo | 04-01 14:02 |
+| GRT/USD | rebote larga | todos los mercados | -0.90 % | -0.06 % | +7.47 % | -3.24 % | 140 % | -22 % | pasó su tiempo | 04-01 14:02 |
 | PEPE/USD | rebote larga | todos los mercados | -1.30 % | -0.14 % | +8.93 % | -3.46 % | 126 % | -28 % | pasó su tiempo | 04-01 15:32 |
 | FXI | ruptura corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 184 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | FXI | retroceso corta | todos los mercados | +0.73 % | +1.30 % | +0.62 % | -1.61 % | 150 % | 54 % | pasó su tiempo | 04-01 16:00 |
 | UUP | ruptura corta | todos los mercados | +0.48 % | +0.48 % | +0.05 % | -0.83 % | 161 % | 91 % | pasó su tiempo | 04-01 16:00 |
 | UUP | tendencia corta | todos los mercados | +0.52 % | +0.52 % | +0.02 % | -0.87 % | 138 % | 97 % | pasó su tiempo | 04-01 16:00 |
 | ADA/USD | rebote larga | todos los mercados | -1.46 % | -0.04 % | +9.19 % | -3.36 % | 108 % | -31 % | pasó su tiempo | 04-01 18:32 |
-| DOT/USD | rebote larga | todos los mercados | +0.32 % | +0.32 % | +7.49 % | -5.20 % | 99 % | 4 % | estancada | 04-01 18:32 |
-| SUSHI/USD | rebote larga | todos los mercados | -0.55 % | +0.06 % | +7.99 % | -4.11 % | 99 % | -12 % | estancada | 04-01 18:32 |
-| ONDO/USD | rebote larga | todos los mercados | -2.28 % | -0.14 % | +11.52 % | -3.37 % | 71 % | -41 % | estancada | 04-01 21:32 |
+| DOT/USD | rebote larga | todos los mercados | +0.36 % | +0.36 % | +7.44 % | -5.24 % | 99 % | 5 % | estancada | 04-01 18:32 |
+| SUSHI/USD | rebote larga | todos los mercados | -0.46 % | +0.06 % | +7.89 % | -4.20 % | 99 % | -10 % | estancada | 04-01 18:32 |
+| ONDO/USD | rebote larga | todos los mercados | -2.25 % | -0.14 % | +11.48 % | -3.40 % | 71 % | -40 % | estancada | 04-01 21:32 |
 | CPER | ruptura corta | todos los mercados | -0.86 % | +0.06 % | +6.07 % | -2.46 % | 84 % | -26 % | estancada | 05-01 16:00 |
 | CPER | retroceso corta | todos los mercados | -0.86 % | +0.06 % | +6.07 % | -2.46 % | 73 % | -26 % | estancada | 05-01 16:00 |
 | EPU | ruptura corta | todos los mercados | -0.63 % | -0.30 % | +2.91 % | -0.85 % | 84 % | -43 % | estancada | 05-01 16:00 |
