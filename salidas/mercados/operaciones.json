@@ -75,7 +75,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.1239,
 "usd_entrada": 203.73,
-"cantidad": 1637.8936722526244,
+"cantidad": 1637.6574731361006,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -224,7 +224,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.518396,
 "usd_entrada": 203.61,
-"cantidad": 389.91298502096106,
+"cantidad": 389.8563065060651,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -387,7 +387,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.04442,
 "usd_entrada": 202.27,
-"cantidad": 4528.146647853788,
+"cantidad": 4527.4911607503855,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -438,7 +438,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.12746265,
 "usd_entrada": 203.73,
-"cantidad": 1586.7588143999756,
+"cantidad": 1586.529566294311,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -22085,7 +22085,7 @@
 "cantidad": 0.008653163787443215,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T07:02:01+00:00",
 "plazo": "corta",
 "objetivo": 1427.4053635474986,
 "freno": 1366.1005150236426,
@@ -22093,7 +22093,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 1364.15,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -237.0,
+"usd": -0.2852
 },
 {
 "id": "90dc4bcc21",
@@ -22307,7 +22311,7 @@
 "cantidad": 951.6995968060858,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T07:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.01300112962544391,
 "freno": 0.012404837066603207,
@@ -22315,7 +22319,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 0.012377,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -256.9,
+"usd": -0.309
 },
 {
 "id": "16f96f14ab",
@@ -22647,7 +22655,7 @@
 "cantidad": 97.81088340091917,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T07:02:01+00:00",
 "plazo": "corta",
 "objetivo": 0.1270038269292845,
 "freno": 0.12020544286262207,
@@ -22655,7 +22663,11 @@
 "confianza": 0.55,
 "p_objetivo": 0.1168,
 "p_freno": 0.0421,
-"tarda": 9
+"tarda": 9,
+"precio_salida": 0.12107,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -196.4,
+"usd": -0.2361
 },
 {
 "id": "a3ee4b0789",
@@ -22686,7 +22698,7 @@
 "vela": "2027-01-02T06:00:00+00:00",
 "precio": 0.119842,
 "usd_entrada": 12.02,
-"cantidad": 100.263190876,
+"cantidad": 100.24873201489933,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
 "cerrada": null,
@@ -22708,7 +22720,7 @@
 "vela": "2027-01-02T06:00:00+00:00",
 "precio": 0.4983,
 "usd_entrada": 11.99,
-"cantidad": 24.071009477,
+"cantidad": 24.067510467934863,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
 "cerrada": null,
@@ -22730,7 +22742,7 @@
 "vela": "2027-01-02T06:00:00+00:00",
 "precio": 0.04317,
 "usd_entrada": 12.01,
-"cantidad": 278.309916646,
+"cantidad": 278.26962895761494,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
 "cerrada": null,
@@ -22752,7 +22764,7 @@
 "vela": "2027-01-02T06:00:00+00:00",
 "precio": 0.1232,
 "usd_entrada": 11.99,
-"cantidad": 97.323600973,
+"cantidad": 97.3095400766892,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
 "cerrada": null,
@@ -22764,6 +22776,26 @@
 "p_objetivo": 0.0027,
 "p_freno": 0.3139,
 "tarda": 22
+},
+{
+"id": "b990b0c9e8",
+"simbolo": "WIF/USD",
+"grupo": "memecoins",
+"lectura": "moneda",
+"abierta": "2027-01-02T07:02:01+00:00",
+"vela": "2027-01-02T06:30:00+00:00",
+"precio": 0.1072225,
+"usd_entrada": 12.0,
+"cantidad": 111.91680850567745,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.11168051050073104,
+"freno": 0.10434980008587023,
+"vence": 26,
+"confianza": 1.0,
+"control": true
 }
 ],
 "valor": [
