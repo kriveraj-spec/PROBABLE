@@ -18483,13 +18483,17 @@
 "cantidad": 96.61835748792271,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:32:01+00:00",
 "plazo": "larga",
 "objetivo": 0.13216978903319387,
 "freno": 0.11915561939271063,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.11843,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -546.3,
+"usd": -0.6555
 },
 {
 "id": "13f874b9a4",
@@ -18699,13 +18703,17 @@
 "cantidad": 55.55555555555556,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:32:01+00:00",
 "plazo": "larga",
 "objetivo": 0.23205733350383662,
 "freno": 0.20591724551328308,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.2051695,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -595.4,
+"usd": -0.7145
 },
 {
 "id": "4afcfba2e8",
@@ -18719,13 +18727,17 @@
 "cantidad": 0.30190160272013344,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:32:01+00:00",
 "plazo": "larga",
 "objetivo": 41.90234804645584,
 "freno": 38.37374092972281,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 38.09785,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -520.6,
+"usd": -0.6247
 },
 {
 "id": "5a0d8b29ef",
@@ -21929,7 +21941,7 @@
 "cantidad": 0.0077633035552447825,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:32:01+00:00",
 "plazo": "corta",
 "objetivo": 1586.2400218673529,
 "freno": 1520.4793842243712,
@@ -21937,7 +21949,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 1521.4,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -211.1,
+"usd": -0.2534
 },
 {
 "id": "08ef3332ba",
@@ -22169,7 +22185,7 @@
 "cantidad": 99.24140710737558,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.12518983702530104,
 "freno": 0.11866483444989744,
@@ -22177,7 +22193,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0095,
 "p_freno": 0.2027,
-"tarda": 5
+"tarda": 5,
+"precio_salida": 0.11834,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -287.3,
+"usd": -0.3457
 },
 {
 "id": "e0f9d00b20",
@@ -22235,7 +22255,7 @@
 "cantidad": 23.696306607038906,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.5249926320267648,
 "freno": 0.49632947702848457,
@@ -22243,7 +22263,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 0.4918,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -359.6,
+"usd": -0.4326
 },
 {
 "id": "7625ddaeb2",
@@ -22491,13 +22515,17 @@
 "cantidad": 99.17765196908962,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T05:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.12493184981570166,
 "freno": 0.11843959841569683,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.11843,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -295.8,
+"usd": -0.355
 },
 {
 "id": "cc9b71f2b7",
@@ -22556,6 +22584,46 @@
 "objetivo": 4.665110042356896,
 "freno": 4.414016432182731,
 "vence": 26,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "1d3c130ca2",
+"simbolo": "LINK/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-02T05:32:01+00:00",
+"vela": "2027-01-02T05:00:00+00:00",
+"precio": 7.064,
+"usd_entrada": 12.0,
+"cantidad": 1.6987542468856172,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 7.5637670446880865,
+"freno": 6.7493050040544205,
+"vence": 130,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "c4fb328819",
+"simbolo": "ONDO/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-02T05:32:01+00:00",
+"vela": "2027-01-02T05:00:00+00:00",
+"precio": 0.128935,
+"usd_entrada": 12.0,
+"cantidad": 93.0701516267887,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 0.1406131489794855,
+"freno": 0.12169351015847363,
+"vence": 130,
 "confianza": 1.0,
 "control": true
 }
