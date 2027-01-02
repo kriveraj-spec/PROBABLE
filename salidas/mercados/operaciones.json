@@ -21567,13 +21567,17 @@
 "cantidad": 88.61483929329665,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T04:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.14065605899214295,
 "freno": 0.13203397242480494,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.1320125,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -347.1,
+"usd": -0.4165
 },
 {
 "id": "ec3be38634",
@@ -21587,7 +21591,7 @@
 "cantidad": 273.00594835087685,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T04:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.045162820790314896,
 "freno": 0.043147163347124054,
@@ -21595,7 +21599,11 @@
 "confianza": 1.01,
 "p_objetivo": 0.0055,
 "p_freno": 0.1596,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 0.04366,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -113.8,
+"usd": -0.1365
 },
 {
 "id": "eb6cdfc0bb",
@@ -21631,7 +21639,7 @@
 "cantidad": 88.60131555330949,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T04:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.14065450096538507,
 "freno": 0.13203250990364898,
@@ -21639,7 +21647,11 @@
 "confianza": 1.13,
 "p_objetivo": 0.0026,
 "p_freno": 0.184,
-"tarda": 2
+"tarda": 2,
+"precio_salida": 0.13112,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -365.5,
+"usd": -0.4386
 },
 {
 "id": "2654b0e9e1",
@@ -22303,7 +22315,7 @@
 "cantidad": 4129841.8425919595,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T04:32:01+00:00",
 "plazo": "corta",
 "objetivo": 3.0006311582508347e-06,
 "freno": 2.870727323435048e-06,
@@ -22311,7 +22323,11 @@
 "confianza": 1.01,
 "p_objetivo": 0.0055,
 "p_freno": 0.1596,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 2.892e-06,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -152.0,
+"usd": -0.1835
 },
 {
 "id": "d32e953602",
@@ -22471,6 +22487,26 @@
 "plazo": "corta",
 "objetivo": 0.12493184981570166,
 "freno": 0.11843959841569683,
+"vence": 26,
+"confianza": 1.0,
+"control": true
+},
+{
+"id": "cc9b71f2b7",
+"simbolo": "CRV/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-02T04:32:01+00:00",
+"vela": "2027-01-02T04:00:00+00:00",
+"precio": 0.121609,
+"usd_entrada": 12.0,
+"cantidad": 98.67690713680732,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 0.12565479914987235,
+"freno": 0.11898443203922635,
 "vence": 26,
 "confianza": 1.0,
 "control": true
