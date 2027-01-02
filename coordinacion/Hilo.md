@@ -1,8 +1,8 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2027-01-02 14:43 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2027-01-02 18:56 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 287 preguntas, 7.0 % pasó la primera parte del examen; de las ideas sueltas, 1.2 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 20, y por suerte aguanta 1 de cada 20.
+De 287 preguntas, 7.0 % pasó la primera parte del examen; de las ideas sueltas, 1.3 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 20, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
@@ -37,5 +37,15 @@ De 287 preguntas, 7.0 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es): ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?
   **Probó:** Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, y mantener 3 sesión(es). **Respuesta:** no (-8 pb por operación, p 0.27). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (14 en la cola)
 
+- Vender las fondos de sectores más tranquilas contra su grupo entero 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Vender DIA 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Vender DIA 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Comprar CAT contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Ir contra el movimiento de 5 sesiones de UNG 3 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar XLK el mismo día del evento (publicación del IPC (inflación, 8:30 NY)), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender las empresas grandes más tranquilas contra su grupo entero 3 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar GS contra TLT 2 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 8 veces. ¿Sigue ganando con más casos?
+- Seguir el movimiento de 5 sesiones de LQD 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 5 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
