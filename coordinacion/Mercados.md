@@ -1,8 +1,8 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 21:02 Lima (02:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 01-01-2027 21:32 Lima (02:32 UTC).
 
-- **Va perdiendo US$ 1,710.22** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
+- **Va perdiendo US$ 1,707.91** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 164 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 64 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
@@ -17,7 +17,7 @@ Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US
 |---|---:|---:|---:|---:|
 | EE. UU. | 70 % | -1,146 | 79 % | -382 |
 | bonos | 3 % | -34 | 15 % | -117 |
-| coins | 5 % | -186 | 0 % | +0 |
+| coins | 5 % | -184 | 0 % | +0 |
 | empresas | 5 % | -86 | 0 % | +0 |
 | materias primas | 4 % | +40 | 1 % | -4 |
 | memecoins | 1 % | -103 | 0 % | +0 |
@@ -53,7 +53,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | ruptura larga | 5 | 42 | 5 % | -2.60 % |
 | tendencia corta | 12 | 172 | 12 % | -1.08 % |
 | tendencia larga | 7 | 44 | 2 % | -3.11 % |
-| moneda al aire (control, sin órdenes) | 74 | 185 | 30 % | -1.52 % |
+| moneda al aire (control, sin órdenes) | 75 | 186 | 30 % | -1.54 % |
 
 ## Escoger la mejor opción en cada revisión
 
@@ -67,9 +67,3 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- ADA/USD: abrí 1 y cerré 0
-- BAT/USD: abrí 2 y cerré 0
-- DOT/USD: abrí 1 y cerré 0
-- FIL/USD: abrí 1 y cerré 0
-- GRT/USD: abrí 2 y cerré 0
-- SHIB/USD: abrí 1 y cerré 0
