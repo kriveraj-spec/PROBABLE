@@ -1,16 +1,16 @@
 # Criterio sobre las operaciones abiertas · en sombra
 
-Mirado 2027-01-02T16:44:29+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
+Mirado 2027-01-02T17:25:12+00:00 (UTC). No manda órdenes. Reglas en `probable/criterio.py`.
 
 - Sé cuánto tiempo lleva cada operación y cuánto le queda. De 74 abiertas: por retirarse 10, fallando 22, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 17, en camino 18.
 - Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.
+- BAT/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 15 horas y le quedan como mucho 2 días; su freno está a -0.9 % y su objetivo a +14.2 %.
 - TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.
-- BAT/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 14 horas y le quedan como mucho 2 días; su freno está a -1.4 % y su objetivo a +13.6 %.
-- GRT/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 14 horas y le quedan como mucho 2 días; su freno está a -2.3 % y su objetivo a +8.5 %.
+- ADA/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 10 horas y media y le quedan como mucho 2 días; su freno está a -2.5 % y su objetivo a +10.1 %.
 - En una de cada tres operaciones nuevas de bolsa decido yo de verdad, con dinero simulado: llevo 27 y 17 siguen abiertas. En cada revisión comparo dejarla, sacarla, cuidarla o dejarla correr, y solo dejo el plan si otra opción fue claramente mejor.
 - Hasta hoy siempre seguí el plan: con lo que aprendí de la historia, ninguna otra opción era claramente mejor.
 - En 10 operaciones terminadas de las dos formas, escoger dejó 0.0 pb más que el plan por operación; me aparté en 0.
-- Miré 56 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 19 y ya habría salido de 37.
+- Miré 57 operaciones abiertas y me pregunté si hoy entraría en cada una. Seguiría en 19 y ya habría salido de 38.
 - En 470 operaciones ya cerradas, manejarlas con criterio habría dejado -122 pb cada una y el plan fijo dejó -151. El criterio fue mejor en 347 e igual en 10. Es muy poco para creerle.
 - En la historia de 2018 a 2021, hacerme caso dejaba menos que el plan fijo, porque salgo de más. Por eso opino en sombra: esas operaciones siguen con su plan y no mando nada.
 
@@ -50,6 +50,7 @@ Mirado 2027-01-02T16:44:29+00:00 (UTC). No manda órdenes. Reglas en `probable/c
 | AMD | retroceso larga | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir y el mercado en general no acompaña |
 | CPER | tendencia corta | -4 % | salir | el gráfico dejó de darle la razón |
 | FCX | tendencia corta | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
+| AVAX/USD | rebote larga | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | HYG | rebote larga | -4 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
 | CPER | tendencia larga | -3 % | mantener | tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba |
 | FIL/USD | rebote larga | -3 % | salir | hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña |
