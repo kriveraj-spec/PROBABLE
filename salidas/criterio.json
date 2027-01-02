@@ -1,12 +1,12 @@
 {
- "cuando": "2027-01-02T06:55:52+00:00",
+ "cuando": "2027-01-02T07:09:12+00:00",
  "marcador": {
-  "casos": 452,
+  "casos": 454,
   "dias": 5,
-  "criterio_pb": -120.5,
-  "plan_pb": -146.8,
-  "diferencia_pb": 26.3,
-  "mejor": 330,
+  "criterio_pb": -120.7,
+  "plan_pb": -147.4,
+  "diferencia_pb": 26.7,
+  "mejor": 332,
   "igual": 10
  },
  "ops": [
@@ -2287,7 +2287,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.05554196897892626,
+   "avance": 0.05554196897892624,
    "neto_pb": null
   },
   {
@@ -2956,7 +2956,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.672742126477457,
+   "avance": 0.6727421264774571,
    "neto_pb": null
   },
   {
@@ -11096,7 +11096,7 @@
      "por": "tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.5573723017322187,
+   "avance": 0.5573723017322186,
    "neto_pb": null
   },
   {
@@ -14748,7 +14748,7 @@
    "plazo": "corta",
    "abierta": "2027-01-02T01:32:01+00:00",
    "lado": 0.00363,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2027-01-02T02:00:00+00:00",
@@ -14764,7 +14764,8 @@
    "avance": -0.28105742609601314,
    "neto_pb": -145.2,
    "visto": "2027-01-02T03:25:03+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -259.1
   },
   {
    "id": "90dc4bcc21",
@@ -14910,7 +14911,7 @@
    "plazo": "corta",
    "abierta": "2027-01-02T02:02:01+00:00",
    "lado": 0.004433,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2027-01-02T02:00:00+00:00",
@@ -14921,7 +14922,8 @@
    "avance": -0.324451097618136,
    "neto_pb": -176.5,
    "visto": "2027-01-02T02:48:43+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -294.5
   },
   {
    "id": "16f96f14ab",
@@ -14996,7 +14998,7 @@
    "plazo": "corta",
    "abierta": "2027-01-02T06:02:01+00:00",
    "lado": 0.0033990000000000005,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2027-01-02T06:00:00+00:00",
@@ -15004,8 +15006,9 @@
      "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.09383029218852429,
-   "neto_pb": null
+   "avance": -0.09383029218852428,
+   "neto_pb": null,
+   "real_pb": -214.0
   },
   {
    "id": "a551735900",
@@ -16029,20 +16032,6 @@
    "al_freno_pct": -2.74
   },
   {
-   "id": "1c9fdb2dc7",
-   "simbolo": "YFI/USD",
-   "lectura": "rebote",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "por retirarse",
-   "camino": -0.73,
-   "fuerza": 0,
-   "velas": 10,
-   "paso": null,
-   "al_objetivo_pct": 4.0,
-   "al_freno_pct": -0.47
-  },
-  {
    "id": "90dc4bcc21",
    "simbolo": "YFI/USD",
    "lectura": "rebote",
@@ -16099,20 +16088,6 @@
    "al_freno_pct": -3.83
   },
   {
-   "id": "59ec41fff7",
-   "simbolo": "GRT/USD",
-   "lectura": "rebote",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "por retirarse",
-   "camino": -0.79,
-   "fuerza": 2,
-   "velas": 9,
-   "paso": null,
-   "al_objetivo_pct": 4.4,
-   "al_freno_pct": -0.39
-  },
-  {
    "id": "16f96f14ab",
    "simbolo": "GRT/USD",
    "lectura": "rebote",
@@ -16139,20 +16114,6 @@
    "paso": null,
    "al_objetivo_pct": 8.93,
    "al_freno_pct": -3.46
-  },
-  {
-   "id": "a8fd9d8090",
-   "simbolo": "CRV/USD",
-   "lectura": "ruptura",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "en contra pero viva",
-   "camino": -0.14,
-   "fuerza": 4,
-   "velas": 1,
-   "paso": null,
-   "al_objetivo_pct": 3.68,
-   "al_freno_pct": -1.87
   },
   {
    "id": "a551735900",
@@ -16212,9 +16173,9 @@
   }
  ],
  "momentos": [
-  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 82 abiertas: por retirarse 11, fallando 26, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 18, en camino 20.",
+  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 79 abiertas: por retirarse 9, fallando 26, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 17, en camino 20.",
   "Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.",
-  "GRT/USD (rebote corta), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 4 horas y media y le quedan como mucho 8 horas y media; su freno está a -0.4 % y su objetivo a +4.4 %.",
+  "TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.",
   "META (retroceso larga), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 4 llegaron a su objetivo, 31 tocaron su freno y 65 salieron por el gráfico o el plazo; la mitad terminó en 5 horas y media de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 3 días de mercado y le quedan como mucho 7 días de mercado; su freno está a -2.1 % y su objetivo a +11.6 %.",
   "SOL/USD (rebote corta), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 5 horas y le quedan como mucho 8 horas; su freno está a -1.1 % y su objetivo a +3.9 %."
  ]
