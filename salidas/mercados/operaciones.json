@@ -22509,13 +22509,17 @@
 "cantidad": 0.17530596368975226,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T16:02:00+00:00",
 "plazo": "corta",
 "objetivo": 70.48390282600003,
 "freno": 67.12963668544448,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 69.445,
+"por_que_cerro": "se le acabó el plazo",
+"neto_pb": 46.1,
+"usd": 0.0554
 },
 {
 "id": "b6e9ef99fc",
@@ -23536,6 +23540,28 @@
 "vence": 26,
 "confianza": 1.0,
 "control": true
+},
+{
+"id": "eeb016dd99",
+"simbolo": "AVAX/USD",
+"grupo": "coins",
+"lectura": "rebote",
+"abierta": "2027-01-02T16:02:00+00:00",
+"vela": "2027-01-02T15:30:00+00:00",
+"precio": 5.265,
+"usd_entrada": 12.02,
+"cantidad": 2.283648127,
+"porque": "cayó mucho más de lo normal y ya giró hacia arriba",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "larga",
+"objetivo": 5.602672089899855,
+"freno": 5.05126890855243,
+"vence": 130,
+"confianza": 0.93,
+"p_objetivo": 0.0027,
+"p_freno": 0.3139,
+"tarda": 22
 }
 ],
 "valor": [
