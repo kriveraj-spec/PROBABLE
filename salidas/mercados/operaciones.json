@@ -196,7 +196,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.1321,
 "usd_entrada": 205.62,
-"cantidad": 1546.8169345561564,
+"cantidad": 1546.8169345561562,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -22873,13 +22873,17 @@
 "cantidad": 111.91680850567745,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T20:02:00+00:00",
 "plazo": "corta",
 "objetivo": 0.11168051050073104,
 "freno": 0.10434980008587023,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 0.1119525,
+"por_que_cerro": "llegó a su objetivo",
+"neto_pb": 354.0,
+"usd": 0.4248
 },
 {
 "id": "eb7e3bcc05",
@@ -23712,7 +23716,7 @@
 "vela": "2027-01-02T17:30:00+00:00",
 "precio": 0.124283,
 "usd_entrada": 12.04,
-"cantidad": 96.88286294395196,
+"cantidad": 96.88286294395195,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
 "cerrada": null,
@@ -24016,7 +24020,7 @@
 "vela": "2027-01-02T18:30:00+00:00",
 "precio": 0.124056,
 "usd_entrada": 11.97,
-"cantidad": 96.4655506638919,
+"cantidad": 96.46555066389189,
 "porque": "la media rápida va sobre la lenta y el precio sobre las dos",
 "cerebro": 0,
 "cerrada": null,
@@ -24058,20 +24062,20 @@
 ],
 "fallas": {
 "HYPE/USD": {
-"seguidas": 18,
-"ultima": "2027-01-02T13:32:01+00:00"
+"seguidas": 19,
+"ultima": "2027-01-02T20:02:00+00:00"
 },
 "LDO/USD": {
-"seguidas": 18,
-"ultima": "2027-01-02T13:32:01+00:00"
+"seguidas": 19,
+"ultima": "2027-01-02T20:02:00+00:00"
 },
 "POL/USD": {
-"seguidas": 18,
-"ultima": "2027-01-02T13:32:01+00:00"
+"seguidas": 19,
+"ultima": "2027-01-02T20:02:00+00:00"
 },
 "WIF/USD": {
-"seguidas": 18,
-"ultima": "2027-01-02T13:32:01+00:00"
+"seguidas": 19,
+"ultima": "2027-01-02T20:02:00+00:00"
 },
 "SHIB/USD": {
 "seguidas": 1,
