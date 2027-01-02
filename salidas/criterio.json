@@ -1,5 +1,5 @@
 {
- "cuando": "2027-01-02T09:46:26+00:00",
+ "cuando": "2027-01-02T10:51:00+00:00",
  "marcador": {
   "casos": 459,
   "dias": 5,
@@ -2287,7 +2287,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.05554196897892624,
+   "avance": 0.05554196897892626,
    "neto_pb": null
   },
   {
@@ -2956,7 +2956,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.6727421264774571,
+   "avance": 0.672742126477457,
    "neto_pb": null
   },
   {
@@ -11096,7 +11096,7 @@
      "por": "tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.5573723017322186,
+   "avance": 0.5573723017322187,
    "neto_pb": null
   },
   {
@@ -15074,10 +15074,17 @@
      "vela": "2027-01-02T09:00:00+00:00",
      "que": "mantener",
      "por": "tengo 3 de 6 señales a favor: la media viene subiendo, viene empujando hacia arriba y el mercado en general acompaña"
+    },
+    {
+     "vela": "2027-01-02T09:30:00+00:00",
+     "que": "salir",
+     "por": "hoy no entraría aquí: el precio cayó bajo su media, perdió empuje, hay más volumen al bajar que al subir, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
     }
    ],
-   "avance": -0.11289381346228397,
-   "neto_pb": null
+   "avance": -0.2463838885789904,
+   "neto_pb": -130.3,
+   "visto": "2027-01-02T10:51:00+00:00",
+   "a_tiempo": true
   },
   {
    "id": "6a4134b1db",
@@ -15112,10 +15119,17 @@
      "vela": "2027-01-02T09:00:00+00:00",
      "que": "mantener",
      "por": "tengo 3 de 6 señales a favor: el precio va sobre su media, viene empujando hacia arriba y hay más volumen al subir que al bajar"
+    },
+    {
+     "vela": "2027-01-02T09:30:00+00:00",
+     "que": "salir",
+     "por": "hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
     }
    ],
-   "avance": 0.10272797295736845,
-   "neto_pb": null
+   "avance": -0.022735325537712025,
+   "neto_pb": -121.9,
+   "visto": "2027-01-02T10:51:00+00:00",
+   "a_tiempo": true
   },
   {
    "id": "020ca47c8a",
@@ -15127,12 +15141,12 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-02T09:00:00+00:00",
+     "vela": "2027-01-02T10:00:00+00:00",
      "que": "mantener",
-     "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
+     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": -0.27593353486123656,
+   "avance": -0.13280231475632762,
    "neto_pb": null
   },
   {
@@ -15145,12 +15159,12 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-02T09:00:00+00:00",
+     "vela": "2027-01-02T10:00:00+00:00",
      "que": "mantener",
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.015099272422063539,
+   "avance": -0.05238327504891897,
    "neto_pb": null
   },
   {
@@ -15160,6 +15174,26 @@
    "plazo": "larga",
    "abierta": "2027-01-02T09:32:01+00:00",
    "lado": 0.00493,
+   "sigue_abierta": true,
+   "pasos": [
+    {
+     "vela": "2027-01-02T09:30:00+00:00",
+     "que": "salir",
+     "por": "hoy no entraría aquí: el precio cayó bajo su media, la media ya no sube, perdió empuje, las bajadas llegan cada vez más abajo y el mercado en general no acompaña"
+    }
+   ],
+   "avance": -0.11785913312660173,
+   "neto_pb": -204.4,
+   "visto": "2027-01-02T10:51:00+00:00",
+   "a_tiempo": true
+  },
+  {
+   "id": "8bc70be579",
+   "simbolo": "RENDER/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-02T10:32:02+00:00",
+   "lado": 0.0046370000000000005,
    "sigue_abierta": true,
    "pasos": [],
    "avance": 0.0,
@@ -16032,13 +16066,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "en contra pero viva",
-   "camino": -0.03,
-   "fuerza": 3,
-   "velas": 19,
+   "momento": "fallando",
+   "camino": -0.02,
+   "fuerza": 2,
+   "velas": 21,
    "paso": null,
-   "al_objetivo_pct": 6.46,
-   "al_freno_pct": -3.87
+   "al_objetivo_pct": 6.4,
+   "al_freno_pct": -3.92
   },
   {
    "id": "ddbb12e007",
@@ -16047,12 +16081,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.27,
+   "camino": -0.24,
    "fuerza": 1,
-   "velas": 16,
+   "velas": 18,
    "paso": null,
-   "al_objetivo_pct": 10.79,
-   "al_freno_pct": -4.17
+   "al_objetivo_pct": 10.62,
+   "al_freno_pct": -4.31
   },
   {
    "id": "b57a911bd5",
@@ -16060,13 +16094,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "fallando",
-   "camino": -0.07,
-   "fuerza": 1,
-   "velas": 16,
+   "momento": "en camino",
+   "camino": 0.04,
+   "fuerza": 2,
+   "velas": 18,
    "paso": null,
-   "al_objetivo_pct": 5.93,
-   "al_freno_pct": -3.37
+   "al_objetivo_pct": 5.46,
+   "al_freno_pct": -3.8
   },
   {
    "id": "08ef3332ba",
@@ -16075,12 +16109,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.36,
+   "camino": -0.33,
    "fuerza": 1,
-   "velas": 16,
+   "velas": 18,
    "paso": null,
-   "al_objetivo_pct": 7.3,
-   "al_freno_pct": -2.39
+   "al_objetivo_pct": 7.19,
+   "al_freno_pct": -2.5
   },
   {
    "id": "075ed81717",
@@ -16089,12 +16123,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "por retirarse",
-   "camino": -0.7,
+   "camino": -0.67,
    "fuerza": 0,
-   "velas": 16,
+   "velas": 18,
    "paso": null,
-   "al_objetivo_pct": 11.5,
-   "al_freno_pct": -1.48
+   "al_objetivo_pct": 11.32,
+   "al_freno_pct": -1.64
   },
   {
    "id": "90dc4bcc21",
@@ -16103,12 +16137,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.37,
+   "camino": -0.28,
    "fuerza": 0,
-   "velas": 16,
+   "velas": 18,
    "paso": null,
-   "al_objetivo_pct": 7.6,
-   "al_freno_pct": -2.46
+   "al_objetivo_pct": 7.23,
+   "al_freno_pct": -2.79
   },
   {
    "id": "f05d0ad391",
@@ -16117,12 +16151,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.3,
+   "camino": -0.39,
    "fuerza": 0,
-   "velas": 15,
+   "velas": 17,
    "paso": null,
-   "al_objetivo_pct": 10.77,
-   "al_freno_pct": -3.9
+   "al_objetivo_pct": 11.35,
+   "al_freno_pct": -3.4
   },
   {
    "id": "7625ddaeb2",
@@ -16131,12 +16165,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.3,
-   "fuerza": 2,
-   "velas": 15,
+   "camino": -0.34,
+   "fuerza": 1,
+   "velas": 17,
    "paso": null,
-   "al_objetivo_pct": 9.18,
-   "al_freno_pct": -3.36
+   "al_objetivo_pct": 9.38,
+   "al_freno_pct": -3.18
   },
   {
    "id": "16f96f14ab",
@@ -16145,12 +16179,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.37,
-   "fuerza": 0,
-   "velas": 15,
+   "camino": -0.33,
+   "fuerza": 1,
+   "velas": 17,
    "paso": null,
-   "al_objetivo_pct": 8.17,
-   "al_freno_pct": -2.61
+   "al_objetivo_pct": 7.98,
+   "al_freno_pct": -2.78
   },
   {
    "id": "0cfb375685",
@@ -16159,12 +16193,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.33,
-   "fuerza": 1,
-   "velas": 12,
+   "camino": -0.21,
+   "fuerza": 2,
+   "velas": 14,
    "paso": null,
-   "al_objetivo_pct": 9.25,
-   "al_freno_pct": -3.18
+   "al_objetivo_pct": 8.61,
+   "al_freno_pct": -3.74
   },
   {
    "id": "a551735900",
@@ -16173,12 +16207,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.27,
+   "camino": -0.32,
    "fuerza": 1,
-   "velas": 6,
+   "velas": 8,
    "paso": null,
-   "al_objetivo_pct": 9.05,
-   "al_freno_pct": -3.48
+   "al_objetivo_pct": 9.27,
+   "al_freno_pct": -3.28
   },
   {
    "id": "229e63bf77",
@@ -16187,12 +16221,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.02,
+   "camino": -0.04,
    "fuerza": 1,
-   "velas": 6,
+   "velas": 8,
    "paso": null,
-   "al_objetivo_pct": 7.96,
-   "al_freno_pct": -4.78
+   "al_objetivo_pct": 8.04,
+   "al_freno_pct": -4.71
   },
   {
    "id": "ee544c7afd",
@@ -16201,12 +16235,12 @@
    "plazo": "corta",
    "vence": 26,
    "momento": "en contra pero viva",
-   "camino": -0.17,
-   "fuerza": 3,
-   "velas": 6,
+   "camino": -0.05,
+   "fuerza": 4,
+   "velas": 8,
    "paso": null,
-   "al_objetivo_pct": 2.98,
-   "al_freno_pct": -1.45
+   "al_objetivo_pct": 2.77,
+   "al_freno_pct": -1.65
   },
   {
    "id": "6a4134b1db",
@@ -16215,12 +16249,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.1,
+   "camino": -0.12,
    "fuerza": 0,
-   "velas": 6,
+   "velas": 8,
    "paso": null,
-   "al_objetivo_pct": 7.92,
-   "al_freno_pct": -4.17
+   "al_objetivo_pct": 8.0,
+   "al_freno_pct": -4.1
   },
   {
    "id": "f82bd683a8",
@@ -16229,12 +16263,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "en camino",
-   "camino": 0.1,
+   "camino": 0.07,
    "fuerza": 3,
-   "velas": 2,
+   "velas": 4,
    "paso": null,
-   "al_objetivo_pct": 8.32,
-   "al_freno_pct": -6.62
+   "al_objetivo_pct": 8.61,
+   "al_freno_pct": -6.37
   },
   {
    "id": "020ca47c8a",
@@ -16243,12 +16277,12 @@
    "plazo": "corta",
    "vence": 26,
    "momento": "en contra pero viva",
-   "camino": -0.41,
-   "fuerza": 5,
-   "velas": 1,
+   "camino": -0.2,
+   "fuerza": 4,
+   "velas": 3,
    "paso": null,
-   "al_objetivo_pct": 4.38,
-   "al_freno_pct": -1.3
+   "al_objetivo_pct": 3.88,
+   "al_freno_pct": -1.78
   },
   {
    "id": "9be1720f75",
@@ -16256,13 +16290,13 @@
    "lectura": "ruptura",
    "plazo": "corta",
    "vence": 26,
-   "momento": "en camino",
-   "camino": 0.02,
+   "momento": "en contra pero viva",
+   "camino": -0.08,
    "fuerza": 5,
-   "velas": 1,
+   "velas": 3,
    "paso": null,
-   "al_objetivo_pct": 4.0,
-   "al_freno_pct": -2.68
+   "al_objetivo_pct": 4.28,
+   "al_freno_pct": -2.42
   },
   {
    "id": "36ca732a28",
@@ -16271,19 +16305,33 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.01,
+   "camino": -0.15,
    "fuerza": 1,
+   "velas": 2,
+   "paso": null,
+   "al_objetivo_pct": 9.9,
+   "al_freno_pct": -4.76
+  },
+  {
+   "id": "8bc70be579",
+   "simbolo": "RENDER/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.08,
+   "fuerza": 5,
    "velas": 0,
    "paso": null,
-   "al_objetivo_pct": 9.06,
-   "al_freno_pct": -5.49
+   "al_objetivo_pct": 3.48,
+   "al_freno_pct": -1.97
   }
  ],
  "momentos": [
-  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 79 abiertas: por retirarse 8, fallando 25, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 19, en camino 20.",
+  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 80 abiertas: por retirarse 8, fallando 25, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 20, en camino 20.",
   "Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.",
   "TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.",
-  "UNI/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 8 horas y le quedan como mucho 2 días; su freno está a -1.5 % y su objetivo a +11.5 %.",
-  "YFI/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 8 horas y le quedan como mucho 2 días; su freno está a -2.5 % y su objetivo a +7.6 %."
+  "UNI/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 9 horas y le quedan como mucho 2 días; su freno está a -1.6 % y su objetivo a +11.3 %.",
+  "BAT/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 8 horas y media y le quedan como mucho 2 días; su freno está a -3.4 % y su objetivo a +11.3 %."
  ]
 }
