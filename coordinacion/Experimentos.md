@@ -4,33 +4,25 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7433** en 95 tanda(s).
-- Pasaron el diseño: 151. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
+- Experimentos probados en total: **7437** en 96 tanda(s).
+- Pasaron el diseño: 152. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
-- Pruebas de verificación gastadas: 151 (nivel de la próxima: 0.0000).
+- Pruebas de verificación gastadas: 152 (nivel de la próxima: 0.0000).
 
 ## Esta noche
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-d36ffd2a49 | Vender las fondos de sectores más tranquilas contra su grupo entero 5 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si SPY está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 50 vs 42 %, +5.9, 0.099 | — | descartada en el diseño |
-| X-edb6e447d1 | Vender las empresas grandes con peor semana contra su grupo entero 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 22 vs 37 %, -35.6, 0.877 | — | descartada en el diseño |
-| X-d6114fd034 | Comprar las empresas grandes con peor año contra su grupo entero 3 sesión(es) antes del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 41 vs 41 %, -0.0, 0.329 | — | descartada en el diseño |
-| X-399af5ff68 | Vender XLF el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 71 vs 43 %, +168.9, 0.001 | 50 vs 44 %, -10.8 pb, p 0.475 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-d772c67e59 | Vender XLF 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es) | 46 vs 44 %, -14.8, 0.557 | — | descartada en el diseño |
-| X-a6376cb2db | Comprar ORCL contra TLT 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 1 sesión(es) | 56 vs 51 %, -17.1, 0.688 | — | descartada en el diseño |
-| X-bef66aa1ee | Vender las fondos de sectores más tranquilas contra su grupo entero el mismo día del evento (anuncio del reembolso trimestral del Tesoro), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 47 vs 41 %, -2.4, 0.227 | — | descartada en el diseño |
-| X-3cab21288b | Ir contra el movimiento de 5 sesiones de COST 1 cierre(s) después de que el petróleo (USO) sube más de 2 veces lo normal en un día, y mantener 1 sesión(es) | 47 vs 46 %, +13.5, 0.168 | — | descartada en el diseño |
-| X-30ac98a185 | Comprar las empresas grandes más tranquilas contra su grupo entero 1 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 1 sesión(es) | 42 vs 37 %, -4.4, 0.352 | — | descartada en el diseño |
-| X-599f3f407f | Vender las fondos de sectores más cerca de su máximo del año contra su grupo entero 5 sesión(es) antes del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 70 vs 44 %, +3.6, 0.281 | — | descartada en el diseño |
-| X-b1c5d97d23 | Vender las fondos de sectores más tranquilas contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 3 sesión(es) | 53 vs 41 %, -8.4, 0.457 | — | descartada en el diseño |
-| X-9668f1fce1 | Seguir el movimiento de 5 sesiones de LQD 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), y mantener 1 sesión(es) | 62 vs 41 %, +34.5, 0.002 | 50 vs 43 %, +3.0 pb, p 0.286 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-f7cc484a30 | Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 2 sesión(es) | 75 vs 46 %, +130.7, 0.005 | 67 vs 50 %, +66.5 pb, p 0.180 (nivel 0.0000) | pasó el diseño, no la verificación |
+| X-1f112c7ba7 | Comprar SMH 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 2 sesión(es) | 54 vs 59 %, -27.1, 0.860 | — | descartada en el diseño |
+| X-8821e821c4 | Vender las fondos de sectores que más se mueven contra su grupo entero 2 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 3 sesión(es) | 44 vs 48 %, -43.3, 0.827 | — | descartada en el diseño |
+| X-42ce69e7d0 | Seguir el movimiento de 5 sesiones de FXI 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), y mantener 1 sesión(es) | 44 vs 47 %, -26.8, 0.857 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
 Las dos muestras que la idea no vio se juntan en una sola p y se comparan con el mismo nivel estricto (LORD++, 5 %). Un «eco» deja de ganar sin los días del empleo y de la Fed. Protocolo: `investigacion/LAB_ML1.md`.
 
-Juzgadas 149: no alcanza 54, sin sustituto 34, se cae 32, regla vieja 26, confirmada 2, eco 1.
+Juzgadas 150: no alcanza 55, sin sustituto 34, se cae 32, regla vieja 26, confirmada 2, eco 1.
 
 - **confirmada** · X-84fd881af1 Comprar DIA contra TLT el mismo día del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00001 (nivel 0.00017)
 - **eco** · X-48c2487988 Comprar MCD contra TLT 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si el activo está sobre su media de 50 sesiones, y mantener 1 sesión(es): p conjunta 0.00003 (nivel 0.00006)
@@ -81,8 +73,8 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - evento:petroleo_salta: 14/164
 - activo:XLY: 5/71
 - evento:subasta_larga: 35/468
+- activo:KRE: 2/39
 - activo:@acciones:mejor252: 6/96
-- activo:AAPL: 3/56
 
 ## Seguimiento en sombra (hacia adelante, sin órdenes)
 
