@@ -1,10 +1,8 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2027-01-01 16:10 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
+Actualizado 2027-01-02 09:46 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
-**Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Traders de cripto a 1 días: +1.08 % por apuesta en 2; cuentas al azar: -3.97 % en 2.
-
-No se pudo leer esta vez: Presidente Trump (OGE).
+**Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Traders de cripto a 1 días: +0.74 % por apuesta en 9; cuentas al azar: -3.08 % en 4.
 
 ## Grandes fondos
 
@@ -86,6 +84,21 @@ Compras en bolsa con su dinero, desde US$500.000. Últimos 30 días.
 
 Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un rango; aquí va el mínimo. Últimos 30 días.
 
+- Cleo Fields, LA06, vende NVDA, al menos US$7.0 millones (operó el 2026-11-09, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra ANT, al menos US$611,012 (operó el 2026-11-19, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra GOOG, al menos US$465,004 (operó el 2026-11-24, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra NVDA, al menos US$400,003 (operó el 2026-11-23, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra AAPL, al menos US$366,005 (operó el 2026-11-16, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra SPCX, al menos US$302,006 (operó el 2026-11-24, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra AMD, al menos US$180,004 (operó el 2026-11-13, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra NFLX, al menos US$115,003 (operó el 2026-11-19, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra MU, al menos US$30,002 (operó el 2026-11-13, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra MSFT, al menos US$17,003 (operó el 2026-12-01, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra GOOGL, al menos US$15,001 (operó el 2026-12-08, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra AMZN, al menos US$15,001 (operó el 2026-12-01, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra INTC, al menos US$15,001 (operó el 2026-11-30, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra TSM, al menos US$15,001 (operó el 2026-12-01, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
+- Cleo Fields, LA06, compra LULU, al menos US$1,001 (operó el 2026-12-08, publicado el 2026-12-31). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036842.pdf)
 - David J. Taylor, OH02, compra MPC, al menos US$1,001 (operó el 2026-12-21, publicado el 2026-12-28). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038113.pdf)
 - Dwight Evans, PA03, vende NVDA, al menos US$1,001 (operó el 2026-12-11, publicado el 2026-12-23). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038106.pdf)
 - Kevin Hern, OK01, vende ROK, al menos US$300,003 (operó el 2026-11-27, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
@@ -111,22 +124,7 @@ Declaraciones electrónicas. Tienen hasta 45 días para avisar y solo dan un ran
 - Kevin Hern, OK01, vende WMB, al menos US$15,001 (operó el 2026-12-17, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
 - Lucia Kay Ms McBath, GA07, compra META, al menos US$4,004 (operó el 2026-09-23, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
 - Lucia Kay Ms McBath, GA07, vende WBD, al menos US$4,004 (operó el 2026-10-05, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, compra AMD, al menos US$3,003 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, vende AMAT, al menos US$3,003 (operó el 2026-09-23, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, compra NVDA, al menos US$3,003 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, vende NVDA, al menos US$3,003 (operó el 2026-09-23, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, compra SPCX, al menos US$3,003 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, vende VMC, al menos US$3,003 (operó el 2026-10-05, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, compra WDC, al menos US$3,003 (operó el 2026-09-23, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Byron Donalds, FL19, compra DXCM, al menos US$2,002 (operó el 2026-11-10, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037998.pdf)
-- Kevin Hern, OK01, vende BOKF, al menos US$2,002 (operó el 2026-11-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
-- Kevin Hern, OK01, vende CSX, al menos US$2,002 (operó el 2026-11-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
-- Kevin Hern, OK01, vende ETN, al menos US$2,002 (operó el 2026-11-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
-- Kevin Hern, OK01, vende OGE, al menos US$2,002 (operó el 2026-11-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038076.pdf)
-- Lucia Kay Ms McBath, GA07, compra BMY, al menos US$2,002 (operó el 2026-10-05, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, vende CIEN, al menos US$2,002 (operó el 2026-10-20, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Lucia Kay Ms McBath, GA07, vende COST, al menos US$2,002 (operó el 2026-09-30, publicado el 2026-12-22). [documento](https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035402.pdf)
-- Y 288 más en `salidas/movimientos.jsonl`.
+- Y 302 más en `salidas/movimientos.jsonl`.
 
 ## Presidente Trump
 
@@ -178,6 +176,7 @@ Según la Casa Blanca, esas cuentas las manejan gestores externos con programas 
 
 Son las 20 cuentas que más habían ganado en Hyperliquid el día que fijé la lista. Haber ganado antes no prueba que sigan ganando: las comparo con 20 cuentas al azar. Solo apuestas nuevas de al menos una cuarta parte de su cuenta. Últimos 30 días.
 
+- 0xfc66…ca06 apuesta a que sube ETH/USD, US$5.9 millones (lo vi en su cuenta el 2027-01-02). [documento](https://app.hyperliquid.xyz/explorer/address/0xfc667adba8d4837586078f4fdcdc29804337ca06)
 - 0x45d2…4029 apuesta a que baja NEAR/USD, US$2.4 millones (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0x45d26f28196d226497130c4bac709d808fed4029)
 - 0xe867…c78e apuesta a que sube BTC/USD, US$740,835 (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0xe867fbdad3291530e41530301ecb77693850c78e)
 - 0x856c…910d apuesta a que sube SOL/USD, US$49,862 (lo vi en su cuenta el 2027-01-01). [documento](https://app.hyperliquid.xyz/explorer/address/0x856c35038594767646266bc7fd68dc26480e910d)
