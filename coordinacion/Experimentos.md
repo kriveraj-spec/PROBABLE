@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7596** en 99 tanda(s).
+- Experimentos probados en total: **7597** en 100 tanda(s).
 - Pasaron el diseño: 156. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 156 (nivel de la próxima: 0.0000).
@@ -13,10 +13,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-a056a11449 | Comprar TSLA contra TLT 5 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es) | 46 vs 51 %, -48.1, 0.932 | — | descartada en el diseño |
-| X-9732d1f947 | Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 79 vs 43 %, +167.5, 0.034 | — | descartada en el diseño |
-| X-88e285f4dd | Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es) | 52 vs 47 %, +5.9, 0.322 | — | descartada en el diseño |
-| X-c1c75a66d1 | Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, y mantener 3 sesión(es) | 40 vs 40 %, -8.5, 0.272 | — | descartada en el diseño |
+| X-a25bf86160 | Vender XLF el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 69 vs 40 %, +65.6, 0.123 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
