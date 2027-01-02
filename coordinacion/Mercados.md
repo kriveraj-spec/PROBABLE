@@ -1,6 +1,6 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 02-01-2027 15:32 Lima (20:32 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 02-01-2027 15:33 Lima (20:33 UTC).
 
 - **Va perdiendo US$ 1,809.76** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 170 operaciones abiertas en 72 de 76 activos.
@@ -67,4 +67,3 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 - Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- YFI/USD: abrí 0 y cerré 1
