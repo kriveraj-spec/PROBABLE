@@ -1,8 +1,8 @@
 # El hilo de PROBABLE
 
-Escrito por ella el 2027-01-02 03:24 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
+Escrito por ella el 2027-01-02 06:53 (UTC). Cada resultado le deja una pregunta y la prueba sola. Reglas en `probable/flujo.py`. Simulación con historia: nada de esto opera.
 
-De 257 preguntas, 7.8 % pasó la primera parte del examen; de las ideas sueltas, 1.1 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 20, y por suerte aguanta 1 de cada 20.
+De 257 preguntas, 7.8 % pasó la primera parte del examen; de las ideas sueltas, 1.2 %. Que sea más no prueba nada: con precios al azar también pasa (5,6 % contra 1,2 %), porque salen de lo que ya se veía bien en esos años. Lo que cuenta es el examen con años que no miré: aguantaron 1 de 20, y por suerte aguanta 1 de cada 20.
 
 ## Lo último que se preguntó
 
@@ -37,5 +37,15 @@ De 257 preguntas, 7.8 % pasó la primera parte del examen; de las ideas sueltas,
 - **Vio:** Vender las empresas grandes con peor semana contra su grupo entero 5 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
   **Probó:** Vender las empresas grandes con peor semana contra su grupo entero 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es). **Respuesta:** no (-36 pb por operación, p 0.88). Fin de este hilo.
 
-## Lo que quiere saber ahora (0 en la cola)
+## Lo que quiere saber ahora (13 en la cola)
 
+- Vender XLF el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 3 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Vender DIA 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): funcionó. ¿Es verdad o es suerte de ese mercado? Tendría que verse también en uno parecido
+- Vender las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender las empresas grandes con mejor semana contra su grupo entero 1 sesión(es) después del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar las empresas grandes más lejos de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es): solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?
+- Seguir el movimiento de 5 sesiones de ORCL 1 cierre(s) después de que sube tres sesiones seguidas, y mantener 2 sesión(es): casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?
+- Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), y mantener 3 sesión(es): solo ganó en la primera mitad de los seis años. ¿Depende de cómo está el mercado?
+- Comprar las empresas grandes con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), solo si SPY está bajo su media de 50 sesiones, y mantener 3 sesión(es): ganó, pero solo se dio 13 veces. ¿Sigue ganando con más casos?
+- Vender las empresas grandes con mejor semana contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si SPY está bajo su media de 50 sesiones, y mantener 1 sesión(es): ganó, pero solo se dio 16 veces. ¿Sigue ganando con más casos?
+- Vender XLU 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 2 sesión(es): ganó, pero solo se dio 16 veces. ¿Sigue ganando con más casos?
