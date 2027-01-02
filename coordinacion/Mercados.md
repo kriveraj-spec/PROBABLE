@@ -1,8 +1,8 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 02-01-2027 02:02 Lima (07:02 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 02-01-2027 02:32 Lima (07:32 UTC).
 
-- **Va perdiendo US$ 1,764.03** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
+- **Va perdiendo US$ 1,766.26** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 157 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 64 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
@@ -17,7 +17,7 @@ Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US
 |---|---:|---:|---:|---:|
 | EE. UU. | 70 % | -1,146 | 79 % | -382 |
 | bonos | 3 % | -34 | 15 % | -117 |
-| coins | 5 % | -209 | 0 % | +0 |
+| coins | 5 % | -211 | 0 % | +0 |
 | empresas | 5 % | -86 | 0 % | +0 |
 | materias primas | 4 % | +40 | 1 % | -4 |
 | memecoins | 1 % | -123 | 0 % | +0 |
@@ -53,7 +53,7 @@ La nueva lee el gráfico de cada activo cada media hora. La de siempre reparte e
 | ruptura larga | 5 | 42 | 5 % | -2.60 % |
 | tendencia corta | 12 | 172 | 12 % | -1.08 % |
 | tendencia larga | 7 | 44 | 2 % | -3.11 % |
-| moneda al aire (control, sin órdenes) | 80 | 193 | 29 % | -1.65 % |
+| moneda al aire (control, sin órdenes) | 81 | 193 | 29 % | -1.65 % |
 
 ## Escoger la mejor opción en cada revisión
 
@@ -65,8 +65,8 @@ Si una razón no le gana a la moneda, lo que gana es suerte o el mercado entero 
 
 ## Última pasada
 
-- Alpaca acepta la orden y no la llena en HYPE/USD, LDO/USD, POL/USD, WIF/USD: reintento cada 6 horas
 - velas que no cuadran en TRUMP/USD: ahí no leo el gráfico
-- CRV/USD: abrí 0 y cerré 1
-- GRT/USD: abrí 0 y cerré 1
-- YFI/USD: abrí 0 y cerré 1
+- HYPE/USD: la orden no se llenó; queda para la próxima pasada
+- LDO/USD: la orden no se llenó; queda para la próxima pasada
+- POL/USD: la orden no se llenó; queda para la próxima pasada
+- WIF/USD: la orden no se llenó; queda para la próxima pasada
