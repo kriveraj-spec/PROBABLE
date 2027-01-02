@@ -1,8 +1,8 @@
 # PROBABLE en todos los mercados
 
-Cuenta paper aparte: **dinero simulado**. Última pasada: 02-01-2027 04:33 Lima (09:33 UTC).
+Cuenta paper aparte: **dinero simulado**. Última pasada: 02-01-2027 05:02 Lima (10:02 UTC).
 
-- **Va perdiendo US$ 1,775.66** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
+- **Va perdiendo US$ 1,780.87** desde el 2026-12-29, con US$ 100,000. SPY con el mismo dinero: US$ -2,103.84.
 - 157 operaciones abiertas en 72 de 76 activos.
 - Dinero trabajando: 97 % (de eso, 64 % espera en el relleno a que otra operación lo pida).
 - La ganancia de la cuenta la dice Alpaca, que en práctica puede no cobrar todas las comisiones. La de cada operación ya las descuenta.
@@ -17,10 +17,10 @@ Dónde tiene el dinero cada una y cuánto gana o pierde lo que sigue abierto (US
 |---|---:|---:|---:|---:|
 | EE. UU. | 71 % | -1,146 | 79 % | -382 |
 | bonos | 3 % | -34 | 15 % | -117 |
-| coins | 5 % | -231 | 0 % | +0 |
+| coins | 5 % | -235 | 0 % | +0 |
 | empresas | 5 % | -86 | 0 % | +0 |
 | materias primas | 4 % | +40 | 1 % | -4 |
-| memecoins | 1 % | -120 | 0 % | +0 |
+| memecoins | 1 % | -122 | 0 % | +0 |
 | monedas | 1 % | +2 | 0 % | +0 |
 | países | 5 % | -21 | 0 % | +0 |
 
