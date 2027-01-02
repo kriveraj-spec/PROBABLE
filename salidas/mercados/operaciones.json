@@ -387,7 +387,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.04442,
 "usd_entrada": 202.27,
-"cantidad": 4526.839039638138,
+"cantidad": 4526.839039638137,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -540,7 +540,7 @@
 "vela": "2026-12-29T00:30:00+00:00",
 "precio": 0.18017438,
 "usd_entrada": 202.78,
-"cantidad": 1120.8094242865109,
+"cantidad": 1120.6597670380431,
 "porque": "estar siempre en este mercado",
 "cerebro": 0,
 "cerrada": null
@@ -18271,13 +18271,17 @@
 "cantidad": 0.1269713626672451,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T14:32:01+00:00",
 "plazo": "larga",
 "objetivo": 101.77980968465798,
 "freno": 89.95349039665544,
 "vence": 130,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 89.775,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -568.0,
+"usd": -0.6816
 },
 {
 "id": "ad52264972",
@@ -22099,7 +22103,7 @@
 "cantidad": 2.600936162468166,
 "porque": "cayó mucho más de lo normal y ya giró hacia arriba",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T14:32:01+00:00",
 "plazo": "larga",
 "objetivo": 4.983568438748488,
 "freno": 4.4034179084985015,
@@ -22107,7 +22111,11 @@
 "confianza": 1.74,
 "p_objetivo": 0.0027,
 "p_freno": 0.3139,
-"tarda": 22
+"tarda": 22,
+"precio_salida": 4.371,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -600.2,
+"usd": -0.7223
 },
 {
 "id": "1c9fdb2dc7",
@@ -22643,13 +22651,17 @@
 "cantidad": 2.659108888293052,
 "porque": "control: entró al azar",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T14:32:01+00:00",
 "plazo": "corta",
 "objetivo": 4.665110042356896,
 "freno": 4.414016432182731,
 "vence": 26,
 "confianza": 1.0,
-"control": true
+"control": true,
+"precio_salida": 4.383,
+"por_que_cerro": "tocó su freno",
+"neto_pb": -353.4,
+"usd": -0.4241
 },
 {
 "id": "1d3c130ca2",
@@ -23141,7 +23153,7 @@
 "cantidad": 12.530627595770522,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T14:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.9908391874049376,
 "freno": 0.9386704953448519,
@@ -23149,7 +23161,11 @@
 "confianza": 0.28,
 "p_objetivo": 0.1168,
 "p_freno": 0.0421,
-"tarda": 9
+"tarda": 9,
+"precio_salida": 0.943998,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -207.6,
+"usd": -0.2495
 },
 {
 "id": "9f96a145a3",
@@ -23203,7 +23219,7 @@
 "cantidad": 136.18730081932856,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T14:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.09172790163332928,
 "freno": 0.08595868380460131,
@@ -23211,7 +23227,11 @@
 "confianza": 0.34,
 "p_objetivo": 0.1168,
 "p_freno": 0.0421,
-"tarda": 9
+"tarda": 9,
+"precio_salida": 0.08703,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -184.3,
+"usd": -0.2214
 },
 {
 "id": "c3123b2aa8",
@@ -23225,7 +23245,7 @@
 "cantidad": 3472870.9925546325,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T14:32:01+00:00",
 "plazo": "corta",
 "objetivo": 3.5766711730922892e-06,
 "freno": 3.3843413097034894e-06,
@@ -23233,7 +23253,11 @@
 "confianza": 0.28,
 "p_objetivo": 0.1145,
 "p_freno": 0.0679,
-"tarda": 7
+"tarda": 7,
+"precio_salida": 3.41e-06,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -193.7,
+"usd": -0.2327
 },
 {
 "id": "bd71e9c79b",
@@ -23344,10 +23368,10 @@
 "vela": "2027-01-02T13:00:00+00:00",
 "precio": 0.0433277,
 "usd_entrada": 11.99,
-"cantidad": 276.7559887568619,
+"cantidad": 276.7559887568618,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
-"cerrada": null,
+"cerrada": "2027-01-02T14:32:01+00:00",
 "plazo": "corta",
 "objetivo": 0.04445862778141857,
 "freno": 0.04258977607642521,
@@ -23355,7 +23379,11 @@
 "confianza": 0.31,
 "p_objetivo": 0.1378,
 "p_freno": 0.0526,
-"tarda": 8
+"tarda": 8,
+"precio_salida": 0.04306,
+"por_que_cerro": "el gráfico dejó de darle la razón",
+"neto_pb": -111.4,
+"usd": -0.1335
 },
 {
 "id": "28d075faa5",
@@ -23428,7 +23456,7 @@
 "vela": "2027-01-02T13:30:00+00:00",
 "precio": 0.190483,
 "usd_entrada": 12.05,
-"cantidad": 63.240606793,
+"cantidad": 63.232162524956756,
 "porque": "rompió su máximo reciente",
 "cerebro": 0,
 "cerrada": null,
@@ -23440,6 +23468,26 @@
 "p_objetivo": 0.0954,
 "p_freno": 0.0373,
 "tarda": 9
+},
+{
+"id": "3a8b4d3c64",
+"simbolo": "UNI/USD",
+"grupo": "coins",
+"lectura": "moneda",
+"abierta": "2027-01-02T14:32:01+00:00",
+"vela": "2027-01-02T14:00:00+00:00",
+"precio": 4.383,
+"usd_entrada": 12.0,
+"cantidad": 2.737850787132101,
+"porque": "control: entró al azar",
+"cerebro": 0,
+"cerrada": null,
+"plazo": "corta",
+"objetivo": 4.521455103776714,
+"freno": 4.293060108363799,
+"vence": 26,
+"confianza": 1.0,
+"control": true
 }
 ],
 "valor": [
