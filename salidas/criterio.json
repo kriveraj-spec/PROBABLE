@@ -1,12 +1,12 @@
 {
- "cuando": "2027-01-02T08:29:23+00:00",
+ "cuando": "2027-01-02T09:37:59+00:00",
  "marcador": {
-  "casos": 457,
+  "casos": 459,
   "dias": 5,
-  "criterio_pb": -121.1,
-  "plan_pb": -148.3,
-  "diferencia_pb": 27.3,
-  "mejor": 335,
+  "criterio_pb": -121.2,
+  "plan_pb": -148.6,
+  "diferencia_pb": 27.4,
+  "mejor": 337,
   "igual": 10
  },
  "ops": [
@@ -2287,7 +2287,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.05554196897892626,
+   "avance": 0.05554196897892624,
    "neto_pb": null
   },
   {
@@ -2956,7 +2956,7 @@
      "por": "tengo 5 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": 0.672742126477457,
+   "avance": 0.6727421264774571,
    "neto_pb": null
   },
   {
@@ -11096,7 +11096,7 @@
      "por": "tengo 6 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, viene empujando hacia arriba, hay más volumen al subir que al bajar, cada bajada se queda más arriba y el mercado en general acompaña"
     }
    ],
-   "avance": 0.5573723017322187,
+   "avance": 0.5573723017322186,
    "neto_pb": null
   },
   {
@@ -14684,7 +14684,7 @@
    "plazo": "corta",
    "abierta": "2027-01-02T01:32:01+00:00",
    "lado": 0.0029370000000000004,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2027-01-02T02:30:00+00:00",
@@ -14700,7 +14700,8 @@
    "avance": -0.094031241984768,
    "neto_pb": -90.5,
    "visto": "2027-01-02T04:04:18+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -162.3
   },
   {
    "id": "aacdf613c7",
@@ -14822,7 +14823,7 @@
    "plazo": "corta",
    "abierta": "2027-01-02T02:02:01+00:00",
    "lado": 0.005508,
-   "sigue_abierta": true,
+   "sigue_abierta": false,
    "pasos": [
     {
      "vela": "2027-01-02T03:30:00+00:00",
@@ -14838,7 +14839,8 @@
    "avance": -0.17642672509883459,
    "neto_pb": -183.2,
    "visto": "2027-01-02T06:21:12+00:00",
-   "a_tiempo": true
+   "a_tiempo": true,
+   "real_pb": -237.2
   },
   {
    "id": "f05d0ad391",
@@ -15069,12 +15071,12 @@
    "sigue_abierta": true,
    "pasos": [
     {
-     "vela": "2027-01-02T07:30:00+00:00",
+     "vela": "2027-01-02T08:30:00+00:00",
      "que": "mantener",
-     "por": "tengo 4 de 6 señales a favor: el precio va sobre su media, la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
+     "por": "tengo 3 de 6 señales a favor: la media viene subiendo, hay más volumen al subir que al bajar y cada bajada se queda más arriba"
     }
    ],
-   "avance": -0.13357621426982538,
+   "avance": -0.11711738599286371,
    "neto_pb": null
   },
   {
@@ -15096,6 +15098,60 @@
    "neto_pb": -139.2,
    "visto": "2027-01-02T08:29:23+00:00",
    "a_tiempo": true
+  },
+  {
+   "id": "f82bd683a8",
+   "simbolo": "XTZ/USD",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "abierta": "2027-01-02T08:32:01+00:00",
+   "lado": 0.005556,
+   "sigue_abierta": true,
+   "pasos": [
+    {
+     "vela": "2027-01-02T08:30:00+00:00",
+     "que": "mantener",
+     "por": "tengo 2 de 6 señales a favor: viene empujando hacia arriba y hay más volumen al subir que al bajar"
+    }
+   ],
+   "avance": 0.03125366268051903,
+   "neto_pb": null
+  },
+  {
+   "id": "020ca47c8a",
+   "simbolo": "CRV/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-02T09:02:01+00:00",
+   "lado": 0.0033990000000000005,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "9be1720f75",
+   "simbolo": "XTZ/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "abierta": "2027-01-02T09:02:01+00:00",
+   "lado": 0.005556,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
+  },
+  {
+   "id": "36ca732a28",
+   "simbolo": "ONDO/USD",
+   "lectura": "rebote",
+   "plazo": "larga",
+   "abierta": "2027-01-02T09:32:01+00:00",
+   "lado": 0.00493,
+   "sigue_abierta": true,
+   "pasos": [],
+   "avance": 0.0,
+   "neto_pb": null
   }
  ],
  "opciones": [
@@ -15965,12 +16021,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.24,
-   "fuerza": 0,
-   "velas": 16,
+   "camino": -0.12,
+   "fuerza": 2,
+   "velas": 18,
    "paso": null,
-   "al_objetivo_pct": 7.38,
-   "al_freno_pct": -3.04
+   "al_objetivo_pct": 6.83,
+   "al_freno_pct": -3.54
   },
   {
    "id": "ddbb12e007",
@@ -15979,12 +16035,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.46,
+   "camino": -0.35,
    "fuerza": 1,
-   "velas": 13,
+   "velas": 15,
    "paso": null,
-   "al_objetivo_pct": 12.03,
-   "al_freno_pct": -3.1
+   "al_objetivo_pct": 11.3,
+   "al_freno_pct": -3.72
   },
   {
    "id": "b57a911bd5",
@@ -15993,12 +16049,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.21,
-   "fuerza": 0,
-   "velas": 13,
+   "camino": -0.11,
+   "fuerza": 2,
+   "velas": 15,
    "paso": null,
-   "al_objetivo_pct": 6.48,
-   "al_freno_pct": -2.87
+   "al_objetivo_pct": 6.11,
+   "al_freno_pct": -3.2
   },
   {
    "id": "08ef3332ba",
@@ -16007,26 +16063,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.44,
-   "fuerza": 0,
-   "velas": 13,
-   "paso": null,
-   "al_objetivo_pct": 7.62,
-   "al_freno_pct": -2.1
-  },
-  {
-   "id": "748e3a4602",
-   "simbolo": "SOL/USD",
-   "lectura": "rebote",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "por retirarse",
-   "camino": -0.77,
+   "camino": -0.42,
    "fuerza": 1,
-   "velas": 13,
+   "velas": 15,
    "paso": null,
-   "al_objetivo_pct": 4.52,
-   "al_freno_pct": -0.44
+   "al_objetivo_pct": 7.55,
+   "al_freno_pct": -2.16
   },
   {
    "id": "075ed81717",
@@ -16035,12 +16077,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "por retirarse",
-   "camino": -0.78,
+   "camino": -0.65,
    "fuerza": 0,
-   "velas": 13,
+   "velas": 15,
    "paso": null,
-   "al_objetivo_pct": 11.95,
-   "al_freno_pct": -1.09
+   "al_objetivo_pct": 11.23,
+   "al_freno_pct": -1.72
   },
   {
    "id": "90dc4bcc21",
@@ -16048,27 +16090,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "por retirarse",
-   "camino": -0.54,
+   "momento": "fallando",
+   "camino": -0.47,
    "fuerza": 0,
-   "velas": 13,
+   "velas": 15,
    "paso": null,
-   "al_objetivo_pct": 8.35,
-   "al_freno_pct": -1.78
-  },
-  {
-   "id": "e0f9d00b20",
-   "simbolo": "BAT/USD",
-   "lectura": "rebote",
-   "plazo": "corta",
-   "vence": 26,
-   "momento": "por retirarse",
-   "camino": -0.89,
-   "fuerza": 0,
-   "velas": 12,
-   "paso": null,
-   "al_objetivo_pct": 6.26,
-   "al_freno_pct": -0.28
+   "al_objetivo_pct": 8.02,
+   "al_freno_pct": -2.08
   },
   {
    "id": "f05d0ad391",
@@ -16077,12 +16105,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.4,
+   "camino": -0.21,
    "fuerza": 0,
-   "velas": 12,
+   "velas": 14,
    "paso": null,
-   "al_objetivo_pct": 11.39,
-   "al_freno_pct": -3.36
+   "al_objetivo_pct": 10.23,
+   "al_freno_pct": -4.37
   },
   {
    "id": "7625ddaeb2",
@@ -16090,13 +16118,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "por retirarse",
-   "camino": -0.53,
-   "fuerza": 0,
-   "velas": 12,
+   "momento": "fallando",
+   "camino": -0.45,
+   "fuerza": 1,
+   "velas": 14,
    "paso": null,
-   "al_objetivo_pct": 10.44,
-   "al_freno_pct": -2.25
+   "al_objetivo_pct": 9.98,
+   "al_freno_pct": -2.66
   },
   {
    "id": "16f96f14ab",
@@ -16104,13 +16132,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "por retirarse",
-   "camino": -0.55,
+   "momento": "fallando",
+   "camino": -0.42,
    "fuerza": 0,
-   "velas": 12,
+   "velas": 14,
    "paso": null,
-   "al_objetivo_pct": 9.01,
-   "al_freno_pct": -1.86
+   "al_objetivo_pct": 8.38,
+   "al_freno_pct": -2.42
   },
   {
    "id": "0cfb375685",
@@ -16118,13 +16146,13 @@
    "lectura": "rebote",
    "plazo": "larga",
    "vence": 130,
-   "momento": "por retirarse",
-   "camino": -0.64,
+   "momento": "fallando",
+   "camino": -0.48,
    "fuerza": 0,
-   "velas": 9,
+   "velas": 11,
    "paso": null,
-   "al_objetivo_pct": 10.87,
-   "al_freno_pct": -1.74
+   "al_objetivo_pct": 10.05,
+   "al_freno_pct": -2.47
   },
   {
    "id": "a551735900",
@@ -16133,12 +16161,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.28,
+   "camino": -0.36,
    "fuerza": 1,
-   "velas": 3,
+   "velas": 5,
    "paso": null,
-   "al_objetivo_pct": 9.1,
-   "al_freno_pct": -3.44
+   "al_objetivo_pct": 9.51,
+   "al_freno_pct": -3.07
   },
   {
    "id": "229e63bf77",
@@ -16147,12 +16175,12 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.23,
+   "camino": -0.08,
    "fuerza": 1,
-   "velas": 3,
+   "velas": 5,
    "paso": null,
-   "al_objetivo_pct": 9.06,
-   "al_freno_pct": -3.82
+   "al_objetivo_pct": 8.25,
+   "al_freno_pct": -4.53
   },
   {
    "id": "ee544c7afd",
@@ -16161,12 +16189,12 @@
    "plazo": "corta",
    "vence": 26,
    "momento": "en contra pero viva",
-   "camino": -0.2,
-   "fuerza": 4,
-   "velas": 3,
+   "camino": -0.18,
+   "fuerza": 3,
+   "velas": 5,
    "paso": null,
-   "al_objetivo_pct": 3.04,
-   "al_freno_pct": -1.4
+   "al_objetivo_pct": 2.99,
+   "al_freno_pct": -1.44
   },
   {
    "id": "6a4134b1db",
@@ -16175,19 +16203,75 @@
    "plazo": "larga",
    "vence": 130,
    "momento": "fallando",
-   "camino": -0.26,
+   "camino": -0.14,
    "fuerza": 0,
-   "velas": 3,
+   "velas": 5,
    "paso": null,
-   "al_objetivo_pct": 8.73,
-   "al_freno_pct": -3.45
+   "al_objetivo_pct": 8.12,
+   "al_freno_pct": -4.0
+  },
+  {
+   "id": "f82bd683a8",
+   "simbolo": "XTZ/USD",
+   "lectura": "retroceso",
+   "plazo": "larga",
+   "vence": 130,
+   "momento": "en camino",
+   "camino": 0.03,
+   "fuerza": 2,
+   "velas": 1,
+   "paso": null,
+   "al_objetivo_pct": 9.01,
+   "al_freno_pct": -6.03
+  },
+  {
+   "id": "020ca47c8a",
+   "simbolo": "CRV/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.15,
+   "fuerza": 3,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 3.75,
+   "al_freno_pct": -1.9
+  },
+  {
+   "id": "9be1720f75",
+   "simbolo": "XTZ/USD",
+   "lectura": "ruptura",
+   "plazo": "corta",
+   "vence": 26,
+   "momento": "en contra pero viva",
+   "camino": -0.22,
+   "fuerza": 4,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 4.66,
+   "al_freno_pct": -2.06
+  },
+  {
+   "id": "36ca732a28",
+   "simbolo": "ONDO/USD",
+   "lectura": "rebote",
+   "plazo": "larga",
+   "vence": 130,
+   "momento": "fallando",
+   "camino": -0.08,
+   "fuerza": 1,
+   "velas": 0,
+   "paso": null,
+   "al_objetivo_pct": 9.46,
+   "al_freno_pct": -5.15
   }
  ],
  "momentos": [
-  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 77 abiertas: por retirarse 14, fallando 21, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 17, en camino 18.",
+  "Sé cuánto tiempo lleva cada operación y cuánto le queda. De 79 abiertas: por retirarse 8, fallando 26, sin tiempo 2, llegando justo 2, llegando 2, demorada pero sana 1, en contra pero viva 19, en camino 19.",
   "Les toca salir en la próxima revisión con su mercado abierto: HYG ya pasó su freno.",
-  "BAT/USD (rebote corta), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 6 horas y le quedan como mucho 7 horas; su freno está a -0.3 % y su objetivo a +6.3 %.",
-  "UNI/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 6 horas y media y le quedan como mucho 2 días; su freno está a -1.1 % y su objetivo a +11.9 %.",
-  "ARB/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 6 horas y media y le quedan como mucho 2 días; su freno está a -3.1 % y su objetivo a +12.0 %."
+  "TLT (rebote corta), por retirarse: está más cerca de su freno que de su entrada. De cada 100 que estuvieron así, 2 llegaron a su objetivo, 25 tocaron su freno y 73 salieron por el gráfico o el plazo; la mitad terminó en 1 hora de mercado o menos. Quedarse o salir ahí dio casi lo mismo, así que me quedo con mi plan y no adelanto la salida. Lleva 4 horas de mercado y le quedan como mucho 1 día de mercado; su freno está a -0.1 % y su objetivo a +1.3 %.",
+  "UNI/USD (rebote larga), por retirarse: está más cerca de su freno que de su entrada. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 7 horas y media y le quedan como mucho 2 días; su freno está a -1.7 % y su objetivo a +11.2 %.",
+  "PEPE/USD (rebote larga), fallando: va perdiendo y el gráfico ya casi no la apoya. En coins todavía no medí qué suele pasar desde ahí. Me quedo con mi plan: salgo si llega al objetivo, toca el freno, se rompe el gráfico o se acaba el plazo. Lleva 5 horas y media y le quedan como mucho 2 días; su freno está a -2.5 % y su objetivo a +10.1 %."
  ]
 }
