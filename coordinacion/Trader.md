@@ -1,6 +1,6 @@
 # Qué haría PROBABLE como trader
 
-Hora de Lima: 01-01-2027 02:45. Todo es simulación.
+Hora de Lima: 02-01-2027 01:53. Todo es simulación.
 
 - Miré 79 activos y hoy ninguno tiene una razón que haya ganado su voto: lo mejor es ESPERAR. Lo próximo es el 2027-01-07: acciones contra bonos el día del informe de empleo, con el mercado al alza.
 - Donde más fuentes coinciden al alza: AMZN, CSCO, CVX, DIS, FXI, GM y 6 más.
@@ -25,8 +25,8 @@ El plan va al revés de mi inclinación: otra razón para esperar.
 Riesgo: 9 de cada 10 días queda entre 712.20 y 733.26. Con 100 comprados, 1 día de cada 20 perderías más de 1.55.
 Informe COT («smart money»), posiciones del 2026-12-28: los comerciales están en 65 de 100 en su rango de 52 semanas; los indicadores de este tipo no dan aviso. En mis pruebas no pasó: con costos, Sharpe -0.14 en 1993–2015 y +0.19 en 2016–2024 (hace falta algo claro y repetido). No es motivo para entrar.
 Lo que se publicó de SPY en los últimos 4 días:
-- ayer 16:30 · Casa Blanca: Strengthening Actions Taken to Adjust Imports of Automobiles and Their Parts into the United States. Toca SPY.
-- ayer 16:22 · Casa Blanca: Further Strengthening American Automotive Manufacturing and Adjusting Imports of Automobiles and Automobile Parts into the United States. Toca SPY.
+- el 31/12 16:30 · Casa Blanca: Strengthening Actions Taken to Adjust Imports of Automobiles and Their Parts into the United States. Toca SPY.
+- el 31/12 16:22 · Casa Blanca: Further Strengthening American Automotive Manufacturing and Adjusting Imports of Automobiles and Automobile Parts into the United States. Toca SPY.
 Próxima revisión: El 2027-01-07: acciones contra bonos el día del informe de empleo, con el mercado al alza.
 
 ## QQQ
