@@ -1,102 +1,30 @@
 {
- "preregistrado": "2027-01-02T06:54:14+00:00",
- "semilla": 202701020654,
+ "preregistrado": "2027-01-02T06:54:18+00:00",
+ "semilla": 202701020655,
  "presupuesto": 143,
  "tanda": [
   {
-   "id": "X-a056a11449",
-   "preregistrado": "2027-01-02T06:54:14+00:00",
+   "id": "X-a25bf86160",
+   "preregistrado": "2027-01-02T06:54:18+00:00",
    "version": 1,
-   "semilla": 202701020654,
-   "espec": {
-    "evento": "quincena",
-    "activo": "TSLA",
-    "desfase": -5,
-    "dias": 1,
-    "modo": "vs_TLT",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar TSLA contra TLT 5 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es)",
-   "curiosidad": 0.853,
-   "porque": "«Comprar TSLA contra TLT 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es)»: casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?",
-   "flujo": {
-    "de": "X-b6875ee181",
-    "de_que": "Comprar TSLA contra TLT 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es)",
-    "raiz": "X-d2dc33bab4",
-    "nivel": 2,
-    "pregunta": "casi. Si es real, entrar un día antes o después también debería ganar algo. ¿Pasa?"
-   }
-  },
-  {
-   "id": "X-9732d1f947",
-   "preregistrado": "2027-01-02T06:54:14+00:00",
-   "version": 1,
-   "semilla": 202701020654,
+   "semilla": 202701020655,
    "espec": {
     "evento": "opex_trimestral",
-    "activo": "KRE",
+    "activo": "XLF",
     "desfase": 0,
     "dias": 3,
     "modo": "corto",
     "filtro": "vol_alta"
    },
-   "descripcion": "Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
-   "curiosidad": 0.7,
-   "porque": "«Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 3 sesión(es)»: solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?",
-   "flujo": {
-    "de": "X-5f974539af",
-    "de_que": "Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 3 sesión(es)",
-    "raiz": "X-a9e51dc712",
-    "nivel": 2,
-    "pregunta": "solo ganó en la segunda mitad de los seis años. ¿Depende de cómo está el mercado?"
-   }
-  },
-  {
-   "id": "X-88e285f4dd",
-   "preregistrado": "2027-01-02T06:54:14+00:00",
-   "version": 1,
-   "semilla": 202701020654,
-   "espec": {
-    "evento": "bolsa_cae",
-    "activo": "@sectores:cerca",
-    "desfase": 2,
-    "dias": 5,
-    "modo": "largo",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es)",
+   "descripcion": "Vender XLF el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
    "curiosidad": 0.6,
-   "porque": "«Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)»: ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?",
+   "porque": "«Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)»: ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?",
    "flujo": {
-    "de": "X-9c727488fb",
-    "de_que": "Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es)",
-    "raiz": "X-9c727488fb",
-    "nivel": 1,
-    "pregunta": "ganó, pero solo se dio 12 veces. ¿Sigue ganando con más casos?"
-   }
-  },
-  {
-   "id": "X-c1c75a66d1",
-   "preregistrado": "2027-01-02T06:54:14+00:00",
-   "version": 1,
-   "semilla": 202701020654,
-   "espec": {
-    "evento": "*rsi2_bajo",
-    "activo": "DIA",
-    "desfase": 2,
-    "dias": 3,
-    "modo": "corto",
-    "filtro": "ninguno"
-   },
-   "descripcion": "Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, y mantener 3 sesión(es)",
-   "curiosidad": 0.5,
-   "porque": "«Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)»: ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?",
-   "flujo": {
-    "de": "X-f55845bc45",
-    "de_que": "Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es)",
-    "raiz": "X-3d085c5f9f",
-    "nivel": 2,
-    "pregunta": "ganó, pero solo se dio 17 veces. ¿Sigue ganando con más casos?"
+    "de": "X-9732d1f947",
+    "de_que": "Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es)",
+    "raiz": "X-a9e51dc712",
+    "nivel": 3,
+    "pregunta": "ganó, pero solo se dio 14 veces. ¿Sigue ganando con más casos?"
    }
   }
  ]

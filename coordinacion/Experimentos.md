@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7592** en 98 tanda(s).
+- Experimentos probados en total: **7596** en 99 tanda(s).
 - Pasaron el diseño: 156. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 156 (nivel de la próxima: 0.0000).
@@ -13,18 +13,10 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-5f974539af | Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), y mantener 3 sesión(es) | 67 vs 45 %, +120.2, 0.014 | — | descartada en el diseño |
-| X-988d522915 | Vender SPY 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 48 vs 39 %, +0.6, 0.217 | — | descartada en el diseño |
-| X-2247a11caa | Vender las fondos de sectores con mejor semana contra su grupo entero 2 sesión(es) antes del evento (anuncio del reembolso trimestral del Tesoro), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 47 vs 42 %, -13.1, 0.567 | — | descartada en el diseño |
-| X-dc85fc294c | Vender las fondos de sectores con mejor semana contra su grupo entero 1 sesión(es) después del evento (sesión después de un feriado bursátil), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 2 sesión(es) | 54 vs 43 %, +4.5, 0.212 | — | descartada en el diseño |
-| X-033901e879 | Comprar las fondos de sectores más lejos de su máximo del año contra su grupo entero 2 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si SPY está sobre su media de 50 sesiones, y mantener 1 sesión(es) | 48 vs 39 %, +0.9, 0.188 | — | descartada en el diseño |
-| X-5766aac843 | Seguir el movimiento de 5 sesiones de ORCL 2 cierre(s) después de que sube tres sesiones seguidas, y mantener 2 sesión(es) | 52 vs 52 %, +14.8, 0.253 | — | descartada en el diseño |
-| X-0e29b1b93f | Vender XLF 1 sesión(es) después del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 46 vs 40 %, -36.9, 0.513 | — | descartada en el diseño |
-| X-fbf533cc79 | Comprar las empresas grandes con mejor año contra su grupo entero 1 sesión(es) después del evento (último día hábil del mes), y mantener 3 sesión(es) | 54 vs 44 %, -1.8, 0.289 | — | descartada en el diseño |
-| X-4f2c0a1233 | Vender las empresas grandes con mejor semana contra su grupo entero 2 sesión(es) antes del evento (informe de empleo (8:30 NY)), y mantener 1 sesión(es) | 41 vs 39 %, -2.4, 0.189 | — | descartada en el diseño |
-| X-79dcaf3f68 | Vender XLU 5 sesión(es) antes del evento (sesión antes de un feriado bursátil), y mantener 2 sesión(es) | 47 vs 41 %, +13.1, 0.091 | — | descartada en el diseño |
-| X-b6875ee181 | Comprar TSLA contra TLT 3 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es) | 56 vs 51 %, +93.5, 0.047 | — | descartada en el diseño |
-| X-f55845bc45 | Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, solo si el activo está a menos de 2 % de su máximo de un año, y mantener 3 sesión(es) | 47 vs 40 %, +49.8, 0.026 | — | descartada en el diseño |
+| X-a056a11449 | Comprar TSLA contra TLT 5 sesión(es) antes del evento (aportes quincenales a planes de jubilación (día 15)), y mantener 1 sesión(es) | 46 vs 51 %, -48.1, 0.932 | — | descartada en el diseño |
+| X-9732d1f947 | Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 3 sesión(es) | 79 vs 43 %, +167.5, 0.034 | — | descartada en el diseño |
+| X-88e285f4dd | Comprar las fondos de sectores más cerca de su máximo del año contra su grupo entero 1 cierre(s) después de que SPY cae más de 2 veces lo normal en un día, y mantener 5 sesión(es) | 52 vs 47 %, +5.9, 0.322 | — | descartada en el diseño |
+| X-c1c75a66d1 | Vender DIA 1 cierre(s) después de que su RSI de 2 sesiones cae bajo 10, y mantener 3 sesión(es) | 40 vs 40 %, -8.5, 0.272 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
@@ -82,7 +74,7 @@ Un efecto real debería ganar en la mayoría de los años, no solo en uno o dos.
 - activo:XLY: 5/72
 - evento:subasta_larga: 35/472
 - activo:GS: 2/39
-- activo:KRE: 2/42
+- activo:@acciones:mejor252: 6/101
 
 ## Seguimiento en sombra (hacia adelante, sin órdenes)
 
