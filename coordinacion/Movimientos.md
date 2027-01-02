@@ -1,6 +1,6 @@
 # Movimientos públicos de grandes inversores, directivos y congresistas
 
-Actualizado 2027-01-02 09:46 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
+Actualizado 2027-01-02 14:50 UTC. Fuentes gratis: SEC, Cámara de Representantes y Oficina de Ética (OGE) de EE. UU., y Hyperliquid.
 
 **Es información pública y atrasada: la anoto y la califico, pero no la uso para decidir.** Traders de cripto a 1 días: +0.74 % por apuesta en 9; cuentas al azar: -3.08 % en 4.
 
