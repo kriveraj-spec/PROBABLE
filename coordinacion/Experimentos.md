@@ -4,7 +4,7 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 ## Objetivo: subir el acierto
 
-- Experimentos probados en total: **7908** en 105 tanda(s).
+- Experimentos probados en total: **7910** en 106 tanda(s).
 - Pasaron el diseño: 164. Pasaron también la verificación: **0**. Prometedoras (p < 0,05 en 2022–24 pero sin el nivel estricto): 10.
 - Pistas abiertas (casi pasan en 2016–21; exploro a su alrededor): 60. Experimentos de seguimiento en esta tanda: 0.
 - Pruebas de verificación gastadas: 164 (nivel de la próxima: 0.0000).
@@ -13,18 +13,8 @@ Generado por `herramientas/experimentador.py` (protocolo en `probable/experiment
 
 | id | experimento | diseño (acierto vs base, pb, p) | verificación | veredicto |
 |---|---|---|---|---|
-| X-1da4a53520 | Vender las empresas grandes más tranquilas contra su grupo entero 3 sesión(es) antes del evento (subasta del Tesoro a 10, 20 o 30 años), solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 54 vs 45 %, +18.6, 0.003 | 49 vs 44 %, +1.1 pb, p 0.198 (nivel 0.0000) | pasó el diseño, no la verificación |
-| X-492a183120 | Vender SPY 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 32 vs 38 %, -23.9, 0.567 | — | descartada en el diseño |
-| X-5a796f6a70 | Vender SPY 2 cierre(s) después de que su MACD cruza hacia abajo, solo si HYG contra IEF está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 40 vs 37 %, -18.4, 0.301 | — | descartada en el diseño |
-| X-e187de4524 | Comprar CAT contra TLT 1 sesión(es) antes del evento (informe de empleo (8:30 NY)), solo si el activo está sobre su media de 50 sesiones, y mantener 3 sesión(es) | 57 vs 52 %, +71.8, 0.115 | — | descartada en el diseño |
-| X-80b73c7494 | Ir contra el movimiento de 5 sesiones de UNG 5 sesión(es) antes del evento (vencimiento mensual de opciones (tercer viernes)), solo si el activo está 15 % o más bajo su máximo de un año, y mantener 2 sesión(es) | 51 vs 50 %, -79.6, 0.949 | — | descartada en el diseño |
-| X-303765a122 | Comprar XLK 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), solo si el activo está a menos de 2 % de su máximo de un año, y mantener 1 sesión(es) | 38 vs 55 %, -27.9, 0.967 | — | descartada en el diseño |
-| X-785e7b624b | Vender las fondos de sectores más tranquilas contra su grupo entero 3 sesión(es) antes del evento (primer día hábil del mes), solo si SPY está sobre su media de 50 sesiones, y mantener 5 sesión(es) | 48 vs 44 %, -1.9, 0.247 | — | descartada en el diseño |
-| X-b1345a54bf | Comprar GS contra TLT 1 cierre(s) después de que salta más de 2 veces lo normal hacia abajo, solo si el activo está bajo su media de 50 sesiones, y mantener 1 sesión(es) | 48 vs 51 %, -90.1, 0.948 | — | descartada en el diseño |
-| X-0d370dd467 | Comprar las fondos de sectores con mejor año contra su grupo entero 1 sesión(es) antes del evento (publicación del IPC (inflación, 8:30 NY)), y mantener 1 sesión(es) | 40 vs 41 %, -14.7, 0.645 | — | descartada en el diseño |
-| X-125b72a507 | Seguir el movimiento de 5 sesiones de LQD 1 sesión(es) antes del evento (inicio del silencio de recompras (10 sesiones antes del fin de trimestre)), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 5 sesión(es) | 42 vs 46 %, +117.3, 0.008 | — | descartada en el diseño |
-| X-9c780221a0 | Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si su volatilidad de 20 sesiones está sobre su mediana histórica, y mantener 2 sesión(es) | 86 vs 45 %, +220.8, 0.001 | — | descartada en el diseño |
-| X-e56804b3a8 | Vender MCD 3 sesión(es) antes del evento (pago de cupones del Tesoro (15 de feb, may, ago y nov)), y mantener 1 sesión(es) | 42 vs 42 %, -4.8, 0.365 | — | descartada en el diseño |
+| X-f7e97b3c8d | Comprar XBI contra TLT 5 sesión(es) antes del evento (día de anuncio de la Fed), y mantener 2 sesión(es) | 57 vs 51 %, +50.0, 0.145 | — | descartada en el diseño |
+| X-2d0d810e92 | Vender KRE el mismo día del evento (vencimiento trimestral de futuros y opciones), solo si el activo está bajo su media de 50 sesiones, y mantener 2 sesión(es) | 78 vs 43 %, +313.9, 0.002 | — | descartada en el diseño |
 
 ## Memoria larga: lo que pasó el diseño, medido también en 1994–2015
 
